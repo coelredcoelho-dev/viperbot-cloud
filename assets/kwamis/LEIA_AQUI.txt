@@ -1,0 +1,15 @@
+=== PASTA DE FOTOS E GIFS DOS 20 KWAMIS ===
+
+Ja incluidos (dos arquivos que voce enviou):
+tikki.jpg, plagg.jpg, orikko.jpg, fluff.jpg, nooroo.jpg,
+ziggy.jpg, xuppu.jpg, pollen.jpg, daizzi.jpg, trixx.jpg
+
+Faltam enviar / adicionar (ou trocar por GIF animado):
+sass, wayzz, duusu, kaalki, longg, mullo, roarr, barkk, stompp, liiri
+
+COMO COLOCAR GIF ANIMADO OU FOTO PARA QUALQUER KWAMI (DIRETO NO WHATSAPP!):
+Responda o GIF, video ou imagem no WhatsApp com:
+  !setfotokwami tikki   (ou sass, plagg, wayzz, etc.)
+
+Se colocar .gif manualmente aqui na pasta, rode: npm run converter-gifs
+O bot prioriza automaticamente <kwami>.mp4 (GIF animado!) -> <kwami>.gif -> <kwami>.jpg!

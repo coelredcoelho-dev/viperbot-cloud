@@ -1,0 +1,2318 @@
+{
+  "natal": [
+    [
+      "neveparis",
+      "Neve em Paris",
+      "❄ Flocos delicados caem sobre a Torre Eiffel iluminada sob o céu de inverno."
+    ],
+    [
+      "luzesnatal",
+      "Acender Luzes da Rua",
+      "✧ Toda a avenida do grupo se acende com cordões dourados e prateados."
+    ],
+    [
+      "botaopresente",
+      "Embrulhar Presente",
+      "◈ *{user}* embrulhou uma caixa surpresa com fita de veludo vermelho."
+    ],
+    [
+      "chaleinverno",
+      "Chalé na Montanha",
+      "✦ Lareira acesa, madeira estalando e vento gelado batendo na janela."
+    ],
+    [
+      "patinacaogelo",
+      "Pista de Patinação",
+      "✧ *{user}* fez um salto duplo perfeito na pista congelada!"
+    ],
+    [
+      "canecachoco",
+      "Caneca Quentinha",
+      "◈ Caneca fumegante de chocolate belga com chantilly e canela servida!"
+    ],
+    [
+      "biscoitocanela",
+      "Biscoito de Canela",
+      "✦ Aroma doce de canela recém-assada se espalha pelo chat."
+    ],
+    [
+      "estrelaguia",
+      "Estrela Guia",
+      "★ Uma estrela prateada brilha forte acima da árvore do grupo."
+    ],
+    [
+      "renarudolph",
+      "Rena Rudolph",
+      "◈ Rudolph acendeu o nariz brilhante para guiar o trenó na neblina!"
+    ],
+    [
+      "renacometa",
+      "Rena Cometa",
+      "✦ Cometa disparou em velocidade máxima pelos telhados nevados!"
+    ],
+    [
+      "trenodourado",
+      "Trenó Dourado",
+      "✧ O trenó pousou suavemente no telhado deixando rastros cintilantes."
+    ],
+    [
+      "gorronatal",
+      "Vestir Gorro de Inverno",
+      "◈ *{user}* colocou um gorro quentinho com pompom branco!"
+    ],
+    [
+      "cachecolneve",
+      "Cachecol Tricotado",
+      "✦ *{user}* enrolou um cachecol azul-turquesa perfeito para o frio."
+    ],
+    [
+      "luvasinverno",
+      "Luvas de Neve",
+      "❄ Mãos protegidas e prontas para a próxima guerra de bolas de neve!"
+    ],
+    [
+      "botasneve",
+      "Botas de Inverno",
+      "◈ Pegadas marcadas na neve fresca do lado de fora!"
+    ],
+    [
+      "globoneve",
+      "Agitar Globo de Neve",
+      "✧ *{user}* sacudiu o globo de cristal e uma mini nevasca girou lá dentro!"
+    ],
+    [
+      "coroanoel",
+      "Coral Natalino",
+      "♪ Vozes suaves ecoam em harmonia perfeita nesta noite de inverno."
+    ],
+    [
+      "sinoprimeiro",
+      "Sino de Prata",
+      "♪ *Tlim-tlim!* O primeiro sino da meia-noite acabou de tocar."
+    ],
+    [
+      "velanatal",
+      "Acender Vela Aromática",
+      "✦ Cheiro de pinheiro, baunilha e canela perfuma a conversa."
+    ],
+    [
+      "pinheironevado",
+      "Pinheiro Gigante",
+      "❄ Um pinheiro coberto de geada brilha no centro da praça."
+    ],
+    [
+      "cartaopostal",
+      "Cartão Postal de Inverno",
+      "◈ Cartão assinado por *{user}*: _'Boas festas e momentos inesquecíveis!'_"
+    ],
+    [
+      "meianoitenatal",
+      "Relógio da Meia-Noite",
+      "✧ Os ponteiros se aproximam de 00:00 — prepare o abraço coletivo!"
+    ],
+    [
+      "brindenatal",
+      "Brinde Festivo",
+      "✦ *{user}* ergueu a taça de sidra/suco espumante celebrando com o grupo!"
+    ],
+    [
+      "tortaamora",
+      "Torta de Amora",
+      "◈ Fatia quentinha de torta de frutas vermelhas servida na ceia."
+    ],
+    [
+      "pudimnatal",
+      "Pudim Dourado",
+      "✦ Calda brilhante de caramelo — aprovado por 100% da mesa!"
+    ],
+    [
+      "farofanatal",
+      "Farofa Especial",
+      "◈ A eterna polêmica da ceia: com uva passa ou sem uva passa?"
+    ],
+    [
+      "uvapassa",
+      "Veredito da Uva Passa",
+      "✦ O oráculo natalino decretou: *Com moderação, mas no arroz nunca!*"
+    ],
+    [
+      "salpicao",
+      "Salpicão da Ceia",
+      "◈ Servido com batata palha crocante por cima!"
+    ],
+    [
+      "chester",
+      "Assado da Ceia",
+      "✦ Dourado no ponto certo, digno de capa de revista."
+    ],
+    [
+      "buchedenoel",
+      "Bûche de Noël (França)",
+      "◈ Clássico rocambole de chocolate francês em formato de tronco nevado!"
+    ],
+    [
+      "vinhosemalcool",
+      "Ponche de Inverno",
+      "✦ Bebida quente de especiarias, maçã e canela servida para todos."
+    ],
+    [
+      "marshmallow",
+      "Assar Marshmallow",
+      "◈ *{user}* dourou um marshmallow na lareira sem queimar!"
+    ],
+    [
+      "castanhassada",
+      "Castanhas Assadas",
+      "✦ Tradicional lanche de rua nas feiras de inverno europeias."
+    ],
+    [
+      "feiradenatal",
+      "Feira de Natal",
+      "✧ Barraquinhas iluminadas com doces, luzes e artesanato na praça."
+    ],
+    [
+      "musicafrio",
+      "Melodia de Inverno",
+      "♪ Acordes lentos de violão e piano combinam perfeitamente com a noite."
+    ],
+    [
+      "filmeinverno",
+      "Sessão Filme de Natal",
+      "◈ Cobertor puxado, pipoca pronta e clássico natalino na tela!"
+    ],
+    [
+      "pijamanatal",
+      "Pijama Combinando",
+      "✦ Todo o grupo vestiu pijama quadriculado de inverno!"
+    ],
+    [
+      "cobertorfrio",
+      "Modo Cobertor",
+      "❄ *{user}* virou um casulo quentinho no sofá."
+    ],
+    [
+      "chuvaestrelas",
+      "Chuva de Estrelas Cadentes",
+      "★ Faça um desejo silencioso enquanto o céu brilha!"
+    ],
+    [
+      "geloazul",
+      "Escultura de Gelo",
+      "❄ *{user}* esculpiu um cisne translúcido brilhante no gelo."
+    ],
+    [
+      "iglu",
+      "Construir Iglu",
+      "◈ Iglu concluído com luzinhas por dentro — base secreta do inverno!"
+    ],
+    [
+      "esqui",
+      "Descer de Esqui",
+      "✧ *{user}* desceu a montanha nevada desviando de todos os pinheiros!"
+    ],
+    [
+      "snowboard",
+      "Manobra de Snowboard",
+      "✦ Giro 360º perfeito no ar sob a neve!"
+    ],
+    [
+      "teleferico",
+      "Passeio de Teleférico",
+      "◈ Vista panorâmica das montanhas brancas lá de cima."
+    ],
+    [
+      "auroraazul",
+      "Aurora Turquesa",
+      "✧ Luzes azul-esverdeadas refletem na neve como a aura do Viperion."
+    ],
+    [
+      "mensagempaz",
+      "Mensagem de Paz",
+      "✦ Que a calma, a saúde e a alegria acompanhem cada pessoa aqui."
+    ],
+    [
+      "retrospectiva",
+      "Retrospectiva do Ano",
+      "◈ Quantas histórias, risadas e conquistas marcaram este ano no grupo!"
+    ],
+    [
+      "metasnovoano",
+      "Metas do Novo Ano",
+      "★ *{user}* anotou 3 grandes objetivos para realizar com foco total!"
+    ],
+    [
+      "fogosvirada",
+      "Fogos da Virada",
+      "✧ O céu inteiro se ilumina celebrando novos começos!"
+    ],
+    [
+      "abracocoletivo",
+      "Abraço Coletivo",
+      "✦ Um abraço apertado reunindo todos os membros presentes agora!"
+    ],
+    [
+      "cartaopapainoel",
+      "Resposta do Polo Norte",
+      "✦ O Polo Norte confirmou: sua cartinha chegou com selo de prioridade!"
+    ],
+    [
+      "nevejanela",
+      "Olhar a Janela",
+      "❄ Cristais de gelo desenham padrões delicados no vidro."
+    ],
+    [
+      "biscoitoestrela",
+      "Biscoito Estrelado",
+      "★ Biscoitos amanteigados em formato de estrela servidos com glacê!"
+    ],
+    [
+      "trilhadenatal",
+      "Trilha de Inverno",
+      "♪ Melodia calma de caixa de música tocando ao fundo."
+    ],
+    [
+      "desejogrupo",
+      "Brinde ao Grupo",
+      "✦ Que o grupo continue cheio de risadas, RPG e música o ano inteiro!"
+    ]
+  ],
+  "rpg": [
+    [
+      "rpgentrada",
+      "Entrada Dramática",
+      "◈ *{user}* surge nas sombras do telhado enquanto a capa balança ao vento."
+    ],
+    [
+      "rpgsaida",
+      "Saída Misteriosa",
+      "✧ *{user}* desaparece entre os becos nevados sem deixar rastros."
+    ],
+    [
+      "rpgolhar",
+      "Olhar Intenso",
+      "◈ *{user}* observa cada detalhe ao redor tentando ler as intenções ocultas."
+    ],
+    [
+      "rpgferimento",
+      "Status de Ferimento",
+      "◈ Marque um ferimento leve ou grave na cena para aumentar a tensão narrativa!"
+    ],
+    [
+      "rpgdescanso",
+      "Pausa no Refúgio",
+      "✦ Os personagens encontram um telhado seguro para recuperar o fôlego."
+    ],
+    [
+      "rpgsegredo",
+      "Pista Secreta de Cena",
+      "◈ Algo brilha caído no chão — parece pertencer a alguém importante da trama!"
+    ],
+    [
+      "rpginimigo",
+      "Aparição de Inimigo",
+      "✦ Passos pesados ecoam na esquina... uma nova ameaça bloqueia a passagem!"
+    ],
+    [
+      "rpgaliado",
+      "Reforço Aliado",
+      "✧ Um aliado inesperado aterrissa ao seu lado pronto para ajudar!"
+    ],
+    [
+      "rpgarmadilha",
+      "Armadilha Ativada!",
+      "◈ *CLIQUE!* O chão cede ou uma rede mágica dispara — role *!d20* para desviar!"
+    ],
+    [
+      "rpgbarreira",
+      "Campo de Proteção",
+      "✦ Uma barreira energética se ergue protegendo os civis da cena!"
+    ],
+    [
+      "rpgesquiva",
+      "Teste de Esquiva",
+      "RANDOM_D20_ESQUIVA"
+    ],
+    [
+      "rpgpercepcao",
+      "Teste de Percepção",
+      "RANDOM_D20_PERCEPCAO"
+    ],
+    [
+      "rpginteligencia",
+      "Teste de Inteligência",
+      "RANDOM_D20_INT"
+    ],
+    [
+      "rpgcarisma",
+      "Teste de Carisma",
+      "RANDOM_D20_CAR"
+    ],
+    [
+      "rpgagilidade",
+      "Teste de Agilidade",
+      "RANDOM_D20_AGI"
+    ],
+    [
+      "rpgforca",
+      "Teste de Força",
+      "RANDOM_D20_FOR"
+    ],
+    [
+      "rpgconstituicao",
+      "Teste de Resistência",
+      "RANDOM_D20_CON"
+    ],
+    [
+      "rpgfurtivo",
+      "Ação Furtiva",
+      "◈ *{user}* se move em silêncio absoluto pelas sombras do corredor."
+    ],
+    [
+      "rpgrastrear",
+      "Rastrear Pegadas",
+      "✦ Você identifica pegadas recentes levando diretamente ao telhado leste."
+    ],
+    [
+      "rpgmapa",
+      "Mapa Rápido de Paris",
+      "◈ Pontos-chave: Torre Eiffel (Centro) · Louvre (Leste) · Liberty (Rio Sena) · Colégio FD (Norte) · Trocadéro (Oeste)."
+    ],
+    [
+      "rpgsom",
+      "Efeito Sonoro de Cena",
+      "♪ *Som ambiente:* Vento uivando nos telhados + sinos distantes de Paris."
+    ],
+    [
+      "rpgmusica",
+      "Trilha Sonora da Cena",
+      "♪ *Trilha ativa:* Acordes tensos de guitarra e cordas anunciando a virada!"
+    ],
+    [
+      "rpgportal",
+      "Fenda Dimensional",
+      "✧ Uma fenda violeta rasga o ar por 10 segundos no meio da cena!"
+    ],
+    [
+      "rpgeclipse",
+      "Eclipse Súbito",
+      "◈ O céu escurece repentinamente — todos os poderes sombrios ganham destaque!"
+    ],
+    [
+      "rpgneblina",
+      "Neblina Densa",
+      "❄ Visibilidade cai para 3 metros — cuidado com emboscadas!"
+    ],
+    [
+      "rpgchuva",
+      "Chuva Torrencial",
+      "◈ A chuva cai pesada sobre os telhados escorregadios de Paris."
+    ],
+    [
+      "rpgtempestade",
+      "Tempestade Elétrica",
+      "✦ Relâmpagos cortam o céu iluminando silhuetas nas torres!"
+    ],
+    [
+      "rpgnoite",
+      "Cair da Noite",
+      "◈ As luzes dos postes se acendem — começa a patrulha noturna."
+    ],
+    [
+      "rpgamanhecer",
+      "Nascer do Sol",
+      "✧ Os primeiros raios dourados surgem atrás da Torre Eiffel."
+    ],
+    [
+      "rpgobjeto",
+      "Gerar Objeto de Cena",
+      "RANDOM_OBJETO_RPG"
+    ],
+    [
+      "rpgmotivacao",
+      "Motivação de Personagem",
+      "RANDOM_MOTIVACAO_RPG"
+    ],
+    [
+      "rpgconflito",
+      "Conflito de Cena",
+      "◈ Dois aliados discordam sobre o plano enquanto o tempo está acabando!"
+    ],
+    [
+      "rpgdialogo",
+      "Gancho de Diálogo",
+      "♪ _'Você realmente achou que eu não perceberia o que está escondendo?'_"
+    ],
+    [
+      "rpgmonologo",
+      "Monólogo Interior",
+      "◈ Momento cinematográfico para revelar os pensamentos profundos do personagem."
+    ],
+    [
+      "rpgjuramento",
+      "Juramento de Equipe",
+      "✦ Os heróis unem as mãos prometendo proteger a cidade a qualquer custo."
+    ],
+    [
+      "rpgtraicao",
+      "Sinal de Traição",
+      "◈ Alguém no grupo sabe mais do que está contando..."
+    ],
+    [
+      "rpgrevelacao",
+      "Grande Revelação",
+      "✧ A máscara quase cai — tensão máxima na cena!"
+    ],
+    [
+      "rpgmemorias",
+      "Fragmento de Memória",
+      "◈ Uma lembrança antiga retorna trazendo a chave para resolver o impasse."
+    ],
+    [
+      "rpgprofecia",
+      "Profecia Antiga",
+      "◈ _'Quando duas notas divergentes se encontrarem sob a neve, o tempo se dobrará.'_"
+    ],
+    [
+      "rpgcartamisteriosa",
+      "Carta Encontrada",
+      "◈ Um envelope sem remetente contém apenas um símbolo rúnico e um horário."
+    ],
+    [
+      "rpgcivil",
+      "Civil em Perigo",
+      "✦ Um cidadão ficou preso na passarela — resgate prioritário!"
+    ],
+    [
+      "rpgmultidao",
+      "Reação da Multidão",
+      "◈ Pessoas apontam para o céu filmando a batalha ao vivo!"
+    ],
+    [
+      "rpgnoticia",
+      "Plantão de TV em Cena",
+      "◈ *Nadja Chamack ao vivo:* 'Não saiam de casa, um novo ataque está acontecendo agora!'"
+    ],
+    [
+      "rpgtelefone",
+      "Ligação Urgente",
+      "♪ *Trim... trim...* O comunicador toca com uma chamada prioritária!"
+    ],
+    [
+      "rpgsinal",
+      "Sinal Luminoso no Céu",
+      "✧ Um feixe luminoso sobe acima do Rio Sena convocando reforços."
+    ],
+    [
+      "rpgestrategia",
+      "Montar Plano",
+      "◈ Pausa tática de 1 minuto para coordenar o ataque em dupla!"
+    ],
+    [
+      "rpgcombinacao",
+      "Ataque Combinado",
+      "✦ Dois personagens sincronizam seus poderes em um golpe único épico!"
+    ],
+    [
+      "rpgultimaChance",
+      "Último Recurso",
+      "✧ Quando tudo parecia perdido, uma ideia improvável muda o destino da luta!"
+    ],
+    [
+      "rpgdesfecho",
+      "Encerramento Cinematográfico",
+      "◈ A poeira baixa, a paz retorna e o sol brilha novamente sobre Paris."
+    ],
+    [
+      "rpgposcredito",
+      "Cena Pós-Créditos",
+      "◈ Nas sombras, alguém observa tudo por uma tela e sorri: _'Isso foi apenas o começo...'_"
+    ],
+    [
+      "rpgd2",
+      "Moeda de RPG (1d2)",
+      "RANDOM_D2"
+    ],
+    [
+      "rpgd3",
+      "Dado 1d3",
+      "RANDOM_D3"
+    ],
+    [
+      "rpg2d6",
+      "Rolar 2d6",
+      "RANDOM_2D6"
+    ],
+    [
+      "rpg3d6",
+      "Rolar 3d6",
+      "RANDOM_3D6"
+    ],
+    [
+      "rpgvantagem",
+      "Rolar d20 com Vantagem",
+      "RANDOM_ADV"
+    ],
+    [
+      "rpgsinalvermelho",
+      "Alerta Crítico",
+      "◈ Sirenes ecoam ao longe — o perigo chegou à praça central!"
+    ],
+    [
+      "rpgsinalverde",
+      "Área Segura",
+      "✦ Perímetro liberado! Todos os civis estão a salvo."
+    ],
+    [
+      "rpginvestigar",
+      "Examinar Cenário",
+      "◈ Você nota marcas recentes na parede e um objeto brilhando no canto."
+    ],
+    [
+      "rpgnegociar",
+      "Negociar na Cena",
+      "♪ Hora do diálogo tenso — role *!testepersuasao* para convencer o alvo!"
+    ],
+    [
+      "rpgesconder",
+      "Esconder-se",
+      "◈ *{user}* se agacha atrás da mureta segurando a respiração..."
+    ]
+  ],
+  "enigmas": [
+    [
+      "vigenere",
+      "Cifra Vigenère (Chave VIPER)",
+      "VIGENERE_ENC"
+    ],
+    [
+      "devigenere",
+      "Decifrar Vigenère (Chave VIPER)",
+      "VIGENERE_DEC"
+    ],
+    [
+      "cifrapolinomio",
+      "Grade Políbio",
+      "POLIBIO_ENC"
+    ],
+    [
+      "cifrateclado",
+      "Cifra Deslocada QWERTY",
+      "QWERTY_ENC"
+    ],
+    [
+      "contarvogais",
+      "Analisar Vogais & Consoantes",
+      "COUNT_VOWELS"
+    ],
+    [
+      "anagramista",
+      "Embaralhar Palavra Secreta",
+      "SHUFFLE_WORD"
+    ],
+    [
+      "hashsimples",
+      "Gerar Assinatura Hex",
+      "HASH_SIMPLE"
+    ],
+    [
+      "criptoemoji",
+      "Cifra de Símbolos",
+      "SYM_CIPHER"
+    ],
+    [
+      "decriptoemoji",
+      "Decifrar Símbolos",
+      "SYM_DECIPHER"
+    ],
+    [
+      "enigmabanco",
+      "Enigma do Cofre",
+      "◈ Tenho 4 dígitos, o primeiro é o dobro do último e a soma é 14. Consegue montar um código assim?"
+    ],
+    [
+      "enigmasombra",
+      "Enigma das Sombras",
+      "◈ Só existo quando há luz, mas se a luz vier direto sobre mim, eu diminuo até sumir. Quem sou? *(A sombra!)*"
+    ],
+    [
+      "enigmaespelho",
+      "Enigma do Espelho",
+      "◈ Mostro tudo ao contrário e nunca minto sobre quem olha para mim. *(O espelho!)*"
+    ],
+    [
+      "enigmacoracao",
+      "Enigma Musical",
+      "◈ Tenho teclas mas não abro portas, tenho notas mas não pago contas. *(O piano!)*"
+    ],
+    [
+      "enigmafogo",
+      "Enigma Elemental",
+      "◈ Se me alimenta eu cresço; se me dá água eu morro. *(O fogo!)*"
+    ],
+    [
+      "enigmaestrela",
+      "Enigma Celeste",
+      "◈ Desapareço de dia sem sair do lugar e volto toda noite em silêncio. *(As estrelas!)*"
+    ],
+    [
+      "pistaarquivada",
+      "Arquivo #12",
+      "◈ *Registro:* 'A chave César usada pelos agentes noturnos costuma ser +7 ou +13.'"
+    ],
+    [
+      "pistarunica",
+      "Pedra Rúnica",
+      "◈ *Inscrição:* ᛋᛖᚷᚢᚾᛞᚨ ᚲᚺᚨᚾᚲᛖ — traduza usando *!derunas*!"
+    ],
+    [
+      "pistamorse",
+      "Transmissão Interceptada",
+      "◈ *Sinal:* `...- .. .--. . .-.` — decifre com *!demorse*!"
+    ],
+    [
+      "pistabase64",
+      "Pacote Interceptado",
+      "◈ *Código:* `VGVtcG8gUmVzc29uYWRv` — abra com *!debase64*!"
+    ],
+    [
+      "pistabinaria",
+      "Sinal Binário",
+      "◈ *Bits:* `01001100 01010101 01001011 01000001` — descubra o nome!"
+    ],
+    [
+      "pistacesar",
+      "Bilhete Cifrado (+7)",
+      "◈ *Texto:* `Cluoh hv jhpz` — teste *!decesar 7 Cluoh hv jhpz*!"
+    ],
+    [
+      "pistaatbash",
+      "Espelho Alfabético",
+      "◈ *Código:* `hvtilwl` — aplique *!atbash hvtilwl*!"
+    ],
+    [
+      "pistahash",
+      "Coordenada Oculta",
+      "◈ *Localização:* `48.8584° N, 2.2945° E` — sabe onde fica? *(Torre Eiffel!)*"
+    ],
+    [
+      "testelogica1",
+      "Desafio Lógico #1",
+      "◈ Três caixas: Ouro, Prata e Vazia. Todas têm etiquetas erradas. Você só pode abrir uma caixa. Como descobrir todas?"
+    ],
+    [
+      "testelogica2",
+      "Desafio Lógico #2",
+      "◈ Um relógio atrasa 5 minutos a cada hora. Se foi acertado ao meio-dia, que horas marca às 18h reais? *(17:30!)*"
+    ],
+    [
+      "testelogica3",
+      "Desafio Lógico #3",
+      "◈ Qual é o próximo número da sequência: 2, 6, 12, 20, 30, ...? *(42!)*"
+    ],
+    [
+      "testelogica4",
+      "Desafio Lógico #4",
+      "◈ Se 5 máquinas fazem 5 peças em 5 minutos, quanto tempo 100 máquinas levam para fazer 100 peças? *(5 minutos!)*"
+    ],
+    [
+      "testelogica5",
+      "Desafio Lógico #5",
+      "◈ O pai de Maria tem 5 filhas: Lalá, Lelé, Lili, Loló e...? *(Maria!)*"
+    ],
+    [
+      "salaescura",
+      "Explorar Sala Escura",
+      "◈ Você acende uma lanterna e encontra três portas numeradas: I, II e III."
+    ],
+    [
+      "chaveprata",
+      "Inspecionar Chave Prata",
+      "◈ Há um entalhe em forma de serpente e infinito gravado no metal."
+    ],
+    [
+      "diarioperdido",
+      "Folha de Diário",
+      "◈ _'Dia 24: Escondi a segunda pista atrás do retrato na biblioteca...'_"
+    ],
+    [
+      "impressaodigital",
+      "Coletar Digitais",
+      "◈ Digitais analisadas! Pertencem a alguém que tocou uma guitarra recentemente."
+    ],
+    [
+      "microscopio",
+      "Analisar Fibra",
+      "◈ Fibra azul-petróleo identificada sob a lente!"
+    ],
+    [
+      "luzultravioleta",
+      "Ligar Luz UV",
+      "✧ Tinta invisível brilha revelando a frase: *'Olhe para trás.'*"
+    ],
+    [
+      "gravadorvoz",
+      "Ouvir Gravação",
+      "♪ Ruído estático... seguido por passos rápidos e um relógio batendo 12 vezes."
+    ],
+    [
+      "radaroculto",
+      "Varredura de Sinal",
+      "◈ Frequência misteriosa detectada na faixa 104.7 MHz."
+    ],
+    [
+      "quadropistas",
+      "Quadro de Conexões",
+      "◈ Linhas vermelhas conectam: *O Barco → A Partitura → A Chave → A Meia-Noite*."
+    ],
+    [
+      "suspeitolista",
+      "Lista de Suspeitos",
+      "◈ 1. O Músico Silencioso · 2. A Colecionadora · 3. O Relojoeiro · 4. O Mensageiro."
+    ],
+    [
+      "alibichecar",
+      "Checar Álibis",
+      "◈ Apenas dois suspeitos tinham testemunhas às 22h — os outros estão sob suspeita!"
+    ],
+    [
+      "teoria",
+      "Registrar Teoria",
+      "✦ Teoria de *{user}* anotada no caderno de investigação!"
+    ],
+    [
+      "revelarsegredo",
+      "Abrir Envelope Lacrado",
+      "◈ Dentro havia apenas uma carta em branco... use *!luzultravioleta*!"
+    ],
+    [
+      "codigomorseguia",
+      "Guia Morse Rápido",
+      "◈ A `.-` · E `.` · I `..` · O `---` · S `...` · T `-` · SOS `... --- ...`"
+    ],
+    [
+      "guiarunas",
+      "Guia de Runas",
+      "◈ A=ᚨ · E=ᛖ · I=ᛁ · O=ᛟ · U=ᚢ · R=ᚱ · S=ᛋ · T=ᛏ · L=ᛚ"
+    ],
+    [
+      "guiacesar",
+      "Guia Cifra de César",
+      "◈ Cada letra anda N posições no alfabeto. Use *!cesar N texto*, *!decesar N texto* ou *!forcabrutacesar texto*!"
+    ],
+    [
+      "guiaatbash",
+      "Guia Atbash",
+      "◈ Inverte o alfabeto: A↔Z, B↔Y, C↔X. Aplicar duas vezes devolve o texto original!"
+    ],
+    [
+      "guiabase64",
+      "Guia Base64",
+      "◈ Codificação muito usada na internet (geralmente termina com `=` ou `==`). Use *!debase64*!"
+    ],
+    [
+      "guiaa1z26",
+      "Guia A1Z26",
+      "◈ Transforma letras na posição do alfabeto: A=1, B=2 ... Z=26. Use *!a1z26* ou *!dea1z26*!"
+    ],
+    [
+      "senhacofrerapida",
+      "Gerar Senha Numérica",
+      "RANDOM_PIN6"
+    ],
+    [
+      "desafioninja",
+      "Teste de Observação",
+      "◈ Conte rápido: quantas letras *'E'* existem na frase _'Estrelas nevam eternamente em Paris'_?"
+    ],
+    [
+      "medalhamestre",
+      "Título de Investigador",
+      "♛ Decifre enigmas com *!enigma* e casos com *!caso* para subir no *!rankenigmas*!"
+    ],
+    [
+      "codigocronos",
+      "Selo Cronos",
+      "◈ `∞-2026-VPR` — Código temporal autenticado!"
+    ],
+    [
+      "escanearcodigo",
+      "Scanner de Cifra",
+      "◈ Dica automática: Termina com `=` → Base64 │ Só `.` e `-` → Morse │ Só `0` e `1` → Binário │ Letras estranhas → César/Atbash!"
+    ],
+    [
+      "cifrainversa",
+      "Palavras Invertidas",
+      "REVERSE_WORDS"
+    ],
+    [
+      "codigocores",
+      "Sequência de Cores",
+      "◈ Decore a sequência: *Azul → Prata → Vinho → Dourado → Turquesa*!"
+    ],
+    [
+      "missaoagente",
+      "Missão Confidencial",
+      "✦ Agente *{user}*, sua missão é decifrar um código em *!enigmarunas* sem pedir dica!"
+    ],
+    [
+      "cifraplaca",
+      "Cifra de Placa",
+      "◈ Exemplo clássico de puzzle: junte as iniciais de cada palavra de uma frase suspeita (Acróstico)!"
+    ],
+    [
+      "acrostico",
+      "Extrair Acróstico",
+      "ACROSTIC"
+    ],
+    [
+      "contarvogaltexto",
+      "Frequência de Letras",
+      "FREQ_LETTERS"
+    ],
+    [
+      "pistaoculta",
+      "Pista Oculta #99",
+      "◈ _'Nem todo silêncio é vazio — às vezes é o espaço entre duas notas.'_"
+    ],
+    [
+      "codigomestre",
+      "Selo de Decifrador",
+      "♛ Selo oficial emitido para *{user}* na Central de Enigmas!"
+    ]
+  ],
+  "cidadedorme": [
+    [
+      "papeljuiz",
+      "Papel · Juiz",
+      "◈ *Alinhamento:* Cidade\n✦ Pode anular um empate no tribunal decidindo o desempate final!"
+    ],
+    [
+      "papelcorvo",
+      "Papel · Corvo",
+      "◈ *Alinhamento:* Cidade\n✦ Deixa uma marca secreta em um suspeito; esse jogador já começa o tribunal com +1 voto!"
+    ],
+    [
+      "papelladrao",
+      "Papel · Ladrão",
+      "◈ *Alinhamento:* Caos\n✦ Na primeira noite, pode trocar seu papel com o de outro jogador!"
+    ],
+    [
+      "papelmedium",
+      "Papel · Médium",
+      "◈ *Alinhamento:* Cidade\n✦ Pode fazer uma única pergunta de Sim/Não a um jogador já eliminado."
+    ],
+    [
+      "papelvidente",
+      "Papel · Vidente",
+      "◈ *Alinhamento:* Cidade\n✦ Descobre exatamente o papel verdadeiro de um jogador a cada 2 noites."
+    ],
+    [
+      "papelguardacostas",
+      "Papel · Guarda-Costas",
+      "◈ *Alinhamento:* Cidade\n✦ Protege um alvo sacrificando-se caso o Assassino ataque naquela noite."
+    ],
+    [
+      "papelstalker",
+      "Papel · Observador",
+      "◈ *Alinhamento:* Sombras\n✦ Descobre quem saiu de casa durante a noite."
+    ],
+    [
+      "papelilusionista",
+      "Papel · Ilusionista",
+      "◈ *Alinhamento:* Sombras\n✦ Faz um inocente parecer suspeito na investigação do Detetive naquela rodada!"
+    ],
+    [
+      "papelcriptografo",
+      "Papel · Criptógrafo",
+      "◈ *Alinhamento:* Cidade\n✦ Envia uma pista cifrada anônima para toda a cidade ao amanhecer."
+    ],
+    [
+      "papelsobrevivente",
+      "Papel · Sobrevivente",
+      "◈ *Alinhamento:* Neutro\n✦ Vence junto com qualquer lado desde que chegue vivo ao fim da partida!"
+    ],
+    [
+      "papelpalhaco",
+      "Papel · Trapaceiro",
+      "◈ *Alinhamento:* Caos\n✦ Uma vez por partida, inverte a ordem de quem vota primeiro!"
+    ],
+    [
+      "papelcaçadornoturno",
+      "Papel · Sentinela",
+      "◈ *Alinhamento:* Cidade\n✦ Fica alerta e impede sabotagens na praça central durante uma noite."
+    ],
+    [
+      "papelmedicoplanta",
+      "Papel · Curandeiro",
+      "◈ *Alinhamento:* Cidade\n✦ Pode curar um jogador envenenado pela Bruxa antes do amanhecer."
+    ],
+    [
+      "papelmarionete",
+      "Papel · Manipulador",
+      "◈ *Alinhamento:* Sombras\n✦ Obriga um jogador escolhido a votar no mesmo alvo dele no dia seguinte."
+    ],
+    [
+      "papelfantasma",
+      "Papel · Eco da Cidade",
+      "◈ *Alinhamento:* Cidade\n✦ Mesmo eliminado, deixa uma palavra-pista misteriosa no chat!"
+    ],
+    [
+      "cdsortearpapel",
+      "Sortear Papel Avulso",
+      "RANDOM_PAPEL_CD"
+    ],
+    [
+      "cdsortearmapa",
+      "Cenário da Partida",
+      "◈ Cenário sorteado: *Vila Nevada*, *Mansão Isolada*, *Expresso de Inverno* ou *Paris à Meia-Noite*!"
+    ],
+    [
+      "cdtempestade",
+      "Clima · Tempestade",
+      "◈ Trovões abafam os passos da noite — ninguém ouviu nada!"
+    ],
+    [
+      "cdneblina",
+      "Clima · Neblina",
+      "❄ Neblina fechada reduz a visibilidade na praça do tribunal."
+    ],
+    [
+      "cdluacheia",
+      "Clima · Lua Cheia",
+      "✧ Sob a lua cheia, o Detetive ganha +1 pista extra do narrador!"
+    ],
+    [
+      "cdblecaute",
+      "Evento · Blecaute",
+      "◈ As luzes se apagam por 30 segundos! Quem estava perto do interruptor?"
+    ],
+    [
+      "cdtoquerecolher",
+      "Toque de Recolher",
+      "◈ Todos devem voltar para suas casas — a noite começará em 10 segundos!"
+    ],
+    [
+      "cdperguntatribunal",
+      "Pergunta do Tribunal",
+      "◈ _'Onde você estava quando o sino tocou às 02:00 da manhã?'_"
+    ],
+    [
+      "cdcontradicao",
+      "Pegar Contradição!",
+      "✦ *{user}* notou uma falha enorme no álibi do suspeito!"
+    ],
+    [
+      "cdtestemunha",
+      "Chamar Testemunha",
+      "◈ Uma testemunha afirma ter visto alguém usando capa escura perto da ponte."
+    ],
+    [
+      "cdcartaoculta",
+      "Carta na Mesa",
+      "◈ Um papel dobrado foi deixado no centro do tribunal."
+    ],
+    [
+      "cdvotosecreto",
+      "Modo Voto Secreto",
+      "◈ Dica: Para voto secreto, enviem o voto no privado do narrador antes do *!cdresultado*!"
+    ],
+    [
+      "cdempate",
+      "Desempate do Tribunal",
+      "◈ Em caso de empate, os dois mais votados têm 30 segundos para defesa final!"
+    ],
+    [
+      "cddefesafinal",
+      "Defesa Final",
+      "♪ *30 segundos no relógio!* Convença a cidade de que você é inocente!"
+    ],
+    [
+      "cdultimaspalavras",
+      "Últimas Palavras",
+      "◈ O eliminado tem direito a uma frase final antes de revelar seu papel."
+    ],
+    [
+      "cdvotoextra",
+      "Voto do Prefeito",
+      "♛ Lembrete: O voto do Prefeito conta em dobro nesta rodada!"
+    ],
+    [
+      "cdnoitesilenciosa",
+      "Noite Sem Baixas",
+      "✦ Amanheceu e *NINGUÉM* foi eliminado! O Anjo salvou alguém ou a Bruxa agiu!"
+    ],
+    [
+      "cddicaassassino",
+      "Dica para Assassino",
+      "◈ Não fique calado demais nem acuse cedo demais — misture-se naturalmente ao debate."
+    ],
+    [
+      "cddicadetetive",
+      "Dica para Detetive",
+      "◈ Não revele seu papel no Dia 1 sem ter certeza de pelo menos um culpado!"
+    ],
+    [
+      "cddicaanjo",
+      "Dica para Anjo",
+      "◈ Observe quem está liderando bem a cidade — geralmente é o alvo favorito das Sombras."
+    ],
+    [
+      "cddicabobo",
+      "Dica para Bobo da Corte",
+      "◈ Dê pequenas contradições sutis para parecer suspeito sem entregar que é o Bobo!"
+    ],
+    [
+      "cdpresetrapido",
+      "Preset · 5 Jogadores",
+      "◈ Ideal para 5 pessoas: 1 Assassino, 1 Detetive, 1 Anjo, 2 Cidadãos."
+    ],
+    [
+      "cdpresetmedio",
+      "Preset · 8 Jogadores",
+      "◈ Ideal para 8 pessoas: 2 Assassinos, 1 Detetive, 1 Anjo, 1 Bruxa, 1 Bobo, 2 Cidadãos."
+    ],
+    [
+      "cdpresetgrande",
+      "Preset · 12 Jogadores",
+      "◈ Ideal para 12 pessoas: 2 Assassinos, 1 Espião, 1 Detetive, 1 Anjo, 1 Bruxa, 1 Prefeito, 1 Caçador, 1 Bobo, 3 Cidadãos."
+    ],
+    [
+      "cdmodonatal",
+      "Edição Cidade Nevada",
+      "❄ Todos os papéis acontecem em uma vila isolada na véspera de Natal!"
+    ],
+    [
+      "cdmodoparis",
+      "Edição Paris Secreta",
+      "◈ Heróis vs Akumas disfarçados entre os estudantes do colégio!"
+    ],
+    [
+      "cdmodotrem",
+      "Edição Expresso da Meia-Noite",
+      "◈ Um mistério fechado dentro de um trem atravessando a neve!"
+    ],
+    [
+      "cdmodoescola",
+      "Edição Escola Noturna",
+      "◈ As portas da escola trancaram às 23h — descubram o infiltrado antes do amanhecer!"
+    ],
+    [
+      "cdgrito",
+      "Grito na Noite",
+      "◈ Um grito ecoou no corredor norte... todos correram para ver o que aconteceu!"
+    ],
+    [
+      "cdpegadas",
+      "Rastro na Neve",
+      "❄ Pegadas frescas vão da praça até a torre do relógio."
+    ],
+    [
+      "cdsino",
+      "Sino da Prefeitura",
+      "♪ *BONG! BONG!* Convocação imediata para o tribunal!"
+    ],
+    [
+      "cdsuspense",
+      "Tensão no Ar",
+      "◈ Todos se entreolham em silêncio... ninguém confia em ninguém."
+    ],
+    [
+      "cdparanoia",
+      "Nível de Desconfiança",
+      "◈ Paranoia na cidade atingiu *98%*!"
+    ],
+    [
+      "cdaliancasecreta",
+      "Aliança na Cidade",
+      "✦ *{user}* propôs uma aliança temporária de investigação!"
+    ],
+    [
+      "cdtrairalianca",
+      "Quebra de Confiança",
+      "◈ Opa... parece que aquela aliança não era tão segura assim!"
+    ],
+    [
+      "cdelogionarrador",
+      "Aplauso ao Narrador",
+      "✦ Palmas para o narrador conduzindo a história com maestria!"
+    ],
+    [
+      "cdresetvotos",
+      "Zerar Urna",
+      "◈ Votos limpos! A votação pode recomeçar do zero com *!cdvotar*."
+    ],
+    [
+      "cdcontagem3",
+      "Contagem Regressiva",
+      "◈ *3... 2... 1...* Votação encerrada!"
+    ],
+    [
+      "cdvencedorassassino",
+      "Vitória das Sombras",
+      "◈ As sombras dominaram a cidade nesta noite... revanche com *!cdcriar*!"
+    ],
+    [
+      "cdvencedorcidade",
+      "Vitória da Cidade",
+      "♛ A justiça prevaleceu e todos os infiltrados foram descobertos!"
+    ]
+  ],
+  "musica": [
+    [
+      "metronomo",
+      "Metrônomo Musical",
+      "♪ *Tic · Tac · Tic · Tac* — Tempo ajustado em 110 BPM!"
+    ],
+    [
+      "escala",
+      "Escala Musical do Dia",
+      "◈ Escala sorteada: *Lá Menor Pentatônica (A - C - D - E - G)* — perfeita para solos de guitarra!"
+    ],
+    [
+      "progressao",
+      "Progressão de Acordes",
+      "♪ Experimente tocar: *Am → F → C → G* (clássico emocional infalível!)."
+    ],
+    [
+      "afinacao",
+      "Afinação Padrão Violão",
+      "◈ Da mais grave para a mais aguda: *E · A · D · G · B · e* (Mi, Lá, Ré, Sol, Si, Mizinha)."
+    ],
+    [
+      "dropd",
+      "Afinação Drop D",
+      "◈ Abaixe a 6ª corda para *D (Ré)* — som pesado e encorpado de rock!"
+    ],
+    [
+      "capotraste",
+      "Dica de Capotraste",
+      "♪ Coloque o capo na 2ª ou 4ª casa para mudar o tom sem trocar os desenhos dos acordes!"
+    ],
+    [
+      "dedilhado",
+      "Padrão de Dedilhado",
+      "♪ Polegar no baixo → Indicador → Médio → Anelar → Médio → Indicador (*P-I-M-A-M-I*)."
+    ],
+    [
+      "riffrock",
+      "Riff de Rock",
+      "🎸 *DUM-DUM-TÁ!* *{user}* mandou um riff distorcido que estremeceu o estúdio!"
+    ],
+    [
+      "riffluka",
+      "Melodia do Barco Liberty",
+      "♪ Notas limpas com reverb suave ecoam sobre as águas calmas do Rio Sena..."
+    ],
+    [
+      "soloacustico",
+      "Solo Acústico",
+      "✧ Apenas um violão e a luz suave das estrelas — arrepio garantido."
+    ],
+    [
+      "solobateria",
+      "Solo de Bateria",
+      "♪ *TUM-TÁ-TUM-TUM-TÁ!* Virada explosiva levantando toda a plateia!"
+    ],
+    [
+      "solopiano",
+      "Solo de Piano",
+      "✦ Arpejos suaves em Ré Menor preenchem o salão inteiro."
+    ],
+    [
+      "solobaixo",
+      "Groove de Contrabaixo",
+      "♪ Linha de baixo marcante segurando toda a cozinha da banda!"
+    ],
+    [
+      "soloviolino",
+      "Solo de Violino",
+      "✧ Arco deslizando com emoção pura em notas agudas cristalinas."
+    ],
+    [
+      "pedaleiradist",
+      "Ativar Distorção",
+      "⚡ Pedal overdrive ligado no talo!"
+    ],
+    [
+      "pedaleirareverb",
+      "Ativar Reverb Espacial",
+      "✧ Eco etéreo e sonhador ativado na guitarra!"
+    ],
+    [
+      "pedaleiradelay",
+      "Ativar Delay",
+      "♪ Notas se repetindo suavemente no tempo... tempo... tempo..."
+    ],
+    [
+      "pedaleirachorus",
+      "Ativar Chorus",
+      "✦ Som encorpado estilo anos 80/90 pronto pro refrão!"
+    ],
+    [
+      "microfoneouro",
+      "Microfone Estúdio",
+      "♪ Voz cristalina captada sem nenhum ruído de fundo!"
+    ],
+    [
+      "fonesestudio",
+      "Fones de Retorno",
+      "◈ Mixagem perfeita nos fones — hora de gravar o take definitivo!"
+    ],
+    [
+      "mesaSom",
+      "Mesa de Som",
+      "◈ Graves +2 · Médios 0 · Agudos +3 — equalização equilibrada!"
+    ],
+    [
+      "mixagem",
+      "Mixar Faixa",
+      "✦ Todos os instrumentos encaixados com clareza profissional."
+    ],
+    [
+      "masterizacao",
+      "Masterizar Álbum",
+      "♛ Volume, brilho e impacto prontos para as plataformas de streaming!"
+    ],
+    [
+      "capaalbum",
+      "Arte da Capa",
+      "◈ Capa minimalista em azul-noturno com uma guitarra e flocos prateados."
+    ],
+    [
+      "setlist",
+      "Montar Setlist do Show",
+      "♪ 1. Abertura Instrumental · 2. Second Chance · 3. Noite em Paris · 4. Solo Épico · 5. Bis Acústico!"
+    ],
+    [
+      "palco",
+      "Luzes do Palco",
+      "✧ Refletores azuis e névoa gelada tomam conta da arena!"
+    ],
+    [
+      "bis",
+      "Pedido de BIS!",
+      "♪ A plateia inteira grita: *MAIS UM! MAIS UM!*"
+    ],
+    [
+      "encerrarshow",
+      "Agradecimento no Palco",
+      "✦ *{user}* agradeceu aos fãs sob chuva de luzes de celular!"
+    ],
+    [
+      "batalhadj",
+      "Batalha de DJs",
+      "♪ Drops sincronizados agitando a pista do começo ao fim!"
+    ],
+    [
+      "beatbox",
+      "Sessão Beatbox",
+      "♪ *Bum-ts-Ká-ts-Bum-bum-Ká!* Ritmo perfeito feito na hora!"
+    ],
+    [
+      "coralvoz",
+      "Harmonia Vocal",
+      "✦ Terças e quintas encaixadas em um refrão arrepiante!"
+    ],
+    [
+      "rimaaleatoria",
+      "Banco de Rimas",
+      "♪ Rimas com *Noite*: açoite · foice · biscoito │ Rimas com *Estrela*: janela · aquarela · melodia bela!"
+    ],
+    [
+      "versorap",
+      "Verso de Rap",
+      "♪ _'No ritmo do inverno, cada nota tem valor / A melodia guia o tempo sem medo e sem rancor.'_"
+    ],
+    [
+      "refrao",
+      "Gerar Ideia de Refrão",
+      "♪ _'Se o relógio parar, eu toco mais uma vez / Pra encontrar a harmonia que o silêncio desfez!'_"
+    ],
+    [
+      "generomusical",
+      "Sortear Gênero",
+      "RANDOM_GENERO_MUS"
+    ],
+    [
+      "bpmaleatorio",
+      "Sortear BPM",
+      "RANDOM_BPM"
+    ],
+    [
+      "tommusical",
+      "Sortear Tom Musical",
+      "RANDOM_TOM"
+    ],
+    [
+      "curiosidademusica",
+      "Curiosidade Musical",
+      "◈ Ouvir sua música favorita libera dopamina no cérebro e melhora o foco e o humor em minutos!"
+    ],
+    [
+      "historiarock",
+      "História do Rock",
+      "◈ O rock nasceu nos anos 1950 misturando blues, R&B e country, evoluindo em dezenas de vertentes até hoje."
+    ],
+    [
+      "historiajazz",
+      "História do Jazz",
+      "◈ Surgido em Nova Orleans no início do século XX, o jazz revolucionou a música com improvisação livre."
+    ],
+    [
+      "violaoaco",
+      "Violão de Aço",
+      "♪ Timbre brilhante e forte, ideal para pop, rock acústico e folk."
+    ],
+    [
+      "violaonylon",
+      "Violão de Nylon",
+      "♪ Timbre macio e aveludado, clássico na MPB, bossa nova e música erudita."
+    ],
+    [
+      "guitarrastrato",
+      "Guitarra Stratocaster",
+      "🎸 Timbre cristalino versátil — ótima para solos limpos ou rock clássico!"
+    ],
+    [
+      "guitarralespaul",
+      "Guitarra Les Paul",
+      "🎸 Sustain longo e som encorpado cheio de peso!"
+    ],
+    [
+      "guitarrav",
+      "Guitarra Flying V",
+      "🎸 Visual agressivo de palco digno de festival internacional!"
+    ],
+    [
+      "bandanome",
+      "Ideia de Nome de Banda",
+      "RANDOM_BANDA_NOME"
+    ],
+    [
+      "festivalverao",
+      "Festival de Verão",
+      "✧ Palco principal lotado ao pôr do sol!"
+    ],
+    [
+      "festivalinverno",
+      "Festival de Inverno",
+      "❄ Show especial sob flocos de neve com acústica impecável!"
+    ],
+    [
+      "premiomusica",
+      "Grammy do Grupo",
+      "♛ *{user}* foi indicado(a) a *Melhor Performance Musical do Ano*!"
+    ],
+    [
+      "top1paradas",
+      "Top 1 Global!",
+      "★ Sua última música alcançou o 1º lugar nas paradas mundiais!"
+    ],
+    [
+      "fãclube",
+      "Fã-Clube Oficial",
+      "✦ Fãs criaram bandeiras e pulseiras luminosas para a turnê!"
+    ],
+    [
+      "merchbanda",
+      "Camiseta da Banda",
+      "◈ Coleção limitada de camisetas e palhetas autografadas lançada!"
+    ],
+    [
+      "vinil",
+      "Edição em Vinil",
+      "◈ Disco de vinil azul translúcido lançado para colecionadores!"
+    ],
+    [
+      "estudiocaseiro",
+      "Home Studio",
+      "♪ Interface ligada, microfone posicionado e criatividade a mil!"
+    ],
+    [
+      "silenciomusical",
+      "Pausa Acústica",
+      "◈ Na música, as pausas são tão importantes quanto as notas."
+    ],
+    [
+      "violoncelo",
+      "Solo de Violoncelo",
+      "♪ Notas graves e profundas vibram emocionando toda a sala."
+    ],
+    [
+      "pianoacustico",
+      "Piano de Inverno",
+      "✧ Acordes suaves com pedal de sustain preenchem o silêncio."
+    ],
+    [
+      "guitarraazul",
+      "Guitarra Turquesa",
+      "🎸 Cordas novas afinadas — timbre limpo pronto pro solo!"
+    ],
+    [
+      "plateia",
+      "Reação da Plateia",
+      "★ O público inteiro levantou as luzes acompanhando o ritmo!"
+    ],
+    [
+      "gravarclipe",
+      "Gravar Clipe na Neve",
+      "◈ Câmeras rodando sob flocos prateados — cena digna de cinema!"
+    ]
+  ],
+  "jogos": [
+    [
+      "dado",
+      "Dado Rápido (1–6)",
+      "RANDOM_D6"
+    ],
+    [
+      "dado20",
+      "Dado 1–20",
+      "RANDOM_D20_JOGO"
+    ],
+    [
+      "sortearnumero",
+      "Número Aleatório (1–100)",
+      "RANDOM_100"
+    ],
+    [
+      "parouimpar",
+      "Par ou Ímpar",
+      "PAR_IMPAR"
+    ],
+    [
+      "jogodavelha",
+      "Tabuleiro Jogo da Velha",
+      "◈ `1 │ 2 │ 3`\n`──┼───┼──`\n`4 │ 5 │ 6`\n`──┼───┼──`\n`7 │ 8 │ 9`\n› Desafiem-se marcando X e O no chat!"
+    ],
+    [
+      "batalhanaval",
+      "Tiro Batalha Naval",
+      "RANDOM_NAVAL"
+    ],
+    [
+      "campominado",
+      "Campo Minado Mini",
+      "RANDOM_MINA"
+    ],
+    [
+      "blackjack",
+      "Jogar 21 (Blackjack)",
+      "RANDOM_21"
+    ],
+    [
+      "cartaaleatoria",
+      "Puxar Carta de Baralho",
+      "RANDOM_CARTA"
+    ],
+    [
+      "truco",
+      "Chamar TRUCO!",
+      "✦ *TRUUUCO!* Quem tem Zap na mão aí?!"
+    ],
+    [
+      "domino",
+      "Peça de Dominó",
+      "RANDOM_DOMINO"
+    ],
+    [
+      "xadrezdica",
+      "Dica de Xadrez",
+      "◈ Controle o centro do tabuleiro, desenvolva cavalos e bispos cedo e faça o roque para proteger o Rei!"
+    ],
+    [
+      "damas",
+      "Desafio de Damas",
+      "◈ Hora de coroar uma dama no tabuleiro!"
+    ],
+    [
+      "stoprodada",
+      "Rodada de Stop!",
+      "RANDOM_STOP"
+    ],
+    [
+      "quemsoeu",
+      "Jogo Quem Sou Eu?",
+      "◈ Pense em um personagem famoso e deixe o grupo fazer perguntas de Sim/Não!"
+    ],
+    [
+      "palavraproibida",
+      "Palavra Proibida",
+      "◈ Nova rodada: quem escrever *'sim'* ou *'não'* nos próximos 2 minutos perde!"
+    ],
+    [
+      "euNunca",
+      "Eu Nunca (Leve)",
+      "RANDOM_EUNUNCA"
+    ],
+    [
+      "vocepreferiria",
+      "Você Preferiria?",
+      "RANDOM_PREFERIRIA"
+    ],
+    [
+      "oqueefaz",
+      "O Que Você Faria?",
+      "RANDOM_OQUEFARIA"
+    ],
+    [
+      "completarfrase",
+      "Complete a Frase",
+      "◈ Complete: _'Se eu ganhasse 1 milhão de Golds hoje, a primeira coisa que eu faria seria...'_"
+    ],
+    [
+      "historia3palavras",
+      "História de 3 Palavras",
+      "◈ Cada pessoa manda exatamente 3 palavras continuando a história anterior!"
+    ],
+    [
+      "cacaEmoji",
+      "Encontre o Diferente",
+      "RANDOM_CACA_EMOJI"
+    ],
+    [
+      "reacao",
+      "Teste de Reflexo",
+      "⚡ *AGORA!* O primeiro a responder *'EU'* no chat ganha esta rodada!"
+    ],
+    [
+      "soletrando",
+      "Desafio Soletrando",
+      "◈ Tente escrever sem errar: *Inconstitucionalissimamente* ou *Otorrinolaringologista*!"
+    ],
+    [
+      "contarRapido",
+      "Desafio de Soma",
+      "RANDOM_CONTA"
+    ],
+    [
+      "multiplicar",
+      "Desafio de Multiplicação",
+      "RANDOM_MULT"
+    ],
+    [
+      "sequencianumerica",
+      "Complete a Sequência",
+      "RANDOM_SEQ"
+    ],
+    [
+      "capitalquiz",
+      "Quiz de Capitais",
+      "RANDOM_CAP_QUIZ"
+    ],
+    [
+      "bandeiraquiz",
+      "Qual País É?",
+      "◈ 🇫🇷 França · 🇯🇵 Japão · 🇧🇷 Brasil · 🇨🇭 Suíça · 🇮🇹 Itália — cite uma curiosidade de um deles!"
+    ],
+    [
+      "esportequiz",
+      "Quiz de Esportes",
+      "◈ Quantos jogadores cada time tem em campo em uma partida oficial de futebol? *(11!)*"
+    ],
+    [
+      "cinemaquiz",
+      "Quiz de Cinema",
+      "◈ Qual filme de animação trouxe o famoso lema *'Ao infinito e além'*? *(Toy Story!)*"
+    ],
+    [
+      "musicaquiz",
+      "Complete a Letra",
+      "◈ Cante no chat o refrão da música que não sai da sua cabeça hoje!"
+    ],
+    [
+      "corridacarros",
+      "Corrida Turbo",
+      "RANDOM_CORRIDA"
+    ],
+    [
+      "corridacavalos",
+      "Corrida de Cavalos",
+      "RANDOM_CAVALO"
+    ],
+    [
+      "pescaria",
+      "Jogar Anzol",
+      "RANDOM_PESCA"
+    ],
+    [
+      "tiroaoalvo",
+      "Tiro ao Alvo",
+      "RANDOM_ALVO"
+    ],
+    [
+      "boliche",
+      "Jogada de Boliche",
+      "RANDOM_BOLICHE"
+    ],
+    [
+      "basquete",
+      "Arremesso de 3 Pontos",
+      "RANDOM_BASQUETE"
+    ],
+    [
+      "sinuca",
+      "Tacada de Sinuca",
+      "RANDOM_SINUCA"
+    ],
+    [
+      "boxe",
+      "Soco no Saco de Boxe",
+      "RANDOM_BOXE"
+    ],
+    [
+      "arcoFlecha",
+      "Flechada no Alvo",
+      "RANDOM_ARCO"
+    ],
+    [
+      "tesouroilha",
+      "Cavar na Ilha",
+      "RANDOM_TESOURO"
+    ],
+    [
+      "bauAleatorio",
+      "Abrir Baú Misterioso",
+      "RANDOM_BAU"
+    ],
+    [
+      "roletarussa",
+      "Roleta de Balão d'Água",
+      "RANDOM_BALAO"
+    ],
+    [
+      "jokenpoduplo",
+      "Pedra-Papel-Tesoura-Lagarto-Spock",
+      "RANDOM_PPTLS"
+    ],
+    [
+      "torredeblocos",
+      "Empilhar Bloco (Jenga)",
+      "RANDOM_JENGA"
+    ],
+    [
+      "labirintorapido",
+      "Saída do Labirinto",
+      "◈ Esquerda → Direita → Frente → Esquerda! Conseguiu escapar?"
+    ],
+    [
+      "forcaaleatoria",
+      "Tema de Forca",
+      "◈ Tema sorteado para Forca no chat: *Super-Heróis*, *Comidas*, *Países* ou *Instrumentos*!"
+    ],
+    [
+      "desafiotempo",
+      "Desafio 10 Segundos",
+      "◈ Cite 5 frutas que começam com a letra *M* antes de contar até 10!"
+    ],
+    [
+      "mestreMandou",
+      "O Mestre Mandou",
+      "◈ *O Mestre Mandou:* Mandar o seu kaomoji ou figurinha favorita agora!"
+    ],
+    [
+      "telefonedefio",
+      "Telefone Sem Fio",
+      "◈ Sussurre uma frase engraçada e veja como ela chega no fim!"
+    ],
+    [
+      "adivinhacor",
+      "Adivinhe a Cor",
+      "RANDOM_COR_JOGO"
+    ],
+    [
+      "sorteiogrupo",
+      "Sortear Vencedor",
+      "✦ Vencedor simbólico desta rodada: *{user}*!"
+    ],
+    [
+      "placarjogos",
+      "Resumo Arcade",
+      "◈ Use *!anagrama*, *!dino*, *!ppt* ou *!rankingjogos* para disputar o topo!"
+    ],
+    [
+      "guiajogos",
+      "Guia Arcade",
+      "◈ Destaques com gráfico: *!anagrama* e *!dino* (*!pular*, *!correr*, *!abaixar*)!"
+    ]
+  ],
+  "level": [
+    [
+      "meusbadges",
+      "Minhas Medalhas",
+      "★ Medalhas ativas: *Membro Presente* · *Edição de Inverno* · *ViperBot Beta*!"
+    ],
+    [
+      "conquistas",
+      "Conquistas do Chat",
+      "◈ Envie 50, 200, 500 e 1.000 mensagens para desbloquear títulos raros em *!perfil*!"
+    ],
+    [
+      "diarioxp",
+      "Bônus de Atividade",
+      "✦ Continuar conversando no grupo garante XP constante a cada poucos segundos!"
+    ],
+    [
+      "metaNivel",
+      "Próxima Meta",
+      "◈ Use *!perfil* para ver exatamente quantos pontos de XP faltam pro próximo nível!"
+    ],
+    [
+      "compararlevel",
+      "Comparar Progresso",
+      "◈ Compare sua posição com os líderes do grupo usando *!rankativo*!"
+    ],
+    [
+      "historicoativo",
+      "Resumo de Atividade",
+      "◈ Seu contador de mensagens está ativo e sincronizado em tempo real."
+    ],
+    [
+      "rankingsemanal",
+      "Destaques da Semana",
+      "◈ Veja quem mais movimentou o grupo em *!topativos*!"
+    ],
+    [
+      "seloativo",
+      "Selo de Membro Ativo",
+      "✦ Selo verificado de participação ativa emitido para *{user}*!"
+    ],
+    [
+      "statusapi",
+      "Diagnóstico da API",
+      "◈ Use *!statusbot* para checar ao vivo a ViperAPI, yt-dlp, ffmpeg e rsvg-convert."
+    ],
+    [
+      "linkapi",
+      "Painel Web da API",
+      "◈ Com o Termux aberto, acesse no navegador do celular: `http://127.0.0.1:3030`"
+    ],
+    [
+      "contarpalavras",
+      "Contar Palavras",
+      "COUNT_WORDS"
+    ],
+    [
+      "maiusculas",
+      "Tudo em Maiúsculas",
+      "TO_UPPER"
+    ],
+    [
+      "minusculas",
+      "Tudo em Minúsculas",
+      "TO_LOWER"
+    ],
+    [
+      "capitalizar",
+      "Primeiras Maiúsculas",
+      "TO_TITLE"
+    ],
+    [
+      "removerespacos",
+      "Limpar Espaços",
+      "TRIM_SPACES"
+    ],
+    [
+      "substituir",
+      "Substituir Texto",
+      "◈ Exemplo: use *!inverter*, *!binario* ou *!fontemista* para transformar textos!"
+    ],
+    [
+      "kmparamilha",
+      "Converter Km → Milhas",
+      "CONV_KM"
+    ],
+    [
+      "celsiusfar",
+      "Converter °C → °F",
+      "CONV_C"
+    ],
+    [
+      "farcelsius",
+      "Converter °F → °C",
+      "CONV_F"
+    ],
+    [
+      "metrospec",
+      "Converter Metros → Pés",
+      "CONV_M"
+    ],
+    [
+      "kglibra",
+      "Converter Kg → Libras",
+      "CONV_KG"
+    ],
+    [
+      "imc",
+      "Calcular IMC",
+      "CALC_IMC"
+    ],
+    [
+      "regra3",
+      "Regra de 3 Simples",
+      "◈ Fórmula: `X = (B × C) / A`. Use *!calculadora* para resolver na hora!"
+    ],
+    [
+      "raiz",
+      "Raiz Quadrada",
+      "CALC_SQRT"
+    ],
+    [
+      "potencia",
+      "Potência (a^b)",
+      "CALC_POW"
+    ],
+    [
+      "fatorial",
+      "Fatorial (n!)",
+      "CALC_FACT"
+    ],
+    [
+      "primo",
+      "Checar Número Primo",
+      "CALC_PRIME"
+    ],
+    [
+      "romano",
+      "Número → Romano",
+      "CALC_ROMAN"
+    ],
+    [
+      "diasano",
+      "Dia do Ano",
+      "DAY_OF_YEAR"
+    ],
+    [
+      "diasemana",
+      "Dia da Semana",
+      "WEEKDAY"
+    ],
+    [
+      "anobissexto",
+      "Checar Ano Bissexto",
+      "LEAP_YEAR"
+    ],
+    [
+      "fusohorario",
+      "Horário em Paris & Tóquio",
+      "WORLD_CLOCK"
+    ],
+    [
+      "cronometro",
+      "Dica de Cronômetro",
+      "◈ Para RPG use *!rpgtimer5min* — marca exatamente os 5 minutos dos Miraculous!"
+    ],
+    [
+      "lembrete",
+      "Anotar Lembrete Rápido",
+      "SAVE_NOTE"
+    ],
+    [
+      "verlembretes",
+      "Ver Meus Lembretes",
+      "LIST_NOTES"
+    ],
+    [
+      "limparlembretes",
+      "Apagar Meus Lembretes",
+      "CLEAR_NOTES"
+    ],
+    [
+      "checklista",
+      "Checklist de Tarefas",
+      "◈ Use *!lembrete <tarefa>* para salvar e *!verlembretes* para consultar!"
+    ],
+    [
+      "dicaProdutividade",
+      "Dica de Produtividade",
+      "✦ Faça primeiro a tarefa mais difícil em blocos curtos de 20 minutos!"
+    ],
+    [
+      "foco",
+      "Modo Foco Ativado",
+      "◈ *{user}* ativou o Modo Foco! Silêncio e concentração máxima."
+    ],
+    [
+      "pausa",
+      "Hora da Pausa",
+      "✦ Levante, estique os braços e beba um copo de água agora!"
+    ],
+    [
+      "beberagua",
+      "Lembrete de Hidratação",
+      "❄ Hora de beber água! Seu corpo e seu cérebro agradecem."
+    ],
+    [
+      "alongar",
+      "Pausa para Alongar",
+      "◈ Gire os ombros, alongue o pescoço e relaxe as mãos do celular!"
+    ],
+    [
+      "postura",
+      "Checar Postura",
+      "◈ Endireite a coluna agora mesmo!"
+    ],
+    [
+      "respirar",
+      "Respiração Calma (4-4-4)",
+      "✦ Inspire 4s → Segure 4s → Solte devagar por 4s. Repita 3 vezes."
+    ],
+    [
+      "sonoideal",
+      "Dica de Sono",
+      "◈ Dormir bem consolida a memória e aumenta sua energia no dia seguinte!"
+    ],
+    [
+      "comandoscount",
+      "Total de Comandos",
+      "✦ O *ViperBot · ∞* conta agora com mais de *2.300 comandos únicos* em 19 categorias!"
+    ],
+    [
+      "novidades",
+      "Novidades v6.0",
+      "◈ Golds & Vida Real (250 cmds) · Sticker Instantâneo · Downloads Turbo · 19 Categorias · Fontes Mistas!"
+    ],
+    [
+      "creditos",
+      "Créditos do Projeto",
+      "✦ *ViperBot · ∞* — Idealizado por *Coelred* · Tema *Luka Couffaine & Inverno*."
+    ],
+    [
+      "termosuso",
+      "Boas Práticas",
+      "◈ Use os comandos com respeito para manter o grupo sempre divertido!"
+    ],
+    [
+      "reportarbug",
+      "Reportar Erro",
+      "◈ Encontrou algo estranho? Avise o dono (*Coelred*) com o nome do comando!"
+    ],
+    [
+      "sugestao",
+      "Enviar Sugestão",
+      "✦ Sugestão de *{user}* registrada com carinho!"
+    ],
+    [
+      "atalhos",
+      "Atalhos Úteis",
+      "◈ *!s* (Figurinha) · *!play* (Música) · *!menu* (Lista com Botões) · *!golds* (Dinheiro) · *!perfil* (Card)"
+    ],
+    [
+      "testecard",
+      "Testar Card Gráfico",
+      "◈ Use *!perfil*, *!rankativo*, *!meupet*, *!meukwami*, *!anagrama* ou *!dino*!"
+    ],
+    [
+      "testewiki",
+      "Testar Wiki",
+      "◈ Experimente: *!wiki Luka Couffaine*, *!wiki Brasil* ou *!wiki Sistema Solar*!"
+    ],
+    [
+      "guiageral",
+      "Guia Rápido ViperBot",
+      "◈ Toque no botão *🐍 MENU ◈ LISTA 🎸* dentro do *!menu* para navegar por todas as 19 categorias!"
+    ]
+  ],
+  "social": [
+    [
+      "maosdadas",
+      "Dar as Mãos",
+      "♡ *{user}* segurou a mão de *{alvo}* caminhando sob a neve."
+    ],
+    [
+      "encostarombro",
+      "Encostar no Ombro",
+      "✦ *{user}* apoiou a cabeça no ombro de *{alvo}* em paz."
+    ],
+    [
+      "tocaqui",
+      "Toca Aqui! (High Five)",
+      "✦ *PÁ!* *{user}* e *{alvo}* bateram as mãos em sintonia perfeita!"
+    ],
+    [
+      "soquinho",
+      "Soquinho de Parceria",
+      "◈ *Zerou!* *{user}* e *{alvo}* mandaram o soquinho da amizade!"
+    ],
+    [
+      "dancarjunto",
+      "Dançar Junto",
+      "♪ *{user}* puxou *{alvo}* para dançar ao som de uma música lenta!"
+    ],
+    [
+      "cantarjunto",
+      "Dueto Musical",
+      "♪ *{user}* e *{alvo}* soltaram a voz juntos — platéia emocionada!"
+    ],
+    [
+      "dividirfone",
+      "Dividir o Fone",
+      "♪ *{user}* colocou um lado do fone no ouvido de *{alvo}* para ouvirem a mesma música."
+    ],
+    [
+      "emprestarcasaco",
+      "Emprestar Casaco",
+      "❄ Está frio! *{user}* emprestou seu casaco quentinho para *{alvo}*."
+    ],
+    [
+      "fazerchoco",
+      "Fazer Chocolate para Alguém",
+      "◈ *{user}* preparou uma caneca especial de chocolate quente para *{alvo}*."
+    ],
+    [
+      "levarcafe",
+      "Café na Cama",
+      "✦ *{user}* levou café quentinho e croissants para *{alvo}*!"
+    ],
+    [
+      "desejarbomdia",
+      "Bom Dia Especial",
+      "✧ *{user}* desejou um bom dia cheio de luz para *{alvo}*!"
+    ],
+    [
+      "desejarboanoite",
+      "Boa Noite Carinhosa",
+      "❄ *{user}* desejou bons sonhos e uma noite tranquila para *{alvo}*."
+    ],
+    [
+      "sentirsaudade",
+      "Bater Saudade",
+      "♡ *{user}* disse que estava com saudade de conversar com *{alvo}*!"
+    ],
+    [
+      "pedirdesculpa",
+      "Pedir Desculpas",
+      "✦ *{user}* pediu desculpas sinceras para *{alvo}* com um abraço de paz."
+    ],
+    [
+      "perdoar",
+      "Perdoar",
+      "♡ *{user}* perdoou *{alvo}* — amizade renovada!"
+    ],
+    [
+      "agradecer",
+      "Agradecer",
+      "✦ *{user}* agradeceu de coração a *{alvo}* por estar sempre presente!"
+    ],
+    [
+      "apoiar",
+      "Dar Apoio",
+      "◈ *{user}* disse a *{alvo}*: _'Pode contar comigo sempre, não importa o que aconteça.'_"
+    ],
+    [
+      "animar",
+      "Animar Alguém",
+      "✧ *{user}* contou uma piada e fez *{alvo}* abrir um sorrisão!"
+    ],
+    [
+      "proteger",
+      "Modo Protetor",
+      "✦ *{user}* entrou na frente para proteger *{alvo}* de qualquer problema!"
+    ],
+    [
+      "confiar",
+      "Voto de Confiança",
+      "◈ *{user}* confia 100% em *{alvo}* — segredo guardado a sete chaves!"
+    ],
+    [
+      "segredoamigo",
+      "Sussurrar Segredo",
+      "♪ *{user}* contou um segredo exclusivo no ouvido de *{alvo}*..."
+    ],
+    [
+      "fotojuntos",
+      "Selfie Juntos",
+      "✦ *CLICK!* *{user}* e *{alvo}* tiraram uma foto incrível de inverno!"
+    ],
+    [
+      "verestrelas",
+      "Observar as Estrelas",
+      "✧ *{user}* e *{alvo}* ficaram olhando o céu estrelado em silêncio tranquilo."
+    ],
+    [
+      "piquenique",
+      "Piquenique no Parque",
+      "◈ Toalha estendida, doces e risadas entre *{user}* e *{alvo}*!"
+    ],
+    [
+      "passearbarco",
+      "Passeio no Rio Sena",
+      "♪ *{user}* e *{alvo}* passearam de barco ouvindo guitarra ao entardecer."
+    ],
+    [
+      "trocarpulseira",
+      "Pulseira da Amizade",
+      "✦ *{user}* e *{alvo}* trocaram pulseiras combinando!"
+    ],
+    [
+      "colarmetade",
+      "Colar de Metades",
+      "♡ Cada um ficou com metade do pingente — símbolo de vínculo eterno."
+    ],
+    [
+      "aniversarioamigo",
+      "Parabéns!",
+      "★ *{user}* cantou parabéns e desejou mil felicidades para *{alvo}*!"
+    ],
+    [
+      "mimar",
+      "Mimar Alguém",
+      "♡ *{user}* encheu *{alvo}* de carinho, doces e elogios hoje!"
+    ],
+    [
+      "cocegas",
+      "Ataque de Cócegas",
+      "✧ *{user}* começou uma guerra de cócegas contra *{alvo}*!"
+    ],
+    [
+      "empurrarneve",
+      "Jogar na Neve",
+      "❄ *{user}* derrubou *{alvo}* em um monte fofinho de neve!"
+    ],
+    [
+      "fazerbico",
+      "Fazer Biquinho",
+      "◈ *{user}* fez biquinho esperando atenção de *{alvo}*... (｡•́︿•̀｡)"
+    ],
+    [
+      "corar",
+      "Ficar Corado",
+      "♡ *{user}* ficou totalmente sem jeito depois do que *{alvo}* disse!"
+    ],
+    [
+      "olhadinha",
+      "Olhar Disfarçado",
+      "✧ *{user}* deu aquela olhadinha disfarçada para *{alvo}*..."
+    ],
+    [
+      "mandarbeijo",
+      "Beijo no Ar",
+      "♡ *{user}* mandou um beijo no ar cheio de brilho para *{alvo}*!"
+    ],
+    [
+      "mandarcoracao",
+      "Enviar Coração",
+      "♡ *{user}* enviou mil corações para *{alvo}*!"
+    ],
+    [
+      "serenata",
+      "Fazer Serenata",
+      "♪ *{user}* pegou o violão debaixo da janela e fez uma serenata para *{alvo}*!"
+    ],
+    [
+      "poemaamor",
+      "Poema Dedicado",
+      "◈ Para *{alvo}*: _'Entre tantas estrelas no céu de inverno, sua presença é a que mais ilumina.'_"
+    ],
+    [
+      "votos",
+      "Renovar Votos",
+      "✧ *{user}* renovou os votos de carinho e parceria com *{alvo}*!"
+    ],
+    [
+      "bodasmes",
+      "Celebrar Bodas",
+      "♛ Mais um capítulo incrível celebrado com alegria e união!"
+    ],
+    [
+      "padrinhos",
+      "Escolher Padrinhos",
+      "✦ Convite oficial de padrinhos entregue com honra!"
+    ],
+    [
+      "irmandade",
+      "Pacto de Irmandade",
+      "◈ *{user}* e *{alvo}* agora são irmãos de consideração no grupo!"
+    ],
+    [
+      "primosocial",
+      "Adicionar Primo(a)",
+      "✦ *{alvo}* entrou oficialmente para a família estendida de *{user}*!"
+    ],
+    [
+      "tiosocial",
+      "Adicionar Tio(a)",
+      "◈ A árvore familiar do grupo não para de crescer!"
+    ],
+    [
+      "avosocial",
+      "Respeito aos Mais Sábios",
+      "✦ Sabedoria familiar reconhecida no grupo!"
+    ],
+    [
+      "reuniaofamilia",
+      "Reunião de Família",
+      "◈ Almoço de domingo da família virtual convocado por *{user}*!"
+    ],
+    [
+      "brindefamilia",
+      "Brinde da Família",
+      "✦ Saúde, união e muitas risadas para todos!"
+    ],
+    [
+      "cartaofamilia",
+      "Cartão da Família",
+      "◈ Retrato oficial da família assinado por *{user}*."
+    ],
+    [
+      "nivelamizade",
+      "Medir Amizade",
+      "RANDOM_AMIZADE"
+    ],
+    [
+      "nivelempatia",
+      "Medir Sintonia",
+      "RANDOM_SINTONIA"
+    ],
+    [
+      "testecasal",
+      "Teste de Casal",
+      "RANDOM_CASAL"
+    ],
+    [
+      "melhorpar",
+      "Par Perfeito do Dia",
+      "✦ A dupla destaque de hoje é *{user}* & *{alvo}*!"
+    ],
+    [
+      "recadofofo",
+      "Recado Carinhoso",
+      "♡ _'Nunca se esqueça do quanto você faz diferença por aqui!'_"
+    ],
+    [
+      "abraçodeurso",
+      "Abraço de Urso",
+      "✦ *{user}* deu um abraço gigante de tirar o fôlego em *{alvo}*!"
+    ],
+    [
+      "guiasocial",
+      "Guia Social",
+      "◈ Experimente: *!casar @*, *!namorar @*, *!bff @*, *!adotarfilho @*, *!darrep @*, *!shipp @* e *!familia*!"
+    ],
+    [
+      "sentarjunto",
+      "Sentar Junto",
+      "✦ *{user}* puxou uma cadeira ao lado de *{alvo}* para conversar."
+    ],
+    [
+      "oferecerlanche",
+      "Dividir Lanche",
+      "◈ *{user}* dividiu a última fatia com *{alvo}* — isso sim é parceria!"
+    ],
+    [
+      "torcerpor",
+      "Torcer Por Alguém",
+      "★ *{user}* está na primeira fila torcendo pelo sucesso de *{alvo}*!"
+    ],
+    [
+      "lembrancaboa",
+      "Memória Guardada",
+      "✧ *{user}* guardou esse momento especial com *{alvo}* no álbum do coração."
+    ],
+    [
+      "promessaamigo",
+      "Promessa de Amizade",
+      "♡ *{user}* e *{alvo}* selaram uma amizade à prova do tempo!"
+    ]
+  ]
+}

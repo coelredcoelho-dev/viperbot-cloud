@@ -1,0 +1,2522 @@
+{
+  "interacao_rp": [
+    [
+      "rppiscar",
+      "Piscar com charme",
+      "✧ *${user}* deu uma piscadinha cheia de mistério para *${alvo}* (｡•̀ᴗ-)✧"
+    ],
+    [
+      "rpsorrir",
+      "Sorrir gentilmente",
+      "✦ *${user}* abriu um sorriso acolhedor para *${alvo}* ( ˘͈ ᵕ ˘͈ )"
+    ],
+    [
+      "rpcorar",
+      "Ficar corado(a)",
+      "♡ *${user}* ficou todo(a) corado(a) olhando para *${alvo}* (⁄ ⁄•⁄ω⁄•⁄ ⁄)"
+    ],
+    [
+      "rpdesviar",
+      "Desviar o olhar",
+      "◈ *${user}* desviou o olhar disfarçando perto de *${alvo}*..."
+    ],
+    [
+      "rppuxar",
+      "Puxar pela mão",
+      "✦ *${user}* puxou *${alvo}* pela mão correndo pelos telhados de Paris!"
+    ],
+    [
+      "rpproteger",
+      "Entrar na frente pra proteger",
+      "🛡️ *${user}* se colocou imediatamente na frente de *${alvo}* para protegê-lo(a)!"
+    ],
+    [
+      "rpsussurrar",
+      "Sussurrar um segredo",
+      "♪ *${user}* chegou bem perto e sussurrou um segredo só para *${alvo}*..."
+    ],
+    [
+      "rpencarar",
+      "Encarar seriamente",
+      "❖ *${user}* encarou *${alvo}* em silêncio tentando ler cada intenção..."
+    ],
+    [
+      "rprirjunto",
+      "Rir sem parar junto",
+      "✧ *${user}* e *${alvo}* começaram a rir tanto que quase esqueceram o assunto!"
+    ],
+    [
+      "rpapoiar",
+      "Apoiar a mão no ombro",
+      "✦ *${user}* apoiou a mão no ombro de *${alvo}* dizendo que vai ficar tudo bem."
+    ],
+    [
+      "rpbocejar",
+      "Bocejar com sono",
+      "❄ *${user}* soltou um bocejo comprido quase cochilando no meio da cena..."
+    ],
+    [
+      "rpespreguicar",
+      "Espreguiçar tranquilo",
+      "✧ *${user}* se espreguiçou devagar apreciando a brisa de Paris."
+    ],
+    [
+      "rppular",
+      "Saltar entre telhados",
+      "⚡ *${user}* tomou impulso e saltou com leveza de um telhado ao outro!"
+    ],
+    [
+      "rpcorrer",
+      "Correr em alta velocidade",
+      "💨 *${user}* disparou correndo pelas ruas de Paris sem olhar para trás!"
+    ],
+    [
+      "rpesconder",
+      "Se esconder nas sombras",
+      "🌙 *${user}* se escondeu rapidamente atrás de uma coluna observando tudo."
+    ],
+    [
+      "rpaparecer",
+      "Surgir de surpresa",
+      "✦ *${user}* apareceu do nada bem atrás de *${alvo}* dando um susto leve!"
+    ],
+    [
+      "rpreverencia",
+      "Fazer reverência elegante",
+      "♛ *${user}* fez uma reverência digna da realeza diante de *${alvo}*!"
+    ],
+    [
+      "rpcontinencia",
+      "Bater continência",
+      "★ *${user}* bateu continência firme para *${alvo}*: _'Missão aceita!'_"
+    ],
+    [
+      "rpsocoar",
+      "Dar soquinho no ar (Zerou!)",
+      "🐞 *${user}* estendeu o punho para *${alvo}*: *'Zerou!'*"
+    ],
+    [
+      "rphighfive",
+      "Tocar aqui (High-Five)",
+      "✦ *PAF!* *${user}* e *${alvo}* mandaram o high-five mais sincronizado do grupo!"
+    ],
+    [
+      "rppiscina",
+      "Jogar água de brincadeira",
+      "🌊 *${user}* espirrou água rindo na direção de *${alvo}*!"
+    ],
+    [
+      "rpneve2",
+      "Jogar bolinha de neve leve",
+      "❄ *${user}* jogou uma bolinha de neve fofinha bem no ombro de *${alvo}*!"
+    ],
+    [
+      "rpcobertor",
+      "Cobrir com cobertor quentinho",
+      "♡ *${user}* colocou um cobertor macio sobre *${alvo}* pra espantar o frio."
+    ],
+    [
+      "rpcafezinho",
+      "Oferecer chocolate quente",
+      "☕ *${user}* preparou e entregou uma caneca fumegante para *${alvo}*!"
+    ],
+    [
+      "rpmacaron",
+      "Dividir um macaron",
+      "🍓 *${user}* repartiu o último macaron da padaria com *${alvo}*!"
+    ],
+    [
+      "rpcroissant",
+      "Entregar croissant quentinho",
+      "🥐 *${user}* trouxe um croissant recém-saído do forno para *${alvo}*!"
+    ],
+    [
+      "rpguitarra",
+      "Tocar uma melodia pra alguém",
+      "🎸 *${user}* dedilhou uma melodia calma olhando para *${alvo}*..."
+    ],
+    [
+      "rpviolino",
+      "Tocar acorde dramático",
+      "🎻 *${user}* puxou uma nota dramática de cinema bem na hora da fala de *${alvo}*!"
+    ],
+    [
+      "rpfoto",
+      "Tirar selfie juntos",
+      "📸 *CLICK!* *${user}* tirou uma selfie espontânea fazendo careta com *${alvo}*!"
+    ],
+    [
+      "rppresente",
+      "Entregar lembrancinha",
+      "🎁 *${user}* entregou um embrulho misterioso cheio de brilho para *${alvo}*!"
+    ],
+    [
+      "rpflor",
+      "Entregar uma flor",
+      "🌸 *${user}* estendeu uma flor de cerejeira delicada para *${alvo}*!"
+    ],
+    [
+      "rpestrela",
+      "Apontar estrela cadente",
+      "★ *${user}* apontou pro céu noturno: _'Olha, ${alvo}, faz um pedido rápido!'_"
+    ],
+    [
+      "rpsentarponte",
+      "Sentar na Ponte das Artes",
+      "♪ *${user}* sentou ao lado de *${alvo}* observando as luzes refletidas no Rio Sena."
+    ],
+    [
+      "rppatinar",
+      "Chamar para patinar no gelo",
+      "❄ *${user}* estendeu a mão convidando *${alvo}* para dar uma volta na pista de gelo!"
+    ],
+    [
+      "rpdesafiar",
+      "Lançar olhar de desafio",
+      "⚔ *${user}* sorriu de canto desafiando *${alvo}* para um duelo amistoso!"
+    ],
+    [
+      "rpaplaudir",
+      "Aplaudir de pé",
+      "★ *${user}* levantou aplaudindo de pé o show que *${alvo}* acabou de dar!"
+    ],
+    [
+      "rpconsolar",
+      "Dar ombro amigo",
+      "♡ *${user}* sentou quietinho(a) ao lado de *${alvo}* oferecendo apoio sincero."
+    ],
+    [
+      "rpbaguncar",
+      "Bagunçar o cabelo",
+      "✧ *${user}* bagunçou de leve o cabelo de *${alvo}* dando risada!"
+    ],
+    [
+      "rppuxarbochecha",
+      "Apertar a bochecha",
+      "♡ *${user}* apertou fofinho a bochecha de *${alvo}*!"
+    ],
+    [
+      "rpdancar",
+      "Chamar para dançar",
+      "🎶 *${user}* puxou *${alvo}* pro centro da pista num giro animado!"
+    ],
+    [
+      "rpcantar",
+      "Cantar refrão junto",
+      "🎤 *${user}* e *${alvo}* soltaram a voz cantando o refrão fora do tom e rindo!"
+    ],
+    [
+      "rpdesenhar",
+      "Fazer um esboço rápido",
+      "✒ *${user}* rabiscou um retrato estiloso de *${alvo}* no caderno!"
+    ],
+    [
+      "rpescrever",
+      "Entregar bilhete dobrado",
+      "✉ *${user}* deslizou um bilhete dobrado discretamente para *${alvo}*..."
+    ],
+    [
+      "rpparalisar",
+      "Ficar congelado de choque",
+      "◈ *${user}* congelou em câmera lenta depois do que *${alvo}* falou!"
+    ],
+    [
+      "rpcomemorar",
+      "Pular comemorando",
+      "✦ *${user}* deu um salto comemorando a vitória junto com *${alvo}*!"
+    ],
+    [
+      "rpcochilar",
+      "Encostar a cabeça pra cochilar",
+      "☾ *${user}* encostou a cabeça devagarinho fechando os olhos tranquilo(a)."
+    ],
+    [
+      "rpdespedir",
+      "Acenar sob o pôr do sol",
+      "✧ *${user}* acenou com carinho para *${alvo}* antes de partir pelos telhados."
+    ],
+    [
+      "rpvoltar",
+      "Retornar para a cena",
+      "✦ *${user}* pousou de volta na cena bem na hora decisiva!"
+    ],
+    [
+      "rpobservar",
+      "Observar da Torre Eiffel",
+      "🗼 *${user}* observa toda Paris do alto da Torre Eiffel com olhar calmo."
+    ],
+    [
+      "rpcombinado",
+      "Selar pacto de mindinho",
+      "♡ *${user}* e *${alvo}* selaram um pacto de dedo mindinho inquebrável!"
+    ]
+  ],
+  "missoes_paris": [
+    [
+      "missaotorre",
+      "Patrulha na Torre Eiffel",
+      "🗼 Você subiu até o topo da Torre Eiffel e garantiu que nenhuma sombra suspeita cruzou o horizonte!"
+    ],
+    [
+      "missaolouvre",
+      "Vigia no Museu do Louvre",
+      "🏛️ As pirâmides de vidro brilham tranquilas — um artefato antigo foi salvo por um triz!"
+    ],
+    [
+      "missaosena",
+      "Resgate no Rio Sena",
+      "🌊 Você cruzou o barco Liberty no Rio Sena e ajudou dois turistas que perderam o chapéu no vento!"
+    ],
+    [
+      "missaopadaria",
+      "Ajuda na Padaria Dupain-Cheng",
+      "🥐 Você ajudou Tom e Sabine a entregar uma encomenda urgente de 30 macarons a tempo!"
+    ],
+    [
+      "missaometro",
+      "Alerta no Metrô de Paris",
+      "🚇 Você resgatou um gatinho assustado nos trilhos antes do trem chegar — Paris agradece!"
+    ],
+    [
+      "missaocarteiro",
+      "Caça ao Bilhete Perdido",
+      "✉ Uma pista misteriosa deixada no jardim das Tulherias revelou a assinatura de um antigo Guardião!"
+    ],
+    [
+      "missaoescola",
+      "Mistério no Colégio FD",
+      "🏫 Um armário brilhava em luz lilás, mas era só o Plagg escondendo queijo vencido!"
+    ],
+    [
+      "missaoestadio",
+      "Missão no Estádio",
+      "🏟️ Você interceptou uma bola energizada voando direto para a arquibancada!"
+    ],
+    [
+      "missaoponte",
+      "Noite na Ponte das Artes",
+      "🌉 O sorvete do André estava intacto e os casais da ponte aplaudiram sua patrulha!"
+    ],
+    [
+      "missaohotel",
+      "Chamado no Grand Paris",
+      "🏨 Um alarme falso no terraço rendeu uma vista incrível da cidade iluminada."
+    ],
+    [
+      "missaomontmartre",
+      "Telhados de Montmartre",
+      "🎨 Você saltou pelos telhados artísticos de Montmartre encontrando um mural secreto dos heróis!"
+    ],
+    [
+      "missaonotredame",
+      "Sinos de Notre-Dame",
+      "🔔 O eco dos sinos serviu de sinal para reagrupar os portadores de Paris!"
+    ],
+    [
+      "missaoarco",
+      "Vigia no Arco do Triunfo",
+      "✦ Lá do alto do Arco do Triunfo você mapeou todas as avenidas principais sem nenhum incidente."
+    ],
+    [
+      "missaobiblioteca",
+      "Grimório Escondido",
+      "📖 Você encontrou uma página solta com anotações sobre poções elementais dos Kwamis!"
+    ],
+    [
+      "missaoneve",
+      "Tempestade de Inverno",
+      "❄ Você abriu caminho na neve ajudando moradores a chegarem quentinhos em casa!"
+    ],
+    [
+      "missaokitty",
+      "Show da Kitty Section",
+      "🎸 Você garantiu a segurança dos bastidores durante o show lotado da banda no barco!"
+    ],
+    [
+      "missaosorvete",
+      "Entrega do André",
+      "🍦 Você descobriu os sabores exatos da combinação do dia: menta, framboesa e baunilha!"
+    ],
+    [
+      "missaomuseu",
+      "Galeria Grévin",
+      "🎭 As estátuas de cera pareciam normais… até uma piscar (era só ilusão da Rena Rouge!)."
+    ],
+    [
+      "missaoparque",
+      "Piquenique no Parque",
+      "🌳 Patrulha calma no Parque dos Príncipes — nenhum Akuma no radar!"
+    ],
+    [
+      "missaoobservatorio",
+      "Sinal Estelar",
+      "★ Uma estrela cadente cruzou Paris deixando um rastro dourado sobre a Caixa dos Miraculous!"
+    ],
+    [
+      "missaochuva",
+      "Chuva de Verão",
+      "☔ Mesmo sob chuva forte, sua capa e seu foco mantiveram o bairro protegido!"
+    ],
+    [
+      "missaojardim",
+      "Jardim de Luxemburgo",
+      "🌸 Entre as flores do jardim você achou uma pena azul inofensiva levada pelo vento."
+    ],
+    [
+      "missaocafe",
+      "Café da Esquina",
+      "☕ Parada estratégica de 5 minutos para recarregar o Kwami sem ninguém notar!"
+    ],
+    [
+      "missaoteatro",
+      "Bastidores do Teatro",
+      "🎭 Você impediu um refletor solto de cair durante o ensaio geral!"
+    ],
+    [
+      "missaocodigo",
+      "Mensagem Criptografada",
+      "🔍 Você decifrou o recado secreto dos Guardiões: _'Unidos somos invencíveis!'_"
+    ],
+    [
+      "missaoporto",
+      "Cais de Paris",
+      "⚓ A neblina subiu forte no cais, mas sua visão afiada guiou o barco com segurança."
+    ],
+    [
+      "missaoestacao",
+      "Estação de Trem",
+      "🚆 Um passageiro quase perdeu a mala — resgate em velocidade heroica concluído!"
+    ],
+    [
+      "missaoquadra",
+      "Torneio de Esgrima",
+      "⚔ Você acompanhou o treino de esgrima e aprendeu um novo passo de esquiva!"
+    ],
+    [
+      "missaoestudio",
+      "Estúdio KIDZ+",
+      "📺 Você salvou a transmissão ao vivo antes que o sinal saísse do ar!"
+    ],
+    [
+      "missaozoologico",
+      "Alerta no Zoológico",
+      "🐾 Uma pantera curiosa escapou da jaula — acalmada em segurança sem nenhum arranhão!"
+    ],
+    [
+      "missaoilha",
+      "Ilha de Saint-Louis",
+      "✦ Patrulha silenciosa pelas pontes antigas sob o luar prateado."
+    ],
+    [
+      "missaoaeroporto",
+      "Voo para Nova York",
+      "🗽 Sinal internacional recebido: os Heróis Unidos mandaram saudações para Paris!"
+    ],
+    [
+      "missaoxangai",
+      "Chamado de Xangai",
+      "🐉 Fei Wu (Ladydragon) enviou um selo de amizade direto da Caverna dos Renlings!"
+    ],
+    [
+      "missaotoquio",
+      "Sinal de Tóquio",
+      "⭐ A Stellar Force enviou um pulso estelar saudando os guardiões de Paris!"
+    ],
+    [
+      "missaoamok",
+      "Rastro de Pena",
+      "🦚 Você rastreou uma energia leve de Amok — era apenas um sentimonstro pacífico."
+    ],
+    [
+      "missaojoia",
+      "Polimento do Miraculous",
+      "💎 Sua joia brilhou intensamente após o cuidado — sintonia com o Kwami elevada!"
+    ],
+    [
+      "missaokwami",
+      "Esconde-esconde de Kwamis",
+      "🦋 Você encontrou 4 Kwamis escondidos atrás dos livros comendo biscoitos!"
+    ],
+    [
+      "missaotreino",
+      "Treino nos Telhados",
+      "⚡ Corrida cronometrada de 3 minutos atravessando 12 quarteirões de Paris!"
+    ],
+    [
+      "missaobanco",
+      "Alarme Falso",
+      "🚨 Era apenas um gato preto curioso disparando o sensor da vitrine!"
+    ],
+    [
+      "missaofeira",
+      "Feira de Inverno",
+      "❄ Luzes piscando, música suave e chocolate quente — Paris em paz!"
+    ],
+    [
+      "missaomapa",
+      "Mapa Secreto de Paris",
+      "🗺️ Você marcou 3 novos pontos seguros de destransformação longe de câmeras!"
+    ],
+    [
+      "missaosombra",
+      "Vulto na Neblina",
+      "🌙 Um vulto passou rápido pelos telhados… era apenas um parceiro de patrulha acenando!"
+    ],
+    [
+      "missaomural",
+      "Mural dos Heróis",
+      "🎨 Fãs pintaram um mural gigante em homenagem aos portadores deste grupo!"
+    ],
+    [
+      "missaoenigma",
+      "Charada do Mestre Fu",
+      "🐢 O Mestre Fu deixou um provérbio: _'A pressa quebra a harmonia; a calma abre portas.'_"
+    ],
+    [
+      "missaomelodia",
+      "Ensaio no Barco",
+      "♪ Uma nova melodia de guitarra ecoou pelo Sena acalmando toda a vizinhança."
+    ],
+    [
+      "missaocristal",
+      "Cristal do Tempo",
+      "⏳ Um brilho azulado piscou no ar — sinal de que a linha do tempo está estável!"
+    ],
+    [
+      "missaoescudo",
+      "Teste de Defesa",
+      "🛡️ Você bloqueou três ataques simulados em sequência sem recuar um centímetro!"
+    ],
+    [
+      "missaoilusao",
+      "Teste de Ilusão",
+      "🦊 Você percebeu qual das 3 cópias era a miragem em menos de 2 segundos!"
+    ],
+    [
+      "missaoresgate",
+      "Resgate Aéreo",
+      "🦅 Você pegou um drone desgovernado no ar antes que batesse na janela!"
+    ],
+    [
+      "missaozerou",
+      "Fim de Patrulha · Zerou!",
+      "🐞 *ZEROU!* Todas as zonas de Paris verificadas e protegidas com sucesso!"
+    ]
+  ],
+  "frases_esteticas": [
+    [
+      "frasevibe1",
+      "Frase estética #1",
+      "♪ _'Algumas pessoas chegam na nossa vida igual música boa: mudam o ritmo de tudo.'_"
+    ],
+    [
+      "frasevibe2",
+      "Frase estética #2",
+      "✦ _'Não tenha pressa de florescer — até as cerejeiras esperam a estação certa.'_"
+    ],
+    [
+      "frasevibe3",
+      "Frase estética #3",
+      "❄ _'Paz de espírito vale mais do que tentar provar algo pra quem não quer ouvir.'_"
+    ],
+    [
+      "frasevibe4",
+      "Frase estética #4",
+      "◈ _'Seu brilho não incomoda quem tem luz própria.'_"
+    ],
+    [
+      "frasevibe5",
+      "Frase estética #5",
+      "✧ _'Respira fundo: o que parece gigante hoje vai virar história engraçada amanhã.'_"
+    ],
+    [
+      "frasevibe6",
+      "Frase estética #6",
+      "★ _'Pequenos passos constantes constroem resultados que ninguém acreditava.'_"
+    ],
+    [
+      "frasevibe7",
+      "Frase estética #7",
+      "♡ _'Gentileza sincera é o detalhe mais raro e mais bonito que existe.'_"
+    ],
+    [
+      "frasevibe8",
+      "Frase estética #8",
+      "♪ _'Quando a mente cansar, bota o fone e deixa a melodia arrumar a casa.'_"
+    ],
+    [
+      "frasevibe9",
+      "Frase estética #9",
+      "✦ _'Você não precisa ser perfeito(a) para ser inesquecível.'_"
+    ],
+    [
+      "frasevibe10",
+      "Frase estética #10",
+      "❄ _'Mesmo nas noites mais frias, o céu continua cheio de estrelas.'_"
+    ],
+    [
+      "frasevibe11",
+      "Frase estética #11",
+      "◈ _'Aprender algo novo todo dia é um superpoder silencioso.'_"
+    ],
+    [
+      "frasevibe12",
+      "Frase estética #12",
+      "✧ _'Quem guarda gratidão no peito enxerga beleza até nos dias comuns.'_"
+    ],
+    [
+      "frasevibe13",
+      "Frase estética #13",
+      "★ _'Coragem é dar o primeiro passo mesmo sem ver a escada inteira.'_"
+    ],
+    [
+      "frasevibe14",
+      "Frase estética #14",
+      "♡ _'Amizade boa é aquela que vira casa em qualquer conversa.'_"
+    ],
+    [
+      "frasevibe15",
+      "Frase estética #15",
+      "♪ _'Escute mais a sua intuição — ela raramente desafina.'_"
+    ],
+    [
+      "frasevibe16",
+      "Frase estética #16",
+      "✦ _'Criatividade é olhar o que todo mundo vê e imaginar o que ninguém pensou.'_"
+    ],
+    [
+      "frasevibe17",
+      "Frase estética #17",
+      "❄ _'Descanse sem culpa: até o mar recua antes da próxima onda.'_"
+    ],
+    [
+      "frasevibe18",
+      "Frase estética #18",
+      "◈ _'Disciplina no silêncio constrói conquistas barulhentas.'_"
+    ],
+    [
+      "frasevibe19",
+      "Frase estética #19",
+      "✧ _'Que nunca falte motivo pra sorrir nem coragem pra recomeçar.'_"
+    ],
+    [
+      "frasevibe20",
+      "Frase estética #20",
+      "★ _'Seu tempo é precioso demais pra gastar com o que te apaga.'_"
+    ],
+    [
+      "frasevibe21",
+      "Frase estética #21",
+      "♡ _'Um elogio sincero pode salvar o dia inteiro de alguém.'_"
+    ],
+    [
+      "frasevibe22",
+      "Frase estética #22",
+      "♪ _'A vida fica mais leve quando você aprende a rir dos próprios tropeços.'_"
+    ],
+    [
+      "frasevibe23",
+      "Frase estética #23",
+      "✦ _'Sonhos grandes pedem paciência de quem constrói tijolo por tijolo.'_"
+    ],
+    [
+      "frasevibe24",
+      "Frase estética #24",
+      "❄ _'Fique perto de pessoas que celebram suas vitórias como se fossem delas.'_"
+    ],
+    [
+      "frasevibe25",
+      "Frase estética #25",
+      "◈ _'Autenticidade não precisa de permissão para existir.'_"
+    ],
+    [
+      "frasevibe26",
+      "Frase estética #26",
+      "✧ _'Cada recomeço carrega toda a sabedoria do que você já viveu.'_"
+    ],
+    [
+      "frasevibe27",
+      "Frase estética #27",
+      "★ _'Não diminua o tamanho do seu sonho pra caber no medo dos outros.'_"
+    ],
+    [
+      "frasevibe28",
+      "Frase estética #28",
+      "♡ _'Cuidar da sua mente é tão importante quanto cuidar dos seus planos.'_"
+    ],
+    [
+      "frasevibe29",
+      "Frase estética #29",
+      "♪ _'O silêncio certo diz muito mais do que mil discussões vazias.'_"
+    ],
+    [
+      "frasevibe30",
+      "Frase estética #30",
+      "✦ _'Transforme curiosidade em projeto e projeto em história.'_"
+    ],
+    [
+      "frasevibe31",
+      "Frase estética #31",
+      "❄ _'O inverno ensina a valorizar tudo o que aquece o coração.'_"
+    ],
+    [
+      "frasevibe32",
+      "Frase estética #32",
+      "◈ _'Quem respeita o próprio ritmo nunca chega atrasado pra própria vida.'_"
+    ],
+    [
+      "frasevibe33",
+      "Frase estética #33",
+      "✧ _'Boas energias sempre encontram o caminho de volta.'_"
+    ],
+    [
+      "frasevibe34",
+      "Frase estética #34",
+      "★ _'Você já superou dias que achava impossíveis — confie no seu caminho.'_"
+    ],
+    [
+      "frasevibe35",
+      "Frase estética #35",
+      "♡ _'Pequenos gestos de carinho ficam gravados pra sempre.'_"
+    ],
+    [
+      "frasevibe36",
+      "Frase estética #36",
+      "♪ _'Toda grande banda começou ensaiando num cantinho simples.'_"
+    ],
+    [
+      "frasevibe37",
+      "Frase estética #37",
+      "✦ _'Olhar pra trás só serve pra ver o quanto você já evoluiu.'_"
+    ],
+    [
+      "frasevibe38",
+      "Frase estética #38",
+      "❄ _'Calma na tempestade é sinal de força verdadeira.'_"
+    ],
+    [
+      "frasevibe39",
+      "Frase estética #39",
+      "◈ _'Escolha ser gentil consigo mesmo(a) hoje.'_"
+    ],
+    [
+      "frasevibe40",
+      "Frase estética #40",
+      "✧ _'A imaginação é a única fronteira que ninguém pode fechar.'_"
+    ],
+    [
+      "frasevibe41",
+      "Frase estética #41",
+      "★ _'Foco no que soma, leveza no que passa.'_"
+    ],
+    [
+      "frasevibe42",
+      "Frase estética #42",
+      "♡ _'Que o dia de hoje traga notícias boas e risadas fáceis.'_"
+    ],
+    [
+      "frasevibe43",
+      "Frase estética #43",
+      "♪ _'A nota certa sempre aparece pra quem continua tentando.'_"
+    ],
+    [
+      "frasevibe44",
+      "Frase estética #44",
+      "✦ _'Seja o tipo de presença que deixa o ambiente mais leve.'_"
+    ],
+    [
+      "frasevibe45",
+      "Frase estética #45",
+      "❄ _'Cada detalhe bonito conta na história que você está escrevendo.'_"
+    ],
+    [
+      "frasevibe46",
+      "Frase estética #46",
+      "◈ _'A sorte costuma sorrir pra quem não parou de se movimentar.'_"
+    ],
+    [
+      "frasevibe47",
+      "Frase estética #47",
+      "✧ _'Mantenha o coração aberto e a postura firme.'_"
+    ],
+    [
+      "frasevibe48",
+      "Frase estética #48",
+      "★ _'O melhor capítulo ainda está sendo escrito agora.'_"
+    ],
+    [
+      "frasevibe49",
+      "Frase estética #49",
+      "♡ _'Obrigado por existir e deixar esse espaço mais legal!'_"
+    ],
+    [
+      "frasevibe50",
+      "Frase estética #50",
+      "♪ _'Segunda chance é lembrar que hoje você sempre pode fazer diferente.'_"
+    ]
+  ],
+  "criativos_build": [
+    [
+      "gerarmapa",
+      "Ideia de mapa para jogo",
+      "RANDOM_MAPA"
+    ],
+    [
+      "gerararmaoc",
+      "Sortear arma para OC",
+      "RANDOM_ARMA_OC"
+    ],
+    [
+      "gerarpoderoc",
+      "Sortear poder para OC",
+      "RANDOM_PODER_OC"
+    ],
+    [
+      "gerarsobrenome",
+      "Sortear sobrenome chique",
+      "RANDOM_SOBRENOME"
+    ],
+    [
+      "gerarnomeoc",
+      "Sortear nome de OC",
+      "RANDOM_NOME_OC"
+    ],
+    [
+      "gerarpetoc",
+      "Sortear mascote para OC",
+      "RANDOM_PET_OC"
+    ],
+    [
+      "gerarcorolhos",
+      "Sortear cor de olhos OC",
+      "RANDOM_OLHOS"
+    ],
+    [
+      "gerarcabelo",
+      "Sortear estilo de cabelo OC",
+      "RANDOM_CABELO"
+    ],
+    [
+      "gerarpersonalidade",
+      "Sortear personalidade OC",
+      "RANDOM_PERS_OC"
+    ],
+    [
+      "gerardefeito",
+      "Sortear defeito realista OC",
+      "RANDOM_DEFEITO"
+    ],
+    [
+      "gerarobjetivo",
+      "Sortear objetivo de vida OC",
+      "RANDOM_OBJETIVO"
+    ],
+    [
+      "gerarfaccao",
+      "Sortear nome de clã/facção",
+      "RANDOM_FACCAO"
+    ],
+    [
+      "geraritemraro",
+      "Sortear item lendário",
+      "RANDOM_ITEM_RARO"
+    ],
+    [
+      "gerarpocao2",
+      "Sortear poção mágica",
+      "RANDOM_POCAO_M"
+    ],
+    [
+      "gerarbioma",
+      "Sortear bioma mágico",
+      "RANDOM_BIOMA"
+    ],
+    [
+      "gerarvilaooc",
+      "Sortear conceito de vilão",
+      "RANDOM_VILAO_OC"
+    ],
+    [
+      "gerarmissaooc",
+      "Sortear missão de RPG",
+      "RANDOM_MISSAO_OC"
+    ],
+    [
+      "gerarplot",
+      "Sortear reviravolta (Plot Twist)",
+      "RANDOM_PLOT"
+    ],
+    [
+      "gerarcidadeoc",
+      "Sortear nome de cidade fictícia",
+      "RANDOM_CIDADE_OC"
+    ],
+    [
+      "gerarreino",
+      "Sortear nome de reino",
+      "RANDOM_REINO"
+    ],
+    [
+      "gerarplaneta",
+      "Sortear nome de planeta",
+      "RANDOM_PLANETA"
+    ],
+    [
+      "gerarbanda2",
+      "Sortear nome de banda",
+      "RANDOM_BANDA_N"
+    ],
+    [
+      "geraralbum2",
+      "Sortear título de álbum",
+      "RANDOM_ALBUM_N"
+    ],
+    [
+      "gerarfilme2",
+      "Sortear ideia de filme",
+      "RANDOM_FILME_I"
+    ],
+    [
+      "gerarquadrinho",
+      "Sortear tema de tirinha HQ",
+      "RANDOM_HQ"
+    ],
+    [
+      "ideiabuild1",
+      "Build Minecraft: Torre Estelar",
+      "🧱 Construa uma torre circular de quartzo e vidro azul-turquesa com observatório no topo!"
+    ],
+    [
+      "ideiabuild2",
+      "Build Minecraft: Padaria Francesa",
+      "🥐 Fachada pastel com toldo listrado, vitrine de bolos e flores de cerejeira na calçada!"
+    ],
+    [
+      "ideiabuild3",
+      "Build Minecraft: Barco Casa",
+      "⛵ Um barco ancorado no rio decorado com lanternas, estúdio de música e rede no convés!"
+    ],
+    [
+      "ideiabuild4",
+      "Build Minecraft: Ponte das Cerejeiras",
+      "🌸 Ponte arqueada de madeira de cerejeira com lanternas penduradas sobre um lago de carpas!"
+    ],
+    [
+      "ideiabuild5",
+      "Build Minecraft: Cafeteria Coquette",
+      "🎀 Cafeteria rosa e branca com mesas ao ar livre, folhagens e sininho na porta!"
+    ],
+    [
+      "ideiabuild6",
+      "Build Minecraft: Biblioteca Subterrânea",
+      "📖 Salão circular escondido sob um poço com estantes gigantes e portal central!"
+    ],
+    [
+      "ideiabuild7",
+      "Build Minecraft: Estufa de Inverno",
+      "❄ Cúpula de vidro cheia de plantas tropicais iluminadas bem no meio de um bioma nevado!"
+    ],
+    [
+      "ideiabuild8",
+      "Build Minecraft: Arena 5v5",
+      "⚔ Arena simétrica com corredores de cobertura, torres altas e cápsulas de cura nas laterais!"
+    ],
+    [
+      "ideiabuild9",
+      "Build Minecraft: Vila nas Árvores",
+      "🌳 Casas conectadas por pontes suspensas no topo de árvores gigantes de selva!"
+    ],
+    [
+      "ideiabuild10",
+      "Build Minecraft: Farol Nevado",
+      "🗼 Farol listrado vermelho e branco com lâmpada giratória de redstone no topo!"
+    ],
+    [
+      "ideia3d1",
+      "Ideia Blender 3D: Miraculous",
+      "🧊 Modele um bracelete da Cobra ou caixa octogonal dos Miraculous com material metálico brilhante!"
+    ],
+    [
+      "ideia3d2",
+      "Ideia Blender 3D: Guitarra Estilizada",
+      "🎸 Uma guitarra low-poly azul turquesa com luz neon nas cordas e amplificador retrô!"
+    ],
+    [
+      "ideia3d3",
+      "Ideia Blender 3D: Quarto Isométrico",
+      "🏠 Um mini quarto aconchegante em visão isométrica com janela chovendo e LED no teto!"
+    ],
+    [
+      "ideia3d4",
+      "Ideia Blender 3D: Cápsula de Cura",
+      "💊 Cápsula futurista translúcida com fluido brilhante verde para jogo 5v5!"
+    ],
+    [
+      "ideia3d5",
+      "Ideia Blender 3D: Mascote Fofo",
+      "🐾 Um mini Kwami ou gatinho estilizado usando formas simples e olhos brilhantes!"
+    ],
+    [
+      "ideiaarte1",
+      "Desafio de Desenho: Cena Noturna",
+      "🎨 Desenhe um personagem usando apenas 3 tons de azul + 1 cor neon de destaque!"
+    ],
+    [
+      "ideiaarte2",
+      "Desafio de Desenho: Chibi",
+      "✒ Transforme seu personagem favorito em versão chibi segurando sua comida predileta!"
+    ],
+    [
+      "ideiaarte3",
+      "Desafio de Desenho: Traje Aquático",
+      "🌊 Crie uma versão aquática inédita de um herói com barbatanas e detalhes luminosos!"
+    ],
+    [
+      "ideiaarte4",
+      "Desafio de Desenho: Expressões",
+      "🎭 Desenhe 4 expressões rápidas do mesmo personagem: feliz, surpreso, sério e com sono!"
+    ],
+    [
+      "ideiaarte5",
+      "Desafio de Desenho: Objeto Mágico",
+      "💎 Crie o design de uma joia Miraculous inventada por você com o símbolo do animal!"
+    ],
+    [
+      "ideiaroblox1",
+      "Mecânica Roblox: Dash",
+      "⚡ Adicione um botão de Dash com cooldown visual na UI e rastro de partículas!"
+    ],
+    [
+      "ideiaroblox2",
+      "Mecânica Roblox: Lobby Interativo",
+      "🎮 Crie um lobby com placar 3D de vitórias, mini obby e área de escolha de classe!"
+    ],
+    [
+      "ideiaroblox3",
+      "Mecânica Roblox: Cutscene",
+      "🎬 Use `TweenService` na câmera para fazer uma introdução épica de 4 segundos antes da partida!"
+    ],
+    [
+      "ideiaroblox4",
+      "Mecânica Roblox: Bots Inteligentes",
+      "🤖 Use `PathfindingService` para os bots desviarem de obstáculos e buscarem cura quando o HP cair!"
+    ],
+    [
+      "ideiaroblox5",
+      "Mecânica Roblox: Emotes",
+      "💃 Crie uma roda de 4 emotes R6 para os jogadores comemorarem depois de uma vitória!"
+    ]
+  ],
+  "desafios_chat": [
+    [
+      "sorteiodupla",
+      "Sortear ação em dupla",
+      "✦ *${user}* e *${alvo}* formaram a dupla imbatível desta rodada!"
+    ],
+    [
+      "quemlembra",
+      "Nostalgia do chat",
+      "◈ Quem lembra qual foi a primeira mensagem que mandou quando entrou neste grupo?"
+    ],
+    [
+      "votacao1",
+      "Votação relâmpago #1",
+      "📊 *VOTAÇÃO:* Salgado assado ou salgado frito?"
+    ],
+    [
+      "votacao2",
+      "Votação relâmpago #2",
+      "📊 *VOTAÇÃO:* Chocolate ao leite, meio amargo ou branco?"
+    ],
+    [
+      "votacao3",
+      "Votação relâmpago #3",
+      "📊 *VOTAÇÃO:* Inverno com cobertor ou verão com piscina?"
+    ],
+    [
+      "votacao4",
+      "Votação relâmpago #4",
+      "📊 *VOTAÇÃO:* Acordar cedo sem sono ou virar a noite jogando?"
+    ],
+    [
+      "votacao5",
+      "Votação relâmpago #5",
+      "📊 *VOTAÇÃO:* Viajar pro passado ou viajar pro futuro?"
+    ],
+    [
+      "votacao6",
+      "Votação relâmpago #6",
+      "📊 *VOTAÇÃO:* Ter um dragão de estimação ou uma raposa mágica?"
+    ],
+    [
+      "votacao7",
+      "Votação relâmpago #7",
+      "📊 *VOTAÇÃO:* Música calma pra focar ou rock alto pra animar?"
+    ],
+    [
+      "votacao8",
+      "Votação relâmpago #8",
+      "📊 *VOTAÇÃO:* Série longa de 100 episódios ou filme épico de 2 horas?"
+    ],
+    [
+      "votacao9",
+      "Votação relâmpago #9",
+      "📊 *VOTAÇÃO:* Morar em Paris ou morar em Tóquio?"
+    ],
+    [
+      "votacao10",
+      "Votação relâmpago #10",
+      "📊 *VOTAÇÃO:* Poder de controlar o tempo ou poder de abrir portais?"
+    ],
+    [
+      "euja1",
+      "Eu Nunca #1",
+      "🎭 *EU NUNCA* fingi que não vi uma mensagem porque tava com preguiça de responder!"
+    ],
+    [
+      "euja2",
+      "Eu Nunca #2",
+      "🎭 *EU NUNCA* ri sozinho(a) lembrando de um meme antigo no meio da aula!"
+    ],
+    [
+      "euja3",
+      "Eu Nunca #3",
+      "🎭 *EU NUNCA* abri a geladeira, olhei pra dentro sem pegar nada e fechei!"
+    ],
+    [
+      "euja4",
+      "Eu Nunca #4",
+      "🎭 *EU NUNCA* falei 'vou dormir cedo hoje' e fui dormir às 2 da manhã!"
+    ],
+    [
+      "euja5",
+      "Eu Nunca #5",
+      "🎭 *EU NUNCA* troquei o nome de alguém sem querer no meio da conversa!"
+    ],
+    [
+      "euja6",
+      "Eu Nunca #6",
+      "🎭 *EU NUNCA* fiquei cantando uma música errada por anos achando que tava certa!"
+    ],
+    [
+      "euja7",
+      "Eu Nunca #7",
+      "🎭 *EU NUNCA* dei tchau pra alguém que na verdade tava acenando pra pessoa atrás de mim!"
+    ],
+    [
+      "euja8",
+      "Eu Nunca #8",
+      "🎭 *EU NUNCA* entrei num cômodo e esqueci completamente o que fui fazer lá!"
+    ],
+    [
+      "euja9",
+      "Eu Nunca #9",
+      "🎭 *EU NUNCA* mandei áudio e depois fiquei ouvindo minha própria voz!"
+    ],
+    [
+      "euja10",
+      "Eu Nunca #10",
+      "🎭 *EU NUNCA* maratonei episódios seguidos dizendo 'só mais um'!"
+    ],
+    [
+      "verdaderapida1",
+      "Pergunta Rápida #1",
+      "💬 Qual foi a melhor coisa que aconteceu na sua semana?"
+    ],
+    [
+      "verdaderapida2",
+      "Pergunta Rápida #2",
+      "💬 Se pudesse aprender um instrumento em 1 segundo, qual escolheria?"
+    ],
+    [
+      "verdaderapida3",
+      "Pergunta Rápida #3",
+      "💬 Qual personagem fictício seria seu melhor amigo na vida real?"
+    ],
+    [
+      "verdaderapida4",
+      "Pergunta Rápida #4",
+      "💬 Qual é a sua comida de conforto nos dias cansativos?"
+    ],
+    [
+      "verdaderapida5",
+      "Pergunta Rápida #5",
+      "💬 Qual música nunca sai da sua cabeça?"
+    ],
+    [
+      "verdaderapida6",
+      "Pergunta Rápida #6",
+      "💬 Se ganhasse uma passagem pra qualquer país amanhã, pra onde ia?"
+    ],
+    [
+      "verdaderapida7",
+      "Pergunta Rápida #7",
+      "💬 Qual é o seu horário favorito do dia (manhã, tarde ou madrugada)?"
+    ],
+    [
+      "verdaderapida8",
+      "Pergunta Rápida #8",
+      "💬 Qual jogo você nunca enjoa de jogar?"
+    ],
+    [
+      "verdaderapida9",
+      "Pergunta Rápida #9",
+      "💬 Qual é a sua cor estética favorita?"
+    ],
+    [
+      "verdaderapida10",
+      "Pergunta Rápida #10",
+      "💬 Se sua vida tivesse um título de episódio hoje, qual seria?"
+    ],
+    [
+      "desafiogrupo1",
+      "Desafio Express #1",
+      "⚡ Mande o 5º emoji dos seus recentes sem explicar o porquê!"
+    ],
+    [
+      "desafiogrupo2",
+      "Desafio Express #2",
+      "⚡ Escreva o nome do seu personagem favorito de trás pra frente!"
+    ],
+    [
+      "desafiogrupo3",
+      "Desafio Express #3",
+      "⚡ Diga uma palavra que comece com a última letra do seu nome!"
+    ],
+    [
+      "desafiogrupo4",
+      "Desafio Express #4",
+      "⚡ Mande sua figurinha mais aleatória da galeria agora!"
+    ],
+    [
+      "desafiogrupo5",
+      "Desafio Express #5",
+      "⚡ Fale 3 coisas que estão do seu lado esquerdo neste momento!"
+    ],
+    [
+      "desafiogrupo6",
+      "Desafio Express #6",
+      "⚡ Crie uma rima rápida com o nome do grupo!"
+    ],
+    [
+      "desafiogrupo7",
+      "Desafio Express #7",
+      "⚡ Descreva seu filme favorito usando só 3 emojis!"
+    ],
+    [
+      "desafiogrupo8",
+      "Desafio Express #8",
+      "⚡ Mande um elogio sincero para a pessoa que falou antes de você!"
+    ],
+    [
+      "desafiogrupo9",
+      "Desafio Express #9",
+      "⚡ Diga qual seria o nome da sua banda se o grupo formasse uma!"
+    ],
+    [
+      "desafiogrupo10",
+      "Desafio Express #10",
+      "⚡ Invente um nome de golpe especial pro seu personagem!"
+    ],
+    [
+      "nivelcaos2",
+      "Medidor de Caos do Grupo",
+      "RANDOM_PCT_CAOS"
+    ],
+    [
+      "nivelenergia2",
+      "Medidor de Energia",
+      "RANDOM_PCT_ENERGIA"
+    ],
+    [
+      "nivelcriatividade",
+      "Medidor de Criatividade",
+      "RANDOM_PCT_CRIA"
+    ],
+    [
+      "nivelestilo",
+      "Medidor de Estilo",
+      "RANDOM_PCT_ESTILO"
+    ],
+    [
+      "nivelcarisma",
+      "Medidor de Carisma",
+      "RANDOM_PCT_CARISMA"
+    ],
+    [
+      "nivelcoragem",
+      "Medidor de Coragem",
+      "RANDOM_PCT_CORAGEM"
+    ],
+    [
+      "nivelsabedoria",
+      "Medidor de Sabedoria",
+      "RANDOM_PCT_SAB"
+    ],
+    [
+      "nivelsorte2",
+      "Medidor de Sorte Extra",
+      "RANDOM_PCT_SORTE"
+    ]
+  ],
+  "miraculous_enciclopedia": [
+    [
+      "miralore1",
+      "Curiosidade Miraculous #1",
+      "🐞 O nome *Marinette* significa 'aquela que se eleva' e *Dupain* remete a 'pão' em francês!"
+    ],
+    [
+      "miralore2",
+      "Curiosidade Miraculous #2",
+      "🐾 *Adrien* vem de 'escuro/sombrio' e *Agreste* é o nome de uma espécie de borboleta!"
+    ],
+    [
+      "miralore3",
+      "Curiosidade Miraculous #3",
+      "🐍 *Luka* vem de 'luz' e o nome de herói *Viperion* junta víbora (*viper*) + *Hyperion*!"
+    ],
+    [
+      "miralore4",
+      "Curiosidade Miraculous #4",
+      "🦋 Os Kwamis são entidades abstratas nascidas no momento em que cada conceito surgiu no universo!"
+    ],
+    [
+      "miralore5",
+      "Curiosidade Miraculous #5",
+      "⏳ A *Segunda Chance* de Viperion permite voltar até 5 minutos no tempo quantas vezes quiser durante a transformação."
+    ],
+    [
+      "miralore6",
+      "Curiosidade Miraculous #6",
+      "🦊 *Trixx* representa o conceito da Ilusão e na dublagem brasileira a frase oficial é *'Trixx, disparar!'*"
+    ],
+    [
+      "miralore7",
+      "Curiosidade Miraculous #7",
+      "🐢 *Wayzz* é o Kwami da Proteção e viveu por mais de um século ao lado do Mestre Fu."
+    ],
+    [
+      "miralore8",
+      "Curiosidade Miraculous #8",
+      "🦚 O Miraculous do Pavão ficou danificado por décadas até ser consertado usando o Grimório traduzido."
+    ],
+    [
+      "miralore9",
+      "Curiosidade Miraculous #9",
+      "🐇 O Miraculous do Coelho (Fluff) é considerado um dos mais poderosos por acessar qualquer ponto da história na Toca."
+    ],
+    [
+      "miralore10",
+      "Curiosidade Miraculous #10",
+      "🐉 *Longg* (Dragão) é o único Kwami da caixa chinesa que concede três transformações elementais: Água, Vento e Relâmpago."
+    ],
+    [
+      "miralore11",
+      "Curiosidade Miraculous #11",
+      "🐝 *Pollen* sempre trata seus portadores com etiqueta real chamando-os de 'Minha Rainha' ou 'Meu Rei'."
+    ],
+    [
+      "miralore12",
+      "Curiosidade Miraculous #12",
+      "🧀 Plagg já confessou ter causado a extinção dos dinossauros e a inclinação da Torre de Pisa!"
+    ],
+    [
+      "miralore13",
+      "Curiosidade Miraculous #13",
+      "🎸 A guitarra do Luka foi inspirada no estilo do rock alternativo e na estética do Jagged Stone."
+    ],
+    [
+      "miralore14",
+      "Curiosidade Miraculous #14",
+      "⛵ O barco *Liberty* onde Luka e Juleka moram fica ancorado nas margens do Rio Sena, em Paris."
+    ],
+    [
+      "miralore15",
+      "Curiosidade Miraculous #15",
+      "🐉 *Fei Wu (Ladydragon)* usa o *Prodigious*, uma joia ainda mais antiga que os Miraculous, ligada aos 8 Renlings!"
+    ],
+    [
+      "miralore16",
+      "Curiosidade Miraculous #16",
+      "🦅 Em Nova York existe outra Caixa dos Miraculous (Nativo-Americana), de onde vem *Liiri*, o Kwami da Libertação!"
+    ],
+    [
+      "miralore17",
+      "Curiosidade Miraculous #17",
+      "⭐ No especial de Tóquio, a equipe *Stellar Force* usa poderes ligados à *Stellar Matrix* (incluindo Kazuno/Capricorn)!"
+    ],
+    [
+      "miralore18",
+      "Curiosidade Miraculous #18",
+      "🦋 Na 6ª temporada, *Cerise Bianca* se torna *Chrysalis* e cria *Ultrakumas* ainda mais difíceis de rastrear."
+    ],
+    [
+      "miralore19",
+      "Curiosidade Miraculous #19",
+      "🎭 *Félix Fathom (Argos)* devolveu os outros Miraculous mas manteve o do Pavão para proteger sua própria liberdade."
+    ],
+    [
+      "miralore20",
+      "Curiosidade Miraculous #20",
+      "📖 O *Grimório dos Miraculous* contém receitas secretas para 7 poções de evolução elemental (Água, Gelo, Espaço e mais)."
+    ],
+    [
+      "miralore21",
+      "Curiosidade Miraculous #21",
+      "❄️ Quando os Kwamis consomem a poção de Gelo, ganham patins e resistência ao frio extremo!"
+    ],
+    [
+      "miralore22",
+      "Curiosidade Miraculous #22",
+      "🌊 A forma *Aqua* concede barbatanas, respiração subaquática e comunicação clara embaixo d'água."
+    ],
+    [
+      "miralore23",
+      "Curiosidade Miraculous #23",
+      "🚀 A forma *Cosmo* cria asas energéticas capazes de voar no vácuo do espaço!"
+    ],
+    [
+      "miralore24",
+      "Curiosidade Miraculous #24",
+      "🐭 *Mullo* (Rato) permite ao portador se dividir em dezenas de clones minúsculos simultaneamente."
+    ],
+    [
+      "miralore25",
+      "Curiosidade Miraculous #25",
+      "🐯 *Roaar* (Tigre) desperta a *Colisão*, um golpe de energia capaz de derrubar barreiras gigantes."
+    ],
+    [
+      "miralore26",
+      "Curiosidade Miraculous #26",
+      "🐶 *Barkk* (Cachorro) permite puxar instantaneamente qualquer objeto que tenha sido tocado pela bola mágica."
+    ],
+    [
+      "miralore27",
+      "Curiosidade Miraculous #27",
+      "🐷 *Daizzi* (Porco) ativa o *Presente*, mostrando uma visão do maior desejo de felicidade do alvo."
+    ],
+    [
+      "miralore28",
+      "Curiosidade Miraculous #28",
+      "🐂 *Stompp* (Boi) concede *Resistência*, tornando o portador imune a ataques mágicos diretos."
+    ],
+    [
+      "miralore29",
+      "Curiosidade Miraculous #29",
+      "🐐 *Ziggy* (Cabra) ativa a *Gênese*, criando qualquer objeto comum imaginado sem poderes mágicos."
+    ],
+    [
+      "miralore30",
+      "Curiosidade Miraculous #30",
+      "🐓 *Orikko* (Galo) concede *Sublimação*, permitindo escolher uma habilidade sob demanda!"
+    ],
+    [
+      "miralore31",
+      "Curiosidade Miraculous #31",
+      "🐒 *Tuppu* (Macaco) ativa o *Alvoroço*, bagunçando completamente os poderes de qualquer oponente."
+    ],
+    [
+      "miralore32",
+      "Curiosidade Miraculous #32",
+      "🐴 *Kaalki* (Cavalo) abre portais instantâneos para qualquer lugar que o portador já conheça."
+    ],
+    [
+      "miralore33",
+      "Curiosidade Miraculous #33",
+      "🗼 A Torre Eiffel aparece em praticamente todos os episódios e é o ponto de encontro clássico dos heróis."
+    ],
+    [
+      "miralore34",
+      "Curiosidade Miraculous #34",
+      "🍦 Segundo a lenda de Paris na série, o sorvete do André combina as cores dos olhos/cabelos das almas gêmeas."
+    ],
+    [
+      "miralore35",
+      "Curiosidade Miraculous #35",
+      "📰 O *Ladyblog* criado pela Alya foi o primeiro portal de notícias dedicado aos heróis de Paris."
+    ],
+    [
+      "miralore36",
+      "Curiosidade Miraculous #36",
+      "🎨 *Nathaniel* e *Marc* fazem dupla criando quadrinhos sobre super-heróis na sala de artes da escola!"
+    ],
+    [
+      "miralore37",
+      "Curiosidade Miraculous #37",
+      "⚔️ *Kagami (Kyoko)* e *Adrien* treinam esgrima juntos sob orientação de Armand D'Argencourt."
+    ],
+    [
+      "miralore38",
+      "Curiosidade Miraculous #38",
+      "🏮 *Mestre Su-Han* é o Guardião Celestial treinado em *Mirakung-Fu*, capaz de enfrentar portadores sem usar joia."
+    ],
+    [
+      "miralore39",
+      "Curiosidade Miraculous #39",
+      "🌀 No Universo Reverso (Especial Paris), *Betterfly* usa o poder da Borboleta para o bem criando *Kamikos*!"
+    ],
+    [
+      "miralore40",
+      "Curiosidade Miraculous #40",
+      "🐞 Quando a Ladybug se tornou Guardiã da Caixa, ela passou a ter autoridade para entregar e recolher Miraculous."
+    ],
+    [
+      "miralore41",
+      "Curiosidade Miraculous #41",
+      "💎 Os Kwamis não aparecem em câmeras, celulares nem gravações eletrônicas — o que ajuda a manter o segredo!"
+    ],
+    [
+      "miralore42",
+      "Curiosidade Miraculous #42",
+      "🎶 A música do *Kitty Section* mistura baixo, guitarra, bateria e vocais cheios de energia punk-pop."
+    ],
+    [
+      "miralore43",
+      "Curiosidade Miraculous #43",
+      "🌙 Portadores adultos não sofrem o limite de 5 minutos após usar o poder especial — podem usar repetidamente!"
+    ],
+    [
+      "miralore44",
+      "Curiosidade Miraculous #44",
+      "🦋 Os Kwamis são obrigados pela magia do broche a obedecer às ordens literais de quem usa a joia."
+    ],
+    [
+      "miralore45",
+      "Curiosidade Miraculous #45",
+      "🌸 A *Casa dos Miraculous* original no Tibete foi restaurada após a derrota do Banquete (*Feast*)!"
+    ],
+    [
+      "miralore46",
+      "Curiosidade Miraculous #46",
+      "⚡ Unificar dois Miraculous ao mesmo tempo exige enorme equilíbrio mental e físico do portador."
+    ],
+    [
+      "miralore47",
+      "Curiosidade Miraculous #47",
+      "🎵 Luka foi o primeiro personagem além da Guardiã a descobrir as duas identidades secretas e guardar o segredo!"
+    ],
+    [
+      "miralore48",
+      "Curiosidade Miraculous #48",
+      "🐱 O bastão do Cat Noir se alonga até dezenas de metros, vira comunicador e até escudo giratório."
+    ],
+    [
+      "miralore49",
+      "Curiosidade Miraculous #49",
+      "🪀 O ioiô da Ladybug funciona como corda infinita, comunicador, escudo e portal de armazenamento da Caixa!"
+    ],
+    [
+      "miralore50",
+      "Curiosidade Miraculous #50",
+      "✨ O juramento oficial da Guardiã termina sempre com a pergunta: _'Posso confiar em você?'_"
+    ]
+  ],
+  "estudos_express": [
+    [
+      "dicamat1",
+      "Macete de Porcentagem",
+      "📐 *X% de Y* é sempre igual a *Y% de X*! Ex: 8% de 50 = 50% de 8 = *4*!"
+    ],
+    [
+      "dicamat2",
+      "Regra dos Sinais",
+      "📐 Na multiplicação/divisão: sinais iguais dão *+*, sinais diferentes dão *−*!"
+    ],
+    [
+      "dicamat3",
+      "Área do Triângulo",
+      "📐 `A = (base × altura) / 2` — metade de um retângulo!"
+    ],
+    [
+      "dicamat4",
+      "Área do Círculo",
+      "📐 `A = π × r²` (onde π ≈ 3,14 e `r` é o raio)."
+    ],
+    [
+      "dicamat5",
+      "Teorema de Pitágoras",
+      "📐 Num triângulo retângulo: `a² = b² + c²` (hipotenusa² = soma dos catetos²)."
+    ],
+    [
+      "dicamat6",
+      "Regra de Três Simples",
+      "📐 Multiplique em cruz (`a/b = c/x` → `a·x = b·c`) quando as grandezas forem diretamente proporcionais!"
+    ],
+    [
+      "dicamat7",
+      "Divisibilidade por 3",
+      "📐 Um número é divisível por 3 se a *soma dos seus algarismos* for divisível por 3! (Ex: 123 → 1+2+3=6 ✓)"
+    ],
+    [
+      "dicamat8",
+      "Divisibilidade por 9",
+      "📐 Se a soma dos algarismos for múltipla de 9, o número inteiro divide certinho por 9!"
+    ],
+    [
+      "dicamat9",
+      "Multiplicar por 11",
+      "📐 Para 2 dígitos (ex: `25 × 11`), some `2+5=7` e coloque no meio: *275*!"
+    ],
+    [
+      "dicamat10",
+      "Potência com expoente 0",
+      "📐 Qualquer número diferente de zero elevado a 0 vale sempre *1* (`5⁰ = 1`)!"
+    ],
+    [
+      "dicaport1",
+      "Mas vs Mais",
+      "📝 *Mas* = porém (ideia oposta). *Mais* = quantidade (oposto de menos)."
+    ],
+    [
+      "dicaport2",
+      "Mal vs Mau",
+      "📝 *Mal* é o oposto de *bem* (passou mal). *Mau* é o oposto de *bom* (lobo mau)."
+    ],
+    [
+      "dicaport3",
+      "Porque / Por que / Por quê / Porquê",
+      "📝 *Por que* (pergunta) · *Porque* (resposta) · *Por quê* (fim de frase) · *O porquê* (substantivo)."
+    ],
+    [
+      "dicaport4",
+      "A gente vs Agente",
+      "📝 *A gente* = nós. *Agente* = profissão/espião (agente secreto)."
+    ],
+    [
+      "dicaport5",
+      "Onde vs Aonde",
+      "📝 *Onde* = lugar parado (onde você está?). *Aonde* = movimento/destino (aonde você vai?)."
+    ],
+    [
+      "dicaport6",
+      "Há vs A (tempo)",
+      "📝 *Há* = passado (há 2 dias). *A* = futuro (daqui a 2 dias)."
+    ],
+    [
+      "dicaport7",
+      "Traz vs Trás",
+      "📝 *Traz* = verbo trazer. *Trás* = posição (para trás / atrás)."
+    ],
+    [
+      "dicaport8",
+      "Senão vs Se não",
+      "📝 *Senão* = caso contrário. *Se não* = condição (se não chover)."
+    ],
+    [
+      "dicaport9",
+      "Cessão / Sessão / Seção",
+      "📝 *Sessão* = tempo de filme/reunião · *Seção* = setor de loja · *Cessão* = ato de ceder."
+    ],
+    [
+      "dicaport10",
+      "Crase rápida",
+      "📝 Troque a palavra feminina por uma masculina: se virar *ao*, tem crase (*à*)!"
+    ],
+    [
+      "dicaing1",
+      "Inglês: False Friend 'Push'",
+      "🌍 *Push* significa *EMPURRAR* (e não puxar!). Puxar é *Pull*!"
+    ],
+    [
+      "dicaing2",
+      "Inglês: False Friend 'Pretend'",
+      "🌍 *Pretend* significa *FINGIR* (não pretender!). Pretender é *Intend*."
+    ],
+    [
+      "dicaing3",
+      "Inglês: False Friend 'Actually'",
+      "🌍 *Actually* significa *NA VERDADE* (e não atualmente, que é *Currently*)."
+    ],
+    [
+      "dicaing4",
+      "Inglês: False Friend 'Parents'",
+      "🌍 *Parents* significa *PAIS (mãe e pai)*. Parentes são *Relatives*!"
+    ],
+    [
+      "dicaing5",
+      "Inglês: 'Make' vs 'Do'",
+      "🌍 *Make* = criar/produzir (make a cake). *Do* = tarefas/ações (do homework)."
+    ],
+    [
+      "dicafr1",
+      "Francês: Cumprimentos",
+      "🇫🇷 *Bonjour* (Bom dia) · *Bonsoir* (Boa noite) · *Salut* (Oi) · *Merci* (Obrigado)."
+    ],
+    [
+      "dicafr2",
+      "Francês: Frases úteis",
+      "🇫🇷 *S'il vous plaît* (Por favor) · *De rien* (De nada) · *À bientôt* (Até logo)."
+    ],
+    [
+      "dicafr3",
+      "Francês de Miraculous",
+      "🇫🇷 *Papillon* (Borboleta) · *Coccinelle* (Joaninha) · *Chat Noir* (Gato Negro) · *Renard* (Raposa)."
+    ],
+    [
+      "dicajp1",
+      "Japonês: Cumprimentos",
+      "🇯🇵 *Ohayou* (Bom dia) · *Konnichiwa* (Olá) · *Konbanwa* (Boa noite) · *Arigatou* (Obrigado)."
+    ],
+    [
+      "dicajp2",
+      "Japonês: Expressões",
+      "🇯🇵 *Sugoi!* (Incrível!) · *Kawaii* (Fofo) · *Ganbatte!* (Dê o seu melhor!)."
+    ],
+    [
+      "dicahist1",
+      "História: Idade Média",
+      "🏛️ Durou da queda de Roma (476) até a queda de Constantinopla (1453) — quase mil anos!"
+    ],
+    [
+      "dicahist2",
+      "História: Renascimento",
+      "🎨 Movimento cultural dos séculos XIV–XVI que valorizou arte, ciência e o ser humano (Da Vinci, Michelangelo)."
+    ],
+    [
+      "dicahist3",
+      "História: Revolução Industrial",
+      "⚙️ Começou na Inglaterra no século XVIII com máquinas a vapor, fábricas e trens!"
+    ],
+    [
+      "dicahist4",
+      "História do Brasil: Ciclo do Ouro",
+      "⛏️ No século XVIII, Minas Gerais virou o centro econômico da colônia brasileira (Ouro Preto)."
+    ],
+    [
+      "dicahist5",
+      "História do Brasil: Abolição",
+      "📜 A Lei Áurea foi assinada em *13 de maio de 1888* encerrando oficialmente a escravidão no Brasil."
+    ],
+    [
+      "dicacien1",
+      "Ciências: Estados da Matéria",
+      "🧪 Sólido (forma fixa) · Líquido (forma do recipiente) · Gasoso (ocupa todo o espaço) · Plasma (estrelas/raios)."
+    ],
+    [
+      "dicacien2",
+      "Ciências: Velocidade Média",
+      "⚡ `Vm = ΔS / Δt` (distância percorrida dividida pelo tempo gasto!)."
+    ],
+    [
+      "dicacien3",
+      "Ciências: Cadeia Alimentar",
+      "🌿 Produtores (plantas) → Consumidores (animais) → Decompositores (fungos e bactérias)."
+    ],
+    [
+      "dicacien4",
+      "Ciências: Sistema Solar em Ordem",
+      "🪐 Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno!"
+    ],
+    [
+      "dicacien5",
+      "Ciências: Fases da Lua",
+      "🌙 Nova → Crescente → Cheia → Minguante (ciclo de ~29,5 dias)."
+    ],
+    [
+      "dicageo1",
+      "Geografia: Climas do Brasil",
+      "🗺️ Equatorial, Tropical, Semiárido, Tropical de Altitude, Litorâneo e Subtropical (Sul)."
+    ],
+    [
+      "dicageo2",
+      "Geografia: 5 Regiões do Brasil",
+      "🇧🇷 Norte, Nordeste, Centro-Oeste, Sudeste e Sul (26 estados + Distrito Federal)."
+    ],
+    [
+      "dicageo3",
+      "Geografia: Biomas Brasileiros",
+      "🌿 Amazônia, Cerrado, Mata Atlântica, Caatinga, Pantanal e Pampa."
+    ],
+    [
+      "dicageo4",
+      "Geografia: Pontos Cardeais",
+      "🧭 Norte (N), Sul (S), Leste (L/E — onde o sol nasce) e Oeste (O/W — onde se põe)."
+    ],
+    [
+      "dicageo5",
+      "Geografia: Fusos Horários",
+      "🕒 A Terra gira 15° por hora (360° ÷ 24h = 24 fusos horários ao redor do globo)."
+    ],
+    [
+      "dicared1",
+      "Redação: Estrutura",
+      "📄 Introdução (tema + tese) → Desenvolvimento 1 e 2 (argumentos) → Conclusão (fechamento/proposta)."
+    ],
+    [
+      "dicared2",
+      "Redação: Conectivos bons",
+      "📄 *Além disso*, *Portanto*, *Contudo*, *Dessa forma*, *Por outro lado*, *Em suma*."
+    ],
+    [
+      "dicaest1",
+      "Técnica Feynman",
+      "🧠 Estude um assunto e tente explicar em voz alta como se estivesse ensinando uma criança — fixa 3x mais!"
+    ],
+    [
+      "dicaest2",
+      "Revisão Espaçada",
+      "📅 Revisar em 1 dia, 7 dias e 30 dias impede o cérebro de esquecer a matéria antes da prova!"
+    ],
+    [
+      "dicaest3",
+      "Dica de Memória",
+      "✨ Dormir bem após estudar é quando o cérebro consolida tudo na memória de longo prazo."
+    ]
+  ],
+  "fatos_raros": [
+    [
+      "fatoraro1",
+      "Fato Raro #1",
+      "🐙 Polvos têm 3 corações e sangue azulado por causa do cobre na hemocianina!"
+    ],
+    [
+      "fatoraro2",
+      "Fato Raro #2",
+      "🦒 A língua de uma girafa pode medir quase meio metro e é escura para não queimar no sol!"
+    ],
+    [
+      "fatoraro3",
+      "Fato Raro #3",
+      "🐬 Golfinhos criam assobios únicos que funcionam como 'nomes' para chamar uns aos outros!"
+    ],
+    [
+      "fatoraro4",
+      "Fato Raro #4",
+      "🦥 Bichos-preguiça conseguem prender a respiração embaixo d'água por até 40 minutos!"
+    ],
+    [
+      "fatoraro5",
+      "Fato Raro #5",
+      "🦩 Flamingos nascem cinzentos e só ficam cor-de-rosa por causa da alimentação rica em carotenoides!"
+    ],
+    [
+      "fatoraro6",
+      "Fato Raro #6",
+      "🦦 Lontras-marinhas dormem de mãos dadas boiando na água para não se separarem com a correnteza!"
+    ],
+    [
+      "fatoraro7",
+      "Fato Raro #7",
+      "🐨 As impressões digitais dos coalas são tão parecidas com as humanas que confundem até microscópios!"
+    ],
+    [
+      "fatoraro8",
+      "Fato Raro #8",
+      "🐝 Uma abelha visita centenas de flores por viagem para produzir menos de 1/12 de colher de chá de mel na vida toda!"
+    ],
+    [
+      "fatoraro9",
+      "Fato Raro #9",
+      "🦈 O tubarão-da-groenlândia pode viver mais de 300 anos nas águas geladas do Ártico!"
+    ],
+    [
+      "fatoraro10",
+      "Fato Raro #10",
+      "🐧 Os pinguins-imperadores podem mergulhar a mais de 500 metros de profundidade!"
+    ],
+    [
+      "fatoraro11",
+      "Fato Raro #11",
+      "🌌 Em Vênus, um único dia (rotação) dura mais tempo do que um ano inteiro (volta ao redor do Sol)!"
+    ],
+    [
+      "fatoraro12",
+      "Fato Raro #12",
+      "🪐 Em Netuno e Urano, cientistas acreditam que a pressão extrema faz chover cristais de diamante!"
+    ],
+    [
+      "fatoraro13",
+      "Fato Raro #13",
+      "☀️ A luz do Sol leva cerca de 8 minutos e 20 segundos para viajar até a Terra!"
+    ],
+    [
+      "fatoraro14",
+      "Fato Raro #14",
+      "🌕 Sem atmosfera, o céu na Lua parece completamente preto mesmo em pleno meio-dia lunar!"
+    ],
+    [
+      "fatoraro15",
+      "Fato Raro #15",
+      "⭐ Existem mais estrelas no universo observável do que grãos de areia em todas as praias da Terra!"
+    ],
+    [
+      "fatoraro16",
+      "Fato Raro #16",
+      "🌋 Mais de 75% dos vulcões ativos do mundo ficam no chamado 'Círculo de Fogo do Pacífico'."
+    ],
+    [
+      "fatoraro17",
+      "Fato Raro #17",
+      "🌊 A Fossa das Marianas tem quase 11 km de profundidade — caberia o Everest inteiro com folga lá dentro!"
+    ],
+    [
+      "fatoraro18",
+      "Fato Raro #18",
+      "🌳 A árvore mais antiga viva conhecida (Matusalém, um pinheiro na Califórnia) tem mais de 4.800 anos!"
+    ],
+    [
+      "fatoraro19",
+      "Fato Raro #19",
+      "❄️ Nenhum floco de neve natural é 100% idêntico ao outro em nível molecular!"
+    ],
+    [
+      "fatoraro20",
+      "Fato Raro #20",
+      "🌈 Um arco-íris visto de um avião na verdade forma um círculo completo de 360 graus!"
+    ],
+    [
+      "fatoraro21",
+      "Fato Raro #21",
+      "⚡ Relâmpagos podem atingir a mesma torre alta dezenas de vezes por ano!"
+    ],
+    [
+      "fatoraro22",
+      "Fato Raro #22",
+      "🎵 Plantas reagem a vibrações sonoras — estudos mostram mudanças sutis no crescimento perto de certas frequências!"
+    ],
+    [
+      "fatoraro23",
+      "Fato Raro #23",
+      "🧠 O cérebro humano gera cerca de 20 watts de energia elétrica — o suficiente para acender uma lâmpada pequena!"
+    ],
+    [
+      "fatoraro24",
+      "Fato Raro #24",
+      "❤️ Em um único dia, seu coração bate cerca de 100.000 vezes sem parar!"
+    ],
+    [
+      "fatoraro25",
+      "Fato Raro #25",
+      "👀 Você não consegue espirrar mantendo os olhos abertos por reflexo automático do sistema nervoso!"
+    ],
+    [
+      "fatoraro26",
+      "Fato Raro #26",
+      "🦴 Os dentes humanos são a única parte dura do corpo que não se regenera sozinha."
+    ],
+    [
+      "fatoraro27",
+      "Fato Raro #27",
+      "🎧 O ouvido interno abriga o menor osso do corpo humano: o *estribo*, com cerca de 3 milímetros!"
+    ],
+    [
+      "fatoraro28",
+      "Fato Raro #28",
+      "🍫 O chocolate branco tecnicamente não leva massa de cacau — é feito com manteiga de cacau, leite e açúcar!"
+    ],
+    [
+      "fatoraro29",
+      "Fato Raro #29",
+      "🍯 O mel puro nunca estraga! Potes de mel com mais de 3.000 anos achados no Egito ainda eram comestíveis!"
+    ],
+    [
+      "fatoraro30",
+      "Fato Raro #30",
+      "🍌 A bananeira não é uma árvore de verdade — botanicamente, é a maior planta herbácea do mundo!"
+    ],
+    [
+      "fatoraro31",
+      "Fato Raro #31",
+      "🍓 O morango é a única fruta comum cujas sementes ficam todas do lado de fora da casca!"
+    ],
+    [
+      "fatoraro32",
+      "Fato Raro #32",
+      "🍍 Um abacaxi leva cerca de 18 a 24 meses para crescer completamente até ficar pronto pra colheita!"
+    ],
+    [
+      "fatoraro33",
+      "Fato Raro #33",
+      "🎮 O som clássico do Mario pegando moeda foi criado com apenas duas notas super rápidas: Si (B5) e Mi (E6)!"
+    ],
+    [
+      "fatoraro34",
+      "Fato Raro #34",
+      "🧱 A primeira versão do Minecraft foi programada em apenas 6 dias em maio de 2009!"
+    ],
+    [
+      "fatoraro35",
+      "Fato Raro #35",
+      "📱 O primeiro celular portátil da história (1973) pesava quase 1 quilo e levava 10 horas pra carregar!"
+    ],
+    [
+      "fatoraro36",
+      "Fato Raro #36",
+      "💻 O primeiro 'bug' de computador famoso (1947) foi literalmente uma mariposa presa dentro de um relé!"
+    ],
+    [
+      "fatoraro37",
+      "Fato Raro #37",
+      "🗼 A Torre Eiffel foi originalmente planejada para ser desmontada 20 anos após a Exposição de 1889!"
+    ],
+    [
+      "fatoraro38",
+      "Fato Raro #38",
+      "🏛️ A Grande Muralha da China não é uma parede única — é um conjunto de muralhas construídas ao longo de séculos!"
+    ],
+    [
+      "fatoraro39",
+      "Fato Raro #39",
+      "📚 O livro mais traduzido do mundo (além de textos religiosos) é *O Pequeno Príncipe*, traduzido para +500 idiomas!"
+    ],
+    [
+      "fatoraro40",
+      "Fato Raro #40",
+      "🎬 A primeira animação em longa-metragem colorida da Disney (*Branca de Neve*) estreou em 1937!"
+    ],
+    [
+      "fatoraro41",
+      "Fato Raro #41",
+      "🎻 Um violino clássico tem cerca de 70 peças individuais de madeira montadas com precisão milimétrica!"
+    ],
+    [
+      "fatoraro42",
+      "Fato Raro #42",
+      "🎸 A primeira guitarra elétrica de corpo sólido popularizada em massa surgiu nos anos 1950!"
+    ],
+    [
+      "fatoraro43",
+      "Fato Raro #43",
+      "♟️ Existem mais partidas possíveis de xadrez do que átomos no universo observável!"
+    ],
+    [
+      "fatoraro44",
+      "Fato Raro #44",
+      "🎲 Os lados opostos de um dado padrão de 6 lados sempre somam 7 (1+6, 2+5, 3+4)!"
+    ],
+    [
+      "fatoraro45",
+      "Fato Raro #45",
+      "🦋 Borboletas enxergam luz ultravioleta que os olhos humanos não conseguem ver!"
+    ],
+    [
+      "fatoraro46",
+      "Fato Raro #46",
+      "🦎 Camaleões não mudam de cor só para camuflagem — eles mudam principalmente conforme humor e temperatura!"
+    ],
+    [
+      "fatoraro47",
+      "Fato Raro #47",
+      "🦊 Raposas usam o campo magnético da Terra como mira para saltar sobre presas debaixo da neve!"
+    ],
+    [
+      "fatoraro48",
+      "Fato Raro #48",
+      "🐈 Os gatos têm mais de 20 músculos só para girar cada orelha em até 180 graus!"
+    ],
+    [
+      "fatoraro49",
+      "Fato Raro #49",
+      "🐕 O olfato de um cachorro é entre 10.000 e 100.000 vezes mais sensível que o humano!"
+    ],
+    [
+      "fatoraro50",
+      "Fato Raro #50",
+      "🌊 As marés dos oceanos são controladas principalmente pela atração gravitacional da Lua!"
+    ]
+  ],
+  "cultura_extras": [
+    [
+      "recomendacaoanime1",
+      "Anime de Ação",
+      "⚔ Recomendação: *Demon Slayer (Kimetsu no Yaiba)* — animação espetacular e lutas memoráveis!"
+    ],
+    [
+      "recomendacaoanime2",
+      "Anime de Mistério",
+      "🔍 Recomendação: *Death Note* ou *Erased* — suspense que prende do início ao fim!"
+    ],
+    [
+      "recomendacaoanime3",
+      "Anime Leve & Divertido",
+      "✨ Recomendação: *Spy x Family* — família falsa, espionagem e comédia nota 10!"
+    ],
+    [
+      "recomendacaoanime4",
+      "Anime Musical",
+      "🎸 Recomendação: *Bocchi the Rock!* ou *Your Lie in April* — pura emoção musical!"
+    ],
+    [
+      "recomendacaoanime5",
+      "Anime de Aventura",
+      "🌊 Recomendação: *Hunter x Hunter* ou *Frieren* — mundos gigantes cheios de alma!"
+    ],
+    [
+      "recomendacaofilme1",
+      "Filme de Animação",
+      "🎬 Recomendação: *Homem-Aranha no Aranhaverso* — arte, trilha sonora e história impecáveis!"
+    ],
+    [
+      "recomendacaofilme2",
+      "Filme de Natal",
+      "❄ Recomendação: *Klaus* (Netflix) — animação 2D belíssima e emocionante!"
+    ],
+    [
+      "recomendacaofilme3",
+      "Filme de Ficção",
+      "🚀 Recomendação: *Interestelar* — viagem espacial, tempo e trilha épica do Hans Zimmer!"
+    ],
+    [
+      "recomendacaofilme4",
+      "Filme de Aventura",
+      "🐉 Recomendação: *Como Treinar o Seu Dragão* — amizade inesquecível entre Soluço e Banguela!"
+    ],
+    [
+      "recomendacaofilme5",
+      "Filme Ghibli",
+      "🌿 Recomendação: *A Viagem de Chihiro* ou *O Castelo Animado* — magia pura!"
+    ],
+    [
+      "acordedo",
+      "Acorde de Dó Maior (C)",
+      "🎸 *C (Dó Maior):* Notas Dó – Mi – Sol · Dedo 1 (2ª corda casa 1), Dedo 2 (4ª casa 2), Dedo 3 (5ª casa 3)."
+    ],
+    [
+      "acordere",
+      "Acorde de Ré Maior (D)",
+      "🎸 *D (Ré Maior):* Notas Ré – Fá# – Lá · Som aberto e brilhante, super usado no pop e rock!"
+    ],
+    [
+      "acordemi",
+      "Acorde de Mi Menor (Em)",
+      "🎸 *Em (Mi Menor):* Notas Mi – Sol – Si · Apenas 2 dedos! Ótimo para começar a tocar violão/guitarra!"
+    ],
+    [
+      "acordefa",
+      "Acorde de Fá Maior (F)",
+      "🎸 *F (Fá Maior):* Notas Fá – Lá – Dó · Pestana clássica na 1ª casa (ou versão simplificada sem pestana!)."
+    ],
+    [
+      "acordesol",
+      "Acorde de Sol Maior (G)",
+      "🎸 *G (Sol Maior):* Notas Sol – Si – Ré · Um dos acordes mais encorpados do violão!"
+    ],
+    [
+      "acordela",
+      "Acorde de Lá Menor (Am)",
+      "🎸 *Am (Lá Menor):* Notas Lá – Dó – Mi · Som melancólico perfeito para melodias estilo Luka!"
+    ],
+    [
+      "acordesi",
+      "Acorde de Si Menor (Bm)",
+      "🎸 *Bm (Si Menor):* Notas Si – Ré – Fá# · Muito usado em baladas e rock alternativo!"
+    ],
+    [
+      "progressao1",
+      "Progressão Emocionante",
+      "♪ Experimente tocar: *Am → F → C → G* (funciona em centenas de músicas lindas!)."
+    ],
+    [
+      "progressao2",
+      "Progressão Rock/Pop",
+      "🎸 Experimente tocar: *Em → C → G → D* (vibe energética de show!)."
+    ],
+    [
+      "progressao3",
+      "Progressão Lo-Fi / Jazz",
+      "🎶 Experimente tocar: *Dm7 → G7 → Cmaj7 → A7* (super relaxante pra estudar!)."
+    ],
+    [
+      "dicaguitarra1",
+      "Dica de Guitarra #1",
+      "🎸 Trocar acordes bem devagar com metrônomo (60 BPM) faz você ficar rápido muito mais cedo!"
+    ],
+    [
+      "dicaguitarra2",
+      "Dica de Guitarra #2",
+      "🎸 Pressione a corda bem pertinho do traste metálico (sem subir nele) para o som sair limpo!"
+    ],
+    [
+      "dicaguitarra3",
+      "Dica de Guitarra #3",
+      "🎸 Afinar o instrumento antes de TODO treino educa o seu ouvido musical naturalmente!"
+    ],
+    [
+      "dicaguitarra4",
+      "Dica de Guitarra #4",
+      "🎸 Praticar 15 minutos todo dia rende muito mais do que 2 horas só no domingo!"
+    ],
+    [
+      "dicaguitarra5",
+      "Dica de Guitarra #5",
+      "🎸 No dedilhado (estilo Second Chance), deixe o polegar nos bordões e indicador/médio/anelar nas 3 agudas!"
+    ],
+    [
+      "dicamine1",
+      "Dica Minecraft: Camada Diamante",
+      "⛏️ Nas versões recentes (1.18+), a melhor altura para achar diamantes é entre *Y = -54 e -58*!"
+    ],
+    [
+      "dicamine2",
+      "Dica Minecraft: Camada Netherite",
+      "🔥 Detritos Ancestrais no Nether aparecem com mais frequência na altura *Y = 15*!"
+    ],
+    [
+      "dicamine3",
+      "Dica Minecraft: Balde de Água",
+      "💧 Sempre carregue um balde de água na hotbar — salva de quedas altas, lava e Endermen!"
+    ],
+    [
+      "dicamine4",
+      "Dica Minecraft: Encantamento Remendo",
+      "📖 O encantamento *Remendo (Mending)* conserta sua picareta/armadura automaticamente com XP!"
+    ],
+    [
+      "dicamine5",
+      "Dica Minecraft: Trocas com Aldeões",
+      "💎 Quebre e recoloque o atril de um bibliotecário sem trocar antes para sortear o livro encantado que quiser!"
+    ],
+    [
+      "dicabitlife1",
+      "Dica BitLife: Virar Ator",
+      "🎬 Faça aulas de atuação desde jovem, mantenha a aparência alta e entre no clube de teatro da escola!"
+    ],
+    [
+      "dicabitlife2",
+      "Dica BitLife: Ficar Bilionário",
+      "💰 Em BitLife, investir em negócios/cripto ou casar com a realeza de Mônaco multiplica o patrimônio rápido!"
+    ],
+    [
+      "dicabitlife3",
+      "Dica BitLife: Virar Presidente",
+      "🏛️ Estude Ciência Política/Direito, faça carreira jurídica, concorra a prefeito → governador → presidente!"
+    ],
+    [
+      "dicabitlife4",
+      "Dica BitLife: Espião Secreto",
+      "🕵️ Mantenha inteligência e saúde perto de 100% e treine artes marciais desde cedo!"
+    ],
+    [
+      "dicabitlife5",
+      "Dica BitLife: Músico Famoso",
+      "🎸 Comece aulas de voz/guitarra aos 8 anos para conseguir contrato de gravadora assim que fizer 18!"
+    ],
+    [
+      "marvelheroi1",
+      "Ficha Marvel: Homem-Aranha",
+      "🕷️ *Peter Parker:* Sentido-Aranha, agilidade sobre-humana, lançadores de teia e a lição eterna de responsabilidade!"
+    ],
+    [
+      "marvelheroi2",
+      "Ficha Marvel: Doutor Estranho",
+      "🌀 *Stephen Strange:* Mago Supremo, portais místicos, Dimensão Espelhada e domínio do Olho de Agamotto!"
+    ],
+    [
+      "marvelheroi3",
+      "Ficha Marvel: Yelena Belova",
+      "🖤 *Yelena:* Espiã treinada na Sala Vermelha, humor afiado, combate corpo a corpo impecável e lealdade à irmã!"
+    ],
+    [
+      "marvelheroi4",
+      "Ficha Marvel: Feiticeira Escarlate",
+      "🔴 *Wanda Maximoff:* Magia do Caos, telecinese e alteração da realidade em escala gigantesca!"
+    ],
+    [
+      "marvelheroi5",
+      "Ficha Marvel: Homem de Ferro",
+      "🦾 *Tony Stark:* Gênio inventor das armaduras Mark, IA J.A.R.V.I.S. e sacrifício heroico em Ultimato!"
+    ],
+    [
+      "marvelheroi6",
+      "Ficha Marvel: Pantera Negra",
+      "🐾 *T'Challa / Shuri:* Protetores de Wakanda com traje de Vibranium que absorve e devolve impacto cinético!"
+    ],
+    [
+      "marvelheroi7",
+      "Ficha Marvel: Thor",
+      "⚡ *Thor Odinson:* Deus do Trovão de Asgard, portador do Mjölnir e do Rompe-Tormentas!"
+    ],
+    [
+      "marvelheroi8",
+      "Ficha Marvel: Capitão América",
+      "🛡️ *Steve Rogers:* Super-soldado com escudo indestrutível de Vibranium e liderança inabalável!"
+    ],
+    [
+      "marvelheroi9",
+      "Ficha Marvel: Loki",
+      "🐍 *Loki:* Deus da Trapaça, mestre de ilusões que acabou se tornando o guardião das linhas do tempo!"
+    ],
+    [
+      "marvelheroi10",
+      "Ficha Marvel: Miles Morales",
+      "⚡ *Miles Morales:* Homem-Aranha do Brooklyn com camuflagem invisível e choque bioelétrico (*Venom Blast*)!"
+    ],
+    [
+      "playlistvibe1",
+      "Vibe de Playlist: Chuva & Foco",
+      "🌧️ Lo-Fi instrumental + piano suave + som de chuva de fundo."
+    ],
+    [
+      "playlistvibe2",
+      "Vibe de Playlist: Treino Pesado",
+      "⚡ Rock acelerado + eletrônica energética pra manter o ritmo lá em cima!"
+    ],
+    [
+      "playlistvibe3",
+      "Vibe de Playlist: Noite em Paris",
+      "🗼 Acústico de violão, indie francês suave e melodias melancólicas!"
+    ],
+    [
+      "playlistvibe4",
+      "Vibe de Playlist: Madrugada Gamer",
+      "🎮 Synthwave neon + trilhas épicas de jogos indie!"
+    ],
+    [
+      "playlistvibe5",
+      "Vibe de Playlist: Inverno & Natal",
+      "❄ Sinos suaves, violão natalino e clássicos aconchegantes!"
+    ]
+  ],
+  "extras_gerais": [
+    [
+      "metasemana",
+      "Definir meta da semana",
+      "★ *Meta da semana para ${user}:* escolher 1 projeto pra avançar todo dia 20 minutinhos!"
+    ],
+    [
+      "checkenergia",
+      "Checar energia do dia",
+      "RANDOM_PCT_ENERGIA"
+    ],
+    [
+      "checkhumor",
+      "Checar humor atual",
+      "RANDOM_HUMOR_V16"
+    ],
+    [
+      "checksorte",
+      "Checar sorte relâmpago",
+      "RANDOM_PCT_SORTE"
+    ],
+    [
+      "sorteionumero",
+      "Sortear número de 1 a 100",
+      "RANDOM_NUM100"
+    ],
+    [
+      "sorteioletraaz",
+      "Sortear uma letra (A–Z)",
+      "RANDOM_LETRA"
+    ],
+    [
+      "sorteiocor2",
+      "Sortear cor aleatória",
+      "RANDOM_COR_V16"
+    ],
+    [
+      "sorteioanimal",
+      "Sortear animal aleatório",
+      "RANDOM_ANIMAL_V16"
+    ],
+    [
+      "sorteiopais",
+      "Sortear país do mundo",
+      "RANDOM_PAIS_V16"
+    ],
+    [
+      "sorteiofruta",
+      "Sortear fruta gostosa",
+      "RANDOM_FRUTA_V16"
+    ],
+    [
+      "sorteiopizza",
+      "Sortear sabor de pizza",
+      "RANDOM_PIZZA_V16"
+    ],
+    [
+      "sorteiosorvete",
+      "Sortear sabor de sorvete",
+      "RANDOM_SORVETE_V16"
+    ],
+    [
+      "sorteioinstrumento",
+      "Sortear instrumento musical",
+      "RANDOM_INST_V16"
+    ],
+    [
+      "sorteioesporte",
+      "Sortear esporte",
+      "RANDOM_ESP_V16"
+    ],
+    [
+      "sorteiomateria",
+      "Sortear matéria pra revisar",
+      "RANDOM_MAT_V16"
+    ],
+    [
+      "sorteioelemento",
+      "Sortear elemento mágico",
+      "RANDOM_ELEM_V16"
+    ],
+    [
+      "sorteioestacao",
+      "Sortear estação do ano",
+      "RANDOM_EST_V16"
+    ],
+    [
+      "sorteioclima",
+      "Sortear clima do dia",
+      "RANDOM_CLIMA_V16"
+    ],
+    [
+      "sorteiohorario2",
+      "Sortear hora da sorte",
+      "RANDOM_HORA_V16"
+    ],
+    [
+      "sorteiodia2",
+      "Sortear dia marcante",
+      "RANDOM_DIA_V16"
+    ],
+    [
+      "batalhapedra",
+      "Mini Duelo: Pedra",
+      "RANDOM_PPT_PEDRA"
+    ],
+    [
+      "batalhapapel",
+      "Mini Duelo: Papel",
+      "RANDOM_PPT_PAPEL"
+    ],
+    [
+      "batalhatesoura",
+      "Mini Duelo: Tesoura",
+      "RANDOM_PPT_TESOURA"
+    ],
+    [
+      "sorteiocard",
+      "Tirar carta colecionável",
+      "RANDOM_CARD_V16"
+    ],
+    [
+      "bauouro",
+      "Abrir baú de imaginação",
+      "RANDOM_BAU_V16"
+    ],
+    [
+      "oraculoluka",
+      "Conselho do Luka",
+      "RANDOM_LUKA_V16"
+    ],
+    [
+      "oraculotik",
+      "Conselho da Tikki",
+      "RANDOM_TIKKI_V16"
+    ],
+    [
+      "oraculoplagg",
+      "Zoeira do Plagg",
+      "RANDOM_PLAGG_V16"
+    ],
+    [
+      "oraculosass",
+      "Sabedoria do Sass",
+      "RANDOM_SASS_V16"
+    ],
+    [
+      "oraculofu",
+      "Provérbio do Mestre Fu",
+      "RANDOM_FU_V16"
+    ],
+    [
+      "separador1",
+      "Separador Viperion",
+      "```╭─ 🐍 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 🎸 ─╮```"
+    ],
+    [
+      "separador2",
+      "Separador Coquette",
+      "```𓂃 ࣪˖ ִֶָ ୨୧ ⋆｡°✩ ♡ ✩°｡⋆ ୨୧ ִֶָ˖ ࣪ 𓂃```"
+    ],
+    [
+      "separador3",
+      "Separador Inverno",
+      "```°‧ ❄ ·｡ ⊹ ₊ ✦ ❄ ✦ ₊ ⊹ ｡· ❄ ‧°```"
+    ],
+    [
+      "separador4",
+      "Separador Paris",
+      "```͝ ⏝ ‿ ︶ ✧ 🗼 🐞 🐾 ✧ ︶ ‿ ⏝ ͝```"
+    ],
+    [
+      "separador5",
+      "Separador Musical",
+      "```◁◁  ❚❚  ▷▷  ──●──── 𝐒ꫀ𝖼𝗈𝗇𝖽 𝓒𝗁ɑ𝗇𝖼ꫀ```"
+    ],
+    [
+      "separador6",
+      "Separador Estelar",
+      "```☆*:.｡. ✦ ━━ ★ ━━ ✦ .｡.:*☆```"
+    ],
+    [
+      "separador7",
+      "Separador Sombrio",
+      "```╭━━ ❖ ━━ 🦋 ━━ 🌙 ━━ ❖ ━━╮```"
+    ],
+    [
+      "separador8",
+      "Separador Flores",
+      "```°‧ ✿ ⋆｡ ⊹ ₊ ✦ 🌸 ✦ ₊ ⊹ ｡⋆ ❀ ‧°```"
+    ],
+    [
+      "separador9",
+      "Separador Oceano",
+      "```°‧ 𓆝 𓆟 ·｡ ⊹ ₊ ✦ 𓇼 ✦ ₊ ⊹ ｡· 𓆞 𓆝 ‧°```"
+    ],
+    [
+      "separador10",
+      "Separador Minimalista",
+      "```─── ✦ ◈ ∞ ◈ ✦ ───```"
+    ],
+    [
+      "kaopackfeliz",
+      "Pack Kaomojis Felizes",
+      "✦ `(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧` · `(｡•̀ᴗ-)✧` · `(˶˃ ᵕ ˂˶)` · `☆*:.｡.o(≧▽≦)o.｡.:*☆`"
+    ],
+    [
+      "kaopackfofo",
+      "Pack Kaomojis Fofos",
+      "♡ `( ˘ ³˘)♡` · `(｡･ω･｡)ﾉ♡` · `(っ˘ω˘ς )` · `( ˘͈ ᵕ ˘͈ )`"
+    ],
+    [
+      "kaopackmusica",
+      "Pack Kaomojis Musicais",
+      "♪ `♪(´ε｀ )` · `ヽ(o´∀`)ﾉ♪` · `ヾ(´〇`)ﾉ♪♪♪` · `(〜￣▽￣)〜`"
+    ],
+    [
+      "kaopackbravo",
+      "Pack Kaomojis Bravos",
+      "❖ `(ง •̀_•́)ง` · `(╬ಠ益ಠ)` · `(ノಠ益ಠ)ノ` · `(｀^´)`"
+    ],
+    [
+      "kaopacktriste",
+      "Pack Kaomojis Tristes",
+      "❄ `(╥﹏╥)` · `(っ- ‸ – ς)` · `(｡•́︿•̀｡)` · `( ´•̥̥̥ω•̥̥̥` )"
+    ],
+    [
+      "kaopackchoque",
+      "Pack Kaomojis Surpresos",
+      "◈ `(⊙_⊙;)` · `(°ロ°)!` · `Σ(°△°|||)` · `(O_O;)`"
+    ],
+    [
+      "simbolocoracao",
+      "Símbolos de Coração",
+      "`♡ ღ ❥ ❣ დ ۵ ♥ ❤ 𓆩♡𓆪 ୨♡୧`"
+    ],
+    [
+      "simboloestrela",
+      "Símbolos de Estrela",
+      "`✦ ✧ ★ ☆ ⋆ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ✴ ✵ ✶`"
+    ],
+    [
+      "simboloborda",
+      "Símbolos de Borda & RP",
+      "`୨ৎ ୨୧ 𓂃 ࣪˖ ִֶָ ༄ ◈ ❖ ∞ ∘˚˳° 𓇼 𓏲 𓆩◈𓆪`"
+    ],
+    [
+      "simbolomusica",
+      "Símbolos Musicais",
+      "`♪ ♫ ♬ ♩ ♭ ♮ ♯ 𝄞 ◁◁ ❚❚ ▷▷ ──●────`"
+    ]
+  ]
+}

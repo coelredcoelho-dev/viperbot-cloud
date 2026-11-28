@@ -1,0 +1,671 @@
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const { spawn, spawnSync } = require('child_process');
+const axios = require('axios');
+
+const TEMP_DIR = path.join(os.tmpdir(), 'viper_media_v8');
+if (!fs.existsSync(TEMP_DIR)) fs.mkdirSync(TEMP_DIR, { recursive: true });
+
+function comandoExiste(bin) {
+  const r = spawnSync('which', [bin], { encoding: 'utf8' });
+  return r.status === 0;
+}
+
+function limparArquivo(p) {
+  try { if (p && fs.existsSync(p)) fs.unlinkSync(p); } catch {}
+}
+
+function rodarBinarioSeguro(bin, args, timeoutMs = 45000) {
+  return new Promise((resolve, reject) => {
+    let stdout = '';
+    let stderr = '';
+    let finalizado = false;
+
+    const proc = spawn(bin, args, {
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, PYTHONUNBUFFERED: '1' }
+    });
+
+    const timer = setTimeout(() => {
+      if (!finalizado) {
+        finalizado = true;
+        try { proc.kill('SIGKILL'); } catch {}
+        reject(new Error(`Tempo limite (${Math.round(timeoutMs / 1000)}s) excedido em ${bin}.`));
+      }
+    }, timeoutMs);
+
+    proc.stdout.on('data', d => {
+      if (stdout.length < 2 * 1024 * 1024) stdout += d.toString('utf8');
+    });
+    proc.stderr.on('data', d => {
+      if (stderr.length < 512 * 1024) stderr += d.toString('utf8');
+    });
+
+    proc.on('error', err => {
+      if (finalizado) return;
+      finalizado = true;
+      clearTimeout(timer);
+      reject(err);
+    });
+
+    proc.on('close', code => {
+      if (finalizado) return;
+      finalizado = true;
+      clearTimeout(timer);
+      if (code === 0) resolve({ stdout, stderr });
+      else reject(new Error((stderr || stdout || `${bin} falhou (código ${code})`).slice(-320)));
+    });
+  });
+}
+
+function criarExifSticker(packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉 · ∞', author = 'Coelred') {
+  const json = JSON.stringify({
+    'sticker-pack-id': 'com.viperbot.temporessonado',
+    'sticker-pack-name': packname,
+    'sticker-pack-publisher': author,
+    'emojis': ['🐍', '🎸', '❄']
+  });
+  const exifAttr = Buffer.from([
+    0x49, 0x49, 0x2A, 0x00, 0x08, 0x00, 0x00, 0x00,
+    0x01, 0x00, 0x41, 0x57, 0x07, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x16, 0x00, 0x00, 0x00
+  ]);
+  const jsonBuf = Buffer.from(json, 'utf8');
+  exifAttr.writeUInt32LE(jsonBuf.length, 14);
+  return Buffer.concat([exifAttr, jsonBuf]);
+}
+
+function adicionarExifWebp(webpBuf, packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉 · ∞', author = 'Coelred') {
+  try {
+    if (!Buffer.isBuffer(webpBuf) || webpBuf.length < 16) return webpBuf;
+    if (webpBuf.slice(0, 4).toString('ascii') !== 'RIFF') return webpBuf;
+    if (webpBuf.slice(8, 12).toString('ascii') !== 'WEBP') return webpBuf;
+
+    const exifData = criarExifSticker(packname, author);
+    const exifChunkHeader = Buffer.alloc(8);
+    exifChunkHeader.write('EXIF', 0, 4, 'ascii');
+    exifChunkHeader.writeUInt32LE(exifData.length, 4);
+    const pad = exifData.length % 2 === 1 ? Buffer.from([0x00]) : Buffer.alloc(0);
+    const exifChunk = Buffer.concat([exifChunkHeader, exifData, pad]);
+
+    const firstFourCC = webpBuf.slice(12, 16).toString('ascii');
+
+    if (firstFourCC === 'VP8X') {
+      const out = Buffer.concat([webpBuf, exifChunk]);
+      out[20] = out[20] | 0x08;
+      out.writeUInt32LE(out.length - 8, 4);
+      return out;
+    }
+
+    const vp8x = Buffer.alloc(18);
+    vp8x.write('VP8X', 0, 4, 'ascii');
+    vp8x.writeUInt32LE(10, 4);
+    vp8x[8] = 0x08 | (firstFourCC === 'VP8L' ? 0x10 : 0x00);
+    const wMinus1 = 511, hMinus1 = 511;
+    vp8x[12] = wMinus1 & 0xff; vp8x[13] = (wMinus1 >> 8) & 0xff; vp8x[14] = (wMinus1 >> 16) & 0xff;
+    vp8x[15] = hMinus1 & 0xff; vp8x[16] = (hMinus1 >> 8) & 0xff; vp8x[17] = (hMinus1 >> 16) & 0xff;
+
+    const payload = webpBuf.slice(12);
+    const body = Buffer.concat([Buffer.from('WEBP', 'ascii'), vp8x, payload, exifChunk]);
+    const header = Buffer.alloc(8);
+    header.write('RIFF', 0, 4, 'ascii');
+    header.writeUInt32LE(body.length, 4);
+    return Buffer.concat([header, body]);
+  } catch {
+    return webpBuf;
+  }
+}
+
+/**
+ * FIGURINHAS QUADRADAS CHEIAS (512x512 ESTICADAS) COM SUPORTE ATÉ 20 SEGUNDOS!
+ * Ajusta automaticamente FPS/qualidade para ficar abaixo de ~950KB (limite do WhatsApp).
+ */
+async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur = 30, packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉 · ∞', author = 'Coelred' } = {}) {
+  if (!comandoExiste('ffmpeg')) {
+    throw new Error('ffmpeg não instalado! No Termux rode: pkg install -y ffmpeg');
+  }
+  const durLimite = Math.max(3, Math.min(45, Number(maxDur) || 30));
+  const stamp = `st_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
+  const outPath = path.join(TEMP_DIR, `${stamp}.webp`);
+  fs.writeFileSync(inPath, buffer);
+
+  try {
+    if (!animado) {
+      const args = [
+        '-nostdin', '-y', '-i', inPath,
+        '-vframes', '1',
+        '-vf', 'scale=512:512,setsar=1',
+        '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '3', '-q:v', '78',
+        outPath
+      ];
+      await rodarBinarioSeguro('ffmpeg', args, 18000);
+    } else {
+      // Escalonamento inteligente para conseguir figurinhas de até 20 segundos dentro do limite de peso do WhatsApp!
+      // Escalonamento adaptativo para suportar vídeos de 30s (e até 45s!) abaixo do limite de peso do WhatsApp (~960KB)
+      const tentativas = durLimite <= 12
+        ? [
+            { fps: 12, dur: durLimite, q: 50, size: 512 },
+            { fps: 9,  dur: durLimite, q: 36, size: 360 },
+            { fps: 6,  dur: durLimite, q: 25, size: 256 }
+          ]
+        : [
+            { fps: 9,  dur: durLimite, q: 38, size: 360 },
+            { fps: 7,  dur: durLimite, q: 28, size: 280 },
+            { fps: 5,  dur: durLimite, q: 22, size: 220 },
+            { fps: 4,  dur: durLimite, q: 16, size: 180 },
+            { fps: 5,  dur: Math.min(durLimite, 20), q: 20, size: 200 }
+          ];
+      for (const cfg of tentativas) {
+        limparArquivo(outPath);
+        const args = [
+          '-nostdin', '-y', '-i', inPath,
+          '-map', '0:v:0',
+          '-an',
+          '-t', String(cfg.dur),
+          '-vf', `fps=${cfg.fps},scale=${cfg.size}:${cfg.size},setsar=1`,
+          '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '2',
+          '-q:v', String(cfg.q), '-loop', '0', '-preset', 'default',
+          outPath
+        ];
+        await rodarBinarioSeguro('ffmpeg', args, 65000);
+        if (fs.existsSync(outPath) && fs.statSync(outPath).size <= 960 * 1024) {
+          break;
+        }
+      }
+      if (!fs.existsSync(outPath)) {
+        throw new Error('Não foi possível converter este vídeo em figurinha.');
+      }
+    }
+
+    const webp = fs.readFileSync(outPath);
+    return adicionarExifWebp(webp, packname, author);
+  } finally {
+    limparArquivo(inPath);
+    limparArquivo(outPath);
+  }
+}
+
+/**
+ * FIGURINHA COM SOM (ATÉ 20s):
+ * Gera a figurinha animada (WebP 512x512 esticada) + extrai o áudio sincronizado em MP3/OGG
+ * para enviar juntos no chat!
+ */
+async function criarStickerComSom(buffer, { ext = 'mp4', maxDur = 20 } = {}) {
+  if (!comandoExiste('ffmpeg')) {
+    throw new Error('ffmpeg não instalado! No Termux rode: pkg install -y ffmpeg');
+  }
+  const dur = Math.max(3, Math.min(20, Number(maxDur) || 20));
+  const stamp = `ss_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
+  const outMp4 = path.join(TEMP_DIR, `${stamp}_sq.mp4`);
+  fs.writeFileSync(inPath, buffer);
+
+  try {
+    // Gera um único MP4 quadrado 512x512 esticado (sem bordas) COM ÁUDIO AAC (até 20s)
+    // No WhatsApp atual, vídeo quadrado 1:1 sem legenda reproduz automaticamente no chat com o ícone 🔇 para ativar o som!
+    const args = [
+      '-nostdin', '-y', '-i', inPath,
+      '-t', String(dur),
+      '-vf', 'scale=512:512,setsar=1',
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26',
+      '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
+      '-movflags', '+faststart',
+      outMp4
+    ];
+    await rodarBinarioSeguro('ffmpeg', args, 65000);
+    if (!fs.existsSync(outMp4) || fs.statSync(outMp4).size < 1000) {
+      throw new Error('Falha ao gerar figurinha-vídeo quadrada com som.');
+    }
+    return { videoBuffer: fs.readFileSync(outMp4) };
+  } finally {
+    limparArquivo(inPath);
+    limparArquivo(outMp4);
+  }
+}
+
+/**
+ * 25 EFEITOS REAIS DE MODIFICADOR DE ÁUDIO VIA FFMPEG!
+ */
+const AUDIO_FILTERS = {
+  bass:        'equalizer=f=60:width_type=h:width=60:g=16,equalizer=f=120:width_type=h:width=80:g=10',
+  grave:       'equalizer=f=65:width_type=h:width=70:g=15',
+  estourado:   'acrusher=level_in=8:level_out=18:bits=8:mode=log:aa=1,volume=3.5',
+  earrape:     'acrusher=level_in=10:level_out=20:bits=6:mode=log:aa=1,volume=4.0',
+  esquilo:     'asetrate=44100*1.45,aresample=44100,atempo=0.92',
+  fino:        'asetrate=44100*1.35,aresample=44100',
+  chipmunk:    'asetrate=44100*1.55,aresample=44100,atempo=0.88',
+  grosso:      'asetrate=44100*0.72,aresample=44100,atempo=1.12',
+  demonio:     'asetrate=44100*0.62,aresample=44100,aecho=0.8:0.88:60:0.4',
+  gravevoz:    'asetrate=44100*0.78,aresample=44100',
+  vozrobo:     'afftfilt=real=\'hypot(re,im)*sin(0)\':imag=\'hypot(re,im)*cos(0)\':win_size=512:overlap=0.75',
+  reverb:      'aecho=0.8:0.9:60|120|180:0.45|0.32|0.22',
+  eco:         'aecho=0.8:0.85:260|520:0.5|0.3',
+  caverna:     'aecho=0.8:0.9:150|300|450:0.5|0.35|0.2',
+  slowed:      'asetrate=44100*0.84,aresample=44100,aecho=0.8:0.88:90|180:0.35|0.2',
+  lento:       'atempo=0.75',
+  nightcore:   'asetrate=44100*1.25,aresample=44100',
+  rapido:      'atempo=1.45',
+  acelerar:    'atempo=1.65',
+  reverso:     'areverse',
+  audio8d:     'apulsator=hz=0.18',
+  telefone:    'highpass=f=300,lowpass=f=3200,acompressor',
+  radio:       'highpass=f=450,lowpass=f=2800,acrusher=bits=10:mode=lin',
+  subaquatico: 'lowpass=f=420,aecho=0.8:0.7:80:0.3',
+  alienvoz:    'tremolo=f=12:d=0.85,asetrate=44100*1.15,aresample=44100',
+  chorusaudio: 'chorus=0.5:0.9:50|60|40:0.4|0.32|0.3:0.25|0.4|0.3:2|2.3|1.3',
+  flanger:     'flanger=delay=8:depth=4:speed=0.7',
+  sussurro:    'highpass=f=700,aecho=0.7:0.85:45:0.3,volume=0.85',
+  volumealto:  'volume=2.6',
+  volumebaixo: 'volume=0.4',
+  tovoice:     'anull'
+};
+
+async function aplicarEfeitoAudio(buffer, efeito, ext = 'ogg') {
+  if (!comandoExiste('ffmpeg')) throw new Error('ffmpeg não instalado!');
+  const filtro = AUDIO_FILTERS[efeito];
+  if (!filtro) throw new Error(`Efeito de áudio '${efeito}' desconhecido.`);
+
+  const stamp = `af_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
+  const outMp3 = path.join(TEMP_DIR, `${stamp}_fx.mp3`);
+  const outOgg = path.join(TEMP_DIR, `${stamp}_fx.ogg`);
+  fs.writeFileSync(inPath, buffer);
+
+  try {
+    const querPtt = efeito === 'tovoice';
+    const extraTime = efeito === 'cortar15' ? ['-t', '15'] : [];
+
+    if (querPtt) {
+      await rodarBinarioSeguro('ffmpeg', [
+        '-nostdin', '-y', '-i', inPath, '-vn', '-c:a', 'libopus', '-b:a', '64k', outOgg
+      ], 35000);
+      return { buffer: fs.readFileSync(outOgg), mimetype: 'audio/ogg; codecs=opus', ptt: true };
+    }
+
+    await rodarBinarioSeguro('ffmpeg', [
+      '-nostdin', '-y', '-i', inPath, '-vn', ...extraTime,
+      '-af', filtro, '-b:a', '128k', outMp3
+    ], 40000);
+    return { buffer: fs.readFileSync(outMp3), mimetype: 'audio/mpeg', ptt: false };
+  } finally {
+    limparArquivo(inPath);
+    limparArquivo(outMp3);
+    limparArquivo(outOgg);
+  }
+}
+
+/**
+ * 25 EFEITOS REAIS DE MODIFICADOR DE IMAGEM VIA FFMPEG!
+ */
+const IMAGE_FILTERS = {
+  pb:          'hue=s=0',
+  sepia:       'colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131',
+  negativo:    'negate',
+  blur:        'boxblur=10:2',
+  pixel:       'scale=iw/12:ih/12:flags=neighbor,scale=iw*12:ih*12:flags=neighbor',
+  espelhar:    'hflip',
+  pontacabeca: 'vflip',
+  girar90:     'transpose=1',
+  girar180:    'transpose=1,transpose=1',
+  brilho:      'eq=brightness=0.22:contrast=1.08',
+  escuro:      'eq=brightness=-0.28:contrast=1.15',
+  saturado:    'eq=saturation=2.6:contrast=1.2',
+  deepfry:     'eq=contrast=2.2:saturation=3.5:brightness=0.08,unsharp=7:7:2.5:7:7:0.0',
+  glitch:      'rgbashift=rh=-14:bh=14:rv=4:bv=-4,eq=contrast=1.25:saturation=1.4',
+  neon:        'edgedetect=low=0.1:high=0.3:mode=colormix',
+  desenho:     'edgedetect=mode=wires,negate,hue=s=0',
+  vintage:     'colorchannelmixer=.35:.65:.15:0:.30:.62:.16:0:.22:.48:.14,vignette=PI/3.5',
+  vinheta:     'vignette=PI/3',
+  frio:        'colorbalance=bs=0.35:bm=0.28:bh=0.22:rs=-0.12',
+  quente:      'colorbalance=rs=0.32:rm=0.25:gs=0.10:bs=-0.22',
+  roxo:        'colorbalance=rs=0.25:bs=0.38:gm=-0.18:rm=0.20:bm=0.30',
+  rosa:        'colorbalance=rs=0.32:bs=0.22:gh=-0.06,eq=brightness=0.06:saturation=1.15',
+  nitidez:     'unsharp=5:5:1.5:5:5:0.0',
+  quadrado:    'scale=720:720,setsar=1',
+  sombrio:     'hue=s=0.25,eq=contrast=1.45:brightness=-0.18,vignette=PI/2.6'
+};
+
+async function aplicarEfeitoImagem(buffer, efeito, ext = 'jpg') {
+  if (!comandoExiste('ffmpeg')) throw new Error('ffmpeg não instalado!');
+  const filtro = IMAGE_FILTERS[efeito];
+  if (!filtro) throw new Error(`Efeito de imagem '${efeito}' desconhecido.`);
+
+  const stamp = `if_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
+  const outPath = path.join(TEMP_DIR, `${stamp}_out.png`);
+  fs.writeFileSync(inPath, buffer);
+
+  try {
+    await rodarBinarioSeguro('ffmpeg', [
+      '-nostdin', '-y', '-i', inPath, '-vframes', '1', '-vf', filtro, outPath
+    ], 25000);
+    return fs.readFileSync(outPath);
+  } finally {
+    limparArquivo(inPath);
+    limparArquivo(outPath);
+  }
+}
+
+async function converterMidiaRapido(buffer, acao, ext = 'bin') {
+  if (!comandoExiste('ffmpeg')) throw new Error('ffmpeg não instalado.');
+  const stamp = `cv_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
+  fs.writeFileSync(inPath, buffer);
+
+  let outPath = '';
+  let args = [];
+  if (acao === 'toimg') {
+    outPath = path.join(TEMP_DIR, `${stamp}_out.png`);
+    args = ['-nostdin', '-y', '-i', inPath, '-vframes', '1', outPath];
+  } else if (acao === 'tomp3') {
+    outPath = path.join(TEMP_DIR, `${stamp}_out.mp3`);
+    args = ['-nostdin', '-y', '-i', inPath, '-vn', '-b:a', '128k', outPath];
+  } else if (acao === 'tomp4') {
+    outPath = path.join(TEMP_DIR, `${stamp}_out.mp4`);
+    args = ['-nostdin', '-y', '-i', inPath, '-movflags', 'faststart', '-pix_fmt', 'yuv420p', '-preset', 'ultrafast', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', outPath];
+  } else {
+    limparArquivo(inPath);
+    throw new Error('Ação inválida.');
+  }
+
+  try {
+    await rodarBinarioSeguro('ffmpeg', args, 35000);
+    return fs.readFileSync(outPath);
+  } finally {
+    limparArquivo(inPath);
+    limparArquivo(outPath);
+  }
+}
+
+async function buscarYouTubeRapido(query, limite = 5) {
+  try {
+    const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&hl=pt&gl=BR`;
+    const { data: html } = await axios.get(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        'Accept-Language': 'pt-BR,pt;q=0.9'
+      },
+      timeout: 9000
+    });
+
+    const match = html.match(/var ytInitialData = (\{.*?\});<\/script>/s) || html.match(/ytInitialData"\s*:\s*(\{.*?\});/s);
+    if (match) {
+      const json = JSON.parse(match[1]);
+      const sections = json?.contents?.twoColumnSearchResultsRenderer?.primaryContents?.sectionListRenderer?.contents || [];
+      const itens = [];
+      for (const sec of sections) {
+        const list = sec?.itemSectionRenderer?.contents || [];
+        for (const entry of list) {
+          const v = entry?.videoRenderer;
+          if (!v?.videoId) continue;
+          itens.push({
+            id: v.videoId,
+            titulo: v.title?.runs?.map(r => r.text).join('') || 'Sem título',
+            canal: v.ownerText?.runs?.[0]?.text || 'YouTube',
+            duracao: v.lengthText?.simpleText || '?',
+            url: `https://www.youtube.com/watch?v=${v.videoId}`,
+            thumbnail: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`
+          });
+          if (itens.length >= limite) break;
+        }
+        if (itens.length >= limite) break;
+      }
+      if (itens.length) return itens;
+    }
+  } catch {}
+
+  if (comandoExiste('yt-dlp')) {
+    const { stdout } = await rodarBinarioSeguro('yt-dlp', [
+      '--flat-playlist', '--dump-json', '--no-warnings', '--socket-timeout', '12',
+      `ytsearch${limite}:${query}`
+    ], 25000);
+    return stdout.trim().split('\n').filter(Boolean).map(line => {
+      const j = JSON.parse(line);
+      return {
+        id: j.id,
+        titulo: j.title,
+        canal: j.channel || j.uploader || 'YouTube',
+        duracao: j.duration_string || '?',
+        url: j.url?.startsWith('http') ? j.url : `https://www.youtube.com/watch?v=${j.id}`,
+        thumbnail: `https://i.ytimg.com/vi/${j.id}/hqdefault.jpg`
+      };
+    });
+  }
+  return [];
+}
+
+async function baixarTikTokRapido(url, tipo = 'mp4') {
+  const { data } = await axios.post(
+    'https://www.tikwm.com/api/',
+    new URLSearchParams({ url, hd: '1' }).toString(),
+    { headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'Mozilla/5.0' }, timeout: 12000 }
+  );
+  if (data?.code !== 0 || !data?.data) throw new Error('TikWM indisponível para este link.');
+  const info = data.data;
+  const mediaUrl = tipo === 'mp3' ? (info.music || info.music_info?.play) : (info.hdplay || info.play);
+  if (!mediaUrl) throw new Error('Mídia TikTok não encontrada.');
+  const res = await axios.get(mediaUrl, { responseType: 'arraybuffer', timeout: 25000 });
+  return {
+    buffer: Buffer.from(res.data),
+    mimetype: tipo === 'mp3' ? 'audio/mpeg' : 'video/mp4',
+    titulo: info.title || 'TikTok',
+    autor: info.author?.nickname || 'TikTok',
+    url
+  };
+}
+
+async function baixarMidiaRapido(alvo, tipo = 'mp4') {
+  const query = String(alvo || '').trim();
+  if (!query) throw new Error('Informe um link ou nome da música/vídeo.');
+
+  if (/tiktok\.com/i.test(query)) {
+    try { return await baixarTikTokRapido(query, tipo); } catch {}
+  }
+
+  let urlAlvo = query;
+  let meta = { titulo: query, autor: '', duracao: '', thumbnail: '' };
+
+  if (!/^https?:\/\//i.test(query)) {
+    const achados = await buscarYouTubeRapido(query, 1);
+    if (!achados.length) throw new Error(`Nenhum vídeo encontrado para "${query}".`);
+    urlAlvo = achados[0].url;
+    meta = achados[0];
+  }
+
+  if (!comandoExiste('yt-dlp')) {
+    throw new Error('yt-dlp não instalado! No Termux rode: pip install -U yt-dlp');
+  }
+
+  const stamp = `dl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const outTemplate = path.join(TEMP_DIR, `${stamp}.%(ext)s`);
+
+  const baseFlags = [
+    '--no-playlist',
+    '--no-warnings',
+    '--no-check-certificates',
+    '--geo-bypass',
+    '--socket-timeout', '15',
+    '--retries', '2'
+  ];
+
+  const tentativas = tipo === 'mp3'
+    ? [
+        ['-f', 'ba[ext=m4a]/ba/b', '-o', outTemplate, urlAlvo],
+        ['-x', '--audio-format', 'mp3', '-o', outTemplate, urlAlvo],
+        ['-o', outTemplate, urlAlvo]
+      ]
+    : [
+        ['-f', 'b[ext=mp4][height<=720]/b[ext=mp4]/bv*[ext=mp4][height<=720]+ba[ext=m4a]/b', '--merge-output-format', 'mp4', '-o', outTemplate, urlAlvo],
+        ['-f', 'bv*[height<=480]+ba/b', '--merge-output-format', 'mp4', '-o', outTemplate, urlAlvo],
+        ['--merge-output-format', 'mp4', '-o', outTemplate, urlAlvo]
+      ];
+
+  let ultimoErro = null;
+  let finalPath = null;
+
+  for (const extraArgs of tentativas) {
+    for (const f of fs.readdirSync(TEMP_DIR)) {
+      if (f.startsWith(stamp)) limparArquivo(path.join(TEMP_DIR, f));
+    }
+    try {
+      await rodarBinarioSeguro('yt-dlp', [...baseFlags, ...extraArgs], 55000);
+      const encontrados = fs.readdirSync(TEMP_DIR).filter(f => f.startsWith(stamp) && !f.endsWith('.part'));
+      if (encontrados.length) {
+        finalPath = path.join(TEMP_DIR, encontrados[0]);
+        break;
+      }
+    } catch (e) {
+      ultimoErro = e;
+    }
+  }
+
+  if (!finalPath || !fs.existsSync(finalPath)) {
+    throw new Error(ultimoErro?.message || 'Não foi possível baixar esta mídia. Atualize com: pip install -U yt-dlp');
+  }
+
+  const tamanhoMb = fs.statSync(finalPath).size / (1024 * 1024);
+  if (tamanhoMb > 45) {
+    limparArquivo(finalPath);
+    throw new Error(`O arquivo ficou muito grande (${tamanhoMb.toFixed(1)} MB) para o WhatsApp. Tente um vídeo mais curto!`);
+  }
+
+  const ext = path.extname(finalPath).toLowerCase();
+  try {
+    let buffer = fs.readFileSync(finalPath);
+    let mimetype = tipo === 'mp3'
+      ? (ext === '.mp3' ? 'audio/mpeg' : 'audio/mp4')
+      : 'video/mp4';
+
+    if (tipo === 'mp3' && !['.mp3', '.m4a', '.mp4'].includes(ext) && comandoExiste('ffmpeg')) {
+      buffer = await converterMidiaRapido(buffer, 'tomp3', ext.replace('.', '') || 'webm');
+      mimetype = 'audio/mpeg';
+    } else if (tipo === 'mp4' && ext !== '.mp4' && comandoExiste('ffmpeg')) {
+      buffer = await converterMidiaRapido(buffer, 'tomp4', ext.replace('.', '') || 'webm');
+      mimetype = 'video/mp4';
+    }
+
+    return { buffer, mimetype, titulo: meta.titulo, autor: meta.autor, duracao: meta.duracao, url: urlAlvo };
+  } finally {
+    limparArquivo(finalPath);
+  }
+}
+
+
+/**
+ * CONVERTE VÍDEO EM GIF PARA WHATSAPP (MP4 mudo em loop suave -> gifPlayback: true)
+ * ou em arquivo .gif real com paleta otimizada (para baixar na galeria)!
+ */
+async function converterVideoParaGif(buffer, { ext = 'mp4', maxDur = 15, comoArquivoGif = false } = {}) {
+  if (!comandoExiste('ffmpeg')) throw new Error('ffmpeg não instalado!');
+  const dur = Math.max(2, Math.min(30, Number(maxDur) || 15));
+  const stamp = `vgif_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
+  const outMp4 = path.join(TEMP_DIR, `${stamp}_gif.mp4`);
+  const outGif = path.join(TEMP_DIR, `${stamp}.gif`);
+  fs.writeFileSync(inPath, buffer);
+
+  try {
+    if (comoArquivoGif) {
+      await rodarBinarioSeguro('ffmpeg', [
+        '-nostdin', '-y', '-i', inPath,
+        '-t', String(Math.min(dur, 12)),
+        '-vf', 'fps=12,scale=380:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse',
+        '-loop', '0',
+        outGif
+      ], 55000);
+      return { buffer: fs.readFileSync(outGif), isGifDoc: true };
+    }
+
+    await rodarBinarioSeguro('ffmpeg', [
+      '-nostdin', '-y', '-i', inPath,
+      '-map', '0:v:0', '-an',
+      '-t', String(dur),
+      '-vf', 'scale=min(480\\,iw):-2,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26',
+      '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+      outMp4
+    ], 45000);
+    return { buffer: fs.readFileSync(outMp4), isGifDoc: false };
+  } finally {
+    limparArquivo(inPath);
+    limparArquivo(outMp4);
+    limparArquivo(outGif);
+  }
+}
+
+/**
+ * EDITORES RÁPIDOS DE VÍDEO (cortar, velocidade, reverso, sem som, boomerang!)
+ */
+async function editarVideoRapido(buffer, modo, { ext = 'mp4', inicio = 0, duracao = 15, fator = 1.5 } = {}) {
+  if (!comandoExiste('ffmpeg')) throw new Error('ffmpeg não instalado!');
+  const stamp = `ved_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
+  const outPath = path.join(TEMP_DIR, `${stamp}_out.mp4`);
+  fs.writeFileSync(inPath, buffer);
+
+  try {
+    let args = [];
+    if (modo === 'cortar') {
+      args = [
+        '-nostdin', '-y', '-ss', String(Math.max(0, Number(inicio) || 0)), '-i', inPath,
+        '-t', String(Math.max(1, Math.min(60, Number(duracao) || 15))),
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '25', '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', outPath
+      ];
+    } else if (modo === 'semsom') {
+      args = ['-nostdin', '-y', '-i', inPath, '-c:v', 'copy', '-an', '-movflags', '+faststart', outPath];
+    } else if (modo === 'reverso') {
+      args = [
+        '-nostdin', '-y', '-i', inPath, '-t', '15',
+        '-vf', 'reverse,scale=trunc(iw/2)*2:trunc(ih/2)*2', '-af', 'areverse',
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-movflags', '+faststart', outPath
+      ];
+    } else if (modo === 'boomerang') {
+      args = [
+        '-nostdin', '-y', '-i', inPath, '-t', '5',
+        '-filter_complex', '[0:v]scale=min(480\\,iw):-2,scale=trunc(iw/2)*2:trunc(ih/2)*2,split[v1][v2];[v2]reverse[vr];[v1][vr]concat=n=2:v=1:a=0[vout]',
+        '-map', '[vout]', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26',
+        '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outPath
+      ];
+    } else if (modo === 'velocidade') {
+      const sp = Math.max(0.5, Math.min(2.0, Number(fator) || 1.5));
+      const pts = (1 / sp).toFixed(3);
+      args = [
+        '-nostdin', '-y', '-i', inPath, '-t', '30',
+        '-vf', `setpts=${pts}*PTS,scale=trunc(iw/2)*2:trunc(ih/2)*2`,
+        '-af', `atempo=${sp}`,
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-movflags', '+faststart', outPath
+      ];
+    } else {
+      throw new Error('Modo de edição inválido.');
+    }
+
+    await rodarBinarioSeguro('ffmpeg', args, 60000);
+    return fs.readFileSync(outPath);
+  } finally {
+    limparArquivo(inPath);
+    limparArquivo(outPath);
+  }
+}
+
+module.exports = {
+  comandoExiste,
+  rodarBinarioSeguro,
+  criarStickerRapido,
+  criarStickerComSom,
+  aplicarEfeitoAudio,
+  aplicarEfeitoImagem,
+  converterMidiaRapido,
+  buscarYouTubeRapido,
+  baixarTikTokRapido,
+  baixarMidiaRapido,
+  converterVideoParaGif,
+  editarVideoRapido,
+  AUDIO_FILTERS,
+  IMAGE_FILTERS
+};

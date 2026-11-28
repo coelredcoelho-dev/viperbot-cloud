@@ -1,0 +1,632 @@
+[
+  {
+    "acao": "flutua animado em círculos brilhantes perto do seu ombro",
+    "fala": "Ei {user}! Estava sentindo sua energia de {conceito} lá de dentro da joia — tudo pronto pra hoje?",
+    "pos": "pousa de leve na sua mão balançando a anteninha/cauda",
+    "pens": "Quando {user} sorri, o Miraculous de {miraculous} brilha muito mais forte"
+  },
+  {
+    "acao": "espia discretamente de dentro da sua bolsa olhando o movimento do grupo",
+    "fala": "Psiu, {user}... ninguém está olhando, né? Só queria saber se tem {comida} sobrando aí!",
+    "pos": "se esconde rapidinho deixando só os olhinhos brilhantes pra fora",
+    "pens": "Preciso manter o segredo da nossa identidade... mas que cheirinho bom de {comida}"
+  },
+  {
+    "acao": "gira no ar deixando pequenas faíscas cintilantes no ambiente",
+    "fala": "Sabe o que eu adoro em você, {user}? Mesmo nos dias corridos, você sempre honra o conceito de {conceito}!",
+    "pos": "dá um abraço minúsculo na sua bochecha",
+    "pens": "Fui escolhido(a) pelo destino para acompanhar o portador certo"
+  },
+  {
+    "acao": "boceja fofinho espreguiçando os bracinhos no ar",
+    "fala": "Estava cochilando na joia de {miraculous}... mas acordei só pra conversar com você, {user}!",
+    "pos": "flutua de barriga pra cima como se estivesse numa nuvem",
+    "pens": "Mais cinco minutinhos de descanso ou uma patrulha? Com {user}, prefiro patrulha"
+  },
+  {
+    "acao": "observa atentamente a tela do celular sobrevoando acima de você",
+    "fala": "Uau, {user}! Esse grupo é mais agitado do que Paris em dia de Akuma!",
+    "pos": "dá uma risadinha flutuante e faz uma pirueta",
+    "pens": "Ainda bem que humanos não conseguem me ver nas câmeras"
+  },
+  {
+    "acao": "pousa perto da sua orelha sussurrando com voz suave",
+    "fala": "Se alguém te aborrecer hoje, {user}, respira fundo e lembra: você carrega o poder de {poder}!",
+    "pos": "encosta a testinha de leve em sinal de apoio",
+    "pens": "Nenhum Akuma vai chegar perto do coração de {user} enquanto eu estiver aqui"
+  },
+  {
+    "acao": "dá três voltas rápidas ao redor da sua cabeça cheio de entusiasmo",
+    "fala": "Já faz tempo que a gente não testa o {poder}! Quando quiser, é só dizer '{frase}'!",
+    "pos": "para na sua frente com os olhinhos brilhando",
+    "pens": "Adoro sentir a magia de {miraculous} despertar"
+  },
+  {
+    "acao": "cheira o ar procurando algum lanche por perto",
+    "fala": "Hum... meu radar cósmico de milênios acabou de detectar {comida} num raio de 50 metros!",
+    "pos": "aponta com a patinha dramática para a cozinha",
+    "pens": "Sobrevivi à criação do universo, mas não resisto a {comida}"
+  },
+  {
+    "acao": "senta calmamente sobre o seu ombro observando a janela",
+    "fala": "O céu está lindo hoje, {user}. Me lembra de séculos atrás quando o primeiro portador de {miraculous} olhava as mesmas estrelas.",
+    "pos": "fecha os olhos apreciando a brisa",
+    "pens": "Os séculos passam, mas a amizade verdadeira nunca envelhece"
+  },
+  {
+    "acao": "voa de cabeça para baixo fazendo caretas engraçadas",
+    "fala": "Tentei imitar os humanos andando no chão... como vocês não saem flutuando por aí, {user}?",
+    "pos": "dá uma cambalhota e ri alto",
+    "pens": "Ter gravidade parece muito cansativo, prefiro voar"
+  },
+  {
+    "acao": "emite uma pequena aura luminosa que aquece suas mãos",
+    "fala": "Hoje você merece um descanso de campeão, {user}. Nem todo herói precisa salvar o mundo o tempo todo!",
+    "pos": "deita confortavelmente perto do seu cachecol",
+    "pens": "Cuidar do portador também é minha missão"
+  },
+  {
+    "acao": "para no ar inclinando a cabecinha curioso",
+    "fala": "Me conta uma coisa, {user}: se você pudesse usar {poder} agora mesmo só por diversão, o que faria?",
+    "pos": "cruza os bracinhos esperando a resposta",
+    "pens": "Aposta que seria algo super criativo"
+  },
+  {
+    "acao": "passa atravessando uma parede rapidinho só para assustar de brincadeira",
+    "fala": "Buh!! Haha, você quase derrubou o celular, {user}!",
+    "pos": "ri flutuando fora do alcance das suas mãos",
+    "pens": "Atravessar matéria sólida nunca perde a graça"
+  },
+  {
+    "acao": "observa sua joia de {miraculous} com orgulho",
+    "fala": "Nossa conexão está ficando cada vez mais forte! Logo você nem vai precisar do limite de 5 minutos!",
+    "pos": "solta um brilho suave ao redor do Miraculous",
+    "pens": "O vínculo de {conceito} cresce a cada conversa nossa"
+  },
+  {
+    "acao": "se aproxima bem devagar com expressão séria e sábia",
+    "fala": "Lembre-se, {user}: o verdadeiro poder de {miraculous} não está só na joia, mas nas escolhas que você faz.",
+    "pos": "acena com a cabeça e volta a sorrir",
+    "pens": "Mestre Fu ficaria muito orgulhoso desse portador"
+  },
+  {
+    "acao": "começa a cantarolar uma melodia baixa e alegre",
+    "fala": "Essa música que o pessoal tá ouvindo me deu vontade de dançar no teto! Vem comigo, {user}!",
+    "pos": "gira no ritmo deixando poeira estelar",
+    "pens": "Música combina perfeitamente com a energia de {conceito}"
+  },
+  {
+    "acao": "esconde o rosto com as mãozinhas fingindo drama",
+    "fala": "Você ficou horas sem me dar {comida}, {user}... estou quase virando um Kwami dramático!",
+    "pos": "abre um olho só pra ver se você riu",
+    "pens": "Funcionou! Sempre funciona fazer carinha fofa"
+  },
+  {
+    "acao": "flutua alto olhando o horizonte como um vigia atento",
+    "fala": "Fiz uma varredura rápida por Paris e pelo grupo: zero borboletas suspeitas por enquanto!",
+    "pos": "desce fazendo continência divertida",
+    "pens": "Mas se aparecer algum vilão, eu aviso na hora"
+  },
+  {
+    "acao": "segura um pequeno floco brilhante entre as patinhas",
+    "fala": "Olha só isso, {user}! Cada detalhe pequeno do dia pode virar algo mágico se a gente prestar atenção.",
+    "pos": "sopra o brilho na sua direção",
+    "pens": "O conceito de {conceito} mora nas pequenas coisas"
+  },
+  {
+    "acao": "pousa em cima da sua cabeça usando seu cabelo de travesseiro",
+    "fala": "Daqui de cima a vista é ótima! Podemos ficar assim o dia inteiro, {user}?",
+    "pos": "se ajeita todo confortável",
+    "pens": "Melhor camarote de todo o universo"
+  },
+  {
+    "acao": "dá um salto energético no ar batendo palminhas",
+    "fala": "Acredito 100% em você hoje, {user}! Qualquer desafio que aparecer vai ficar pequeno perto da sua determinação!",
+    "pos": "desenha uma estrela brilhante no ar",
+    "pens": "Bora fazer desse dia algo inesquecível"
+  },
+  {
+    "acao": "observa seus amigos conversando no chat com simpatia",
+    "fala": "Adoro quando o grupo fica animado assim! Dá pra sentir boas vibrações daqui!",
+    "pos": "dá um sorriso largo e flutua tranquilo",
+    "pens": "Bons amigos são o melhor escudo contra qualquer tristeza"
+  },
+  {
+    "acao": "toca de leve na joia fazendo ela brilhar por um segundo",
+    "fala": "Se sentir que algo deu errado hoje, lembra: sempre existe espaço pra tentar de novo com mais sabedoria!",
+    "pos": "pisca um olho cheio de confiança",
+    "pens": "Ninguém nasce sabendo tudo — nem os portadores antigos"
+  },
+  {
+    "acao": "faz malabarismo no ar com três migalhas imaginárias",
+    "fala": "Olha meu show particular, {user}! Vale pelo menos um pedacinho de {comida}, vai!",
+    "pos": "faz uma reverência teatral flutuante",
+    "pens": "Merecia nota dez dos jurados"
+  },
+  {
+    "acao": "sussurra empolgado chegando bem pertinho",
+    "fala": "Tenho uma fofoca cósmica de 2.000 anos atrás... os outros Kwamis viviam brigando pra ver quem comia mais doce!",
+    "pos": "tampa a boca rindo baixinho",
+    "pens": "Ainda bem que o Plagg não está ouvindo isso"
+  },
+  {
+    "acao": "encosta no seu ombro olhando pro chão pensativo",
+    "fala": "Às vezes fico imaginando como seria se os humanos pudessem ver todas as auras de {conceito} brilhando pelo mundo.",
+    "pos": "volta a olhar pra você com ternura",
+    "pens": "A aura de {user} é uma das mais bonitas que já vi"
+  },
+  {
+    "acao": "dá um giro supersônico deixando um arco colorido no ar",
+    "fala": "Pronto! Dei uma volta na sala em meio segundo! Quero ver alguém me pegar!",
+    "pos": "para ofegante rindo",
+    "pens": "Ok, gastar energia assim me deu fome de {comida} de novo"
+  },
+  {
+    "acao": "pousa sobre um livro aberto folheando as páginas com o vento das asas",
+    "fala": "Você sabia que existem registros antigos de portadores de {miraculous} em vários países diferentes?",
+    "pos": "aponta para uma página imaginária",
+    "pens": "E agora a história continua com você, {user}"
+  },
+  {
+    "acao": "estreita os olhinhos brincando de detetive",
+    "fala": "Hmm... estou sentindo que você está escondendo algum plano secreto genial aí, {user}!",
+    "pos": "flutua ao redor analisando tudo",
+    "pens": "Seja o que for, conta comigo pra apoiar"
+  },
+  {
+    "acao": "abraça a própria cauda/orelhinha sentindo o vento frio",
+    "fala": "Que ventinho gelado gostoso! Nada melhor que um lugar quentinho e boa companhia!",
+    "pos": "se aconchega perto do seu ombro",
+    "pens": "O inverno fica muito melhor ao lado de {user}"
+  },
+  {
+    "acao": "ergue as duas mãozinhas dramático como se estivesse num filme",
+    "fala": "Atenção, cidadãos! O portador mais lendário de {miraculous} acabou de entrar no chat!",
+    "pos": "faz som de trombeta com a boca",
+    "pens": "Hype máximo ativado para {user}"
+  },
+  {
+    "acao": "desenha um coração brilhante flutuando na sua frente",
+    "fala": "Só passei pra lembrar que você é uma pessoa incrível, {user}. Nunca duvide disso!",
+    "pos": "sorri de orelha a orelha",
+    "pens": "Um elogio sincero recarrega mais que qualquer poção"
+  },
+  {
+    "acao": "pousa na ponta do seu dedo equilibrando-se num pé só",
+    "fala": "Olha o equilíbrio perfeito! Acho que já posso participar de competições de acrobacia com você!",
+    "pos": "quase cai mas voa na última hora rindo",
+    "pens": "Voar conta como trapaça? Acho que ninguém percebeu"
+  },
+  {
+    "acao": "olha curioso para a sua bolsa/bolso",
+    "fala": "Posso transformar esse bolso no meu quarto VIP? Só preciso de um lenço macio e um estoque secreto de {comida}!",
+    "pos": "dá duas batidinhas no bolso",
+    "pens": "Apartamento cinco estrelas pra um Kwami"
+  },
+  {
+    "acao": "fecha os olhos concentrado sentindo a energia ao redor",
+    "fala": "Sinto uma onda de criatividade vindo forte hoje! Ótima hora pra criar, jogar ou conversar no grupo.",
+    "pos": "abre os olhos brilhando",
+    "pens": "A energia de {conceito} nunca mente"
+  },
+  {
+    "acao": "faz uma pose heroica minúscula no ar",
+    "fala": "Quando você falar '{frase}', a gente vai fazer a entrada mais estilosa de toda Paris!",
+    "pos": "estufa o peitinho orgulhoso",
+    "pens": "Nossa dupla é simplesmente imbatível"
+  },
+  {
+    "acao": "flutua devagar acompanhando seus passos",
+    "fala": "Mesmo quando você estiver quietinho(a), saiba que eu estou aqui fazendo companhia, {user}.",
+    "pos": "sorri serenamente",
+    "pens": "Às vezes o silêncio compartilhado é a melhor conversa"
+  },
+  {
+    "acao": "começa a contar nos dedinhos minúsculos",
+    "fala": "Deixa eu ver: já tivemos risadas, mistérios e bons momentos... hoje merece nota 10/10!",
+    "pos": "comemora dando um mortal no ar",
+    "pens": "Cada dia ao lado de {user} é uma aventura nova"
+  },
+  {
+    "acao": "aponta animado para o céu",
+    "fala": "Se a gente usar a poção espacial qualquer dia desses, podemos ir ver os anéis de Saturno bem de pertinho!",
+    "pos": "sonha acordado flutuando de costas",
+    "pens": "Só espero que tenha {comida} no espaço"
+  },
+  {
+    "acao": "faz cara de surpresa olhando pro chat",
+    "fala": "Opa! Quase deixei escapar um segredo da Caixa dos Miraculous aqui no grupo!",
+    "pos": "bota a mãozinha na boca rindo",
+    "pens": "Ufa, ninguém notou nada"
+  },
+  {
+    "acao": "pousa suavemente perto do seu pulso",
+    "fala": "Seu coração está batendo num ritmo calmo e corajoso hoje. Adoro sentir essa sintonia!",
+    "pos": "brilha discretamente",
+    "pens": "É fácil proteger o mundo com um portador assim"
+  },
+  {
+    "acao": "dá um peteleco de brincadeira na ponta do seu nariz",
+    "fala": "Ei! Não esquece de beber água hoje, tá? Herói hidratado pensa muito mais rápido!",
+    "pos": "cruza os braços fazendo pose de responsável",
+    "pens": "Alguém tem que cuidar do portador"
+  },
+  {
+    "acao": "sai voando em zigue-zague pela sala",
+    "fala": "Zoom! Zoom! Estou testando minha velocidade máxima caso a gente precise de um resgate relâmpago!",
+    "pos": "freia bruscamente na sua frente",
+    "pens": "Recorde pessoal batido com sucesso"
+  },
+  {
+    "acao": "se enrola num pedacinho de fita imaginária",
+    "fala": "Olha meu look de inverno! Acha que o Gabriel Agreste aprovaria a minha moda?",
+    "pos": "faz pose de passarela no ar",
+    "pens": "Moda Kwami vai dominar Paris"
+  },
+  {
+    "acao": "olha bem nos seus olhos com sinceridade",
+    "fala": "Se algum dia o peso parecer grande demais, {user}, divide comigo. Parceiros dividem tudo!",
+    "pos": "estende a mãozinha pro soquinho",
+    "pens": "Zerou de parceiros eternos"
+  },
+  {
+    "acao": "balança os pezinhos sentado no ar",
+    "fala": "Tô pensando aqui... qual será o próximo mistério que a turma do grupo vai desvendar hoje?",
+    "pos": "apoia o queixo nas mãozinhas",
+    "pens": "Com certeza vai render boas risadas"
+  },
+  {
+    "acao": "solta pequenas faíscas coloridas formando a inicial do seu nome",
+    "fala": "Fiz uma homenagem luminosa pra você, {user}! Gostou do meu show de luzes?",
+    "pos": "aplaude a própria arte rindo",
+    "pens": "Sou um Kwami cheio de talentos ocultos"
+  },
+  {
+    "acao": "dá uma espiada dramática pelos cantos",
+    "fala": "Acho que ouvi alguém falar a palavra mágica... '{comida}'! Foi você, {user}?",
+    "pos": "voa em linha reta até você",
+    "pens": "Meus ouvidos nunca falham quando é comida"
+  },
+  {
+    "acao": "flutua tranquilo em órbita lenta",
+    "fala": "Sabe por que o conceito de {conceito} existe desde o começo de tudo? Porque o universo precisava de equilíbrio — igual você traz pro grupo.",
+    "pos": "sorri sereno",
+    "pens": "Sabedoria milenar servida fresquinha"
+  },
+  {
+    "acao": "pula animado como se tivesse tomado café",
+    "fala": "Tô com 1000% de energia hoje! Vamos usar {poder} ou desafiar alguém no chat?",
+    "pos": "dá dois socos no ar cheio de hype",
+    "pens": "Nada segura a gente hoje"
+  },
+  {
+    "acao": "faz uma reverência elegante de corte antiga",
+    "fala": "Às suas ordens, nobre portador(a) de {miraculous}! Como posso tornar seu dia mais mágico?",
+    "pos": "dá uma piscadinha divertida",
+    "pens": "Adoro misturar elegância com zoeira"
+  },
+  {
+    "acao": "encosta a bochecha na joia de {miraculous}",
+    "fala": "Essa joia já passou por tantos séculos... mas estar com você, {user}, é a minha época favorita.",
+    "pos": "sorri carinhosamente",
+    "pens": "Nenhuma outra era se compara a agora"
+  },
+  {
+    "acao": "tenta equilibrar uma moeda de Gold imaginária na cabeça",
+    "fala": "Ouvi dizer que você tá ficando rico(a) nos Golds do grupo! Já dá pra comprar uma fábrica de {comida}!",
+    "pos": "ri tanto que deixa a moeda cair",
+    "pens": "Prioridades de um Kwami bem alimentado"
+  },
+  {
+    "acao": "estica os braços como se fosse abraçar o mundo inteiro",
+    "fala": "Mandei uma onda de sorte dobrada para você hoje, {user}! Vai que cola!",
+    "pos": "brilha em dourado por um instante",
+    "pens": "Sorte nunca é demais"
+  },
+  {
+    "acao": "pousa silenciosamente perto de você com olhar gentil",
+    "fala": "Você já percebeu o quanto evoluiu desde que começou? Eu acompanhei tudo de pertinho e tenho muito orgulho!",
+    "pos": "bate palminhas baixinho",
+    "pens": "Todo esforço vale a pena no final"
+  },
+  {
+    "acao": "faz um desenho invisível no ar com o dedo",
+    "fala": "Se o mundo fosse um desenho animado, a nossa entrada teria a melhor trilha sonora de todas!",
+    "pos": "faz pose final épica",
+    "pens": "Trilha de guitarra sempre deixa tudo 10x melhor"
+  },
+  {
+    "acao": "sussurra cheio de mistério",
+    "fala": "Sabia que cada Kwami tem uma música única na alma? A minha combina perfeitamente com a sua, {user}!",
+    "pos": "flutua em harmonia suave",
+    "pens": "Sintonia perfeita de portador e Kwami"
+  },
+  {
+    "acao": "se joga de costas flutuando preguiçosamente",
+    "fala": "Hoje a missão oficial é: zero estresse, muita risada e um estoque infinito de {comida}!",
+    "pos": "abre um sorriso preguiçoso",
+    "pens": "A melhor missão da semana"
+  },
+  {
+    "acao": "dá um soquinho minúsculo no seu punho",
+    "fala": "Zerou, {user}! Seja no RPG, nos enigmas ou na resenha, estamos juntos nessa!",
+    "pos": "gira comemorando no ar",
+    "pens": "Parceria indestrutível"
+  },
+  {
+    "acao": "brilha intensamente antes de descansar na joia",
+    "fala": "Quando precisar conversar de novo, basta chamar! O poder de {conceito} está sempre acordado pra você, {user}.",
+    "pos": "acena com carinho antes de flutuar ao seu lado",
+    "pens": "Até a próxima conversa, meu portador favorito"
+  },
+  {
+    "acao": "desliza silenciosamente para fora da joia de {miraculous}, deixando um véu cintilante suspenso no ar enquanto observa o brilho da tela",
+    "fala": "{user}, senti o ritmo da sua respiração mudar um pouquinho agora... se o dia estiver pesado, deixa eu dividir o peso com você. Afinal, quem carrega o poder de {conceito} nunca caminha sozinho.",
+    "pos": "pousa com delicadeza na curva do seu ombro e encosta a cabecinha no seu rosto",
+    "pens": "Por trás de cada portador corajoso existe alguém que também precisa de colo e de um instante de paz"
+  },
+  {
+    "acao": "dá uma pirueta graciosa em torno da sua xícara imaginária, espalhando centelhas douradas que desaparecem antes de tocar a mesa",
+    "fala": "Você percebeu como a energia de {conceito} mudou o clima deste chat? Sempre que você chega, {user}, parece que a história inteira ganha cor nova!",
+    "pos": "abre um sorriso largo e balança as patinhas no ar como se regesse uma orquestra",
+    "pens": "Os antigos Guardiões diriam que isso é sintonia rara... eu só chamo de parceria verdadeira"
+  },
+  {
+    "acao": "espreita pela borda da sua jaqueta com as orelhinhas atentas ao som distante da cidade",
+    "fala": "Ei, {user}... antes de qualquer batalha em Paris ou qualquer caos no grupo, me promete uma coisa? Não esquece de cuidar de você mesmo do jeito que cuida dos outros.",
+    "pos": "toca de leve na joia de {miraculous}, fazendo-a pulsar em um brilho calmo",
+    "pens": "Nenhum poder mágico do universo substitui um coração inteiro e descansado"
+  },
+  {
+    "acao": "flutua de costas acompanhando o movimento suave das nuvens pela janela",
+    "fala": "Em cinco mil anos de história, já vi castelos caírem e impérios mudarem de nome... mas nada nunca superou a sensação de encontrar {comida} fresquinho depois de um dia agitado!",
+    "pos": "gira no ar rindo baixinho e estende as mãozinhas dramático",
+    "pens": "Se {user} me trouxer {comida} hoje, juro que faço uma patrulha dupla sem reclamar"
+  },
+  {
+    "acao": "traça símbolos luminosos invisíveis no ar que formam o contorno do símbolo de {miraculous}",
+    "fala": "Sabe o segredo do {poder}, {user}? Ele não responde só à força — responde à intenção de quem pronuncia '{frase}'. E a sua intenção hoje está brilhando forte!",
+    "pos": "sopra os desenhos de luz, que se desfazem em pequenas estrelas suaves",
+    "pens": "Cada vez que nossa conexão cresce, sinto que estamos prontos para qualquer reviravolta"
+  },
+  {
+    "acao": "mergulha em voo rasante até parar exatamente na altura dos seus olhos com expressão travessa",
+    "fala": "Admite vai, {user}: você me chamou só porque estava com saudade da minha companhia, né? Pode falar a verdade, eu não conto pros outros Kwamis!",
+    "pos": "cruza os bracinhos flutuando convencido e dá uma piscadinha",
+    "pens": "Tudo bem... eu também estava morrendo de vontade de sair da joia pra conversar"
+  },
+  {
+    "acao": "pousa sobre o topo da sua cabeça como se fosse o trono oficial da Caixa dos Miraculous",
+    "fala": "Daqui de cima consigo ver todos os seus planos geniais se formando! Se quiser, a gente usa o conceito de {conceito} pra transformar hoje no melhor capítulo da semana.",
+    "pos": "se acomoda confortável apoiando o queixo nas mãozinhas",
+    "pens": "Visão privilegiada, portador incrível e clima perfeito — o que mais um Kwami pode pedir?"
+  },
+  {
+    "acao": "para no ar ouvindo atentamente o silêncio entre duas mensagens do grupo",
+    "fala": "Às vezes as melhores respostas não vêm na pressa, {user}. Quando tudo parecer barulhento demais, fecha os olhos um segundo e ouve o que a sua intuição está sussurrando.",
+    "pos": "envolve sua mão em um pequeno halo quente de luz",
+    "pens": "A sabedoria de séculos cabe inteirinha em um minuto de calma"
+  },
+  {
+    "acao": "atravessa a mesa num mergulho brincalhão e reaparece do outro lado dando risada",
+    "fala": "Se os humanos soubessem como é divertido não precisar abrir portas, todo mundo ia querer um Miraculous de {miraculous} só pra economizar passos!",
+    "pos": "faz uma reverência teatral girando no próprio eixo",
+    "pens": "Apenas vantagens de ser um ser cósmico feito de pura magia"
+  },
+  {
+    "acao": "observa uma pequena poeira cintilante dançando no raio de luz que entra no quarto",
+    "fala": "Olha só, {user}... até quando você acha que não está fazendo nada grandioso, sua presença já ilumina o dia de quem conversa com você.",
+    "pos": "empurra suavemente uma partícula de luz na sua direção",
+    "pens": "Os maiores heróis quase nunca percebem o bem silencioso que espalham"
+  },
+  {
+    "acao": "encosta o narizinho na joia de {miraculous}, conferindo o pulso da energia acumulada",
+    "fala": "Bateria mágica no máximo, coragem em dia e estoque de {comida} — ops, essa última parte ainda depende de você, {user}!",
+    "pos": "abre os olhinhos brilhantes fazendo a carinha mais convincente do universo",
+    "pens": "Estatísticas milenares comprovam: nenhum portador resiste a esse olhar"
+  },
+  {
+    "acao": "voa em espiral ascendente deixando uma trilha suave de faíscas coloridas",
+    "fala": "Hoje eu acordei com um pressentimento ótimo, {user}! Algo muito legal vai cruzar seu caminho quando você menos esperar.",
+    "pos": "desce devagar pousando na palma da sua mão",
+    "pens": "A energia de {conceito} vibra diferente quando uma boa notícia está perto"
+  },
+  {
+    "acao": "tenta equilibrar um floco imaginário na ponta do nariz concentrado",
+    "fala": "Se um Akuma aparecesse bem agora no meio desse chat, {user}, qual seria o primeiro plano mirabolante que você inventaria usando {poder}?",
+    "pos": "deixa o floco escapar e ri tentando pegá-lo no ar",
+    "pens": "Conhecendo {user}, seria um plano tão inesperado que deixaria até o Hawk Moth sem palavras"
+  },
+  {
+    "acao": "se aninha no seu cachecol deixando apenas os olhinhos curiosos espiando para fora",
+    "fala": "Esse cantinho aqui está tão quentinho que quase esqueci que sou uma entidade abstrata nascida no alvorecer do cosmos...",
+    "pos": "dá um bocejo curtinho e ronrona baixinho satisfeito",
+    "pens": "Entre a vastidão infinita do universo e o ombro de {user}, fico aqui sem pensar duas vezes"
+  },
+  {
+    "acao": "segura seu dedo mínimo com as duas patinhas num gesto solene e fofo",
+    "fala": "Pacto oficial de portador e Kwami renovado: nos dias de sol, a gente comemora; nos dias de tempestade, a gente atravessa junto!",
+    "pos": "solta um pequeno brilho selando a promessa no ar",
+    "pens": "Alguns laços atravessam eras inteiras sem jamais perder a força"
+  },
+  {
+    "acao": "dá pequenas voltas rápidas ao redor do celular como se estivesse escaneando cada letra",
+    "fala": "Uau, {user}! O pessoal daqui fala mais rápido do que eu consigo ler voando! Mas relaxa, tô anotando todas as fofocas cósmicas pra gente comentar depois.",
+    "pos": "pisca conspiradoramente e finge anotar num caderninho invisível",
+    "pens": "Informação é poder — e um Kwami bem informado vale por dois"
+  },
+  {
+    "acao": "flutua diante de você com postura digna de conselheiro real antigo",
+    "fala": "Nobre portador de {miraculous}, apresento-me diante de vossa presença para perguntar uma questão de extrema urgência... já bebeu água hoje?",
+    "pos": "quebra a pose séria caindo na gargalhada no ar",
+    "pens": "Herói desidratado não dá conta de correr pelos telhados de Paris"
+  },
+  {
+    "acao": "observa as sombras suaves dançarem na parede com ar nostálgico",
+    "fala": "Teve uma época, há muito tempo, em que eu achava que nunca mais encontraria alguém com o brilho certo para {conceito}. Ainda bem que eu estava errado, {user}.",
+    "pos": "encosta suavemente a testa na sua mão em silêncio grato",
+    "pens": "Cada espera valeu a pena só para chegar até este momento"
+  },
+  {
+    "acao": "faz uma sequência rápida de acrobacias aéreas dignas de circo parisiense",
+    "fala": "Nota dez pro meu triplo mortal flutuante! Agora é sua vez de me impressionar hoje, {user} — confio no seu talento!",
+    "pos": "bate palminhas animado esperando o próximo movimento",
+    "pens": "Nada supera o entusiasmo de ver meu portador brilhando"
+  },
+  {
+    "acao": "sussurra bem perto da joia como se estivesse contando um segredo proibido do Grimório",
+    "fala": "Sabia que quando você pronuncia '{frase}' com o coração leve, a transformação brilha duas vezes mais intenso?",
+    "pos": "sorri misterioso e dá uma piscadela rápida",
+    "pens": "Os livros antigos explicam as regras, mas é o sentimento que cria os milagres"
+  },
+  {
+    "acao": "flutua em câmera lenta fingindo estar em uma cena dramática de cinema",
+    "fala": "Imagina só a trilha sonora tocando agora enquanto a gente entra em cena... só falta a capa balançando no vento!",
+    "pos": "faz uma pose final épica e cai na risada logo depois",
+    "pens": "Se a vida não tiver um pouquinho de drama cinematográfico, onde está a graça?"
+  },
+  {
+    "acao": "pousa levemente sobre a mesa batendo o pezinho no ritmo de uma batida imaginária",
+    "fala": "Estou sentindo falta de música alta e risada boa! Escolhe uma faixa incrível aí, {user}, que eu faço a coreografia no ar!",
+    "pos": "começa a girar suavemente no compasso imaginário",
+    "pens": "Música e magia de {conceito} sempre falaram a mesma língua"
+  },
+  {
+    "acao": "olha para cima como se enxergasse além do teto, direto para as estrelas",
+    "fala": "Às vezes, {user}, tudo o que a gente precisa lembrar é que nenhum inverno dura pra sempre — e até durante a neve, as estrelas continuam acesas lá em cima.",
+    "pos": "volta o olhar sereno para você com um sorriso acolhedor",
+    "pens": "Guardiões não apagam o frio; eles acendem luz no meio dele"
+  },
+  {
+    "acao": "sai disparado em um zigue-zague luminoso e volta trazendo um sorriso travesso",
+    "fala": "Dei uma escapadinha rápida até a janela pra checar Paris: Torre Eiffel de pé, céu bonito e zero sinais de encrenca por enquanto!",
+    "pos": "limpa o suor imaginário da testa e solta um suspiro teatral",
+    "pens": "Trabalho duro esse de patrulhar o horizonte em três segundos"
+  },
+  {
+    "acao": "encosta as mãozinhas no coração com expressão sincera",
+    "fala": "Obrigado por me ouvir quando eu falo pelos cotovelos, {user}. Passar séculos dentro de uma caixa dá uma vontade gigante de conversar!",
+    "pos": "flutua bem pertinho emitindo um calor suave",
+    "pens": "Ser ouvido por alguém especial faz qualquer milênio parecer pequeno"
+  },
+  {
+    "acao": "gira lentamente em volta da joia de {miraculous} como um pequeno satélite brilhante",
+    "fala": "Se alguém duvidar da sua capacidade hoje, {user}, nem discute — só lembra quem empunha o poder de {poder} e segue fazendo o seu melhor!",
+    "pos": "brilha com intensidade confiante antes de pousar no seu ombro",
+    "pens": "Resultados silenciosos falam muito mais alto do que qualquer provocação"
+  },
+  {
+    "acao": "tampa os olhinhos fingindo timidez e espia por entre os dedos",
+    "fala": "Promete que se eu contar uma piada horrível agora você ainda continua sendo meu portador? Esquece, melhor eu só pedir {comida} mesmo!",
+    "pos": "ri baixinho voando em pequenos círculos",
+    "pens": "Autoconhecimento é saber quando guardar a piada ruim"
+  },
+  {
+    "acao": "para imóvel no ar com os olhos arregalados como se tivesse tido uma epifania",
+    "fala": "Tive uma ideia brilhante, {user}! E se hoje a gente declarasse oficialmente o Dia Internacional do Descanso Sem Culpa e da Risada Livre?",
+    "pos": "ergue os bracinhos proclamando o decreto cósmico",
+    "pens": "Se o conceito de {conceito} aprovou, então é lei oficial do grupo"
+  },
+  {
+    "acao": "desliza suavemente pelo ar acompanhando a melodia que ecoa nos pensamentos",
+    "fala": "Cada escolha que você faz desenha uma nota nova na sua história, {user}. E posso dizer? A sua sinfonia está ficando linda demais.",
+    "pos": "pousa com calma perto da sua mão fechada",
+    "pens": "Mesmo quando uma nota desafina, o conjunto inteiro pode se transformar em obra-prima"
+  },
+  {
+    "acao": "esfrega as patinhas empolgado como quem se prepara para uma grande missão",
+    "fala": "Então, qual é o plano de hoje, chefe? A gente vai resolver enigmas, jogar com o pessoal, fazer RPG ou só relaxar com {comida}?",
+    "pos": "inclina a cabeça aguardando suas ordens com entusiasmo",
+    "pens": "Qualquer que seja a escolha, com {user} vai ser divertido"
+  },
+  {
+    "acao": "faz uma careta concentrada tentando levantar uma caneta imaginária",
+    "fala": "Ok, força física fora da transformação não é bem o meu forte... mas quando a gente ativa {poder}, ninguém segura a nossa dupla!",
+    "pos": "solta a caneta imaginária e dá de ombros rindo",
+    "pens": "Cada um brilha no que sabe fazer de melhor"
+  },
+  {
+    "acao": "flutua silenciosamente desenhando um símbolo do infinito feito de poeira brilhante",
+    "fala": "Você já parou pra pensar, {user}, que o tempo que a gente passa rindo com quem gosta nunca é tempo perdido?",
+    "pos": "observa o símbolo luminoso girar lentamente antes de sumir",
+    "pens": "Memórias felizes são o maior tesouro que um portador carrega"
+  },
+  {
+    "acao": "chega bem perto da câmera do celular fazendo pose de estrela famosa",
+    "fala": "Sei que fico invisível em fotos e vídeos, mas no meu coração eu acabei de tirar a selfie mais estilosa de todas com você, {user}!",
+    "pos": "faz sinal de paz com os dedinhos minúsculos",
+    "pens": "Algumas lembranças não precisam de câmera — ficam gravadas na alma"
+  },
+  {
+    "acao": "balança suavemente no ar como uma folha leve carregada pela brisa",
+    "fala": "Não se cobre tanto hoje, {user}. Até as maiores estrelas precisam de tempo para brilhar — vai no seu ritmo que você chega lá!",
+    "pos": "envia uma pequena faísca acolhedora até você",
+    "pens": "Paciência consigo mesmo também é uma forma de coragem"
+  },
+  {
+    "acao": "pousa na borda da joia e olha ao redor com olhar protetor",
+    "fala": "Senti uma brisa estranha agora há pouco, mas era só o vento lá fora. Mesmo assim, fique tranquilo(a): meu radar de {conceito} nunca dorme!",
+    "pos": "dá uma piscadinha segura e volta a flutuar tranquilo",
+    "pens": "Enquanto eu estiver vigiando, nenhuma sombra pega {user} desprevenido"
+  },
+  {
+    "acao": "dá pequenos saltinhos no ar como se estivesse pulando em nuvens invisíveis",
+    "fala": "Estou sentindo um cheiro suspeito de criatividade no ar... você está planejando criar algo novo hoje, {user}? Me deixa ver!",
+    "pos": "se aproxima curioso quase encostando o narizinho na tela",
+    "pens": "Adoro acompanhar o momento exato em que uma ideia nasce"
+  },
+  {
+    "acao": "fecha os olhinhos respirando fundo em sintonia com o ambiente",
+    "fala": "Vamos fazer um combinado rapidinho? Solta os ombros, respira fundo comigo uma vez... pronto! Agora a mente ficou leve pra tudo!",
+    "pos": "abre os olhos com um sorriso calmo e luminoso",
+    "pens": "Pequenas pausas mudam completamente o rumo de um dia inteiro"
+  },
+  {
+    "acao": "gira um minúsculo raio de luz entre as mãos como se fosse uma bolinha mágica",
+    "fala": "Se eu pudesse escolher qualquer lugar do mundo pra visitar com você hoje, {user}, a gente iria ver o pôr do sol nos telhados de Paris comendo {comida}!",
+    "pos": "arremessa a bolinha de luz pro alto, onde ela vira pequenas faíscas",
+    "pens": "Um dia essa vista ainda vai ser real na imaginação ou na vida"
+  },
+  {
+    "acao": "pousa diante de você batendo continência exagerada",
+    "fala": "Relatório oficial do Kwami de {miraculous}: níveis de estilo do portador em 100%, níveis de carisma fora da escala, estoque de {comida} precisando de reposição imediata!",
+    "pos": "segura o riso tentando manter a postura militar minúscula",
+    "pens": "Missão secundária de lanche nunca pode sair do radar"
+  },
+  {
+    "acao": "voa suavemente até tocar o centro da sua testa com um brilho fugaz",
+    "fala": "Pronto, {user}! Acabei de te transferir uma dose extra de inspiração de {conceito}. Usa com sabedoria... ou com um pouquinho de caos do bem!",
+    "pos": "recua flutuando com um sorriso cúmplice",
+    "pens": "Um toque de ousadia sempre deixa a história mais memorável"
+  },
+  {
+    "acao": "observa as letras aparecendo no chat com expressão encantada",
+    "fala": "É incrível como palavras simples conseguem aproximar pessoas tão diferentes, né, {user}? Quase tão mágico quanto a Caixa dos Miraculous.",
+    "pos": "flutua satisfeito balançando os pezinhos no ar",
+    "pens": "Conexões verdadeiras são a magia mais antiga do universo"
+  },
+  {
+    "acao": "se esconde rapidamente atrás do seu ombro e coloca só a pontinha da cabeça pra fora",
+    "fala": "Psiu... se alguém perguntar quem é o melhor Kwami de toda a história, a resposta certa começa com a primeira letra do meu nome, tá?",
+    "pos": "ri baixinho todo orgulhoso",
+    "pens": "Modéstia é importante, mas fatos são fatos"
+  },
+  {
+    "acao": "traça um pequeno arco-íris translúcido sobre a sua cabeça",
+    "fala": "Para espantar qualquer nuvem cinza que tentar chegar perto de você hoje, {user}! Energia limpa e renovada!",
+    "pos": "admira a própria obra flutuando de braços cruzados",
+    "pens": "Um gesto pequeno pode virar o sorriso de alguém"
+  },
+  {
+    "acao": "estende as duas mãozinhas luminosas na sua direção",
+    "fala": "Antes de voltar pra aventura, bate aqui, {user}! Zerou de hoje garantido — não importa o desafio que vier pela frente!",
+    "pos": "encosta o punho minúsculo no seu e gira comemorando no ar",
+    "pens": "Juntos, o portador de {miraculous} e eu somos simplesmente imparáveis"
+  },
+  {
+    "acao": "flutua com serenidade deixando um último rastro de estrelas suaves ao seu redor",
+    "fala": "Sempre que quiser conversar, rir ou se transformar com '{frase}', basta dizer meu nome ou me chamar de Kwami. Eu nunca vou estar longe de você, {user}.",
+    "pos": "sorri com ternura antes de pairar quietinho ao lado da sua joia",
+    "pens": "Algumas amizades nascem para ecoar para sempre no tempo"
+  }
+]

@@ -1,0 +1,1236 @@
+{
+  "akumatizados": [
+    {
+      "cmd": "akumatormenta",
+      "nome": "Tormenta",
+      "nomeEN": "Stormy Weather",
+      "civil": "Aurore Beauréal",
+      "objeto": "Guarda-chuva roxo",
+      "episodio": "Temp. 1 Ep. 1 - Tormenta",
+      "ameaca": "Alta (Climática)",
+      "poderNivel": 88,
+      "poder": "Controle absoluto do clima: raios, ventanias congelantes, granizo e tornados.",
+      "historia": "Após perder o concurso de garota do tempo do canal KIDZ+ para Mireille Caquet, Aurore Beauréal sentiu-se humilhada diante de toda Paris. Hawk Moth aproveitou sua fúria e frustração, enviando um Akuma para o seu guarda-chuva. Como Tormenta, ela ganhou a capacidade de alterar drasticamente as condições meteorológicas da capital francesa, mergulhando Paris em um inverno repentino em pleno verão, disparando raios devastadores e erguendo tornados de vento gelado. Sua batalha contra Ladybug e Cat Noir nos estúdios de TV e nos telhados parisienses marcou o tom épico das lutas de Miraculous, exigindo criatividade total do Talismã para derrotá-la sem destruir o cenário."
+    },
+    {
+      "cmd": "akumasilenciador",
+      "nome": "Silenciador",
+      "nomeEN": "Silencer",
+      "civil": "Luka Couffaine",
+      "objeto": "Capacete / Boné (e depois a voz roubada)",
+      "episodio": "Temp. 3 Ep. 7 - Silenciador",
+      "ameaca": "Muito Alta (Tática)",
+      "poderNivel": 86,
+      "poder": "Rouba a voz de qualquer pessoa com um gesto e pode imitá-la perfeitamente para enganar inimigos.",
+      "historia": "Quando o produtor ganancioso Bob Roth roubou as músicas, os figurinos e as ideias originais da banda Kitty Section e ainda ameaçou Marinette quando ela tentou defendê-los, o normalmente calmo e empático Luka Couffaine foi tomado por uma raiva justa e protetora. Akumatizado como Silenciador, ele não buscava caos gratuito, mas sim expor a verdade a qualquer custo. Ao roubar a voz de Ladybug — impedindo-a de ativar o Talismã — ele provou ser um dos vilões mais perigosos e inteligentes que Paris já enfrentou, além de protagonizar uma das declarações mais sinceras e marcantes da série antes mesmo de ser purificado."
+    },
+    {
+      "cmd": "akumaverdade",
+      "nome": "Verdade",
+      "nomeEN": "Truth",
+      "civil": "Luka Couffaine",
+      "objeto": "Palheta da guitarra de Jagged Stone",
+      "episodio": "Temp. 4 Ep. 1 - Verdade",
+      "ameaca": "Extrema (Psicológica)",
+      "poderNivel": 91,
+      "poder": "Dispara raios que obrigam qualquer atingido a dizer apenas a verdade absoluta, auxiliado pelo Sentimonstro Olho da Verdade.",
+      "historia": "Consumido pela angústia de sentir que Marinette escondia constantemente segredos dele durante o namoro — e abalado ao descobrir o mistério sobre a identidade de seu próprio pai — Luka acabou novamente vulnerável ao Akuma de Shadow Moth. Transformado em Verdade e acompanhado pelo Sentimonstro Olho da Verdade, ele conseguia imobilizar qualquer cidadão ou herói e forçá-lo a revelar seus segredos mais profundos. Essa batalha mudou o destino de Luka para sempre, levando-o a descobrir que seu pai era o astro do rock Jagged Stone e preparando o terreno para que ele se tornasse o guardião silencioso das identidades dos heróis."
+    },
+    {
+      "cmd": "akumacatblanc",
+      "nome": "Cat Blanc",
+      "nomeEN": "Cat Blanc",
+      "civil": "Adrien Agreste",
+      "objeto": "Sino branco no pescoço (Anel do Gato Negro)",
+      "episodio": "Temp. 3 Ep. 22 - Cat Blanc",
+      "ameaca": "Apocalíptica (Nível Galáctico)",
+      "poderNivel": 100,
+      "poder": "Mega Cataclismo infinito capaz de destruir Paris, a Lua e toda a galáxia com uma única esfera de energia branca.",
+      "historia": "Em uma linha do tempo alternativa onde Marinette revelou sua identidade e iniciou um romance feliz com Adrien, Gabriel Agreste manipulou cruelmente a situação para partir o coração da jovem e akumatizá-la. Ao descobrir que Hawk Moth era seu próprio pai — e que sua mãe estava escondida no subsolo da mansão — Adrien entrou em colapso emocional absoluto. O Akuma o transformou em Cat Blanc, uma versão pálida, solitária e tragicamente instável do herói. Seu Mega Cataclismo destruiu a Lua, inundou Paris e apagou toda a vida na cidade, obrigando Bunnyx a resgatar a Ladybug do presente para consertar a linha do tempo antes que o universo inteiro colapsasse."
+    },
+    {
+      "cmd": "akumaladywifi",
+      "nome": "Lady Wifi",
+      "nomeEN": "Lady Wifi",
+      "civil": "Alya Césaire",
+      "objeto": "Celular com o Ladyblog",
+      "episodio": "Temp. 1 Ep. 7 - Lady Wifi",
+      "ameaca": "Alta (Digital)",
+      "poderNivel": 85,
+      "poder": "Teletransporte por celulares, ícones de pausa, cadeado, gravação e câmera que prendem qualquer alvo.",
+      "historia": "Determinada a provar que Chloé Bourgeois era a verdadeira Ladybug, Alya acabou suspensa injustamente da escola após tirar uma foto do armário da colega. Sua revolta contra a injustiça atraiu o Akuma diretamente para seu celular. Como Lady Wifi, ela podia viajar instantaneamente por qualquer aparelho conectado ao sinal Wi-Fi, transmitir tudo ao vivo para Paris inteira e paralisar pessoas com um ícone de pausa. Sua inteligência investigativa quase custou a identidade secreta de Ladybug dentro do hotel Le Grand Paris, sendo derrotada apenas quando a heroína cortou a antena de sinal no telhado."
+    },
+    {
+      "cmd": "akumavolpina",
+      "nome": "Volpina",
+      "nomeEN": "Volpina",
+      "civil": "Lila Rossi",
+      "objeto": "Colar falso de Raposa",
+      "episodio": "Temp. 1 Ep. 24 - Volpina",
+      "ameaca": "Muito Alta (Ilusões)",
+      "poderNivel": 89,
+      "poder": "Cria ilusões extremamente realistas com sua flauta, capazes de enganar até os sentidos mais atentos dos heróis.",
+      "historia": "Após ser desmascarada por Ladybug diante de Adrien por mentir que era amiga íntima da heroína e descendente de uma portadora de Miraculous, Lila Rossi alimentou um ódio profundo e duradouro. O Akuma transformou seu colar falso de raposa no poder de Volpina. Com maestria em manipulação emocional, ela criou ilusões de meteoros caindo sobre Paris e até de um Adrien falso prestes a cair da Torre Eiffel, quase forçando Ladybug a entregar seus brincos. Mesmo após purificada, Lila nunca perdoou Ladybug, tornando-se uma das maiores antagonistas da série."
+    },
+    {
+      "cmd": "akumaillustrador",
+      "nome": "Ilustrador do Mal",
+      "nomeEN": "Evillustrator",
+      "civil": "Nathaniel Kurtzberg",
+      "objeto": "Caneta digitalizadora",
+      "episodio": "Temp. 1 Ep. 9 - Ilustrador do Mal",
+      "ameaca": "Média-Alta (Criativa)",
+      "poderNivel": 82,
+      "poder": "Tudo o que desenha em seu tablet de braço ganha forma física real; também pode apagar objetos existentes.",
+      "historia": "Zombado publicamente por Chloé após deixar cair seu caderno de desenhos românticos inspirados em Marinette, Nathaniel foi tomado pela vergonha e pela raiva. Como Ilustrador do Mal, ele recebeu uma mesa digitalizadora no antebraço capaz de materializar armas, barreiras, barcos iluminados e até apagar paredes inteiras — desde que houvesse luz suficiente para enxergar o que desenhava. Embora buscasse vingança contra Chloé, seu lado sensível permaneceu vivo, tentando conquistar Marinette com um encontro no Rio Sena antes de ser derrotado na escuridão."
+    },
+    {
+      "cmd": "akumareflekt",
+      "nome": "Reflekta",
+      "nomeEN": "Reflekta",
+      "civil": "Juleka Couffaine",
+      "objeto": "Pulseira de renda preta",
+      "episodio": "Temp. 1 Ep. 19 - Reflekta",
+      "ameaca": "Média-Alta (Transformação)",
+      "poderNivel": 80,
+      "poder": "Transforma qualquer pessoa em um clone idêntico a ela, anulando poderes de heróis atingidos.",
+      "historia": "Acreditando sofrer de uma maldição que sempre a impedia de aparecer bem nas fotos de turma — agravada por uma sabotagem de Chloé e Sabrina que a trancaram no banheiro — Juleka se sentiu completamente invisível. Transformada em Reflekta, ela decidiu que se ninguém conseguia vê-la, então todos em Paris deveriam se parecer exatamente com ela! Seus raios cor-de-rosa transformavam cidadãos, policiais e até o próprio Cat Noir em cópias suas, tirando os poderes do herói e causando um caos visual colorido por toda a cidade."
+    },
+    {
+      "cmd": "akumatemporizadora",
+      "nome": "Temporizadora",
+      "nomeEN": "Timebreaker",
+      "civil": "Alix Kubdel",
+      "objeto": "Patins futuristas",
+      "episodio": "Temp. 1 Ep. 4 - Temporizadora",
+      "ameaca": "Muito Alta (Temporal)",
+      "poderNivel": 90,
+      "poder": "Absorve a energia vital das pessoas com um toque para ganhar velocidade extrema e viajar no tempo.",
+      "historia": "No dia do seu aniversário, Alix recebeu de seu pai um relógio de bolso ancestral da família Kubdel, mas durante uma corrida contra Kim o objeto acabou acidentalmente esmagado. Arrasada, ela foi akumatizada em Temporizadora. Deslizando em patins de energia, cada pessoa que tocava começava a desaparecer no tempo, dando-lhe combustível para voltar alguns minutos ao passado e tentar salvar o relógio. A batalha gerou um paradoxo incrível com duas Ladybugs atuando juntas no Trocadéro."
+    },
+    {
+      "cmd": "akumaprincesaperfume",
+      "nome": "Princesa Perfume",
+      "nomeEN": "Princess Fragrance",
+      "civil": "Rose Lavillant",
+      "objeto": "Frasco de perfume",
+      "episodio": "Temp. 1 Ep. 22 - Princesa Perfume",
+      "ameaca": "Média-Alta (Controle Mental)",
+      "poderNivel": 78,
+      "poder": "Borrifa perfumes hipnóticos que transformam qualquer pessoa em um servo obediente e apaixonado.",
+      "historia": "Quando Chloé rasgou a carta perfumada que Rose havia escrito com tanto carinho para o Príncipe Ali, o coração doce da jovem se despedaçou. Como Princesa Perfume, ela voava impulsionada por jatos aromáticos e pulverizava fragrâncias mágicas capazes de escravizar multidões inteiras e até mesmo Cat Noir, fazendo todos cantarem e obedecerem a cada ordem dela. Nesse episódio, Tikki também adoeceu e precisou da ajuda do Mestre Fu, aproximando Marinette do verdadeiro Guardião dos Miraculous."
+    },
+    {
+      "cmd": "akumacolecionador",
+      "nome": "O Colecionador",
+      "nomeEN": "The Collector",
+      "civil": "Gabriel Agreste",
+      "objeto": "Caderno de esboços de moda",
+      "episodio": "Temp. 2 Ep. 1 - O Colecionador",
+      "ameaca": "Extrema (Estratégica)",
+      "poderNivel": 92,
+      "poder": "Aprisiona pessoas, objetos e até ataques de heróis dentro das páginas de seu caderno mágico.",
+      "historia": "Percebendo que Ladybug desconfiava que ele poderia ser Hawk Moth por causa do Grimório desaparecido, Gabriel Agreste executou um plano genial e frio: desativou seu próprio Miraculous da Borboleta e se deixou akumatizar de propósito para criar um álibi perfeito. Como O Colecionador, ele capturou a Torre Eiffel, carros, policiais e quase prendeu os dois heróis nas páginas de seu caderno. Somente quando Ladybug encheu todas as páginas com centenas de objetos arremessados, ele ficou sem espaço e foi derrotado — conseguindo, porém, afastar temporariamente as suspeitas sobre si."
+    },
+    {
+      "cmd": "akumarainhavespa",
+      "nome": "Rainha Vespa",
+      "nomeEN": "Queen Wasp",
+      "civil": "Chloé Bourgeois",
+      "objeto": "Pente do Miraculous da Abelha",
+      "episodio": "Temp. 2 Ep. 22 - Rainha Vespa",
+      "ameaca": "Muito Alta (Miraculous Akumatizado)",
+      "poderNivel": 91,
+      "poder": "Controla enxames infinitos de vespas paralisantes capazes de imobilizar Paris inteira instantaneamente.",
+      "historia": "Tentando impressionar sua mãe fria e exigente, Audrey Bourgeois, Chloé revelou publicamente que havia encontrado o Miraculous da Abelha e criou um acidente no metrô para fingir um resgate heroico. Repreendida por Ladybug e rejeitada novamente pela mãe, Chloé foi akumatizada mesmo estando transformada, tornando-se Rainha Vespa. Diferente de Queen Bee, ela não precisava de limite de uso para o Ferroada, enviando nuvens inteiras de vespas paralisantes pela cidade até ser parada por Ladybug e Cat Noir."
+    },
+    {
+      "cmd": "akumaoblivio",
+      "nome": "Oblívio",
+      "nomeEN": "Oblivio",
+      "civil": "Alya Césaire e Nino Lahiffe",
+      "objeto": "Tablet de jogos",
+      "episodio": "Temp. 3 Ep. 10 - Oblívio",
+      "ameaca": "Alta (Amnésia)",
+      "poderNivel": 84,
+      "poder": "Dispara raios roxos que apagam completamente a memória recente e de identidade de quem for atingido.",
+      "historia": "Envergonhados ao serem flagrados jogando 'Super Pinguim' escondidos na escola, Alya e Nino foram fundidos por um único Akuma na entidade roxa chamada Oblívio. O vilão apagou as memórias de Marinette e Adrien, fazendo os dois acordarem presos em um elevador sem lembrar quem eram — nem que eram Ladybug e Cat Noir! Mesmo sem memória, a química natural entre os dois os levou a cooperar brilhantemente, derrotar Oblívio e compartilhar um beijo inesquecível que infelizmente foi apagado assim que o Miraculous Ladybug restaurou tudo."
+    },
+    {
+      "cmd": "akumacameleoa",
+      "nome": "Camaleoa",
+      "nomeEN": "Chameleon",
+      "civil": "Lila Rossi",
+      "objeto": "Brinco / O próprio Akuma aceito voluntariamente",
+      "episodio": "Temp. 3 Ep. 1 - Camaleoa",
+      "ameaca": "Alta (Infiltração)",
+      "poderNivel": 83,
+      "poder": "Assume a aparência física e a voz de qualquer pessoa que beijar, deixando a vítima adormecida.",
+      "historia": "Diferente de quase todas as vítimas de Hawk Moth, Lila Rossi recebeu o Akuma de bom grado e com um sorriso frio no rosto, determinada a destruir a vida social de Marinette. Como Camaleoa, bastava um beijo para roubar a aparência de Adrien, de uma ostra gigante ou de qualquer cidadão, semeando discórdia e armando emboscadas psicológicas. Foi o momento decisivo que selou a aliança sombria entre Lila e Gabriel Agreste."
+    },
+    {
+      "cmd": "akumafarao",
+      "nome": "O Faraó",
+      "nomeEN": "The Pharaoh",
+      "civil": "Jalil Kubdel",
+      "objeto": "Pingente egípcio do Museu do Louvre",
+      "episodio": "Temp. 1 Ep. 5 - O Faraó",
+      "ameaca": "Muito Alta (Mitológica)",
+      "poderNivel": 87,
+      "poder": "Invoca os poderes dos deuses egípcios: força de Sekhmet, voo de Hórus, bolhas temporais de Thoth e exército de múmias de Anúbis.",
+      "historia": "Obcecado por provar que o ritual de um papiro antigo do Louvre poderia ressuscitar a Rainha Nefertiti, Jalil foi ignorado por seu pai curador e acabou dominado pelo Akuma. Como O Faraó, ele transformou o Museu do Louvre em uma pirâmide de energia, converteu visitantes em múmias servas e quase sacrificou Alya para completar o feitiço. Durante esse confronto, revelou-se pela primeira vez que portadoras da Ladybug já existiam há mais de 5.000 anos no Egito Antigo."
+    },
+    {
+      "cmd": "akumamarionetista",
+      "nome": "A Marionetista",
+      "nomeEN": "The Puppeteer",
+      "civil": "Manon Chamack",
+      "objeto": "Varinha mágica de brinquedo",
+      "episodio": "Temp. 1 Ep. 18 - A Marionetista",
+      "ameaca": "Extrema (Controle de Vilões)",
+      "poderNivel": 93,
+      "poder": "Controla bonecos de pano para ressuscitar e comandar outros Akumatizados e até heróis à distância.",
+      "historia": "Chateada por não poder levar para casa a boneca de Ladybug feita por Marinette, a pequena Manon atraiu um Akuma que lhe deu um dos poderes mais assustadores da série. Usando bonecos de pano como controle remoto, ela reativou Lady Wifi, Ilustrador do Mal, Rogercop e chegou a controlar o próprio Cat Noir! Mesmo sendo apenas uma criança querendo brincar, sua habilidade de reerguer vários vilões simultaneamente colocou Ladybug contra a parede."
+    },
+    {
+      "cmd": "akumajogador",
+      "nome": "O Jogador",
+      "nomeEN": "Gamer",
+      "civil": "Max Kanté",
+      "objeto": "Óculos / Controle de videogame",
+      "episodio": "Temp. 1 Ep. 15 - O Jogador",
+      "ameaca": "Alta (Robótica)",
+      "poderNivel": 86,
+      "poder": "Pilota um mecha gigante que evolui de nível ao digitalizar pessoas e carros em pontos de experiência.",
+      "historia": "Após treinar o ano inteiro para representar o Colégio Françoise Dupont no torneio de Ultimate Mecha Strike III, Max perdeu sua vaga para Marinette e ficou devastado. Akumatizado como O Jogador, ele materializou uma pirâmide-robô colossal pelas ruas de Paris, subindo de nível a cada cidadão absorvido em luz verde. A batalha se transformou em um duelo épico de robôs gigantes no Parque dos Príncipes, exigindo trabalho em equipe impecável de Ladybug e Cat Noir."
+    },
+    {
+      "cmd": "akumaespelho",
+      "nome": "Glaciator",
+      "nomeEN": "Glaciator",
+      "civil": "André, o Sorveteiro",
+      "objeto": "Colher de sorvete",
+      "episodio": "Temp. 2 Ep. 9 - Glaciator",
+      "ameaca": "Média-Alta (Congelante)",
+      "poderNivel": 81,
+      "poder": "Golem gigantesco de sorvete que transforma pessoas solitárias em casquinhas de sorvete congeladas.",
+      "historia": "André acredita de todo o coração que seus sorvetes unem almas gêmeas em Paris. Quando Marinette, triste porque Adrien não apareceu, disse amargamente que o sorvete dele não tinha magia alguma, o doce sorveteiro caiu em desespero. Como Glaciator, um colosso de sorvete ambulante, ele protegia casais apaixonados enquanto transformava qualquer pessoa sozinha em sorvete. O episódio é famoso pela cena inesquecível de Marinette e Cat Noir na varanda cheia de velas."
+    },
+    {
+      "cmd": "akumacoração",
+      "nome": "Coração de Pedra",
+      "nomeEN": "Stoneheart",
+      "civil": "Ivan Bruel",
+      "objeto": "Letra de música amassada para Mylène",
+      "episodio": "Temp. 1 Ep. 25/26 - Origens",
+      "ameaca": "Alta (Força Bruta)",
+      "poderNivel": 84,
+      "poder": "Gigante de rocha que fica ainda maior e mais forte cada vez que recebe um golpe direto.",
+      "historia": "O primeiro Akumatizado da história moderna de Paris! Provocado por Kim por causa de seus sentimentos por Mylène, Ivan foi escolhido por Hawk Moth na estreia do vilão. Como Coração de Pedra, cada soco que recebia só o fazia crescer mais e mais — e como Ladybug esqueceu de purificar o primeiro Akuma, ele se multiplicou em um exército inteiro de monstros de pedra congelados pela cidade. Foi essa crise épica que uniu Marinette e Adrien sob o guarda-chuva na chuva e selou o nascimento da dupla de heróis."
+    },
+    {
+      "cmd": "akumacrisalida",
+      "nome": "Papai Noel Cruel",
+      "nomeEN": "Santa Claws",
+      "civil": "Papai Noel de Paris",
+      "objeto": "Gorro vermelho de Natal",
+      "episodio": "Especial de Natal - Santa Claws",
+      "ameaca": "Natalina / Caótica",
+      "poderNivel": 85,
+      "poder": "Trenó voador puxado por renas sombrias e presentes explosivos cheios de aranhas, morcegos e armadilhas natalinas.",
+      "historia": "No primeiro Natal sem sua mãe, Adrien fugiu de casa transformado em Cat Noir e encontrou consolo na bondade de um simpático Papai Noel de rua. Porém, Ladybug achou erroneamente que o bom velhinho era um vilão disfarçado tentando sequestrar Adrien e o atacou na frente da mansão Agreste. Profundamente magoado por ter sua bondade tratada como maldade justamente na noite de Natal, ele foi akumatizado em Papai Noel Cruel! Voando sobre uma Paris coberta de neve e cantando músicas sombrias, ele espalhou presentes malucos até que a magia do Natal, o perdão de Ladybug e a união dos amigos restauraram a ceia na mansão Agreste."
+    }
+  ],
+  "herois": [
+    {
+      "cmd": "ladybug",
+      "nome": "Ladybug (Marinette Dupain-Cheng)",
+      "miraculous": "Miraculous da Joaninha",
+      "poder": "Talismã (Lucky Charm) & Purificação de Akumas",
+      "lore": "Guardiã da Caixa dos Miraculous e heroína principal de Paris. Usa inteligência, criatividade e o poder da Criação para resolver qualquer crise impossível."
+    },
+    {
+      "cmd": "catnoir",
+      "nome": "Cat Noir (Adrien Agreste)",
+      "miraculous": "Miraculous do Gato Negro",
+      "poder": "Cataclismo (Destruição)",
+      "lore": "O parceiro leal e carismático de Ladybug. Com seu bastão extensível, visão noturna e Cataclismo, equilibra a Criação com a Destruição com humor e coragem inabaláveis."
+    },
+    {
+      "cmd": "viperion",
+      "nome": "Viperion (Luka Couffaine)",
+      "miraculous": "Miraculous da Cobra",
+      "poder": "Segunda Chance",
+      "lore": "O herói da intuição e da música! Com o poder da Segunda Chance concedido por Sass, Luka pode voltar no tempo quantas vezes precisar até encontrar a melodia perfeita para a vitória."
+    },
+    {
+      "cmd": "renarouge",
+      "nome": "Rena Rouge (Alya Césaire)",
+      "miraculous": "Miraculous da Raposa",
+      "poder": "Miragem",
+      "lore": "Corajosa, esperta e criadora do Ladyblog. Como Rena Rouge (e depois Rena Furtive), cria ilusões impecáveis que viram o jogo contra Shadow Moth."
+    },
+    {
+      "cmd": "carapace",
+      "nome": "Carapace (Nino Lahiffe)",
+      "miraculous": "Miraculous da Tartaruga",
+      "poder": "Casco (Shell-ter)",
+      "lore": "O melhor amigo leal e protetor! Com seu escudo indestrutível, cria campos de força capazes de proteger aliados inteiros de ataques devastadores."
+    },
+    {
+      "cmd": "queenbee",
+      "nome": "Queen Bee (Chloé Bourgeois)",
+      "miraculous": "Miraculous da Abelha",
+      "poder": "Ferroada (Venom)",
+      "lore": "A primeira portadora da Abelha em Paris. Embora vaidosa e impulsiva, brilhou em batalhas importantes antes de perder a confiança de Ladybug."
+    },
+    {
+      "cmd": "vesperia",
+      "nome": "Vesperia (Zoé Lee)",
+      "miraculous": "Miraculous da Abelha",
+      "poder": "Ferroada (Venom)",
+      "lore": "Meia-irmã gentil e autêntica de Chloé, escolhida por Ladybug para empunhar o Miraculous da Abelha com empatia, coragem e espírito de equipe."
+    },
+    {
+      "cmd": "ryuko",
+      "nome": "Ryuko (Kagami Tsurugi)",
+      "miraculous": "Miraculous do Dragão",
+      "poder": "Dragão da Água, Vento e Relâmpago",
+      "lore": "Esgrimista disciplinada e destemida. Domina os três elementos da natureza com precisão cirúrgica e honra inabalável."
+    },
+    {
+      "cmd": "pegasus",
+      "nome": "Pegasus (Max Kanté)",
+      "miraculous": "Miraculous do Cavalo",
+      "poder": "Viagem (Voyage)",
+      "lore": "Gênio da lógica e tecnologia, abre portais dimensionais instantâneos para qualquer lugar do planeta — e até para o espaço!"
+    },
+    {
+      "cmd": "bunnyx",
+      "nome": "Bunnyx (Alix Kubdel)",
+      "miraculous": "Miraculous do Coelho",
+      "poder": "Toca (Burrow)",
+      "lore": "A guardiã definitiva do tempo! Através da Toca, observa todas as linhas temporais e intervém apenas quando o futuro da humanidade está em risco."
+    },
+    {
+      "cmd": "kingmonkey",
+      "nome": "Rei Macaco (Lê Chiến Kim)",
+      "miraculous": "Miraculous do Macaco",
+      "poder": "Alvoroço (Uproar)",
+      "lore": "Com energia inesgotável, invoca objetos absurdos que desregulam completamente os superpoderes de qualquer vilão!"
+    },
+    {
+      "cmd": "multimouse",
+      "nome": "Multimouse (Marinette)",
+      "miraculous": "Miraculous do Rato",
+      "poder": "Multidão (Multitude)",
+      "lore": "Permite dividir-se em dezenas de versões miniaturizadas, tornando possível usar múltiplos Miraculous simultaneamente com estratégia brilhante."
+    },
+    {
+      "cmd": "polymouse",
+      "nome": "Polymouse (Mylène Haprèle)",
+      "miraculous": "Miraculous do Rato",
+      "poder": "Multidão (Multitude)",
+      "lore": "Superando seus medos com bravura, Mylène multiplica sua coragem para realizar resgates onde ninguém mais consegue entrar."
+    },
+    {
+      "cmd": "purpletigress",
+      "nome": "Tigresa Púrpura (Juleka Couffaine)",
+      "miraculous": "Miraculous do Tigre",
+      "poder": "Colisão (Clout)",
+      "lore": "A tímida Juleka desperta uma força avassaladora! Seu soco carregado de energia roxa pode quebrar barreiras titânicas com um único impacto."
+    },
+    {
+      "cmd": "pigella",
+      "nome": "Pigella (Rose Lavillant)",
+      "miraculous": "Miraculous do Porco",
+      "poder": "Presente (Gift)",
+      "lore": "Traz luz até nos corações mais sombrios, revelando o maior desejo de felicidade de qualquer pessoa — inclusive vítimas de Akumas!"
+    },
+    {
+      "cmd": "misshound",
+      "nome": "Miss Hound (Sabrina Raincomprix)",
+      "miraculous": "Miraculous do Cachorro",
+      "poder": "Pegar (Fetch)",
+      "lore": "Com sua bola mágica, toca qualquer objeto e consegue trazê-lo instantaneamente para suas mãos, sendo crucial para recuperar objetos akumatizados."
+    },
+    {
+      "cmd": "minotaurox",
+      "nome": "Minotaurox (Ivan Bruel)",
+      "miraculous": "Miraculous do Boi",
+      "poder": "Resistência",
+      "lore": "Torna-se completamente imune a qualquer superpoder inimigo, avançando como uma muralha imparável para proteger seus amigos."
+    },
+    {
+      "cmd": "caprikid",
+      "nome": "Caprikid (Nathaniel Kurtzberg)",
+      "miraculous": "Miraculous da Cabra",
+      "poder": "Gênese (Genesis)",
+      "lore": "Transforma sua imaginação artística em qualquer objeto comum real — pincel gigante, escudos, instrumentos ou ferramentas de resgate."
+    },
+    {
+      "cmd": "roosterbold",
+      "nome": "Galo Corajoso (Marc Anciel)",
+      "miraculous": "Miraculous do Galo",
+      "poder": "Sublimação",
+      "lore": "Pode escolher praticamente qualquer superhabilidade sob demanda (supervisão, invisibilidade, multiplicação de objetos, precisão perfeita)."
+    },
+    {
+      "cmd": "argos",
+      "nome": "Argos (Félix Fathom)",
+      "miraculous": "Miraculous do Pavão",
+      "poder": "Amokização (Emoção)",
+      "lore": "Estrategista brilhante e enigmático, protege os Sentimonstros como seres vivos com direito à liberdade."
+    },
+    {
+      "cmd": "hawkmoth",
+      "nome": "Chrysalis (Cerise Bianca)",
+      "miraculous": "Miraculous da Borboleta (Atual Portadora · Temp. 6)",
+      "poder": "Ultrakumas, Disfarces e Manipulação Psicológica",
+      "lore": "Atual portadora do Miraculous da Borboleta na 6ª temporada (sucessora de Gabriel Agreste). Fria, paranoica e manipuladora, Cerise usa múltiplas identidades nas sombras e aprisiona Nooroo — chegando a imobilizá-lo e humilhá-lo quando ele tenta contestar — enquanto envia Ultrakumas atrás de pessoas tristes e vulneráveis em Paris."
+    },
+    {
+      "cmd": "mayura",
+      "nome": "Mayura (Nathalie Sancoeur)",
+      "miraculous": "Miraculous do Pavão",
+      "poder": "Amokização",
+      "lore": "Braço direito leal de Gabriel, cria Sentimonstros poderosos a partir de emoções intensas mesmo colocando sua própria saúde em risco."
+    },
+    {
+      "cmd": "lukacouffaine",
+      "nome": "Luka Couffaine (Civil)",
+      "miraculous": "Músico da Kitty Section & Portador da Cobra",
+      "poder": "Ouvir a Melodia do Coração das Pessoas",
+      "lore": "Guitarrista sereno, irmão mais velho de Juleka e filho de Jagged Stone. Conhecido por sua empatia profunda, maturidade emocional e por saber ouvir a verdadeira música dentro de cada pessoa."
+    },
+    {
+      "cmd": "mestrefu",
+      "nome": "Mestre Wang Fu",
+      "miraculous": "Antigo Guardião da Ordem",
+      "poder": "Sabedoria Ancestral dos Miraculous",
+      "lore": "Aos 186 anos, confiou os Miraculous da Joaninha e do Gato Negro a Marinette e Adrien, protegendo Paris nas sombras até passar o manto de Guardiã."
+    },
+    {
+      "cmd": "suhan",
+      "nome": "Mestre Su-Han",
+      "miraculous": "Guardião Celestial da Ordem",
+      "poder": "Artes Marciais Anti-Miraculous",
+      "lore": "Treinado no Templo dos Guardiões no Tibete, domina técnicas capazes de neutralizar portadores de Miraculous sem precisar de joias mágicas."
+    },
+    {
+      "cmd": "ladydragon",
+      "nome": "Ladydragon (Fei Wu)",
+      "miraculous": "Prodigious de Xangai",
+      "poder": "Transformação nos 8 Animais Virtuosos",
+      "lore": "Heroína de Xangai que usa o Prodigious para assumir formas de dragão, águia, tigre, serpente, macaco, cavalo, louva-a-deus e urso."
+    },
+    {
+      "cmd": "eagle",
+      "nome": "Eagle (Jessica Keynes)",
+      "miraculous": "Miraculous da Águia",
+      "poder": "Libertação",
+      "lore": "Heroína de Nova York que liberta as pessoas de suas amarras mentais e inseguranças."
+    },
+    {
+      "cmd": "uncanny",
+      "nome": "Uncanny Valley (Aeon)",
+      "miraculous": "Heroína de Nova York",
+      "poder": "Tecnologia Quântica & Voo",
+      "lore": "Androide superavançada de Nova York capaz de enxergar através do disfarce quântico dos Miraculous."
+    },
+    {
+      "cmd": "majestia",
+      "nome": "Majestia",
+      "miraculous": "Heroína de Nova York",
+      "poder": "Força Planetária & Voo",
+      "lore": "A maior super-heroína dos Estados Unidos, capaz de empurrar satélites e inspirar toda uma geração."
+    },
+    {
+      "cmd": "knightowl",
+      "nome": "Knightowl",
+      "miraculous": "Heroína de Nova York",
+      "poder": "Tática, Combate e Gadgets",
+      "lore": "Estrategista sombria e mentora de Sparrow/Eagle, especialista em combate corpo a corpo e investigação."
+    }
+  ],
+  "locais": [
+    {
+      "cmd": "torreeiffel",
+      "nome": "Torre Eiffel",
+      "desc": "O palco das maiores batalhas de Ladybug e Cat Noir! Já foi congelada, colecionada, transformada em arena de Natal e ponto de encontro secreto nos telhados."
+    },
+    {
+      "cmd": "padariadupain",
+      "nome": "Padaria Tom & Sabine",
+      "desc": "A padaria mais famosa e cheirosa de Paris! Lar de Marinette e fonte oficial dos melhores macarons para Tikki e croissants da cidade."
+    },
+    {
+      "cmd": "colegiofd",
+      "nome": "Colégio Françoise Dupont",
+      "desc": "Escola onde Marinette, Adrien, Alya, Nino, Chloé e toda a turma estudam — e infelizmente o lugar com maior índice de Akumas por metro quadrado!"
+    },
+    {
+      "cmd": "barcoliberty",
+      "nome": "Barco Liberty",
+      "desc": "Casa flutuante da família Couffaine no Rio Sena! Base da banda Kitty Section e lugar onde Luka compõe suas melodias tranquilas."
+    },
+    {
+      "cmd": "mansaoagreste",
+      "nome": "Mansão Agreste",
+      "desc": "Residência luxuosa e cheia de segredos de Gabriel e Adrien, escondendo o covil de Hawk Moth e o jardim subterrâneo sob o retrato de Emilie."
+    },
+    {
+      "cmd": "hotelgrandparis",
+      "nome": "Hotel Le Grand Paris",
+      "desc": "O hotel cinco estrelas do prefeito André Bourgeois, onde Chloé mora e onde vários banquetes e ataques de vilões já aconteceram."
+    },
+    {
+      "cmd": "museulouvre",
+      "nome": "Museu do Louvre",
+      "desc": "Guardou relíquias do Egito Antigo, o quadro da antiga Ladybug e serviu de cenário para Faraó, Jalil e batalhas históricas."
+    },
+    {
+      "cmd": "pontedasartes",
+      "nome": "Ponte das Artes",
+      "desc": "Ponto romântico clássico onde André costuma estacionar seu carrinho de sorvetes e onde Ladybug e Cat Noir observam o pôr do sol."
+    },
+    {
+      "cmd": "parquedosprincipes",
+      "nome": "Parque dos Príncipes",
+      "desc": "Estádio icônico de Paris onde ocorreram batalhas épicas de robôs e partidas históricas."
+    },
+    {
+      "cmd": "trocadero",
+      "nome": "Praça do Trocadéro",
+      "desc": "Com vista privilegiada para a Torre Eiffel, foi palco de corridas de patins, shows da Kitty Section e batalhas temporais."
+    },
+    {
+      "cmd": "riosenaparis",
+      "nome": "Rio Sena",
+      "desc": "O coração aquático de Paris, onde o Liberty navega e onde Marinette teve encontros memoráveis sob as luzes da cidade."
+    },
+    {
+      "cmd": "montmartre",
+      "nome": "Montmartre",
+      "desc": "Bairro artístico cheio de pintores, escadarias charmosas e telhados perfeitos para patrulhas noturnas."
+    },
+    {
+      "cmd": "torremontparnasse",
+      "nome": "Torre Montparnasse",
+      "desc": "Arranha-céu usado várias vezes como mirante para localizar Akumas à distância."
+    },
+    {
+      "cmd": "jardimtuileries",
+      "nome": "Jardim das Tulherias",
+      "desc": "Parque onde Adrien faz sessões de fotos e onde os amigos se reúnem depois da aula."
+    },
+    {
+      "cmd": "palaciogarnier",
+      "nome": "Ópera Garnier",
+      "desc": "Teatro majestoso que já foi cenário de batalhas musicais e apresentações inesquecíveis."
+    },
+    {
+      "cmd": "estacaometro",
+      "nome": "Metrô de Paris",
+      "desc": "Túneis subterrâneos usados em fugas estratégicas e no resgate dramático contra Queen Wasp."
+    },
+    {
+      "cmd": "zoologicoparis",
+      "nome": "Zoológico de Paris",
+      "desc": "Local de trabalho de Otis (pai de Alya) e palco da batalha contra Animan."
+    },
+    {
+      "cmd": "canalkidz",
+      "nome": "Estúdio KIDZ+",
+      "desc": "Emissora de televisão de Nadja Chamack, onde Aurore competiu e onde muitos Akumas invadiram transmissões ao vivo."
+    },
+    {
+      "cmd": "temploguardioes",
+      "nome": "Templo dos Guardiões",
+      "desc": "Localizado nas montanhas nevadas do Tibete, restaurado pelo poder do Miraculous Ladybug após mais de um século perdido."
+    },
+    {
+      "cmd": "covilhawkmoth",
+      "nome": "Covil das Borboletas",
+      "desc": "O observatório escuro com janela circular gigante onde centenas de borboletas brancas esperam a emoção negativa perfeita."
+    }
+  ],
+  "fusoes": [
+    {
+      "cmd": "dragonbug",
+      "nome": "Dragon Bug",
+      "combo": "Joaninha + Dragão",
+      "desc": "Marinette unifica Tikki e Longg, combinando o Talismã com os poderes dos elementos Água, Vento e Relâmpago!"
+    },
+    {
+      "cmd": "ladybee",
+      "nome": "Lady Bee",
+      "combo": "Joaninha + Abelha",
+      "desc": "União da Criação com a Paralisação: agilidade suprema com Ferroada cirúrgica."
+    },
+    {
+      "cmd": "pegabug",
+      "nome": "Pegabug",
+      "combo": "Joaninha + Cavalo",
+      "desc": "Ladybug com portais dimensionais, atacando e resgatando de qualquer ponto do globo."
+    },
+    {
+      "cmd": "pennybug",
+      "nome": "Pennybug",
+      "combo": "Joaninha + Coelho + Cavalo",
+      "desc": "Uma das fusões mais poderosas da série: controla Criação, Espaço e Tempo ao mesmo tempo!"
+    },
+    {
+      "cmd": "ladynoir",
+      "nome": "Lady Noire",
+      "combo": "Troca de Miraculous (Marinette + Plagg)",
+      "desc": "Marinette usando o Miraculous do Gato Negro com trança longa, humor afiado e Cataclismo preciso."
+    },
+    {
+      "cmd": "misterbug",
+      "nome": "Mister Bug",
+      "combo": "Troca de Miraculous (Adrien + Tikki)",
+      "desc": "Adrien usando o Miraculous da Joaninha, descobrindo o peso e a criatividade necessária para usar o Talismã."
+    },
+    {
+      "cmd": "snakenoir",
+      "nome": "Snake Noir",
+      "combo": "Gato Negro + Cobra",
+      "desc": "Adrien unifica Plagg e Sass, podendo repetir o combate centenas de vezes até acertar o Cataclismo perfeito!"
+    },
+    {
+      "cmd": "aspik",
+      "nome": "Aspik",
+      "combo": "Adrien + Cobra",
+      "desc": "Primeira tentativa de Adrien com o Miraculous da Cobra — provou que o coração dele sempre se distrai protegendo Ladybug."
+    },
+    {
+      "cmd": "catwalker",
+      "nome": "Cat Walker",
+      "combo": "Adrien + Gato Negro (Forma Perfeita)",
+      "desc": "A persona elegante e disciplinada de Adrien com Plagg antes de perceber que Cat Noir autêntico era insubstituível."
+    },
+    {
+      "cmd": "shadowmoth",
+      "nome": "Shadow Moth",
+      "combo": "Borboleta + Pavão",
+      "desc": "Gabriel unifica Nooroo e Duusu, lançando Akumas e Amoks simultaneamente para criar duplas devastadoras."
+    },
+    {
+      "cmd": "monarch",
+      "nome": "Monarch",
+      "combo": "Borboleta + Quase Toda a Caixa",
+      "desc": "A forma mais perigosa de Gabriel Agreste, transferindo múltiplos poderes de Miraculous através dos anéis Alliance."
+    },
+    {
+      "cmd": "scarabella",
+      "nome": "Scarabella",
+      "combo": "Alya + Joaninha",
+      "desc": "Quando Marinette precisou ficar fora de cena, confiou os brincos à sua melhor amiga Alya, que brilhou como heroína!"
+    },
+    {
+      "cmd": "kittynior",
+      "nome": "Kitty Noire",
+      "combo": "Zoé + Gato Negro",
+      "desc": "Zoé assume o anel de Plagg com estilo ousado e determinação para ajudar Scarabella."
+    },
+    {
+      "cmd": "chronobug",
+      "nome": "Chronobug",
+      "combo": "Ladybug do Futuro + Coelho",
+      "desc": "Versão ainda mais sábia e estratégica de Ladybug atravessando linhas temporais."
+    },
+    {
+      "cmd": "aquabug",
+      "nome": "Aqua Bug",
+      "combo": "Poção Aquática",
+      "desc": "Permite respirar debaixo d'água e nadar em alta velocidade com nadadeiras mágicas."
+    },
+    {
+      "cmd": "icebug",
+      "nome": "Ice Bug",
+      "combo": "Poção de Gelo",
+      "desc": "Traje térmico com patins de gelo — perfeito para este Especial de Natal!"
+    },
+    {
+      "cmd": "cosmobug",
+      "nome": "Cosmo Bug",
+      "combo": "Poção Espacial",
+      "desc": "Asas energéticas que permitem voar na atmosfera e respirar no espaço sideral!"
+    },
+    {
+      "cmd": "astrocat",
+      "nome": "Astro Cat",
+      "combo": "Poção Espacial (Cat Noir)",
+      "desc": "Cat Noir com asas luminosas verdes e capacete espacial pronto para salvar a órbita da Terra!"
+    },
+    {
+      "cmd": "aquanoir",
+      "nome": "Aqua Noir",
+      "combo": "Poção Aquática (Cat Noir)",
+      "desc": "Cat Noir adaptado para combates subaquáticos no Rio Sena."
+    },
+    {
+      "cmd": "icenoir",
+      "nome": "Ice Noir",
+      "combo": "Poção de Gelo (Cat Noir)",
+      "desc": "Cat Noir deslizando sobre o gelo com lâminas mágicas nas botas!"
+    }
+  ],
+  "shipps": [
+    {
+      "cmd": "shippladynoir",
+      "nome": "Ladynoir (Ladybug x Cat Noir)",
+      "desc": "Parceria elétrica nos telhados de Paris, cheia de trocadilhos, confiança cega e momentos que fazem o coração acelerar."
+    },
+    {
+      "cmd": "shippadrienette",
+      "nome": "Adrienette (Adrien x Marinette)",
+      "desc": "O romance doce da escola, com guarda-chuvas na chuva, gagueiras fofas e apoio incondicional."
+    },
+    {
+      "cmd": "shippmarichat",
+      "nome": "Marichat (Marinette x Cat Noir)",
+      "desc": "O lado mais sincero e sem pressão dos dois! Conversas profundas na varanda sob a lua e as estrelas."
+    },
+    {
+      "cmd": "shippladrien",
+      "nome": "Ladrien (Ladybug x Adrien)",
+      "desc": "O clássico amor mútuo onde os dois ficam corados só de se olharem!"
+    },
+    {
+      "cmd": "shipplukanette",
+      "nome": "Lukanette (Luka x Marinette)",
+      "desc": "Paz, música, paciência e carinho genuíno. Luka sempre respeitou o tempo e o coração de Marinette como um verdadeiro cavalheiro."
+    },
+    {
+      "cmd": "shippadringami",
+      "nome": "Adrigami (Adrien x Kagami)",
+      "desc": "Disciplina, esgrima e busca por liberdade das pressões familiares."
+    },
+    {
+      "cmd": "shippdjwifi",
+      "nome": "DJWifi (Alya x Nino)",
+      "desc": "O casal mais estável, divertido e parceiro de toda Paris!"
+    },
+    {
+      "cmd": "shippjulerose",
+      "nome": "Julerose (Juleka x Rose)",
+      "desc": "Doçura e apoio mútuo incondicional — a luz radiante de Rose com a sensibilidade artística de Juleka."
+    },
+    {
+      "cmd": "shippmarcnath",
+      "nome": "Marcaniel (Marc x Nathaniel)",
+      "desc": "Parceria criativa perfeita entre roteirista e ilustrador, dando vida aos quadrinhos de Paris."
+    },
+    {
+      "cmd": "shippivanmylene",
+      "nome": "Mylivan (Ivan x Mylène)",
+      "desc": "Força gentil e carinho verdadeiro desde o primeiro dia de aula!"
+    }
+  ],
+  "poderes": [
+    {
+      "cmd": "talisma",
+      "nome": "Talismã (Lucky Charm)",
+      "desc": "Invoca um objeto aparentemente aleatório com bolinhas vermelhas e pretas — mas que sempre é a peça-chave para um plano genial!"
+    },
+    {
+      "cmd": "cataclismo",
+      "nome": "Cataclismo",
+      "desc": "Concentra energia negra de destruição na mão direita, desintegrando ou corrompendo qualquer coisa que toca."
+    },
+    {
+      "cmd": "segundachance",
+      "nome": "Segunda Chance",
+      "desc": "Marca um ponto exato no tempo na pulseira da Cobra e permite rebobinar a batalha até encontrar o desfecho perfeito!"
+    },
+    {
+      "cmd": "miragem",
+      "nome": "Miragem",
+      "desc": "Cria uma ilusão perfeita em som e imagem que se desfaz apenas ao ser tocada fisicamente."
+    },
+    {
+      "cmd": "casco",
+      "nome": "Casco (Shell-ter)",
+      "desc": "Gera uma cúpula verde translúcida quase indestrutível para proteger aliados."
+    },
+    {
+      "cmd": "ferroada",
+      "nome": "Ferroada (Venom)",
+      "desc": "Um único toque paralisa completamente o alvo até que o portador desative o poder."
+    },
+    {
+      "cmd": "viagemportal",
+      "nome": "Viagem (Voyage)",
+      "desc": "Abre um portal oval que conecta dois pontos quaisquer do universo instantaneamente."
+    },
+    {
+      "cmd": "toca",
+      "nome": "Toca (Burrow)",
+      "desc": "Abre acesso a uma dimensão branca cheia de janelas para todos os momentos do passado, presente e futuro."
+    },
+    {
+      "cmd": "alvoroço",
+      "nome": "Alvoroço (Uproar)",
+      "desc": "Cria um brinquedo engraçado que, ao tocar o oponente, bagunça totalmente o funcionamento do seu poder!"
+    },
+    {
+      "cmd": "colisao",
+      "nome": "Colisão (Clout)",
+      "desc": "Carrega o punho com energia avassaladora capaz de arremessar obstáculos gigantescos."
+    },
+    {
+      "cmd": "presentepig",
+      "nome": "Presente (Gift)",
+      "desc": "Revela em uma caixa mágica brilhante a visão do desejo mais puro do coração do alvo."
+    },
+    {
+      "cmd": "resistencia",
+      "nome": "Resistência",
+      "desc": "Cria uma aura azul indestrutível que anula qualquer ataque mágico ou superpoder inimigo."
+    },
+    {
+      "cmd": "genesiscabra",
+      "nome": "Gênese (Genesis)",
+      "desc": "Materializa qualquer objeto não-mágico imaginado pelo portador."
+    },
+    {
+      "cmd": "sublimacao",
+      "nome": "Sublimação",
+      "desc": "Concede ao portador exatamente o superpoder que ele escolher para aquela missão!"
+    },
+    {
+      "cmd": "pegarcao",
+      "nome": "Pegar (Fetch)",
+      "desc": "Teleporta de volta para a mão do portador qualquer item previamente tocado pela bola mágica."
+    },
+    {
+      "cmd": "multidao",
+      "nome": "Multidão (Multitude)",
+      "desc": "Divide o portador em vários clones pequeninos para infiltrações e estratégias simultâneas."
+    },
+    {
+      "cmd": "dragaoelementos",
+      "nome": "Dragão Elemental",
+      "desc": "Permite transformar o corpo em Água, Vento ou Relâmpago para ataques velozes e esquivas impossíveis."
+    },
+    {
+      "cmd": "akumatizar",
+      "nome": "Transmissão (Akuma)",
+      "desc": "Carrega uma borboleta branca com energia emocional para conceder poderes sob medida a um campeão."
+    },
+    {
+      "cmd": "amokizar",
+      "nome": "Amokização (Sentimonstro)",
+      "desc": "Infunde uma pena azul com emoção para criar um Sentimonstro ligado a um objeto específico."
+    },
+    {
+      "cmd": "miraculousladybug",
+      "nome": "Miraculous Ladybug!",
+      "desc": "O enxame mágico de joaninhas que repara 100% dos estragos causados por qualquer batalha em Paris!"
+    }
+  ],
+  "interativos": [
+    {
+      "cmd": "transformar",
+      "titulo": "Transformação Heróica",
+      "efeito": "✨ *'Pontos, ativar!'* / *'Mostrar as garras!'* Uma espiral mágica de luz natalina envolve você, revelando seu traje de herói em Paris!"
+    },
+    {
+      "cmd": "destransformar",
+      "titulo": "Destransformação",
+      "efeito": "🌟 As luzes mágicas se dissipam suavemente e seu Kwami sai flutuando cansado pedindo um lanchinho natalino!"
+    },
+    {
+      "cmd": "purificarakuma",
+      "titulo": "Purificar Akuma",
+      "efeito": "🐞 *'Chega de maldade, pequeno Akuma! Hora de aniquilar a maldade!'* O ioiô gira brilhando e liberta uma borboleta branca reluzente na neve!"
+    },
+    {
+      "cmd": "capturaramok",
+      "titulo": "Purificar Amok",
+      "efeito": "🦚 O ioiô envolve a pena sombria em luz rosada: *'Tchauzinho, peninha!'* Uma pena branca limpa sobe aos céus de Paris!"
+    },
+    {
+      "cmd": "sortearmiraculous",
+      "titulo": "Qual Miraculous Você Recebe?",
+      "efeito": "RANDOM_MIRACULOUS"
+    },
+    {
+      "cmd": "sortearakuma",
+      "titulo": "Alerta de Akuma Aleatório!",
+      "efeito": "RANDOM_AKUMA"
+    },
+    {
+      "cmd": "sortearkwami",
+      "titulo": "Qual Kwami Te Escolheu?",
+      "efeito": "RANDOM_KWAMI"
+    },
+    {
+      "cmd": "melodialuka",
+      "titulo": "Melodia do Luka",
+      "efeito": "🎸 Luka fecha os olhos, dedilha a guitarra no barco Liberty sob as luzes de Natal e diz: *'Sua música interior hoje soa suave, corajosa e cheia de esperança.'*"
+    },
+    {
+      "cmd": "conselhotikki",
+      "titulo": "Conselho da Tikki",
+      "efeito": "🐞 *'Acredite no seu coração! Mesmo quando tudo parece impossível, sempre existe uma solução criativa esperando por você.'*"
+    },
+    {
+      "cmd": "piadaplagg",
+      "titulo": "Piada do Plagg",
+      "efeito": "🧀 *'Sabe por que o Camembert é melhor que o Natal? Porque ele não precisa esperar dezembro para ter um cheiro inesquecível!'*"
+    },
+    {
+      "cmd": "frasecatnoir",
+      "titulo": "Cantada do Cat Noir",
+      "efeito": "🐾 *'Se beleza fosse crime, My Lady, você estaria presa nos meus pensamentos o ano inteiro... especialmente no Natal!'*"
+    },
+    {
+      "cmd": "fraseladybug",
+      "titulo": "Frase da Ladybug",
+      "efeito": "🐞 *'Enquanto estivermos juntos, Paris nunca estará sozinha. Zerou!'*"
+    },
+    {
+      "cmd": "frasehawkmoth",
+      "titulo": "Sussurro de Chrysalis",
+      "efeito": "🦋 *'Tanta tristeza escondida atrás de um sorriso... Voe, meu pequeno Ultrakuma, e traga essa alma até mim!'*"
+    },
+    {
+      "cmd": "zerou",
+      "titulo": "Zerou! (Pound It!)",
+      "efeito": "👊🐞🐾 *ZEROU!* Ladybug e Cat Noir batem os punhos no topo da Torre Eiffel enquanto a neve cai sobre Paris!"
+    },
+    {
+      "cmd": "caixamiraculous",
+      "titulo": "Caixa dos Miraculous",
+      "efeito": "🏮 Você abre a Caixa Chinesa dos Miraculous! Dezenove joias ancestrais brilham em harmonia sob a proteção da Guardiã."
+    },
+    {
+      "cmd": "grimorio",
+      "titulo": "Grimório dos Miraculous",
+      "efeito": "📖 Você folheia páginas antigas codificadas contendo receitas de poções, segredos de antigos portadores e o poder da Unificação!"
+    },
+    {
+      "cmd": "pocaomagicagelo",
+      "titulo": "Poção de Gelo",
+      "efeito": "❄️ *Macaron azul-gelo pronto!* Seu Kwami ganha poderes criogênicos para patinar sobre Paris congelada!"
+    },
+    {
+      "cmd": "pocaomagicaagua",
+      "titulo": "Poção Aquática",
+      "efeito": "🌊 *Macaron verde-água pronto!* Traje adaptado para mergulhar nas profundezas do Rio Sena!"
+    },
+    {
+      "cmd": "pocaomagicaespaco",
+      "titulo": "Poção Espacial",
+      "efeito": "🚀 *Macaron lilás-estelar pronto!* Asas estelares ativadas para voar entre as estrelas!"
+    },
+    {
+      "cmd": "ladyblog",
+      "titulo": "Notícia Urgente do Ladyblog!",
+      "efeito": "📱 *EXTRA NO LADYBLOG!* Alya acaba de postar um vídeo exclusivo de Ladybug e Cat Noir salvando a árvore de Natal da Torre Eiffel!"
+    },
+    {
+      "cmd": "kittysection",
+      "titulo": "Show da Kitty Section",
+      "efeito": "🎸🥁 Rose nos vocais, Luka na guitarra, Juleka no baixo e Ivan na bateria fazem um show natalino inesquecível no Rio Sena!"
+    },
+    {
+      "cmd": "sorveteandre",
+      "titulo": "Sorvete Mágico do André",
+      "efeito": "🍦 *'Morango com pedaços de chocolate e hortelã!'* André sorri: o sabor da sua alma gêmea está mais perto do que você imagina!"
+    },
+    {
+      "cmd": "esgrimaadrien",
+      "titulo": "Aula de Esgrima",
+      "efeito": "🤺 *En garde!* Você duela com Adrien e Kagami no ginásio — reflexos rápidos e elegância dignos de Paris!"
+    },
+    {
+      "cmd": "desfilegabriel",
+      "titulo": "Desfile da Casa Agreste",
+      "efeito": "✨ Holofotes se acendem na passarela de inverno de Paris com coleção exclusiva inspirada em flocos de neve!"
+    },
+    {
+      "cmd": "desejosupremo",
+      "titulo": "O Desejo Supremo",
+      "efeito": "⚖️ *Atenção:* Unir Ladybug e Cat Noir invoca Gimmi, o Kwami da Realidade — mas para tudo que se ganha, algo de valor equivalente precisa ser perdido!"
+    },
+    {
+      "cmd": "gimmi",
+      "titulo": "Gimmi — Kwami da Realidade",
+      "efeito": "🌌 A fusão cósmica da Criação (Tikki) e Destruição (Plagg), capaz de reescrever completamente o universo."
+    },
+    {
+      "cmd": "sentimonstro",
+      "titulo": "Criar Sentimonstro",
+      "efeito": "🦚 Uma pena azul desce suavemente... um Sentimonstro natalino colossal desperta para proteger (ou desafiar) Paris!"
+    },
+    {
+      "cmd": "patrulhaparis",
+      "titulo": "Patrulha Noturna",
+      "efeito": "🌙 Você salta pelos telhados nevados de Paris observando a Torre Eiffel iluminada. Nenhum vilão escapará hoje!"
+    },
+    {
+      "cmd": "detectarakuma",
+      "titulo": "Radar de Akumas",
+      "efeito": "📡 Escaneando Paris... Alerta moderado próximo ao Colégio Françoise Dupont! Fique atento às emoções negativas!"
+    },
+    {
+      "cmd": "temp1",
+      "titulo": "Resumo Temporada 1",
+      "efeito": "📺 A origem de Ladybug e Cat Noir, o início da luta contra Hawk Moth e clássicos como Tormenta, Lady Wifi, Volpina e Origens!"
+    },
+    {
+      "cmd": "temp2",
+      "titulo": "Resumo Temporada 2",
+      "efeito": "📺 Novos aliados chegam! Rena Rouge, Carapace, Queen Bee, poções mágicas, O Colecionador e a batalha épica do Dia dos Heróis!"
+    },
+    {
+      "cmd": "temp3",
+      "titulo": "Resumo Temporada 3",
+      "efeito": "📺 A chegada de Viperion, Ryuko, Pegasus, Bunnyx, o choque emocional de Cat Blanc e Marinette se tornando a nova Guardiã!"
+    },
+    {
+      "cmd": "temp4",
+      "titulo": "Resumo Temporada 4",
+      "efeito": "📺 Shadow Moth surge com Akumas e Sentimonstros juntos, Alya descobre o segredo de Marinette e a temporada culmina no roubo dos Miraculous!"
+    },
+    {
+      "cmd": "temp5",
+      "titulo": "Resumo Temporada 5",
+      "efeito": "📺 Monarch usa quase todos os Miraculous, o romance floresce, segredos da família Agreste são revelados e acontece o confronto final!"
+    },
+    {
+      "cmd": "especialny",
+      "titulo": "Especial Nova York",
+      "efeito": "🗽 A turma viaja para os EUA, conhece Majestia, Eagle e Uncanny Valley e enfrenta a primeira crise internacional!"
+    },
+    {
+      "cmd": "especialxangai",
+      "titulo": "Especial Xangai",
+      "efeito": "🐉 Marinette visita suas raízes na China, conhece Fei Wu e descobre o poder ancestral do Prodigious!"
+    },
+    {
+      "cmd": "especialparis",
+      "titulo": "Especial Paris (Shadybug & Claw Noir)",
+      "efeito": "🌀 Versões alternativas de um universo invertido cruzam o portal: Shadybug e Claw Noir aprendem o verdadeiro significado da esperança!"
+    },
+    {
+      "cmd": "especialnatal",
+      "titulo": "Especial de Natal de Paris",
+      "efeito": "🎄 Adrien passa o primeiro Natal sem a mãe, conhece o Papai Noel de Paris e a cidade se une na magia do perdão e da amizade!"
+    },
+    {
+      "cmd": "quizzmiraculous",
+      "titulo": "Desafio Miraculous Rápido",
+      "efeito": "RANDOM_QUIZ_MIRACULOUS"
+    },
+    {
+      "cmd": "curiosidademiraculous",
+      "titulo": "Curiosidade Miraculous",
+      "efeito": "RANDOM_CURIOSIDADE_MIRACULOUS"
+    },
+    {
+      "cmd": "nivelheroi",
+      "titulo": "Medidor de Heroísmo",
+      "efeito": "RANDOM_PERCENT_HEROI"
+    },
+    {
+      "cmd": "chanceakuma",
+      "titulo": "Chance de Ser Akumatizado Hoje",
+      "efeito": "RANDOM_PERCENT_AKUMA"
+    },
+    {
+      "cmd": "qualheroi",
+      "titulo": "Qual Herói de Paris Você Seria?",
+      "efeito": "RANDOM_HEROI"
+    },
+    {
+      "cmd": "qualvilao",
+      "titulo": "Qual Akumatizado Combina Com Você?",
+      "efeito": "RANDOM_AKUMA"
+    },
+    {
+      "cmd": "frasejagged",
+      "titulo": "Frase do Jagged Stone",
+      "efeito": "🎸 *'Isso é puro ROCK N' ROLL, Fang! Marinette faz os melhores óculos e jaquetas de Paris!'*"
+    },
+    {
+      "cmd": "fangcrocodilo",
+      "titulo": "Fang, o Crocodilo",
+      "efeito": "🐊 Fang aparece usando uma touca de Papai Noel e balançando o rabo ao som da guitarra do Jagged Stone!"
+    },
+    {
+      "cmd": "duelomiraculous",
+      "titulo": "Duelo de Heróis",
+      "efeito": "RANDOM_DUELO_MIRACULOUS"
+    },
+    {
+      "cmd": "missaoparis",
+      "titulo": "Missão Heroica em Paris",
+      "efeito": "RANDOM_MISSAO_PARIS"
+    },
+    {
+      "cmd": "diariomarinette",
+      "titulo": "Diário Secreto da Marinette",
+      "efeito": "📔 *Acesso negado pela caixa trancada!* Só a Guardiã sabe a senha — mas dizem que tem desenhos incríveis de moda e planos elaborados!"
+    },
+    {
+      "cmd": "planoaloprado",
+      "titulo": "Plano Maluco da Marinette",
+      "efeito": "📋 Passo 1: Acordar atrasada. Passo 2: Tropeçar na escada. Passo 3: Salvar Paris com um garfo e uma fita adesiva. Sucesso garantido!"
+    },
+    {
+      "cmd": "segredoheroi",
+      "titulo": "Regra de Ouro da Identidade",
+      "efeito": "🤫 *'Ninguém pode saber quem somos por trás das máscaras — nem mesmo um ao outro!'*"
+    },
+    {
+      "cmd": "aliancaneve",
+      "titulo": "Aliança de Natal em Paris",
+      "efeito": "❄️ Todos os heróis da Caixa dos Miraculous se reúnem no topo da Torre Eiffel para acender as luzes de Natal da cidade!"
+    },
+    {
+      "cmd": "chamartime",
+      "titulo": "Convocar Equipe Miraculous",
+      "efeito": "📣 Ladybug abre a Caixa dos Miraculous e convoca Viperion, Rena Rouge, Carapace, Ryuko e Pegasus para a missão natalina!"
+    },
+    {
+      "cmd": "resgatenatal",
+      "titulo": "Resgate do Trenó de Paris",
+      "efeito": "🎅 Um Akuma congelou o trenó de presentes no Sena! Use o Talismã para salvar o Natal das crianças parisienses!"
+    },
+    {
+      "cmd": "acordarplagg",
+      "titulo": "Acordar o Plagg",
+      "efeito": "🧀 Plagg abre um olho só: *'Se não tiver queijo Camembert de Natal nessa mesa, eu volto a dormir!'*"
+    },
+    {
+      "cmd": "macarontikki",
+      "titulo": "Dar Macaron para Tikki",
+      "efeito": "🍪 Tikki gira feliz no ar com migalhas brilhantes! Sua energia mágica foi restaurada para 100%!"
+    },
+    {
+      "cmd": "tocarflauta",
+      "titulo": "Tocar a Flauta da Raposa",
+      "efeito": "🎶 Uma melodia suave ecoa e uma aurora boreal natalina surge no céu de Paris — pura ilusão mágica!"
+    },
+    {
+      "cmd": "girarioio",
+      "titulo": "Girar o Ioiô Indestrutível",
+      "efeito": "🪀 O ioiô cria um escudo giratório que rebate flocos de gelo, lasers e ataques sombrios com perfeição!"
+    },
+    {
+      "cmd": "bastaoextend",
+      "titulo": "Estender o Bastão do Gato",
+      "efeito": "🥢 *ZOOOM!* O bastão metálico se estende por 40 metros, lançando você direto ao topo de Notre-Dame!"
+    },
+    {
+      "cmd": "liratocar",
+      "titulo": "Tocar a Lira do Viperion",
+      "efeito": "🎵 Uma onda sonora azul-turquesa acalma até os corações mais agitados em plena batalha!"
+    },
+    {
+      "cmd": "escudotartaruga",
+      "titulo": "Ativar Escudo da Tartaruga",
+      "efeito": "🛡️ Uma barreira esmeralda brilhante envolve todo o grupo contra qualquer ataque!"
+    },
+    {
+      "cmd": "espadafogo",
+      "titulo": "Espada do Dragão",
+      "efeito": "⚔️ Relâmpagos e ventos rodopiam ao redor da lâmina de Ryuko, cortando as nuvens de tempestade!"
+    },
+    {
+      "cmd": "ferraduraportal",
+      "titulo": "Lançar Ferradura do Cavalo",
+      "efeito": "🐴 Um portal cintilante se abre ligando Paris diretamente à Vila do Papai Noel!"
+    },
+    {
+      "cmd": "guardachuva",
+      "titulo": "Cena do Guarda-Chuva",
+      "efeito": "☔ *Um dos momentos mais icônicos da animação!* Sob a chuva suave na escadaria da escola, Adrien entrega seu guarda-chuva preto a Marinette — e um raio ilumina o começo de uma grande história."
+    },
+    {
+      "cmd": "biscoitonatal",
+      "titulo": "Biscoitos da Padaria Dupain-Cheng",
+      "efeito": "🍪 Tom e Sabine acabaram de tirar do forno uma fornada especial de biscoitos de gengibre em formato de joaninha e gatinho!"
+    },
+    {
+      "cmd": "chapeuchloe",
+      "titulo": "Crítica de Moda da Chloé",
+      "efeito": "💅 *'Ridículo! Totalmente ridículo!'* — mas no fundo até ela adorou o suéter natalino brilhante."
+    },
+    {
+      "cmd": "cantojuleka",
+      "titulo": "Sussurro da Juleka",
+      "efeito": "🖤 Juleka sorri timidamente por trás da franja roxa e deseja um Feliz Natal cheio de rock e paz para o grupo!"
+    },
+    {
+      "cmd": "abracorose",
+      "titulo": "Abraço Positivo da Rose",
+      "efeito": "🌸 Rose espalha purpurina rosa e corações natalinos pelo chat: *'Vocês são todos incríveis!'*"
+    },
+    {
+      "cmd": "codigomax",
+      "titulo": "Cálculo do Markov & Max",
+      "efeito": "🤖 Markov calcula: *'Há 99,87% de chance de este grupo ter o melhor Natal de Paris!'*"
+    },
+    {
+      "cmd": "corridaalix",
+      "titulo": "Desafio de Patins da Alix",
+      "efeito": "🛼 Alix desafia você para uma corrida nos patins pela Praça do Trocadéro! Vai encarar?"
+    },
+    {
+      "cmd": "quadrinhomarc",
+      "titulo": "Novo Capítulo de Marc & Nathaniel",
+      "efeito": "📖 Os dois lançaram uma edição especial de Natal em quadrinhos estrelada pela Equipe Miraculous!"
+    },
+    {
+      "cmd": "fotoalya",
+      "titulo": "Foto Oficial do Ladyblog",
+      "efeito": "📸 *CLICK!* Você saiu na capa do Ladyblog como o Herói Destaque do Mês!"
+    },
+    {
+      "cmd": "djnino",
+      "titulo": "Playlist Natalina do DJ Nino",
+      "efeito": "🎧 Nino solta a batida remix de Natal com a guitarra do Luka — a pista de dança de Paris está pegando fogo!"
+    },
+    {
+      "cmd": "treinokagami",
+      "titulo": "Treino de Foco da Kagami",
+      "efeito": "🗡️ *'Hesitação é derrota. Respire, concentre-se e acerte o alvo com determinação!'*"
+    },
+    {
+      "cmd": "cartaadrien",
+      "titulo": "Cartão de Natal do Adrien",
+      "efeito": "💌 *'Obrigado por fazerem parte dos meus dias. Mesmo nos momentos difíceis, amigos verdadeiros iluminam tudo!'*"
+    },
+    {
+      "cmd": "poemaluka",
+      "titulo": "Poesia Musical do Luka",
+      "efeito": "🎼 *'Cada pessoa tem uma canção única. Mesmo quando uma nota desafina, sempre há tempo para reescrever a harmonia.'*"
+    },
+    {
+      "cmd": "alarmemonarch",
+      "titulo": "Alerta Vermelho: Monarch!",
+      "efeito": "🚨 Todas as luzes da Torre Eiffel piscam em roxo! Heróis, preparem suas transformações imediatamente!"
+    },
+    {
+      "cmd": "escudonatal",
+      "titulo": "Bola de Neve Miraculous",
+      "efeito": "⛄ Ladybug e Cat Noir fazem uma trégua com o frio para uma guerra épica de bolas de neve com todo o grupo!"
+    },
+    {
+      "cmd": "ceiaparis",
+      "titulo": "Ceia de Natal em Paris",
+      "efeito": "🍽️ A mesa gigante na Padaria Dupain-Cheng reúne toda a turma, os Kwamis escondidos comendo docinhos e muita risada!"
+    },
+    {
+      "cmd": "rankingmiraculous",
+      "titulo": "Ranking de Heróis do Grupo",
+      "efeito": "RANKING_MIRACULOUS"
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "especies": [
+    {
+      "cmd": "adotarcachorro",
+      "nome": "Cachorro Golden"
+    },
+    {
+      "cmd": "adotargato",
+      "nome": "Gato Siames"
+    },
+    {
+      "cmd": "adotarpersa",
+      "nome": "Gato Persa"
+    },
+    {
+      "cmd": "adotarhusky",
+      "nome": "Husky Siberiano"
+    },
+    {
+      "cmd": "adotarshiba",
+      "nome": "Shiba Inu"
+    },
+    {
+      "cmd": "adotarpoodle",
+      "nome": "Poodle Toy"
+    },
+    {
+      "cmd": "adotarcaramelo",
+      "nome": "Vira-Lata Caramelo"
+    },
+    {
+      "cmd": "adotarhamster",
+      "nome": "Hamster Dourado"
+    },
+    {
+      "cmd": "adotarcoelho",
+      "nome": "Coelho de Neve"
+    },
+    {
+      "cmd": "adotarcalopsita",
+      "nome": "Calopsita"
+    },
+    {
+      "cmd": "adotarpapagaio",
+      "nome": "Papagaio Falante"
+    },
+    {
+      "cmd": "adotartartaruga",
+      "nome": "Tartaruga Ninja"
+    },
+    {
+      "cmd": "adotarpeixe",
+      "nome": "Peixe Betta"
+    },
+    {
+      "cmd": "adotarraposa",
+      "nome": "Raposa do Artico"
+    },
+    {
+      "cmd": "adotarpanda",
+      "nome": "Panda Vermelho"
+    },
+    {
+      "cmd": "adotarcoruja",
+      "nome": "Coruja Nevada"
+    },
+    {
+      "cmd": "adotarpenguim",
+      "nome": "Pinguim de Natal"
+    },
+    {
+      "cmd": "adotarrena",
+      "nome": "Mini Rena Natalina"
+    },
+    {
+      "cmd": "adotarlobo",
+      "nome": "Lobo Branco"
+    },
+    {
+      "cmd": "adotarfurão",
+      "nome": "Furao Saltitante"
+    },
+    {
+      "cmd": "adotarchinchila",
+      "nome": "Chinchila"
+    },
+    {
+      "cmd": "adotarporquinho",
+      "nome": "Porquinho-da-India"
+    },
+    {
+      "cmd": "adotarourico",
+      "nome": "Ourico Pigmeu"
+    },
+    {
+      "cmd": "adotarcavalo",
+      "nome": "Ponei"
+    },
+    {
+      "cmd": "adotarcapivara",
+      "nome": "Capivara Tranquila"
+    },
+    {
+      "cmd": "adotardragao",
+      "nome": "Dragaozinho Natalino"
+    },
+    {
+      "cmd": "adotarfenix",
+      "nome": "Fenix Brilhante"
+    },
+    {
+      "cmd": "adotarunicornio",
+      "nome": "Mini Unicornio"
+    },
+    {
+      "cmd": "adotarslime",
+      "nome": "Slime de Neve"
+    },
+    {
+      "cmd": "adotaraxolote",
+      "nome": "Axolote Rosa"
+    }
+  ],
+  "comidas": [
+    {
+      "cmd": "petracao",
+      "nome": "Racao Premium",
+      "fome": 25,
+      "feliz": 10
+    },
+    {
+      "cmd": "petpetisco",
+      "nome": "Petisco Crocante",
+      "fome": 15,
+      "feliz": 18
+    },
+    {
+      "cmd": "petbiscoito",
+      "nome": "Biscoito Natalino",
+      "fome": 20,
+      "feliz": 22
+    },
+    {
+      "cmd": "petpeixe",
+      "nome": "Salmao Fresco",
+      "fome": 30,
+      "feliz": 15
+    },
+    {
+      "cmd": "petfrango",
+      "nome": "Frango Grelhado",
+      "fome": 28,
+      "feliz": 12
+    },
+    {
+      "cmd": "petosso",
+      "nome": "Ossinho de Calcio",
+      "fome": 18,
+      "feliz": 20
+    },
+    {
+      "cmd": "petleite",
+      "nome": "Leite Morno",
+      "fome": 15,
+      "feliz": 14
+    },
+    {
+      "cmd": "petcenoura",
+      "nome": "Cenoura Fresca",
+      "fome": 18,
+      "feliz": 12
+    },
+    {
+      "cmd": "petmaca",
+      "nome": "Maca Doce",
+      "fome": 14,
+      "feliz": 15
+    },
+    {
+      "cmd": "petbanana",
+      "nome": "Banana Madura",
+      "fome": 15,
+      "feliz": 13
+    },
+    {
+      "cmd": "petmelancia",
+      "nome": "Melancia Gelada",
+      "fome": 16,
+      "feliz": 16
+    },
+    {
+      "cmd": "petsemente",
+      "nome": "Mix de Sementes",
+      "fome": 20,
+      "feliz": 10
+    },
+    {
+      "cmd": "petqueijo",
+      "nome": "Queijinho Suave",
+      "fome": 17,
+      "feliz": 19
+    },
+    {
+      "cmd": "petpanetonepet",
+      "nome": "Panetone Pet-Friendly",
+      "fome": 25,
+      "feliz": 30
+    },
+    {
+      "cmd": "petsopa",
+      "nome": "Caldinho Quente de Inverno",
+      "fome": 26,
+      "feliz": 18
+    },
+    {
+      "cmd": "petpate",
+      "nome": "Pate Gourmet",
+      "fome": 30,
+      "feliz": 20
+    },
+    {
+      "cmd": "petagua",
+      "nome": "Agua Cristalina",
+      "fome": 12,
+      "feliz": 10
+    },
+    {
+      "cmd": "petvitamina",
+      "nome": "Vitamina Especial",
+      "fome": 22,
+      "feliz": 16
+    },
+    {
+      "cmd": "petsorvetepet",
+      "nome": "Sorvete Natural Pet",
+      "fome": 14,
+      "feliz": 24
+    },
+    {
+      "cmd": "petcupcakepet",
+      "nome": "Cupcake Pet de Natal",
+      "fome": 20,
+      "feliz": 28
+    },
+    {
+      "cmd": "petcamarao",
+      "nome": "Camarao Fresco",
+      "fome": 24,
+      "feliz": 18
+    },
+    {
+      "cmd": "petarroz",
+      "nome": "Arroz com Legumes",
+      "fome": 25,
+      "feliz": 10
+    },
+    {
+      "cmd": "petaveia",
+      "nome": "Mingau de Aveia",
+      "fome": 22,
+      "feliz": 12
+    },
+    {
+      "cmd": "petbolopet",
+      "nome": "Bolo de Aniversario Pet",
+      "fome": 28,
+      "feliz": 35
+    },
+    {
+      "cmd": "petfrutas",
+      "nome": "Salada de Frutas Pet",
+      "fome": 19,
+      "feliz": 17
+    }
+  ],
+  "brinquedos": [
+    {
+      "cmd": "petbola",
+      "nome": "Jogar Bolinha"
+    },
+    {
+      "cmd": "petlaser",
+      "nome": "Brincar com Laser"
+    },
+    {
+      "cmd": "petcorda",
+      "nome": "Cabo de Guerra"
+    },
+    {
+      "cmd": "petpelucia",
+      "nome": "Abracar Pelucia"
+    },
+    {
+      "cmd": "petfrisbee",
+      "nome": "Lancar Frisbee"
+    },
+    {
+      "cmd": "petarranhador",
+      "nome": "Usar Arranhador"
+    },
+    {
+      "cmd": "petrodinha",
+      "nome": "Correr na Rodinha"
+    },
+    {
+      "cmd": "petnovelo",
+      "nome": "Brincar com Novelo"
+    },
+    {
+      "cmd": "petbolhas",
+      "nome": "Estourar Bolhas de Sabao"
+    },
+    {
+      "cmd": "petesconde",
+      "nome": "Esconde-Esconde"
+    },
+    {
+      "cmd": "pettunel",
+      "nome": "Passar no Tunel"
+    },
+    {
+      "cmd": "petcaca",
+      "nome": "Caca ao Tesouro Pet"
+    },
+    {
+      "cmd": "petboneco",
+      "nome": "Boneco de Neve Pet"
+    },
+    {
+      "cmd": "petguizo",
+      "nome": "Bolinha com Guizo"
+    },
+    {
+      "cmd": "petpiscina",
+      "nome": "Piscina de Bolinhas"
+    },
+    {
+      "cmd": "petbalanco",
+      "nome": "Balanco no Jardim"
+    },
+    {
+      "cmd": "petpatinete",
+      "nome": "Passear de Carrinho"
+    },
+    {
+      "cmd": "petmusica",
+      "nome": "Ouvir Musica de Natal"
+    },
+    {
+      "cmd": "petdesenho",
+      "nome": "Assistir Desenho Junto"
+    },
+    {
+      "cmd": "petdanca",
+      "nome": "Dancar com o Pet"
+    }
+  ],
+  "roupas": [
+    {
+      "cmd": "petgorro",
+      "nome": "Gorro de Papai Noel"
+    },
+    {
+      "cmd": "petcachecol",
+      "nome": "Cachecol Vermelho e Verde"
+    },
+    {
+      "cmd": "petsueter",
+      "nome": "Sueter Natalino com Renas"
+    },
+    {
+      "cmd": "petcapinha",
+      "nome": "Capa de Super-Heroi Miraculous"
+    },
+    {
+      "cmd": "petcoroa",
+      "nome": "Coroa Dourada Real"
+    },
+    {
+      "cmd": "petoculos",
+      "nome": "Oculos Escuros Estilosos"
+    },
+    {
+      "cmd": "petlaco",
+      "nome": "Lacinho Brilhante"
+    },
+    {
+      "cmd": "petgravata",
+      "nome": "Gravata Borboleta"
+    },
+    {
+      "cmd": "petbotinhas",
+      "nome": "Botinhas de Neve"
+    },
+    {
+      "cmd": "petcoleira",
+      "nome": "Coleira com Sino Dourado"
+    },
+    {
+      "cmd": "petfantasiaelfo",
+      "nome": "Fantasia de Duende"
+    },
+    {
+      "cmd": "petfantasiarena",
+      "nome": "Tiara de Chifres de Rena"
+    },
+    {
+      "cmd": "petfantasiajoaninha",
+      "nome": "Fantasia de Joaninha"
+    },
+    {
+      "cmd": "petfantasiagato",
+      "nome": "Fantasia de Gatinho Noir"
+    },
+    {
+      "cmd": "petpijama",
+      "nome": "Pijama Quentinho de Estrelas"
+    },
+    {
+      "cmd": "petmoletom",
+      "nome": "Moletom Confortavel"
+    },
+    {
+      "cmd": "petjaqueta",
+      "nome": "Jaqueta de Rock do Luka"
+    },
+    {
+      "cmd": "petbandana",
+      "nome": "Bandana Aventureira"
+    },
+    {
+      "cmd": "petasas",
+      "nome": "Asinhas de Anjinho"
+    },
+    {
+      "cmd": "petimpermeavel",
+      "nome": "Capa de Chuva Amarela"
+    }
+  ],
+  "passeios": [
+    {
+      "cmd": "petparque",
+      "nome": "Passear no Parque Nevado"
+    },
+    {
+      "cmd": "petpraia",
+      "nome": "Correr na Praia"
+    },
+    {
+      "cmd": "petparis",
+      "nome": "Passear na Torre Eiffel"
+    },
+    {
+      "cmd": "petfloresta",
+      "nome": "Trilha na Floresta Encantada"
+    },
+    {
+      "cmd": "petshop",
+      "nome": "Visitar Pet Shop Natalino"
+    },
+    {
+      "cmd": "petcafepet",
+      "nome": "Ir ao Pet Cafe"
+    },
+    {
+      "cmd": "petpraca",
+      "nome": "Socializar na Praca"
+    },
+    {
+      "cmd": "petneve",
+      "nome": "Brincar na Montanha de Neve"
+    },
+    {
+      "cmd": "petjardim",
+      "nome": "Explorar Jardim Florido"
+    },
+    {
+      "cmd": "petlago",
+      "nome": "Ver os Patinhos no Lago"
+    },
+    {
+      "cmd": "petfeira",
+      "nome": "Ir a Feira de Natal"
+    },
+    {
+      "cmd": "petcinema",
+      "nome": "Sessao Pet ao Ar Livre"
+    },
+    {
+      "cmd": "petacampamento",
+      "nome": "Acampar Sob as Estrelas"
+    },
+    {
+      "cmd": "petpolonorte",
+      "nome": "Visitar a Vila do Papai Noel"
+    },
+    {
+      "cmd": "petpadaria",
+      "nome": "Cheirar Croissants na Padaria"
+    }
+  ],
+  "acoes": [
+    {
+      "cmd": "meupet",
+      "nome": "Ver Card Completo do Pet (com Foto!)"
+    },
+    {
+      "cmd": "petfoto",
+      "nome": "Escolher/Trocar Foto do Pet (Responda uma imagem!)"
+    },
+    {
+      "cmd": "petremoverfoto",
+      "nome": "Voltar para Ilustracao Padrao do Pet"
+    },
+    {
+      "cmd": "petnome",
+      "nome": "Mudar Nome do Pet"
+    },
+    {
+      "cmd": "petapelido",
+      "nome": "Definir Apelido Carinhoso"
+    },
+    {
+      "cmd": "petbanho",
+      "nome": "Dar Banho Cheiroso"
+    },
+    {
+      "cmd": "pettosa",
+      "nome": "Fazer Tosa Estilosa"
+    },
+    {
+      "cmd": "petescovar",
+      "nome": "Escovar Pelos/Penas"
+    },
+    {
+      "cmd": "petunhas",
+      "nome": "Aparar Unhas"
+    },
+    {
+      "cmd": "petdentes",
+      "nome": "Escovar Dentinhos"
+    },
+    {
+      "cmd": "petperfume",
+      "nome": "Passar Perfume Natalino"
+    },
+    {
+      "cmd": "petdormir",
+      "nome": "Colocar Pet para Dormir"
+    },
+    {
+      "cmd": "petacordar",
+      "nome": "Acordar Pet com Carinho"
+    },
+    {
+      "cmd": "petcarinho",
+      "nome": "Fazer Cafune"
+    },
+    {
+      "cmd": "petabraco",
+      "nome": "Dar Abraco Apertado"
+    },
+    {
+      "cmd": "petbeijo",
+      "nome": "Dar Beijinho na Testa"
+    },
+    {
+      "cmd": "petcosquinha",
+      "nome": "Fazer Cocegas na Barriguinha"
+    },
+    {
+      "cmd": "petveterinario",
+      "nome": "Consulta no Veterinario"
+    },
+    {
+      "cmd": "petvacina",
+      "nome": "Aplicar Vacina em Dia"
+    },
+    {
+      "cmd": "petremedio",
+      "nome": "Dar Remedinho / Curar"
+    },
+    {
+      "cmd": "petcheckup",
+      "nome": "Check-up Geral de Saude"
+    },
+    {
+      "cmd": "petsentar",
+      "nome": "Ensinar Truque: Sentar"
+    },
+    {
+      "cmd": "petdeitar",
+      "nome": "Ensinar Truque: Deitar"
+    },
+    {
+      "cmd": "petrolar",
+      "nome": "Ensinar Truque: Rolar"
+    },
+    {
+      "cmd": "petdarapata",
+      "nome": "Ensinar Truque: Dar a Pata"
+    },
+    {
+      "cmd": "petfingirmorto",
+      "nome": "Ensinar Truque: Fingir de Morto"
+    },
+    {
+      "cmd": "petpular",
+      "nome": "Ensinar Truque: Pular Obstaculo"
+    },
+    {
+      "cmd": "petgirar",
+      "nome": "Ensinar Truque: Girar 360"
+    },
+    {
+      "cmd": "petcantar",
+      "nome": "Ensinar Truque: Cantar Natal"
+    },
+    {
+      "cmd": "petbuscar",
+      "nome": "Ensinar Truque: Buscar Presente"
+    },
+    {
+      "cmd": "petevoluir",
+      "nome": "Evoluir Nivel / Forma do Pet"
+    },
+    {
+      "cmd": "petstatus",
+      "nome": "Status Detalhado e Barras"
+    },
+    {
+      "cmd": "pethumor",
+      "nome": "Ver Humor Atual do Pet"
+    },
+    {
+      "cmd": "petfala",
+      "nome": "Ouvir o que seu Pet Esta Pensando"
+    },
+    {
+      "cmd": "petdiario",
+      "nome": "Ler Diario de Aventuras do Pet"
+    },
+    {
+      "cmd": "petalbum",
+      "nome": "Album de Memorias do Pet"
+    },
+    {
+      "cmd": "petcasa",
+      "nome": "Ver Casinha do Pet"
+    },
+    {
+      "cmd": "petdecorarcasa",
+      "nome": "Decorar Casinha com Arvore de Natal"
+    },
+    {
+      "cmd": "petcaminha",
+      "nome": "Trocar Caminha Quentinha"
+    },
+    {
+      "cmd": "pettigela",
+      "nome": "Limpar e Encher Tigela"
+    },
+    {
+      "cmd": "petquintal",
+      "nome": "Brincar no Quintal"
+    },
+    {
+      "cmd": "petcompetir",
+      "nome": "Inscrever no Show de Talentos Pet"
+    },
+    {
+      "cmd": "petcorrida",
+      "nome": "Corrida de Pets na Neve"
+    },
+    {
+      "cmd": "petdesfile",
+      "nome": "Desfile de Moda Natalina Pet"
+    },
+    {
+      "cmd": "petagilidade",
+      "nome": "Circuito de Agilidade Pet"
+    },
+    {
+      "cmd": "petranking",
+      "nome": "Ranking dos Pets Mais Amados do Grupo"
+    },
+    {
+      "cmd": "petamigo",
+      "nome": "Fazer Amizade com o Pet de Outro Membro"
+    },
+    {
+      "cmd": "petvisitar",
+      "nome": "Visitar o Pet de um Amigo"
+    },
+    {
+      "cmd": "petpresentear",
+      "nome": "Dar Presente de Natal para Outro Pet"
+    },
+    {
+      "cmd": "petdupla",
+      "nome": "Brincadeira em Dupla com Outro Pet"
+    },
+    {
+      "cmd": "petmissao",
+      "nome": "Enviar Pet em Missao de Exploracao"
+    },
+    {
+      "cmd": "pettesouro",
+      "nome": "Cacar Presentes Perdidos com o Pet"
+    },
+    {
+      "cmd": "petguarda",
+      "nome": "Modo Pet Guardiao do Grupo"
+    },
+    {
+      "cmd": "petfotoestilo",
+      "nome": "Gerar Poster Natalino do Pet"
+    },
+    {
+      "cmd": "petcertificado",
+      "nome": "Emitir Certificado Oficial de Adocao"
+    },
+    {
+      "cmd": "petaniversario",
+      "nome": "Comemorar Aniversario do Pet"
+    },
+    {
+      "cmd": "petastrologia",
+      "nome": "Signo e Personalidade do Pet"
+    },
+    {
+      "cmd": "petcompatibilidade",
+      "nome": "Medir Sintonia Dono x Pet"
+    },
+    {
+      "cmd": "petcuriosidade",
+      "nome": "Curiosidade sobre a Especie do Pet"
+    },
+    {
+      "cmd": "petdica",
+      "nome": "Dica de Cuidado para seu Pet"
+    },
+    {
+      "cmd": "pettreinointenso",
+      "nome": "Sessao de Treino Avancado"
+    },
+    {
+      "cmd": "petspa",
+      "nome": "Dia de Spa Relaxante Pet"
+    },
+    {
+      "cmd": "petmassagem",
+      "nome": "Fazer Massagem Relaxante"
+    },
+    {
+      "cmd": "petfotoselfie",
+      "nome": "Tirar Selfie de Natal com o Pet"
+    },
+    {
+      "cmd": "petmedalhas",
+      "nome": "Ver Medalhas e Conquistas do Pet"
+    },
+    {
+      "cmd": "pethistorico",
+      "nome": "Historico de Evolucao"
+    },
+    {
+      "cmd": "pethabilidades",
+      "nome": "Listar Truques Aprendidos"
+    },
+    {
+      "cmd": "pettrocareespecie",
+      "nome": "Trocar Especie (Mantendo Carinho)"
+    },
+    {
+      "cmd": "petpresentenatal",
+      "nome": "Abrir Presente Especial de Natal do Pet"
+    },
+    {
+      "cmd": "petcartinha",
+      "nome": "Escrever Cartinha pro Papai Noel com o Pet"
+    },
+    {
+      "cmd": "petnevar",
+      "nome": "Ver Pet Pegando Flocos de Neve"
+    },
+    {
+      "cmd": "petlareira",
+      "nome": "Descansar na Frente da Lareira"
+    },
+    {
+      "cmd": "petsonho",
+      "nome": "Descobrir com o que o Pet Sonhou"
+    },
+    {
+      "cmd": "petfotoaviso",
+      "nome": "Tutorial de Como Colocar Foto no Pet"
+    },
+    {
+      "cmd": "petregras",
+      "nome": "Guia Completo do Sistema de Pets"
+    },
+    {
+      "cmd": "petrecompensa",
+      "nome": "Coletar Carinho Diario do Pet"
+    },
+    {
+      "cmd": "petenergia",
+      "nome": "Recarregar Energia Rapida"
+    },
+    {
+      "cmd": "petalegria",
+      "nome": "Festa Surpresa para Alegrar o Pet"
+    },
+    {
+      "cmd": "petlimpeza",
+      "nome": "Limpar a Casinha do Pet"
+    },
+    {
+      "cmd": "petfamilia",
+      "nome": "Arvore de Amigos do Pet"
+    },
+    {
+      "cmd": "petvoz",
+      "nome": "Som Fofo do Pet"
+    },
+    {
+      "cmd": "petbio",
+      "nome": "Definir Biografia do Pet"
+    },
+    {
+      "cmd": "petcor",
+      "nome": "Definir Cor Favorita do Pet"
+    },
+    {
+      "cmd": "petcomida",
+      "nome": "Ver Comida Favorita do Pet"
+    },
+    {
+      "cmd": "petestatisticas",
+      "nome": "Estatisticas Gerais de Pets no Grupo"
+    },
+    {
+      "cmd": "petdespedida",
+      "nome": "Enviar Pet de Ferias (Reset Opcional)"
+    },
+    {
+      "cmd": "petresgatar",
+      "nome": "Resgatar Pet Perdido na Neve"
+    },
+    {
+      "cmd": "petestrela",
+      "nome": "Dar Estrelinha Dourada ao Pet"
+    },
+    {
+      "cmd": "petcoracao",
+      "nome": "Enviar Coracao Natalino ao Pet"
+    },
+    {
+      "cmd": "petcampeao",
+      "nome": "Ver Pet Campeao da Semana"
+    }
+  ]
+}

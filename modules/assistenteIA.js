@@ -1,0 +1,275 @@
+const axios = require('axios');
+const { gerarRespostaIAGeral, salvarChaveIA, lerApiConfigVivo } = require('../utils/kwamiAI');
+const { decorarNatal } = require('../utils/natal');
+const { descreverComando } = require('../utils/descriptions');
+const { getGroupSettings } = require('../utils/groupConfig');
+const { enviarInterativo, botaoRapido } = require('../utils/interactive');
+const { sugerirComandosParecidos } = require('../utils/commandMatcher');
+
+const ALL_IA_COMMANDS = ['ia', 'achar', 'comofaz', 'buscarcomando', 'perguntarbot', 'setia', 'statusia'];
+
+function norm(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+
+// Mapa de intenções naturais em português -> comandos exatos!
+const INTENCOES = [
+  { regex: /status.*grupo|story.*grupo|postar.*status|sw.*grupo|stories.*grupo/, cmds: ['postarstatus', 'statustexto', 'statusfoto', 'statusvideo', 'statusaudio', 'statuscor', 'statusinfo'], dica: 'Para postar Status (Story) direto no grupo, use *!postarstatus <texto>* ou responda uma foto/vídeo/áudio com *!postarstatus*! Mude a cor com *!statuscor*.' },
+  { regex: /video.*gif|transformar.*gif|virar gif|fazer gif|togif|boomerang|cortar video|sem som|reverso/, cmds: ['togif', 'togifdoc', 'boomerang', 'cortarvideo', 'velocidadevideo', 'videoreverso', 'semsom'], dica: 'Responda um vídeo com *!togif* (GIF animado no WhatsApp) ou *!togifdoc* (arquivo .gif pra baixar)! Também temos *!boomerang*, *!cortarvideo*, *!velocidadevideo* e *!semsom*.' },
+  { regex: /30 segundo|45 segundo|figurinha longa|sticker longo|mais tempo/, cmds: ['sticker30', 's30', 'sticker45', 'stickersom'], dica: 'Todas as figurinhas agora suportam até *30 segundos* (*!s*, *!stickersom*, *!s30*) e até *45s* com *!sticker45*!' },
+  { regex: /cotacao|dolar|euro|bitcoin|cep|endereco|ddd|feriado|qr code|qrcode|dividir time|desconto|porcentagem|idade|aniversario/, cmds: ['cotacao', 'cep', 'ddd', 'feriados', 'gerarqr', 'times', 'roletacustom', 'calcdesconto', 'idade', 'proximoniver'], dica: 'Veja nossos Mini-Apps em *!menusimuladores*: *!cotacao* (Dólar/BTC), *!cep*, *!ddd*, *!feriados*, *!gerarqr*, *!times* e *!calcdesconto*!' },
+  { regex: /chave.*ia|configurar.*ia|ativar.*ia|gemini|groq|openai/, cmds: ['setia', 'statusia', 'ia'], dica: 'Use *!statusia* para ver o motor de IA atual e envie *!setia SUA_CHAVE* no privado do bot para conectar Gemini ou Groq grátis!' },
+  { regex: /foto.*kwami|gif.*kwami|trocar.*kwami/, cmds: ['setfotokwami', 'meukwami', 'meumiraculous', 'conversarkwami'], dica: 'Responda qualquer GIF ou foto com *!setfotokwami <nome>* (ex: *!setfotokwami sass*) para colocar no perfil e falas do Kwami!' },
+  { regex: /tiktok|ttk/, cmds: ['tiktok', 'tiktokmp3'], dica: 'Use *!tiktok <link>* para baixar vídeo sem marca d\'água ou *!tiktokmp3 <link>* para só o áudio.' },
+  { regex: /youtube|yt|baixar video|ver video|video do/, cmds: ['youtube', 'ytbusca', 'ytlista', 'playmp4'], dica: 'Use *!youtube <link>* para baixar de um link ou *!ytbusca <nome>* para pesquisar e já receber o vídeo!' },
+  { regex: /musica|audio|mp3|tocar|ouvir|baixar som|play/, cmds: ['play', 'playmp3', 'letramusica', 'cifra'], dica: 'Use *!play <nome da música>* para baixar em áudio, *!letramusica <nome>* para ver a letra ou *!cifra <nome>*.' },
+  { regex: /instagram|insta|reels/, cmds: ['reels', 'insta'], dica: 'Use *!reels <link>* ou *!insta <link>* para baixar do Instagram.' },
+  { regex: /figurinha.*som|sticker.*som|com som|som na figurinha/, cmds: ['stickersom', 'ssom', 'sticker20'], dica: 'Responda um vídeo com *!stickersom* (ou *!ssom*) para criar uma figurinha quadrada com som (até 20s)!' },
+  { regex: /figurinha|sticker|fig\b|adesivo/, cmds: ['s', 'sticker', 'stickersom', 'sticker20', 'toimg'], dica: 'Envie ou responda foto/vídeo com *!s* ou *!sticker* (512x512 cheia, até 20s). Para transformar figurinha em foto, use *!toimg*!' },
+  { regex: /efeito.*audio|mudar voz|modificar voz|voz fina|voz grossa|esquilo|slowed|bass|estourado|8d|nightcore/, cmds: ['efeitoaudio', 'slowed', 'esquilo', 'grosso', 'bass', 'audio8d'], dica: 'Responda qualquer áudio/vídeo com *!esquilo*, *!slowed*, *!grosso*, *!bass*, *!audio8d* ou veja todos os 31 em *!efeitoaudio*!' },
+  { regex: /efeito.*foto|filtro.*imagem|glitch|neon|pixel|preto e branco|pb|blur|desfoque|deepfry/, cmds: ['efeitoimg', 'glitch', 'neon', 'pixel', 'pb', 'deepfry'], dica: 'Responda uma foto ou marque alguém com *!glitch*, *!neon*, *!pixel*, *!pb* ou veja todos os 25 em *!efeitoimg*!' },
+  { regex: /meme|procurado|wanted|wasted|gta|preso|triggered|lenda/, cmds: ['wasted', 'procurado', 'preso', 'triggered', 'lenda', 'meme'], dica: 'Responda uma foto ou marque alguém: *!wasted @pessoa*, *!procurado @pessoa*, *!preso @pessoa* ou *!meme Cima | Baixo*!' },
+  { regex: /transforma|gif.*transform|mudar gif.*kwami/, cmds: ['setgiftransformacao', 'escolhermiraculous', 'meumiraculous'], dica: 'Fale a frase de transformação em qualquer mensagem (ex: *"Tikki transformar"* ou *"Sass escamas deslizar"*). Para trocar o GIF: responda o GIF com *!setgiftransformacao <kwami>*!' },
+  { regex: /kwami|conversar.*kwami|simih|placa.*kwami|falar.*kwami/, cmds: ['conversarkwami', 'kwamidialogo', 'escolhermiraculous', 'meukwami'], dica: 'Escolha seu Miraculous com *!escolhermiraculous <nome>* e depois basta falar *"kwami"* ou o nome dele no chat (ou usar *!conversarkwami*)!' },
+  { regex: /fei|ladydragon|eagle|uncanny|majestia|shadybug|claw|betterfly|suhan|chrysalis|poder.*fora|placa.*poder/, cmds: ['placapoder', 'listapoderes'], dica: 'Use *!placapoder feiwu* (ou eagle, shadybug, clawnoir, betterfly, suhan, chrysalis...) — veja todos em *!listapoderes*!' },
+  { regex: /miraculous|akuma|akumatizado|ladybug|cat noir|luka|viperion|heroi/, cmds: ['escolhermiraculous', 'akuma', 'heroi', 'portadores', 'menumiraculous'], dica: 'Use *!escolhermiraculous cobra* para ser um portador, *!akuma catblanc* para ver ficha + foto de vilões ou *!menumiraculous*!' },
+  { regex: /dinheiro|gold|golds|trabalhar|emprego|casa|carro|roubar|pix|banco|empresa|bolsa|rico/, cmds: ['minhavida', 'golds', 'trabalhar', 'diario', 'emprego', 'casa', 'carro', 'pix', 'roubar'], dica: 'Comece com *!minhavida*, escolha profissão em *!emprego*, trabalhe com *!trabalhar*, pegue *!diario*, faça *!pix* ou *!roubar @pessoa*!' },
+  { regex: /pet|bichinho|adotar|foto do pet|cachorro|gato/, cmds: ['adotar', 'meupet', 'petfoto', 'petcomer', 'petranking'], dica: 'Adote com *!adotar gato* (30 espécies), troque a foto respondendo uma imagem com *!petfoto* e veja seu card em *!meupet*!' },
+  { regex: /rpg|cena|turno|dado|d20|ficha|interpretar/, cmds: ['rpgon', 'rpgturno', 'rpgproximo', 'd20', 'criarficha', 'interpretar'], dica: 'No RPG (sem moedas!): *!rpgon* liga a cena, *!rpgturno* e *!rpgproximo* organizam turnos, *!d20* rola dados e *!interpretar* gera sua placa Simih!' },
+  { regex: /ppp|pego|penso|passo|ship|compatibilidade|gado|sorte|qi|verdade|desafio/, cmds: ['ppp', 'ship', 'gado', 'sorte', 'qi', 'verdade', 'desafio'], dica: 'Use *!ppp* (com botões!), *!ship @1 @2*, *!gado*, *!sorte*, *!qi*, *!verdade* e *!desafio*!' },
+  { regex: /horoscopo|signo|tarot|carta do dia/, cmds: ['horoscopo', 'signos', 'tarot'], dica: 'Use *!horoscopo leao* (veja signos em *!signos*) ou tire uma carta com *!tarot*!' },
+  { regex: /forca|termo|quem sou eu|emoji|quiz|trivia|anagrama|dino|dinossauro|jogar/, cmds: ['forca', 'termo', 'quemsoueu', 'adivinhaemoji', 'quiz', 'anagrama', 'dino'], dica: 'Jogos disponíveis: *!forca*, *!termo*, *!quemsoueu*, *!adivinhaemoji*, *!quiz*, *!anagrama* e *!dino*!' },
+  { regex: /cidade dorme|assassino|detetive|tribunal|papel/, cmds: ['cdcriar', 'cdentrar', 'cdiniciar', 'cdtribunal', 'papel'], dica: 'Crie a sala com *!cdcriar*, a galera entra com *!cdentrar* e *!cdiniciar* manda o papel secreto no privado de cada um!' },
+  { regex: /enigma|cifra|cesar|morse|runa|base64|cofre|caso|investigar/, cmds: ['enigma', 'cesar', 'decesar', 'forcabrutacesar', 'runas', 'morse', 'caso', 'cofre'], dica: 'Use *!cesar*, *!decesar*, *!forcabrutacesar*, *!runas*, *!morse*, *!caso* ou *!cofre*!' },
+  { regex: /desativar.*bot|desligar.*bot|desativar.*level|desligar.*level|automatico|boas vindas|antilink|antiflood/, cmds: ['botoff', 'boton', 'leveloff', 'levelon', 'autostatus', 'menuautomaticos'], dica: 'ADMs usam *!botoff* / *!boton*, *!leveloff* / *!levelon* e *!autostatus* para ligar/desligar todos os automáticos!' },
+  { regex: /personalizar|mudar nome|mudar audio|mudar foto|mudar capa|mudar menu|moldura|prefixo/, cmds: ['menupersonalizar', 'setnomebot', 'setfotomenugrupo', 'setaudiomenugrupo', 'setmoldura', 'setprefixo'], dica: 'ADMs personalizam o bot no grupo com *!setnomebot*, *!setfotomenugrupo*, *!setaudiomenugrupo*, *!setmoldura* e *!setprefixo*!' },
+  { regex: /casar|casamento|namorar|familia|bff|melhor amigo|adotar filho|reputacao/, cmds: ['casar', 'namorar', 'melhoramigo', 'adotarfilho', 'familia', 'darrep'], dica: 'Use *!casar @pessoa*, *!namorar @pessoa*, *!melhoramigo @pessoa*, *!adotarfilho @pessoa* e *!familia*!' },
+  { regex: /level|nivel|perfil|ranking|ativo|wiki|clima|tempo|traduzir/, cmds: ['perfil', 'rankativo', 'wiki', 'clima', 'traduzir'], dica: 'Use *!perfil* (card com sua foto), *!rankativo* (Top 10), *!wiki <termo>*, *!clima <cidade>* e *!traduzir <idioma> <texto>*!' },
+  { regex: /natal|amigo secreto|arvore|presente|cartinha|neve/, cmds: ['menunatal', 'arvoregrupo', 'amigosecretoentrar', 'colocarpresente', 'cartinhanoel'], dica: 'Use *!arvoregrupo*, *!enfeitararvore*, *!colocarpresente*, *!amigosecretoentrar* e *!cartinhanoel*!' },
+  { regex: /fonte|nick|kaomoji|simbolo|bio|status/, cmds: ['fontemista', 'todasfontes', 'decorarnick', 'kaomoji', 'simbolos', 'status'], dica: 'Use *!fontemista <texto>*, *!todasfontes <texto>*, *!decorarnick <nome>*, *!kaomoji* ou *!status <tema>*!' },
+  { regex: /marcar todos|hidetag|enquete|votacao|banir|promover|link do grupo|fechar grupo|abrir grupo/, cmds: ['hidetag', 'enquete', 'fechargrupo', 'abrirgrupo', 'promover', 'banir', 'linkgrupo'], dica: 'Use *!hidetag <aviso>*, *!enquete Pergunta | A | B*, *!fechargrupo*, *!abrirgrupo* e *!linkgrupo*!' }
+];
+
+function buscarLocalPorPalavras(pergunta, listaTodos) {
+  const qNorm = norm(pergunta);
+  const stop = new Set(['qual','quais','como','faco','faz','fazer','uso','usar','comando','comandos','pra','para','de','do','da','dos','das','um','uma','o','a','os','as','no','na','que','bot','quero','posso','tem','existe','alguem','sabe','aqui','me','ajuda','achar']);
+  const tokens = qNorm.split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !stop.has(w));
+
+  // 1. Primeiro checa mapa de intenções semânticas (muito preciso!)
+  const achadosIntencao = [];
+  const dicas = [];
+  for (const item of INTENCOES) {
+    if (item.regex.test(qNorm)) {
+      achadosIntencao.push(...item.cmds);
+      dicas.push(item.dica);
+    }
+  }
+
+  // 2. Pontua todos os comandos pelo nome + descrição!
+  const scores = new Map();
+  for (const c of achadosIntencao) scores.set(c, (scores.get(c) || 0) + 12);
+
+  if (tokens.length) {
+    for (const cmd of listaTodos) {
+      const descNorm = norm(descreverComando(cmd));
+      let sc = scores.get(cmd) || 0;
+      for (const tk of tokens) {
+        if (cmd === tk) sc += 10;
+        else if (cmd.includes(tk)) sc += 5;
+        if (descNorm.includes(tk)) sc += 3;
+      }
+      if (sc > 0) scores.set(cmd, sc);
+    }
+  }
+
+  // Busca fuzzy extra se poucos resultados aparecerem (tolera erros de digitação!)
+  if (scores.size < 3 && tokens.length) {
+    for (const tk of tokens) {
+      if (tk.length < 3) continue;
+      for (const fz of sugerirComandosParecidos(tk, listaTodos, 2)) {
+        scores.set(fz, (scores.get(fz) || 0) + 4);
+      }
+    }
+  }
+
+  const top = [...scores.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([cmd]) => cmd);
+
+  return { top, dicaPrincipal: dicas[0] || '' };
+}
+
+/**
+ * Integração opcional com API de IA externa (se configurada em api/config.json: iaApiKey)
+ */
+async function consultarIAExterna(pergunta, comandosCandidatos, pref) {
+  const key = process.env.IA_API_KEY || apiConfig.iaApiKey || '';
+  if (!key) return null;
+
+  const listaCtx = comandosCandidatos.map(c => `${pref}${c}: ${descreverComando(c)}`).join('\n');
+  const promptSistema =
+    `Você é o assistente de comandos do ViperBot no WhatsApp. Responda em português do Brasil em no máximo 3 frases curtas, ` +
+    `indicando exatamente quais comandos o usuário deve digitar com base nesta lista real do bot:\n${listaCtx}`;
+
+  try {
+    // Suporte a Gemini API (chave começando com AIza)
+    if (key.startsWith('AIza')) {
+      const model = apiConfig.iaModel || 'gemini-2.0-flash';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+      const { data } = await axios.post(url, {
+        contents: [{ parts: [{ text: `${promptSistema}\n\nPergunta do usuário: ${pergunta}` }] }]
+      }, { timeout: 10000 });
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null;
+    }
+
+    // Suporte a API compatível com OpenAI / Groq / OpenRouter
+    const baseUrl = apiConfig.iaBaseUrl || 'https://api.openai.com/v1/chat/completions';
+    const model = apiConfig.iaModel || 'gpt-4o-mini';
+    const { data } = await axios.post(baseUrl, {
+      model,
+      messages: [
+        { role: 'system', content: promptSistema },
+        { role: 'user', content: pergunta }
+      ],
+      max_tokens: 180
+    }, {
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      timeout: 10000
+    });
+    return data?.choices?.[0]?.message?.content?.trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+async function responderAssistenteIA(sock, from, msg, pergunta, listaTodos) {
+  const { pers } = getGroupSettings(from);
+  const pref = pers.prefixo || '!';
+  const { top, dicaPrincipal } = buscarLocalPorPalavras(pergunta, listaTodos);
+
+  if (!top.length) {
+    const respGeral = await gerarRespostaIAGeral(pergunta);
+    await enviarInterativo(sock, from, msg, {
+      bodyText: decorarNatal(
+        'IA · ViperBot',
+        respGeral || `◈ Não achei um comando exato para _"${pergunta}"_, mas explore o *${pref}menu* ou ative sua chave gratuita do Gemini com *${pref}setia <chave>*!`
+      ),
+      footerText: `© ${pers.nomeBot}`,
+      buttons: [
+        botaoRapido('◈ Abrir Menu', `${pref}menu`),
+        botaoRapido('✦ Guia !ajuda', `${pref}ajuda`)
+      ]
+    });
+    return true;
+  }
+
+  // Tenta enriquecer com IA externa se houver chave em api/config.json; senão usa resposta local instantânea!
+  const listaCtx = top.map(c => `${pref}${c}: ${descreverComando(c)}`).join('\n');
+  const respostaIA = await gerarRespostaIAGeral(pergunta, listaCtx);
+  const listaFmt = top.map(c => `│♪│ ✦ *${pref}${c}* — _${descreverComando(c)}_`).join('\n');
+  const explicacao = respostaIA || dicaPrincipal || `Encontrei os melhores comandos para _"${pergunta}"_:`;
+
+  const botoes = top.slice(0, 3).map(c => botaoRapido(`✦ ${pref}${c}`, `${pref}${c}`));
+  botoes.push(botaoRapido('◈ Menu Completo', `${pref}menu`));
+
+  await enviarInterativo(sock, from, msg, {
+    bodyText: decorarNatal(
+      'Assistente IA · Comando Encontrado',
+      `${explicacao}\n\n╭─◈ ༄° Comandos Recomendados °༄◈─╮\n${listaFmt}\n╰─◈ ༄° ∞ °༄◈─╯`
+    ),
+    footerText: `© ${pers.nomeBot} · IA Assistente`,
+    buttons: botoes
+  });
+  return true;
+}
+
+async function handleAssistenteIA(cmd, ctx, listaTodos) {
+  if (!ALL_IA_COMMANDS.includes(cmd)) return false;
+  const { sock, from, msg, args } = ctx;
+
+  if (cmd === 'statusia') {
+    const cfg = lerApiConfigVivo();
+    const temChave = Boolean(process.env.IA_API_KEY || cfg.iaApiKey);
+    const provedor = !temChave
+      ? 'Modo Público Gratuito (Pollinations) + Fallback Personalidade'
+      : (cfg.iaApiKey || '').startsWith('AIza')
+        ? `Google Gemini (${cfg.iaModel || 'gemini-2.0-flash'})`
+        : (cfg.iaApiKey || '').startsWith('gsk_')
+          ? `Groq Llama (${cfg.iaModel || 'llama-3.3-70b-versatile'})`
+          : `OpenAI / Compatível (${cfg.iaModel || 'gpt-4o-mini'})`;
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        'Status da IA Integrada',
+        `◈ *Motor Ativo:* ${provedor}\n◈ *Chave Configurada:* ${temChave ? 'Sim ✦' : 'Não (usando modo gratuito)'}\n\n` +
+        `› Para respostas ultra-rápidas e 100% reais nos Kwamis e no *!ia*, crie uma chave grátis em *aistudio.google.com/apikey* ou *console.groq.com* e envie no *privado do bot*:\n*!setia SUA_CHAVE_AQUI*`
+      )
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'setia') {
+    if (from.endsWith('@g.us')) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('Segurança', '◈ Por segurança, envie *!setia SUA_CHAVE* no *privado* do bot para ninguém ver sua chave de API!')
+      }, { quoted: msg });
+      return true;
+    }
+    const chave = (args[0] || '').trim();
+    if (!chave || chave.length < 15) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          'Configurar IA Real (Grátis!)',
+          '1. Gere uma chave gratuita em *aistudio.google.com/apikey* (Gemini) ou *console.groq.com* (Groq).\n' +
+          '2. Envie aqui no privado: *!setia SUA_CHAVE_AQUI*\n\n✦ Assim todos os 20 Kwamis e o *!ia* passam a responder com IA real na hora!'
+        )
+      }, { quoted: msg });
+      return true;
+    }
+    const salvo = salvarChaveIA(chave, args[1] || '');
+    await sock.sendMessage(from, {
+      text: decorarNatal('IA Real Conectada!', `✦ Chave salva em \`api/config.json\`!\n◈ *Modelo ativo:* ${salvo.iaModel}\n› Teste agora falando com o seu Kwami ou usando *!ia*!`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  const pergunta = args.join(' ').trim();
+  if (!pergunta) {
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        'Assistente IA de Comandos',
+        'Me pergunte o que você quer fazer que eu encontro o comando exato!\n\n' +
+        '› *Exemplos:*\n' +
+        '• *!ia qual comando uso pra baixar vídeo do tiktok?*\n' +
+        '• *!ia como faço figurinha com som?*\n' +
+        '• *!achar quero jogar forca ou quiz*\n' +
+        '• *!comofaz mudar o nome do bot no grupo*'
+      )
+    }, { quoted: msg });
+    return true;
+  }
+  return await responderAssistenteIA(sock, from, msg, pergunta, listaTodos);
+}
+
+/**
+ * DETECÇÃO AUTOMÁTICA DE PERGUNTAS NATURAIS NO CHAT (SEM PRECISAR DE '!'):
+ * Ex: "qual comando uso pra baixar video do tiktok?", "que comando faz figurinha?"
+ */
+async function detectarPerguntaComandoNatural(sock, from, msg, texto, listaTodos) {
+  if (!texto || texto.length < 10 || texto.length > 180) return false;
+  const q = norm(texto);
+  const parecePergunta = /^(qual|que|como|onde|tem)\s+(e\s+o\s+|um\s+)?comando\b/.test(q)
+    || /\bqual\s+(e\s+o\s+)?comando\b/.test(q)
+    || /\bque\s+comando\s+(uso|usar|pra|para|faz|serve|mando)\b/.test(q)
+    || /\btem\s+(algum\s+)?comando\s+(de|pra|para)\b/.test(q)
+    || /\bcomo\s+(faco|faz|fazer|usa|usar)\s+(pra|para)\s+.+(bot|figurinha|sticker|tiktok|youtube|gif|status no grupo|kwami|miraculous)\b/.test(q);
+
+  if (!parecePergunta) return false;
+  return await responderAssistenteIA(sock, from, msg, texto, listaTodos);
+}
+
+module.exports = {
+  handleAssistenteIA,
+  detectarPerguntaComandoNatural,
+  ALL_IA_COMMANDS
+};

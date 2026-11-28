@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: viperbot-24h
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CLOUD
+        value: "1"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: NUMERO
+        sync: false
+      - key: PAINEL_SENHA
+        sync: false

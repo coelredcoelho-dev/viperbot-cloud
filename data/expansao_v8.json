@@ -1,0 +1,2004 @@
+{
+  "status_frases": [
+    [
+      "statusfrio",
+      "Frase de status sobre inverno",
+      "❄ _'Frio lá fora, paz aqui dentro e música boa no fone.'_"
+    ],
+    [
+      "statusmusica",
+      "Frase de status musical",
+      "♪ _'Quando faltam palavras, uma melodia diz tudo.'_"
+    ],
+    [
+      "statusfoco",
+      "Frase de status de foco",
+      "✦ _'Silêncio no processo, resultado no tempo certo.'_"
+    ],
+    [
+      "statuscalma",
+      "Frase de status sereno",
+      "◈ _'Nem toda pressa leva mais longe — respira e segue.'_"
+    ],
+    [
+      "statusamizade",
+      "Frase de status de amizade",
+      "♡ _'Amizade de verdade não precisa de filtro nem de hora marcada.'_"
+    ],
+    [
+      "statusnoite",
+      "Frase de status noturno",
+      "✧ _'A madrugada tem as melhores ideias e as melhores playlists.'_"
+    ],
+    [
+      "statuschuva",
+      "Frase de status de chuva",
+      "❄ _'Som de chuva na janela + fone de ouvido = paz absoluta.'_"
+    ],
+    [
+      "statuscafe",
+      "Frase de status de café",
+      "◈ _'Antes do café, eu nem respondo por mim.'_"
+    ],
+    [
+      "statusgamer",
+      "Frase de status gamer",
+      "✦ _'Não pausa jogo online, mãe!'_"
+    ],
+    [
+      "statussonho",
+      "Frase de status sobre sonhos",
+      "★ _'Quem sonha alto aprende a construir escadas no caminho.'_"
+    ],
+    [
+      "statusforca",
+      "Frase de status de superação",
+      "✦ _'Dias difíceis também passam — e deixam você mais forte.'_"
+    ],
+    [
+      "statusmisterio",
+      "Frase de status misterioso",
+      "◈ _'Observar em silêncio revela o que ninguém conta.'_"
+    ],
+    [
+      "statusvibe",
+      "Frase de status boa vibe",
+      "✧ _'Energia leve atrai momentos inesquecíveis.'_"
+    ],
+    [
+      "statusarte",
+      "Frase de status criativo",
+      "✦ _'Criar algo do zero é a melhor magia que existe.'_"
+    ],
+    [
+      "statusparis",
+      "Frase de status estilo Paris",
+      "♪ _'Sob as luzes de Paris, toda história parece cinema.'_"
+    ],
+    [
+      "statusnatal2",
+      "Frase de status natalino",
+      "❄ _'Que as luzes deste inverno iluminem cada novo plano.'_"
+    ],
+    [
+      "statusrisada",
+      "Frase de status bem-humorado",
+      "◈ _'Rir de si mesmo economiza metade do estresse da vida.'_"
+    ],
+    [
+      "statustempo",
+      "Frase de status sobre o tempo",
+      "✦ _'Se o tempo desse segunda chance, eu ainda escolheria evoluir.'_"
+    ],
+    [
+      "statuscoragem",
+      "Frase de status coragem",
+      "★ _'Coragem não é não ter medo — é ir mesmo com frio na barriga.'_"
+    ],
+    [
+      "statuspaz",
+      "Frase de status paz interior",
+      "✧ _'Minha paz custa caro demais pra perder por pouca coisa.'_"
+    ],
+    [
+      "statusestrela",
+      "Frase de status estelar",
+      "★ _'Mesmo longe, cada estrela brilha no seu próprio ritmo.'_"
+    ],
+    [
+      "statusrock",
+      "Frase de status rock",
+      "🎸 _'Volume alto, mente livre e acorde afinado.'_"
+    ],
+    [
+      "statusleitura",
+      "Frase de status leitura",
+      "◈ _'Quem lê vive mil mundos antes de fechar o livro.'_"
+    ],
+    [
+      "statusviagem",
+      "Frase de status viagem",
+      "✦ _'Colecionar memórias vale muito mais do que colecionar coisas.'_"
+    ],
+    [
+      "statusmeta",
+      "Frase de status metas",
+      "★ _'Um passo pequeno todo dia vence qualquer desculpa.'_"
+    ],
+    [
+      "statusautentico",
+      "Frase de status autenticidade",
+      "✧ _'Ser você mesmo é o estilo que nunca sai de moda.'_"
+    ],
+    [
+      "statusgratidao",
+      "Frase de status gratidão",
+      "♡ _'Agradecer pelo pouco abre espaço pro extraordinário.'_"
+    ],
+    [
+      "statusesperanca",
+      "Frase de status esperança",
+      "✦ _'Sempre existe uma nova chance quando o dia amanhece.'_"
+    ],
+    [
+      "statussilencio",
+      "Frase de status silêncio",
+      "◈ _'Às vezes o silêncio é a resposta mais inteligente.'_"
+    ],
+    [
+      "statusfuturo",
+      "Frase de status futuro",
+      "★ _'Construindo hoje o futuro que eu vou me orgulhar amanhã.'_"
+    ],
+    [
+      "statusrespeito",
+      "Frase de status respeito",
+      "✦ _'Educação e respeito abrem portas que dinheiro nenhum abre.'_"
+    ],
+    [
+      "statuscria",
+      "Frase de status estilo",
+      "◈ _'Elegância simples, postura firme e humor em dia.'_"
+    ],
+    [
+      "statusbrilho",
+      "Frase de status brilho",
+      "✧ _'Não diminua sua luz pra caber em lugares pequenos.'_"
+    ],
+    [
+      "statusenergia",
+      "Frase de status energia",
+      "✦ _'Recarregando a bateria social — volto já!'_"
+    ],
+    [
+      "statushumor",
+      "Frase de status zoeira",
+      "◈ _'Online, porém emocionalmente indisponível pra problemas.'_"
+    ],
+    [
+      "statusfinal",
+      "Frase de status fechamento",
+      "★ _'Tudo coopera quando você não desiste no meio do caminho.'_"
+    ]
+  ],
+  "cozinha_receitas": [
+    [
+      "receitabrigadeiro",
+      "Receita rápida de brigadeiro",
+      "◈ 1 lata de leite condensado + 2 colheres de chocolate em pó + 1 colher de manteiga. Mexa em fogo baixo até desgrudar do fundo!"
+    ],
+    [
+      "receitapanqueca",
+      "Receita de panqueca doce",
+      "◈ 1 ovo + 1 xícara de leite + 1 xícara de farinha + 1 colher de açúcar. Grelhe em frigideira untada dos dois lados!"
+    ],
+    [
+      "receitachocoquente",
+      "Receita chocolate quente cremoso",
+      "◈ 1 xícara de leite + 2 colheres de chocolate em pó + 1 colher rasa de amido de milho + açúcar. Mexa até engrossar!"
+    ],
+    [
+      "receitabolocaneca",
+      "Receita bolo de caneca 2 min",
+      "◈ 1 ovo + 3 colheres de leite + 2 de óleo + 3 de açúcar + 2 de achocolatado + 4 de farinha + 1 pitada de fermento. Micro-ondas 2 a 3 min!"
+    ],
+    [
+      "receitamistoquente",
+      "Dica de misto quente perfeito",
+      "◈ Passe manteiga por FORA das fatias de pão antes de levar à frigideira — fica dourado e super crocante!"
+    ],
+    [
+      "receitaomelete",
+      "Receita de omelete fofinho",
+      "◈ Bata 2 ovos com 1 colher de leite, sal e orégano; adicione queijo e tomate na frigideira em fogo baixo!"
+    ],
+    [
+      "receitapipocadoce",
+      "Receita de pipoca doce crocante",
+      "◈ Estoure a pipoca normalmente e misture calda caramelizada de açúcar + um pouco de água (peça ajuda de um adulto no fogão!)."
+    ],
+    [
+      "receitavitamina",
+      "Receita vitamina de banana",
+      "◈ Bata no liquidificador 1 banana madura + 1 copo de leite gelado + 1 colher de aveia e canela!"
+    ],
+    [
+      "receitasuco",
+      "Receita limonada suíça",
+      "◈ 2 limões sem parte branca + água gelada + gelo + leite condensado (bata rápido e coe!)."
+    ],
+    [
+      "receitacookie",
+      "Dica de cookie macio",
+      "◈ Tirar os cookies do forno quando as bordas dourarem e o centro ainda parecer molinho deixa perfeito depois que esfria!"
+    ],
+    [
+      "receitapizzafrig",
+      "Receita pizza de frigideira",
+      "◈ Use massa de rap10/tortilha, molho de tomate, queijo mussarela, orégano e tampe a frigideira 3 minutos!"
+    ],
+    [
+      "receitarabanada",
+      "Receita de rabanada natalina",
+      "◈ Fatias de pão amanhecido passadas no leite com leite condensado, depois no ovo batido, douradas e passadas em açúcar com canela!"
+    ],
+    [
+      "receitamousse",
+      "Receita mousse de maracujá fácil",
+      "◈ 1 lata de leite condensado + 1 caixinha de creme de leite + 1 medida de suco concentrado de maracujá. Bata tudo e leve à geladeira!"
+    ],
+    [
+      "receitapave",
+      "Receita pavê simples",
+      "◈ Alterne camadas de biscoito maisena umedecido no leite com creme de chocolate ou baunilha e gele por 3 horas!"
+    ],
+    [
+      "receitamilkshake",
+      "Receita milkshake caseiro",
+      "◈ 3 bolas de sorvete de creme + meio copo de leite gelado + achocolatado ou morango batidos no liquidificador!"
+    ],
+    [
+      "receitatapioca",
+      "Dica de tapioca perfeita",
+      "◈ Peneire a goma direto na frigideira quente sem óleo, espere unir por 1 minuto, recheie e dobre!"
+    ],
+    [
+      "receitasanduiche",
+      "Receita sanduíche natural",
+      "◈ Pão de forma + pasta de frango ou ricota com cenoura ralada, alface e tomate fresco!"
+    ],
+    [
+      "receitapastelair",
+      "Pastel na AirFryer",
+      "◈ Recheie massa pronta, feche com garfo, pincele um fio de azeite e asse a 180°C por 8–10 min!"
+    ],
+    [
+      "receitabatata",
+      "Batata rústica crocante",
+      "◈ Corte em gomos, tempere com azeite, páprica, alho e sal e asse até dourar!"
+    ],
+    [
+      "receitagelatina",
+      "Gelatina cremosa rápida",
+      "◈ Dissolva a gelatina normalmente e bata no liquidificador com 1 caixinha de creme de leite antes de gelar!"
+    ],
+    [
+      "receitachagelado",
+      "Chá gelado de pêssego/limão",
+      "◈ Prepare chá preto ou mate, adoce a gosto, esprema meio limão e sirva com bastante gelo!"
+    ],
+    [
+      "receitacafege",
+      "Café gelado cremoso",
+      "◈ Misture café forte gelado + leite + gelo + 1 colher de doce de leite ou baunilha!"
+    ],
+    [
+      "receitapaodequeijo",
+      "Pão de queijo de frigideira",
+      "◈ 1 ovo + 2 colheres de goma de tapioca + 1 colher de requeijão + queijo ralado + pitada de sal!"
+    ],
+    [
+      "receitapudimcaneca",
+      "Pudim de caneca rápido",
+      "◈ 1 ovo + 8 colheres de leite + 8 de leite condensado numa caneca untada com caramelo — 1m30s no micro-ondas!"
+    ],
+    [
+      "receitastrogonoff",
+      "Dica de strogonoff cremoso",
+      "◈ Só adicione o creme de leite no final, com o fogo já desligado, para não talhar!"
+    ],
+    [
+      "receitamacarrao",
+      "Macarrão alho e óleo clássico",
+      "◈ Doure alho fatiado no azeite em fogo baixo e envolva o macarrão cozido com um pouquinho da água do cozimento!"
+    ],
+    [
+      "receitabrownie",
+      "Segredo da casquinha do brownie",
+      "◈ Bater muito bem os ovos com o açúcar antes de juntar o chocolate cria aquela casquinha craquelada clássica!"
+    ],
+    [
+      "receitachurros",
+      "Churros de pão de forma",
+      "◈ Retire a casca, passe rolo, recheie com doce de leite, enrole, doure na manteiga e passe no açúcar com canela!"
+    ],
+    [
+      "receitamorango",
+      "Fondue rápido de chocolate",
+      "◈ Derreta chocolate meio amargo com meia caixinha de creme de leite de 30 em 30s no micro-ondas e sirva com morangos!"
+    ],
+    [
+      "receitasorvetebanana",
+      "Sorvete natural de 1 ingrediente",
+      "◈ Congele rodelas de banana madura e bata no processador/liquidificador até ficar super cremoso!"
+    ],
+    [
+      "receitatemperos",
+      "Guia rápido de temperos",
+      "◈ Orégano (pizza/queijo) · Páprica (batata/frango) · Canela (doces) · Manjericão (molho de tomate)."
+    ],
+    [
+      "receitasobremesa",
+      "Sortear sobremesa pra fazer",
+      "RANDOM_SOBREMESA"
+    ],
+    [
+      "receitalanche",
+      "Sortear lanche da tarde",
+      "RANDOM_LANCHE"
+    ],
+    [
+      "receitajantar",
+      "Sortear ideia de jantar",
+      "RANDOM_JANTAR"
+    ],
+    [
+      "receitacafe2",
+      "Sortear café da manhã",
+      "RANDOM_CAFE"
+    ],
+    [
+      "receitadica",
+      "Truque secreto de cozinha",
+      "✦ Uma pitadinha minúscula de sal em receitas de chocolate realça ainda mais o sabor doce!"
+    ]
+  ],
+  "tecnologia_dev": [
+    [
+      "devhtml",
+      "O que é HTML?",
+      "◈ *HTML* é a estrutura (o esqueleto) de toda página da web: títulos, parágrafos, botões e imagens."
+    ],
+    [
+      "devcss",
+      "O que é CSS?",
+      "◈ *CSS* dá o estilo visual aos sites: cores, fontes, animações, sombras e layout responsivo."
+    ],
+    [
+      "devjs",
+      "O que é JavaScript?",
+      "◈ *JavaScript* (a linguagem deste bot!) dá vida e interatividade a sites, apps, servidores e bots."
+    ],
+    [
+      "devpython",
+      "O que é Python?",
+      "◈ *Python* é famoso pela sintaxe limpa, usado em IA, automação, ciência de dados e ferramentas como `yt-dlp`."
+    ],
+    [
+      "devluau",
+      "O que é Luau (Roblox)?",
+      "◈ *Luau* é a versão super rápida de Lua usada no Roblox Studio para programar mecânicas, bots, UIs e servidores!"
+    ],
+    [
+      "devnodejs",
+      "O que é Node.js?",
+      "◈ *Node.js* permite rodar JavaScript fora do navegador — inclusive no Termux do seu celular!"
+    ],
+    [
+      "devapi",
+      "O que é uma API?",
+      "◈ *API* é uma ponte de comunicação entre programas: um pede um dado por URL e o outro responde em JSON ou mídia."
+    ],
+    [
+      "devjson",
+      "O que é JSON?",
+      "◈ *JSON* é o formato leve de texto com `{ \"chave\": \"valor\" }` usado para salvar dados e trocar mensagens em APIs."
+    ],
+    [
+      "devgit",
+      "O que é Git?",
+      "◈ *Git* controla versões do código, permitindo salvar histórico, voltar atrás se algo quebrar e trabalhar em equipe."
+    ],
+    [
+      "devlinux",
+      "O que é Linux / Termux?",
+      "◈ *Termux* traz um ambiente Linux real pro Android, permitindo instalar Node, Python, FFmpeg e rodar servidores!"
+    ],
+    [
+      "devbug",
+      "Dica para resolver bugs",
+      "✦ Leia sempre a PRIMEIRA linha vermelha do erro — ela quase sempre diz o arquivo e a linha exata do problema!"
+    ],
+    [
+      "devregex",
+      "O que é Regex?",
+      "◈ *Expressão Regular (Regex)* é um padrão de busca poderoso para encontrar links, números ou palavras dentro de textos."
+    ],
+    [
+      "devbanco",
+      "Banco JSON vs SQL",
+      "◈ JSON é ótimo para projetos rápidos e bots leves; bancos como SQLite/PostgreSQL escalam para milhões de usuários."
+    ],
+    [
+      "devhttp",
+      "Códigos HTTP famosos",
+      "◈ `200` OK · `400` Pedido errado · `401` Sem chave · `404` Não encontrado · `500` Erro interno no servidor."
+    ],
+    [
+      "devfps",
+      "O que significa FPS?",
+      "◈ *Frames Por Segundo:* quantas imagens aparecem na tela a cada segundo (60 FPS = movimento super fluido)."
+    ],
+    [
+      "devping",
+      "O que significa Ping (ms)?",
+      "◈ Tempo em milissegundos para um pacote ir até o servidor e voltar. Quanto menor o ping, menor o lag!"
+    ],
+    [
+      "devram",
+      "O que faz a Memória RAM?",
+      "◈ Guarda temporariamente os apps e jogos abertos agora — quanto mais RAM, menos travamentos alternando tarefas."
+    ],
+    [
+      "devcpu",
+      "O que faz o Processador (CPU)?",
+      "◈ É o cérebro do PC/celular que executa cálculos, física de jogos, scripts e conversões de vídeo."
+    ],
+    [
+      "devgpu",
+      "O que faz a Placa de Vídeo (GPU)?",
+      "◈ Especializada em renderizar gráficos 3D, shaders, iluminação e modelos pesados em paralelo!"
+    ],
+    [
+      "devssd",
+      "SSD vs HD",
+      "◈ Um *SSD* não tem discos girando e carrega o sistema e jogos até 5x a 10x mais rápido que um HD antigo."
+    ],
+    [
+      "dev3d",
+      "Dica de Modelagem 3D",
+      "◈ No Blender, comece sempre com formas simples (*low-poly*) e só adicione subdivisões depois de acertar a silhueta!"
+    ],
+    [
+      "devpixelart",
+      "Dica de Pixel Art",
+      "◈ Comece em telas pequenas (16×16 ou 32×32) com paletas de 4 a 8 cores — menos pixels facilita criar estilo marcante!"
+    ],
+    [
+      "devgamedesign",
+      "Regra de Ouro de Game Design",
+      "✦ Faça o movimento básico do personagem ser divertido ANTES de criar 50 mapas!"
+    ],
+    [
+      "devui",
+      "Dica de Interface (UI)",
+      "◈ Espaço vazio também faz parte do design: botões claros e texto legível vencem telas cheias demais."
+    ],
+    [
+      "devatalho",
+      "Atalhos de teclado úteis",
+      "◈ `Ctrl+C` Copiar · `Ctrl+V` Colar · `Ctrl+Z` Desfazer · `Ctrl+F` Pesquisar · `Alt+Tab` Trocar janela."
+    ],
+    [
+      "devtermux",
+      "Comandos úteis do Termux",
+      "◈ `ls` listar arquivos · `cd pasta` entrar · `cd ..` voltar · `clear` limpar tela · `Ctrl+C` parar programa."
+    ],
+    [
+      "devseguranca",
+      "Dica de Segurança Digital",
+      "◈ Nunca compartilhe códigos de pareamento, senhas ou sua pasta `auth_info` do WhatsApp com ninguém!"
+    ],
+    [
+      "devbackup",
+      "Regra de Backup",
+      "◈ Antes de mexer muito em um projeto que já funciona, faça uma cópia `.zip` de segurança!"
+    ],
+    [
+      "devdesafio",
+      "Mini Desafio de Programação",
+      "✦ Crie uma função que receba uma lista de notas e devolva a maior nota e a média!"
+    ],
+    [
+      "devideiabot",
+      "Ideia de Comando Novo pro Bot",
+      "RANDOM_IDEIA_BOT"
+    ],
+    [
+      "devsortearling",
+      "Sortear linguagem pra aprender",
+      "RANDOM_LING"
+    ],
+    [
+      "devcorhex",
+      "Gerar 3 cores harmônicas",
+      "RANDOM_PALETA3"
+    ],
+    [
+      "devlorem",
+      "Gerar texto exemplo",
+      "◈ _Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt._"
+    ],
+    [
+      "devportas",
+      "Portas de rede comuns",
+      "◈ `80` HTTP · `443` HTTPS · `3000/3030` Node.js local · `25565` Minecraft Java · `19132` Minecraft Bedrock."
+    ],
+    [
+      "devutf8",
+      "Por que existem emojis/símbolos?",
+      "◈ O padrão *Unicode (UTF-8)* atribui um código único a cada letra, símbolo `✦`, kaomoji e emoji em qualquer celular!"
+    ],
+    [
+      "devmotivacao",
+      "Frase de Programador",
+      "✦ _'Não é um bug, é um recurso surpresa esperando a próxima atualização!'_"
+    ]
+  ],
+  "curiosidades_mundo": [
+    [
+      "curiooceano",
+      "Curiosidade dos Oceanos",
+      "◈ Mais de 80% dos oceanos da Terra ainda não foram mapeados em detalhes — sabemos mais sobre a superfície da Lua!"
+    ],
+    [
+      "curioespaco",
+      "Curiosidade do Espaço",
+      "◈ Pegadas deixadas pelos astronautas na Lua podem durar milhões de anos porque lá não existe vento nem chuva."
+    ],
+    [
+      "curiocorpo",
+      "Curiosidade do Corpo Humano",
+      "◈ Seus olhos piscam em média de 15 a 20 vezes por minuto — mais de 10 mil vezes por dia!"
+    ],
+    [
+      "curiogatos",
+      "Curiosidade sobre Gatos",
+      "◈ Os gatos ronronam não só quando estão felizes, mas também para se acalmar e ajudar o próprio corpo a relaxar."
+    ],
+    [
+      "curiocachorros",
+      "Curiosidade sobre Cachorros",
+      "◈ A marca do focinho de cada cachorro é tão única quanto a impressão digital humana!"
+    ],
+    [
+      "curioparis",
+      "Curiosidade sobre Paris",
+      "◈ A Torre Eiffel tem 1.665 degraus até o topo e muda de altura conforme o calor do verão ou frio do inverno!"
+    ],
+    [
+      "curiojapao",
+      "Curiosidade sobre o Japão",
+      "◈ O Japão tem mais de 6.800 ilhas e trens-bala tão pontuais que o atraso médio anual é medido em segundos."
+    ],
+    [
+      "curiobrasil",
+      "Curiosidade sobre o Brasil",
+      "◈ O Brasil abriga a maior biodiversidade do planeta e cerca de 12% de toda a água doce superficial da Terra."
+    ],
+    [
+      "curioegito",
+      "Curiosidade sobre o Egito",
+      "◈ Cleópatra viveu mais perto da invenção do smartphone do que da construção da Grande Pirâmide de Gizé!"
+    ],
+    [
+      "curiodinos",
+      "Curiosidade sobre Dinossauros",
+      "◈ As aves modernas evoluíram diretamente de pequenos dinossauros terópodes com penas!"
+    ],
+    [
+      "curionatureza",
+      "Curiosidade da Natureza",
+      "◈ Árvores em uma floresta conseguem trocar nutrientes e alertas químicos pelas raízes conectadas a fungos!"
+    ],
+    [
+      "curiochuva",
+      "Curiosidade sobre a Chuva",
+      "◈ Aquele cheiro gostoso de terra molhada depois da chuva tem nome científico: *Petricor*!"
+    ],
+    [
+      "curioraios",
+      "Curiosidade sobre Raios",
+      "◈ Um raio pode aquecer o ar ao seu redor a cerca de 30.000 °C — cinco vezes mais quente que a superfície do Sol!"
+    ],
+    [
+      "curioneve",
+      "Curiosidade sobre a Neve",
+      "◈ A neve na verdade é translúcida; ela parece branca porque os cristais refletem todas as cores da luz igualmente."
+    ],
+    [
+      "curiomusica2",
+      "Curiosidade sobre Música",
+      "◈ O ritmo das batidas cardíacas tende a acompanhar levemente o andamento da música que você está ouvindo!"
+    ],
+    [
+      "curiocores",
+      "Curiosidade sobre Cores",
+      "◈ O olho humano consegue distinguir milhões de variações de tons, especialmente diferentes tons de verde."
+    ],
+    [
+      "curiosono",
+      "Curiosidade sobre o Sono",
+      "◈ Cerca de 5 minutos após acordar, já esquecemos metade de um sonho — por isso quem anota lembra muito mais!"
+    ],
+    [
+      "curiobelha",
+      "Curiosidade sobre Abelhas",
+      "◈ As abelhas se comunicam fazendo uma 'dança' na colmeia indicando a direção e distância exata das flores!"
+    ],
+    [
+      "curioformiga",
+      "Curiosidade sobre Formigas",
+      "◈ Uma formiga consegue carregar objetos de 20 a 50 vezes o próprio peso corporal!"
+    ],
+    [
+      "curiobaleia",
+      "Curiosidade sobre Baleias",
+      "◈ O coração de uma baleia-azul pode ter o tamanho aproximado de um carro pequeno!"
+    ],
+    [
+      "curiotubaroes",
+      "Curiosidade sobre Tubarões",
+      "◈ Os tubarões existem nos oceanos há mais de 400 milhões de anos — antes mesmo de existirem árvores na Terra!"
+    ],
+    [
+      "curioborboleta",
+      "Curiosidade sobre Borboletas",
+      "◈ Borboletas sentem o gosto das folhas usando sensores localizados nas próprias patinhas!"
+    ],
+    [
+      "curiopinguim",
+      "Curiosidade sobre Pinguins",
+      "◈ Algumas espécies de pinguins presenteiam a parceira com a pedrinha mais lisinha que encontram na praia!"
+    ],
+    [
+      "curiocoruja",
+      "Curiosidade sobre Corujas",
+      "◈ As penas das corujas têm bordas especiais que abafam o ar, permitindo que elas voem em silêncio quase total!"
+    ],
+    [
+      "curioestrelas",
+      "Curiosidade das Estrelas",
+      "◈ Quando olhamos para estrelas muito distantes, estamos vendo a luz que saiu delas há dezenas ou milhares de anos!"
+    ],
+    [
+      "curiolua",
+      "Curiosidade da Lua",
+      "◈ A Lua se afasta da Terra cerca de 3,8 centímetros por ano — mais ou menos na mesma velocidade que nossas unhas crescem."
+    ],
+    [
+      "curiomarte",
+      "Curiosidade de Marte",
+      "◈ Em Marte, o pôr do sol é azulado por causa da forma como a poeira fina marciana espalha a luz solar!"
+    ],
+    [
+      "curiosaturno",
+      "Curiosidade de Saturno",
+      "◈ Saturno tem densidade média menor que a da água — se existisse uma piscina gigante o bastante, ele flutuaria!"
+    ],
+    [
+      "curiovulcao",
+      "Curiosidade de Vulcões",
+      "◈ O maior vulcão conhecido do Sistema Solar é o Monte Olimpo em Marte, quase três vezes mais alto que o Everest!"
+    ],
+    [
+      "curiopapel",
+      "Curiosidade do Papel",
+      "◈ Dobrar uma folha de papel comum ao meio 42 vezes (se fosse fisicamente possível) alcançaria a distância da Lua!"
+    ],
+    [
+      "curiocafe",
+      "Curiosidade do Café",
+      "◈ O Brasil é o maior produtor mundial de café há mais de 150 anos seguidos!"
+    ],
+    [
+      "curiochoc",
+      "Curiosidade do Chocolate",
+      "◈ Na Mesoamérica antiga, sementes de cacau eram tão valiosas que chegaram a ser usadas como moeda de troca!"
+    ],
+    [
+      "curiovideogame",
+      "Curiosidade dos Games",
+      "◈ O primeiro jogo eletrônico interativo em tela de osciloscópio (*Tennis for Two*) foi criado ainda em 1958!"
+    ],
+    [
+      "curiocaderno",
+      "Curiosidade dos Livros",
+      "◈ A palavra *biblioteca* vem do grego antigo e significa literalmente 'depósito de livros'."
+    ],
+    [
+      "curiotempo",
+      "Curiosidade do Tempo",
+      "◈ Um dia na Terra não tem exatamente 24 horas — dura cerca de 23h 56m 4s de rotação sideral!"
+    ],
+    [
+      "curioaleatoria",
+      "Sortear uma curiosidade bônus",
+      "RANDOM_CURIO_V8"
+    ]
+  ],
+  "mini_aventuras": [
+    [
+      "floresta",
+      "Explorar Floresta Nevada",
+      "❄ Você caminha entre pinheiros altos e encontra uma cabana com fumaça saindo da chaminé..."
+    ],
+    [
+      "cavernacristal",
+      "Entrar na Caverna de Cristal",
+      "✧ Cristais azul-turquesa iluminam paredes cheias de desenhos antigos!"
+    ],
+    [
+      "castelogelo",
+      "Portões do Castelo de Gelo",
+      "◈ Duas estátuas de leões congelados guardam a entrada principal."
+    ],
+    [
+      "ilhasuspensa",
+      "Ilha Flutuante no Céu",
+      "★ Cachoeiras caem diretamente nas nuvens brilhantes abaixo de você!"
+    ],
+    [
+      "naviofantasma",
+      "Explorar Navio Abandonado",
+      "◈ Um diário de bordo aberto sobre a mesa marca a ilha de um tesouro perdido."
+    ],
+    [
+      "ruinas",
+      "Ruínas dos Guardiões",
+      "✦ Pilares com símbolos de animais antigos ainda emitem um brilho suave."
+    ],
+    [
+      "desertoestelar",
+      "Deserto sob Estrelas",
+      "✧ A areia prateada reflete a Via Láctea inteira no horizonte."
+    ],
+    [
+      "cidadeoculta",
+      "Cidade Subterrânea",
+      "◈ Lanternas flutuantes iluminam pontes de pedra acima de um lago cristalino."
+    ],
+    [
+      "torrerelogio",
+      "Subir na Torre do Relógio",
+      "♪ Engrenagens gigantes giram marcando a hora exata da virada!"
+    ],
+    [
+      "ponteantiga",
+      "Atravessar Ponte Antiga",
+      "◈ A ponte balança com o vento, mas do outro lado há um baú reluzente!"
+    ],
+    [
+      "farol",
+      "Topo do Farol",
+      "✧ A luz gira sobre o mar agitado revelando um sinal distante."
+    ],
+    [
+      "mercado",
+      "Mercado Noturno Mágico",
+      "✦ Barracas vendem mapas estelares, poções doces e instrumentos encantados!"
+    ],
+    [
+      "estacaotrem",
+      "Expresso Polar",
+      "♪ O apito toca! Embarque imediato para a próxima estação secreta!"
+    ],
+    [
+      "jardimsecreto",
+      "Jardim das Cerejeiras",
+      "🌸 Pétalas rosas voam suavemente formando um caminho até uma fonte antiga."
+    ],
+    [
+      "observatorio",
+      "Observatório Astronômico",
+      "★ Pelo telescópio gigante você vê um cometa cruzando a constelação!"
+    ],
+    [
+      "bibliotecaantiga",
+      "Biblioteca Infinita",
+      "◈ Escadas móveis deslizam sozinhas até o livro exato que você procurava!"
+    ],
+    [
+      "laboratorio",
+      "Laboratório Secreto",
+      "✧ Frascos luminosos borbulham em azul, dourado e violeta!"
+    ],
+    [
+      "mirante",
+      "Mirante da Montanha",
+      "❄ Lá de cima dá pra ver toda a cidade brilhando como um tapete de estrelas."
+    ],
+    [
+      "vulcaoadormecido",
+      "Trilha do Vulcão",
+      "◈ Cristais de obsidiana negra brilham ao longo da encosta rochosa."
+    ],
+    [
+      "lagoencantado",
+      "Lago dos Espelhos",
+      "✧ A água é tão calma que o céu parece continuar embaixo dos seus pés."
+    ],
+    [
+      "tocaelfos",
+      "Vila Escondida",
+      "✦ Pequenas casas iluminadas nos troncos das árvores recebem viajantes!"
+    ],
+    [
+      "arenaceleste",
+      "Arena nas Nuvens",
+      "⚔ Relâmpagos suaves cercam o ringue flutuante dos campeões!"
+    ],
+    [
+      "cidadecibernetica",
+      "Distrito Neon 2099",
+      "◈ Letreiros holográficos refletem nas ruas molhadas de chuva futurista!"
+    ],
+    [
+      "barcoviajante",
+      "Convés do Barco",
+      "♪ Som de água batendo no casco e violão tocando sob a lua cheia."
+    ],
+    [
+      "caminhonorte",
+      "Seguir Trilha do Norte",
+      "RANDOM_AVENTURA"
+    ],
+    [
+      "caminhosul",
+      "Seguir Trilha do Sul",
+      "RANDOM_AVENTURA"
+    ],
+    [
+      "caminholeste",
+      "Seguir Trilha do Leste",
+      "RANDOM_AVENTURA"
+    ],
+    [
+      "caminhooeste",
+      "Seguir Trilha do Oeste",
+      "RANDOM_AVENTURA"
+    ],
+    [
+      "abrirporta",
+      "Abrir Porta Misteriosa",
+      "RANDOM_PORTA"
+    ],
+    [
+      "puxaralavanca",
+      "Puxar Alavanca Secreta",
+      "RANDOM_ALAVANCA"
+    ],
+    [
+      "acendertocha",
+      "Acender Tocha",
+      "✦ A chama ilumina inscrições escondidas na parede de pedra!"
+    ],
+    [
+      "usarlanterna",
+      "Acender Lanterna",
+      "✧ Um feixe forte revela uma passagem oculta atrás da cortina!"
+    ],
+    [
+      "usarbussola",
+      "Consultar Bússola Mágica",
+      "◈ A agulha não aponta pro norte — aponta pro que você mais procura hoje!"
+    ],
+    [
+      "fazerfogueira",
+      "Acender Fogueira de Acampamento",
+      "✦ Todos se sentam em volta da fogueira contando histórias de aventura."
+    ],
+    [
+      "armarbarraca",
+      "Montar Acampamento",
+      "◈ Barraca armada sob o céu estrelado — descanso merecido!"
+    ],
+    [
+      "eventosorte",
+      "Evento Aleatório de Aventura",
+      "RANDOM_AVENTURA"
+    ]
+  ],
+  "interacoes_chat": [
+    [
+      "bomdia",
+      "Dar Bom Dia estilizado",
+      "✧ *Bom dia, pessoal!* Que hoje renda muitas risadas e conquistas! (｡•̀ᴗ-)✧"
+    ],
+    [
+      "boatarde",
+      "Dar Boa Tarde estilizado",
+      "✦ *Boa tarde, grupo!* Como está o dia de vocês?"
+    ],
+    [
+      "boanoite",
+      "Dar Boa Noite estilizado",
+      "❄ *Boa noite!* Descansem bem e tenham ótimos sonhos! (っ˘ω˘ς )"
+    ],
+    [
+      "cheguei",
+      "Anunciar chegada no chat",
+      "✦ *${user}* acabou de entrar em cena — agora o papo vai render!"
+    ],
+    [
+      "voltei",
+      "Avisar que voltou",
+      "✧ *${user}* voltou com bateria recarregada!"
+    ],
+    [
+      "fui",
+      "Avisar saída rápida",
+      "◈ *${user}* deu uma saidinha estratégica e já volta!"
+    ],
+    [
+      "saudacao",
+      "Saudação elegante",
+      "♪ Saudações nobres, *${user}*! Seja muito bem-vindo(a)!"
+    ],
+    [
+      "parabens",
+      "Mandar parabéns caprichado",
+      "★ *PARABÉNS, ${alvo}!* Muitas alegrias, saúde e realizações!"
+    ],
+    [
+      "palmas",
+      "Aplaudir alguém",
+      "✦ *Clap! Clap! Clap!* Aplausos merecidos para *${alvo}*!"
+    ],
+    [
+      "bravo",
+      "Reação bravo fofo",
+      "◈ *${user}* cruzou os braços fazendo cara séria... (ง •̀_•́)ง"
+    ],
+    [
+      "triste",
+      "Reação carente",
+      "◈ *${user}* precisa de um abraço e um chocolate quente agora... (っ˘ω˘ς )"
+    ],
+    [
+      "feliz",
+      "Reação super feliz",
+      "✧ *${user}* está radiante hoje! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧"
+    ],
+    [
+      "surpreso",
+      "Reação chocado",
+      "◈ *${user}* ficou de queixo caído com essa revelação!"
+    ],
+    [
+      "pensando",
+      "Reação pensativo",
+      "◈ *${user}* está analisando todas as possibilidades em 4D..."
+    ],
+    [
+      "rindo",
+      "Reação rindo muito",
+      "✦ *${user}* não aguentou e está rindo sem parar!"
+    ],
+    [
+      "comsono",
+      "Reação com sono",
+      "❄ *${user}* está quase dormindo em cima do teclado... Zzz"
+    ],
+    [
+      "comfome",
+      "Reação com fome",
+      "◈ Alguém alimenta *${user}* urgente antes que vire fera!"
+    ],
+    [
+      "estudando",
+      "Status estudando",
+      "◈ *${user}* entrou no modo estudos — foco total!"
+    ],
+    [
+      "jogando",
+      "Status jogando",
+      "✦ *${user}* está focado(a) na gameplay — responde entre uma partida e outra!"
+    ],
+    [
+      "ouvindomusica",
+      "Status ouvindo música",
+      "♪ *${user}* colocou o fone no máximo e viajou na playlist!"
+    ],
+    [
+      "desenhando",
+      "Status desenhando",
+      "✦ *${user}* está criando uma nova obra de arte agora!"
+    ],
+    [
+      "programando",
+      "Status programando",
+      "◈ *${user}* está codando e caçando bugs no terminal!"
+    ],
+    [
+      "treinando",
+      "Status treinando",
+      "★ *${user}* está no treino pesado subindo o nível na vida real!"
+    ],
+    [
+      "cozinhando",
+      "Status cozinhando",
+      "◈ *${user}* assumiu o comando da cozinha — vem coisa boa aí!"
+    ],
+    [
+      "assistindo",
+      "Status assistindo",
+      "✧ *${user}* está maratonando episódios com pipoca!"
+    ],
+    [
+      "lendo",
+      "Status lendo",
+      "◈ *${user}* mergulhou na leitura — não dê spoiler!"
+    ],
+    [
+      "passeando",
+      "Status passeando",
+      "✦ *${user}* foi dar uma volta pra pegar um ar fresco!"
+    ],
+    [
+      "ocupado",
+      "Status ocupado",
+      "◈ *${user}* está ocupado(a) agora, já já responde todo mundo!"
+    ],
+    [
+      "disponivel",
+      "Status disponível",
+      "✦ *${user}* está livre e pronto(a) pra resenha no grupo!"
+    ],
+    [
+      "chamando",
+      "Chamar alguém",
+      "♪ Ei *${alvo}*, *${user}* está te chamando aqui no chat!"
+    ],
+    [
+      "cutucar",
+      "Cutucar alguém",
+      "◈ *Cutuc!* Ei *${alvo}*, acorda aí!"
+    ],
+    [
+      "acenar",
+      "Acenar para alguém",
+      "✧ *${user}* acenou simpaticamente para *${alvo}*! (｡･ω･｡)ﾉ♡"
+    ],
+    [
+      "mandarpaz",
+      "Enviar boas energias",
+      "✦ *${user}* enviou uma onda de paz e sorte para *${alvo}*!"
+    ],
+    [
+      "presenteemoji",
+      "Entregar caixinha surpresa",
+      "◈ *${user}* entregou uma caixa embrulhada misteriosa para *${alvo}*!"
+    ],
+    [
+      "boasorte",
+      "Desejar boa sorte",
+      "★ *Boa sorte, ${alvo}!* Vai dar tudo certo!"
+    ],
+    [
+      "obrigado",
+      "Agradecer com estilo",
+      "♡ *${user}* agradece de coração a *${alvo}*!"
+    ]
+  ],
+  "miraculous_extra": [
+    [
+      "miraepisodio",
+      "Sortear episódio clássico",
+      "RANDOM_EP_MIRA"
+    ],
+    [
+      "mirapersonagem",
+      "Sortear personagem secundário",
+      "RANDOM_CHAR_MIRA"
+    ],
+    [
+      "miraluka1",
+      "Fala clássica do Luka #1",
+      "♪ _'Às vezes a música consegue dizer o que o coração tem medo de falar.'_"
+    ],
+    [
+      "miraluka2",
+      "Fala clássica do Luka #2",
+      "♪ _'Não precisa ter pressa. Eu sempre vou ouvir a sua melodia.'_"
+    ],
+    [
+      "miraluka3",
+      "Fala clássica do Luka #3",
+      "♪ _'Segunda Chance não é só voltar no tempo — é aprender com cada nota.'_"
+    ],
+    [
+      "mirasass",
+      "Sabedoria do Sass",
+      "🐍 _'Sssss... use o tempo com sabedoria, guardião da intuição.'_"
+    ],
+    [
+      "mirakitty",
+      "Ensaio da Kitty Section",
+      "🎸 Luka na guitarra, Juleka no baixo, Ivan na bateria e Rose nos vocais — o barco Liberty vibra!"
+    ],
+    [
+      "miraparisnoite",
+      "Noite em Paris",
+      "❄ As luzes da Torre Eiffel brilham douradas enquanto os heróis vigiam os telhados."
+    ],
+    [
+      "miraponte",
+      "Encontro na Ponte das Artes",
+      "◈ Cadeados brilhantes, sorvete do André e pôr do sol no Rio Sena."
+    ],
+    [
+      "miralouvre",
+      "Mistério no Louvre",
+      "✦ Dizem que há pistas de antigos portadores escondidas nas galerias egípcias!"
+    ],
+    [
+      "mirabakery",
+      "Fornada da Padaria",
+      "◈ Croissants quentinhos e macarons frescos recém-saídos do forno de Tom & Sabine!"
+    ],
+    [
+      "miraescola",
+      "Recreio no Colégio FD",
+      "♪ A turma toda reunida no pátio planejando o próximo projeto!"
+    ],
+    [
+      "miraakumacheck",
+      "Nível de Emoção Negativa",
+      "RANDOM_EMOCAO_MIRA"
+    ],
+    [
+      "mirajoia",
+      "Sortear joia Miraculous",
+      "RANDOM_JOIA_MIRA"
+    ],
+    [
+      "miraarma",
+      "Sortear arma Miraculous",
+      "RANDOM_ARMA_MIRA"
+    ],
+    [
+      "miracenario",
+      "Sortear cenário de batalha",
+      "RANDOM_CENARIO_MIRA"
+    ],
+    [
+      "miraunificar2",
+      "Sortear fusão inédita",
+      "RANDOM_FUSAO_MIRA"
+    ],
+    [
+      "mirapocao",
+      "Sortear poção dos Kwamis",
+      "RANDOM_POCAO_MIRA"
+    ],
+    [
+      "mirafraseadrien",
+      "Frase do Adrien",
+      "◈ _'Ter amigos verdadeiros vale mais do que qualquer coisa naquela mansão.'_"
+    ],
+    [
+      "mirafrasemarinette",
+      "Frase da Marinette",
+      "✦ _'Sempre existe um jeito — é só olhar o problema de cabeça para baixo!'_"
+    ],
+    [
+      "mirafrasealya",
+      "Frase da Alya",
+      "◈ _'Isso vai render a maior matéria exclusiva da história do Ladyblog!'_"
+    ],
+    [
+      "mirafrasenino",
+      "Frase do Nino",
+      "♪ _'Calma cara, bota uma batida boa que a gente resolve isso junto!'_"
+    ],
+    [
+      "mirafrasejuleka",
+      "Frase da Juleka",
+      "◈ _'Pode contar comigo... eu não vou mais ficar invisível.'_"
+    ],
+    [
+      "mirafraserose",
+      "Frase da Rose",
+      "✧ _'Todo mundo merece um pouco de brilho e carinho hoje!'_"
+    ],
+    [
+      "mirafrasefu",
+      "Conselho do Mestre Fu",
+      "✦ _'Um verdadeiro herói não é escolhido pela força, mas pela bondade do coração.'_"
+    ],
+    [
+      "mirateste1",
+      "Teste: Você seria Guardião?",
+      "RANDOM_GUARDIAO"
+    ],
+    [
+      "mirateste2",
+      "Qual poção você dominaria?",
+      "RANDOM_POCAO_MIRA"
+    ],
+    [
+      "mirateste3",
+      "Seu objeto akumatizado seria",
+      "RANDOM_OBJ_AKUMA"
+    ],
+    [
+      "mirateste4",
+      "Seu nome de vilão akumatizado",
+      "RANDOM_NOME_VILAO"
+    ],
+    [
+      "mirateste5",
+      "Seu nome de herói em Paris",
+      "RANDOM_NOME_HEROI"
+    ],
+    [
+      "mirateste6",
+      "Sua frase de transformação",
+      "RANDOM_FRASE_TRANS"
+    ],
+    [
+      "mirateste7",
+      "Nota pro seu traje heroico",
+      "RANDOM_TRAJE"
+    ],
+    [
+      "mirateste8",
+      "Parceiro de patrulha hoje",
+      "RANDOM_CHAR_MIRA"
+    ],
+    [
+      "mirateste9",
+      "Nota da sua melodia (Luka)",
+      "RANDOM_MELODIA"
+    ],
+    [
+      "mirateste10",
+      "Alerta de Sentimonstro",
+      "◈ Uma pena azul flutuou sobre a praça — fiquem atentos ao objeto ligado ao Amok!"
+    ],
+    [
+      "mirateste11",
+      "Saudação dos Heróis",
+      "✦ *Zerou!* Paris protegida mais uma noite sob a neve!"
+    ]
+  ],
+  "desafios_express": [
+    [
+      "desafiotexto1",
+      "Escrever sem a letra E",
+      "◈ Desafio: mande uma frase de pelo menos 5 palavras SEM usar a letra *'E'*!"
+    ],
+    [
+      "desafiotexto2",
+      "Escrever só com 1 vogal",
+      "◈ Desafio: escreva uma frase onde todas as palavras tenham a letra *'A'*!"
+    ],
+    [
+      "desafiotexto3",
+      "Frase em ordem alfabética",
+      "◈ Tente criar uma frase de 4 palavras seguindo A → B → C → D!"
+    ],
+    [
+      "desafiotexto4",
+      "Resumo de filme em 3 palavras",
+      "◈ Resuma seu filme favorito em exatamente *3 palavras* e veja se alguém descobre!"
+    ],
+    [
+      "desafiotexto5",
+      "Emoji do humor",
+      "◈ Descreva seu dia usando apenas *3 emojis*!"
+    ],
+    [
+      "desafiotexto6",
+      "Rima relâmpago",
+      "◈ Mande uma rima rápida usando a palavra *'INVERNO'*!"
+    ],
+    [
+      "desafiotexto7",
+      "Palavra mais longa",
+      "◈ Escreva a maior palavra em português que você conhece sem pesquisar!"
+    ],
+    [
+      "desafiotexto8",
+      "5 coisas em 10 segundos",
+      "◈ Cite 5 coisas azuis que existem no mundo agora!"
+    ],
+    [
+      "desafiotexto9",
+      "5 comidas com P",
+      "◈ Cite 5 comidas que começam com a letra *P*!"
+    ],
+    [
+      "desafiotexto10",
+      "5 animais com C",
+      "◈ Cite 5 animais que começam com a letra *C*!"
+    ],
+    [
+      "desafiotexto11",
+      "5 países com B ou M",
+      "◈ Cite 5 países que começam com *B* ou *M*!"
+    ],
+    [
+      "desafiotexto12",
+      "5 nomes com L",
+      "◈ Cite 5 nomes de pessoas ou personagens com a letra *L*!"
+    ],
+    [
+      "desafiotexto13",
+      "História com 1 frase",
+      "◈ Comece uma história épica usando apenas 1 frase impactante!"
+    ],
+    [
+      "desafiotexto14",
+      "Inventar palavra nova",
+      "◈ Invente uma palavra maluca e escreva o significado dela no dicionário!"
+    ],
+    [
+      "desafiotexto15",
+      "Debate leve #1",
+      "◈ *DEBATE:* Cachorro quente vai com purê de batata ou sem purê?"
+    ],
+    [
+      "desafiotexto16",
+      "Debate leve #2",
+      "◈ *DEBATE:* Biscoito ou Bolacha? Justifique sua resposta!"
+    ],
+    [
+      "desafiotexto17",
+      "Debate leve #3",
+      "◈ *DEBATE:* Dormir cedo e acordar disposto OU virar a madrugada em paz?"
+    ],
+    [
+      "desafiotexto18",
+      "Debate leve #4",
+      "◈ *DEBATE:* Poder voar OU poder ficar invisível?"
+    ],
+    [
+      "desafiotexto19",
+      "Debate leve #5",
+      "◈ *DEBATE:* Frio com chocolate quente OU verão na praia?"
+    ],
+    [
+      "desafiotexto20",
+      "Debate leve #6",
+      "◈ *DEBATE:* Feijão por cima do arroz OU por baixo do arroz?"
+    ],
+    [
+      "desafiotexto21",
+      "Debate leve #7",
+      "◈ *DEBATE:* Gatos independentes OU cachorros empolgados?"
+    ],
+    [
+      "desafiotexto22",
+      "Debate leve #8",
+      "◈ *DEBATE:* Jogar no PC OU jogar no celular/console?"
+    ],
+    [
+      "desafiotexto23",
+      "Debate leve #9",
+      "◈ *DEBATE:* Filme legendado OU filme dublado?"
+    ],
+    [
+      "desafiotexto24",
+      "Debate leve #10",
+      "◈ *DEBATE:* Pizza doce é obra de arte ou crime culinário?"
+    ],
+    [
+      "desafiotexto25",
+      "Top 3 Músicas",
+      "♪ Liste suas *3 músicas favoritas* do momento no chat!"
+    ],
+    [
+      "desafiotexto26",
+      "Top 3 Jogos",
+      "✦ Liste os *3 jogos* que você mais jogou na vida!"
+    ],
+    [
+      "desafiotexto27",
+      "Top 3 Desenhos",
+      "◈ Liste os *3 desenhos/animes* que marcaram você!"
+    ],
+    [
+      "desafiotexto28",
+      "Top 3 Comidas",
+      "◈ Se só pudesse comer *3 comidas* pro resto da vida, quais seriam?"
+    ],
+    [
+      "desafiotexto29",
+      "Se fosse rico",
+      "♛ Se amanhecesse com 10 milhões de Golds reais, qual seria a primeira compra?"
+    ],
+    [
+      "desafiotexto30",
+      "Viagem dos sonhos",
+      "✈ Se ganhasse uma passagem pra qualquer lugar amanhã, pra onde iria?"
+    ],
+    [
+      "desafiotexto31",
+      "Talento aleatório",
+      "✦ Conte um talento inútil ou engraçado que você tem!"
+    ],
+    [
+      "desafiotexto32",
+      "Superpoder inútil",
+      "◈ Crie um superpoder engraçado tipo 'saber sempre onde está o controle da TV'!"
+    ],
+    [
+      "desafiotexto33",
+      "Nota pro dia",
+      "◈ De 0 a 10, qual nota você dá para o seu dia hoje?"
+    ],
+    [
+      "desafiotexto34",
+      "Trilha da vida",
+      "♪ Se sua entrada numa sala tocasse uma música tema, qual música seria?"
+    ],
+    [
+      "desafiotexto35",
+      "Objeto indispensável",
+      "◈ Além do celular, qual objeto você não fica 1 dia sem usar?"
+    ],
+    [
+      "desafiotexto36",
+      "Aplauso surpresa",
+      "★ Marque alguém do grupo que merece um elogio aleatório agora!"
+    ]
+  ],
+  "fitness_bemestar": [
+    [
+      "treinoalongar",
+      "Rotina rápida de alongamento",
+      "✦ Alongue pescoço (15s cada lado), ombros, punhos e toque os pés devagar por 20s!"
+    ],
+    [
+      "treinoflexao",
+      "Desafio de Flexões",
+      "★ Tente fazer uma série limpa mantendo o abdômen firme e costas retas!"
+    ],
+    [
+      "treinoabdominal",
+      "Desafio de Prancha",
+      "◈ Segure a prancha reta por 30 a 45 segundos respirando fundo sem prender o ar!"
+    ],
+    [
+      "treinoagachamento",
+      "Série de Agachamentos",
+      "✦ 15 agachamentos controlados mantendo os joelhos alinhados e postura reta!"
+    ],
+    [
+      "treinopolichinelo",
+      "Aquecimento Polichinelo",
+      "⚡ 30 segundos de polichinelo para aquecer as articulações e subir a energia!"
+    ],
+    [
+      "treinoparede",
+      "Dica de Parada de Mão na Parede",
+      "✦ Aqueça bem os punhos antes, empurre o chão com os ombros firmes e mantenha o core travado!"
+    ],
+    [
+      "treinoequilibrio",
+      "Treino de Equilíbrio",
+      "◈ Fique 30 segundos em um pé só — depois tente de olhos fechados com segurança!"
+    ],
+    [
+      "treinopunhos",
+      "Aquecimento de Punhos",
+      "◈ Gire os punhos 10x para cada lado e alongue dedos suavemente antes de exercícios no chão."
+    ],
+    [
+      "treinocorrida",
+      "Dica de Respiração na Corrida",
+      "✦ Inspire em 2 passos e solte o ar em 2 passos — mantém o ritmo leve sem cansar rápido!"
+    ],
+    [
+      "treinohidratacao",
+      "Meta de Água",
+      "❄ Beba água aos poucos ao longo do dia todo — não espere sentir sede forte!"
+    ],
+    [
+      "treinodescanso",
+      "Importância do Descanso",
+      "◈ Os músculos crescem e ficam mais fortes justamente durante o descanso e o sono!"
+    ],
+    [
+      "treinomobilidade",
+      "Mobilidade de Ombros",
+      "✦ Gire os braços em círculos amplos 10x pra frente e 10x pra trás."
+    ],
+    [
+      "treinopostura",
+      "Dica de Postura",
+      "◈ Ombros relaxados pra trás e tela na altura dos olhos evitam dor no pescoço!"
+    ],
+    [
+      "treinocaminhada",
+      "Caminhada Energizante",
+      "✧ 15 minutos de caminhada já melhoram o humor e a circulação!"
+    ],
+    [
+      "treinocalma",
+      "Relaxamento Muscular",
+      "◈ Solte os ombros, destrave a mandíbula e dê um suspiro fundo agora."
+    ],
+    [
+      "treinoenergia",
+      "Boost de Energia Natural",
+      "✦ Água gelada + luz natural + 2 minutos em pé renovam o foco instantaneamente!"
+    ],
+    [
+      "treinoperna",
+      "Série de Pernas em Casa",
+      "◈ 3 séries de: 12 agachamentos + 10 avanços cada perna + 20 elevações de panturrilha!"
+    ],
+    [
+      "treinobraco",
+      "Série de Braços em Casa",
+      "◈ 3 séries de flexões (joelhos ou padrão) + mergulho apoiado em cadeira firme!"
+    ],
+    [
+      "treinocore",
+      "Série de Abdômen (Core)",
+      "◈ 3 séries de: 20s prancha + 15 abdominais curtos + 10 elevações de pernas lentas!"
+    ],
+    [
+      "treinoacrobacia",
+      "Dica de Acrobacia Iniciante",
+      "★ Sempre treine em local espaçoso/seguro, aqueça punhos e ombros e evolua um passo de cada vez!"
+    ],
+    [
+      "treinoacademia",
+      "Dica pra Começar Academia",
+      "✦ Comece focando 100% na execução correta com carga leve — técnica perfeita evita lesão e traz resultado muito mais rápido!"
+    ],
+    [
+      "treinoaquecer",
+      "Checklist de Aquecimento",
+      "◈ 1. Pescoço e ombros · 2. Punhos · 3. Quadril · 4. Joelhos e tornozelos · 5. 1 min cardio leve."
+    ],
+    [
+      "treinometa",
+      "Definir Meta Semanal",
+      "★ Meta sugerida: 3 a 4 treinos leves na semana + beber bastante água + dormir bem!"
+    ],
+    [
+      "treinofrases",
+      "Frase de Treino",
+      "✦ _'Constância ganha de intensidade — aparecer todo dia é o verdadeiro segredo.'_"
+    ],
+    [
+      "treinosorteio",
+      "Sortear exercício relâmpago",
+      "RANDOM_EXERCICIO"
+    ],
+    [
+      "treinolanche",
+      "Ideia de pré-treino leve",
+      "◈ Banana com aveia ou pão com queijo/ovo 40 min antes dá energia constante!"
+    ],
+    [
+      "treinopostreino",
+      "Ideia de pós-treino",
+      "◈ Refeição equilibrada com proteína + carboidrato + bastante água para recuperar!"
+    ],
+    [
+      "treinorespiracao",
+      "Respiração Box (4-4-4-4)",
+      "✧ Inspire 4s · Segure 4s · Expire 4s · Segure vazio 4s. Excelente antes de provas ou jogos!"
+    ],
+    [
+      "treinoolhos",
+      "Regra 20-20-20 (Telas)",
+      "◈ A cada 20 minutos olhando pro celular/PC, olhe algo a 6 metros de distância por 20 segundos!"
+    ],
+    [
+      "treinosono2",
+      "Rotina de Sono Bom",
+      "❄ Evitar tela colada no rosto 30 min antes de dormir ajuda a pegar no sono muito mais rápido."
+    ],
+    [
+      "treinomusica",
+      "Vibe de Treino",
+      "♪ Coloque sua playlist animada no fone e bora completar a série!"
+    ],
+    [
+      "treinodesafio7",
+      "Desafio 7 Dias",
+      "★ 7 dias seguidos bebendo água ao acordar e fazendo 5 minutos de alongamento!"
+    ],
+    [
+      "treinopausa",
+      "Lembrete de Pausa",
+      "◈ Levante da cadeira agora e dê uma volta pelo quarto!"
+    ],
+    [
+      "treinocorda",
+      "Dica de Pular Corda",
+      "⚡ Saltos baixinhos na ponta dos pés, cotovelos perto do corpo — queima energia rapidinho!"
+    ],
+    [
+      "treinoflex",
+      "Dica de Flexibilidade",
+      "✧ Nunca force até doer — segure no limite confortável respirando fundo!"
+    ],
+    [
+      "treinochecko",
+      "Check-in de Treino",
+      "★ *${user}* registrou treino concluído hoje! Disciplina nota 10!"
+    ]
+  ],
+  "misterios_urbanos": [
+    [
+      "misterio1",
+      "Mistério do Triângulo das Bermudas",
+      "◈ Região do Atlântico famosa por histórias de navios e aviões desaparecidos — a ciência atribui a correntes fortes e tempestades súbitas."
+    ],
+    [
+      "misterio2",
+      "Mistério de Stonehenge",
+      "◈ Círculo pré-histórico de pedras gigantes na Inglaterra perfeitamente alinhado com o nascer do sol no solstício!"
+    ],
+    [
+      "misterio3",
+      "Mistério das Linhas de Nazca",
+      "◈ Desenhos gigantes de animais no deserto do Peru que só podem ser vistos por inteiro do alto do céu!"
+    ],
+    [
+      "misterio4",
+      "Mistério da Ilha de Páscoa",
+      "◈ Quase 900 estátuas Moai esculpidas em pedra vulcânica olhando para o interior da ilha."
+    ],
+    [
+      "misterio5",
+      "Mistério da Atlântida",
+      "◈ A lendária cidade submersa descrita pelo filósofo Platão há mais de 2.300 anos!"
+    ],
+    [
+      "misterio6",
+      "Mistério do Sinal Wow!",
+      "◈ Em 1977, um radiotelescópio captou um sinal fortíssimo de 72 segundos vindo do espaço profundo que nunca se repetiu."
+    ],
+    [
+      "misterio7",
+      "Mistério do Manuscrito Voynich",
+      "◈ Um livro medieval inteiro escrito em um alfabeto desconhecido com desenhos de plantas que não existem na Terra!"
+    ],
+    [
+      "misterio8",
+      "Mistério do Lago Ness",
+      "◈ A famosa lenda escocesa de uma criatura gigante nadando nas águas escuras do lago."
+    ],
+    [
+      "misterio9",
+      "Mistério da Biblioteca de Alexandria",
+      "◈ A maior biblioteca da Antiguidade guardava centenas de milhares de pergaminhos perdidos na história."
+    ],
+    [
+      "misterio10",
+      "Mistério das Pirâmides Submersas",
+      "◈ Formações rochosas retas em Yonaguni (Japão) dividem opiniões entre monumento antigo e formação natural!"
+    ],
+    [
+      "misterio11",
+      "Mistério da Máquina de Anticítera",
+      "◈ Um computador analógico de engrenagens de bronze feito na Grécia Antiga há mais de 2.000 anos para prever eclipses!"
+    ],
+    [
+      "misterio12",
+      "Mistério dos Rios Subterrâneos",
+      "◈ Existem rios gigantescos correndo completamente escondidos debaixo da floresta amazônica e de cavernas no México."
+    ],
+    [
+      "misterio13",
+      "Mistério das Luzes de Hessdalen",
+      "◈ Esferas luminosas flutuantes observadas há décadas em um vale na Noruega — ainda estudadas por físicos!"
+    ],
+    [
+      "misterio14",
+      "Mistério da Cidade Perdida de El Dorado",
+      "◈ A lenda sul-americana de um reino dourado que inspirou expedições durante séculos."
+    ],
+    [
+      "misterio15",
+      "Mistério do Som Bloop",
+      "◈ Em 1997, microfones oceânicos gravaram um estrondo submarino colossal — depois descoberto como um iceberg gigante se partindo!"
+    ],
+    [
+      "misterio16",
+      "Mistério das Esferas da Costa Rica",
+      "◈ Centenas de bolas de pedra quase perfeitamente esféricas esculpidas há mais de mil anos."
+    ],
+    [
+      "misterio17",
+      "Mistério do Navio Mary Celeste",
+      "◈ Encontrado intacto à deriva no Atlântico em 1872 com a mesa posta e sem ninguém a bordo."
+    ],
+    [
+      "misterio18",
+      "Mistério da Matéria Escura",
+      "◈ Cerca de 85% da matéria do universo é invisível e ainda não sabemos exatamente do que é feita!"
+    ],
+    [
+      "misterio19",
+      "Mistério dos Buracos Brancos",
+      "◈ Na teoria da relatividade, seriam o oposto de buracos negros — nada entra, tudo só pode sair!"
+    ],
+    [
+      "misterio20",
+      "Mistério dos Sonhos Lúcidos",
+      "◈ O fenômeno real em que a pessoa percebe que está sonhando dentro do próprio sonho!"
+    ],
+    [
+      "misterio21",
+      "Mistério do Déjà Vu",
+      "◈ Aquela sensação bizarra de já ter vivido exatamente o mesmo segundo antes!"
+    ],
+    [
+      "misterio22",
+      "Mistério da Aurora Austral",
+      "◈ Igual à Aurora Boreal no norte, mas brilhando em cortinas coloridas no céu gelado da Antártida!"
+    ],
+    [
+      "misterio23",
+      "Mistério das Florestas Petrificadas",
+      "◈ Árvores de milhões de anos que se transformaram completamente em pedra colorida e quartzo!"
+    ],
+    [
+      "misterio24",
+      "Mistério do Lago Rosa (Hillier)",
+      "◈ Um lago na Austrália com água naturalmente cor-de-rosa chiclete por causa de micro-organismos inofensivos!"
+    ],
+    [
+      "misterio25",
+      "Mistério das Cavernas Brilhantes",
+      "◈ Em Waitomo (Nova Zelândia), milhares de insetos bioluminescentes fazem o teto da caverna parecer um céu estrelado!"
+    ],
+    [
+      "misterio26",
+      "Mistério do Deserto que Floresce",
+      "◈ No Atacama (Chile), quando cai uma chuva rara, o deserto seco vira um tapete gigante de flores roxas e amarelas!"
+    ],
+    [
+      "misterio27",
+      "Mistério das Pedras Deslizantes",
+      "◈ No Vale da Morte, pedras pesadas deixam trilhas sozinhas empurradas por finas placas de gelo e vento!"
+    ],
+    [
+      "misterio28",
+      "Mistério da Porta de Plutão",
+      "◈ Caverna antiga na Turquia que liberava gás vulcânico natural, considerada mística na Antiguidade."
+    ],
+    [
+      "misterio29",
+      "Mistério das Catacumbas de Paris",
+      "◈ Uma rede imensa de túneis subterrâneos antigos cortando o subsolo da capital francesa!"
+    ],
+    [
+      "misterio30",
+      "Mistério do Relógio de Praga",
+      "◈ Instalado em 1410, é o relógio astronômico mais antigo do mundo ainda em funcionamento!"
+    ],
+    [
+      "misterio31",
+      "Mistério das Ilhas Fantasmas",
+      "◈ Ilhas que apareceram em mapas antigos por séculos e depois descobriu-se que nunca existiram."
+    ],
+    [
+      "misterio32",
+      "Mistério do Triângulo do Dragão",
+      "◈ Área do Pacífico perto do Japão cercada por lendas marítimas parecidas com as das Bermudas."
+    ],
+    [
+      "misterio33",
+      "Mistério do Eco Infinito",
+      "◈ Alguns salões com cúpulas perfeitas permitem ouvir alguém sussurrando do outro lado da sala!"
+    ],
+    [
+      "misterio34",
+      "Mistério da Areia Cantante",
+      "◈ Em certas dunas do deserto, o vento faz a areia vibrar produzindo um som grave parecido com um instrumento musical!"
+    ],
+    [
+      "misterio35",
+      "Mistério da Chuva de Aranhas/Peixes",
+      "◈ Trombas d'água podem sugar pequenos animais de lagos e soltá-los quilômetros adiante!"
+    ],
+    [
+      "misterio36",
+      "Sortear um mistério aleatório",
+      "RANDOM_MISTERIO"
+    ]
+  ],
+  "diversao_bonus": [
+    [
+      "roletapoder",
+      "Sortear superpoder aleatório",
+      "RANDOM_PODER_V8"
+    ],
+    [
+      "roletapet",
+      "Sortear bichinho fofo",
+      "RANDOM_PET_V8"
+    ],
+    [
+      "roletacomida",
+      "Sortear comida agora",
+      "RANDOM_LANCHE"
+    ],
+    [
+      "roletacor",
+      "Sortear cor estética",
+      "RANDOM_COR_V8"
+    ],
+    [
+      "roletacidade",
+      "Sortear cidade do mundo",
+      "RANDOM_CIDADE_V8"
+    ],
+    [
+      "roletameta",
+      "Sortear missão do dia",
+      "RANDOM_MISSAO_V8"
+    ],
+    [
+      "sortearnota",
+      "Dar nota de 0 a 100",
+      "RANDOM_NOTA100"
+    ],
+    [
+      "medirvibe",
+      "Medir sua vibe agora",
+      "RANDOM_VIBE"
+    ],
+    [
+      "medirfoco",
+      "Medir seu nível de foco",
+      "RANDOM_FOCO"
+    ],
+    [
+      "medirsono",
+      "Medir nível de bateria",
+      "RANDOM_BATERIA"
+    ],
+    [
+      "medirhype",
+      "Medir hype do grupo",
+      "RANDOM_HYPE"
+    ],
+    [
+      "medirsinceridade",
+      "Detector de mentira (zoeira)",
+      "RANDOM_DETECTOR"
+    ],
+    [
+      "batalhaemoji",
+      "Batalha de Emojis",
+      "RANDOM_BATALHA_EMOJI"
+    ],
+    [
+      "cara",
+      "Jogar moeda apostando CARA",
+      "MOEDA_CARA"
+    ],
+    [
+      "coroamoeda",
+      "Jogar moeda apostando COROA",
+      "MOEDA_COROA"
+    ],
+    [
+      "dadod1000",
+      "Rolar dado gigante 1–1000",
+      "RANDOM_D1000"
+    ],
+    [
+      "sortearhorario",
+      "Sortear hora mágica do dia",
+      "RANDOM_HORA"
+    ],
+    [
+      "sorteardia",
+      "Sortear dia da sorte",
+      "RANDOM_DIA"
+    ],
+    [
+      "sortearmes",
+      "Sortear mês de sorte",
+      "RANDOM_MES"
+    ],
+    [
+      "sortearemoji3",
+      "Combo de 3 emojis aleatórios",
+      "RANDOM_3EMOJI"
+    ],
+    [
+      "codigoamigo",
+      "Gerar código de equipe",
+      "RANDOM_TEAMCODE"
+    ],
+    [
+      "apelidoaleatorio",
+      "Gerar apelido engraçado",
+      "RANDOM_APELIDO"
+    ],
+    [
+      "tituloepico",
+      "Gerar título épico pra você",
+      "RANDOM_TITULO_EPICO"
+    ],
+    [
+      "frasebiscoito",
+      "Abrir biscoito chinês extra",
+      "RANDOM_BISCOITO2"
+    ],
+    [
+      "previsaoboba",
+      "Previsão absurda de hoje",
+      "RANDOM_PREVISAO_BOBA"
+    ],
+    [
+      "elogioextra",
+      "Elogio criativo",
+      "RANDOM_ELOGIO2"
+    ],
+    [
+      "cantadaextra",
+      "Cantada nerd/criativa",
+      "RANDOM_CANTADA2"
+    ],
+    [
+      "piadaextra",
+      "Piada curta extra",
+      "RANDOM_PIADA2"
+    ],
+    [
+      "charadaextra",
+      "Charada relâmpago",
+      "RANDOM_CHARADA2"
+    ],
+    [
+      "dicaaleatoria",
+      "Dica útil aleatória",
+      "RANDOM_DICA_UTIL"
+    ],
+    [
+      "palavraingles",
+      "Palavra do dia em Inglês",
+      "RANDOM_EN_WORD"
+    ],
+    [
+      "palavrafrances",
+      "Palavra do dia em Francês",
+      "RANDOM_FR_WORD"
+    ],
+    [
+      "palavrajapones",
+      "Palavra do dia em Japonês",
+      "RANDOM_JP_WORD"
+    ],
+    [
+      "simboloraro",
+      "Sortear símbolo estético raro",
+      "RANDOM_SIMBOLO"
+    ],
+    [
+      "kaomojialeatorio",
+      "Sortear kaomoji fofo",
+      "RANDOM_KAO"
+    ],
+    [
+      "encerrarrodada",
+      "Fechar rodada com estilo",
+      "✦ *Rodada encerrada com chave de ouro!* (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧"
+    ]
+  ]
+}

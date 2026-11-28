@@ -1,0 +1,4973 @@
+{
+  "forca": [
+    {
+      "palavra": "MIRACULOUS",
+      "dica": "Desenho de super-heróis em Paris"
+    },
+    {
+      "palavra": "GUITARRA",
+      "dica": "Instrumento de cordas muito usado no rock"
+    },
+    {
+      "palavra": "PANETONE",
+      "dica": "Doce tradicional da época de Natal"
+    },
+    {
+      "palavra": "ASTRONAUTA",
+      "dica": "Viaja pelo espaço sideral"
+    },
+    {
+      "palavra": "CHOCOLATE",
+      "dica": "Feito a partir do cacau"
+    },
+    {
+      "palavra": "DINOSSAURO",
+      "dica": "Réptil gigante pré-histórico"
+    },
+    {
+      "palavra": "COMPUTADOR",
+      "dica": "Máquina usada para programar e jogar"
+    },
+    {
+      "palavra": "RELAMPAGO",
+      "dica": "Clarão forte durante tempestades"
+    },
+    {
+      "palavra": "LABIRINTO",
+      "dica": "Lugar cheio de caminhos confusos"
+    },
+    {
+      "palavra": "BIBLIOTECA",
+      "dica": "Local cheio de livros para leitura"
+    },
+    {
+      "palavra": "BORBOLETA",
+      "dica": "Inseto colorido com asas delicadas"
+    },
+    {
+      "palavra": "CROISSANT",
+      "dica": "Pão folhado famoso da França"
+    },
+    {
+      "palavra": "CACHORRO",
+      "dica": "Melhor amigo do ser humano"
+    },
+    {
+      "palavra": "BICICLETA",
+      "dica": "Veículo de duas rodas movido a pedal"
+    },
+    {
+      "palavra": "ESMERALDA",
+      "dica": "Pedra preciosa de cor verde"
+    },
+    {
+      "palavra": "TELESCOPIO",
+      "dica": "Usado para observar estrelas e planetas"
+    },
+    {
+      "palavra": "HELICOPTERO",
+      "dica": "Aeronave com hélice no topo"
+    },
+    {
+      "palavra": "ORQUESTRA",
+      "dica": "Grande conjunto de músicos clássicos"
+    },
+    {
+      "palavra": "DIAMANTE",
+      "dica": "Pedra preciosa mais dura da natureza"
+    },
+    {
+      "palavra": "CACHOEIRA",
+      "dica": "Queda d'água natural em rios"
+    },
+    {
+      "palavra": "PINGUIM",
+      "dica": "Ave que adora o frio e não voa"
+    },
+    {
+      "palavra": "CARNAVAL",
+      "dica": "Festa popular famosa no Brasil"
+    },
+    {
+      "palavra": "ARCOIRIS",
+      "dica": "Fenômeno colorido após a chuva"
+    },
+    {
+      "palavra": "VULCAO",
+      "dica": "Montanha que pode expelir lava"
+    },
+    {
+      "palavra": "PIRAMIDE",
+      "dica": "Monumento antigo construído no Egito"
+    },
+    {
+      "palavra": "SUBMARINO",
+      "dica": "Navega embaixo da água do oceano"
+    },
+    {
+      "palavra": "VIOLINO",
+      "dica": "Instrumento clássico tocado com arco"
+    },
+    {
+      "palavra": "HAMBURGUER",
+      "dica": "Lanche clássico com pão e carne"
+    },
+    {
+      "palavra": "TELEFONE",
+      "dica": "Aparelho usado para comunicação"
+    },
+    {
+      "palavra": "UNIVERSO",
+      "dica": "Tudo o que existe no espaço e tempo"
+    },
+    {
+      "palavra": "MORANGO",
+      "dica": "Fruta vermelha pequena e doce"
+    },
+    {
+      "palavra": "CASTELO",
+      "dica": "Fortaleza medieval de reis e rainhas"
+    },
+    {
+      "palavra": "FANTASMA",
+      "dica": "Assombração clássica de histórias"
+    },
+    {
+      "palavra": "CAPIVARA",
+      "dica": "Maior roedor do mundo e super calma"
+    },
+    {
+      "palavra": "CAMALEAO",
+      "dica": "Réptil famoso por mudar de cor"
+    },
+    {
+      "palavra": "SORVETE",
+      "dica": "Sobremesa gelada de vários sabores"
+    },
+    {
+      "palavra": "FLAMINGO",
+      "dica": "Ave pernalta de cor rosa"
+    },
+    {
+      "palavra": "MOCHILA",
+      "dica": "Usada nas costas para carregar livros"
+    },
+    {
+      "palavra": "CADERNO",
+      "dica": "Onde escrevemos anotações e lições"
+    },
+    {
+      "palavra": "FOGUETE",
+      "dica": "Leva satélites e astronautas ao espaço"
+    },
+    {
+      "palavra": "TARTARUGA",
+      "dica": "Animal lento que carrega o casco"
+    },
+    {
+      "palavra": "ELEFANTE",
+      "dica": "Maior mamífero terrestre"
+    },
+    {
+      "palavra": "CANGURU",
+      "dica": "Animal australiano que salta e tem bolsa"
+    },
+    {
+      "palavra": "GIRAFA",
+      "dica": "Animal conhecido pelo pescoço gigante"
+    },
+    {
+      "palavra": "GOLFINHO",
+      "dica": "Mamífero marinho super inteligente"
+    },
+    {
+      "palavra": "TUBARAO",
+      "dica": "Predador famoso dos oceanos"
+    },
+    {
+      "palavra": "CORUJA",
+      "dica": "Ave noturna símbolo da sabedoria"
+    },
+    {
+      "palavra": "PAPAGAIO",
+      "dica": "Ave colorida capaz de imitar falas"
+    },
+    {
+      "palavra": "ESQUILO",
+      "dica": "Roedor ágil que adora nozes"
+    },
+    {
+      "palavra": "RAPOSA",
+      "dica": "Animal esperto de cauda felpuda"
+    },
+    {
+      "palavra": "DRAGAO",
+      "dica": "Criatura lendária que cospe fogo"
+    },
+    {
+      "palavra": "UNICORNIO",
+      "dica": "Cavalo mítico com um chifre na testa"
+    },
+    {
+      "palavra": "SEREIA",
+      "dica": "Ser mitológico metade humana, metade peixe"
+    },
+    {
+      "palavra": "DETETIVE",
+      "dica": "Profissional que investiga mistérios"
+    },
+    {
+      "palavra": "CIENTISTA",
+      "dica": "Faz pesquisas e descobertas"
+    },
+    {
+      "palavra": "ARQUITETO",
+      "dica": "Projeta casas e prédios"
+    },
+    {
+      "palavra": "BOMBEIRO",
+      "dica": "Combate incêndios e faz resgates"
+    },
+    {
+      "palavra": "JARDINEIRO",
+      "dica": "Cuida de flores e plantas"
+    },
+    {
+      "palavra": "PADEIRO",
+      "dica": "Faz pães e bolos fresquinhos"
+    },
+    {
+      "palavra": "CANTOR",
+      "dica": "Profissional da voz na música"
+    },
+    {
+      "palavra": "PINTOR",
+      "dica": "Cria quadros com tintas e pincéis"
+    },
+    {
+      "palavra": "BATERIA",
+      "dica": "Instrumento musical de percussão"
+    },
+    {
+      "palavra": "TECLADO",
+      "dica": "Usado para digitar ou tocar música"
+    },
+    {
+      "palavra": "MICROFONE",
+      "dica": "Amplifica a voz em shows e gravações"
+    },
+    {
+      "palavra": "CINEMA",
+      "dica": "Lugar onde assistimos filmes na telona"
+    },
+    {
+      "palavra": "TEATRO",
+      "dica": "Palco de peças e atuações ao vivo"
+    },
+    {
+      "palavra": "MUSEU",
+      "dica": "Guarda obras de arte e peças históricas"
+    },
+    {
+      "palavra": "ESTADIO",
+      "dica": "Palco de grandes jogos e shows"
+    },
+    {
+      "palavra": "PLANETA",
+      "dica": "Corpo celeste que orbita uma estrela"
+    },
+    {
+      "palavra": "GALAXIA",
+      "dica": "Sistema gigante de bilhões de estrelas"
+    },
+    {
+      "palavra": "COMETA",
+      "dica": "Astro de gelo e poeira com cauda luminosa"
+    },
+    {
+      "palavra": "METEORO",
+      "dica": "Estrela cadente cruzando a atmosfera"
+    },
+    {
+      "palavra": "ECLIPSE",
+      "dica": "Quando um astro encobre a luz de outro"
+    },
+    {
+      "palavra": "SATURNO",
+      "dica": "Planeta famoso pelos seus anéis"
+    },
+    {
+      "palavra": "JUPITER",
+      "dica": "Maior planeta do Sistema Solar"
+    },
+    {
+      "palavra": "INVERNO",
+      "dica": "Estação mais fria do ano"
+    },
+    {
+      "palavra": "PRIMAVERA",
+      "dica": "Estação famosa pelas flores"
+    },
+    {
+      "palavra": "NEVASCA",
+      "dica": "Tempestade intensa de neve"
+    },
+    {
+      "palavra": "LAREIRA",
+      "dica": "Mantém a casa quentinha no frio"
+    },
+    {
+      "palavra": "CACHECOL",
+      "dica": "Acessório usado no pescoço no inverno"
+    },
+    {
+      "palavra": "GUIRLANDA",
+      "dica": "Enfeite circular usado nas portas no Natal"
+    },
+    {
+      "palavra": "PRESENTE",
+      "dica": "Pacote embrulhado com surpresa dentro"
+    },
+    {
+      "palavra": "RABANADA",
+      "dica": "Doce natalino feito com pão e canela"
+    },
+    {
+      "palavra": "MACARON",
+      "dica": "Docinho colorido tradicional francês"
+    },
+    {
+      "palavra": "LASANHA",
+      "dica": "Prato italiano feito em camadas"
+    },
+    {
+      "palavra": "COXINHA",
+      "dica": "Salgado brasileiro em formato de gota"
+    },
+    {
+      "palavra": "BRIGADEIRO",
+      "dica": "Docinho brasileiro de chocolate"
+    },
+    {
+      "palavra": "ABACAXI",
+      "dica": "Fruta tropical com coroa de folhas"
+    },
+    {
+      "palavra": "MELANCIA",
+      "dica": "Fruta grande verde por fora e vermelha por dentro"
+    },
+    {
+      "palavra": "MARACUJA",
+      "dica": "Fruta azedinha famosa por acalmar"
+    },
+    {
+      "palavra": "CEREJEIRA",
+      "dica": "Árvore japonesa famosa pelas flores rosas"
+    },
+    {
+      "palavra": "GIRASSOL",
+      "dica": "Flor amarela que acompanha o sol"
+    },
+    {
+      "palavra": "ORQUIDEA",
+      "dica": "Flor delicada e muito valorizada"
+    },
+    {
+      "palavra": "BUSSOLA",
+      "dica": "Aponta sempre para o norte magnético"
+    },
+    {
+      "palavra": "RELOGIO",
+      "dica": "Objeto usado para medir as horas"
+    },
+    {
+      "palavra": "ESPELHO",
+      "dica": "Reflete a imagem de quem olha"
+    },
+    {
+      "palavra": "LANTERNA",
+      "dica": "Ilumina caminhos escuros"
+    },
+    {
+      "palavra": "CADARCO",
+      "dica": "Serve para amarrar o tênis"
+    },
+    {
+      "palavra": "TRAVESSEIRO",
+      "dica": "Apoio macio para a cabeça na cama"
+    },
+    {
+      "palavra": "COBERTOR",
+      "dica": "Usado para se aquecer na hora de dormir"
+    },
+    {
+      "palavra": "HORIZONTE",
+      "dica": "Linha onde o céu parece encontrar a terra"
+    },
+    {
+      "palavra": "AVENTURA",
+      "dica": "Experiência emocionante cheia de desafios"
+    },
+    {
+      "palavra": "AMIZADE",
+      "dica": "Vínculo forte de carinho entre pessoas"
+    },
+    {
+      "palavra": "MISTERIO",
+      "dica": "Algo oculto esperando ser desvendado"
+    },
+    {
+      "palavra": "HARMONIA",
+      "dica": "Combinação agradável de notas ou pessoas"
+    }
+  ],
+  "termo": [
+    "TERMO",
+    "LIVRO",
+    "MUNDO",
+    "NOITE",
+    "TARDE",
+    "SONHO",
+    "FELIZ",
+    "AMIGO",
+    "FESTA",
+    "NATAL",
+    "NEVAR",
+    "CHUVA",
+    "VENTO",
+    "NUVEM",
+    "CHAMA",
+    "PEDRA",
+    "PAPEL",
+    "CARTA",
+    "SORTE",
+    "MAGIA",
+    "HEROI",
+    "VILAO",
+    "PODER",
+    "TEMPO",
+    "RITMO",
+    "PIANO",
+    "VIOLA",
+    "CORDA",
+    "PALCO",
+    "CANTO",
+    "VOZES",
+    "LETRA",
+    "POEMA",
+    "FRASE",
+    "TEXTO",
+    "JOGAR",
+    "GANHO",
+    "PONTO",
+    "NIVEL",
+    "PLACA",
+    "TORRE",
+    "PONTE",
+    "PRACA",
+    "PARIS",
+    "LUGAR",
+    "CASAL",
+    "AMADO",
+    "BEIJO",
+    "RISOS",
+    "CALMA",
+    "FORCA",
+    "BRISA",
+    "GEADA",
+    "FRUTA",
+    "DOCES",
+    "BOLOS",
+    "PIZZA",
+    "ARROZ",
+    "CARNE",
+    "PEIXE",
+    "LEITE",
+    "TREVO",
+    "FLORA",
+    "FOLHA",
+    "GALHO",
+    "TIGRE",
+    "PANDA",
+    "COBRA",
+    "AGUIA",
+    "CORVO",
+    "ZEBRA",
+    "URUBU",
+    "CERCA",
+    "CHAVE",
+    "COFRE",
+    "PORTA",
+    "SALAO",
+    "BARCO",
+    "NAVIO",
+    "AVIAO",
+    "CARRO",
+    "TRENS",
+    "MOTOS",
+    "RODAS",
+    "PISTA",
+    "CAMPO",
+    "PRAIA",
+    "MONTE",
+    "SERRA",
+    "LAGOA",
+    "MARES",
+    "ILHAS",
+    "AREIA",
+    "CORAL",
+    "PERLA",
+    "PRATA",
+    "OUROS",
+    "JOIAS",
+    "COROA",
+    "REINO",
+    "NOBRE",
+    "SABIO",
+    "GENIO",
+    "LOUCO",
+    "BRAVO"
+  ],
+  "quemsoueu": [
+    {
+      "dica": "Moro em Paris, adoro moda e me transformo na heroína da joaninha!",
+      "respostas": [
+        "marinette",
+        "ladybug"
+      ]
+    },
+    {
+      "dica": "Sou modelo famoso em Paris, tenho um Kwami viciado em queijo e uso o Cataclismo!",
+      "respostas": [
+        "adrien",
+        "cat noir",
+        "chat noir"
+      ]
+    },
+    {
+      "dica": "Toco guitarra no barco Liberty, ouço a melodia das pessoas e uso a Segunda Chance!",
+      "respostas": [
+        "luka",
+        "viperion",
+        "luka couffaine"
+      ]
+    },
+    {
+      "dica": "Sou um Kwami preto, sarcástico e faria qualquer coisa por um pedaço de queijo Camembert!",
+      "respostas": [
+        "plagg"
+      ]
+    },
+    {
+      "dica": "Sou a Kwami vermelha da Criação, adoro macarons e acompanho a Ladybug!",
+      "respostas": [
+        "tikki"
+      ]
+    },
+    {
+      "dica": "Criei o Ladyblog, sou a melhor amiga da Marinette e uso o Miraculous da Raposa!",
+      "respostas": [
+        "alya",
+        "rena rouge"
+      ]
+    },
+    {
+      "dica": "Sou DJ, melhor amigo do Adrien e empunho o escudo do Miraculous da Tartaruga!",
+      "respostas": [
+        "nino",
+        "carapace"
+      ]
+    },
+    {
+      "dica": "Sou um adolescente de Nova York picado por uma aranha radioativa que lança teias!",
+      "respostas": [
+        "homem aranha",
+        "peter parker",
+        "spider man"
+      ]
+    },
+    {
+      "dica": "Sou um gênio bilionário que construiu uma armadura tecnológica vermelha e dourada!",
+      "respostas": [
+        "homem de ferro",
+        "tony stark",
+        "iron man"
+      ]
+    },
+    {
+      "dica": "Sou o Deus do Trovão de Asgard e carrego o martelo Mjolnir!",
+      "respostas": [
+        "thor"
+      ]
+    },
+    {
+      "dica": "Carrego um escudo redondo de Vibranium e fui congelado na Segunda Guerra!",
+      "respostas": [
+        "capitao america",
+        "steve rogers"
+      ]
+    },
+    {
+      "dica": "Fico enorme, verde e quase indestrutível quando fico com muita raiva!",
+      "respostas": [
+        "hulk",
+        "bruce banner"
+      ]
+    },
+    {
+      "dica": "Sou o Mago Supremo que protege o Multiverso usando um manto vermelho voador!",
+      "respostas": [
+        "doutor estranho",
+        "stephen strange"
+      ]
+    },
+    {
+      "dica": "Sou um milionário de Gotham City vestido de morcego que combate o crime à noite!",
+      "respostas": [
+        "batman",
+        "bruce wayne"
+      ]
+    },
+    {
+      "dica": "Vim do planeta Krypton, voo, tenho visão de calor e só tenho fraqueza contra Kryptonita!",
+      "respostas": [
+        "superman",
+        "super homem",
+        "clark kent"
+      ]
+    },
+    {
+      "dica": "Sou o homem mais rápido vivo da DC, corro na velocidade da luz com traje vermelho!",
+      "respostas": [
+        "flash",
+        "barry allen"
+      ]
+    },
+    {
+      "dica": "Sou uma princesa amazona guerreira que usa o Laço da Verdade!",
+      "respostas": [
+        "mulher maravilha",
+        "diana"
+      ]
+    },
+    {
+      "dica": "Sou um garoto ninja de cabelo loiro que sonha em se tornar Hokage da Vila da Folha!",
+      "respostas": [
+        "naruto",
+        "naruto uzumaki"
+      ]
+    },
+    {
+      "dica": "Sou um pirata de chapéu de palha cujo corpo estica como borracha!",
+      "respostas": [
+        "luffy",
+        "monkey d luffy"
+      ]
+    },
+    {
+      "dica": "Sou um guerreiro Saiyajin que adora lutar, comer muito e solta o Kamehameha!",
+      "respostas": [
+        "goku",
+        "son goku"
+      ]
+    },
+    {
+      "dica": "Sou o Príncipe dos Saiyajins, super orgulhoso e rival eterno do Goku!",
+      "respostas": [
+        "vegeta"
+      ]
+    },
+    {
+      "dica": "Sou um espadachim de cabelo verde que luta usando três espadas ao mesmo tempo!",
+      "respostas": [
+        "zoro",
+        "roronoa zoro"
+      ]
+    },
+    {
+      "dica": "Sou um ratinho amarelo elétrico que só fala o próprio nome e solta Choque do Trovão!",
+      "respostas": [
+        "pikachu"
+      ]
+    },
+    {
+      "dica": "Sou um encanador italiano de boné vermelho que salva a Princesa Peach!",
+      "respostas": [
+        "mario",
+        "super mario"
+      ]
+    },
+    {
+      "dica": "Sou um ouriço azul super veloz que adora coletar anéis dourados!",
+      "respostas": [
+        "sonic"
+      ]
+    },
+    {
+      "dica": "Sou o personagem quadrado clássico de camisa azul que minera diamantes no Minecraft!",
+      "respostas": [
+        "steve"
+      ]
+    },
+    {
+      "dica": "Sou uma criatura verde silenciosa do Minecraft que explode quando chega perto!",
+      "respostas": [
+        "creeper"
+      ]
+    },
+    {
+      "dica": "Sou uma garota forte do Bairro do Limoeiro que carrega um coelhinho azul chamado Sansão!",
+      "respostas": [
+        "monica"
+      ]
+    },
+    {
+      "dica": "Troco o 'R' pelo 'L' quando falo e sempre bolo planos infalíveis!",
+      "respostas": [
+        "cebolinha"
+      ]
+    },
+    {
+      "dica": "Tenho pavor de água e banho, mas sou o melhor amigo do Cebolinha!",
+      "respostas": [
+        "cascao"
+      ]
+    },
+    {
+      "dica": "Sou a melhor amiga da Mônica e consigo comer uma melancia inteira sozinha!",
+      "respostas": [
+        "magali"
+      ]
+    },
+    {
+      "dica": "Sou uma esponja amarela quadrada que mora num abacaxi no fundo do mar!",
+      "respostas": [
+        "bob esponja"
+      ]
+    },
+    {
+      "dica": "Sou uma estrela-do-mar rosa meio atrapalhada que mora debaixo de uma pedra!",
+      "respostas": [
+        "patrick",
+        "patrick estrela"
+      ]
+    },
+    {
+      "dica": "Sou um gato azul de desenho que sempre tenta capturar um ratinho esperto!",
+      "respostas": [
+        "tom"
+      ]
+    },
+    {
+      "dica": "Sou um ratinho marrom muito esperto que sempre escapa das armadilhas do Tom!",
+      "respostas": [
+        "jerry"
+      ]
+    },
+    {
+      "dica": "Sou um cachorro medroso que ama biscoitos e resolve mistérios com uma turma numa van!",
+      "respostas": [
+        "scooby doo",
+        "scooby"
+      ]
+    },
+    {
+      "dica": "Sou um gato azul de 12 anos que vive aventuras malucas em Elmore com meu irmão peixe Darwin!",
+      "respostas": [
+        "gumball"
+      ]
+    },
+    {
+      "dica": "Sou um menino de 10 anos que encontrou um relógio alienígena chamado Omnitrix!",
+      "respostas": [
+        "ben 10",
+        "ben tennyson"
+      ]
+    },
+    {
+      "dica": "Sou uma princesa com poderes de gelo que cantou 'Livre Estou' construindo um castelo!",
+      "respostas": [
+        "elsa"
+      ]
+    },
+    {
+      "dica": "Sou um boneco de neve falante de Frozen que sonha com o verão!",
+      "respostas": [
+        "olaf"
+      ]
+    },
+    {
+      "dica": "Sou um leão jovem que fugiu de casa e voltou para recuperar o trono da Pedra do Rei!",
+      "respostas": [
+        "simba"
+      ]
+    },
+    {
+      "dica": "Sou um ogro verde que só queria paz no seu pântano e tem um Burro falante como amigo!",
+      "respostas": [
+        "shrek"
+      ]
+    },
+    {
+      "dica": "Sou um cowboy de brinquedo que lidera o quarto do Andy em Toy Story!",
+      "respostas": [
+        "woody"
+      ]
+    },
+    {
+      "dica": "Sou um patrulheiro espacial de brinquedo que grita 'Ao infinito e além!'",
+      "respostas": [
+        "buzz",
+        "buzz lightyear"
+      ]
+    },
+    {
+      "dica": "Sou um carro de corrida vermelho número 95 que grita 'Katchau!'",
+      "respostas": [
+        "relampago mcqueen",
+        "mcqueen"
+      ]
+    },
+    {
+      "dica": "Sou um garoto bruxo com uma cicatriz de raio na testa que estudou em Hogwarts!",
+      "respostas": [
+        "harry potter",
+        "harry"
+      ]
+    },
+    {
+      "dica": "Sou a bruxa mais inteligente da turma do Harry Potter e sei todos os feitiços!",
+      "respostas": [
+        "hermione",
+        "hermione granger"
+      ]
+    },
+    {
+      "dica": "Sou um espadachim jovem que luta contra demônios para curar sua irmã Nezuko!",
+      "respostas": [
+        "tanjiro",
+        "tanjiro kamado"
+      ]
+    },
+    {
+      "dica": "Sou um feiticeiro de olhos azuis vendados considerado o mais forte de Jujutsu Kaisen!",
+      "respostas": [
+        "gojo",
+        "satoru gojo"
+      ]
+    },
+    {
+      "dica": "Sou uma garotinha telepata de cabelo rosa que adora amendoim em Spy x Family!",
+      "respostas": [
+        "anya",
+        "anya forger"
+      ]
+    },
+    {
+      "dica": "Sou o detetive mais famoso de Londres, moro na Baker Street e uso lupa e cachimbo!",
+      "respostas": [
+        "sherlock holmes",
+        "sherlock"
+      ]
+    },
+    {
+      "dica": "Sou o cientista de cabelo bagunçado que formulou a Teoria da Relatividade ($E=mc^2$)!",
+      "respostas": [
+        "einstein",
+        "albert einstein"
+      ]
+    },
+    {
+      "dica": "Pintei a Mona Lisa e a Última Ceia e inventei máquinas voadoras séculos atrás!",
+      "respostas": [
+        "leonardo da vinci",
+        "da vinci"
+      ]
+    },
+    {
+      "dica": "Sou o Rei do Futebol brasileiro que venceu três Copas do Mundo com a camisa 10!",
+      "respostas": [
+        "pele"
+      ]
+    },
+    {
+      "dica": "Sou um astro argentino do futebol que venceu a Copa de 2022 e 8 Bolas de Ouro!",
+      "respostas": [
+        "messi",
+        "lionel messi"
+      ]
+    },
+    {
+      "dica": "Sou um craque português famoso pelo grito 'SIUUU!' e recordista de gols!",
+      "respostas": [
+        "cristiano ronaldo",
+        "cr7"
+      ]
+    },
+    {
+      "dica": "Sou um velhinho de barba branca e roupa vermelha que entrega presentes no trenó!",
+      "respostas": [
+        "papai noel"
+      ]
+    },
+    {
+      "dica": "Sou um coelho cinza esperto que come cenoura e pergunta: 'O que é que há, velhinho?'",
+      "respostas": [
+        "pernalonga"
+      ]
+    },
+    {
+      "dica": "Sou um marinheiro de braços fortes que ganha super força quando come espinafre!",
+      "respostas": [
+        "popeye"
+      ]
+    },
+    {
+      "dica": "Sou um ratinho famoso de orelhas redondas que é o mascote oficial da Disney!",
+      "respostas": [
+        "mickey",
+        "mickey mouse"
+      ]
+    },
+    {
+      "dica": "Sou um pato muito estressado que usa roupa de marinheiro na Disney!",
+      "respostas": [
+        "pato donald",
+        "donald"
+      ]
+    },
+    {
+      "dica": "Sou um urso amarelo apaixonado por mel que mora no Bosque dos Cem Acres!",
+      "respostas": [
+        "ursinho pooh",
+        "pooh"
+      ]
+    },
+    {
+      "dica": "Sou um panda atrapalhado que virou o lendário Dragão Guerreiro no Kung Fu!",
+      "respostas": [
+        "po"
+      ]
+    },
+    {
+      "dica": "Sou um gato laranja preguiçoso que odeia segundas-feiras e ama lasanha!",
+      "respostas": [
+        "garfield"
+      ]
+    },
+    {
+      "dica": "Sou um cachorro beagle branco e preto que dorme no telhado da casinha!",
+      "respostas": [
+        "snoopy"
+      ]
+    },
+    {
+      "dica": "Sou um alienígena azul peludo super bagunceiro chamado Experimento 626!",
+      "respostas": [
+        "stitch"
+      ]
+    },
+    {
+      "dica": "Sou uma garota corajosa do Pacífico que navegou pelo oceano para devolver o coração de Te Fiti!",
+      "respostas": [
+        "moana"
+      ]
+    },
+    {
+      "dica": "Sou um garoto de cabelo espetado que usa uma espada gigante e tem um cachorro mágico elástico!",
+      "respostas": [
+        "finn"
+      ]
+    },
+    {
+      "dica": "Sou um cachorro amarelo mágico que consegue esticar e mudar de forma em Hora de Aventura!",
+      "respostas": [
+        "jake"
+      ]
+    },
+    {
+      "dica": "Sou um guaxinim preguiçoso amigo de um gaio-azul chamado Mordecai!",
+      "respostas": [
+        "rigby"
+      ]
+    },
+    {
+      "dica": "Sou um garoto que viaja de férias para Gravity Falls com minha irmã gêmea Mabel e um diário misterioso!",
+      "respostas": [
+        "dipper"
+      ]
+    },
+    {
+      "dica": "Sou um triângulo amarelo de um olho só e cartola que causa caos em Gravity Falls!",
+      "respostas": [
+        "bill cipher",
+        "bill"
+      ]
+    },
+    {
+      "dica": "Sou um esqueleto de jaqueta azul de Undertale que adora piadas de ossos!",
+      "respostas": [
+        "sans"
+      ]
+    },
+    {
+      "dica": "Sou um urso animatrônico de cartola da pizzaria mais assustadora dos games!",
+      "respostas": [
+        "freddy",
+        "freddy fazbear"
+      ]
+    },
+    {
+      "dica": "Sou um caçador de recompensas espartano com lâminas presas em correntes em God of War!",
+      "respostas": [
+        "kratos"
+      ]
+    },
+    {
+      "dica": "Sou uma aventureira arqueóloga famosa de Tomb Raider!",
+      "respostas": [
+        "lara croft"
+      ]
+    },
+    {
+      "dica": "Sou o herói de túnica verde de The Legend of Zelda que salva Hyrule (e NÃO me chamo Zelda)!",
+      "respostas": [
+        "link"
+      ]
+    },
+    {
+      "dica": "Sou uma bolinha rosa fofinha da Nintendo que engole inimigos e copia poderes!",
+      "respostas": [
+        "kirby"
+      ]
+    },
+    {
+      "dica": "Sou um bonequinho amarelo redondo que come pastilhas fugindo de fantasmas num labirinto!",
+      "respostas": [
+        "pac man",
+        "pacman"
+      ]
+    },
+    {
+      "dica": "Sou uma boneca famosa da Mattel que já teve mais de 200 profissões e ama cor-de-rosa!",
+      "respostas": [
+        "barbie"
+      ]
+    },
+    {
+      "dica": "Sou uma garota de tranças pretas da Família Addams que adora o sombrio e nunca sorri!",
+      "respostas": [
+        "wandinha",
+        "wednesday"
+      ]
+    },
+    {
+      "dica": "Sou um menino de chapéu verde que nunca cresce e mora na Terra do Nunca!",
+      "respostas": [
+        "peter pan"
+      ]
+    },
+    {
+      "dica": "Sou uma fadinha loira de vestido verde que espalha pó mágico voando!",
+      "respostas": [
+        "sininho",
+        "tinker bell"
+      ]
+    },
+    {
+      "dica": "Sou um boneco de madeira cujo nariz cresce toda vez que conto uma mentira!",
+      "respostas": [
+        "pinoquio"
+      ]
+    },
+    {
+      "dica": "Sou uma princesa que perdeu um sapatinho de cristal ao fugir do baile à meia-noite!",
+      "respostas": [
+        "cinderela"
+      ]
+    },
+    {
+      "dica": "Sou uma jovem de cabelos dourados gigantescos que vivia presa em uma torre!",
+      "respostas": [
+        "rapunzel"
+      ]
+    },
+    {
+      "dica": "Sou uma garota que caiu na toca de um coelho apressado e foi parar no País das Maravilhas!",
+      "respostas": [
+        "alice"
+      ]
+    },
+    {
+      "dica": "Sou o vilão verde de sorriso assustador e cabelo verde inimigo número 1 do Batman!",
+      "respostas": [
+        "coringa",
+        "joker"
+      ]
+    },
+    {
+      "dica": "Sou o titã roxo da Marvel que reuniu as 6 Joias do Infinito na Manopla!",
+      "respostas": [
+        "thanos"
+      ]
+    },
+    {
+      "dica": "Sou o vilão de armadura preta e respiração pesada que disse 'Eu sou seu pai'!",
+      "respostas": [
+        "darth vader"
+      ]
+    },
+    {
+      "dica": "Sou um pequeno mestre Jedi verde de orelhas pontudas que fala com as palavras invertidas!",
+      "respostas": [
+        "yoda"
+      ]
+    },
+    {
+      "dica": "Sou o capitão pirata excêntrico do navio Pérola Negra em Piratas do Caribe!",
+      "respostas": [
+        "jack sparrow"
+      ]
+    },
+    {
+      "dica": "Sou um esqueleto elegante Rei do Halloween que tenta assumir o Natal!",
+      "respostas": [
+        "jack esqueleto",
+        "jack skellington"
+      ]
+    },
+    {
+      "dica": "Sou um monstro verde peludo mal-humorado que tentou roubar o Natal da cidade de Quemlândia!",
+      "respostas": [
+        "grinch"
+      ]
+    },
+    {
+      "dica": "Sou um ratinho cozinheiro de Paris que controla um chef puxando os cabelos dele!",
+      "respostas": [
+        "remy",
+        "ratatouille"
+      ]
+    },
+    {
+      "dica": "Sou um robô compactador de lixo solitário que encontra uma plantinha na Terra abandonada!",
+      "respostas": [
+        "wall e",
+        "walle"
+      ]
+    },
+    {
+      "dica": "Sou uma garota que muda de emoções com Alegria, Tristeza, Raiva, Medo e Nojinho na mente!",
+      "respostas": [
+        "riley"
+      ]
+    },
+    {
+      "dica": "Sou uma heroína brasileira de uniforme verde e amarelo? Não, sou o super-herói veloz de Os Incríveis!",
+      "respostas": [
+        "flecha"
+      ]
+    },
+    {
+      "dica": "Sou um peixinho-palhaço que se perdeu no oceano e fez o pai atravessar o mar procurando por mim!",
+      "respostas": [
+        "nemo"
+      ]
+    },
+    {
+      "dica": "Sou uma peixinha azul super simpática que tem perda de memória recente!",
+      "respostas": [
+        "dory"
+      ]
+    },
+    {
+      "dica": "Sou um dragão negro raro chamado Fúria da Noite, melhor amigo do Soluço!",
+      "respostas": [
+        "banguela"
+      ]
+    },
+    {
+      "dica": "Sou o vilão de Miraculous que envia borboletas sombrias do seu covil em Paris!",
+      "respostas": [
+        "hawk moth",
+        "monarch",
+        "gabriel agreste"
+      ]
+    },
+    {
+      "dica": "Sou o antigo Guardião da Caixa dos Miraculous que tinha 186 anos!",
+      "respostas": [
+        "mestre fu",
+        "wang fu"
+      ]
+    },
+    {
+      "dica": "Sou um personagem mascarado de jaqueta vermelha que faz piadas quebrando a quarta parede!",
+      "respostas": [
+        "deadpool"
+      ]
+    },
+    {
+      "dica": "Sou uma heroína de Miraculous que viaja pelas janelas do tempo usando o Miraculous do Coelho!",
+      "respostas": [
+        "bunnyx",
+        "alix"
+      ]
+    }
+  ],
+  "emoji_adivinha": [
+    {
+      "emojis": "🐞 🐈‍⬛ 🗼 🦋",
+      "cat": "Desenho",
+      "respostas": [
+        "miraculous",
+        "ladybug",
+        "miraculous ladybug"
+      ]
+    },
+    {
+      "emojis": "❄️ 👸 ⛄ 🏰",
+      "cat": "Filme",
+      "respostas": [
+        "frozen"
+      ]
+    },
+    {
+      "emojis": "🦁 👑 🌅 🐒",
+      "cat": "Filme",
+      "respostas": [
+        "o rei leao",
+        "rei leao"
+      ]
+    },
+    {
+      "emojis": "🕷️ 🧑 🕸️ 🏙️",
+      "cat": "Filme/Herói",
+      "respostas": [
+        "homem aranha",
+        "spider man"
+      ]
+    },
+    {
+      "emojis": "🚢 🧊 💑 🎻",
+      "cat": "Filme",
+      "respostas": [
+        "titanic"
+      ]
+    },
+    {
+      "emojis": "🦖 🦕 🏝️ 🚙",
+      "cat": "Filme",
+      "respostas": [
+        "jurassic park",
+        "parque dos dinossauros"
+      ]
+    },
+    {
+      "emojis": "⚡ 👓 🧙‍♂️ 🦉",
+      "cat": "Filme",
+      "respostas": [
+        "harry potter"
+      ]
+    },
+    {
+      "emojis": "🐠 🔍 🌊 🐢",
+      "cat": "Filme",
+      "respostas": [
+        "procurando nemo",
+        "nemo"
+      ]
+    },
+    {
+      "emojis": "🟢 👹 🫏 🏰",
+      "cat": "Filme",
+      "respostas": [
+        "shrek"
+      ]
+    },
+    {
+      "emojis": "🤠 🚀 🧸 👦",
+      "cat": "Filme",
+      "respostas": [
+        "toy story"
+      ]
+    },
+    {
+      "emojis": "🏎️ ⚡ 🔴 🏁",
+      "cat": "Filme",
+      "respostas": [
+        "carros"
+      ]
+    },
+    {
+      "emojis": "🐭 👨‍🍳 🍲 🗼",
+      "cat": "Filme",
+      "respostas": [
+        "ratatouille"
+      ]
+    },
+    {
+      "emojis": "🎈 🏠 👴 👦",
+      "cat": "Filme",
+      "respostas": [
+        "up",
+        "up altas aventuras"
+      ]
+    },
+    {
+      "emojis": "🦇 🃏 🌃 🚗",
+      "cat": "Filme",
+      "respostas": [
+        "batman"
+      ]
+    },
+    {
+      "emojis": "💍 🌋 🧙‍♂️ ⚔️",
+      "cat": "Filme",
+      "respostas": [
+        "senhor dos aneis",
+        "o senhor dos aneis"
+      ]
+    },
+    {
+      "emojis": "🌌 ⚔️ 🤖 ⭐",
+      "cat": "Filme",
+      "respostas": [
+        "star wars",
+        "guerra nas estrelas"
+      ]
+    },
+    {
+      "emojis": "🏴‍☠️ 🧭 🐙 ⚔️",
+      "cat": "Filme",
+      "respostas": [
+        "piratas do caribe"
+      ]
+    },
+    {
+      "emojis": "🐼 🥋 🍜 🐉",
+      "cat": "Filme",
+      "respostas": [
+        "kung fu panda"
+      ]
+    },
+    {
+      "emojis": "🐉 👦 🛶 ⚔️",
+      "cat": "Filme",
+      "respostas": [
+        "como treinar o seu dragao"
+      ]
+    },
+    {
+      "emojis": "🌊 ⛵ 🌺 🐓",
+      "cat": "Filme",
+      "respostas": [
+        "moana"
+      ]
+    },
+    {
+      "emojis": "🎸 💀 🇲🇽 🌼",
+      "cat": "Filme",
+      "respostas": [
+        "viva a vida e uma festa",
+        "coco"
+      ]
+    },
+    {
+      "emojis": "🏠 🦋 🕯️ 🇨🇴",
+      "cat": "Filme",
+      "respostas": [
+        "encanto"
+      ]
+    },
+    {
+      "emojis": "😊 😢 😡 😱 🤢",
+      "cat": "Filme",
+      "respostas": [
+        "divertida mente",
+        "divertidamente"
+      ]
+    },
+    {
+      "emojis": "🤖 🌱 🚀 🗑️",
+      "cat": "Filme",
+      "respostas": [
+        "wall e",
+        "walle"
+      ]
+    },
+    {
+      "emojis": "👨‍👩‍👧‍👦 🦸‍♂️ 🔥 ❄️",
+      "cat": "Filme",
+      "respostas": [
+        "os incriveis"
+      ]
+    },
+    {
+      "emojis": "🍌 💛 👓 🦹",
+      "cat": "Filme",
+      "respostas": [
+        "minions",
+        "meu malvado favorito"
+      ]
+    },
+    {
+      "emojis": "👽 🚲 🌕 👉",
+      "cat": "Filme",
+      "respostas": [
+        "et",
+        "e.t."
+      ]
+    },
+    {
+      "emojis": "🦈 🏖️ 🚤 😱",
+      "cat": "Filme",
+      "respostas": [
+        "tubarao"
+      ]
+    },
+    {
+      "emojis": "👻 🚫 🔫 🚗",
+      "cat": "Filme",
+      "respostas": [
+        "caca fantasmas",
+        "os caca fantasmas"
+      ]
+    },
+    {
+      "emojis": "⏱️ 🚗 ⚡ 📅",
+      "cat": "Filme",
+      "respostas": [
+        "de volta para o futuro"
+      ]
+    },
+    {
+      "emojis": "🕶️ 💊 🟢 💻",
+      "cat": "Filme",
+      "respostas": [
+        "matrix"
+      ]
+    },
+    {
+      "emojis": "🔵 👽 🌳 🏹",
+      "cat": "Filme",
+      "respostas": [
+        "avatar"
+      ]
+    },
+    {
+      "emojis": "👠 🎃 🕛 👑",
+      "cat": "Filme",
+      "respostas": [
+        "cinderela"
+      ]
+    },
+    {
+      "emojis": "🍎 👸 😴 7️⃣",
+      "cat": "Filme",
+      "respostas": [
+        "branca de neve"
+      ]
+    },
+    {
+      "emojis": "🌹 🦁 📚 🕰️",
+      "cat": "Filme",
+      "respostas": [
+        "a bela e a fera",
+        "bela e a fera"
+      ]
+    },
+    {
+      "emojis": "🧞 🪔 🐒 🕌",
+      "cat": "Filme",
+      "respostas": [
+        "aladdin"
+      ]
+    },
+    {
+      "emojis": "🧜‍♀️ 🦀 🐠 🔱",
+      "cat": "Filme",
+      "respostas": [
+        "a pequena sereia",
+        "pequena sereia"
+      ]
+    },
+    {
+      "emojis": "💇‍♀️ 🗼 🍳 🏮",
+      "cat": "Filme",
+      "respostas": [
+        "enrolados",
+        "rapunzel"
+      ]
+    },
+    {
+      "emojis": "🐇 🕳️ 🎩 ☕",
+      "cat": "Filme",
+      "respostas": [
+        "alice no pais das maravilhas",
+        "alice"
+      ]
+    },
+    {
+      "emojis": "👦 🧚‍♀️ 🐊 🏴‍☠️",
+      "cat": "Filme",
+      "respostas": [
+        "peter pan"
+      ]
+    },
+    {
+      "emojis": "🐘 🎪 👂 🪶",
+      "cat": "Filme",
+      "respostas": [
+        "dumbo"
+      ]
+    },
+    {
+      "emojis": "🦌 🌲 🐇 ❄️",
+      "cat": "Filme",
+      "respostas": [
+        "bambi"
+      ]
+    },
+    {
+      "emojis": "🐶 🍝 🐕 🌙",
+      "cat": "Filme",
+      "respostas": [
+        "a dama e o vagabundo"
+      ]
+    },
+    {
+      "emojis": "🐾 1️⃣0️⃣1️⃣ 🧥 🚗",
+      "cat": "Filme",
+      "respostas": [
+        "101 dalmatas"
+      ]
+    },
+    {
+      "emojis": "🧸 🍯 🐯 🐷",
+      "cat": "Desenho",
+      "respostas": [
+        "ursinho pooh"
+      ]
+    },
+    {
+      "emojis": "🍍 🧽 ⭐ 🍔",
+      "cat": "Desenho",
+      "respostas": [
+        "bob esponja"
+      ]
+    },
+    {
+      "emojis": "🐱 🐭 🧀 🔨",
+      "cat": "Desenho",
+      "respostas": [
+        "tom e jerry"
+      ]
+    },
+    {
+      "emojis": "🐕 🚐 👻 🔍",
+      "cat": "Desenho",
+      "respostas": [
+        "scooby doo"
+      ]
+    },
+    {
+      "emojis": "⌚ 👽 🔥 💎",
+      "cat": "Desenho",
+      "respostas": [
+        "ben 10"
+      ]
+    },
+    {
+      "emojis": "🐱 🐟 🌈 🏫",
+      "cat": "Desenho",
+      "respostas": [
+        "o incrivel mundo de gumball",
+        "gumball"
+      ]
+    },
+    {
+      "emojis": "⚔️ 🐶 👑 🍬",
+      "cat": "Desenho",
+      "respostas": [
+        "hora de aventura"
+      ]
+    },
+    {
+      "emojis": "🐦 🦝 🏞️ ☕",
+      "cat": "Desenho",
+      "respostas": [
+        "apenas um show"
+      ]
+    },
+    {
+      "emojis": "🌲 📘 🔺 🐷",
+      "cat": "Desenho",
+      "respostas": [
+        "gravity falls"
+      ]
+    },
+    {
+      "emojis": "👧 🐰 🍉 🚿",
+      "cat": "HQ/Desenho",
+      "respostas": [
+        "turma da monica"
+      ]
+    },
+    {
+      "emojis": "🦊 🍥 🍜 🥷",
+      "cat": "Anime",
+      "respostas": [
+        "naruto"
+      ]
+    },
+    {
+      "emojis": "🏴‍☠️ 👒 🍖 🌊",
+      "cat": "Anime",
+      "respostas": [
+        "one piece"
+      ]
+    },
+    {
+      "emojis": "🐉 🟠 ⭐ 💪",
+      "cat": "Anime",
+      "respostas": [
+        "dragon ball"
+      ]
+    },
+    {
+      "emojis": "⚡ 🐭 🔴 🧢",
+      "cat": "Anime/Game",
+      "respostas": [
+        "pokemon"
+      ]
+    },
+    {
+      "emojis": "📓 🍎 ✍️ 💀",
+      "cat": "Anime",
+      "respostas": [
+        "death note"
+      ]
+    },
+    {
+      "emojis": "⚔️ 👹 🌊 🔥",
+      "cat": "Anime",
+      "respostas": [
+        "demon slayer",
+        "kimetsu no yaiba"
+      ]
+    },
+    {
+      "emojis": "🤞 👁️ 👹 🏫",
+      "cat": "Anime",
+      "respostas": [
+        "jujutsu kaisen"
+      ]
+    },
+    {
+      "emojis": "🧱 ⚔️ 😱 🧣",
+      "cat": "Anime",
+      "respostas": [
+        "attack on titan",
+        "shingeki no kyojin"
+      ]
+    },
+    {
+      "emojis": "🕵️‍♂️ 👧 🥜 🗡️",
+      "cat": "Anime",
+      "respostas": [
+        "spy x family"
+      ]
+    },
+    {
+      "emojis": "🦸‍♂️ 💚 💥 🏫",
+      "cat": "Anime",
+      "respostas": [
+        "my hero academia",
+        "boku no hero"
+      ]
+    },
+    {
+      "emojis": "⛏️ 💎 🟩 🐷",
+      "cat": "Game",
+      "respostas": [
+        "minecraft"
+      ]
+    },
+    {
+      "emojis": "🧱 🎮 🧑 🌍",
+      "cat": "Game",
+      "respostas": [
+        "roblox"
+      ]
+    },
+    {
+      "emojis": "🍄 🐢 ⭐ 👑",
+      "cat": "Game",
+      "respostas": [
+        "super mario",
+        "mario"
+      ]
+    },
+    {
+      "emojis": "🦔 💙 💍 ⚡",
+      "cat": "Game",
+      "respostas": [
+        "sonic"
+      ]
+    },
+    {
+      "emojis": "🚀 👨‍🚀 🔪 📢",
+      "cat": "Game",
+      "respostas": [
+        "among us"
+      ]
+    },
+    {
+      "emojis": "🚌 🪂 🔫 💃",
+      "cat": "Game",
+      "respostas": [
+        "fortnite"
+      ]
+    },
+    {
+      "emojis": "🐻 🍕 🔦 📹",
+      "cat": "Game",
+      "respostas": [
+        "five nights at freddys",
+        "fnaf"
+      ]
+    },
+    {
+      "emojis": "👻 🟡 🍒 🔵",
+      "cat": "Game",
+      "respostas": [
+        "pac man",
+        "pacman"
+      ]
+    },
+    {
+      "emojis": "🚗 🔫 🌴 💵",
+      "cat": "Game",
+      "respostas": [
+        "gta",
+        "grand theft auto"
+      ]
+    },
+    {
+      "emojis": "⚔️ 🛡️ 🧝‍♂️ 🔺",
+      "cat": "Game",
+      "respostas": [
+        "zelda",
+        "the legend of zelda"
+      ]
+    },
+    {
+      "emojis": "⚽ 🚗 🚀 🏟️",
+      "cat": "Game",
+      "respostas": [
+        "rocket league"
+      ]
+    },
+    {
+      "emojis": "🐦 😡 🐷 💥",
+      "cat": "Game",
+      "respostas": [
+        "angry birds"
+      ]
+    },
+    {
+      "emojis": "🌻 🧟 🏡 🌱",
+      "cat": "Game",
+      "respostas": [
+        "plants vs zombies",
+        "plantas contra zumbis"
+      ]
+    },
+    {
+      "emojis": "🏃 🚆 🎨 👮",
+      "cat": "Game",
+      "respostas": [
+        "subway surfers"
+      ]
+    },
+    {
+      "emojis": "🍬 🍭 💥 3️⃣",
+      "cat": "Game",
+      "respostas": [
+        "candy crush"
+      ]
+    },
+    {
+      "emojis": "👑 🏰 ⚔️ 🃏",
+      "cat": "Game",
+      "respostas": [
+        "clash royale"
+      ]
+    },
+    {
+      "emojis": "💀 ❤️ 🌼 🦴",
+      "cat": "Game",
+      "respostas": [
+        "undertale"
+      ]
+    },
+    {
+      "emojis": "👶 🎓 💼 👴",
+      "cat": "Game",
+      "respostas": [
+        "bitlife"
+      ]
+    },
+    {
+      "emojis": "🔔 ❄️ 🛷 🐎",
+      "cat": "Música",
+      "respostas": [
+        "jingle bells",
+        "bate o sino"
+      ]
+    },
+    {
+      "emojis": "🌙 ⭐ 🤫 🎄",
+      "cat": "Música",
+      "respostas": [
+        "noite feliz"
+      ]
+    },
+    {
+      "emojis": "👶 🦈 🌊 🎶",
+      "cat": "Música",
+      "respostas": [
+        "baby shark"
+      ]
+    },
+    {
+      "emojis": "👑 🎸 🕺 🎭",
+      "cat": "Música",
+      "respostas": [
+        "bohemian rhapsody"
+      ]
+    },
+    {
+      "emojis": "🧟 🕺 🌙 🧤",
+      "cat": "Música",
+      "respostas": [
+        "thriller"
+      ]
+    },
+    {
+      "emojis": "☀️ 🎸 🪲 🎶",
+      "cat": "Música",
+      "respostas": [
+        "here comes the sun"
+      ]
+    },
+    {
+      "emojis": "🌧️ 💜 🎸 🎤",
+      "cat": "Música",
+      "respostas": [
+        "purple rain"
+      ]
+    },
+    {
+      "emojis": "🔥 💍 👸 🎤",
+      "cat": "Música",
+      "respostas": [
+        "single ladies"
+      ]
+    },
+    {
+      "emojis": "💃 🐎 🇰🇷 😎",
+      "cat": "Música",
+      "respostas": [
+        "gangnam style"
+      ]
+    },
+    {
+      "emojis": "🌊 🏖️ 🇧🇷 👧",
+      "cat": "Música",
+      "respostas": [
+        "garota de ipanema"
+      ]
+    },
+    {
+      "emojis": "🎈 🎉 🎂 👏",
+      "cat": "Música",
+      "respostas": [
+        "parabens pra voce",
+        "parabens"
+      ]
+    },
+    {
+      "emojis": "💔 🚗 🚦 😢",
+      "cat": "Música",
+      "respostas": [
+        "drivers license"
+      ]
+    },
+    {
+      "emojis": "💐 💃 🪞 ✨",
+      "cat": "Música",
+      "respostas": [
+        "flowers"
+      ]
+    },
+    {
+      "emojis": "🌟 💡 🌃 🚗",
+      "cat": "Música",
+      "respostas": [
+        "blinding lights"
+      ]
+    },
+    {
+      "emojis": "🐍 🖤 👑 🎤",
+      "cat": "Música",
+      "respostas": [
+        "reputation",
+        "look what you made me do"
+      ]
+    },
+    {
+      "emojis": "🍉 ☀️ 🏖️ 🍬",
+      "cat": "Música",
+      "respostas": [
+        "watermelon sugar"
+      ]
+    },
+    {
+      "emojis": "💃 🪩 🌙 🛸",
+      "cat": "Música",
+      "respostas": [
+        "levitating"
+      ]
+    },
+    {
+      "emojis": "🎄 🎁 ❤️ 🎤",
+      "cat": "Música",
+      "respostas": [
+        "all i want for christmas is you"
+      ]
+    },
+    {
+      "emojis": "🕷️ 🌻 🎧 🏙️",
+      "cat": "Música",
+      "respostas": [
+        "sunflower"
+      ]
+    },
+    {
+      "emojis": "💎 ☁️ ✨ 🎤",
+      "cat": "Música",
+      "respostas": [
+        "diamonds"
+      ]
+    },
+    {
+      "emojis": "🦁 🐯 🥊 🎶",
+      "cat": "Música",
+      "respostas": [
+        "roar"
+      ]
+    },
+    {
+      "emojis": "🔥 🎆 💥 🎤",
+      "cat": "Música",
+      "respostas": [
+        "firework"
+      ]
+    },
+    {
+      "emojis": "❄️ 🏔️ 🚪 🎤",
+      "cat": "Música",
+      "respostas": [
+        "let it go",
+        "livre estou"
+      ]
+    }
+  ],
+  "quiz_trivia": [
+    {
+      "pergunta": "Qual é o maior planeta do Sistema Solar?",
+      "respostas": [
+        "jupiter"
+      ]
+    },
+    {
+      "pergunta": "Qual país tem o formato parecido com uma bota no mapa?",
+      "respostas": [
+        "italia"
+      ]
+    },
+    {
+      "pergunta": "Quantos lados tem um hexágono?",
+      "respostas": [
+        "6",
+        "seis"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da França?",
+      "respostas": [
+        "paris"
+      ]
+    },
+    {
+      "pergunta": "Qual elemento químico tem o símbolo 'Au'?",
+      "respostas": [
+        "ouro"
+      ]
+    },
+    {
+      "pergunta": "Quantos continentes existem tradicionalmente na Terra?",
+      "respostas": [
+        "6",
+        "seis",
+        "7",
+        "sete"
+      ]
+    },
+    {
+      "pergunta": "Qual é o animal terrestre mais rápido do mundo?",
+      "respostas": [
+        "guepardo",
+        "chita"
+      ]
+    },
+    {
+      "pergunta": "Em que ano o homem pisou na Lua pela primeira vez?",
+      "respostas": [
+        "1969"
+      ]
+    },
+    {
+      "pergunta": "Qual é o maior oceano do planeta?",
+      "respostas": [
+        "pacifico",
+        "oceano pacifico"
+      ]
+    },
+    {
+      "pergunta": "Quem pintou a obra 'A Noite Estrelada'?",
+      "respostas": [
+        "van gogh",
+        "vincent van gogh"
+      ]
+    },
+    {
+      "pergunta": "Qual é a língua mais falada no Brasil?",
+      "respostas": [
+        "portugues"
+      ]
+    },
+    {
+      "pergunta": "Quantos minutos tem 3 horas?",
+      "respostas": [
+        "180"
+      ]
+    },
+    {
+      "pergunta": "Qual planeta é famoso pelos seus enormes anéis?",
+      "respostas": [
+        "saturno"
+      ]
+    },
+    {
+      "pergunta": "Qual é o órgão responsável por bombear sangue pelo corpo humano?",
+      "respostas": [
+        "coracao"
+      ]
+    },
+    {
+      "pergunta": "Em que cidade fica a Estátua da Liberdade?",
+      "respostas": [
+        "nova york",
+        "nova iorque"
+      ]
+    },
+    {
+      "pergunta": "Quantas cores tem o arco-íris?",
+      "respostas": [
+        "7",
+        "sete"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do maior deserto quente do mundo?",
+      "respostas": [
+        "saara",
+        "deserto do saara"
+      ]
+    },
+    {
+      "pergunta": "Qual gás nós respiramos que é essencial para viver?",
+      "respostas": [
+        "oxigenio"
+      ]
+    },
+    {
+      "pergunta": "Quem escreveu 'Dom Casmurro'?",
+      "respostas": [
+        "machado de assis"
+      ]
+    },
+    {
+      "pergunta": "Quantos dias tem um ano bissexto?",
+      "respostas": [
+        "366"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do Japão?",
+      "respostas": [
+        "toquio"
+      ]
+    },
+    {
+      "pergunta": "Qual é o planeta mais próximo do Sol?",
+      "respostas": [
+        "mercurio"
+      ]
+    },
+    {
+      "pergunta": "Qual é o resultado de 9 × 9?",
+      "respostas": [
+        "81"
+      ]
+    },
+    {
+      "pergunta": "Quantos ossos tem aproximadamente o corpo humano adulto?",
+      "respostas": [
+        "206"
+      ]
+    },
+    {
+      "pergunta": "Em qual país ficam as pirâmides de Gizé?",
+      "respostas": [
+        "egito"
+      ]
+    },
+    {
+      "pergunta": "Qual instrumento musical tem 88 teclas no modelo padrão?",
+      "respostas": [
+        "piano"
+      ]
+    },
+    {
+      "pergunta": "Qual é o rio mais extenso do Brasil?",
+      "respostas": [
+        "amazonas",
+        "rio amazonas"
+      ]
+    },
+    {
+      "pergunta": "Quantas Joias do Infinito existem no MCU?",
+      "respostas": [
+        "6",
+        "seis"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Argentina?",
+      "respostas": [
+        "buenos aires"
+      ]
+    },
+    {
+      "pergunta": "Qual é o metal líquido em temperatura ambiente?",
+      "respostas": [
+        "mercurio"
+      ]
+    },
+    {
+      "pergunta": "Quem descobriu a lei da gravidade observando a queda dos corpos?",
+      "respostas": [
+        "isaac newton",
+        "newton"
+      ]
+    },
+    {
+      "pergunta": "Quantos jogadores formam um time titular de vôlei em quadra?",
+      "respostas": [
+        "6",
+        "seis"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do satélite natural da Terra?",
+      "respostas": [
+        "lua"
+      ]
+    },
+    {
+      "pergunta": "Qual cor resulta da mistura de azul com amarelo?",
+      "respostas": [
+        "verde"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital de Portugal?",
+      "respostas": [
+        "lisboa"
+      ]
+    },
+    {
+      "pergunta": "Qual animal é conhecido por ter três corações?",
+      "respostas": [
+        "polvo"
+      ]
+    },
+    {
+      "pergunta": "Quantos estados (sem contar o DF) tem o Brasil?",
+      "respostas": [
+        "26"
+      ]
+    },
+    {
+      "pergunta": "Qual é a montanha mais alta do mundo acima do nível do mar?",
+      "respostas": [
+        "everest",
+        "monte everest"
+      ]
+    },
+    {
+      "pergunta": "Em que continente fica o Brasil?",
+      "respostas": [
+        "america do sul",
+        "america"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do inventor da lâmpada elétrica comercial?",
+      "respostas": [
+        "thomas edison",
+        "edison"
+      ]
+    },
+    {
+      "pergunta": "Qual vitamina é muito encontrada na laranja e no limão?",
+      "respostas": [
+        "vitamina c",
+        "c"
+      ]
+    },
+    {
+      "pergunta": "Quantas cordas tem um violão comum?",
+      "respostas": [
+        "6",
+        "seis"
+      ]
+    },
+    {
+      "pergunta": "Qual é a moeda oficial do Japão?",
+      "respostas": [
+        "iene",
+        "yen"
+      ]
+    },
+    {
+      "pergunta": "Qual é a moeda oficial usada na França?",
+      "respostas": [
+        "euro"
+      ]
+    },
+    {
+      "pergunta": "Qual é o maior animal que já existiu na Terra?",
+      "respostas": [
+        "baleia azul"
+      ]
+    },
+    {
+      "pergunta": "Em que mês se comemora o Natal?",
+      "respostas": [
+        "dezembro"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da famosa torre inclinada da Itália?",
+      "respostas": [
+        "pisa",
+        "torre de pisa"
+      ]
+    },
+    {
+      "pergunta": "Quanto é a raiz quadrada de 100?",
+      "respostas": [
+        "10",
+        "dez"
+      ]
+    },
+    {
+      "pergunta": "Qual país venceu mais Copas do Mundo de futebol masculino?",
+      "respostas": [
+        "brasil"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do processo pelo qual as plantas produzem alimento com luz solar?",
+      "respostas": [
+        "fotossintese"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Espanha?",
+      "respostas": [
+        "madri",
+        "madrid"
+      ]
+    },
+    {
+      "pergunta": "Qual super-herói da Marvel usa um martelo chamado Mjolnir?",
+      "respostas": [
+        "thor"
+      ]
+    },
+    {
+      "pergunta": "Quantos segundos tem 1 minuto?",
+      "respostas": [
+        "60"
+      ]
+    },
+    {
+      "pergunta": "Qual é o símbolo químico da água?",
+      "respostas": [
+        "h2o"
+      ]
+    },
+    {
+      "pergunta": "Quem foi o primeiro presidente do Brasil?",
+      "respostas": [
+        "deodoro da fonseca",
+        "marechal deodoro"
+      ]
+    },
+    {
+      "pergunta": "Em qual cidade brasileira fica o Cristo Redentor?",
+      "respostas": [
+        "rio de janeiro"
+      ]
+    },
+    {
+      "pergunta": "Qual é o maior país do mundo em território?",
+      "respostas": [
+        "russia"
+      ]
+    },
+    {
+      "pergunta": "Qual é o menor país do mundo em território?",
+      "respostas": [
+        "vaticano"
+      ]
+    },
+    {
+      "pergunta": "Qual planeta é chamado de 'Planeta Vermelho'?",
+      "respostas": [
+        "marte"
+      ]
+    },
+    {
+      "pergunta": "Quantas faces tem um cubo?",
+      "respostas": [
+        "6",
+        "seis"
+      ]
+    },
+    {
+      "pergunta": "Qual é o plural de 'pão'?",
+      "respostas": [
+        "paes"
+      ]
+    },
+    {
+      "pergunta": "Qual é o esporte praticado na NBA?",
+      "respostas": [
+        "basquete"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da galáxia onde fica o Sistema Solar?",
+      "respostas": [
+        "via lactea"
+      ]
+    },
+    {
+      "pergunta": "Qual ave é símbolo da paz?",
+      "respostas": [
+        "pomba",
+        "pombo"
+      ]
+    },
+    {
+      "pergunta": "Quantos centímetros há em 1 metro?",
+      "respostas": [
+        "100"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Alemanha?",
+      "respostas": [
+        "berlim"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do osso mais longo do corpo humano?",
+      "respostas": [
+        "femur"
+      ]
+    },
+    {
+      "pergunta": "Qual cor resulta da mistura de vermelho com azul?",
+      "respostas": [
+        "roxo",
+        "violeta"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da floresta tropical mais famosa da América do Sul?",
+      "respostas": [
+        "amazonia",
+        "floresta amazonica"
+      ]
+    },
+    {
+      "pergunta": "Em que ano o Brasil foi oficialmente descoberto pelos portugueses?",
+      "respostas": [
+        "1500"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do criador da Turma da Mônica?",
+      "respostas": [
+        "mauricio de sousa"
+      ]
+    },
+    {
+      "pergunta": "Quantas letras tem o alfabeto português atual?",
+      "respostas": [
+        "26"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do Canadá?",
+      "respostas": [
+        "ottawa"
+      ]
+    },
+    {
+      "pergunta": "Qual animal dorme pendurado de cabeça para baixo?",
+      "respostas": [
+        "morcego"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 15 + 25 + 10?",
+      "respostas": [
+        "50"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Inglaterra / Reino Unido?",
+      "respostas": [
+        "londres"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da bebida feita a partir dos grãos torrados de Coffea?",
+      "respostas": [
+        "cafe"
+      ]
+    },
+    {
+      "pergunta": "Qual sentido humano está ligado aos ouvidos?",
+      "respostas": [
+        "audicao"
+      ]
+    },
+    {
+      "pergunta": "Qual estação vem logo depois do outono?",
+      "respostas": [
+        "inverno"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do maior felino das Américas?",
+      "respostas": [
+        "onca pintada",
+        "onca"
+      ]
+    },
+    {
+      "pergunta": "Qual número romano representa o 10?",
+      "respostas": [
+        "x"
+      ]
+    },
+    {
+      "pergunta": "Qual número romano representa o 50?",
+      "respostas": [
+        "l"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do famoso relógio-torre de Londres?",
+      "respostas": [
+        "big ben"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da linha imaginária que divide a Terra em Norte e Sul?",
+      "respostas": [
+        "equador",
+        "linha do equador"
+      ]
+    },
+    {
+      "pergunta": "Qual é o único mamífero capaz de voar de verdade?",
+      "respostas": [
+        "morcego"
+      ]
+    },
+    {
+      "pergunta": "Quantos lados tem um triângulo?",
+      "respostas": [
+        "3",
+        "tres"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Coreia do Sul?",
+      "respostas": [
+        "seul"
+      ]
+    },
+    {
+      "pergunta": "Qual é o ponto de congelamento da água em graus Celsius?",
+      "respostas": [
+        "0",
+        "zero"
+      ]
+    },
+    {
+      "pergunta": "Qual é o ponto de ebulição da água ao nível do mar em Celsius?",
+      "respostas": [
+        "100",
+        "cem"
+      ]
+    },
+    {
+      "pergunta": "Qual país é famoso pela Grande Muralha?",
+      "respostas": [
+        "china"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da arte japonesa de dobrar papel?",
+      "respostas": [
+        "origami"
+      ]
+    },
+    {
+      "pergunta": "Qual esporte usa raquete e peteca?",
+      "respostas": [
+        "badminton"
+      ]
+    },
+    {
+      "pergunta": "Quantos jogadores há em uma equipe de futebol em campo?",
+      "respostas": [
+        "11",
+        "onze"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da capital da Grécia?",
+      "respostas": [
+        "atenas"
+      ]
+    },
+    {
+      "pergunta": "Qual é o antônimo de 'rápido'?",
+      "respostas": [
+        "lento",
+        "devagar"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Austrália?",
+      "respostas": [
+        "camberra",
+        "canberra"
+      ]
+    },
+    {
+      "pergunta": "Qual instrumento mede a temperatura?",
+      "respostas": [
+        "termometro"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do planeta mais quente do Sistema Solar?",
+      "respostas": [
+        "venus"
+      ]
+    },
+    {
+      "pergunta": "Quantos meses do ano têm exatamente 31 dias?",
+      "respostas": [
+        "7",
+        "sete"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da capital do México?",
+      "respostas": [
+        "cidade do mexico"
+      ]
+    },
+    {
+      "pergunta": "Qual peça do xadrez só pode andar em diagonal?",
+      "respostas": [
+        "bispo"
+      ]
+    },
+    {
+      "pergunta": "Qual peça do xadrez se move em formato de 'L'?",
+      "respostas": [
+        "cavalo"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do continente gelado no extremo sul da Terra?",
+      "respostas": [
+        "antartida",
+        "antartica"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 7 × 8?",
+      "respostas": [
+        "56"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do estado do Rio de Janeiro?",
+      "respostas": [
+        "rio de janeiro"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome completo do Luka em Miraculous?",
+      "respostas": [
+        "luka couffaine"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da irmã gêmea do Luka?",
+      "respostas": [
+        "juleka",
+        "juleka couffaine"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do barco onde a família Couffaine mora?",
+      "respostas": [
+        "liberty",
+        "barco liberty"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da banda do Luka, Juleka, Rose e Ivan?",
+      "respostas": [
+        "kitty section"
+      ]
+    },
+    {
+      "pergunta": "Qual é o Kwami da Intuição ligado à Pulseira da Cobra?",
+      "respostas": [
+        "sass"
+      ]
+    },
+    {
+      "pergunta": "Qual é a fala oficial em português para se transformar em Viperion?",
+      "respostas": [
+        "sass soltar escamas",
+        "soltar escamas"
+      ]
+    },
+    {
+      "pergunta": "Qual é a fala oficial em português para se transformar em Rena Rouge?",
+      "respostas": [
+        "trixx disparar",
+        "disparar"
+      ]
+    },
+    {
+      "pergunta": "Qual é a fala oficial em português para se transformar em Carapace?",
+      "respostas": [
+        "wayzz hora do casco",
+        "hora do casco"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami da Raposa?",
+      "respostas": [
+        "trixx"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami da Tartaruga?",
+      "respostas": [
+        "wayzz"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami da Abelha?",
+      "respostas": [
+        "pollen"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Coelho?",
+      "respostas": [
+        "fluff"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Dragão?",
+      "respostas": [
+        "longg"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Cavalo?",
+      "respostas": [
+        "kaalki"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Pavão?",
+      "respostas": [
+        "duusu"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami da Borboleta?",
+      "respostas": [
+        "nooroo"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Tigre?",
+      "respostas": [
+        "roaar",
+        "roarr"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Cachorro?",
+      "respostas": [
+        "barkk"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Porco?",
+      "respostas": [
+        "daizzi"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Rato?",
+      "respostas": [
+        "mullo"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Boi?",
+      "respostas": [
+        "stompp"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami da Cabra?",
+      "respostas": [
+        "ziggy"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Galo?",
+      "respostas": [
+        "orikko"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami do Macaco na dublagem brasileira?",
+      "respostas": [
+        "tuppu",
+        "xuppu"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do Kwami da Águia em Nova York?",
+      "respostas": [
+        "liiri"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do primo idêntico do Adrien que usa o Miraculous do Pavão?",
+      "respostas": [
+        "felix",
+        "felix fathom"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome de super-herói do Félix com o Miraculous do Pavão?",
+      "respostas": [
+        "argos"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome de vilã da Cerise/Lila na 6ª temporada?",
+      "respostas": [
+        "chrysalis"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da meia-irmã gentil da Chloé Bourgeois?",
+      "respostas": [
+        "zoe",
+        "zoe lee"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome de heroína da Zoé com o Miraculous da Abelha?",
+      "respostas": [
+        "vesperia"
+      ]
+    },
+    {
+      "pergunta": "Qual é a comida favorita do Plagg?",
+      "respostas": [
+        "camembert",
+        "queijo",
+        "queijo camembert"
+      ]
+    },
+    {
+      "pergunta": "Qual é o poder especial do Cat Noir?",
+      "respostas": [
+        "cataclismo"
+      ]
+    },
+    {
+      "pergunta": "Qual é o poder especial da Ladybug?",
+      "respostas": [
+        "talisma"
+      ]
+    },
+    {
+      "pergunta": "Qual é o poder especial do Viperion?",
+      "respostas": [
+        "segunda chance"
+      ]
+    },
+    {
+      "pergunta": "Qual é o poder especial da Rena Rouge?",
+      "respostas": [
+        "miragem"
+      ]
+    },
+    {
+      "pergunta": "Qual é o poder especial do Carapace?",
+      "respostas": [
+        "casco",
+        "protecao"
+      ]
+    },
+    {
+      "pergunta": "Qual é o poder especial da Bunnyx?",
+      "respostas": [
+        "toca",
+        "toca do coelho"
+      ]
+    },
+    {
+      "pergunta": "Qual é o poder especial do Pegasus?",
+      "respostas": [
+        "viagem",
+        "portal"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do sorveteiro romântico de Paris em Miraculous?",
+      "respostas": [
+        "andre"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da padaria dos pais da Marinette?",
+      "respostas": [
+        "tom e sabine",
+        "dupain cheng",
+        "boulangerie patisserie"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da heroína chinesa de Xangai que usa o Prodigious?",
+      "respostas": [
+        "fei",
+        "fei wu",
+        "ladydragon"
+      ]
+    },
+    {
+      "pergunta": "Como se chamam os espíritos primos dos Kwamis ligados ao Prodigious?",
+      "respostas": [
+        "renlings"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da melhor amiga da Marinette que cria o Ladyblog?",
+      "respostas": [
+        "alya",
+        "alya cesaire"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da esgrimista japonesa que se torna Ryuko?",
+      "respostas": [
+        "kagami",
+        "kyoko",
+        "kagami tsurugi",
+        "kyoko tsurugi"
+      ]
+    },
+    {
+      "pergunta": "Quem é o Guardião Celestial que veio do Templo do Tibete?",
+      "respostas": [
+        "su han",
+        "suhan",
+        "mestre su han"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do Brasil?",
+      "respostas": [
+        "brasilia"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Itália?",
+      "respostas": [
+        "roma"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do Reino Unido?",
+      "respostas": [
+        "londres",
+        "london"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital dos Estados Unidos?",
+      "respostas": [
+        "washington",
+        "washington dc"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do México?",
+      "respostas": [
+        "cidade do mexico"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do Chile?",
+      "respostas": [
+        "santiago"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do Uruguai?",
+      "respostas": [
+        "montevideu"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Colômbia?",
+      "respostas": [
+        "bogota"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do Peru?",
+      "respostas": [
+        "lima"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital do Egito?",
+      "respostas": [
+        "cairo"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da China?",
+      "respostas": [
+        "pequim",
+        "beijing"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Rússia?",
+      "respostas": [
+        "moscou"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Grécia?",
+      "respostas": [
+        "atenas"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Suíça?",
+      "respostas": [
+        "berna"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Holanda (Países Baixos)?",
+      "respostas": [
+        "amsterda",
+        "amsterdam"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Irlanda?",
+      "respostas": [
+        "dublin"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Noruega?",
+      "respostas": [
+        "oslo"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Suécia?",
+      "respostas": [
+        "estocolmo"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Finlândia?",
+      "respostas": [
+        "helsinque"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Islândia?",
+      "respostas": [
+        "reykjavik"
+      ]
+    },
+    {
+      "pergunta": "Qual é a capital da Índia?",
+      "respostas": [
+        "nova deli",
+        "nova delhi"
+      ]
+    },
+    {
+      "pergunta": "Qual é o maior oceano do planeta Terra?",
+      "respostas": [
+        "pacifico",
+        "oceano pacifico"
+      ]
+    },
+    {
+      "pergunta": "Qual é o maior rio em volume de água do mundo?",
+      "respostas": [
+        "amazonas",
+        "rio amazonas"
+      ]
+    },
+    {
+      "pergunta": "Qual é o maior deserto quente do mundo?",
+      "respostas": [
+        "saara",
+        "deserto do saara"
+      ]
+    },
+    {
+      "pergunta": "Em qual continente fica o Brasil?",
+      "respostas": [
+        "america do sul",
+        "america"
+      ]
+    },
+    {
+      "pergunta": "Qual é o menor país do mundo em área territorial?",
+      "respostas": [
+        "vaticano"
+      ]
+    },
+    {
+      "pergunta": "Qual estado brasileiro tem como capital Salvador?",
+      "respostas": [
+        "bahia"
+      ]
+    },
+    {
+      "pergunta": "Qual estado brasileiro tem como capital Belo Horizonte?",
+      "respostas": [
+        "minas gerais"
+      ]
+    },
+    {
+      "pergunta": "Qual estado brasileiro tem como capital Curitiba?",
+      "respostas": [
+        "parana"
+      ]
+    },
+    {
+      "pergunta": "Qual estado brasileiro tem como capital Porto Alegre?",
+      "respostas": [
+        "rio grande do sul"
+      ]
+    },
+    {
+      "pergunta": "Qual estado brasileiro tem como capital Fortaleza?",
+      "respostas": [
+        "ceara"
+      ]
+    },
+    {
+      "pergunta": "Qual estado brasileiro tem como capital Recife?",
+      "respostas": [
+        "pernambuco"
+      ]
+    },
+    {
+      "pergunta": "Qual estado brasileiro tem como capital Manaus?",
+      "respostas": [
+        "amazonas"
+      ]
+    },
+    {
+      "pergunta": "Qual estado brasileiro tem como capital Florianópolis?",
+      "respostas": [
+        "santa catarina"
+      ]
+    },
+    {
+      "pergunta": "Qual estado brasileiro tem como capital Goiânia?",
+      "respostas": [
+        "goias"
+      ]
+    },
+    {
+      "pergunta": "Qual país europeu tem o formato parecido com uma bota no mapa?",
+      "respostas": [
+        "italia"
+      ]
+    },
+    {
+      "pergunta": "Em qual cidade fica a Estátua da Liberdade?",
+      "respostas": [
+        "nova york",
+        "nova iorque"
+      ]
+    },
+    {
+      "pergunta": "Em qual cidade fica o Coliseu?",
+      "respostas": [
+        "roma"
+      ]
+    },
+    {
+      "pergunta": "Qual é o rio que corta a cidade de Paris?",
+      "respostas": [
+        "sena",
+        "rio sena"
+      ]
+    },
+    {
+      "pergunta": "Qual é a linha imaginária que divide a Terra em Hemisfério Norte e Sul?",
+      "respostas": [
+        "equador",
+        "linha do equador"
+      ]
+    },
+    {
+      "pergunta": "Qual é o continente mais frio da Terra?",
+      "respostas": [
+        "antartida",
+        "antartica"
+      ]
+    },
+    {
+      "pergunta": "Em qual país ficam as ruínas incas de Machu Picchu?",
+      "respostas": [
+        "peru"
+      ]
+    },
+    {
+      "pergunta": "Em qual país ficam as Grandes Pirâmides de Gizé?",
+      "respostas": [
+        "egito"
+      ]
+    },
+    {
+      "pergunta": "Qual planeta é conhecido como o Planeta Vermelho?",
+      "respostas": [
+        "marte"
+      ]
+    },
+    {
+      "pergunta": "Qual planeta do Sistema Solar é famoso por seus grandes anéis?",
+      "respostas": [
+        "saturno"
+      ]
+    },
+    {
+      "pergunta": "Qual é o planeta mais quente do Sistema Solar?",
+      "respostas": [
+        "venus"
+      ]
+    },
+    {
+      "pergunta": "Qual é o satélite natural da Terra?",
+      "respostas": [
+        "lua"
+      ]
+    },
+    {
+      "pergunta": "Qual é a estrela central do nosso Sistema Solar?",
+      "respostas": [
+        "sol"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da nossa galáxia?",
+      "respostas": [
+        "via lactea"
+      ]
+    },
+    {
+      "pergunta": "Qual gás os humanos precisam inspirar para viver?",
+      "respostas": [
+        "oxigenio"
+      ]
+    },
+    {
+      "pergunta": "Qual gás as plantas absorvem na fotossíntese?",
+      "respostas": [
+        "gas carbonico",
+        "co2",
+        "dioxido de carbono"
+      ]
+    },
+    {
+      "pergunta": "Qual é a fórmula química da água?",
+      "respostas": [
+        "h2o"
+      ]
+    },
+    {
+      "pergunta": "Qual é o símbolo químico do Ouro na tabela periódica?",
+      "respostas": [
+        "au"
+      ]
+    },
+    {
+      "pergunta": "Qual é o símbolo químico do Ferro?",
+      "respostas": [
+        "fe"
+      ]
+    },
+    {
+      "pergunta": "Qual é o símbolo químico da Prata?",
+      "respostas": [
+        "ag"
+      ]
+    },
+    {
+      "pergunta": "Qual é o símbolo químico do Oxigênio?",
+      "respostas": [
+        "o"
+      ]
+    },
+    {
+      "pergunta": "Qual é o símbolo químico do Carbono?",
+      "respostas": [
+        "c"
+      ]
+    },
+    {
+      "pergunta": "Qual é o símbolo químico do Sódio?",
+      "respostas": [
+        "na"
+      ]
+    },
+    {
+      "pergunta": "Qual é o símbolo químico do Potássio?",
+      "respostas": [
+        "k"
+      ]
+    },
+    {
+      "pergunta": "Qual é o maior órgão do corpo humano?",
+      "respostas": [
+        "pele"
+      ]
+    },
+    {
+      "pergunta": "Qual órgão bombeia sangue para todo o corpo?",
+      "respostas": [
+        "coracao"
+      ]
+    },
+    {
+      "pergunta": "Quantos ossos aproximadamente tem o corpo humano adulto?",
+      "respostas": [
+        "206"
+      ]
+    },
+    {
+      "pergunta": "Qual é o osso mais longo do corpo humano?",
+      "respostas": [
+        "femur"
+      ]
+    },
+    {
+      "pergunta": "Qual vitamina o corpo produz principalmente com a luz do sol?",
+      "respostas": [
+        "vitamina d",
+        "d"
+      ]
+    },
+    {
+      "pergunta": "Qual é o mamífero capaz de voar de verdade?",
+      "respostas": [
+        "morcego"
+      ]
+    },
+    {
+      "pergunta": "Quantas patas tem uma aranha?",
+      "respostas": [
+        "8",
+        "oito"
+      ]
+    },
+    {
+      "pergunta": "Quantas patas tem um inseto?",
+      "respostas": [
+        "6",
+        "seis"
+      ]
+    },
+    {
+      "pergunta": "Como se chama o processo de transformação da lagarta em borboleta?",
+      "respostas": [
+        "metamorfose"
+      ]
+    },
+    {
+      "pergunta": "Como se chama o processo pelo qual as plantas produzem seu alimento usando luz?",
+      "respostas": [
+        "fotossintese"
+      ]
+    },
+    {
+      "pergunta": "Qual é o estado físico da água em forma de gelo?",
+      "respostas": [
+        "solido"
+      ]
+    },
+    {
+      "pergunta": "A que temperatura em °C a água ferve ao nível do mar?",
+      "respostas": [
+        "100",
+        "100 graus"
+      ]
+    },
+    {
+      "pergunta": "A que temperatura em °C a água congela?",
+      "respostas": [
+        "0",
+        "0 graus"
+      ]
+    },
+    {
+      "pergunta": "Qual é o metal líquido à temperatura ambiente?",
+      "respostas": [
+        "mercurio"
+      ]
+    },
+    {
+      "pergunta": "Qual é o mineral natural mais duro da Terra?",
+      "respostas": [
+        "diamante"
+      ]
+    },
+    {
+      "pergunta": "Qual força nos mantém presos ao chão na Terra?",
+      "respostas": [
+        "gravidade"
+      ]
+    },
+    {
+      "pergunta": "O som viaja mais rápido no ar ou na água?",
+      "respostas": [
+        "agua",
+        "na agua"
+      ]
+    },
+    {
+      "pergunta": "Qual cientista formulou a teoria da gravitação universal (história da maçã)?",
+      "respostas": [
+        "isaac newton",
+        "newton"
+      ]
+    },
+    {
+      "pergunta": "Qual físico formulou a teoria da relatividade (E = mc²)?",
+      "respostas": [
+        "albert einstein",
+        "einstein"
+      ]
+    },
+    {
+      "pergunta": "Qual cientista ganhou dois Prêmios Nobel estudando a radioatividade?",
+      "respostas": [
+        "marie curie",
+        "curie"
+      ]
+    },
+    {
+      "pergunta": "Quantos corações tem um polvo?",
+      "respostas": [
+        "3",
+        "tres"
+      ]
+    },
+    {
+      "pergunta": "Qual ave não voa, mas é excelente nadadora no gelo?",
+      "respostas": [
+        "pinguim"
+      ]
+    },
+    {
+      "pergunta": "Qual é a unidade de medida usada para corrente elétrica?",
+      "respostas": [
+        "ampere"
+      ]
+    },
+    {
+      "pergunta": "Qual é a unidade de medida da frequência sonora?",
+      "respostas": [
+        "hertz",
+        "hz"
+      ]
+    },
+    {
+      "pergunta": "Quantos planetas principais existem no Sistema Solar?",
+      "respostas": [
+        "8",
+        "oito"
+      ]
+    },
+    {
+      "pergunta": "Qual planeta anão costumava ser contado como o 9º planeta?",
+      "respostas": [
+        "plutao"
+      ]
+    },
+    {
+      "pergunta": "Qual camada da atmosfera protege a Terra dos raios ultravioleta?",
+      "respostas": [
+        "ozonio",
+        "camada de ozonio"
+      ]
+    },
+    {
+      "pergunta": "Qual tipo sanguíneo é conhecido como doador universal de hemácias?",
+      "respostas": [
+        "o negativo",
+        "o-"
+      ]
+    },
+    {
+      "pergunta": "Qual parte da célula guarda o DNA?",
+      "respostas": [
+        "nucleo"
+      ]
+    },
+    {
+      "pergunta": "O que mede um termômetro?",
+      "respostas": [
+        "temperatura"
+      ]
+    },
+    {
+      "pergunta": "O que mede um barômetro?",
+      "respostas": [
+        "pressao",
+        "pressao atmosferica"
+      ]
+    },
+    {
+      "pergunta": "Qual cor resulta da mistura de azul com amarelo na pintura?",
+      "respostas": [
+        "verde"
+      ]
+    },
+    {
+      "pergunta": "Qual cor resulta da mistura de vermelho com azul na pintura?",
+      "respostas": [
+        "roxo",
+        "violeta"
+      ]
+    },
+    {
+      "pergunta": "Qual cor resulta da mistura de vermelho com amarelo na pintura?",
+      "respostas": [
+        "laranja"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do fenômeno luminoso colorido no céu do Polo Norte?",
+      "respostas": [
+        "aurora boreal"
+      ]
+    },
+    {
+      "pergunta": "Qual planeta gira praticamente deitado de lado?",
+      "respostas": [
+        "urano"
+      ]
+    },
+    {
+      "pergunta": "Qual é o jogo de blocos criado por Markus 'Notch' Persson?",
+      "respostas": [
+        "minecraft"
+      ]
+    },
+    {
+      "pergunta": "Qual é o chefão final clássico do The End no Minecraft?",
+      "respostas": [
+        "ender dragon",
+        "dragao do fim"
+      ]
+    },
+    {
+      "pergunta": "Qual criatura verde explode silenciosamente atrás dos jogadores no Minecraft?",
+      "respostas": [
+        "creeper"
+      ]
+    },
+    {
+      "pergunta": "Qual minério azul raro é famoso para fazer picaretas fortes no Minecraft?",
+      "respostas": [
+        "diamante"
+      ]
+    },
+    {
+      "pergunta": "Qual minério ainda mais forte que diamante existe no Nether do Minecraft?",
+      "respostas": [
+        "netherita",
+        "netherite"
+      ]
+    },
+    {
+      "pergunta": "Qual bloco preto é necessário para montar o portal do Nether?",
+      "respostas": [
+        "obsidiana",
+        "obsidian"
+      ]
+    },
+    {
+      "pergunta": "Qual linguagem de programação derivada de Lua é usada no Roblox Studio?",
+      "respostas": [
+        "luau",
+        "lua"
+      ]
+    },
+    {
+      "pergunta": "Qual é a moeda virtual usada dentro do Roblox?",
+      "respostas": [
+        "robux"
+      ]
+    },
+    {
+      "pergunta": "Qual encanador de boné vermelho é o mascote da Nintendo?",
+      "respostas": [
+        "mario",
+        "super mario"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do irmão de boné verde do Mario?",
+      "respostas": [
+        "luigi"
+      ]
+    },
+    {
+      "pergunta": "Qual ouriço azul super veloz é mascote da Sega?",
+      "respostas": [
+        "sonic"
+      ]
+    },
+    {
+      "pergunta": "Qual Pokémon amarelo elétrico é o parceiro clássico do Ash?",
+      "respostas": [
+        "pikachu"
+      ]
+    },
+    {
+      "pergunta": "Em qual jogo os tripulantes tentam descobrir quem é o Impostor?",
+      "respostas": [
+        "among us"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do herói de túnica verde da série The Legend of Zelda?",
+      "respostas": [
+        "link"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do universo de heróis onde existem Homem-Aranha e Vingadores?",
+      "respostas": [
+        "marvel"
+      ]
+    },
+    {
+      "pergunta": "Qual é a identidade secreta do Homem-Aranha original?",
+      "respostas": [
+        "peter parker"
+      ]
+    },
+    {
+      "pergunta": "Qual é a identidade secreta do Homem de Ferro?",
+      "respostas": [
+        "tony stark"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do martelo mágico do Thor?",
+      "respostas": [
+        "mjolnir"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do escudo de metal especial do Capitão América?",
+      "respostas": [
+        "vibranium"
+      ]
+    },
+    {
+      "pergunta": "Quantas Joias do Infinito existem na Marvel?",
+      "respostas": [
+        "6",
+        "seis"
+      ]
+    },
+    {
+      "pergunta": "Qual vilão roxo coletou as Joias do Infinito em Guerra Infinita?",
+      "respostas": [
+        "thanos"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome verdadeiro do Batman?",
+      "respostas": [
+        "bruce wayne"
+      ]
+    },
+    {
+      "pergunta": "Qual é o planeta natal do Superman?",
+      "respostas": [
+        "krypton"
+      ]
+    },
+    {
+      "pergunta": "Qual é a fraqueza clássica do Superman?",
+      "respostas": [
+        "kryptonita"
+      ]
+    },
+    {
+      "pergunta": "Qual linguagem de programação roda este bot no Node.js?",
+      "respostas": [
+        "javascript",
+        "js"
+      ]
+    },
+    {
+      "pergunta": "O que significa a sigla HTML na web?",
+      "respostas": [
+        "hypertext markup language"
+      ]
+    },
+    {
+      "pergunta": "Qual linguagem de estilo controla cores e fontes nas páginas da web?",
+      "respostas": [
+        "css"
+      ]
+    },
+    {
+      "pergunta": "Qual aplicativo de terminal no Android permite rodar Linux e Node.js?",
+      "respostas": [
+        "termux"
+      ]
+    },
+    {
+      "pergunta": "Qual ferramenta de linha de comando converte vídeos, GIFs e áudios?",
+      "respostas": [
+        "ffmpeg"
+      ]
+    },
+    {
+      "pergunta": "Qual sistema operacional tem como mascote o pinguim Tux?",
+      "respostas": [
+        "linux"
+      ]
+    },
+    {
+      "pergunta": "Qual programa gratuito famoso é usado para modelagem 3D?",
+      "respostas": [
+        "blender"
+      ]
+    },
+    {
+      "pergunta": "O que significa a sigla FPS nos videogames?",
+      "respostas": [
+        "frames por segundo",
+        "frames per second",
+        "quadros por segundo"
+      ]
+    },
+    {
+      "pergunta": "Qual peça do computador guarda os arquivos permanentemente mais rápido que o HD?",
+      "respostas": [
+        "ssd"
+      ]
+    },
+    {
+      "pergunta": "Qual sigla representa a memória temporária rápida do PC/celular?",
+      "respostas": [
+        "ram"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do vilão principal de Sonic?",
+      "respostas": [
+        "eggman",
+        "dr eggman",
+        "robotnik"
+      ]
+    },
+    {
+      "pergunta": "Qual jogo de fazendinha pixel art foi criado por uma só pessoa (ConcernedApe)?",
+      "respostas": [
+        "stardew valley"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da cidade fictícia do Batman?",
+      "respostas": [
+        "gotham",
+        "gotham city"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da escola de magia de Harry Potter?",
+      "respostas": [
+        "hogwarts"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do protagonista de One Piece?",
+      "respostas": [
+        "luffy",
+        "monkey d luffy"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do protagonista ninja de cabelo loiro de Konoha?",
+      "respostas": [
+        "naruto",
+        "naruto uzumaki"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do protagonista Saiyajin de Dragon Ball?",
+      "respostas": [
+        "goku"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do anime com caçadores de onis estrelado por Tanjiro?",
+      "respostas": [
+        "demon slayer",
+        "kimetsu no yaiba"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da vila dos personagens de Naruto?",
+      "respostas": [
+        "konoha",
+        "vila da folha"
+      ]
+    },
+    {
+      "pergunta": "Em Star Wars, qual arma luminosa os Jedi usam?",
+      "respostas": [
+        "sabre de luz"
+      ]
+    },
+    {
+      "pergunta": "Em Star Wars, quem é o pai de Luke Skywalker?",
+      "respostas": [
+        "darth vader",
+        "anakin",
+        "anakin skywalker"
+      ]
+    },
+    {
+      "pergunta": "Qual estúdio japonês criou A Viagem de Chihiro e Meu Amigo Totoro?",
+      "respostas": [
+        "studio ghibli",
+        "ghibli"
+      ]
+    },
+    {
+      "pergunta": "Qual jogo de simulação de vida em texto permite virar ator, espião ou presidente?",
+      "respostas": [
+        "bitlife"
+      ]
+    },
+    {
+      "pergunta": "Qual jogo de battle royale é famoso por suas construções e danças?",
+      "respostas": [
+        "fortnite"
+      ]
+    },
+    {
+      "pergunta": "Qual empresa criou o console PlayStation?",
+      "respostas": [
+        "sony"
+      ]
+    },
+    {
+      "pergunta": "Qual empresa criou o console Xbox?",
+      "respostas": [
+        "microsoft"
+      ]
+    },
+    {
+      "pergunta": "Qual tecla de atalho copia um texto no computador?",
+      "respostas": [
+        "ctrl c",
+        "ctrl+c"
+      ]
+    },
+    {
+      "pergunta": "Qual tecla de atalho desfaz uma ação no computador?",
+      "respostas": [
+        "ctrl z",
+        "ctrl+z"
+      ]
+    },
+    {
+      "pergunta": "Qual código HTTP significa 'Página não encontrada'?",
+      "respostas": [
+        "404"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do assistente de IA do Homem de Ferro?",
+      "respostas": [
+        "jarvis"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da irmã adotiva da Viúva Negra (Natasha) interpretada por Florence Pugh?",
+      "respostas": [
+        "yelena",
+        "yelena belova"
+      ]
+    },
+    {
+      "pergunta": "Em que ano o Brasil foi descoberto pelos portugueses (chegada de Cabral)?",
+      "respostas": [
+        "1500"
+      ]
+    },
+    {
+      "pergunta": "Em que ano foi proclamada a Independência do Brasil?",
+      "respostas": [
+        "1822"
+      ]
+    },
+    {
+      "pergunta": "Em que ano foi proclamada a República no Brasil?",
+      "respostas": [
+        "1889"
+      ]
+    },
+    {
+      "pergunta": "Quem pintou a Mona Lisa?",
+      "respostas": [
+        "leonardo da vinci",
+        "da vinci"
+      ]
+    },
+    {
+      "pergunta": "Quem pintou 'A Noite Estrelada'?",
+      "respostas": [
+        "van gogh",
+        "vincent van gogh"
+      ]
+    },
+    {
+      "pergunta": "Quem pintou o quadro brasileiro 'Abaporu'?",
+      "respostas": [
+        "tarsila do amaral",
+        "tarsila"
+      ]
+    },
+    {
+      "pergunta": "Quem criou a Turma da Mônica?",
+      "respostas": [
+        "mauricio de sousa",
+        "mauricio de souza"
+      ]
+    },
+    {
+      "pergunta": "Qual foi a primeira revista em quadrinhos infantil brasileira lançada em 1905?",
+      "respostas": [
+        "o tico tico",
+        "tico tico"
+      ]
+    },
+    {
+      "pergunta": "Qual personagem da Turma da Mônica troca o R pelo L?",
+      "respostas": [
+        "cebolinha"
+      ]
+    },
+    {
+      "pergunta": "Qual personagem da Turma da Mônica morre de medo de água?",
+      "respostas": [
+        "cascao"
+      ]
+    },
+    {
+      "pergunta": "Qual personagem da Turma da Mônica adora melancia?",
+      "respostas": [
+        "magali"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do coelhinho azul da Mônica?",
+      "respostas": [
+        "sansao"
+      ]
+    },
+    {
+      "pergunta": "Qual cartunista brasileiro criou o personagem Armandinho?",
+      "respostas": [
+        "alexandre beck"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do tigre de pelúcia amigo do Calvin nas tirinhas?",
+      "respostas": [
+        "haroldo",
+        "hobbes"
+      ]
+    },
+    {
+      "pergunta": "Qual gato laranja das tirinhas odeia segundas-feiras e ama lasanha?",
+      "respostas": [
+        "garfield"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do cachorrinho beagle branco das tirinhas Peanuts?",
+      "respostas": [
+        "snoopy"
+      ]
+    },
+    {
+      "pergunta": "Qual cartunista brasileiro criou o Menino Maluquinho e a Turma do Pererê?",
+      "respostas": [
+        "ziraldo"
+      ]
+    },
+    {
+      "pergunta": "Qual escritor inglês escreveu Romeu e Julieta?",
+      "respostas": [
+        "shakespeare",
+        "william shakespeare"
+      ]
+    },
+    {
+      "pergunta": "Qual escritor brasileiro escreveu Dom Casmurro?",
+      "respostas": [
+        "machado de assis"
+      ]
+    },
+    {
+      "pergunta": "Qual escritor brasileiro criou o Sítio do Picapau Amarelo?",
+      "respostas": [
+        "monteiro lobato"
+      ]
+    },
+    {
+      "pergunta": "Qual é a boneca de pano falante do Sítio do Picapau Amarelo?",
+      "respostas": [
+        "emilia"
+      ]
+    },
+    {
+      "pergunta": "Qual civilização antiga construiu as pirâmides do Egito?",
+      "respostas": [
+        "egipcios",
+        "egito antigo"
+      ]
+    },
+    {
+      "pergunta": "Qual civilização antiga criou os Jogos Olímpicos originais?",
+      "respostas": [
+        "grecia",
+        "gregos",
+        "grecia antiga"
+      ]
+    },
+    {
+      "pergunta": "Quem foi o primeiro humano a pisar na Lua em 1969?",
+      "respostas": [
+        "neil armstrong",
+        "armstrong"
+      ]
+    },
+    {
+      "pergunta": "Qual brasileiro é conhecido mundialmente como o Pai da Aviação (14-Bis)?",
+      "respostas": [
+        "santos dumont"
+      ]
+    },
+    {
+      "pergunta": "Qual navio famoso afundou em 1912 após bater num iceberg?",
+      "respostas": [
+        "titanic"
+      ]
+    },
+    {
+      "pergunta": "Qual muro famoso caiu em 1989 dividindo uma cidade alemã?",
+      "respostas": [
+        "muro de berlim",
+        "berlim"
+      ]
+    },
+    {
+      "pergunta": "Qual instrumento musical de 6 cordas é a marca registrada do Luka Couffaine?",
+      "respostas": [
+        "guitarra",
+        "violao"
+      ]
+    },
+    {
+      "pergunta": "Quantas notas musicais naturais existem na escala básica (Dó a Si)?",
+      "respostas": [
+        "7",
+        "sete"
+      ]
+    },
+    {
+      "pergunta": "Qual instrumento tem teclas pretas e brancas e martelos internos?",
+      "respostas": [
+        "piano"
+      ]
+    },
+    {
+      "pergunta": "Qual gênero musical brasileiro surgiu no Rio de Janeiro e domina o Carnaval?",
+      "respostas": [
+        "samba"
+      ]
+    },
+    {
+      "pergunta": "Qual dança típica do Nordeste brasileiro é tocada com sanfona, zabumba e triângulo?",
+      "respostas": [
+        "forro"
+      ]
+    },
+    {
+      "pergunta": "Qual é a arte marcial/dança afro-brasileira acompanhada de berimbau?",
+      "respostas": [
+        "capoeira"
+      ]
+    },
+    {
+      "pergunta": "Qual palavra em quadrinhos representa sons como 'POW!', 'CRASH!' e 'BOOM!'?",
+      "respostas": [
+        "onomatopeia"
+      ]
+    },
+    {
+      "pergunta": "Qual festa popular brasileira acontece em junho com quadrilha e fogueira?",
+      "respostas": [
+        "festa junina",
+        "sao joao"
+      ]
+    },
+    {
+      "pergunta": "Qual comida típica natalina italiana tem frutas cristalizadas ou gotas de chocolate?",
+      "respostas": [
+        "panetone",
+        "chocotone"
+      ]
+    },
+    {
+      "pergunta": "Qual animal simboliza a paz carregando um ramo de oliveira?",
+      "respostas": [
+        "pomba",
+        "pombo"
+      ]
+    },
+    {
+      "pergunta": "Quantas cores existem tradicionalmente no arco-íris?",
+      "respostas": [
+        "7",
+        "sete"
+      ]
+    },
+    {
+      "pergunta": "Qual era o nome do império governado por Júlio César?",
+      "respostas": [
+        "roma",
+        "imperio romano"
+      ]
+    },
+    {
+      "pergunta": "Qual deus grego governa os mares com um tridente?",
+      "respostas": [
+        "poseidon"
+      ]
+    },
+    {
+      "pergunta": "Qual deus grego é o rei do Olimpo e senhor dos raios?",
+      "respostas": [
+        "zeus"
+      ]
+    },
+    {
+      "pergunta": "Qual deusa grega representa a sabedoria e a estratégia?",
+      "respostas": [
+        "atena"
+      ]
+    },
+    {
+      "pergunta": "Qual deus nórdico carrega o martelo Mjölnir?",
+      "respostas": [
+        "thor"
+      ]
+    },
+    {
+      "pergunta": "Qual deus nórdico é conhecido como o deus da trapaça?",
+      "respostas": [
+        "loki"
+      ]
+    },
+    {
+      "pergunta": "Em qual país nasceu o teatro de sombras e a bússola?",
+      "respostas": [
+        "china"
+      ]
+    },
+    {
+      "pergunta": "Qual famoso monumento de Paris foi inaugurado em 1889?",
+      "respostas": [
+        "torre eiffel"
+      ]
+    },
+    {
+      "pergunta": "Qual museu famoso de Paris abriga a Mona Lisa?",
+      "respostas": [
+        "louvre",
+        "museu do louvre"
+      ]
+    },
+    {
+      "pergunta": "Qual animal do folclore brasileiro tem os pés virados para trás?",
+      "respostas": [
+        "curupira"
+      ]
+    },
+    {
+      "pergunta": "Qual personagem do folclore brasileiro tem uma perna só e gorro vermelho?",
+      "respostas": [
+        "saci",
+        "saci perere"
+      ]
+    },
+    {
+      "pergunta": "Qual criatura do folclore brasileiro é uma cobra de fogo que protege as matas?",
+      "respostas": [
+        "boitata"
+      ]
+    },
+    {
+      "pergunta": "Qual instrumento de corda pequeno de 4 cordas veio do Havaí?",
+      "respostas": [
+        "ukulele"
+      ]
+    },
+    {
+      "pergunta": "Qual compositor alemão escreveu a 9ª Sinfonia mesmo estando surdo?",
+      "respostas": [
+        "beethoven"
+      ]
+    },
+    {
+      "pergunta": "Qual é o idioma mais falado no Brasil?",
+      "respostas": [
+        "portugues"
+      ]
+    },
+    {
+      "pergunta": "Qual é o idioma oficial falado em Paris?",
+      "respostas": [
+        "frances"
+      ]
+    },
+    {
+      "pergunta": "Em que mês comemoramos o Natal?",
+      "respostas": [
+        "dezembro"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 7 x 8?",
+      "respostas": [
+        "56"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 9 x 9?",
+      "respostas": [
+        "81"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 12 x 12?",
+      "respostas": [
+        "144"
+      ]
+    },
+    {
+      "pergunta": "Qual é a raiz quadrada de 64?",
+      "respostas": [
+        "8"
+      ]
+    },
+    {
+      "pergunta": "Qual é a raiz quadrada de 81?",
+      "respostas": [
+        "9"
+      ]
+    },
+    {
+      "pergunta": "Qual é a raiz quadrada de 100?",
+      "respostas": [
+        "10"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 25% de 200?",
+      "respostas": [
+        "50"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 10% de 350?",
+      "respostas": [
+        "35"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 50% de 84?",
+      "respostas": [
+        "42"
+      ]
+    },
+    {
+      "pergunta": "Quantos graus tem a soma dos ângulos internos de um triângulo?",
+      "respostas": [
+        "180",
+        "180 graus"
+      ]
+    },
+    {
+      "pergunta": "Quantos lados tem um octógono?",
+      "respostas": [
+        "8",
+        "oito"
+      ]
+    },
+    {
+      "pergunta": "Quantos lados tem um pentágono?",
+      "respostas": [
+        "5",
+        "cinco"
+      ]
+    },
+    {
+      "pergunta": "Qual é o único número primo par?",
+      "respostas": [
+        "2",
+        "dois"
+      ]
+    },
+    {
+      "pergunta": "Quantos segundos existem em 1 minuto?",
+      "respostas": [
+        "60"
+      ]
+    },
+    {
+      "pergunta": "Quantos minutos existem em 2 horas?",
+      "respostas": [
+        "120"
+      ]
+    },
+    {
+      "pergunta": "Quantos meses do ano têm 28 dias?",
+      "respostas": [
+        "12",
+        "todos"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 2 elevado à 3ª potência (2³)?",
+      "respostas": [
+        "8"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 5 elevado ao quadrado (5²)?",
+      "respostas": [
+        "25"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 100 dividido por 4?",
+      "respostas": [
+        "25"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 15 + 27?",
+      "respostas": [
+        "42"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 1000 - 350?",
+      "respostas": [
+        "650"
+      ]
+    },
+    {
+      "pergunta": "Qual número romano representa o valor 10?",
+      "respostas": [
+        "x"
+      ]
+    },
+    {
+      "pergunta": "Qual número romano representa o valor 50?",
+      "respostas": [
+        "l"
+      ]
+    },
+    {
+      "pergunta": "Qual número romano representa o valor 100?",
+      "respostas": [
+        "c"
+      ]
+    },
+    {
+      "pergunta": "Qual número vem depois na sequência: 2, 4, 8, 16, ...?",
+      "respostas": [
+        "32"
+      ]
+    },
+    {
+      "pergunta": "Qual número vem depois na sequência: 1, 1, 2, 3, 5, 8, ...?",
+      "respostas": [
+        "13"
+      ]
+    },
+    {
+      "pergunta": "Quantos jogadores de cada time entram em campo no futebol?",
+      "respostas": [
+        "11",
+        "onze"
+      ]
+    },
+    {
+      "pergunta": "Quantos jogadores de cada time jogam em quadra no basquete?",
+      "respostas": [
+        "5",
+        "cinco"
+      ]
+    },
+    {
+      "pergunta": "Quantos jogadores de cada time jogam em quadra no vôlei?",
+      "respostas": [
+        "6",
+        "seis"
+      ]
+    },
+    {
+      "pergunta": "Quantas Copas do Mundo de futebol masculino o Brasil já venceu?",
+      "respostas": [
+        "5",
+        "cinco"
+      ]
+    },
+    {
+      "pergunta": "Qual esporte usa raquete e uma bolinha amarela numa quadra com rede?",
+      "respostas": [
+        "tenis"
+      ]
+    },
+    {
+      "pergunta": "Qual esporte olímpico usa florete, espada ou sabre (esporte do Adrien e da Kagami)?",
+      "respostas": [
+        "esgrima"
+      ]
+    },
+    {
+      "pergunta": "Qual jogo de tabuleiro tem 64 casas e peças como Rei, Dama e Cavalo?",
+      "respostas": [
+        "xadrez"
+      ]
+    },
+    {
+      "pergunta": "Qual é o objetivo final de uma partida de xadrez?",
+      "respostas": [
+        "xeque mate",
+        "xeque-mate"
+      ]
+    },
+    {
+      "pergunta": "Quantas cartas tem um baralho tradicional sem os coringas?",
+      "respostas": [
+        "52"
+      ]
+    },
+    {
+      "pergunta": "Em um dado comum de 6 lados, quanto dá a soma de dois lados opostos?",
+      "respostas": [
+        "7",
+        "sete"
+      ]
+    },
+    {
+      "pergunta": "Qual esporte se joga em mesas com tacos e bolas coloridas numeradas?",
+      "respostas": [
+        "sinuca",
+        "bilhar"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do movimento acrobático de ficar equilibrado sobre as mãos?",
+      "respostas": [
+        "parada de mao",
+        "bananeira"
+      ]
+    },
+    {
+      "pergunta": "Em que país nasceram as artes marciais Judô e Karatê?",
+      "respostas": [
+        "japao"
+      ]
+    },
+    {
+      "pergunta": "Qual país é a terra natal do Taekwondo?",
+      "respostas": [
+        "coreia",
+        "coreia do sul"
+      ]
+    },
+    {
+      "pergunta": "Qual cor de faixa geralmente representa o nível avançado no judô/karatê?",
+      "respostas": [
+        "preta"
+      ]
+    },
+    {
+      "pergunta": "Qual é o dobro de 37?",
+      "respostas": [
+        "74"
+      ]
+    },
+    {
+      "pergunta": "Qual é a metade de 96?",
+      "respostas": [
+        "48"
+      ]
+    },
+    {
+      "pergunta": "Se um produto custa R$ 100 e tem 30% de desconto, quanto você paga?",
+      "respostas": [
+        "70",
+        "70 reais"
+      ]
+    },
+    {
+      "pergunta": "Quantos centímetros existem em 1 metro?",
+      "respostas": [
+        "100"
+      ]
+    },
+    {
+      "pergunta": "Quantos metros existem em 1 quilômetro?",
+      "respostas": [
+        "1000"
+      ]
+    },
+    {
+      "pergunta": "Quantos gramas existem em 1 quilograma?",
+      "respostas": [
+        "1000"
+      ]
+    },
+    {
+      "pergunta": "Qual forma geométrica não tem nenhum vértice (canto)?",
+      "respostas": [
+        "circulo",
+        "esfera"
+      ]
+    },
+    {
+      "pergunta": "Qual é o valor aproximado de Pi (π) com duas casas decimais?",
+      "respostas": [
+        "3,14",
+        "3.14"
+      ]
+    },
+    {
+      "pergunta": "Quanto é 0 multiplicado por 999?",
+      "respostas": [
+        "0",
+        "zero"
+      ]
+    },
+    {
+      "pergunta": "Quantas horas tem uma semana inteira (7 x 24)?",
+      "respostas": [
+        "168"
+      ]
+    },
+    {
+      "pergunta": "Se hoje é sábado, que dia será daqui a 3 dias?",
+      "respostas": [
+        "terca",
+        "terca feira"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do cheiro de terra molhada após a chuva?",
+      "respostas": [
+        "petricor"
+      ]
+    },
+    {
+      "pergunta": "Qual animal é conhecido como o 'Rei da Selva'?",
+      "respostas": [
+        "leao"
+      ]
+    },
+    {
+      "pergunta": "Qual é o animal mais alto do mundo?",
+      "respostas": [
+        "girafa"
+      ]
+    },
+    {
+      "pergunta": "Qual animal dorme quase o dia inteiro pendurado em árvores e é super lento?",
+      "respostas": [
+        "preguica",
+        "bicho preguica"
+      ]
+    },
+    {
+      "pergunta": "Qual animal brasileiro é o maior roedor do mundo?",
+      "respostas": [
+        "capivara"
+      ]
+    },
+    {
+      "pergunta": "Qual ave brasileira tem um bico enorme e colorido?",
+      "respostas": [
+        "tucano"
+      ]
+    },
+    {
+      "pergunta": "Qual inseto produz o mel?",
+      "respostas": [
+        "abelha"
+      ]
+    },
+    {
+      "pergunta": "Qual fruta seca dá origem à uva-passa?",
+      "respostas": [
+        "uva"
+      ]
+    },
+    {
+      "pergunta": "Qual fruta é o ingrediente principal do guacamole?",
+      "respostas": [
+        "abacate"
+      ]
+    },
+    {
+      "pergunta": "Qual ingrediente principal faz o chocolate?",
+      "respostas": [
+        "cacau"
+      ]
+    },
+    {
+      "pergunta": "Qual país é famoso pela pizza e pelo macarrão?",
+      "respostas": [
+        "italia"
+      ]
+    },
+    {
+      "pergunta": "Qual país é famoso pelo sushi e pelo ramen?",
+      "respostas": [
+        "japao"
+      ]
+    },
+    {
+      "pergunta": "Qual país é famoso pelo croissant e pelo macaron?",
+      "respostas": [
+        "franca"
+      ]
+    },
+    {
+      "pergunta": "Qual filme da Disney/Pixar mostra emoções como Alegria, Tristeza e Ansiedade?",
+      "respostas": [
+        "divertida mente"
+      ]
+    },
+    {
+      "pergunta": "Qual filme da Disney tem as irmãs Elsa e Anna?",
+      "respostas": [
+        "frozen"
+      ]
+    },
+    {
+      "pergunta": "Qual filme da Pixar tem os brinquedos Woody e Buzz Lightyear?",
+      "respostas": [
+        "toy story"
+      ]
+    },
+    {
+      "pergunta": "Qual filme da Pixar conta a história de Miguel no Dia dos Mortos?",
+      "respostas": [
+        "viva",
+        "coco",
+        "viva a vida e uma festa"
+      ]
+    },
+    {
+      "pergunta": "Qual filme de animação tem o dragão Banguela e o viking Soluço?",
+      "respostas": [
+        "como treinar o seu dragao"
+      ]
+    },
+    {
+      "pergunta": "Qual filme do Homem-Aranha mistura vários estilos de animação com Miles Morales?",
+      "respostas": [
+        "aranhaverso",
+        "homem aranha no aranhaverso"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do ogro verde que mora no pântano?",
+      "respostas": [
+        "shrek"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do peixe-palhaço perdido no oceano no filme da Pixar?",
+      "respostas": [
+        "nemo",
+        "procurando nemo"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome da peixinha azul esquecida amiga do Marlin?",
+      "respostas": [
+        "dory"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do ratinho chef de cozinha de Paris na Pixar?",
+      "respostas": [
+        "remy",
+        "ratatouille"
+      ]
+    },
+    {
+      "pergunta": "Qual desenho se passa na cidade misteriosa de Gravity Falls com Dipper e Mabel?",
+      "respostas": [
+        "gravity falls"
+      ]
+    },
+    {
+      "pergunta": "Qual é o nome do triângulo amarelo vilão de Gravity Falls?",
+      "respostas": [
+        "bill",
+        "bill cipher"
+      ]
+    },
+    {
+      "pergunta": "Qual desenho tem os personagens Finn, o Humano e Jake, o Cão?",
+      "respostas": [
+        "hora de aventura"
+      ]
+    },
+    {
+      "pergunta": "Qual série de animação tem Aang dominando os quatro elementos?",
+      "respostas": [
+        "avatar",
+        "avatar a lenda de aang"
+      ]
+    },
+    {
+      "pergunta": "Qual doce brasileiro leva leite condensado, manteiga e chocolate em pó?",
+      "respostas": [
+        "brigadeiro"
+      ]
+    },
+    {
+      "pergunta": "Qual salgado brasileiro em formato de gota leva frango desfiado?",
+      "respostas": [
+        "coxinha"
+      ]
+    },
+    {
+      "pergunta": "Qual pãozinho mineiro famoso é feito com polvilho e queijo?",
+      "respostas": [
+        "pao de queijo"
+      ]
+    },
+    {
+      "pergunta": "Qual bebida quente brasileira vem de grãos torrados e dá energia?",
+      "respostas": [
+        "cafe"
+      ]
+    },
+    {
+      "pergunta": "Qual objeto usamos para olhar estrelas bem distantes no céu?",
+      "respostas": [
+        "telescopio"
+      ]
+    },
+    {
+      "pergunta": "Qual objeto usamos para ver células minúsculas?",
+      "respostas": [
+        "microscopio"
+      ]
+    },
+    {
+      "pergunta": "Qual objeto tem agulha magnética que aponta sempre para o norte?",
+      "respostas": [
+        "bussola"
+      ]
+    },
+    {
+      "pergunta": "Quantas estações do ano existem?",
+      "respostas": [
+        "4",
+        "quatro"
+      ]
+    },
+    {
+      "pergunta": "Qual estação do ano é conhecida pela queda das folhas?",
+      "respostas": [
+        "outono"
+      ]
+    },
+    {
+      "pergunta": "Qual estação do ano é conhecida pelo desabrochar das flores?",
+      "respostas": [
+        "primavera"
+      ]
+    },
+    {
+      "pergunta": "Qual estação do ano é a mais fria?",
+      "respostas": [
+        "inverno"
+      ]
+    },
+    {
+      "pergunta": "Qual estação do ano é a mais quente?",
+      "respostas": [
+        "verao"
+      ]
+    },
+    {
+      "pergunta": "Qual sentido humano usamos com os olhos?",
+      "respostas": [
+        "visao"
+      ]
+    },
+    {
+      "pergunta": "Qual sentido humano usamos com os ouvidos?",
+      "respostas": [
+        "audicao"
+      ]
+    },
+    {
+      "pergunta": "Qual sentido humano usamos com o nariz?",
+      "respostas": [
+        "olfato"
+      ]
+    },
+    {
+      "pergunta": "Qual sentido humano usamos com a língua?",
+      "respostas": [
+        "paladar"
+      ]
+    },
+    {
+      "pergunta": "Qual sentido humano sentimos pela pele?",
+      "respostas": [
+        "tato"
+      ]
+    },
+    {
+      "pergunta": "Qual palavra se lê igual de frente pra trás e de trás pra frente (ex: ARARA, OVO)?",
+      "respostas": [
+        "palindromo"
+      ]
+    }
+  ],
+  "ppp": [
+    "Luka Couffaine (Miraculous)",
+    "Adrien Agreste (Miraculous)",
+    "Marinette Dupain-Cheng (Miraculous)",
+    "Kagami Tsurugi (Miraculous)",
+    "Alya Césaire (Miraculous)",
+    "Nino Lahiffe (Miraculous)",
+    "Juleka Couffaine (Miraculous)",
+    "Félix Fathom (Miraculous)",
+    "Zoé Lee (Miraculous)",
+    "Cat Noir (Miraculous)",
+    "Ladybug (Miraculous)",
+    "Viperion (Miraculous)",
+    "Homem-Aranha (Tom Holland)",
+    "Yelena Belova (Marvel)",
+    "Wanda Maximoff (Marvel)",
+    "Thor (Marvel)",
+    "Loki (Marvel)",
+    "Homem de Ferro (Marvel)",
+    "Capitão América (Marvel)",
+    "Natasha Romanoff (Marvel)",
+    "Doutor Estranho (Marvel)",
+    "Peter Quill / Senhor das Estrelas",
+    "Gwen Stacy (Aranhaverso)",
+    "Miles Morales (Aranhaverso)",
+    "Batman (DC)",
+    "Mulher-Maravilha (DC)",
+    "Asa Noturna (DC)",
+    "Ravena (Jovens Titãs)",
+    "Estelar (Jovens Titãs)",
+    "Mutano (Jovens Titãs)",
+    "Robin (Jovens Titãs)",
+    "Arlequina (DC)",
+    "Supergirl (DC)",
+    "Satoru Gojo (Jujutsu Kaisen)",
+    "Megumi Fushiguro (Jujutsu Kaisen)",
+    "Nobara Kugisaki (Jujutsu Kaisen)",
+    "Yuji Itadori (Jujutsu Kaisen)",
+    "Tanjiro Kamado (Demon Slayer)",
+    "Nezuko Kamado (Demon Slayer)",
+    "Shinobu Kocho (Demon Slayer)",
+    "Tomioka Giyu (Demon Slayer)",
+    "Rengoku Kyojuro (Demon Slayer)",
+    "Levi Ackerman (Attack on Titan)",
+    "Mikasa Ackerman (Attack on Titan)",
+    "Eren Yeager (Attack on Titan)",
+    "Kakashi Hatake (Naruto)",
+    "Sasuke Uchiha (Naruto)",
+    "Hinata Hyuga (Naruto)",
+    "Naruto Uzumaki (Naruto)",
+    "Itachi Uchiha (Naruto)",
+    "Sakura Haruno (Naruto)",
+    "Roronoa Zoro (One Piece)",
+    "Nami (One Piece)",
+    "Nico Robin (One Piece)",
+    "Sanji (One Piece)",
+    "Monkey D. Luffy (One Piece)",
+    "Trafalgar Law (One Piece)",
+    "Loid Forger (Spy x Family)",
+    "Yor Forger (Spy x Family)",
+    "Shoto Todoroki (My Hero Academia)",
+    "Katsuki Bakugo (My Hero Academia)",
+    "Izuku Midoriya (My Hero Academia)",
+    "Ochaco Uraraka (My Hero Academia)",
+    "Light Yagami (Death Note)",
+    "L Lawliet (Death Note)",
+    "Misa Amane (Death Note)",
+    "Killua Zoldyck (Hunter x Hunter)",
+    "Kurapika (Hunter x Hunter)",
+    "Frieren (Frieren)",
+    "Howl (O Castelo Animado)",
+    "Haku (A Viagem de Chihiro)",
+    "Violet Evergarden",
+    "Elsa (Frozen)",
+    "Flynn Rider (Enrolados)",
+    "Rapunzel (Enrolados)",
+    "Jack Frost (A Origem dos Guardiões)",
+    "Soluço (Como Treinar o Seu Dragão)",
+    "Astrid (Como Treinar o Seu Dragão)",
+    "Moana (Disney)",
+    "Mulan (Disney)",
+    "Aladdin (Disney)",
+    "Princesa Jasmine (Disney)",
+    "Príncipe Naveen (Disney)",
+    "Tiana (Disney)",
+    "Marceline (Hora de Aventura)",
+    "Princesa Jujuba (Hora de Aventura)",
+    "Marshall Lee (Hora de Aventura)",
+    "Zuko (Avatar: A Lenda de Aang)",
+    "Katara (Avatar: A Lenda de Aang)",
+    "Toph (Avatar)",
+    "Sokka (Avatar)",
+    "Korra (A Lenda de Korra)",
+    "Shego (Kim Possible)",
+    "Kim Possible",
+    "Danny Phantom",
+    "Ben Tennyson (Ben 10 Força Alienígena)",
+    "Gwen Tennyson (Ben 10)",
+    "Kevin Levin (Ben 10)",
+    "Wandinha Addams",
+    "Hermione Granger (Harry Potter)",
+    "Draco Malfoy (Harry Potter)",
+    "Harry Potter",
+    "Percy Jackson",
+    "Annabeth Chase",
+    "Leon S. Kennedy (Resident Evil)"
+  ]
+}

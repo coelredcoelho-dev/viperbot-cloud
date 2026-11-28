@@ -1,0 +1,10 @@
+{
+  "port": 3030,
+  "baseUrl": "http://127.0.0.1:3030",
+  "apiKey": "viperbot2026",
+  "nome": "ViperAPI · Tempo Ressonado",
+  "dono": "Coelred",
+  "iaApiKey": "",
+  "iaModel": "gemini-2.0-flash",
+  "iaBaseUrl": "https://api.openai.com/v1/chat/completions"
+}

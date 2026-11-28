@@ -1,0 +1,13 @@
+=== PASTA DE GIFS DE TRANSFORMACAO (MIRACULOUS) ===
+
+Cada arquivo aqui corresponde a um Kwami:
+tikki.gif, plagg.gif, sass.gif, trixx.gif, wayzz.gif, pollen.gif,
+nooroo.gif, duusu.gif, kaalki.gif, fluff.gif, longg.gif, mullo.gif,
+roarr.gif, barkk.gif, daizzi.gif, stompp.gif, ziggy.gif, xuppu.gif,
+orikko.gif, liiri.gif
+
+COMO TROCAR PELO GIF REAL DO PERSONAGEM SE TRANSFORMANDO:
+1) JEITO FACIL (direto no WhatsApp!): responda o GIF/video com:
+   !setgiftransformacao tikki   (ou sass, plagg, etc.)
+2) JEITO MANUAL: substitua o arquivo aqui dentro (preferencialmente .mp4 para animar no WhatsApp)
+   ou coloque o .gif e rode: npm run converter-gifs

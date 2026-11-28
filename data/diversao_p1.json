@@ -1,0 +1,920 @@
+{
+  "verdades": [
+    "Qual foi a maior vergonha que você já passou na frente de um crush?",
+    "Você já fingiu estar dormindo para não responder alguém no WhatsApp?",
+    "Qual música você canta escondido(a) mas teria vergonha de admitir?",
+    "Quem deste grupo você levaria para uma ilha deserta?",
+    "Você já mandou mensagem no grupo errado falando de alguém que estava nele?",
+    "Qual foi a maior mentira inocente que você contou pra faltar a um compromisso?",
+    "Quem aqui do grupo tem a risada mais engraçada?",
+    "Você já stalkeou alguém tão fundo que curtiu uma foto de 2019 sem querer?",
+    "Qual é a sua mania mais estranha quando está sozinho(a) em casa?",
+    "Se pudesse ler a mente de uma pessoa daqui por 5 minutos, quem seria?",
+    "Você já deu uma desculpa esfarrapada para sair de uma call?",
+    "Qual personagem de desenho ou anime foi seu primeiro crush?",
+    "Você já chorou assistindo um filme infantil ou desenho animado? Qual?",
+    "Qual foi o presente mais estranho que você já ganhou na vida?",
+    "Se você tivesse que trocar de celular com alguém do grupo por 1 hora, quem escolheria?",
+    "Qual é a foto mais constrangedora que existe na sua galeria agora?",
+    "Você já falou sozinho(a) no espelho fingindo estar dando uma entrevista?",
+    "Qual comida todo mundo ama mas você acha superestimada?",
+    "Quem do grupo sobreviveria menos tempo em um apocalipse zumbi?",
+    "Você já copiou resposta da internet em um trabalho e fingiu que era sua?",
+    "Qual foi o sonho mais maluco que você já teve e lembra até hoje?",
+    "Você já riu em uma hora séria em que NÃO podia rir de jeito nenhum?",
+    "Qual é o maior segredo engraçado da sua infância?",
+    "Você já ficou com ciúmes de um amigo(a) sem falar nada?",
+    "Qual hábito irritante você sabe que tem mas não consegue parar?",
+    "Se pudesse apagar um momento embaraçoso da sua memória, qual seria?",
+    "Você já fingiu que entendeu uma piada só para não parecer perdido(a)?",
+    "Quem aqui do grupo demora mais para responder mensagem?",
+    "Você já derrubou o celular na própria cara enquanto mexia deitado(a)?",
+    "Qual foi a coisa mais cara que você quebrou sem querer?",
+    "Você já inventou que estava sem bateria para encerrar uma conversa?",
+    "Qual apelido de infância você morre de medo que descubram?",
+    "Você já escreveu um textão enorme e apagou tudo mandando só 'ok'?",
+    "Qual pessoa famosa você teria coragem de pedir em namoro?",
+    "Você já cantou a letra de uma música em inglês totalmente errada achando que estava arrasando?",
+    "Qual é o seu maior medo bobo (tipo barata voadora ou escuro)?",
+    "Quem deste grupo você acha que ficaria famoso(a) primeiro?",
+    "Você já comeu algo que caiu no chão usando a 'regra dos 5 segundos'?",
+    "Qual foi o maior tempo que você ficou sem dormir jogando ou conversando?",
+    "Você já fingiu não ver alguém conhecido na rua para não ter que cumprimentar?",
+    "Qual é a sua maior qualidade que quase ninguém percebe?",
+    "Se você pudesse voltar 1 dia no tempo, o que mudaria?",
+    "Você já ficou acordado(a) às 3h da manhã pensando em uma vergonha de 4 anos atrás?",
+    "Quem aqui do grupo é o(a) mais dramático(a)?",
+    "Você já mandou um áudio de mais de 5 minutos desabafando?",
+    "Qual é a série ou desenho que você já assistiu mais vezes na vida?",
+    "Você já se apaixonou por alguém que conheceu jogando online?",
+    "Qual foi a coisa mais impulsiva que você já fez?",
+    "Você já teve uma conversa inteira imaginária no banho vencendo uma discussão?",
+    "Quem do grupo você escolheria como parceiro(a) de crime em um filme?",
+    "Você já olhou a conversa de alguém por cima do ombro por pura curiosidade?",
+    "Qual é a coisa mais estranha que você já pesquisou no Google?",
+    "Você já fingiu gostar de uma comida para não magoar quem cozinhou?",
+    "Qual música te faz dançar automaticamente mesmo cansado(a)?",
+    "Você já esqueceu o nome de alguém segundos depois de a pessoa se apresentar?",
+    "Quem aqui do grupo mais parece um vilão de novela mexicana?",
+    "Você já riu de um meme seu mesmo antes de mandar no grupo?",
+    "Qual foi o pior corte de cabelo que você já teve?",
+    "Você já mandou mensagem pra pessoa errada achando que era seu melhor amigo?",
+    "Qual superpoder você usaria só para coisas totalmente preguiçosas?",
+    "Você já leu uma mensagem pela notificação para não dar o 'visto azul'?",
+    "Quem deste grupo você acha que guarda mais segredos?",
+    "Você já tropeçou no nada em público e olhou para trás culpando o chão?",
+    "Qual foi o jogo que mais te fez passar raiva na vida?",
+    "Você já deixou alguém no vácuo por dias e depois respondeu 'desculpa, não vi'?",
+    "Se pudesse viver dentro do universo de um desenho ou jogo, qual escolheria?",
+    "Qual é a coisa mais fofa que já fizeram por você?",
+    "Você já ficou com vergonha de pedir algo simples para um atendente?",
+    "Quem do grupo daria o pior conselho amoroso?",
+    "Você já gravou um vídeo cantando ou dançando e apagou imediatamente?",
+    "Qual é o seu maior sonho maluco para o futuro?",
+    "Você já colocou o despertador de 5 em 5 minutos e mesmo assim se atrasou?",
+    "Quem daqui você acha que seria o primeiro a ser akumatizado em Paris?",
+    "Você já disse 'já estou saindo' quando ainda nem tinha levantado da cama?",
+    "Qual foi a última coisa que te fez rir até doer a barriga?",
+    "Você já teve medo de um filme de terror e dormiu de luz acesa?",
+    "Qual mania dos outros te tira do sério rapidinho?",
+    "Você já se arrependeu de ter mandado uma figurinha na hora errada?",
+    "Quem deste grupo você confia de olhos fechados?",
+    "Você já escondeu um doce ou lanche para ninguém comer antes de você?",
+    "Qual é a primeira coisa que você repara quando conhece alguém novo?",
+    "Você já tentou fazer uma receita da internet e deu totalmente errado?",
+    "Quem aqui do grupo tem o melhor gosto musical?",
+    "Você já entrou em um cômodo e esqueceu completamente o que ia fazer lá?",
+    "Qual foi a maior coincidência que já aconteceu na sua vida?",
+    "Você já deu risada de um erro de digitação seu por vários minutos?",
+    "Se pudesse jantar com qualquer personagem fictício, quem seria?",
+    "Você já ficou com preguiça de levantar para apagar a luz e tentou jogar algo no interruptor?",
+    "Qual é a coisa mais aleatória que te deixa feliz instantaneamente?",
+    "Quem do grupo você acha que seria um ótimo detetive?",
+    "Você já usou uma meia diferente da outra torcendo para ninguém reparar?",
+    "Qual foi o elogio que você recebeu e nunca mais esqueceu?",
+    "Você já começou a contar uma história e esqueceu o final no meio?",
+    "Quem deste grupo tem mais cara de quem fala dormindo?",
+    "Você já salvou um print de conversa só para mostrar pros amigos depois?",
+    "Qual é o seu 'guilty pleasure' (algo brega que você adora)?",
+    "Você já mandou um 'kkk' seco estando com a cara totalmente séria?",
+    "Se sua vida fosse um filme, qual seria o título?",
+    "Você já se pegou sorrindo olhando pro celular por causa de uma mensagem?",
+    "Qual talento escondido você gostaria de acordar sabendo amanhã?",
+    "Você já fingiu estar ocupado(a) mexendo no celular só para evitar conversa?",
+    "Quem aqui do grupo mais combina com um papel de herói?",
+    "Você já deixou um áudio tocando no volume máximo no lugar errado?",
+    "Qual foi a decisão mais corajosa que você já tomou?",
+    "Se pudesse mandar uma mensagem para o seu eu de 5 anos atrás, o que diria?"
+  ],
+  "desafios": [
+    "Mande um áudio de 10 segundos cantando o refrão da primeira música que vier à cabeça!",
+    "Escreva a próxima mensagem usando apenas o cotovelo (sem corrigir!).",
+    "Mude seu recado do WhatsApp para 'Fã número 1 de pão de queijo' por 15 minutos!",
+    "Elogie sinceramente a última pessoa que mandou mensagem antes de você.",
+    "Mande a 5ª figurinha da sua aba de favoritos sem olhar antes!",
+    "Fale as próximas 3 mensagens no grupo rimando o final das frases!",
+    "Mande um áudio imitando a voz de um narrador de futebol comemorando um gol!",
+    "Escreva seu nome completo de trás para frente sem olhar para trás.",
+    "Tire print da sua tela inicial (ou diga qual é o seu papel de parede agora).",
+    "Envie uma declaração dramática de novela para o seu lanche favorito!",
+    "Fale durante 2 minutos sem usar a letra 'A' em nenhuma palavra!",
+    "Mande um áudio dando uma risada de vilão de desenho animado!",
+    "Conte uma piada tão ruim que ninguém vai rir (valendo!).",
+    "Invente um apelido carinhoso e criativo para quem jogou antes de você.",
+    "Digite uma frase inteira de olhos fechados e envie sem apagar nenhum erro!",
+    "Mande um áudio falando 'Três pratos de trigo para três tigres tristes' bem rápido!",
+    "Escreva uma mini história de 3 linhas misturando um gato, Paris e um panetone.",
+    "Responda as próximas 3 mensagens usando APENAS emojis!",
+    "Diga 3 qualidades incríveis sobre você mesmo(a) sem modéstia!",
+    "Mande um áudio imitando um gato miando pedindo comida!",
+    "Escreva uma mensagem como se fosse um cavaleiro medieval chegando no grupo.",
+    "Envie um 'Bom dia grupo' super animado mesmo se já for de madrugada!",
+    "Faça uma previsão absurda sobre o futuro da próxima pessoa que falar no chat.",
+    "Mande a última foto aleatória de objeto ou paisagem da sua galeria (nada pessoal!).",
+    "Escreva um trava-língua novo inventado por você agora mesmo.",
+    "Mande um áudio sussurrando uma teoria da conspiração boba (tipo 'pombos são drones').",
+    "Use apenas letras MAIÚSCULAS nas suas próximas 3 mensagens!",
+    "Crie uma cantada super brega usando o nome de uma fruta!",
+    "Mande um áudio imitando o som de uma guitarra fazendo um solo épico!",
+    "Faça um top 3 das melhores comidas do mundo defendendo como se fosse um tribunal.",
+    "Escreva uma mensagem fingindo que você é um robô travando: 'BIP BOP...'.",
+    "Desafie alguém do grupo no !ppt (Pedra, Papel ou Tesoura) agora mesmo!",
+    "Dê +1 de reputação (!darrep) para alguém que mereça aqui no grupo!",
+    "Conte um fato totalmente inútil mas verdadeiro que você sabe.",
+    "Mande um áudio narrando dramaticamente você bebendo um copo de água!",
+    "Fale 5 palavras que começam com a primeira letra do seu nome em 1 mensagem.",
+    "Escreva um mini poema de 4 versos sobre o Wi-Fi caindo.",
+    "Diga qual personagem de Miraculous cada uma das últimas 3 pessoas do chat seria!",
+    "Mande um áudio falando com sotaque de filme dublado antigo!",
+    "Envie sua figurinha mais engraçada e dê um título de obra de arte para ela.",
+    "Tente vencer uma rodada de !anagrama sem pedir dica!",
+    "Escreva uma frase motivacional digna de para-choque de caminhão.",
+    "Mande um áudio bocejando e dizendo que precisa de férias imediatas.",
+    "Crie um slogan publicitário vendendo uma pedra comum por 1 milhão de reais!",
+    "Responda a próxima pessoa como se você fosse o mordomo mais educado do mundo.",
+    "Cite 4 filmes ou desenhos usando apenas emojis e veja se alguém acerta!",
+    "Mande um áudio cantando 'Parabéns pra Você' em versão ópera dramática!",
+    "Escreva uma resenha 5 estrelas sobre o seu travesseiro.",
+    "Diga o alfabeto de Z até A sem errar em uma única mensagem (sem colar!).",
+    "Mande um 'Eu sou oficialmente a lenda deste chat' e aguente a zoeira!",
+    "Crie um nome de banda de rock usando a cor da sua camisa + o último objeto que você tocou.",
+    "Mande um áudio fazendo beatbox por 5 segundos!",
+    "Escreva uma mensagem fingindo que você acabou de viajar no tempo vindo de 1995.",
+    "Faça 10 polichinelos (ou alongue os braços!) e volte dizendo 'Missão cumprida!'.",
+    "Mande uma frase misteriosa em Código Morse usando !morse para o grupo decifrar!",
+    "Escolha alguém do grupo e faça um !ship com ela e um personagem famoso!",
+    "Escreva uma carta formal de reclamação para a segunda-feira.",
+    "Mande um áudio imitando um apresentador de telejornal dando uma notícia boba!",
+    "Tente marcar uma cesta de 3 pontos agora usando !basquete!",
+    "Fale 3 coisas pelas quais você é grato(a) hoje.",
+    "Escreva uma mensagem sem usar nenhum espaço entre as palavras!",
+    "Mande um áudio dizendo 'O rato roeu a roupa do rei de Roma' 2 vezes seguidas.",
+    "Envie uma nota de 0 a 10 para o seu próprio humor agora e explique o porquê.",
+    "Invente um super-herói com o poder mais inútil possível e apresente ele no chat!",
+    "Dê um nome criativo para um filme estrelado pelos membros deste grupo.",
+    "Mande um áudio contando até 10 fingindo que está correndo uma maratona!",
+    "Escreva uma frase inteira trocando todas as vogais pela letra 'I'!",
+    "Use !wasted ou !procurado em alguém do grupo (na brincadeira!).",
+    "Recomende uma música boa de verdade para o grupo ouvir hoje.",
+    "Crie uma teoria maluca explicando por que as meias somem na máquina de lavar.",
+    "Mande um áudio imitando um comercial de rádio super acelerado!",
+    "Descreva seu dia de hoje usando exatamente 3 palavras.",
+    "Diga qual seria o seu grito de transformação se você tivesse um Miraculous!",
+    "Escreva um discurso de posse como se tivesse acabado de virar Prefeito do Grupo.",
+    "Mande uma charada difícil e dê 10 segundos pro pessoal tentar acertar!",
+    "Tente abrir o cofre no !cofre ou resolver um !enigma agora!",
+    "Escreva uma mensagem toda invertida usando !inverter e veja quem lê primeiro!",
+    "Mande um áudio dando 'Boa noite' como se fosse um locutor de rádio romântico.",
+    "Fale 3 coisas que você levaria para uma viagem espacial de 1 mês.",
+    "Escolha 2 pessoas do grupo e diga qual dupla de filme elas seriam!",
+    "Escreva um pedido maluco para o Papai Noel usando !cartinhanoel!",
+    "Mande um áudio imitando o barulho de um sabre de luz ou nave decolando!",
+    "Crie uma regra engraçada nova que deveria existir no grupo por 10 minutos.",
+    "Diga qual foi o melhor momento da sua semana até agora.",
+    "Escreva uma mensagem só com palavras que começam com a letra 'P' (mínimo 5 palavras!).",
+    "Mande um áudio rindo sem motivo por 5 segundos (duvido não rir de verdade!).",
+    "Elogie o perfil ou a foto da próxima pessoa que mandar mensagem.",
+    "Diga 3 comidas que começam com a letra 'C' em menos de 5 segundos!",
+    "Crie um mini diálogo engraçado entre Tikki e Plagg no chat.",
+    "Mande um áudio dizendo um trava-língua em câmera lenta!",
+    "Escolha um livro, jogo ou desenho e convença o grupo a testar em 2 frases!",
+    "Escreva um aviso urgente falso: 'Atenção, detectado excesso de gente legal neste chat!'",
+    "Tente vencer o bot em !dino fazendo pelo menos 60 pontos!",
+    "Mande 3 emojis que resumem sua personalidade sem explicar nada.",
+    "Escreva uma frase bonita de amizade para animar o chat agora!",
+    "Mande um áudio imitando um despertador chato tocando às 6 da manhã!",
+    "Diga qual profissão maluca você criaria se pudesse.",
+    "Escreva uma mensagem fingindo que você é um pirata procurando tesouro: 'ARRR!'",
+    "Fale o nome de 5 países em uma única mensagem sem errar a grafia!",
+    "Mande um áudio desejando sorte em dobro para quem estiver ouvindo!",
+    "Escreva uma previsão do tempo totalmente inventada para o grupo hoje.",
+    "Mande seu melhor kaomoji e invente uma história para ele!",
+    "Tente acertar uma questão em !simulado agora mesmo!",
+    "Fale 3 metas legais que você quer realizar nos próximos meses!",
+    "Encerre o desafio mandando uma saudação épica digna de final de temporada!"
+  ],
+  "tarot": [
+    {
+      "carta": "O Louco (0)",
+      "msg": "Dia de se jogar numa ideia nova sem pensar demais — só olhe onde pisa para não tropeçar no fio do carregador!"
+    },
+    {
+      "carta": "O Mago (I)",
+      "msg": "Você tem todas as ferramentas na mão hoje. Criatividade no máximo — só falta parar de enrolar no celular!"
+    },
+    {
+      "carta": "A Sacerdotisa (II)",
+      "msg": "Sua intuição está afiadíssima hoje. Se parece golpe ou fofoca mal contada, provavelmente é!"
+    },
+    {
+      "carta": "A Imperatriz (III)",
+      "msg": "Energia de abundância, conforto e boas ideias. Ótimo dia para criar algo bonito e comer algo gostoso."
+    },
+    {
+      "carta": "O Imperador (IV)",
+      "msg": "Hora de assumir o controle e organizar a bagunça (inclusive aquelas 47 abas abertas)."
+    },
+    {
+      "carta": "O Hierofante (V)",
+      "msg": "Um conselho sábio vai aparecer hoje — ou você vai dar um conselho ótimo e nem seguir o próprio."
+    },
+    {
+      "carta": "Os Enamorados (VI)",
+      "msg": "Clima de escolhas importantes e afinidades no ar. Ou o dilema eterno: pizza ou hambúrguer?"
+    },
+    {
+      "carta": "O Carro (VII)",
+      "msg": "Vitória por foco e velocidade! Se você parar de procrastinar por 20 minutos, resolve tudo rapidinho."
+    },
+    {
+      "carta": "A Força (VIII)",
+      "msg": "Coragem mansa vence força bruta hoje. Respire fundo antes de responder mensagem atravessada."
+    },
+    {
+      "carta": "O Eremita (IX)",
+      "msg": "Um tempinho de paz com fone de ouvido vai recarregar 100% da sua bateria social."
+    },
+    {
+      "carta": "A Roda da Fortuna (X)",
+      "msg": "Virada inesperada de sorte! O que parecia travado vai andar do nada."
+    },
+    {
+      "carta": "A Justiça (XI)",
+      "msg": "Equilíbrio e verdade prevalecem hoje. Tudo que você plantar de bom volta rapidinho."
+    },
+    {
+      "carta": "O Enforcado (XII)",
+      "msg": "Olhe o problema por outro ângulo — às vezes a solução estava bem na frente o tempo todo."
+    },
+    {
+      "carta": "A Transformação (XIII)",
+      "msg": "Fim de uma fase cansativa e início de um ciclo muito mais leve e divertido!"
+    },
+    {
+      "carta": "A Temperança (XIV)",
+      "msg": "Harmonia e paciência. Misture descanso com ação na dose certa hoje."
+    },
+    {
+      "carta": "A Tentação (XV)",
+      "msg": "Cuidado com tentações perigosas tipo 'só mais um episódio' às 2h da manhã!"
+    },
+    {
+      "carta": "A Torre (XVI)",
+      "msg": "Um sustinho ou imprevisto pode balançar a rotina, mas no fim limpa o terreno pra algo bem melhor."
+    },
+    {
+      "carta": "A Estrela (XVII)",
+      "msg": "Carta da esperança pura! Boas notícias, inspiração e calma iluminam seu dia."
+    },
+    {
+      "carta": "A Lua (XVIII)",
+      "msg": "Mistérios e sonhos intensos no ar. Não tire conclusões precipitadas sem checar os fatos."
+    },
+    {
+      "carta": "O Sol (XIX)",
+      "msg": "Brilho total, risadas sinceras e energia lá no alto! Difícil algo estragar seu dia hoje."
+    },
+    {
+      "carta": "O Julgamento (XX)",
+      "msg": "Hora de acordar aquele projeto legal que você deixou parado na gaveta!"
+    },
+    {
+      "carta": "O Mundo (XXI)",
+      "msg": "Ciclo concluído com chave de ouro! Sensação deliciosa de dever cumprido."
+    },
+    {
+      "carta": "Ás de Copas",
+      "msg": "Onda de carinho, novas amizades e conversas que aquecem o coração."
+    },
+    {
+      "carta": "Dois de Copas",
+      "msg": "Sintonia absurda com alguém hoje — amizade ou crush falando a mesma língua!"
+    },
+    {
+      "carta": "Três de Copas",
+      "msg": "Clima de festa, resenha no grupo e risadas coletivas garantidas."
+    },
+    {
+      "carta": "Quatro de Copas",
+      "msg": "Saia do tédio! Tem uma oportunidade legal do seu lado esperando você reparar."
+    },
+    {
+      "carta": "Cinco de Copas",
+      "msg": "Não chore pelo leite derramado (nem pelo print que esqueceu de tirar) — olhe o que ainda está de pé!"
+    },
+    {
+      "carta": "Seis de Copas",
+      "msg": "Nostalgia boa batendo forte: músicas antigas, memórias legais ou alguém das antigas reaparecendo."
+    },
+    {
+      "carta": "Sete de Copas",
+      "msg": "Mil ideias na cabeça ao mesmo tempo! Escolha uma só para começar agora."
+    },
+    {
+      "carta": "Oito de Copas",
+      "msg": "Hora de deixar para trás o que só te cansa e partir para aventuras mais leves."
+    },
+    {
+      "carta": "Nove de Copas",
+      "msg": "A carta do desejo realizado! Boas chances de acontecer algo que você queria muito."
+    },
+    {
+      "carta": "Dez de Copas",
+      "msg": "Paz em casa, risadas com quem você ama e coração tranquilo."
+    },
+    {
+      "carta": "Valete de Copas",
+      "msg": "Mensagem fofa ou surpresa criativa chegando no seu celular hoje!"
+    },
+    {
+      "carta": "Cavaleiro de Copas",
+      "msg": "Romance e charme no ar — ótimo dia para mandar aquela música especial."
+    },
+    {
+      "carta": "Rainha de Copas",
+      "msg": "Empatia no nível máximo. As pessoas vão querer desabafar com você hoje."
+    },
+    {
+      "carta": "Rei de Copas",
+      "msg": "Calma emocional inabalável — até no caos você continua sereno(a) igual o Luka!"
+    },
+    {
+      "carta": "Ás de Paus",
+      "msg": "Faísca criativa instantânea! Pegue papel ou teclado porque vem ideia genial aí."
+    },
+    {
+      "carta": "Dois de Paus",
+      "msg": "Planejamento de um futuro grande. Você está enxergando longe!"
+    },
+    {
+      "carta": "Três de Paus",
+      "msg": "Seus esforços anteriores começam a dar frutos visíveis!"
+    },
+    {
+      "carta": "Quatro de Paus",
+      "msg": "Estabilidade e motivo para comemorar pequenas vitórias hoje."
+    },
+    {
+      "carta": "Cinco de Paus",
+      "msg": "Competição amigável no ar — ótimo dia para ganhar no jogo contra os amigos!"
+    },
+    {
+      "carta": "Seis de Paus",
+      "msg": "Reconhecimento merecido! Alguém vai elogiar algo que você fez."
+    },
+    {
+      "carta": "Sete de Paus",
+      "msg": "Mantenha sua opinião firme mesmo se o grupo inteiro discordar na zoeira."
+    },
+    {
+      "carta": "Oito de Paus",
+      "msg": "Notícias rápidas chegando em sequência! O dia vai passar voando."
+    },
+    {
+      "carta": "Nove de Paus",
+      "msg": "Você está quase na linha de chegada — não desista faltando 10%!"
+    },
+    {
+      "carta": "Dez de Paus",
+      "msg": "Não tente carregar tudo sozinho(a). Peça ajuda e divida o peso!"
+    },
+    {
+      "carta": "Valete de Paus",
+      "msg": "Curiosidade acesa: ótimo dia para aprender um truque ou hobby novo."
+    },
+    {
+      "carta": "Cavaleiro de Paus",
+      "msg": "Energia explosiva! Só cuidado para não falar rápido demais e tropeçar nas palavras."
+    },
+    {
+      "carta": "Rainha de Paus",
+      "msg": "Carisma e confiança radiantes. Você vai chamar atenção sem nem tentar."
+    },
+    {
+      "carta": "Rei de Paus",
+      "msg": "Liderança natural ativada — o pessoal vai seguir suas ideias hoje."
+    },
+    {
+      "carta": "Ás de Ouros",
+      "msg": "Semente de prosperidade! Ótima fase para cuidar dos seus projetos e Golds."
+    },
+    {
+      "carta": "Dois de Ouros",
+      "msg": "Malabarismo nota 10 entre tarefas, jogos e descanso. Você dá conta!"
+    },
+    {
+      "carta": "Três de Ouros",
+      "msg": "Trabalho em equipe rendendo resultados incríveis hoje."
+    },
+    {
+      "carta": "Quatro de Ouros",
+      "msg": "Modo econômico ativado — segure a mão antes de sair gastando tudo!"
+    },
+    {
+      "carta": "Cinco de Ouros",
+      "msg": "Fase passageira de aperto ou cansaço; lembre que você não precisa passar por isso só."
+    },
+    {
+      "carta": "Seis de Ouros",
+      "msg": "Generosidade em dobro: ajudar alguém hoje vai te trazer um retorno lindo."
+    },
+    {
+      "carta": "Sete de Ouros",
+      "msg": "Paciência! O que você está construindo precisa só de um pouco mais de tempo para florescer."
+    },
+    {
+      "carta": "Oito de Ouros",
+      "msg": "Foco nos detalhes e treino constante. Cada prática te deixa muito melhor!"
+    },
+    {
+      "carta": "Nove de Ouros",
+      "msg": "Independência e orgulho do próprio esforço. Aproveite um mimo merecido!"
+    },
+    {
+      "carta": "Dez de Ouros",
+      "msg": "Base sólida, conquistas duradouras e segurança lá na frente."
+    },
+    {
+      "carta": "Valete de Ouros",
+      "msg": "Vontade de aprender algo prático que vai ser super útil no futuro."
+    },
+    {
+      "carta": "Cavaleiro de Ouros",
+      "msg": "Devagar e sempre: passo firme vence quem corre e cansa na primeira curva."
+    },
+    {
+      "carta": "Rainha de Ouros",
+      "msg": "Praticidade com carinho. Ótimo dia para organizar seu espaço e cozinhar algo bom."
+    },
+    {
+      "carta": "Rei de Ouros",
+      "msg": "Visão estratégica de ouro! Decisões inteligentes garantidas hoje."
+    },
+    {
+      "carta": "Ás de Espadas",
+      "msg": "Clareza mental absoluta! Uma dúvida antiga finalmente vai fazer sentido."
+    },
+    {
+      "carta": "Dois de Espadas",
+      "msg": "Chega de ficar em cima do muro — decida logo de uma vez!"
+    },
+    {
+      "carta": "Três de Espadas",
+      "msg": "Pequena decepção boba passa rápido; sacuda a poeira e siga brilhando."
+    },
+    {
+      "carta": "Quatro de Espadas",
+      "msg": "O universo mandou avisar: TIRE UM COCHILO ou descanse a mente hoje!"
+    },
+    {
+      "carta": "Cinco de Espadas",
+      "msg": "Nem toda discussão vale a pena vencer. Escolher a paz é vitória dupla."
+    },
+    {
+      "carta": "Seis de Espadas",
+      "msg": "Transição suave para águas mais calmas. O estresse ficou para trás."
+    },
+    {
+      "carta": "Sete de Espadas",
+      "msg": "Use estratégia e esperteza — leia as letras miúdas antes de aceitar qualquer aposta!"
+    },
+    {
+      "carta": "Oito de Espadas",
+      "msg": "A única coisa te prendendo agora é achar que não consegue. Tenta que dá!"
+    },
+    {
+      "carta": "Nove de Espadas",
+      "msg": "Pare de criar cenários catastróficos na cabeça à noite — vai dar tudo muito mais certo do que imagina."
+    },
+    {
+      "carta": "Dez de Espadas",
+      "msg": "O pior já passou! Daqui para frente é só subida e recomeço."
+    },
+    {
+      "carta": "Valete de Espadas",
+      "msg": "Mente investigativa ligada! Nenhuma fofoca ou enigma escapa de você hoje."
+    },
+    {
+      "carta": "Cavaleiro de Espadas",
+      "msg": "Direto ao ponto e sem rodeios — ótimo para resolver pendências rápido."
+    },
+    {
+      "carta": "Rainha de Espadas",
+      "msg": "Sinceridade afiada com bom senso. Ninguém te passa a perna hoje!"
+    },
+    {
+      "carta": "Rei de Espadas",
+      "msg": "Lógica impecável e mente fria para tomar a melhor decisão."
+    },
+    {
+      "carta": "O Louco Invertido",
+      "msg": "Calma aí! Confira duas vezes antes de apertar 'enviar' naquela mensagem arriscada."
+    },
+    {
+      "carta": "O Mago Invertido",
+      "msg": "Potencial gigante, mas atenção espalhada — foque em uma coisa de cada vez!"
+    },
+    {
+      "carta": "A Estrela Dourada",
+      "msg": "Sorte bônus em conversas, jogos e provas inesperadas hoje!"
+    },
+    {
+      "carta": "O Sol de Inverno",
+      "msg": "Calor humano mesmo nos dias frios — alguém especial vai alegrar sua tarde."
+    },
+    {
+      "carta": "A Lua Nova",
+      "msg": "Momento perfeito para plantar uma meta nova em silêncio e surpreender depois."
+    },
+    {
+      "carta": "O Eclipse",
+      "msg": "Reviravolta digna de episódio final de temporada — prepare a pipoca!"
+    },
+    {
+      "carta": "A Melodia Oculta",
+      "msg": "Uma música aleatória que tocar hoje vai descrever perfeitamente seu momento."
+    },
+    {
+      "carta": "O Espelho Prateado",
+      "msg": "O jeito como você trata os outros hoje voltará multiplicado antes do pôr do sol."
+    },
+    {
+      "carta": "A Chave de Cristal",
+      "msg": "Uma porta que parecia trancada vai abrir com uma solução super simples."
+    },
+    {
+      "carta": "A Bússola",
+      "msg": "Confie no seu rumo próprio em vez de copiar o que todo mundo está fazendo."
+    },
+    {
+      "carta": "O Relógio Parado",
+      "msg": "Tire 10 minutos sem olhar as horas para respirar fundo e desacelerar."
+    },
+    {
+      "carta": "O Cometa",
+      "msg": "Acontecimento raro e divertido cruzando seu caminho ainda esta semana!"
+    },
+    {
+      "carta": "A Fênix",
+      "msg": "Você vai dar a volta por cima em algo que achava perdido — com estilo!"
+    },
+    {
+      "carta": "O Dragão Adormecido",
+      "msg": "Um talento seu que estava quieto vai despertar quando você menos esperar."
+    },
+    {
+      "carta": "A Ponte das Artes",
+      "msg": "Conexão especial com alguém criativo — troquem ideias!"
+    },
+    {
+      "carta": "O Farol",
+      "msg": "Você vai ser o ponto de calma para um amigo que está precisando conversar."
+    },
+    {
+      "carta": "A Lanterna",
+      "msg": "Mesmo sem ver o caminho inteiro, dê o próximo passo — a luz acompanha você."
+    },
+    {
+      "carta": "O Dado Dourado",
+      "msg": "Sorte de principiante ativada em qualquer jogada que fizer hoje!"
+    },
+    {
+      "carta": "A Coroa de Gelo",
+      "msg": "Elegância e sangue frio diante de qualquer provocação no chat."
+    },
+    {
+      "carta": "O Caderno Branco",
+      "msg": "Capítulo novo começando limpinho — escreva uma história incrível."
+    },
+    {
+      "carta": "O Sussurro do Vento",
+      "msg": "Preste atenção nos pequenos sinais e coincidências ao longo do dia."
+    },
+    {
+      "carta": "A Harmonia",
+      "msg": "Conflito antigo se resolvendo numa boa com uma conversa sincera."
+    },
+    {
+      "carta": "O Portal",
+      "msg": "Convite inesperado ou novidade empolgante batendo na sua porta!"
+    },
+    {
+      "carta": "A Semente",
+      "msg": "Um gesto pequeno de hoje vai virar algo enorme nos próximos meses."
+    },
+    {
+      "carta": "O Escudo",
+      "msg": "Sua energia está blindada contra gente chata e estresse desnecessário."
+    },
+    {
+      "carta": "A Nota Final",
+      "msg": "Encerramento leve, risada garantida e sensação de paz antes de dormir!"
+    },
+    {
+      "carta": "A Segunda Chance",
+      "msg": "Se algo não saiu perfeito na primeira tentativa, hoje o universo te dá replay livre!"
+    }
+  ],
+  "horoscopo": {
+    "aries": {
+      "nome": "Áries ♈",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Seu impulso corajoso brilha hoje, só conte até 3 antes de responder no calor do momento!",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Seu impulso corajoso brilha hoje, só conte até 3 antes de responder no calor do momento!",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Seu impulso corajoso brilha hoje, só conte até 3 antes de responder no calor do momento!",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Seu impulso corajoso brilha hoje, só conte até 3 antes de responder no calor do momento!",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Seu impulso corajoso brilha hoje, só conte até 3 antes de responder no calor do momento!",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Seu impulso corajoso brilha hoje, só conte até 3 antes de responder no calor do momento!",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Seu impulso corajoso brilha hoje, só conte até 3 antes de responder no calor do momento!",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Seu impulso corajoso brilha hoje, só conte até 3 antes de responder no calor do momento!",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Seu impulso corajoso brilha hoje, só conte até 3 antes de responder no calor do momento!"
+      ]
+    },
+    "touro": {
+      "nome": "Touro ♉",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Conforto, comida boa e teimosia estilosa estão em alta — mereça um lanche caprichado!",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Conforto, comida boa e teimosia estilosa estão em alta — mereça um lanche caprichado!",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Conforto, comida boa e teimosia estilosa estão em alta — mereça um lanche caprichado!",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Conforto, comida boa e teimosia estilosa estão em alta — mereça um lanche caprichado!",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Conforto, comida boa e teimosia estilosa estão em alta — mereça um lanche caprichado!",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Conforto, comida boa e teimosia estilosa estão em alta — mereça um lanche caprichado!",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Conforto, comida boa e teimosia estilosa estão em alta — mereça um lanche caprichado!",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Conforto, comida boa e teimosia estilosa estão em alta — mereça um lanche caprichado!",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Conforto, comida boa e teimosia estilosa estão em alta — mereça um lanche caprichado!"
+      ]
+    },
+    "gemeos": {
+      "nome": "Gêmeos ♊",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Sua mente está a 200 km/h com mil assuntos ao mesmo tempo — o grupo não fica parado com você!",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Sua mente está a 200 km/h com mil assuntos ao mesmo tempo — o grupo não fica parado com você!",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Sua mente está a 200 km/h com mil assuntos ao mesmo tempo — o grupo não fica parado com você!",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Sua mente está a 200 km/h com mil assuntos ao mesmo tempo — o grupo não fica parado com você!",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Sua mente está a 200 km/h com mil assuntos ao mesmo tempo — o grupo não fica parado com você!",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Sua mente está a 200 km/h com mil assuntos ao mesmo tempo — o grupo não fica parado com você!",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Sua mente está a 200 km/h com mil assuntos ao mesmo tempo — o grupo não fica parado com você!",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Sua mente está a 200 km/h com mil assuntos ao mesmo tempo — o grupo não fica parado com você!",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Sua mente está a 200 km/h com mil assuntos ao mesmo tempo — o grupo não fica parado com você!"
+      ]
+    },
+    "cancer": {
+      "nome": "Câncer ♋",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Sensibilidade e carinho em destaque; proteja sua paz e fique perto de quem te faz bem.",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Sensibilidade e carinho em destaque; proteja sua paz e fique perto de quem te faz bem.",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Sensibilidade e carinho em destaque; proteja sua paz e fique perto de quem te faz bem.",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Sensibilidade e carinho em destaque; proteja sua paz e fique perto de quem te faz bem.",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Sensibilidade e carinho em destaque; proteja sua paz e fique perto de quem te faz bem.",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Sensibilidade e carinho em destaque; proteja sua paz e fique perto de quem te faz bem.",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Sensibilidade e carinho em destaque; proteja sua paz e fique perto de quem te faz bem.",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Sensibilidade e carinho em destaque; proteja sua paz e fique perto de quem te faz bem.",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Sensibilidade e carinho em destaque; proteja sua paz e fique perto de quem te faz bem."
+      ]
+    },
+    "leao": {
+      "nome": "Leão ♌",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Holofotes naturais virados para você! Seu carisma vai contagiar todo mundo ao redor.",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Holofotes naturais virados para você! Seu carisma vai contagiar todo mundo ao redor.",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Holofotes naturais virados para você! Seu carisma vai contagiar todo mundo ao redor.",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Holofotes naturais virados para você! Seu carisma vai contagiar todo mundo ao redor.",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Holofotes naturais virados para você! Seu carisma vai contagiar todo mundo ao redor.",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Holofotes naturais virados para você! Seu carisma vai contagiar todo mundo ao redor.",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Holofotes naturais virados para você! Seu carisma vai contagiar todo mundo ao redor.",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Holofotes naturais virados para você! Seu carisma vai contagiar todo mundo ao redor.",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Holofotes naturais virados para você! Seu carisma vai contagiar todo mundo ao redor."
+      ]
+    },
+    "virgem": {
+      "nome": "Virgem ♍",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Olho clínico para detalhes ativado — você vai notar algo que ninguém mais percebeu!",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Olho clínico para detalhes ativado — você vai notar algo que ninguém mais percebeu!",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Olho clínico para detalhes ativado — você vai notar algo que ninguém mais percebeu!",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Olho clínico para detalhes ativado — você vai notar algo que ninguém mais percebeu!",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Olho clínico para detalhes ativado — você vai notar algo que ninguém mais percebeu!",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Olho clínico para detalhes ativado — você vai notar algo que ninguém mais percebeu!",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Olho clínico para detalhes ativado — você vai notar algo que ninguém mais percebeu!",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Olho clínico para detalhes ativado — você vai notar algo que ninguém mais percebeu!",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Olho clínico para detalhes ativado — você vai notar algo que ninguém mais percebeu!"
+      ]
+    },
+    "libra": {
+      "nome": "Libra ♎",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Charme diplomático no máximo; só tente decidir o sabor da pizza em menos de 20 minutos!",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Charme diplomático no máximo; só tente decidir o sabor da pizza em menos de 20 minutos!",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Charme diplomático no máximo; só tente decidir o sabor da pizza em menos de 20 minutos!",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Charme diplomático no máximo; só tente decidir o sabor da pizza em menos de 20 minutos!",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Charme diplomático no máximo; só tente decidir o sabor da pizza em menos de 20 minutos!",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Charme diplomático no máximo; só tente decidir o sabor da pizza em menos de 20 minutos!",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Charme diplomático no máximo; só tente decidir o sabor da pizza em menos de 20 minutos!",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Charme diplomático no máximo; só tente decidir o sabor da pizza em menos de 20 minutos!",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Charme diplomático no máximo; só tente decidir o sabor da pizza em menos de 20 minutos!"
+      ]
+    },
+    "escorpiao": {
+      "nome": "Escorpião ♏",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Mistério e intensidade marcantes — ninguém consegue esconder nada do seu radar hoje.",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Mistério e intensidade marcantes — ninguém consegue esconder nada do seu radar hoje.",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Mistério e intensidade marcantes — ninguém consegue esconder nada do seu radar hoje.",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Mistério e intensidade marcantes — ninguém consegue esconder nada do seu radar hoje.",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Mistério e intensidade marcantes — ninguém consegue esconder nada do seu radar hoje.",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Mistério e intensidade marcantes — ninguém consegue esconder nada do seu radar hoje.",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Mistério e intensidade marcantes — ninguém consegue esconder nada do seu radar hoje.",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Mistério e intensidade marcantes — ninguém consegue esconder nada do seu radar hoje.",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Mistério e intensidade marcantes — ninguém consegue esconder nada do seu radar hoje."
+      ]
+    },
+    "sagitario": {
+      "nome": "Sagitário ♐",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Sede de aventura e humor afiado! Ótimo dia para descobrir algo novo e rir muito.",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Sede de aventura e humor afiado! Ótimo dia para descobrir algo novo e rir muito.",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Sede de aventura e humor afiado! Ótimo dia para descobrir algo novo e rir muito.",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Sede de aventura e humor afiado! Ótimo dia para descobrir algo novo e rir muito.",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Sede de aventura e humor afiado! Ótimo dia para descobrir algo novo e rir muito.",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Sede de aventura e humor afiado! Ótimo dia para descobrir algo novo e rir muito.",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Sede de aventura e humor afiado! Ótimo dia para descobrir algo novo e rir muito.",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Sede de aventura e humor afiado! Ótimo dia para descobrir algo novo e rir muito.",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Sede de aventura e humor afiado! Ótimo dia para descobrir algo novo e rir muito."
+      ]
+    },
+    "capricornio": {
+      "nome": "Capricórnio ♑",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Determinação de ferro: enquanto os outros só falam, você vai lá e faz acontecer.",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Determinação de ferro: enquanto os outros só falam, você vai lá e faz acontecer.",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Determinação de ferro: enquanto os outros só falam, você vai lá e faz acontecer.",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Determinação de ferro: enquanto os outros só falam, você vai lá e faz acontecer.",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Determinação de ferro: enquanto os outros só falam, você vai lá e faz acontecer.",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Determinação de ferro: enquanto os outros só falam, você vai lá e faz acontecer.",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Determinação de ferro: enquanto os outros só falam, você vai lá e faz acontecer.",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Determinação de ferro: enquanto os outros só falam, você vai lá e faz acontecer.",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Determinação de ferro: enquanto os outros só falam, você vai lá e faz acontecer."
+      ]
+    },
+    "aquario": {
+      "nome": "Aquário ♒",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Originalidade fora da curva! Uma ideia diferente sua vai surpreender positivamente.",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Originalidade fora da curva! Uma ideia diferente sua vai surpreender positivamente.",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Originalidade fora da curva! Uma ideia diferente sua vai surpreender positivamente.",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Originalidade fora da curva! Uma ideia diferente sua vai surpreender positivamente.",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Originalidade fora da curva! Uma ideia diferente sua vai surpreender positivamente.",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Originalidade fora da curva! Uma ideia diferente sua vai surpreender positivamente.",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Originalidade fora da curva! Uma ideia diferente sua vai surpreender positivamente.",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Originalidade fora da curva! Uma ideia diferente sua vai surpreender positivamente.",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Originalidade fora da curva! Uma ideia diferente sua vai surpreender positivamente."
+      ]
+    },
+    "peixes": {
+      "nome": "Peixes ♓",
+      "previsoes": [
+        "Energia lá em cima! Ótimo dia para puxar assunto, vencer desafios e liderar a resenha do grupo. Imaginação nas nuvens e coração gigante — transforme seus devaneios em arte ou música!",
+        "Calma no coração e foco nas suas metas — não deixe ninguém testar sua paciência à toa hoje. Imaginação nas nuvens e coração gigante — transforme seus devaneios em arte ou música!",
+        "Uma conversa inesperada vai render risadas sinceras e renovar totalmente seu ânimo. Imaginação nas nuvens e coração gigante — transforme seus devaneios em arte ou música!",
+        "Dia perfeito para criatividade, música boa e resolver aquela pendência que estava te incomodando. Imaginação nas nuvens e coração gigante — transforme seus devaneios em arte ou música!",
+        "Sua intuição está certeira: confie no seu pressentimento antes de tomar qualquer decisão. Imaginação nas nuvens e coração gigante — transforme seus devaneios em arte ou música!",
+        "Sorte extra em encontros, jogos e pequenos imprevistos que acabam virando histórias engraçadas! Imaginação nas nuvens e coração gigante — transforme seus devaneios em arte ou música!",
+        "Tire um momento para cuidar de você, beber água e recarregar as energias sem culpa. Imaginação nas nuvens e coração gigante — transforme seus devaneios em arte ou música!",
+        "Alguém próximo admira muito mais o seu jeito do que demonstra — continue sendo autêntico(a). Imaginação nas nuvens e coração gigante — transforme seus devaneios em arte ou música!",
+        "Boas vibrações no campo social e nos estudos/projetos! Aproveite o embalo produtivo de hoje. Imaginação nas nuvens e coração gigante — transforme seus devaneios em arte ou música!"
+      ]
+    }
+  },
+  "frases_gado": [
+    "Já pode comprar um chapéu de cowboy e abrir fazenda!",
+    "Muge tão alto que acordou o grupo inteiro!",
+    "Se mandar um 'oi sumido(a)', já atravessa a cidade correndo!",
+    "Frio e calculista... zero gado por aqui!",
+    "Gado certificado com selo ouro do pasto VIP!",
+    "Só faltou o sininho no pescoço!",
+    "Responde mensagem em 0,002 segundos quando é o crush!",
+    "Coração blindado — imune a qualquer joguinho!",
+    "Troca até a partida rankeada por uma ligação de 2 minutos!",
+    "Se pisar na grama já começa a pastar automaticamente!",
+    "Nível discreto: finge que não liga, mas visualiza na hora!",
+    "Já decorou o horário que a pessoa fica online!",
+    "Mais fiel que cachorro esperando na porta!",
+    "Quase imune — só balança se ganhar chocolate!",
+    "Rei/Rainha absoluto(a) da boiada moderna!",
+    "Posta indireta no status achando que ninguém percebeu!",
+    "Manda figurinha fofa e fica olhando o 'digitando...'!",
+    "Postura inabalável — coração de gelo polar!",
+    "Já salvou até o áudio de 3 segundos nos favoritos!",
+    "Corre atrás até quando a pessoa já mudou de estado!",
+    "Equilibrado(a): gosta, mas mantém a dignidade intacta!",
+    "Se receber um elogio simples já planeja o casamento!",
+    "A boiada inteira bateu continência agora!",
+    "Lê a conversa antiga sorrindo pro teto!",
+    "Zero gado — só tem olhos pros seus Golds e games!",
+    "Basta um 'tudo bem?' que já derrete igual sorvete no sol!"
+  ],
+  "frases_sorte": [
+    "Hoje até moeda jogada pro alto cai em pé a seu favor!",
+    "Pode jogar na loteria dos Golds sem medo!",
+    "Se cair uma torrada, hoje ela cai com a manteiga para cima!",
+    "Cuidado para não tropeçar no próprio cadarço hoje...",
+    "Trevo de 4 folhas brotou na sua tela agora mesmo!",
+    "Sorte mediana — vai depender da sua habilidade mesmo!",
+    "O universo está claramente torcendo por você hoje!",
+    "Melhor não apostar todos os seus Golds agora não...",
+    "Estrelas alinhadas para uma surpresa incrível!",
+    "Hoje você acha dinheiro perdido no bolso de uma jaqueta antiga!",
+    "Bateria dura o dobro e Wi-Fi não cai hoje!",
+    "Dia de sorte absurda em jogos e provas!",
+    "Passou por baixo da escada? Relaxa, vira o jogo já já!",
+    "Energia de protagonista de anime hoje!",
+    "Até o sinal verde abre só para você passar!",
+    "Sorte estável: nada de sustos, tudo tranquilo!",
+    "Sua estrela da sorte ligou o modo turbo!",
+    "Cuidado com spoilers hoje — seu escudo está baixo!",
+    "Ganha até no Pedra, Papel ou Tesoura sem olhar!",
+    "Milagre de última hora garantido hoje!",
+    "Aura dourada de sorte máxima ativada!",
+    "Sorte preguiçosa hoje — acorde ela com um café!",
+    "Se chover, só chove depois que você entrar em casa!",
+    "Tudo que parecia difícil vai encaixar perfeitamente!",
+    "Nível de sorte raro — aproveite para tentar algo novo!",
+    "Hoje nem o bug do código consegue te derrubar!"
+  ],
+  "frases_ship": [
+    "Almas gêmeas! Já podem reservar o salão da festa!",
+    "Química explosiva — o grupo inteiro já shippa faz tempo!",
+    "Combinação fofa demais, digna de filme romântico em Paris!",
+    "Só faltou o guarda-chuva na chuva igual Marinette e Adrien!",
+    "Melhor amizade lendária — daquelas que viram dupla de comédia!",
+    "Tem faísca escondida aí, só falta alguém dar o primeiro passo!",
+    "Casal caótico: brigam por pizza e 5 minutos depois estão rindo juntos!",
+    "Compatibilidade cósmica aprovada pelos Kwamis!",
+    "Hmm... talvez na próxima vida ou depois de muito chocolate!",
+    "Sintonia musical perfeita — tocam na mesma frequência!",
+    "O destino já escreveu essa fanfic faz tempo!",
+    "Dupla imbatível! Juntos dominam o chat fácil!",
+    "Fofura acima do limite permitido por lei!",
+    "É tipo gato e cachorro... mas que no fundo não vivem sem o outro!",
+    "Se juntar os dois, o grupo não tem 1 minuto de silêncio!",
+    "Conexão rara! Até os signos aplaudiram de pé!",
+    "Mais chance de virarem rivais no Uno do que casal!",
+    "Casal aesthetic perfeito pra foto na neve!",
+    "Olhar trocado já vale mais que mil figurinhas!",
+    "Parceria forte: um completa a loucura do outro!",
+    "Cuidado que o cupido acabou de mirar flecha dupla aí!",
+    "Amizade sincera 10/10 — e quem sabe um plot twist depois!",
+    "O algoritmo do amor superaqueceu calculando vocês dois!",
+    "Puro romance de novela das 9 com trilha sonora de guitarra!",
+    "Compatibilidade misteriosa — só o tempo vai revelar!",
+    "Aprovadíssimo pela comissão oficial do ViperBot!"
+  ],
+  "frases_qi": [
+    "Einstein pediu autógrafo agora mesmo!",
+    "Cérebro operando em 4K 120FPS!",
+    "Gênio incompreendido — resolve enigma dormindo!",
+    "Esqueceu o celular na mão enquanto procurava o celular...",
+    "Estrategista nível xadrez 4D!",
+    "Acima da média: pensa 3 passos na frente de todo mundo!",
+    "Inteligência brilhante (exceto às 7h da manhã de segunda)!",
+    "Mente afiada — já pode construir um foguete no quintal!",
+    "Modo economia de energia ativado no cérebro hoje!",
+    "Sabe todas as respostas na hora do banho e esquece na prova!",
+    "QI lendário — desvendou o mistério só olhando o título!",
+    "Gênio criativo: inventa soluções que ninguém jamais pensaria!",
+    "Às vezes trava igual Windows 98, mas quando pega no tranco voa!",
+    "Nível detetive profissional!",
+    "Raciocínio rápido na velocidade da luz!",
+    "Esperto(a) demais para cair em pegadinha de chat!",
+    "Cérebro funcionando à base de música boa e memes!",
+    "Já pode dar aula de lógica pro bot!",
+    "QI em modo turbo — nada passa despercebido!",
+    "Inteligência emocional e lógica em equilíbrio raro!",
+    "Abriu a geladeira 3 vezes esperando aparecer comida nova...",
+    "Sábio(a) do grupo — sempre dá o melhor conselho!",
+    "Mente calculadora de alta precisão!",
+    "Criatividade + lógica = combinação imparável!",
+    "Faltou só um café quentinho pra bater 200 de QI!",
+    "Nível lendário: até a Wikipédia consulta você!"
+  ]
+}

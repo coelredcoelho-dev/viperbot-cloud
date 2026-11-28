@@ -1,0 +1,1288 @@
+{
+  "empregos": [
+    {
+      "cmd": "empregoprogramador",
+      "nome": "Programador Full-Stack",
+      "salario": 420
+    },
+    {
+      "cmd": "empregomusico",
+      "nome": "Músico Profissional",
+      "salario": 360
+    },
+    {
+      "cmd": "empregochef",
+      "nome": "Chef de Cozinha em Paris",
+      "salario": 390
+    },
+    {
+      "cmd": "empregomedico",
+      "nome": "Médico Cirurgião",
+      "salario": 520
+    },
+    {
+      "cmd": "empregoadvogado",
+      "nome": "Advogado Criminalista",
+      "salario": 450
+    },
+    {
+      "cmd": "empregoengenheiro",
+      "nome": "Engenheiro de Robótica",
+      "salario": 470
+    },
+    {
+      "cmd": "empregopiloto",
+      "nome": "Piloto de Avião",
+      "salario": 500
+    },
+    {
+      "cmd": "empregodesigner",
+      "nome": "Designer Digital 3D",
+      "salario": 380
+    },
+    {
+      "cmd": "empregostreamer",
+      "nome": "Streamer de Sucesso",
+      "salario": 410
+    },
+    {
+      "cmd": "empregoyoutuber",
+      "nome": "Criador de Conteúdo",
+      "salario": 400
+    },
+    {
+      "cmd": "empregoprofessor",
+      "nome": "Professor Universitário",
+      "salario": 340
+    },
+    {
+      "cmd": "empregopolicial",
+      "nome": "Investigador Policial",
+      "salario": 370
+    },
+    {
+      "cmd": "empregobombeiro",
+      "nome": "Bombeiro Resgatista",
+      "salario": 360
+    },
+    {
+      "cmd": "empregodetetive",
+      "nome": "Detetive Particular",
+      "salario": 410
+    },
+    {
+      "cmd": "empregoarquiteto",
+      "nome": "Arquiteto Moderno",
+      "salario": 440
+    },
+    {
+      "cmd": "empregoveterinario",
+      "nome": "Médico Veterinário",
+      "salario": 380
+    },
+    {
+      "cmd": "empregocientista",
+      "nome": "Cientista Espacial",
+      "salario": 490
+    },
+    {
+      "cmd": "empregoastronauta",
+      "nome": "Astronauta",
+      "salario": 580
+    },
+    {
+      "cmd": "empregopadeiro",
+      "nome": "Mestre Padeiro",
+      "salario": 310
+    },
+    {
+      "cmd": "empregofotografo",
+      "nome": "Fotógrafo Profissional",
+      "salario": 330
+    },
+    {
+      "cmd": "empregodj",
+      "nome": "DJ Internacional",
+      "salario": 395
+    },
+    {
+      "cmd": "empregoator",
+      "nome": "Ator de Cinema",
+      "salario": 460
+    },
+    {
+      "cmd": "empregomodelo",
+      "nome": "Modelo de Passarela",
+      "salario": 430
+    },
+    {
+      "cmd": "empregomecanico",
+      "nome": "Mecânico de Superesportivos",
+      "salario": 350
+    },
+    {
+      "cmd": "empregoempresario",
+      "nome": "CEO Empresarial",
+      "salario": 600
+    },
+    {
+      "cmd": "empregoinvestidor",
+      "nome": "Analista da Bolsa",
+      "salario": 540
+    },
+    {
+      "cmd": "empregobarista",
+      "nome": "Barista Gourmet",
+      "salario": 290
+    },
+    {
+      "cmd": "empregoescritor",
+      "nome": "Escritor Best-Seller",
+      "salario": 355
+    },
+    {
+      "cmd": "empregopersonal",
+      "nome": "Personal Trainer",
+      "salario": 335
+    },
+    {
+      "cmd": "empregoartista",
+      "nome": "Ilustrador & Artista",
+      "salario": 345
+    },
+    {
+      "cmd": "empregohackeretico",
+      "nome": "Especialista em Segurança",
+      "salario": 485
+    },
+    {
+      "cmd": "empregogamedev",
+      "nome": "Desenvolvedor de Jogos",
+      "salario": 465
+    },
+    {
+      "cmd": "empregopsicologo",
+      "nome": "Psicólogo Clínico",
+      "salario": 390
+    },
+    {
+      "cmd": "empregofarmaceutico",
+      "nome": "Farmacêutico",
+      "salario": 360
+    },
+    {
+      "cmd": "empregoestilista",
+      "nome": "Estilista de Moda",
+      "salario": 445
+    }
+  ],
+  "casas": [
+    {
+      "cmd": "casakitnet",
+      "nome": "Kitnet Aconchegante",
+      "preco": 1200,
+      "conforto": 15
+    },
+    {
+      "cmd": "casaapto",
+      "nome": "Apartamento Urbano",
+      "preco": 3500,
+      "conforto": 25
+    },
+    {
+      "cmd": "casasobrado",
+      "nome": "Sobrado Familiar",
+      "preco": 6500,
+      "conforto": 35
+    },
+    {
+      "cmd": "casachale",
+      "nome": "Chalé na Neve",
+      "preco": 12000,
+      "conforto": 50
+    },
+    {
+      "cmd": "casacobertura",
+      "nome": "Cobertura Duplex",
+      "preco": 22000,
+      "conforto": 65
+    },
+    {
+      "cmd": "casabarco",
+      "nome": "Barco-Casa no Rio Sena",
+      "preco": 18500,
+      "conforto": 60
+    },
+    {
+      "cmd": "casamansao",
+      "nome": "Mansão Parisiense",
+      "preco": 45000,
+      "conforto": 85
+    },
+    {
+      "cmd": "casacastelo",
+      "nome": "Castelo de Inverno",
+      "preco": 95000,
+      "conforto": 100
+    },
+    {
+      "cmd": "casailha",
+      "nome": "Ilha Particular",
+      "preco": 180000,
+      "conforto": 120
+    },
+    {
+      "cmd": "casavilla",
+      "nome": "Villa Italiana",
+      "preco": 38000,
+      "conforto": 75
+    },
+    {
+      "cmd": "casacampo",
+      "nome": "Fazenda Luxuosa",
+      "preco": 28000,
+      "conforto": 68
+    },
+    {
+      "cmd": "casapraia",
+      "nome": "Casa Pé na Areia",
+      "preco": 32000,
+      "conforto": 72
+    },
+    {
+      "cmd": "casaloft",
+      "nome": "Loft Industrial Estúdio",
+      "preco": 9500,
+      "conforto": 42
+    },
+    {
+      "cmd": "casapenthouse",
+      "nome": "Penthouse Panorâmica",
+      "preco": 65000,
+      "conforto": 92
+    },
+    {
+      "cmd": "casafuturista",
+      "nome": "Casa Inteligente Futurista",
+      "preco": 78000,
+      "conforto": 96
+    },
+    {
+      "cmd": "casacondominio",
+      "nome": "Casa em Condomínio Fechado",
+      "preco": 16000,
+      "conforto": 55
+    },
+    {
+      "cmd": "casamontanha",
+      "nome": "Refúgio nas Montanhas",
+      "preco": 21000,
+      "conforto": 62
+    },
+    {
+      "cmd": "casajaponesa",
+      "nome": "Casa Tradicional em Kyoto",
+      "preco": 34000,
+      "conforto": 74
+    },
+    {
+      "cmd": "casanovayork",
+      "nome": "Apartamento em Manhattan",
+      "preco": 52000,
+      "conforto": 88
+    },
+    {
+      "cmd": "casalondres",
+      "nome": "Townhouse em Londres",
+      "preco": 41000,
+      "conforto": 80
+    },
+    {
+      "cmd": "casasuiça",
+      "nome": "Chalé nos Alpes Suíços",
+      "preco": 58000,
+      "conforto": 90
+    },
+    {
+      "cmd": "casanatal",
+      "nome": "Mansão Iluminada de Natal",
+      "preco": 48000,
+      "conforto": 86
+    },
+    {
+      "cmd": "casatreehouse",
+      "nome": "Casa na Árvore Luxuosa",
+      "preco": 14000,
+      "conforto": 52
+    },
+    {
+      "cmd": "casasubterranea",
+      "nome": "Bunker VIP Tecnológico",
+      "preco": 62000,
+      "conforto": 91
+    },
+    {
+      "cmd": "casapalacio",
+      "nome": "Palácio Real Dourado",
+      "preco": 250000,
+      "conforto": 150
+    }
+  ],
+  "moveis": [
+    {
+      "cmd": "movelsofa",
+      "nome": "Sofá Retrátil Premium",
+      "preco": 850
+    },
+    {
+      "cmd": "moveltv",
+      "nome": "Smart TV 85 Polegadas",
+      "preco": 1600
+    },
+    {
+      "cmd": "movelpcgamer",
+      "nome": "Setup PC Gamer Ultra",
+      "preco": 3200
+    },
+    {
+      "cmd": "movelpiscina",
+      "nome": "Piscina Aquecida",
+      "preco": 5500
+    },
+    {
+      "cmd": "movelestudio",
+      "nome": "Estúdio Musical Completo",
+      "preco": 4200
+    },
+    {
+      "cmd": "movellareira",
+      "nome": "Lareira de Mármore",
+      "preco": 2100
+    },
+    {
+      "cmd": "movelbiblioteca",
+      "nome": "Biblioteca Particular",
+      "preco": 2600
+    },
+    {
+      "cmd": "movelgaragem",
+      "nome": "Garagem Subterrânea",
+      "preco": 4800
+    },
+    {
+      "cmd": "moveljardim",
+      "nome": "Jardim de Cerejeiras",
+      "preco": 2400
+    },
+    {
+      "cmd": "movelcozinha",
+      "nome": "Cozinha Gourmet Planejada",
+      "preco": 3100
+    },
+    {
+      "cmd": "movelacademia",
+      "nome": "Academia Particular",
+      "preco": 3600
+    },
+    {
+      "cmd": "movelcinema",
+      "nome": "Sala de Cinema Privada",
+      "preco": 6200
+    },
+    {
+      "cmd": "movelhidro",
+      "nome": "Banheira Hidromassagem",
+      "preco": 2900
+    },
+    {
+      "cmd": "movelarvore",
+      "nome": "Árvore de Natal de Cristal",
+      "preco": 1900
+    },
+    {
+      "cmd": "movelmesa",
+      "nome": "Mesa de Sinuca & Jogos",
+      "preco": 2300
+    },
+    {
+      "cmd": "movelaquario",
+      "nome": "Aquário Gigante Iluminado",
+      "preco": 2750
+    },
+    {
+      "cmd": "movelvaranda",
+      "nome": "Varanda com Vista Estrelada",
+      "preco": 2200
+    },
+    {
+      "cmd": "movelcofre",
+      "nome": "Cofre Blindado Residencial",
+      "preco": 4500
+    },
+    {
+      "cmd": "movelrobo",
+      "nome": "Robô Mordomo Doméstico",
+      "preco": 7500
+    },
+    {
+      "cmd": "movelheliponto",
+      "nome": "Heliponto no Telhado",
+      "preco": 15000
+    }
+  ],
+  "veiculos": [
+    {
+      "cmd": "carroskate",
+      "nome": "Skate Elétrico",
+      "preco": 450
+    },
+    {
+      "cmd": "carrobike",
+      "nome": "Bicicleta Profissional",
+      "preco": 700
+    },
+    {
+      "cmd": "carropatinete",
+      "nome": "Patinete Turbo",
+      "preco": 900
+    },
+    {
+      "cmd": "carromoto",
+      "nome": "Moto Esportiva 1000cc",
+      "preco": 4500
+    },
+    {
+      "cmd": "carropopular",
+      "nome": "Carro Hatch Completo",
+      "preco": 8000
+    },
+    {
+      "cmd": "carrosedan",
+      "nome": "Sedan Executivo",
+      "preco": 14000
+    },
+    {
+      "cmd": "carrosuv",
+      "nome": "SUV Blindado",
+      "preco": 24000
+    },
+    {
+      "cmd": "carroconversivel",
+      "nome": "Conversível de Verão",
+      "preco": 32000
+    },
+    {
+      "cmd": "carroporsche",
+      "nome": "Porsche 911 Turbo",
+      "preco": 55000
+    },
+    {
+      "cmd": "carroferrari",
+      "nome": "Ferrari Vermelha",
+      "preco": 85000
+    },
+    {
+      "cmd": "carrolambo",
+      "nome": "Lamborghini Aventador",
+      "preco": 110000
+    },
+    {
+      "cmd": "carrobugatti",
+      "nome": "Bugatti Chiron",
+      "preco": 220000
+    },
+    {
+      "cmd": "carrotesla",
+      "nome": "Carro Elétrico Autônomo",
+      "preco": 42000
+    },
+    {
+      "cmd": "carromustang",
+      "nome": "Mustang Clássico",
+      "preco": 36000
+    },
+    {
+      "cmd": "carrojeep",
+      "nome": "4x4 Expedição na Neve",
+      "preco": 27000
+    },
+    {
+      "cmd": "carroiate",
+      "nome": "Iate de Luxo",
+      "preco": 160000
+    },
+    {
+      "cmd": "carrohelicoptero",
+      "nome": "Helicóptero Privado",
+      "preco": 190000
+    },
+    {
+      "cmd": "carrojatinho",
+      "nome": "Jatinho Particular",
+      "preco": 320000
+    },
+    {
+      "cmd": "carrolimusine",
+      "nome": "Limusine VIP",
+      "preco": 75000
+    },
+    {
+      "cmd": "carrotreno",
+      "nome": "Trenó Turbo Edição Inverno",
+      "preco": 48000
+    }
+  ],
+  "empresas": [
+    {
+      "cmd": "empresapadaria",
+      "nome": "Padaria Artesanal",
+      "preco": 5000,
+      "lucro": 450
+    },
+    {
+      "cmd": "empresacafeteria",
+      "nome": "Cafeteria Gourmet",
+      "preco": 7500,
+      "lucro": 680
+    },
+    {
+      "cmd": "empresalojaroupas",
+      "nome": "Boutique de Moda",
+      "preco": 11000,
+      "lucro": 980
+    },
+    {
+      "cmd": "empresarestaurante",
+      "nome": "Restaurante 5 Estrelas",
+      "preco": 18000,
+      "lucro": 1650
+    },
+    {
+      "cmd": "empresagamedev",
+      "nome": "Estúdio de Games",
+      "preco": 25000,
+      "lucro": 2400
+    },
+    {
+      "cmd": "empresagravadora",
+      "nome": "Gravadora Musical",
+      "preco": 22000,
+      "lucro": 2100
+    },
+    {
+      "cmd": "empresaacademia",
+      "nome": "Rede de Academias",
+      "preco": 16000,
+      "lucro": 1450
+    },
+    {
+      "cmd": "empresapetshop",
+      "nome": "Pet Shop & Spa",
+      "preco": 9000,
+      "lucro": 820
+    },
+    {
+      "cmd": "empresacine",
+      "nome": "Rede de Cinemas",
+      "preco": 32000,
+      "lucro": 3100
+    },
+    {
+      "cmd": "empresahotel",
+      "nome": "Hotel Boutique em Paris",
+      "preco": 55000,
+      "lucro": 5400
+    },
+    {
+      "cmd": "empresatech",
+      "nome": "Startup de Inteligência Artificial",
+      "preco": 42000,
+      "lucro": 4200
+    },
+    {
+      "cmd": "empresalivraria",
+      "nome": "Livraria & Café",
+      "preco": 8500,
+      "lucro": 760
+    },
+    {
+      "cmd": "empresasorveteria",
+      "nome": "Sorveteria Artesanal",
+      "preco": 6500,
+      "lucro": 590
+    },
+    {
+      "cmd": "empresabarbearia",
+      "nome": "Barbearia & Salão VIP",
+      "preco": 7000,
+      "lucro": 640
+    },
+    {
+      "cmd": "empresaconcessionaria",
+      "nome": "Concessionária de Luxo",
+      "preco": 70000,
+      "lucro": 6900
+    },
+    {
+      "cmd": "empresajoalheria",
+      "nome": "Joalheria Fina",
+      "preco": 48000,
+      "lucro": 4700
+    },
+    {
+      "cmd": "empresaescola",
+      "nome": "Academia de Música",
+      "preco": 14000,
+      "lucro": 1280
+    },
+    {
+      "cmd": "empresaprodutora",
+      "nome": "Produtora de Filmes",
+      "preco": 60000,
+      "lucro": 5900
+    },
+    {
+      "cmd": "empresabanco",
+      "nome": "Banco Digital Próprio",
+      "preco": 120000,
+      "lucro": 12500
+    },
+    {
+      "cmd": "empresaaerea",
+      "nome": "Companhia Aérea VIP",
+      "preco": 180000,
+      "lucro": 19000
+    }
+  ],
+  "compras": [
+    {
+      "cmd": "comercafe",
+      "nome": "Café com Croissant",
+      "preco": 25,
+      "fome": 20,
+      "feliz": 15
+    },
+    {
+      "cmd": "comerlanche",
+      "nome": "Hambúrguer Artesanal",
+      "preco": 45,
+      "fome": 35,
+      "feliz": 10
+    },
+    {
+      "cmd": "comerpizza",
+      "nome": "Pizza Grande Quentinha",
+      "preco": 60,
+      "fome": 45,
+      "feliz": 12
+    },
+    {
+      "cmd": "comersushi",
+      "nome": "Combinado de Sushi",
+      "preco": 95,
+      "fome": 40,
+      "feliz": 18
+    },
+    {
+      "cmd": "comerchurrasco",
+      "nome": "Rodízio de Churrasco",
+      "preco": 120,
+      "fome": 60,
+      "feliz": 20
+    },
+    {
+      "cmd": "comermacaron",
+      "nome": "Caixa de Macarons de Paris",
+      "preco": 55,
+      "fome": 25,
+      "feliz": 25
+    },
+    {
+      "cmd": "comeracai",
+      "nome": "Tigela de Açaí Completa",
+      "preco": 35,
+      "fome": 25,
+      "feliz": 18
+    },
+    {
+      "cmd": "comerjantar",
+      "nome": "Jantar em Restaurante Chique",
+      "preco": 180,
+      "fome": 55,
+      "feliz": 30
+    },
+    {
+      "cmd": "comerceia",
+      "nome": "Ceia Completa de Inverno",
+      "preco": 150,
+      "fome": 70,
+      "feliz": 35
+    },
+    {
+      "cmd": "comerchocolate",
+      "nome": "Chocolate Quente Cremoso",
+      "preco": 30,
+      "fome": 18,
+      "feliz": 22
+    },
+    {
+      "cmd": "comprarrolex",
+      "nome": "Relógio de Ouro",
+      "preco": 4500,
+      "fome": 0,
+      "feliz": 25
+    },
+    {
+      "cmd": "comprarcelular",
+      "nome": "Smartphone Topo de Linha",
+      "preco": 3200,
+      "fome": 0,
+      "feliz": 22
+    },
+    {
+      "cmd": "comprarnotebook",
+      "nome": "Notebook Pro",
+      "preco": 4800,
+      "fome": 0,
+      "feliz": 20
+    },
+    {
+      "cmd": "comprarconsole",
+      "nome": "Console Nova Geração",
+      "preco": 2800,
+      "fome": 0,
+      "feliz": 28
+    },
+    {
+      "cmd": "comprarguitarra",
+      "nome": "Guitarra Profissional",
+      "preco": 2400,
+      "fome": 0,
+      "feliz": 30
+    },
+    {
+      "cmd": "comprarroupagrife",
+      "nome": "Conjunto de Grife",
+      "preco": 1500,
+      "fome": 0,
+      "feliz": 18
+    },
+    {
+      "cmd": "comprartenis",
+      "nome": "Tênis Edição Limitada",
+      "preco": 950,
+      "fome": 0,
+      "feliz": 15
+    },
+    {
+      "cmd": "comprarperfume",
+      "nome": "Perfume Importado",
+      "preco": 650,
+      "fome": 0,
+      "feliz": 16
+    },
+    {
+      "cmd": "compraranelouro",
+      "nome": "Anel de Diamante",
+      "preco": 6000,
+      "fome": 0,
+      "feliz": 32
+    },
+    {
+      "cmd": "compraroculos",
+      "nome": "Óculos Estiloso",
+      "preco": 480,
+      "fome": 0,
+      "feliz": 12
+    },
+    {
+      "cmd": "comprarcamera",
+      "nome": "Câmera Profissional 4K",
+      "preco": 3500,
+      "fome": 0,
+      "feliz": 20
+    },
+    {
+      "cmd": "comprardrone",
+      "nome": "Drone Filmador",
+      "preco": 2100,
+      "fome": 0,
+      "feliz": 22
+    },
+    {
+      "cmd": "comprarviolino",
+      "nome": "Violino Clássico",
+      "preco": 2200,
+      "fome": 0,
+      "feliz": 24
+    },
+    {
+      "cmd": "comprarmochila",
+      "nome": "Mochila Executiva",
+      "preco": 420,
+      "fome": 0,
+      "feliz": 10
+    },
+    {
+      "cmd": "comprarbicicletagold",
+      "nome": "Bike Urbana",
+      "preco": 1100,
+      "fome": 0,
+      "feliz": 15
+    },
+    {
+      "cmd": "compraringresso",
+      "nome": "Ingresso VIP de Show",
+      "preco": 550,
+      "fome": 0,
+      "feliz": 28
+    },
+    {
+      "cmd": "comprarlivro",
+      "nome": "Coleção de Livros Raros",
+      "preco": 380,
+      "fome": 0,
+      "feliz": 16
+    },
+    {
+      "cmd": "comprarflores",
+      "nome": "Buquê Especial",
+      "preco": 160,
+      "fome": 0,
+      "feliz": 18
+    },
+    {
+      "cmd": "comprarremedio",
+      "nome": "Kit Médico & Vitaminas",
+      "preco": 140,
+      "fome": 0,
+      "feliz": 10
+    },
+    {
+      "cmd": "comprarpassagem",
+      "nome": "Passagem Primeira Classe",
+      "preco": 2500,
+      "fome": 0,
+      "feliz": 35
+    }
+  ],
+  "viagens": [
+    {
+      "cmd": "viajarparis",
+      "nome": "Paris (França)",
+      "preco": 900
+    },
+    {
+      "cmd": "viajartoquio",
+      "nome": "Tóquio (Japão)",
+      "preco": 1400
+    },
+    {
+      "cmd": "viajarny",
+      "nome": "Nova York (EUA)",
+      "preco": 1200
+    },
+    {
+      "cmd": "viajarsuica",
+      "nome": "Alpes Suíços",
+      "preco": 1500
+    },
+    {
+      "cmd": "viajarrio",
+      "nome": "Rio de Janeiro (Brasil)",
+      "preco": 450
+    },
+    {
+      "cmd": "viajarlondres",
+      "nome": "Londres (Reino Unido)",
+      "preco": 1100
+    },
+    {
+      "cmd": "viajarroma",
+      "nome": "Roma (Itália)",
+      "preco": 1050
+    },
+    {
+      "cmd": "viajarmaldivas",
+      "nome": "Ilhas Maldivas",
+      "preco": 2200
+    },
+    {
+      "cmd": "viajardubai",
+      "nome": "Dubai (Emirados)",
+      "preco": 1900
+    },
+    {
+      "cmd": "viajarseul",
+      "nome": "Seul (Coreia do Sul)",
+      "preco": 1350
+    },
+    {
+      "cmd": "viajargramado",
+      "nome": "Gramado (Natal Luz)",
+      "preco": 650
+    },
+    {
+      "cmd": "viajarcanada",
+      "nome": "Canadá (Aurora Boreal)",
+      "preco": 1300
+    },
+    {
+      "cmd": "viajargrecia",
+      "nome": "Santorini (Grécia)",
+      "preco": 1450
+    },
+    {
+      "cmd": "viajarbarcelona",
+      "nome": "Barcelona (Espanha)",
+      "preco": 980
+    },
+    {
+      "cmd": "viajarlisboa",
+      "nome": "Lisboa (Portugal)",
+      "preco": 880
+    }
+  ],
+  "acoes": [
+    {
+      "cmd": "golds",
+      "nome": "Ver Saldo, Carteira e Banco"
+    },
+    {
+      "cmd": "saldo",
+      "nome": "Consultar Golds Totais"
+    },
+    {
+      "cmd": "carteira",
+      "nome": "Ver Dinheiro em Mãos"
+    },
+    {
+      "cmd": "banco",
+      "nome": "Acessar Conta Bancária"
+    },
+    {
+      "cmd": "depositar",
+      "nome": "Depositar Golds no Banco"
+    },
+    {
+      "cmd": "sacar",
+      "nome": "Sacar Golds do Banco"
+    },
+    {
+      "cmd": "pix",
+      "nome": "Enviar Golds via Pix (@pessoa valor)"
+    },
+    {
+      "cmd": "transferir",
+      "nome": "Transferir Golds para Amigo"
+    },
+    {
+      "cmd": "diario",
+      "nome": "Coletar Bônus Diário de Golds"
+    },
+    {
+      "cmd": "semanal",
+      "nome": "Coletar Bônus Semanal"
+    },
+    {
+      "cmd": "mensal",
+      "nome": "Coletar Bônus Mensal VIP"
+    },
+    {
+      "cmd": "bonusnatal",
+      "nome": "Coletar Presente de Golds de Inverno"
+    },
+    {
+      "cmd": "extrato",
+      "nome": "Ver Histórico de Transações"
+    },
+    {
+      "cmd": "rankgolds",
+      "nome": "Ranking dos Mais Ricos do Grupo"
+    },
+    {
+      "cmd": "topricos",
+      "nome": "Top 10 Bilionários"
+    },
+    {
+      "cmd": "juros",
+      "nome": "Render Juros da Poupança"
+    },
+    {
+      "cmd": "emprestimo",
+      "nome": "Pegar Empréstimo no Banco"
+    },
+    {
+      "cmd": "pagardivida",
+      "nome": "Quitar Dívida Bancária"
+    },
+    {
+      "cmd": "investir",
+      "nome": "Investir na Bolsa de Valores"
+    },
+    {
+      "cmd": "resgatar",
+      "nome": "Resgatar Lucros da Bolsa"
+    },
+    {
+      "cmd": "cripto",
+      "nome": "Negociar ViperCoin (Cripto)"
+    },
+    {
+      "cmd": "apostar",
+      "nome": "Apostar Golds (Cara ou Coroa)"
+    },
+    {
+      "cmd": "roletagold",
+      "nome": "Girar a Roleta Dourada"
+    },
+    {
+      "cmd": "raspadinha",
+      "nome": "Comprar Raspadinha Premiada"
+    },
+    {
+      "cmd": "loteria",
+      "nome": "Jogar na Loteria de Golds"
+    },
+    {
+      "cmd": "cassino",
+      "nome": "Caça-Níquel de Golds"
+    },
+    {
+      "cmd": "doar",
+      "nome": "Doar Golds para Caridade (Ganha Fama)"
+    },
+    {
+      "cmd": "cofreouro",
+      "nome": "Guardar Golds no Cofre Pessoal"
+    },
+    {
+      "cmd": "imposto",
+      "nome": "Pagar Impostos da Cidade"
+    },
+    {
+      "cmd": "patrimonio",
+      "nome": "Calcular Patrimônio Total (Casa+Carros+Golds)"
+    },
+    {
+      "cmd": "trabalhar",
+      "nome": "Fazer Expediente e Receber Salário"
+    },
+    {
+      "cmd": "salario",
+      "nome": "Ver Salário e Cargo Atual"
+    },
+    {
+      "cmd": "promocao",
+      "nome": "Pedir Promoção no Trabalho"
+    },
+    {
+      "cmd": "horaextra",
+      "nome": "Fazer Hora Extra (Mais Golds, -Energia)"
+    },
+    {
+      "cmd": "freelance",
+      "nome": "Fazer Projeto Freelance"
+    },
+    {
+      "cmd": "bico",
+      "nome": "Fazer Serviço Rápido"
+    },
+    {
+      "cmd": "demitir",
+      "nome": "Pedir Demissão"
+    },
+    {
+      "cmd": "curriculo",
+      "nome": "Ver Currículo e Experiência"
+    },
+    {
+      "cmd": "entrevista",
+      "nome": "Fazer Entrevista de Emprego"
+    },
+    {
+      "cmd": "estudar",
+      "nome": "Estudar para Subir de Cargo (+Inteligência)"
+    },
+    {
+      "cmd": "faculdade",
+      "nome": "Fazer Graduação Universitária"
+    },
+    {
+      "cmd": "curso",
+      "nome": "Fazer Curso Técnico Rápido"
+    },
+    {
+      "cmd": "diploma",
+      "nome": "Ver Diplomas Conquistados"
+    },
+    {
+      "cmd": "coletarlucro",
+      "nome": "Coletar Lucro das suas Empresas"
+    },
+    {
+      "cmd": "minhasempresas",
+      "nome": "Gerenciar Empresas Próprias"
+    },
+    {
+      "cmd": "contratar",
+      "nome": "Contratar Funcionários na Empresa"
+    },
+    {
+      "cmd": "expandirempresa",
+      "nome": "Expandir Nível da Empresa"
+    },
+    {
+      "cmd": "venderempresa",
+      "nome": "Vender Empresa"
+    },
+    {
+      "cmd": "minhavida",
+      "nome": "Painel Completo da sua Vida (Status, Casa, Carro, Emprego)"
+    },
+    {
+      "cmd": "minhacasa",
+      "nome": "Ver sua Casa e Móveis"
+    },
+    {
+      "cmd": "vendercasa",
+      "nome": "Vender Imóvel Atual"
+    },
+    {
+      "cmd": "reformarcasa",
+      "nome": "Reformar e Valorizar sua Casa"
+    },
+    {
+      "cmd": "pagaraluguel",
+      "nome": "Pagar Contas da Casa (Água/Luz)"
+    },
+    {
+      "cmd": "festaemcasa",
+      "nome": "Dar uma Festa na sua Casa"
+    },
+    {
+      "cmd": "convidarcasa",
+      "nome": "Convidar Amigo para sua Casa"
+    },
+    {
+      "cmd": "garagem",
+      "nome": "Ver Todos os seus Veículos"
+    },
+    {
+      "cmd": "passearcarro",
+      "nome": "Dar um Rolê com seu Veículo"
+    },
+    {
+      "cmd": "tunarcarro",
+      "nome": "Tunar Veículo na Oficina"
+    },
+    {
+      "cmd": "lavarcarro",
+      "nome": "Lavar e Polir Veículo"
+    },
+    {
+      "cmd": "abastecercarro",
+      "nome": "Encher o Tanque do Veículo"
+    },
+    {
+      "cmd": "corridarua",
+      "nome": "Corrida Amistosa por Golds"
+    },
+    {
+      "cmd": "mochila",
+      "nome": "Ver Itens Comprados no Inventário"
+    },
+    {
+      "cmd": "venderitem",
+      "nome": "Vender Item da Mochila"
+    },
+    {
+      "cmd": "dormirvida",
+      "nome": "Dormir em Casa (Recupera 100% Energia)"
+    },
+    {
+      "cmd": "descansar",
+      "nome": "Tirar um Cochilo Rápido"
+    },
+    {
+      "cmd": "banho",
+      "nome": "Tomar Banho (100% Higiene)"
+    },
+    {
+      "cmd": "academia",
+      "nome": "Treinar na Academia (+Saúde & Força)"
+    },
+    {
+      "cmd": "correrparque",
+      "nome": "Correr no Parque (+Saúde)"
+    },
+    {
+      "cmd": "hospital",
+      "nome": "Check-up Médico (+100% Saúde)"
+    },
+    {
+      "cmd": "spa",
+      "nome": "Dia de Spa Relaxante (+Felicidade)"
+    },
+    {
+      "cmd": "cortarcabelo",
+      "nome": "Ir ao Salão / Barbearia (+Estilo)"
+    },
+    {
+      "cmd": "cinema",
+      "nome": "Assistir Filme no Cinema"
+    },
+    {
+      "cmd": "shopping",
+      "nome": "Passear no Shopping"
+    },
+    {
+      "cmd": "praia",
+      "nome": "Relaxar na Praia"
+    },
+    {
+      "cmd": "parquediversao",
+      "nome": "Ir ao Parque de Diversões"
+    },
+    {
+      "cmd": "museu",
+      "nome": "Visitar Museu (+Cultura)"
+    },
+    {
+      "cmd": "showvida",
+      "nome": "Ir a um Show ao Vivo"
+    },
+    {
+      "cmd": "restaurante",
+      "nome": "Jantar Fora com Amigos"
+    },
+    {
+      "cmd": "cozinhar",
+      "nome": "Cozinhar em Casa (Economiza Golds)"
+    },
+    {
+      "cmd": "fazercompras",
+      "nome": "Ir ao Supermercado"
+    },
+    {
+      "cmd": "sairamigos",
+      "nome": "Sair com a Galera (+Vida Social)"
+    },
+    {
+      "cmd": "festanoturna",
+      "nome": "Ir para Festa VIP (+Fama)"
+    },
+    {
+      "cmd": "estilodevida",
+      "nome": "Ver Classe Social e Prestígio"
+    },
+    {
+      "cmd": "metasvida",
+      "nome": "Ver Conquistas e Metas de Vida"
+    },
+    {
+      "cmd": "guiagolds",
+      "nome": "Tutorial Completo do Sistema de Golds & Vida"
+    }
+  ]
+}

@@ -1,0 +1,1453 @@
+{
+  "medidores": [
+    {
+      "cmd": "medidorfofura",
+      "titulo": "Medidor de Fofura",
+      "emoji": "🥰"
+    },
+    {
+      "cmd": "medidorcoragem",
+      "titulo": "Medidor de Coragem",
+      "emoji": "🦁"
+    },
+    {
+      "cmd": "medidorsorte",
+      "titulo": "Medidor de Sorte Hoje",
+      "emoji": "🍀"
+    },
+    {
+      "cmd": "medidorpreguica",
+      "titulo": "Medidor de Preguiça",
+      "emoji": "🦥"
+    },
+    {
+      "cmd": "medidorfome",
+      "titulo": "Medidor de Fome de Ceia",
+      "emoji": "🍗"
+    },
+    {
+      "cmd": "medidorinteligencia",
+      "titulo": "Medidor de Genialidade",
+      "emoji": "🧠"
+    },
+    {
+      "cmd": "medidordrama",
+      "titulo": "Medidor de Drama",
+      "emoji": "🎭"
+    },
+    {
+      "cmd": "medidorcaos",
+      "titulo": "Medidor de Caos no Chat",
+      "emoji": "🌪️"
+    },
+    {
+      "cmd": "medidorpaciencia",
+      "titulo": "Medidor de Paciência",
+      "emoji": "🧘"
+    },
+    {
+      "cmd": "medidorbeleza",
+      "titulo": "Medidor de Beleza",
+      "emoji": "✨"
+    },
+    {
+      "cmd": "medidorestilo",
+      "titulo": "Medidor de Estilo",
+      "emoji": "😎"
+    },
+    {
+      "cmd": "medidorcarisma",
+      "titulo": "Medidor de Carisma",
+      "emoji": "🌟"
+    },
+    {
+      "cmd": "medidorsono",
+      "titulo": "Medidor de Sono",
+      "emoji": "😴"
+    },
+    {
+      "cmd": "medidorfrio",
+      "titulo": "Medidor de Frio Natalino",
+      "emoji": "🥶"
+    },
+    {
+      "cmd": "medidorcalor",
+      "titulo": "Medidor de Calor",
+      "emoji": "🥵"
+    },
+    {
+      "cmd": "medidorhumor",
+      "titulo": "Medidor de Bom Humor",
+      "emoji": "😂"
+    },
+    {
+      "cmd": "medidorraiva",
+      "titulo": "Medidor de Estresse",
+      "emoji": "😤"
+    },
+    {
+      "cmd": "medidornerd",
+      "titulo": "Medidor Nerd / Gamer",
+      "emoji": "🎮"
+    },
+    {
+      "cmd": "medidorotaku",
+      "titulo": "Medidor Otaku",
+      "emoji": "🎌"
+    },
+    {
+      "cmd": "medidorrock",
+      "titulo": "Medidor Rock N' Roll",
+      "emoji": "🎸"
+    },
+    {
+      "cmd": "medidorheroi",
+      "titulo": "Medidor de Alma Heroica",
+      "emoji": "🦸"
+    },
+    {
+      "cmd": "medidorvilao",
+      "titulo": "Medidor de Mente Vilanesca",
+      "emoji": "🦹"
+    },
+    {
+      "cmd": "medidorriqueza",
+      "titulo": "Medidor de Riqueza Futura",
+      "emoji": "💎"
+    },
+    {
+      "cmd": "medidorfama",
+      "titulo": "Medidor de Fama",
+      "emoji": "📸"
+    },
+    {
+      "cmd": "medidorlealdade",
+      "titulo": "Medidor de Lealdade",
+      "emoji": "🤝"
+    },
+    {
+      "cmd": "medidorcriatividade",
+      "titulo": "Medidor de Criatividade",
+      "emoji": "🎨"
+    },
+    {
+      "cmd": "medidorvelocidade",
+      "titulo": "Medidor de Velocidade",
+      "emoji": "⚡"
+    },
+    {
+      "cmd": "medidorforca",
+      "titulo": "Medidor de Força",
+      "emoji": "💪"
+    },
+    {
+      "cmd": "medidormagia",
+      "titulo": "Medidor de Energia Mágica",
+      "emoji": "🪄"
+    },
+    {
+      "cmd": "medidornatal",
+      "titulo": "Medidor de Espírito Natalino",
+      "emoji": "🎄"
+    },
+    {
+      "cmd": "medidorcafe",
+      "titulo": "Medidor de Necessidade de Café/Choco",
+      "emoji": "☕"
+    },
+    {
+      "cmd": "medidorpro",
+      "titulo": "Medidor de Jogador Pro",
+      "emoji": "🏆"
+    },
+    {
+      "cmd": "medidornoob",
+      "titulo": "Medidor de Noobice",
+      "emoji": "🤡"
+    },
+    {
+      "cmd": "medidormisterio",
+      "titulo": "Medidor de Mistério",
+      "emoji": "🕵️"
+    },
+    {
+      "cmd": "medidorlider",
+      "titulo": "Medidor de Liderança",
+      "emoji": "👑"
+    },
+    {
+      "cmd": "medidoramigo",
+      "titulo": "Medidor de Melhor Amigo",
+      "emoji": "💛"
+    },
+    {
+      "cmd": "medidorcantor",
+      "titulo": "Medidor de Cantor de Chuveiro",
+      "emoji": "🎤"
+    },
+    {
+      "cmd": "medidordancarino",
+      "titulo": "Medidor de Dançarino",
+      "emoji": "🕺"
+    },
+    {
+      "cmd": "medidorcozinheiro",
+      "titulo": "Medidor de MasterChef",
+      "emoji": "👨‍🍳"
+    },
+    {
+      "cmd": "medidormeme",
+      "titulo": "Medidor de Rei dos Memes",
+      "emoji": "🤣"
+    }
+  ],
+  "sorteios": [
+    {
+      "cmd": "qualanimal",
+      "titulo": "Qual Animal Você É?",
+      "opcoes": [
+        "Lobo Ártico",
+        "Gato Preto",
+        "Raposa Vermelha",
+        "Coruja Nevada",
+        "Leão Dourado",
+        "Capivara Zen",
+        "Tigre Branco",
+        "Águia Real"
+      ]
+    },
+    {
+      "cmd": "qualcor",
+      "titulo": "Sua Cor da Sorte Hoje",
+      "opcoes": [
+        "Vermelho Natal",
+        "Azul Safira",
+        "Verde Esmeralda",
+        "Dourado Solar",
+        "Roxo Cósmico",
+        "Turquesa Luka",
+        "Rosa Pastel"
+      ]
+    },
+    {
+      "cmd": "qualcomida",
+      "titulo": "Qual Comida Combina Com Você?",
+      "opcoes": [
+        "Pizza Quatro Queijos",
+        "Panetone de Chocolate",
+        "Hambúrguer Artesanal",
+        "Macaron Parisiense",
+        "Lasanha Quentinha",
+        "Açaí Completo",
+        "Sushi Premium"
+      ]
+    },
+    {
+      "cmd": "qualdoce",
+      "titulo": "Qual Doce Você Seria?",
+      "opcoes": [
+        "Brigadeiro Gourmet",
+        "Rabanada de Natal",
+        "Churros de Doce de Leite",
+        "Pudim Perfeito",
+        "Torta de Morango",
+        "Cookie Quentinho"
+      ]
+    },
+    {
+      "cmd": "qualbebida",
+      "titulo": "Sua Bebida de Hoje",
+      "opcoes": [
+        "Chocolate Quente com Marshmallow",
+        "Suco de Morango Gelado",
+        "Refrigerante Trincando",
+        "Milkshake de Ovomaltine",
+        "Chá Gelado de Pêssego"
+      ]
+    },
+    {
+      "cmd": "qualpoder",
+      "titulo": "Superpoder Aleatório",
+      "opcoes": [
+        "Controlar o Tempo",
+        "Teletransporte Instantâneo",
+        "Voar na Velocidade do Som",
+        "Invisibilidade",
+        "Ler Pensamentos",
+        "Criar Gelo e Neve",
+        "Super Velocidade",
+        "Escudo Indestrutível"
+      ]
+    },
+    {
+      "cmd": "qualprofissao",
+      "titulo": "Sua Profissão no Futuro",
+      "opcoes": [
+        "Desenvolvedor de Games",
+        "Astronauta da NASA",
+        "Astro do Rock",
+        "Jogador de Futebol Profissional",
+        "Cineasta de Hollywood",
+        "Arquiteto Espacial",
+        "Chef em Paris"
+      ]
+    },
+    {
+      "cmd": "qualpais",
+      "titulo": "Para Qual País Você Vai Viajar?",
+      "opcoes": [
+        "França (Paris!)",
+        "Japão (Tóquio)",
+        "Suíça (Alpes Nevados)",
+        "Itália (Roma)",
+        "Canadá (Aurora Boreal)",
+        "Estados Unidos (Nova York)",
+        "Coreia do Sul (Seul)"
+      ]
+    },
+    {
+      "cmd": "qualfilme",
+      "titulo": "Gênero de Filme da Sua Vida",
+      "opcoes": [
+        "Ação & Super-Heróis",
+        "Aventura Fantástica",
+        "Comédia Caótica",
+        "Ficção Científica Espacial",
+        "Mistério & Investigação"
+      ]
+    },
+    {
+      "cmd": "qualgame",
+      "titulo": "Estilo de Jogo Que Te Define",
+      "opcoes": [
+        "Mundo Aberto & Construção",
+        "RPG Épico",
+        "Ação Competitiva 5v5",
+        "Simulador de Vida",
+        "Aventura & Quebra-Cabeça"
+      ]
+    },
+    {
+      "cmd": "qualelemento",
+      "titulo": "Seu Elemento Elemental",
+      "opcoes": [
+        "Fogo",
+        "Água",
+        "Vento",
+        "Terra",
+        "Relâmpago",
+        "Gelo",
+        "Luz Estelar",
+        "Sombras"
+      ]
+    },
+    {
+      "cmd": "qualestacao",
+      "titulo": "Estação do Ano da Sua Alma",
+      "opcoes": [
+        "Inverno Nevado",
+        "Outono Dourado",
+        "Primavera Florida",
+        "Verão Radiante"
+      ]
+    },
+    {
+      "cmd": "qualplaneta",
+      "titulo": "Qual Planeta Te Representa?",
+      "opcoes": [
+        "Saturno",
+        "Marte",
+        "Júpiter",
+        "Netuno",
+        "Terra",
+        "Vênus",
+        "Plutão"
+      ]
+    },
+    {
+      "cmd": "qualpedra",
+      "titulo": "Sua Pedra Preciosa",
+      "opcoes": [
+        "Diamante",
+        "Esmeralda",
+        "Rubi",
+        "Safira",
+        "Ametista",
+        "Opala",
+        "Topázio"
+      ]
+    },
+    {
+      "cmd": "qualmeme",
+      "titulo": "Meme Que Te Define Hoje",
+      "opcoes": [
+        "Stonks 📈",
+        "Tá tranquilo tá favorável",
+        "Mente explodindo 🤯",
+        "Gatinho digitando rápido",
+        "Sigma do Natal 🎅"
+      ]
+    },
+    {
+      "cmd": "qualemoji",
+      "titulo": "Seu Emoji Oficial Hoje",
+      "opcoes": [
+        "🎄",
+        "🔥",
+        "⚡",
+        "🎸",
+        "🦋",
+        "👑",
+        "🚀",
+        "❄️",
+        "😎"
+      ]
+    },
+    {
+      "cmd": "qualnumero",
+      "titulo": "Seu Número da Sorte",
+      "opcoes": [
+        "7",
+        "10",
+        "13",
+        "25",
+        "42",
+        "77",
+        "99",
+        "100"
+      ]
+    },
+    {
+      "cmd": "qualinstrumento",
+      "titulo": "Instrumento da Sua Alma",
+      "opcoes": [
+        "Guitarra Elétrica",
+        "Piano",
+        "Bateria",
+        "Violino",
+        "Baixo",
+        "Flauta"
+      ]
+    },
+    {
+      "cmd": "qualesporte",
+      "titulo": "Esporte Que Você Mandaria Bem",
+      "opcoes": [
+        "Futebol",
+        "Ginástica & Acrobacia",
+        "Basquete",
+        "Esgrima",
+        "Patinação no Gelo",
+        "Vôlei",
+        "Skate"
+      ]
+    },
+    {
+      "cmd": "qualcarro",
+      "titulo": "Carro dos Seus Sonhos",
+      "opcoes": [
+        "Lamborghini Vermelha",
+        "Porsche Neve",
+        "Ferrari Dourada",
+        "Tesla Espacial",
+        "Trenó Turbo V12"
+      ]
+    },
+    {
+      "cmd": "qualpersonagem",
+      "titulo": "Arquétipo de Personagem",
+      "opcoes": [
+        "O Estrategista Calmo",
+        "O Herói Impulsivo",
+        "O Músico Empático",
+        "O Gênio da Tecnologia",
+        "O Líder Destemido",
+        "O Alívio Cômico"
+      ]
+    },
+    {
+      "cmd": "qualmonstro",
+      "titulo": "Criatura Mítica Guardiã",
+      "opcoes": [
+        "Dragão de Gelo",
+        "Fênix Dourada",
+        "Grifo Real",
+        "Pégaso Alado",
+        "Lobo Fenrir",
+        "Kitsune de 9 Caudas"
+      ]
+    },
+    {
+      "cmd": "qualpresente",
+      "titulo": "Presente Secreto Que Merece",
+      "opcoes": [
+        "PC Gamer Ultra",
+        "Guitarra Profissional",
+        "Viagem para Paris",
+        "Cesta Gigante de Chocolates",
+        "Console de Última Geração"
+      ]
+    },
+    {
+      "cmd": "qualclima",
+      "titulo": "Seu Clima Interior",
+      "opcoes": [
+        "Tempestade Épica",
+        "Brisa Tranquila",
+        "Neve Brilhante",
+        "Sol de Meio-Dia",
+        "Aurora Boreal"
+      ]
+    },
+    {
+      "cmd": "qualhorario",
+      "titulo": "Seu Horário Mais Produtivo",
+      "opcoes": [
+        "Madrugada Inspirada",
+        "Manhã Turbo",
+        "Tarde Criativa",
+        "Noite Iluminada"
+      ]
+    },
+    {
+      "cmd": "qualmateria",
+      "titulo": "Matéria Escolar que Te Representa",
+      "opcoes": [
+        "Artes",
+        "Educação Física",
+        "Ciências",
+        "História",
+        "Matemática",
+        "Geografia",
+        "Português"
+      ]
+    },
+    {
+      "cmd": "qualflor",
+      "titulo": "Flor que Combina Com Você",
+      "opcoes": [
+        "Flor de Cerejeira",
+        "Rosa Vermelha",
+        "Girassol",
+        "Lírio Branco",
+        "Orquídea Azul",
+        "Estrela de Natal"
+      ]
+    },
+    {
+      "cmd": "qualcasa",
+      "titulo": "Estilo de Casa Ideal",
+      "opcoes": [
+        "Chalé na Neve com Lareira",
+        "Mansão Futurista",
+        "Barco Flutuante em Paris",
+        "Casa na Árvore Gigante",
+        "Cobertura com Vista das Estrelas"
+      ]
+    },
+    {
+      "cmd": "qualsabor",
+      "titulo": "Sabor de Sorvete da Sua Vida",
+      "opcoes": [
+        "Chocolate Belga",
+        "Morango com Creme",
+        "Flocos",
+        "Menta com Chocolate",
+        "Pistache",
+        "Baunilha Dourada"
+      ]
+    },
+    {
+      "cmd": "qualestilo",
+      "titulo": "Seu Estilo de Roupa",
+      "opcoes": [
+        "Streetwear",
+        "Rock Alternativo",
+        "Elegante Parisiense",
+        "Confortável Natalino",
+        "Esportivo Pro"
+      ]
+    },
+    {
+      "cmd": "qualhabilidade",
+      "titulo": "Talento Oculto Descoberto",
+      "opcoes": [
+        "Resolver enigmas rápido",
+        "Fazer todo mundo rir",
+        "Liderar equipes no caos",
+        "Criar histórias incríveis",
+        "Reflexos de ninja"
+      ]
+    },
+    {
+      "cmd": "qualdestino",
+      "titulo": "Destino Épico de 2027",
+      "opcoes": [
+        "Conquistar seus maiores objetivos!",
+        "Fazer amigos inesquecíveis!",
+        "Subir de nível na vida real!",
+        "Criar um projeto lendário!"
+      ]
+    },
+    {
+      "cmd": "qualpetideal",
+      "titulo": "Pet Que Combina Com Você",
+      "opcoes": [
+        "Gatinho Curioso",
+        "Cachorro Leão",
+        "Raposa Ártica",
+        "Coruja Sábia",
+        "Mini Dragão"
+      ]
+    },
+    {
+      "cmd": "qualsobremesa",
+      "titulo": "Sobremesa Natalina Oficial",
+      "opcoes": [
+        "Pavê de Chocolate",
+        "Rabanada Quentinha",
+        "Panetone Trufado",
+        "Torta Holandesa",
+        "Sorvete com Calda Quente"
+      ]
+    },
+    {
+      "cmd": "qualheroioutro",
+      "titulo": "Estilo de Super-Herói",
+      "opcoes": [
+        "Vigilante dos Telhados",
+        "Guardião do Tempo",
+        "Mago Elemental",
+        "Velocista Relâmpago",
+        "Estrategista Tecnológico"
+      ]
+    },
+    {
+      "cmd": "qualmusica",
+      "titulo": "Vibe Musical de Hoje",
+      "opcoes": [
+        "Rock Épico para Energizar",
+        "Acústico Calmo na Neve",
+        "Eletrônica Turbo",
+        "Clássicos de Natal",
+        "Trilha Sonora de Filme"
+      ]
+    },
+    {
+      "cmd": "qualrank",
+      "titulo": "Patente Secreta do Grupo",
+      "opcoes": [
+        "Bronze Natalino",
+        "Prata Congelada",
+        "Ouro Estelar",
+        "Platina Real",
+        "Diamante Cósmico",
+        "Lenda Suprema"
+      ]
+    },
+    {
+      "cmd": "qualarma",
+      "titulo": "Arma Fantástica de RPG",
+      "opcoes": [
+        "Espada de Cristal de Gelo",
+        "Lira Sonora Mágica",
+        "Cajado das Estrelas",
+        "Escudo Inquebrável",
+        "Arco de Luz"
+      ]
+    },
+    {
+      "cmd": "qualmagia",
+      "titulo": "Tipo de Magia Que Você Domina",
+      "opcoes": [
+        "Magia do Tempo",
+        "Ilusionismo",
+        "Cura Luminosa",
+        "Tempestade Ártica",
+        "Invocação Estelar"
+      ]
+    },
+    {
+      "cmd": "qualfrase",
+      "titulo": "Lema do Seu Dia",
+      "opcoes": [
+        "Quem tenta já está na frente!",
+        "A calma vence o caos!",
+        "Criatividade muda o jogo!",
+        "Hoje vai ser lendário!"
+      ]
+    }
+  ],
+  "frases": [
+    {
+      "cmd": "piada",
+      "titulo": "Piada Aleatória",
+      "lista": [
+        "Por que o computador foi ao médico? Porque estava com vírus!",
+        "O que o zero disse para o oito? Belo cinto!",
+        "Por que o livro de matemática ficou triste? Porque tinha muitos problemas!",
+        "O que o pato falou pra pata? Vem quá!"
+      ]
+    },
+    {
+      "cmd": "piadanatal",
+      "titulo": "Piada de Natal",
+      "lista": [
+        "Qual é o cantor favorito do Papai Noel? O Roberto Trenó!",
+        "O que a árvore de Natal disse para a estrela? Você ilumina a minha cabeça!",
+        "Por que o boneco de neve olhava as cenouras? Estava escolhendo o nariz!"
+      ]
+    },
+    {
+      "cmd": "curiosidade",
+      "titulo": "Curiosidade Incrível",
+      "lista": [
+        "Os polvos têm três corações e sangue azul!",
+        "Um dia em Vênus é mais longo do que um ano inteiro em Vênus!",
+        "O mel natural praticamente nunca estraga — acharam mel comestível em tumbas de 3.000 anos!",
+        "As lontras dão as mãos enquanto dormem para não se separarem na correnteza!"
+      ]
+    },
+    {
+      "cmd": "fatoespacial",
+      "titulo": "Fato Espacial",
+      "lista": [
+        "No espaço o som não se propaga porque não há ar!",
+        "Existem mais estrelas no universo observável do que grãos de areia em todas as praias da Terra!",
+        "Em Saturno e Júpiter pode chover diamantes nas camadas profundas!"
+      ]
+    },
+    {
+      "cmd": "fatoanimal",
+      "titulo": "Fato Animal",
+      "lista": [
+        "Gatos conseguem girar as orelhas em até 180 graus!",
+        "Os golfinhos chamam uns aos outros por 'nomes' únicos feitos com assobios!",
+        "Cachorros têm o olfato até 40 vezes mais poderoso que o dos humanos!"
+      ]
+    },
+    {
+      "cmd": "fatohistoria",
+      "titulo": "Fato Histórico",
+      "lista": [
+        "A Torre Eiffel cresce até 15 centímetros no verão por causa da dilatação do ferro com o calor!",
+        "A Universidade de Oxford é mais antiga que o Império Asteca!"
+      ]
+    },
+    {
+      "cmd": "fatociencia",
+      "titulo": "Fato Científico",
+      "lista": [
+        "A água quente pode congelar mais rápido que a água fria em certas condições (Efeito Mpemba)!",
+        "Seu cérebro gera eletricidade suficiente para acender uma pequena lâmpada LED!"
+      ]
+    },
+    {
+      "cmd": "motivacao",
+      "titulo": "Frase Motivacional",
+      "lista": [
+        "Grandes projetos começam com um único passo dado hoje!",
+        "Você não precisa ser perfeito para começar — só precisa começar!",
+        "Cada erro de código ou da vida é só um XP a mais pro próximo nível!"
+      ]
+    },
+    {
+      "cmd": "conselho",
+      "titulo": "Conselho Sábio",
+      "lista": [
+        "Beba água agora mesmo e alongue as costas!",
+        "Nunca desista de uma ideia boa só porque deu trabalho no começo!",
+        "Valorize quem te faz rir mesmo nos dias difíceis!"
+      ]
+    },
+    {
+      "cmd": "biscoitosorte",
+      "titulo": "Biscoito da Sorte",
+      "lista": [
+        "🥠 Uma surpresa ótima está a caminho ainda esta semana!",
+        "🥠 Um projeto criativo seu vai impressionar muita gente!",
+        "🥠 Boa sorte dobrada em jogos e provas nos próximos dias!"
+      ]
+    },
+    {
+      "cmd": "signododia",
+      "titulo": "Previsão Estelar do Dia",
+      "lista": [
+        "✨ Estrelas alinhadas para criatividade e diversão no grupo!",
+        "🌟 Dia perfeito para testar algo novo e rir bastante!",
+        "❄️ Energia calma e positiva — excelente para resolver qualquer pendência!"
+      ]
+    },
+    {
+      "cmd": "bola8",
+      "titulo": "Bola 8 Mágica",
+      "lista": [
+        "🎱 Com certeza absoluta!",
+        "🎱 Sem dúvida nenhuma!",
+        "🎱 Tudo indica que sim!",
+        "🎱 Pergunte novamente daqui a pouco...",
+        "🎱 Melhor não contar com isso hoje!",
+        "🎱 Sim — e vai ser épico!"
+      ]
+    },
+    {
+      "cmd": "simounao",
+      "titulo": "Oráculo Sim ou Não",
+      "lista": [
+        "✅ SIM! Vai com tudo!",
+        "❌ NÃO! Melhor repensar!",
+        "⚡ SIM, mas só se for agora!",
+        "🤔 TALVEZ... jogue de novo!"
+      ]
+    },
+    {
+      "cmd": "cantada",
+      "titulo": "Cantada Engraçada",
+      "lista": [
+        "Você não é Wi-Fi, mas senti uma conexão instantânea!",
+        "Se beleza fosse XP, você já estava no Nível 999!",
+        "Você é estrela de Natal? Porque iluminou o grupo inteiro!"
+      ]
+    },
+    {
+      "cmd": "elogiorapido",
+      "titulo": "Elogio Aleatório",
+      "lista": [
+        "Você tem um senso de humor lendário!",
+        "Sua criatividade é fora da curva!",
+        "O grupo fica 10x melhor quando você aparece!"
+      ]
+    },
+    {
+      "cmd": "dicaestudo",
+      "titulo": "Dica de Estudo",
+      "lista": [
+        "Estude 25 minutos focado e descanse 5 (Técnica Pomodoro)!",
+        "Explicar a matéria em voz alta faz você gravar o dobro!",
+        "Faça resumos curtos com cores diferentes para revisar rápido!"
+      ]
+    },
+    {
+      "cmd": "dicagamer",
+      "titulo": "Dica Gamer",
+      "lista": [
+        "Ajuste a sensibilidade aos poucos até achar o ponto perfeito!",
+        "Nunca jogue no tilt — 5 minutos de pausa salvam seu ranking!",
+        "Comunicação calma vence metade das partidas!"
+      ]
+    },
+    {
+      "cmd": "dicacriativa",
+      "titulo": "Ideia Criativa",
+      "lista": [
+        "Misture dois temas improváveis (ex: Natal + Espaço) para criar algo único!",
+        "Anote suas ideias malucas num bloco antes de esquecer!"
+      ]
+    },
+    {
+      "cmd": "dicafilme",
+      "titulo": "Recomendação de Sessão",
+      "lista": [
+        "Sessão animação épica com pipoca quentinha!",
+        "Maratona de super-heróis em família!",
+        "Filme clássico de Natal com chocolate quente!"
+      ]
+    },
+    {
+      "cmd": "falaepica",
+      "titulo": "Fala de Filme Épico",
+      "lista": [
+        "'Com grandes poderes vêm grandes responsabilidades!'",
+        "'Mesmo na noite mais escura, uma única faísca ilumina tudo!'",
+        "'Não é sobre o tamanho da batalha, é sobre quem está ao seu lado!'"
+      ]
+    },
+    {
+      "cmd": "falaanime",
+      "titulo": "Frase Estilo Anime",
+      "lista": [
+        "'Este nem é o meu poder máximo ainda!'",
+        "'Eu nunca volto atrás na minha palavra!'",
+        "'Enquanto eu acreditar nos meus amigos, eu não caio!'"
+      ]
+    },
+    {
+      "cmd": "poema",
+      "titulo": "Mini Poema Natalino",
+      "lista": [
+        "Cai a neve devagar,\nBrilha a luz no celular,\nNo grupo a festa não tem fim,\nFeliz Natal pra você e pra mim!"
+      ]
+    },
+    {
+      "cmd": "haicai",
+      "titulo": "Haicai de Inverno",
+      "lista": [
+        "Flocos sob a luz,\nRisos ecoam no chat,\nMagia no ar."
+      ]
+    },
+    {
+      "cmd": "travalingua",
+      "titulo": "Trava-Língua",
+      "lista": [
+        "O rato roeu a roupa do rei de Roma!",
+        "Três pratos de trigo para três tigres tristes!",
+        "A aranha arranha a rã, a rã arranha a aranha!"
+      ]
+    },
+    {
+      "cmd": "adivinha",
+      "titulo": "Adivinha Rápida",
+      "lista": [
+        "O que tem cidades, mas não tem casas; montanhas, mas não tem árvores; água, mas não tem peixes? (Um mapa!)",
+        "O que sobe quando a chuva desce? (O guarda-chuva!)"
+      ]
+    },
+    {
+      "cmd": "palavradodia",
+      "titulo": "Palavra Diferente do Dia",
+      "lista": [
+        "*Serendipidade:* A sorte de fazer descobertas incríveis por acaso!",
+        "*Resiliência:* Capacidade de se recuperar e ficar ainda mais forte!",
+        "*Inefável:* Algo tão incrível que não dá para explicar em palavras!"
+      ]
+    },
+    {
+      "cmd": "ideianick",
+      "titulo": "Gerador de Nickname Gamer",
+      "lista": [
+        "ShadowFrost_BR",
+        "NeonViperX",
+        "StarlightNova",
+        "CyberWolf99",
+        "PixelPhantom",
+        "ArcticBlaze"
+      ]
+    },
+    {
+      "cmd": "ideiacla",
+      "titulo": "Gerador de Nome de Clã",
+      "lista": [
+        "Guardiões da Neve",
+        "Legião Estelar",
+        "Ordem do Cometa",
+        "Fúria Ártica",
+        "Tropa do Polo Norte"
+      ]
+    },
+    {
+      "cmd": "ideiagame",
+      "titulo": "Ideia de Jogo Novo",
+      "lista": [
+        "Um 5v5 assimétrico na neve onde um time usa armadilhas natalinas!",
+        "Um simulador de padaria mágica em Paris com entregas de trenó!",
+        "Um RPG espacial onde seus pets pilotam naves!"
+      ]
+    },
+    {
+      "cmd": "ideiahistorias",
+      "titulo": "Gancho de História",
+      "lista": [
+        "Um relógio antigo encontrado no sótão volta exatamente 10 minutos no tempo...",
+        "Todos os celulares da cidade recebem a mesma mensagem misteriosa à meia-noite..."
+      ]
+    },
+    {
+      "cmd": "desafiodia",
+      "titulo": "Desafio Divertido do Dia",
+      "lista": [
+        "Escreva uma mensagem usando apenas emojis e deixe o grupo adivinhar!",
+        "Conte uma história de 3 frases onde o herói é uma capivara!"
+      ]
+    },
+    {
+      "cmd": "perguntadia",
+      "titulo": "Pergunta para Movimentar o Grupo",
+      "lista": [
+        "Se você pudesse ter UM superpoder só por 24 horas, qual escolheria?",
+        "Panetone de frutas ou Chocotone? Valendo guerra civil no chat!",
+        "Qual foi o melhor jogo que você já jogou na vida?"
+      ]
+    },
+    {
+      "cmd": "enqueterapida",
+      "titulo": "Mini Enquete do Chat",
+      "lista": [
+        "📊 *ENQUETE:* Frio com cobertor ❄️ OU Calor com piscina ☀️? Respondam no chat!"
+      ]
+    },
+    {
+      "cmd": "verdadeabsurda",
+      "titulo": "Fato Bizarro Real",
+      "lista": [
+        "Bananas são botanicamente classificadas como bagas, mas morangos não!",
+        "Existem mais aviões no fundo do oceano do que submarinos no céu!"
+      ]
+    },
+    {
+      "cmd": "sonhosignificado",
+      "titulo": "Intérprete Maluco de Sonhos",
+      "lista": [
+        "Sonhar com neve significa criatividade chegando!",
+        "Sonhar voando mostra vontade de liberdade e aventura!",
+        "Sonhar com gatos indica mistérios divertidos por perto!"
+      ]
+    },
+    {
+      "cmd": "sorteioletra",
+      "titulo": "Letra Aleatória (Adedonha/Stop)",
+      "lista": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "L",
+        "M",
+        "N",
+        "P",
+        "R",
+        "S",
+        "T",
+        "V"
+      ]
+    },
+    {
+      "cmd": "temastop",
+      "titulo": "Tema para Stop / Adedonha",
+      "lista": [
+        "Nome • CEP • Animal • Comida • Filme/Desenho • Objeto • Cor • Super-Herói!"
+      ]
+    },
+    {
+      "cmd": "mimica",
+      "titulo": "Palavra para Mímica",
+      "lista": [
+        "Papai Noel preso na chaminé",
+        "Gato derrubando a árvore de Natal",
+        "Astronauta comendo pizza",
+        "Jogador cobrando pênalti"
+      ]
+    },
+    {
+      "cmd": "desenhar",
+      "titulo": "Desafio de Desenho",
+      "lista": [
+        "Desenhe um dinossauro usando gorro de Natal tocando guitarra!",
+        "Desenhe um gatinho super-herói voando sobre Paris!"
+      ]
+    },
+    {
+      "cmd": "numerodasorte",
+      "titulo": "6 Números da Sorte",
+      "lista": [
+        "RANDOM_MEGA"
+      ]
+    }
+  ],
+  "zoeiras": [
+    {
+      "cmd": "hackearfake",
+      "titulo": "Simulador Hacker (Zoeira)",
+      "texto": "💻 Iniciando invasão super secreta no Wi-Fi do Papai Noel... 100% concluído! Descobri que *{user}* está na lista dos mais legais!"
+    },
+    {
+      "cmd": "clonar",
+      "titulo": "Máquina de Clonagem",
+      "texto": "🧬 *BZZZT!* Criamos um clone de *{user}* — agora o grupo tem o dobro de caos!"
+    },
+    {
+      "cmd": "teletransportar",
+      "titulo": "Teletransporte Instantâneo",
+      "texto": "⚡ *ZOOOM!* *{user}* se teletransportou direto para {lugar}!"
+    },
+    {
+      "cmd": "congelar",
+      "titulo": "Raio Congelante",
+      "texto": "🧊 *{user}* disparou um raio de gelo natalino e congelou o chat por 3 segundos!"
+    },
+    {
+      "cmd": "descongelar",
+      "titulo": "Sopro Quentinho",
+      "texto": "🔥 *{user}* serviu chocolate quente e descongelou todo mundo!"
+    },
+    {
+      "cmd": "explodirconfete",
+      "titulo": "Canhão de Confete",
+      "texto": "🎉 *BOOM!* Milhares de confetes dourados e vermelhos caíram no grupo!"
+    },
+    {
+      "cmd": "sumir",
+      "titulo": "Modo Ninja Invisível",
+      "texto": "🥷 *{user}* jogou uma bomba de fumaça e desapareceu misteriosamente..."
+    },
+    {
+      "cmd": "aparecer",
+      "titulo": "Entrada Triunfal",
+      "texto": "🌟 *{user}* surgiu no chat com holofotes, música épica e câmera lenta!"
+    },
+    {
+      "cmd": "dormirchat",
+      "titulo": "Modo Soneca",
+      "texto": "😴 *{user}* puxou o cobertor natalino e ativou o modo soneca! Zzz..."
+    },
+    {
+      "cmd": "acordarchat",
+      "titulo": "Despertador do Grupo",
+      "texto": "⏰ *TRIIIIIM!* ACORDA GALERA! *{user}* ligou o despertador gigante de Natal!"
+    },
+    {
+      "cmd": "cafe",
+      "titulo": "Servir Café",
+      "texto": "☕ *{user}* passou um café fresquinho com cheirinho de manhã produtiva!"
+    },
+    {
+      "cmd": "chocoquente",
+      "titulo": "Chocolate Quente",
+      "texto": "🍫☕ *{user}* preparou chocolate quente cremoso com marshmallow pra todo mundo!"
+    },
+    {
+      "cmd": "pizza",
+      "titulo": "Pedir Pizza no Grupo",
+      "texto": "🍕 *A PIZZA CHEGOU!* Metade calabresa, metade quatro queijos — corram antes que acabe!"
+    },
+    {
+      "cmd": "hamburguer",
+      "titulo": "Hambúrguer Artesanal",
+      "texto": "🍔 *{user}* mandou um X-Tudo gigante com batata frita crocante!"
+    },
+    {
+      "cmd": "sorvete",
+      "titulo": "Sorvete Gelado",
+      "texto": "🍦 *{user}* distribuiu casquinhas de sorvete mesmo no frio de Natal!"
+    },
+    {
+      "cmd": "pipoca",
+      "titulo": "Pipoca da Treta",
+      "texto": "🍿 *{user}* pegou o balde gigante de pipoca pra assistir o desenrolar do chat!"
+    },
+    {
+      "cmd": "acai",
+      "titulo": "Tigela de Açaí",
+      "texto": "🥣 *{user}* montou um açaí caprichado com leite ninho, morango e granola!"
+    },
+    {
+      "cmd": "coxinha",
+      "titulo": "Coxinha Dourada",
+      "texto": "🍗 *{user}* trouxe uma bandeja de coxinhas quentinhas recém-saídas do forno!"
+    },
+    {
+      "cmd": "pastel",
+      "titulo": "Pastel de Feira",
+      "texto": "🥟 *{user}* pediu pastel gigante com caldo de cana geladinho!"
+    },
+    {
+      "cmd": "pudim",
+      "titulo": "Pudim Perfeito",
+      "texto": "🍮 *{user}* desenformou um pudim lisinho sem quebrar! Aplausos!"
+    },
+    {
+      "cmd": "rabanada",
+      "titulo": "Rabanada de Natal",
+      "texto": "🍞✨ *{user}* trouxe uma travessa cheia de rabanadas com açúcar e canela!"
+    },
+    {
+      "cmd": "panetone",
+      "titulo": "Panetone vs Chocotone",
+      "texto": "🎄 *{user}* abriu um Chocotone trufado — sumiu em 12 segundos!"
+    },
+    {
+      "cmd": "dancar",
+      "titulo": "Passinho no Chat",
+      "texto": "🕺💃 *{user}* começou a dançar no meio do grupo e puxou todo mundo!"
+    },
+    {
+      "cmd": "aplaudir",
+      "titulo": "Palmas de Pé",
+      "texto": "👏👏👏 *{user}* levantou e aplaudiu de pé essa obra-prima!"
+    },
+    {
+      "cmd": "chorarir",
+      "titulo": "Rindo Até 2027",
+      "texto": "😂😂😂 *{user}* perdeu tudo e está rindo sem parar!"
+    },
+    {
+      "cmd": "foguete",
+      "titulo": "Lançar Foguete",
+      "texto": "🚀 *3... 2... 1... DECOLAR!* *{user}* mandou o hype do grupo pra estratosfera!"
+    },
+    {
+      "cmd": "fogos",
+      "titulo": "Fogos de Artifício",
+      "texto": "🎆🎇 Céu iluminado com fogos dourados em homenagem a *{user}*!"
+    },
+    {
+      "cmd": "coroa",
+      "titulo": "Coroar no Chat",
+      "texto": "👑 *{user}* recebeu a Coroa Oficial de Destaque do Momento!"
+    },
+    {
+      "cmd": "trofeu",
+      "titulo": "Entregar Troféu",
+      "texto": "🏆 *{user}* ergueu o Troféu de MVP do Chat!"
+    },
+    {
+      "cmd": "medalha",
+      "titulo": "Medalha de Ouro",
+      "texto": "🥇 *{user}* conquistou a Medalha de Ouro por pura genialidade!"
+    },
+    {
+      "cmd": "sinoalerta",
+      "titulo": "Sino de Emergência",
+      "texto": "🔔 *BLEM BLEM!* Atenção grupo! *{user}* tem algo importantíssimo pra falar!"
+    },
+    {
+      "cmd": "megafone",
+      "titulo": "Megafone Ligado",
+      "texto": "📢 *ATENÇÃO GERAL!* *{user}* pegou o megafone no volume máximo!"
+    },
+    {
+      "cmd": "microfone",
+      "titulo": "Drop the Mic",
+      "texto": "🎤 *PÁ!* *{user}* largou o microfone no chão depois dessa!"
+    },
+    {
+      "cmd": "lupa",
+      "titulo": "Modo Detetive",
+      "texto": "🔍 *{user}* pegou a lupa e está investigando quem leu e não respondeu!"
+    },
+    {
+      "cmd": "suspeito",
+      "titulo": "Radar de Suspeito",
+      "texto": "🤨 *HMMMM...* Radar de suspeita apitando forte no chat!"
+    },
+    {
+      "cmd": "escudo",
+      "titulo": "Escudo Anti-Zoeira",
+      "texto": "🛡️ *{user}* ativou o Escudo Supremo Anti-Zoeira (duração: 10 minutos)!"
+    },
+    {
+      "cmd": "espelho",
+      "titulo": "Carta Uno Reverse",
+      "texto": "🔄 *UNO REVERSE!* Tudo o que disseram voltou em dobro!"
+    },
+    {
+      "cmd": "bloqueio",
+      "titulo": "Carta Bloqueio Uno",
+      "texto": "🚫 *BLOQUEADO NO UNO!* Perdeu a vez no chat!"
+    },
+    {
+      "cmd": "maisquatro",
+      "titulo": "Carta +4 do Uno",
+      "texto": "🃏 *+4 NO UNO!* Sem piedade, compra 4 cartas agora!"
+    },
+    {
+      "cmd": "baterpalma",
+      "titulo": "Selo de Aprovação",
+      "texto": "✅ *APROVADO!* *{user}* carimbou com o Selo Oficial de Qualidade!"
+    },
+    {
+      "cmd": "reprovar",
+      "titulo": "Selo Suspeito",
+      "texto": "⚠️ *EM ANÁLISE...* A comissão do Natal vai avaliar essa ideia!"
+    },
+    {
+      "cmd": "reciclagem",
+      "titulo": "Limpeza Energética",
+      "texto": "♻️ Boas energias renovadas em 100% no grupo!"
+    },
+    {
+      "cmd": "arcoiris",
+      "titulo": "Chuva de Arco-Íris",
+      "texto": "🌈 Um arco-íris gigante apareceu no meio da nevasca!"
+    },
+    {
+      "cmd": "meteoro",
+      "titulo": "Chuva de Meteoros",
+      "texto": "☄️ Faça um pedido rápido! Uma estrela cadente acabou de passar no chat!"
+    },
+    {
+      "cmd": "portal",
+      "titulo": "Abrir Portal Dimensional",
+      "texto": "🌀 *{user}* abriu um portal misterioso — de onde veio um pinguim de óculos escuros!"
+    },
+    {
+      "cmd": "maquinatempo",
+      "titulo": "Máquina do Tempo",
+      "texto": "⏳ *{user}* ajustou a máquina do tempo para o ano *{ano}*!"
+    },
+    {
+      "cmd": "invisivel",
+      "titulo": "Capa da Invisibilidade",
+      "texto": "👻 *{user}* vestiu a capa da invisibilidade... só dá pra ver o gorro de Natal flutuando!"
+    },
+    {
+      "cmd": "voar",
+      "titulo": "Ativar Asas",
+      "texto": "🪽 *{user}* abriu asas luminosas e saiu sobrevoando o grupo!"
+    },
+    {
+      "cmd": "supervelocidade",
+      "titulo": "Modo Flash",
+      "texto": "⚡ *{user}* digitou tão rápido que deixou rastros de raio na tela!"
+    },
+    {
+      "cmd": "telepatia",
+      "titulo": "Leitura Mental",
+      "texto": "🔮 *{user}* está tentando ler pensamentos... só detectou vontade de comer doce!"
+    },
+    {
+      "cmd": "hipnose",
+      "titulo": "Espiral Hipnótica",
+      "texto": "😵‍💫 *Olhe para o floco de neve girando...* Você vai responder o grupo agora!"
+    },
+    {
+      "cmd": "magica",
+      "titulo": "Truque de Mágica",
+      "texto": "🎩✨ *Abracadabra!* *{user}* tirou um coelhinho natalino de dentro da cartola!"
+    },
+    {
+      "cmd": "varinha",
+      "titulo": "Feitiço Natalino",
+      "texto": "🪄 *Lumos Natalis!* Todo o chat ficou iluminado com pisca-pisca dourado!"
+    },
+    {
+      "cmd": "pocao",
+      "titulo": "Caldeirão de Poção",
+      "texto": "🧪 *{user}* misturou canela, brilho estelar e risadas — saiu uma Poção de Alegria!"
+    },
+    {
+      "cmd": "dragao",
+      "titulo": "Invocar Dragãozinho",
+      "texto": "🐉 Um mini dragão fofo pousou no ombro de *{user}* soltando faíscas de Natal!"
+    },
+    {
+      "cmd": "unicornio",
+      "titulo": "Passagem de Unicórnio",
+      "texto": "🦄 Um unicórnio galopou pelo chat deixando rastro de purpurina!"
+    },
+    {
+      "cmd": "robo",
+      "titulo": "Modo Robô",
+      "texto": "🤖 *BIP BOP!* Sistema de diversão de *{user}* operando em 999% de capacidade!"
+    },
+    {
+      "cmd": "pirata",
+      "titulo": "Modo Pirata",
+      "texto": "🏴‍☠️ *ARRRGH!* Capitão *{user}* avistou um baú cheio de presentes no horizonte!"
+    },
+    {
+      "cmd": "ninja",
+      "titulo": "Técnica Ninja",
+      "texto": "🥷 *{user}* executou o Jutsu da Risada Instantânea!"
+    },
+    {
+      "cmd": "samurai",
+      "titulo": "Honra Samurai",
+      "texto": "⚔️ *{user}* desembainhou a katana de gelo com elegância absoluta!"
+    },
+    {
+      "cmd": "cavaleiro",
+      "titulo": "Cavaleiro Real",
+      "texto": "🛡️⚔️ Sir *{user}* jurou defender a paz e os memes deste grupo!"
+    },
+    {
+      "cmd": "mago",
+      "titulo": "Mago Supremo",
+      "texto": "🧙‍♂️ *{user}* ergueu o cajado: *'NENHUM TÉDIO PASSARÁ!'*"
+    },
+    {
+      "cmd": "detetive",
+      "titulo": "Caso Resolvido",
+      "texto": "🕵️‍♂️ Elementar! *{user}* solucionou o mistério em tempo recorde!"
+    },
+    {
+      "cmd": "cientista",
+      "titulo": "Experimento Maluco",
+      "texto": "🔬 *EUREKA!* *{user}* descobriu a fórmula da diversão infinita!"
+    },
+    {
+      "cmd": "chef",
+      "titulo": "Prato 5 Estrelas",
+      "texto": "👨‍🍳 *{user}* preparou um banquete digno de Paris!"
+    },
+    {
+      "cmd": "fotografo",
+      "titulo": "Foto do Grupo",
+      "texto": "📸 *XIIIIIS!* Todo mundo sorriu pra foto oficial de Natal do grupo!"
+    },
+    {
+      "cmd": "jornal",
+      "titulo": "Plantão Extra",
+      "texto": "📰 *PLANTÃO URGENTE:* *{user}* acaba de ser eleito(a) destaque do dia!"
+    },
+    {
+      "cmd": "climaagora",
+      "titulo": "Boletim do Tempo Maluco",
+      "texto": "🌡️ Previsão no chat: 100% de chance de chuva de memes e neve brilhante!"
+    },
+    {
+      "cmd": "sortearcor",
+      "titulo": "Cor RGB Aleatória",
+      "texto": "RANDOM_HEX"
+    },
+    {
+      "cmd": "senhasegura",
+      "titulo": "Gerador de Senha Forte",
+      "texto": "RANDOM_PASS"
+    },
+    {
+      "cmd": "binario",
+      "titulo": "Converter Texto em Binário",
+      "texto": "TO_BINARY"
+    },
+    {
+      "cmd": "inverter",
+      "titulo": "Inverter Texto",
+      "texto": "REVERSE_TEXT"
+    },
+    {
+      "cmd": "gritar",
+      "titulo": "TEXTO EM CAIXA ALTA",
+      "texto": "UPPER_TEXT"
+    },
+    {
+      "cmd": "contarletras",
+      "titulo": "Contar Letras da Frase",
+      "texto": "COUNT_TEXT"
+    },
+    {
+      "cmd": "escolher",
+      "titulo": "Bot Escolhe Entre Opções",
+      "texto": "CHOOSE_OPT"
+    },
+    {
+      "cmd": "porcentagem",
+      "titulo": "Chance Aleatória de Algo",
+      "texto": "RANDOM_CHANCE"
+    },
+    {
+      "cmd": "nota",
+      "titulo": "Dar Nota de 0 a 10",
+      "texto": "RANDOM_GRADE"
+    },
+    {
+      "cmd": "rankingaleatorio",
+      "titulo": "Top 3 Aleatório do Momento",
+      "texto": "🎲 *TOP 3 DE HOJE:*\n🥇 1º Lugar: Quem mandar figurinha agora!\n🥈 2º Lugar: *{user}*!\n🥉 3º Lugar: O bot natalino!"
+    },
+    {
+      "cmd": "curarchat",
+      "titulo": "Reviver o Grupo",
+      "texto": "⚡💚 *DESFIBRILADOR DE CHAT ATIVADO!* VAMOS CONVERSAR GALERA, ACORDA!"
+    },
+    {
+      "cmd": "despedida",
+      "titulo": "Até Logo Natalino",
+      "texto": "🎄👋 *{user}* mandou um abraço gelado e já volta pro grupo!"
+    }
+  ]
+}

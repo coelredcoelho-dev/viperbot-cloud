@@ -1,0 +1,19 @@
+{
+  "name": "viperbot-tempo-ressonado",
+  "version": "18.0.0",
+  "description": "ViperBot v18.0 Cloud 24h - Memória Permanente no Supabase, Painel Web de Pareamento, Render/Docker Gratis sem Cartao, 32 Categorias e +3.400 Comandos",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "24h": "node scripts/iniciar-24h.js",
+    "api": "node api/server.js",
+    "converter-gifs": "node scripts/converter-gif.js",
+    "limpar-badmac": "node scripts/limpar-badmac.js",
+    "limpar-sessao": "node scripts/limpar-sessao.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.8",
+    "axios": "^1.7.7",
+    "pino": "^9.4.0"
+  }
+}

@@ -1,0 +1,1232 @@
+{
+  "kwamis": [
+    {
+      "id": "tikki",
+      "nome": "Tikki",
+      "miraculous": "Joaninha",
+      "conceito": "Criacao",
+      "comida": "Macarons & Biscoitos",
+      "poder": "Talismã (Lucky Charm)",
+      "frase": "Tikki, transformar!",
+      "cor": "#e63946",
+      "fraseDes": "Tikki, desligar!"
+    },
+    {
+      "id": "plagg",
+      "nome": "Plagg",
+      "miraculous": "Gato Negro",
+      "conceito": "Destruicao",
+      "comida": "Queijo Camembert",
+      "poder": "Cataclismo",
+      "frase": "Plagg, mostrar as garras!",
+      "cor": "#1d3557",
+      "fraseDes": "Plagg, esconder as garras!"
+    },
+    {
+      "id": "trixx",
+      "nome": "Trixx",
+      "miraculous": "Raposa",
+      "conceito": "Ilusao",
+      "comida": "Uvas e Frutas Doces",
+      "poder": "Miragem",
+      "frase": "Trixx, disparar!",
+      "cor": "#f77f00",
+      "fraseDes": "Trixx, descansar!"
+    },
+    {
+      "id": "wayzz",
+      "nome": "Wayzz",
+      "miraculous": "Tartaruga",
+      "conceito": "Protecao",
+      "comida": "Folhas Verdes / Cha",
+      "poder": "Casco (Shell-ter)",
+      "frase": "Wayzz, hora do casco!",
+      "cor": "#2a9d8f",
+      "fraseDes": "Wayzz, tirar o casco!"
+    },
+    {
+      "id": "pollen",
+      "nome": "Pollen",
+      "miraculous": "Abelha",
+      "conceito": "Acao / Submissao",
+      "comida": "Mel Puro",
+      "poder": "Ferroada (Venom)",
+      "frase": "Pollen, ativar!",
+      "cor": "#f4a261",
+      "fraseDes": "Pollen, desativar!"
+    },
+    {
+      "id": "nooroo",
+      "nome": "Nooroo",
+      "miraculous": "Borboleta",
+      "conceito": "Transmissao",
+      "comida": "Nectar de Flores",
+      "poder": "Transmissão (Ultrakuma / Akumatização)",
+      "frase": "Nooroo, asas negras, cresçam!",
+      "cor": "#7b2cbf",
+      "fraseDes": "Nooroo, asas negras, caiam!"
+    },
+    {
+      "id": "duusu",
+      "nome": "Duusu",
+      "miraculous": "Pavao",
+      "conceito": "Emocao",
+      "comida": "Sementes & Frutinhas",
+      "poder": "Amokizacao",
+      "frase": "Duusu, abrir minhas asas!",
+      "cor": "#2b59c3",
+      "fraseDes": "Duusu, fechar minhas asas!"
+    },
+    {
+      "id": "sass",
+      "nome": "Sass",
+      "miraculous": "Cobra",
+      "conceito": "Intuicao",
+      "comida": "Ovos & Frutas Silvestres",
+      "poder": "Segunda Chance",
+      "frase": "Sass, soltar escamas!",
+      "cor": "#00b4d8",
+      "fraseDes": "Sass, recolher escamas!"
+    },
+    {
+      "id": "kaalki",
+      "nome": "Kaalki",
+      "miraculous": "Cavalo",
+      "conceito": "Migracao",
+      "comida": "Macas & Cubos de Acucar",
+      "poder": "Viagem (Portal)",
+      "frase": "Kaalki, galope total!",
+      "cor": "#8d5524",
+      "fraseDes": "Kaalki, desmontar!"
+    },
+    {
+      "id": "fluff",
+      "nome": "Fluff",
+      "miraculous": "Coelho",
+      "conceito": "Evolucao / Tempo",
+      "comida": "Cenouras Crocantes",
+      "poder": "Toca (Burrow)",
+      "frase": "Fluff, sentido horário!",
+      "cor": "#90e0ef",
+      "fraseDes": "Fluff, sentido anti-horário!"
+    },
+    {
+      "id": "longg",
+      "nome": "Longg",
+      "miraculous": "Dragao",
+      "conceito": "Perfeicao",
+      "comida": "Melancia & Cha Quente",
+      "poder": "Dragao Elemental",
+      "frase": "Longg, trazer a tempestade!",
+      "cor": "#c1121f",
+      "fraseDes": "Longg, abrir nuvens!"
+    },
+    {
+      "id": "mullo",
+      "nome": "Mullo",
+      "miraculous": "Rato",
+      "conceito": "Multiplicacao",
+      "comida": "Queijo Suico & Nozes",
+      "poder": "Multidao",
+      "frase": "Mullo, guinchar!",
+      "cor": "#f28482",
+      "fraseDes": "Mullo, parar de guinchar!"
+    },
+    {
+      "id": "roarr",
+      "nome": "Roaar",
+      "miraculous": "Tigre",
+      "conceito": "Exaltacao",
+      "comida": "Bife Vegetal & Frutas",
+      "poder": "Colisao (Clout)",
+      "frase": "Roaar, pintar listras!",
+      "cor": "#9d4edd",
+      "fraseDes": "Roaar, apagar listras!"
+    },
+    {
+      "id": "barkk",
+      "nome": "Barkk",
+      "miraculous": "Cachorro",
+      "conceito": "Adoracao",
+      "comida": "Biscoitinhos Caninos",
+      "poder": "Pegar (Fetch)",
+      "frase": "Barkk, na caça!",
+      "cor": "#bc6c25",
+      "fraseDes": "Barkk, fim da caça!"
+    },
+    {
+      "id": "daizzi",
+      "nome": "Daizzi",
+      "miraculous": "Porco",
+      "conceito": "Jubilo",
+      "comida": "Morangos & Trufas Doces",
+      "poder": "Presente (Gift)",
+      "frase": "Daizzi, alegrar!",
+      "cor": "#ff8fab",
+      "fraseDes": "Daizzi, acalmar!"
+    },
+    {
+      "id": "stompp",
+      "nome": "Stompp",
+      "miraculous": "Boi",
+      "conceito": "Determinacao",
+      "comida": "Feno Doce & Macas",
+      "poder": "Resistencia",
+      "frase": "Stompp, abrir caminho!",
+      "cor": "#457b9d",
+      "fraseDes": "Stompp, dar passagem!"
+    },
+    {
+      "id": "ziggy",
+      "nome": "Ziggy",
+      "miraculous": "Cabra",
+      "conceito": "Paixao",
+      "comida": "Folhas & Biscoitos",
+      "poder": "Genese",
+      "frase": "Ziggy, mostrar chifres!",
+      "cor": "#6c757d",
+      "fraseDes": "Ziggy, guardar chifres!"
+    },
+    {
+      "id": "xuppu",
+      "nome": "Tuppu",
+      "miraculous": "Macaco",
+      "conceito": "Zombaria",
+      "comida": "Bananas Maduras",
+      "poder": "Alvoroco (Uproar)",
+      "frase": "Tuppu, hora do show!",
+      "cor": "#d97706",
+      "fraseDes": "Tuppu, fim do show!"
+    },
+    {
+      "id": "orikko",
+      "nome": "Orikko",
+      "miraculous": "Galo",
+      "conceito": "Pretensao",
+      "comida": "Graos de Milho Dourado",
+      "poder": "Sublimacao",
+      "frase": "Orikko, nascer do sol!",
+      "cor": "#e85d04",
+      "fraseDes": "Orikko, pôr do sol!"
+    },
+    {
+      "id": "liiri",
+      "nome": "Liiri",
+      "miraculous": "Aguia",
+      "conceito": "Liberdade",
+      "comida": "Frutas Vermelhas",
+      "poder": "Libertacao",
+      "frase": "Liiri, asas da liberdade!",
+      "cor": "#52796f",
+      "fraseDes": "Liiri, recolher asas!"
+    }
+  ],
+  "especificos": [
+    {
+      "cmd": "kwamitikki",
+      "nome": "Escolher/Ver Kwami Tikki",
+      "kwamiId": "tikki",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falartikki",
+      "nome": "Conversar com Tikki",
+      "kwamiId": "tikki",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loretikki",
+      "nome": "Historia Ancestral de Tikki",
+      "kwamiId": "tikki",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "podertikki",
+      "nome": "Ativar Poder de Tikki",
+      "kwamiId": "tikki",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiplagg",
+      "nome": "Escolher/Ver Kwami Plagg",
+      "kwamiId": "plagg",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarplagg",
+      "nome": "Conversar com Plagg",
+      "kwamiId": "plagg",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loreplagg",
+      "nome": "Historia Ancestral de Plagg",
+      "kwamiId": "plagg",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderplagg",
+      "nome": "Ativar Poder de Plagg",
+      "kwamiId": "plagg",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamitrixx",
+      "nome": "Escolher/Ver Kwami Trixx",
+      "kwamiId": "trixx",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falartrixx",
+      "nome": "Conversar com Trixx",
+      "kwamiId": "trixx",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loretrixx",
+      "nome": "Historia Ancestral de Trixx",
+      "kwamiId": "trixx",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "podertrixx",
+      "nome": "Ativar Poder de Trixx",
+      "kwamiId": "trixx",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiwayzz",
+      "nome": "Escolher/Ver Kwami Wayzz",
+      "kwamiId": "wayzz",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarwayzz",
+      "nome": "Conversar com Wayzz",
+      "kwamiId": "wayzz",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorewayzz",
+      "nome": "Historia Ancestral de Wayzz",
+      "kwamiId": "wayzz",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderwayzz",
+      "nome": "Ativar Poder de Wayzz",
+      "kwamiId": "wayzz",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamipollen",
+      "nome": "Escolher/Ver Kwami Pollen",
+      "kwamiId": "pollen",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarpollen",
+      "nome": "Conversar com Pollen",
+      "kwamiId": "pollen",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorepollen",
+      "nome": "Historia Ancestral de Pollen",
+      "kwamiId": "pollen",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderpollen",
+      "nome": "Ativar Poder de Pollen",
+      "kwamiId": "pollen",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwaminooroo",
+      "nome": "Escolher/Ver Kwami Nooroo",
+      "kwamiId": "nooroo",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarnooroo",
+      "nome": "Conversar com Nooroo",
+      "kwamiId": "nooroo",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorenooroo",
+      "nome": "Historia Ancestral de Nooroo",
+      "kwamiId": "nooroo",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "podernooroo",
+      "nome": "Ativar Poder de Nooroo",
+      "kwamiId": "nooroo",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiduusu",
+      "nome": "Escolher/Ver Kwami Duusu",
+      "kwamiId": "duusu",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarduusu",
+      "nome": "Conversar com Duusu",
+      "kwamiId": "duusu",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loreduusu",
+      "nome": "Historia Ancestral de Duusu",
+      "kwamiId": "duusu",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderduusu",
+      "nome": "Ativar Poder de Duusu",
+      "kwamiId": "duusu",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamisass",
+      "nome": "Escolher/Ver Kwami Sass",
+      "kwamiId": "sass",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarsass",
+      "nome": "Conversar com Sass",
+      "kwamiId": "sass",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loresass",
+      "nome": "Historia Ancestral de Sass",
+      "kwamiId": "sass",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "podersass",
+      "nome": "Ativar Poder de Sass",
+      "kwamiId": "sass",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamikaalki",
+      "nome": "Escolher/Ver Kwami Kaalki",
+      "kwamiId": "kaalki",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarkaalki",
+      "nome": "Conversar com Kaalki",
+      "kwamiId": "kaalki",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorekaalki",
+      "nome": "Historia Ancestral de Kaalki",
+      "kwamiId": "kaalki",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderkaalki",
+      "nome": "Ativar Poder de Kaalki",
+      "kwamiId": "kaalki",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamifluff",
+      "nome": "Escolher/Ver Kwami Fluff",
+      "kwamiId": "fluff",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarfluff",
+      "nome": "Conversar com Fluff",
+      "kwamiId": "fluff",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorefluff",
+      "nome": "Historia Ancestral de Fluff",
+      "kwamiId": "fluff",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderfluff",
+      "nome": "Ativar Poder de Fluff",
+      "kwamiId": "fluff",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamilongg",
+      "nome": "Escolher/Ver Kwami Longg",
+      "kwamiId": "longg",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarlongg",
+      "nome": "Conversar com Longg",
+      "kwamiId": "longg",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorelongg",
+      "nome": "Historia Ancestral de Longg",
+      "kwamiId": "longg",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderlongg",
+      "nome": "Ativar Poder de Longg",
+      "kwamiId": "longg",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamimullo",
+      "nome": "Escolher/Ver Kwami Mullo",
+      "kwamiId": "mullo",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarmullo",
+      "nome": "Conversar com Mullo",
+      "kwamiId": "mullo",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loremullo",
+      "nome": "Historia Ancestral de Mullo",
+      "kwamiId": "mullo",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "podermullo",
+      "nome": "Ativar Poder de Mullo",
+      "kwamiId": "mullo",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiroarr",
+      "nome": "Escolher/Ver Kwami Roarr",
+      "kwamiId": "roarr",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarroarr",
+      "nome": "Conversar com Roarr",
+      "kwamiId": "roarr",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loreroarr",
+      "nome": "Historia Ancestral de Roarr",
+      "kwamiId": "roarr",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderroarr",
+      "nome": "Ativar Poder de Roarr",
+      "kwamiId": "roarr",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamibarkk",
+      "nome": "Escolher/Ver Kwami Barkk",
+      "kwamiId": "barkk",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarbarkk",
+      "nome": "Conversar com Barkk",
+      "kwamiId": "barkk",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorebarkk",
+      "nome": "Historia Ancestral de Barkk",
+      "kwamiId": "barkk",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderbarkk",
+      "nome": "Ativar Poder de Barkk",
+      "kwamiId": "barkk",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamidaizzi",
+      "nome": "Escolher/Ver Kwami Daizzi",
+      "kwamiId": "daizzi",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falardaizzi",
+      "nome": "Conversar com Daizzi",
+      "kwamiId": "daizzi",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loredaizzi",
+      "nome": "Historia Ancestral de Daizzi",
+      "kwamiId": "daizzi",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderdaizzi",
+      "nome": "Ativar Poder de Daizzi",
+      "kwamiId": "daizzi",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamistompp",
+      "nome": "Escolher/Ver Kwami Stompp",
+      "kwamiId": "stompp",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarstompp",
+      "nome": "Conversar com Stompp",
+      "kwamiId": "stompp",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorestompp",
+      "nome": "Historia Ancestral de Stompp",
+      "kwamiId": "stompp",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderstompp",
+      "nome": "Ativar Poder de Stompp",
+      "kwamiId": "stompp",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiziggy",
+      "nome": "Escolher/Ver Kwami Ziggy",
+      "kwamiId": "ziggy",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarziggy",
+      "nome": "Conversar com Ziggy",
+      "kwamiId": "ziggy",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loreziggy",
+      "nome": "Historia Ancestral de Ziggy",
+      "kwamiId": "ziggy",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderziggy",
+      "nome": "Ativar Poder de Ziggy",
+      "kwamiId": "ziggy",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamixuppu",
+      "nome": "Escolher/Ver Kwami Xuppu",
+      "kwamiId": "xuppu",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarxuppu",
+      "nome": "Conversar com Xuppu",
+      "kwamiId": "xuppu",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorexuppu",
+      "nome": "Historia Ancestral de Xuppu",
+      "kwamiId": "xuppu",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderxuppu",
+      "nome": "Ativar Poder de Xuppu",
+      "kwamiId": "xuppu",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiorikko",
+      "nome": "Escolher/Ver Kwami Orikko",
+      "kwamiId": "orikko",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarorikko",
+      "nome": "Conversar com Orikko",
+      "kwamiId": "orikko",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loreorikko",
+      "nome": "Historia Ancestral de Orikko",
+      "kwamiId": "orikko",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderorikko",
+      "nome": "Ativar Poder de Orikko",
+      "kwamiId": "orikko",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiliiri",
+      "nome": "Escolher/Ver Kwami Liiri",
+      "kwamiId": "liiri",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarliiri",
+      "nome": "Conversar com Liiri",
+      "kwamiId": "liiri",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loreliiri",
+      "nome": "Historia Ancestral de Liiri",
+      "kwamiId": "liiri",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderliiri",
+      "nome": "Ativar Poder de Liiri",
+      "kwamiId": "liiri",
+      "tipo": "poder"
+    }
+  ],
+  "comidas": [
+    {
+      "cmd": "kwamimacaron",
+      "nome": "Macaron de Morango (Tikki)",
+      "energia": 30
+    },
+    {
+      "cmd": "kwamicamembert",
+      "nome": "Queijo Camembert (Plagg)",
+      "energia": 35
+    },
+    {
+      "cmd": "kwamiuvas",
+      "nome": "Cacho de Uvas (Trixx)",
+      "energia": 25
+    },
+    {
+      "cmd": "kwamicha",
+      "nome": "Cha Verde Quentinho (Wayzz)",
+      "energia": 25
+    },
+    {
+      "cmd": "kwamimel",
+      "nome": "Colher de Mel Puro (Pollen)",
+      "energia": 28
+    },
+    {
+      "cmd": "kwaminectar",
+      "nome": "Nectar de Lavanda (Nooroo)",
+      "energia": 26
+    },
+    {
+      "cmd": "kwamisemente",
+      "nome": "Sementes Douradas (Duusu)",
+      "energia": 24
+    },
+    {
+      "cmd": "kwamifrutasilvestre",
+      "nome": "Frutas Silvestres (Sass)",
+      "energia": 26
+    },
+    {
+      "cmd": "kwamimaca",
+      "nome": "Maca Caramelizada (Kaalki)",
+      "energia": 27
+    },
+    {
+      "cmd": "kwamicenoura",
+      "nome": "Cenoura Crocante (Fluff)",
+      "energia": 26
+    },
+    {
+      "cmd": "kwamimelancia",
+      "nome": "Fatia de Melancia (Longg)",
+      "energia": 25
+    },
+    {
+      "cmd": "kwaminozes",
+      "nome": "Nozes Natalinas (Mullo)",
+      "energia": 25
+    },
+    {
+      "cmd": "kwamifrutadoce",
+      "nome": "Salada Exotica (Roarr)",
+      "energia": 25
+    },
+    {
+      "cmd": "kwamibiscoito",
+      "nome": "Biscoito de Gengibre (Barkk)",
+      "energia": 26
+    },
+    {
+      "cmd": "kwamimorango",
+      "nome": "Morangos com Creme (Daizzi)",
+      "energia": 28
+    },
+    {
+      "cmd": "kwamifeno",
+      "nome": "Mix Herbal Doce (Stompp)",
+      "energia": 24
+    },
+    {
+      "cmd": "kwamicroissant",
+      "nome": "Croissant Quentinho (Ziggy)",
+      "energia": 27
+    },
+    {
+      "cmd": "kwamibanana",
+      "nome": "Banana com Canela (Xuppu)",
+      "energia": 26
+    },
+    {
+      "cmd": "kwamimilho",
+      "nome": "Graos Dourados (Orikko)",
+      "energia": 25
+    },
+    {
+      "cmd": "kwamiamora",
+      "nome": "Amoras Frescas (Liiri)",
+      "energia": 26
+    },
+    {
+      "cmd": "kwamipanetone",
+      "nome": "Panetone Magico de Natal",
+      "energia": 40
+    },
+    {
+      "cmd": "kwamichocolate",
+      "nome": "Chocolate Quente Natalino",
+      "energia": 32
+    },
+    {
+      "cmd": "kwamirabanada",
+      "nome": "Rabanada da Padaria Dupain",
+      "energia": 34
+    },
+    {
+      "cmd": "kwamibolo",
+      "nome": "Bolo Estrelado dos Guardioes",
+      "energia": 35
+    },
+    {
+      "cmd": "kwamicookie",
+      "nome": "Cookie de Gotas de Chocolate",
+      "energia": 28
+    }
+  ],
+  "pocoes": [
+    {
+      "cmd": "pocaokwamiagua",
+      "nome": "Pocao Aqua (Respirar na Agua)",
+      "forma": "Aqua"
+    },
+    {
+      "cmd": "pocaokwamigelo",
+      "nome": "Pocao Gelo (Patins & Resistencia ao Frio)",
+      "forma": "Gelo"
+    },
+    {
+      "cmd": "pocaokwamiespaco",
+      "nome": "Pocao Cosmo (Voo Espacial)",
+      "forma": "Cosmo"
+    },
+    {
+      "cmd": "pocaokwamifogo",
+      "nome": "Pocao Solar (Calor Natalino)",
+      "forma": "Solar"
+    },
+    {
+      "cmd": "pocaokwamivento",
+      "nome": "Pocao Brisa (Velocidade Aerea)",
+      "forma": "Vento"
+    },
+    {
+      "cmd": "pocaokwamiluz",
+      "nome": "Pocao Estrela (Brilho na Escuridao)",
+      "forma": "Estrela"
+    },
+    {
+      "cmd": "pocaokwamisombra",
+      "nome": "Pocao Furtiva (Camuflagem)",
+      "forma": "Furtiva"
+    },
+    {
+      "cmd": "pocaokwamicura",
+      "nome": "Pocao Vital (Restauracao Total)",
+      "forma": "Vital"
+    },
+    {
+      "cmd": "pocaokwamitrono",
+      "nome": "Pocao Real (Amplifica Poder)",
+      "forma": "Real"
+    },
+    {
+      "cmd": "pocaokwamineve",
+      "nome": "Pocao Nevasca (Especial de Natal)",
+      "forma": "Nevasca"
+    },
+    {
+      "cmd": "pocaokwamirainbow",
+      "nome": "Pocao Arco-Iris (Harmonia)",
+      "forma": "Arco-Iris"
+    },
+    {
+      "cmd": "pocaokwamitempo",
+      "nome": "Pocao Cronos (Foco Temporal)",
+      "forma": "Cronos"
+    },
+    {
+      "cmd": "pocaokwamisom",
+      "nome": "Pocao Melodia (Inspirada no Luka)",
+      "forma": "Melodia"
+    },
+    {
+      "cmd": "pocaokwamicristal",
+      "nome": "Pocao Cristal (Defesa Extra)",
+      "forma": "Cristal"
+    },
+    {
+      "cmd": "pocaokwamirealidade",
+      "nome": "Pocao Cosmica (Aura de Gimmi)",
+      "forma": "Cosmica"
+    }
+  ],
+  "acoes": [
+    {
+      "cmd": "meukwami",
+      "nome": "Ver Card Completo do seu Kwami"
+    },
+    {
+      "cmd": "kwamialimentar",
+      "nome": "Alimentar seu Kwami com Comida Favorita"
+    },
+    {
+      "cmd": "kwamitransformar",
+      "nome": "Transformar-se com seu Kwami!"
+    },
+    {
+      "cmd": "kwamidestransformar",
+      "nome": "Destransformar e Liberar seu Kwami"
+    },
+    {
+      "cmd": "kwamiunificar",
+      "nome": "Unificar Dois Kwamis (Fusao!)"
+    },
+    {
+      "cmd": "kwamiseparar",
+      "nome": "Separar Fusao de Kwamis"
+    },
+    {
+      "cmd": "kwamidescansar",
+      "nome": "Colocar Kwami para Dormir na Caixinha"
+    },
+    {
+      "cmd": "kwamiacordar",
+      "nome": "Acordar seu Kwami"
+    },
+    {
+      "cmd": "kwamicarinho",
+      "nome": "Fazer Carinho no seu Kwami"
+    },
+    {
+      "cmd": "kwamibrincar",
+      "nome": "Brincar com seu Kwami pela Sala"
+    },
+    {
+      "cmd": "kwamienergia",
+      "nome": "Verificar Energia Magica do Kwami"
+    },
+    {
+      "cmd": "kwamivinculo",
+      "nome": "Verificar Nivel de Vinculo com o Portador"
+    },
+    {
+      "cmd": "kwamifome",
+      "nome": "Verificar Fome do Kwami"
+    },
+    {
+      "cmd": "kwamistatus",
+      "nome": "Painel Completo de Status do Kwami"
+    },
+    {
+      "cmd": "kwamifrase",
+      "nome": "Ouvir uma Frase do seu Kwami"
+    },
+    {
+      "cmd": "kwamiconselho",
+      "nome": "Pedir um Conselho Sabio ao Kwami"
+    },
+    {
+      "cmd": "kwamitreinar",
+      "nome": "Treinar Controle de Poder com o Kwami"
+    },
+    {
+      "cmd": "kwamimissao",
+      "nome": "Fazer Patrulha em Paris com o Kwami"
+    },
+    {
+      "cmd": "kwamiakuma",
+      "nome": "Detectar Emocoes Sombrias com o Kwami"
+    },
+    {
+      "cmd": "kwamijoia",
+      "nome": "Inspecionar sua Joia Miraculous"
+    },
+    {
+      "cmd": "kwamilimparjoia",
+      "nome": "Polir a Joia Miraculous"
+    },
+    {
+      "cmd": "kwamicaixa",
+      "nome": "Abrir a Caixa dos Miraculous (Ver Todos)"
+    },
+    {
+      "cmd": "kwamicamara",
+      "nome": "Visitar a Dimensao Interna da Caixa"
+    },
+    {
+      "cmd": "kwamireuniao",
+      "nome": "Reunir Todos os Kwamis para Ceia de Natal"
+    },
+    {
+      "cmd": "kwamidormitorio",
+      "nome": "Decorar a Cama Miniatura do Kwami"
+    },
+    {
+      "cmd": "kwamiesconder",
+      "nome": "Esconder Kwami na Bolsa/Jaqueta"
+    },
+    {
+      "cmd": "kwamichamar",
+      "nome": "Chamar Kwami para Sair da Bolsa"
+    },
+    {
+      "cmd": "kwamiatravessar",
+      "nome": "Atravessar Paredes (Intangibilidade)"
+    },
+    {
+      "cmd": "kwamicamera",
+      "nome": "Teste de Camera (Kwamis sao Invisiveis em Fotos!)"
+    },
+    {
+      "cmd": "kwamipresente",
+      "nome": "Dar Mini Presente de Natal ao Kwami"
+    },
+    {
+      "cmd": "kwamigorro",
+      "nome": "Colocar Mini Gorro de Natal no Kwami"
+    },
+    {
+      "cmd": "kwamicachecol",
+      "nome": "Colocar Mini Cachecol no Kwami"
+    },
+    {
+      "cmd": "kwamianiversario",
+      "nome": "Celebrar Milenios de Existencia do Kwami"
+    },
+    {
+      "cmd": "kwamidanca",
+      "nome": "Dancinha Flutuante de Natal do Kwami"
+    },
+    {
+      "cmd": "kwamicantar",
+      "nome": "Kwami Canta Cancao Natalina"
+    },
+    {
+      "cmd": "kwamipiadas",
+      "nome": "Ouvir uma Piada do Kwami"
+    },
+    {
+      "cmd": "kwamipoderespecial",
+      "nome": "Usar Poder Especial do Kwami (Contagem 5 Min)"
+    },
+    {
+      "cmd": "kwamicontagem",
+      "nome": "Ver Tempo Restante Antes de Destransformar"
+    },
+    {
+      "cmd": "kwamirecarregar",
+      "nome": "Recarregar Kwami Apos Transformacao"
+    },
+    {
+      "cmd": "kwamimodoadulto",
+      "nome": "Desbloquear Poder Ilimitado (Nivel Adulto)"
+    },
+    {
+      "cmd": "kwamigrimorio",
+      "nome": "Estudar Pagina do Grimorio sobre o Kwami"
+    },
+    {
+      "cmd": "kwamiguardiao",
+      "nome": "Juramento do Guardiao dos Miraculous"
+    },
+    {
+      "cmd": "kwamihistoria",
+      "nome": "Ver Historia dos Portadores Antigos"
+    },
+    {
+      "cmd": "kwamiportadores",
+      "nome": "Listar Portadores Famosos deste Kwami"
+    },
+    {
+      "cmd": "kwamiconceito",
+      "nome": "Explicacao Filosófica do Conceito do Kwami"
+    },
+    {
+      "cmd": "kwamiranking",
+      "nome": "Ranking de Vinculo com Kwamis no Grupo"
+    },
+    {
+      "cmd": "kwamiamigo",
+      "nome": "Brincar com o Kwami de Outro Membro"
+    },
+    {
+      "cmd": "kwamivisita",
+      "nome": "Levar seu Kwami para Visitar Outro Kwami"
+    },
+    {
+      "cmd": "kwamitrocar",
+      "nome": "Trocar Temporariamente de Miraculous com Amigo"
+    },
+    {
+      "cmd": "kwamidevolver",
+      "nome": "Devolver Miraculous a Caixa"
+    },
+    {
+      "cmd": "kwamisorteio",
+      "nome": "Deixar o Destino Escolher seu Kwami"
+    },
+    {
+      "cmd": "kwamicompatibilidade",
+      "nome": "Testar Compatibilidade com seu Kwami"
+    },
+    {
+      "cmd": "kwamimeditacao",
+      "nome": "Meditar para Aumentar Energia Magica"
+    },
+    {
+      "cmd": "kwamivoo",
+      "nome": "Voo Livre Sobre Paris Nevado"
+    },
+    {
+      "cmd": "kwamipadaria",
+      "nome": "Levar Kwami Escondido a Padaria Dupain-Cheng"
+    },
+    {
+      "cmd": "kwamitorre",
+      "nome": "Observar Luzes de Natal da Torre Eiffel"
+    },
+    {
+      "cmd": "kwamiliberty",
+      "nome": "Ouvir Musica no Barco Liberty com o Kwami"
+    },
+    {
+      "cmd": "kwamifoto",
+      "nome": "Gerar Card Grafico Atualizado do Kwami"
+    },
+    {
+      "cmd": "kwamicertificado",
+      "nome": "Certificado Oficial de Portador Escolhido"
+    },
+    {
+      "cmd": "kwamisegredo",
+      "nome": "Pacto de Segredo Absoluto"
+    },
+    {
+      "cmd": "kwamiemocao",
+      "nome": "Sentir o Humor Atual do seu Kwami"
+    },
+    {
+      "cmd": "kwamisonho",
+      "nome": "Descobrir Memorias Milenares do Kwami"
+    },
+    {
+      "cmd": "kwamiconquista",
+      "nome": "Ver Medalhas de Portador"
+    },
+    {
+      "cmd": "kwamidiario",
+      "nome": "Diario Secreto do Portador"
+    },
+    {
+      "cmd": "kwamipreparar",
+      "nome": "Preparar Lanche na Bolsa para Emergencias"
+    },
+    {
+      "cmd": "kwamiresgate",
+      "nome": "Missao de Resgate Relampago"
+    },
+    {
+      "cmd": "kwamidesafio",
+      "nome": "Desafio Diario do Guardiao"
+    },
+    {
+      "cmd": "kwamiquiz",
+      "nome": "Pergunta Rapida sobre Kwamis"
+    },
+    {
+      "cmd": "kwamicuriosidade",
+      "nome": "Curiosidade Rara sobre Kwamis"
+    },
+    {
+      "cmd": "kwamiluznatal",
+      "nome": "Iluminar a Arvore com Aura do Kwami"
+    },
+    {
+      "cmd": "kwamineve",
+      "nome": "Kwami Fazendo Mini Boneco de Neve"
+    },
+    {
+      "cmd": "kwamilareira",
+      "nome": "Aquecer seu Kwami Perto da Lareira"
+    },
+    {
+      "cmd": "kwamicartinha",
+      "nome": "Cartinha de Natal do Kwami"
+    },
+    {
+      "cmd": "kwamiestrelinha",
+      "nome": "Aura Estelar de Natal"
+    },
+    {
+      "cmd": "kwamibencao",
+      "nome": "Bencao Magica para o Grupo"
+    },
+    {
+      "cmd": "kwamiestatisticas",
+      "nome": "Estatisticas de Kwamis do Grupo"
+    },
+    {
+      "cmd": "kwamiregras",
+      "nome": "Guia do Sistema Kwami"
+    },
+    {
+      "cmd": "kwamibatalha",
+      "nome": "Simular Treino de Batalha com o Kwami"
+    },
+    {
+      "cmd": "kwamizerou",
+      "nome": "Saudacao Especial com seu Kwami"
+    },
+    {
+      "cmd": "kwamigimmi",
+      "nome": "Conhecer a Lenda de Gimmi (Realidade)"
+    }
+  ]
+}

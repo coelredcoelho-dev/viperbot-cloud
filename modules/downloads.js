@@ -1,0 +1,361 @@
+const axios = require('axios');
+const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
+const { decorarNatal, escolher } = require('../utils/natal');
+const {
+  criarStickerRapido,
+  converterMidiaRapido,
+  buscarYouTubeRapido,
+  baixarMidiaRapido
+} = require('../utils/mediaEngine');
+const { apiGetJson, apiGetBuffer } = require('../utils/apiClient');
+
+const DOWNLOAD_COMMANDS = [
+  // Áudio & Música (22)
+  'play', 'playmp3', 'ytmp3', 'musica', 'baixarmusica', 'audio', 'tocar', 'som',
+  'tiktokmp3', 'spotify', 'deezer', 'soundcloud', 'podcast', 'phonk', 'lofi',
+  'rockdl', 'popdl', 'rapdl', 'trapdl', 'acusticodl', 'remixdl', 'instrumental',
+  // Vídeo & YouTube & Redes Sociais (30)
+  'youtube', 'ytbusca', 'ytlista', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'ytshorts', 'ytcapa', 'ytplaylist', 'ytlive',
+  'tiktok', 'tiktokhd', 'tiktokslide', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
+  'facebook', 'twitter', 'xvideo', 'kwai', 'pinterest', 'pinvideo', 'redditdl', 'vimeo',
+  'dailymotion', 'twitchclip', 'baixarvideostatus',
+  // Figurinhas (512x512 esticada + vídeo c/ som!) & Conversores (20)
+  'sticker', 's', 'fig', 'figurinha', 'stickergif', 'sgif', 'f', 'st',
+  'stickerpack', 'roubarfig', 'toimg', 'paraimg', 'tomp3', 'paramp3', 'tomp4', 'paramp4',
+  'baixarstatus', 'extrairaudio', 'comprimirvideo', 'convertergif',
+  // GIFs, Wallpapers & Letras (35)
+  'gif', 'gifnatal', 'gifmiraculous', 'gifluka', 'gifladybug', 'gifcatnoir', 'gifpet', 'giffutebol',
+  'gifanime', 'gifdanca', 'gifneve', 'gifgato', 'gifcachorro', 'gifrock', 'gifabraco', 'gifrindo',
+  'gifchocado', 'gifaplauso', 'giftriste', 'giffofo',
+  'wallpapernatal', 'wallpapermiraculous', 'wallpaperluka', 'wallpaperparis', 'wallpaperanime',
+  'wallpaperneve', 'wallpapergamer', 'wallpaperespaco', 'wallpaperdark', 'wallpaperpastel',
+  'letramusica', 'cifra', 'mediafire', 'gdrive', 'apkdl',
+  'ytinfo', 'capamusica', 'baixarimagem', 'extratorlink', 'audionota', 'videocurto'
+];
+
+const AUDIO_CMDS = new Set([
+  'play', 'playmp3', 'ytmp3', 'musica', 'baixarmusica', 'audio', 'tocar', 'som',
+  'tiktokmp3', 'spotify', 'deezer', 'soundcloud', 'podcast', 'phonk', 'lofi',
+  'rockdl', 'popdl', 'rapdl', 'trapdl', 'acusticodl', 'remixdl', 'instrumental'
+]);
+
+const VIDEO_CMDS = new Set([
+  'youtube', 'ytbusca', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'ytshorts', 'ytplaylist', 'ytlive',
+  'tiktok', 'tiktokhd', 'tiktokslide', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
+  'facebook', 'twitter', 'xvideo', 'kwai', 'pinterest', 'pinvideo', 'redditdl', 'vimeo',
+  'dailymotion', 'twitchclip', 'baixarvideostatus', 'mediafire', 'gdrive', 'apkdl'
+]);
+
+const STICKER_CMDS = new Set(['sticker', 's', 'fig', 'figurinha', 'stickergif', 'sgif', 'f', 'st', 'stickerpack', 'roubarfig']);
+
+const GIF_TERMOS = {
+  gif: null, gifnatal: 'merry christmas snow winter', gifmiraculous: 'miraculous ladybug',
+  gifluka: 'luka couffaine miraculous', gifladybug: 'ladybug miraculous', gifcatnoir: 'cat noir miraculous',
+  gifpet: 'cute puppy winter', giffutebol: 'soccer goal', gifanime: null, gifdanca: 'happy dance',
+  gifneve: 'snow falling night', gifgato: 'cute cat', gifcachorro: 'cute dog', gifrock: 'electric guitar solo',
+  gifabraco: 'anime hug', gifrindo: 'laughing anime', gifchocado: 'surprised anime',
+  gifaplauso: 'clapping applause', giftriste: 'sad rain anime', giffofo: 'kawaii cute'
+};
+
+const WALLPAPER_TERMOS = {
+  wallpapernatal: 'christmas snow night lights', wallpapermiraculous: 'Ladybug',
+  wallpaperluka: 'Luka Couffaine', wallpaperparis: 'Eiffel Tower Paris night',
+  wallpaperanime: 'night sky stars aurora', wallpaperneve: 'winter snow forest',
+  wallpapergamer: 'neon cyberpunk city night', wallpaperespaco: 'galaxy nebula stars',
+  wallpaperdark: 'dark aesthetic moon night', wallpaperpastel: 'cherry blossom sakura pink'
+};
+
+function desembrulhar(raw) {
+  let m = raw;
+  if (!m) return null;
+  if (m.ephemeralMessage?.message) m = m.ephemeralMessage.message;
+  if (m.viewOnceMessage?.message) m = m.viewOnceMessage.message;
+  if (m.viewOnceMessageV2?.message) m = m.viewOnceMessageV2.message;
+  if (m.documentWithCaptionMessage?.message) m = m.documentWithCaptionMessage.message;
+  return m;
+}
+
+async function streamParaBuffer(mediaObj, tipo) {
+  const stream = await downloadContentFromMessage(mediaObj, tipo);
+  let buf = Buffer.from([]);
+  for await (const chunk of stream) buf = Buffer.concat([buf, chunk]);
+  return buf;
+}
+
+async function baixarMidiaDaMensagem(msg) {
+  const m = desembrulhar(msg.message);
+  const quoted = desembrulhar(m?.extendedTextMessage?.contextInfo?.quotedMessage);
+  const fontes = [m, quoted].filter(Boolean);
+
+  for (const f of fontes) {
+    if (f.imageMessage) return { tipo: 'image', ext: 'jpg', buffer: await streamParaBuffer(f.imageMessage, 'image') };
+    if (f.videoMessage) return { tipo: 'video', ext: 'mp4', buffer: await streamParaBuffer(f.videoMessage, 'video') };
+    if (f.stickerMessage) return { tipo: 'sticker', ext: 'webp', buffer: await streamParaBuffer(f.stickerMessage, 'sticker') };
+    if (f.audioMessage) return { tipo: 'audio', ext: 'ogg', buffer: await streamParaBuffer(f.audioMessage, 'audio') };
+  }
+  return null;
+}
+
+async function handleDownloads(cmd, ctx) {
+  const { sock, from, msg, pushName, args } = ctx;
+  if (!DOWNLOAD_COMMANDS.includes(cmd)) return false;
+
+  const query = args.join(' ').trim();
+
+
+  // ==================== 0. NOVAS FUNÇÕES DO MENU DOWNLOAD ====================
+  if (cmd === 'extratorlink') {
+    const fonte = query || desembrulhar(msg.message)?.extendedTextMessage?.contextInfo?.quotedMessage?.conversation || '';
+    const links = fonte.match(/https?:\/\/[^\s]+/gi) || [];
+    await sock.sendMessage(from, {
+      text: decorarNatal('Extrator de Links', links.length ? links.map((l, i) => `${i + 1}. ${l}`).join('\n') : '◈ Nenhum link encontrado na mensagem!')
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'baixarimagem') {
+    const termo = query || 'paris eiffel tower night';
+    try {
+      const { buffer } = await apiGetBuffer('/api/wallpaper', { q: termo }, 18000);
+      await sock.sendMessage(from, { image: buffer, caption: decorarNatal(`Imagem HD · ${termo}`, '✦ Encontrada e enviada!') }, { quoted: msg });
+    } catch (err) {
+      await sock.sendMessage(from, { text: decorarNatal('Baixar Imagem', `✕ ${err.message}`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'ytinfo' || cmd === 'capamusica') {
+    if (!query) {
+      await sock.sendMessage(from, { text: decorarNatal(`YouTube · !${cmd}`, `Informe o nome ou link!\n› Ex: *!${cmd} Miraculous Viperion*`) }, { quoted: msg });
+      return true;
+    }
+    try {
+      const res = await buscarYouTubeRapido(query, 1);
+      if (!res.length) throw new Error('Nenhum vídeo encontrado.');
+      const v = res[0];
+      const imgRes = await axios.get(v.thumbnail, { responseType: 'arraybuffer', timeout: 10000 });
+      await sock.sendMessage(from, {
+        image: Buffer.from(imgRes.data),
+        caption: decorarNatal(
+          cmd === 'ytinfo' ? 'Informações do Vídeo' : 'Capa da Música',
+          `✦ *Título:* ${v.titulo}\n◈ *Canal:* ${v.canal}\n◈ *Duração:* ${v.duracao}\n› *Link:* ${v.url}\n\n_Use !play ${v.url} para áudio ou !youtube ${v.url} para vídeo!_`
+        )
+      }, { quoted: msg });
+    } catch (err) {
+      await sock.sendMessage(from, { text: decorarNatal('YouTube Info', `✕ ${err.message}`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'audionota' || cmd === 'videocurto') {
+    if (!query) {
+      await sock.sendMessage(from, { text: decorarNatal(`Download · !${cmd}`, `Informe nome ou link!\n› Ex: *!${cmd} nome da música/vídeo*`) }, { quoted: msg });
+      return true;
+    }
+    await sock.sendMessage(from, { text: decorarNatal('Baixando Rápido', `◈ Preparando _${query}_...`) }, { quoted: msg });
+    try {
+      const ehAud = cmd === 'audionota';
+      const dl = await baixarMidiaRapido(query, ehAud ? 'mp3' : 'mp4');
+      if (ehAud) {
+        const { aplicarEfeitoAudio } = require('../utils/mediaEngine');
+        const voz = await aplicarEfeitoAudio(dl.buffer, 'tovoice', 'mp3');
+        await sock.sendMessage(from, { audio: voz.buffer, mimetype: voz.mimetype, ptt: true }, { quoted: msg });
+      } else {
+        const { editarVideoRapido } = require('../utils/mediaEngine');
+        const curto = await editarVideoRapido(dl.buffer, 'cortar', { ext: 'mp4', inicio: 0, duracao: 25 });
+        await sock.sendMessage(from, { video: curto, caption: decorarNatal('Vídeo Curto (25s)', `✦ *${dl.titulo || 'Vídeo'}*`) }, { quoted: msg });
+      }
+    } catch (err) {
+      await sock.sendMessage(from, { text: decorarNatal('Aviso no Download', `✕ ${err.message}`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  // ==================== 1. FIGURINHAS QUADRADAS CHEIAS (512x512) + VÍDEOS COM SOM ====================
+  if (STICKER_CMDS.has(cmd)) {
+    const midia = await baixarMidiaDaMensagem(msg);
+    if (!midia) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('Criar Figurinha', '◈ Envie ou *responda* uma foto ou vídeo (mesmo com som!) com *!sticker* ou *!s*!\n› A imagem é esticada em 512×512 cheia sem bordas pretas.\n› Personalizar pacote: *!sticker Nome | Autor*')
+      }, { quoted: msg });
+      return true;
+    }
+
+    let packname = 'ViperBot · ∞';
+    let author = pushName || 'Coelred';
+    if (query.includes('|')) {
+      const [p, a] = query.split('|').map(x => x.trim());
+      if (p) packname = p.slice(0, 30);
+      if (a) author = a.slice(0, 30);
+    } else if (query) {
+      packname = query.slice(0, 30);
+    }
+
+    try {
+      const animado = midia.tipo === 'video' || cmd === 'stickergif' || cmd === 'sgif';
+      const webp = await criarStickerRapido(midia.buffer, {
+        ext: midia.ext,
+        animado,
+        maxDur: 30,
+        packname,
+        author
+      });
+      await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+    } catch (err) {
+      await sock.sendMessage(from, { text: decorarNatal('Erro na Figurinha', `✕ ${err.message}`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  // ==================== 2. CONVERSORES (toimg / tomp3 / tomp4) ====================
+  if (['toimg', 'paraimg', 'tomp3', 'paramp3', 'extrairaudio', 'tomp4', 'paramp4', 'comprimirvideo', 'convertergif', 'baixarstatus'].includes(cmd)) {
+    const midia = await baixarMidiaDaMensagem(msg);
+    if (!midia) {
+      await sock.sendMessage(from, { text: decorarNatal(`Conversor · !${cmd}`, `◈ Responda uma figurinha, vídeo, foto ou áudio com *!${cmd}*!`) }, { quoted: msg });
+      return true;
+    }
+    try {
+      if (cmd === 'baixarstatus') {
+        if (midia.tipo === 'image') await sock.sendMessage(from, { image: midia.buffer, caption: decorarNatal('Mídia Salva', '✦ Extraído com sucesso!') }, { quoted: msg });
+        else if (midia.tipo === 'video') await sock.sendMessage(from, { video: midia.buffer, caption: decorarNatal('Mídia Salva', '✦ Extraído com sucesso!') }, { quoted: msg });
+        else await sock.sendMessage(from, { audio: midia.buffer, mimetype: 'audio/mpeg' }, { quoted: msg });
+        return true;
+      }
+      if (cmd === 'toimg' || cmd === 'paraimg') {
+        const png = await converterMidiaRapido(midia.buffer, 'toimg', midia.ext);
+        await sock.sendMessage(from, { image: png, caption: decorarNatal('Figurinha → Imagem', '✦ Convertido!') }, { quoted: msg });
+      } else if (cmd === 'tomp3' || cmd === 'paramp3' || cmd === 'extrairaudio') {
+        const mp3 = await converterMidiaRapido(midia.buffer, 'tomp3', midia.ext);
+        await sock.sendMessage(from, { audio: mp3, mimetype: 'audio/mpeg', ptt: false }, { quoted: msg });
+      } else {
+        const mp4 = await converterMidiaRapido(midia.buffer, 'tomp4', midia.ext);
+        await sock.sendMessage(from, { video: mp4, gifPlayback: cmd === 'convertergif', caption: decorarNatal('Conversão MP4', '✦ Pronto!') }, { quoted: msg });
+      }
+    } catch (err) {
+      await sock.sendMessage(from, { text: decorarNatal('Erro na Conversão', `✕ ${err.message}`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  // ==================== 3. GIFS ONLINE ====================
+  if (Object.prototype.hasOwnProperty.call(GIF_TERMOS, cmd)) {
+    const termo = GIF_TERMOS[cmd] || query || 'winter snow';
+    try {
+      const data = await apiGetJson('/api/gif', { q: termo }, 12000);
+      const item = data?.resultados?.length ? escolher(data.resultados) : null;
+      if (item?.mp4) {
+        const res = await axios.get(item.mp4, { responseType: 'arraybuffer', timeout: 10000 });
+        await sock.sendMessage(from, {
+          video: Buffer.from(res.data),
+          gifPlayback: true,
+          caption: decorarNatal(`GIF · ${termo}`, '✦ Entregue animado!')
+        }, { quoted: msg });
+        return true;
+      }
+    } catch {}
+    await sock.sendMessage(from, { text: decorarNatal('GIF', `Nenhum GIF encontrado para *"${termo}"*.`) }, { quoted: msg });
+    return true;
+  }
+
+  // ==================== 4. WALLPAPERS ====================
+  if (WALLPAPER_TERMOS[cmd]) {
+    const termo = query || WALLPAPER_TERMOS[cmd];
+    try {
+      const { buffer } = await apiGetBuffer('/api/wallpaper', { q: termo }, 18000);
+      await sock.sendMessage(from, { image: buffer, caption: decorarNatal(`Wallpaper · ${termo}`, '✦ Alta resolução pronta!') }, { quoted: msg });
+    } catch (err) {
+      await sock.sendMessage(from, { text: decorarNatal('Wallpaper', `✕ ${err.message}`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  // ==================== 5. LETRAS & CIFRAS ====================
+  if (cmd === 'letramusica' || cmd === 'cifra') {
+    if (!query) {
+      await sock.sendMessage(from, { text: decorarNatal('Letras & Cifras', `Digite o nome da música!\n› Exemplo: *!${cmd} PinkPantheress Pain*`) }, { quoted: msg });
+      return true;
+    }
+    try {
+      const data = await apiGetJson('/api/lyrics', { q: query }, 15000);
+      const letraCurta = String(data.letra || '').slice(0, 2800);
+      const extraCifra = cmd === 'cifra' ? `\n\n◈ *Cifra:* https://www.cifraclub.com.br/?q=${encodeURIComponent(data.musica + ' ' + data.artista)}` : '';
+      await sock.sendMessage(from, { text: decorarNatal(`${data.musica} · ${data.artista}`, `${letraCurta}${extraCifra}`) }, { quoted: msg });
+    } catch {
+      await sock.sendMessage(from, { text: decorarNatal('Letra', `Não encontrei a letra de *"${query}"*.`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  // ==================== 6. LISTA YOUTUBE (!ytlista) & CAPA (!ytcapa) ====================
+  if (cmd === 'ytlista' || cmd === 'ytcapa') {
+    if (!query) {
+      await sock.sendMessage(from, { text: decorarNatal(`YouTube · !${cmd}`, `Digite o nome ou link!\n› Exemplo: *!${cmd} PinkPantheress Pain*`) }, { quoted: msg });
+      return true;
+    }
+    try {
+      const res = await buscarYouTubeRapido(query, cmd === 'ytcapa' ? 1 : 5);
+      if (!res.length) throw new Error('Nenhum resultado encontrado.');
+      if (cmd === 'ytcapa') {
+        const v = res[0];
+        const imgRes = await axios.get(v.thumbnail, { responseType: 'arraybuffer', timeout: 10000 });
+        await sock.sendMessage(from, {
+          image: Buffer.from(imgRes.data),
+          caption: decorarNatal('Capa do Vídeo', `◈ *Título:* ${v.titulo}\n◈ *Canal:* ${v.canal} │ *Duração:* ${v.duracao}\n› ${v.url}`)
+        }, { quoted: msg });
+      } else {
+        const lista = res.map((v, i) => `${i + 1}. *${v.titulo}*\n   ◈ ${v.canal} │ ${v.duracao}\n   › ${v.url}`).join('\n\n');
+        await sock.sendMessage(from, { text: decorarNatal(`Lista YouTube · ${query}`, lista) }, { quoted: msg });
+      }
+    } catch (err) {
+      await sock.sendMessage(from, { text: decorarNatal('YouTube', `✕ ${err.message}`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  // ==================== 7. DOWNLOADS DE ÁUDIO & VÍDEO (!youtube, !ytbusca, !play, !tiktok, etc.) ====================
+  if (AUDIO_CMDS.has(cmd) || VIDEO_CMDS.has(cmd)) {
+    const estilosAuto = { phonk: 'phonk music', lofi: 'lofi hip hop winter', rockdl: 'rock music', popdl: 'pop hits', rapdl: 'rap music', trapdl: 'trap music', acusticodl: 'acoustic guitar chill', remixdl: 'remix music', instrumental: 'instrumental guitar' };
+    const buscaFinal = query || estilosAuto[cmd] || '';
+    if (!buscaFinal) {
+      const ex = cmd === 'youtube' ? '*!youtube https://youtu.be/...*' : cmd === 'ytbusca' ? '*!ytbusca Luka Couffaine edit*' : `*!${cmd} nome ou link*`;
+      await sock.sendMessage(from, { text: decorarNatal(`Download · !${cmd}`, `Envie o link ou nome após o comando!\n› Exemplo: ${ex}`) }, { quoted: msg });
+      return true;
+    }
+
+    const ehAudio = AUDIO_CMDS.has(cmd);
+    await sock.sendMessage(from, {
+      text: decorarNatal('Baixando Mídia', `◈ Buscando ${ehAudio ? 'áudio' : 'vídeo'}: _${buscaFinal}_\n» _Aguarde alguns segundos..._`)
+    }, { quoted: msg });
+
+    try {
+      const dl = await baixarMidiaRapido(buscaFinal, ehAudio ? 'mp3' : 'mp4');
+      if (ehAudio) {
+        await sock.sendMessage(from, {
+          audio: dl.buffer,
+          mimetype: dl.mimetype,
+          ptt: false
+        }, { quoted: msg });
+      } else {
+        await sock.sendMessage(from, {
+          video: dl.buffer,
+          caption: decorarNatal(
+            cmd === 'ytbusca' ? 'Vídeo Encontrado no YouTube' : 'Download Concluído',
+            `✦ *${dl.titulo || 'Vídeo'}*` +
+            (dl.autor ? `\n◈ *Canal:* ${dl.autor}` : '') +
+            (dl.duracao ? ` │ *Duração:* ${dl.duracao}` : '') +
+            (dl.url ? `\n› ${dl.url}` : '')
+          )
+        }, { quoted: msg });
+      }
+    } catch (err) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('Aviso no Download', `✕ ${err.message}\n\n◈ *Se o YouTube mudou o formato hoje, atualize no Termux:*\n\`pip install -U yt-dlp\``)
+      }, { quoted: msg });
+    }
+    return true;
+  }
+
+  return false;
+}
+
+module.exports = { handleDownloads, ALL_DOWNLOAD_COMMANDS: DOWNLOAD_COMMANDS };

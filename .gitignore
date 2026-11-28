@@ -1,0 +1,8 @@
+node_modules/
+auth_info/
+database/
+.env
+*.log
+assets/menu.mp4
+assets/transformacoes/*.mp4
+assets/kwamis/*.mp4

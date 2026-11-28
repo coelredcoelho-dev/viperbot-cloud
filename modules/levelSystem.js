@@ -1,0 +1,419 @@
+const path = require('path');
+const axios = require('axios');
+const { loadDB, saveDB } = require('../utils/db');
+const { decorarNatal, barraProgresso } = require('../utils/natal');
+const { gerarCardLevel, gerarCardRanking } = require('../utils/graphics');
+const { enviarGifOuImagem } = require('../utils/gifHelper');
+const { apiGetJson, BASE_URL, API_KEY } = require('../utils/apiClient');
+
+const GIF_LEVELUP = path.join(__dirname, '..', 'assets', 'gifs', 'level_up.gif');
+
+const TITULOS_LEVEL = [
+  'Eco Inicial', 'Nota Musical', 'Brisa de Inverno', 'Guardião de Paris',
+  'Mestre do Tempo', 'Lenda Ressonada', 'Soberano do Chat'
+];
+
+function getTituloLevel(lvl) {
+  return TITULOS_LEVEL[Math.min(TITULOS_LEVEL.length - 1, Math.floor(lvl / 5))];
+}
+
+function xpNecessario(level) {
+  return level * 120 + 80;
+}
+
+function extrairResumoMsg(msg, textoFallback = '') {
+  const raw = String(textoFallback || '').trim();
+  if (raw) return raw.replace(/\s+/g, ' ').slice(0, 75);
+  const m = msg?.message || {};
+  if (m.imageMessage) return '[Foto]';
+  if (m.videoMessage) return '[Vídeo/GIF]';
+  if (m.audioMessage) return '[Áudio]';
+  if (m.stickerMessage) return '[Figurinha]';
+  if (m.documentMessage) return '[Arquivo]';
+  return '[Mensagem]';
+}
+
+function formatarTempoAusente(ms) {
+  const horasTot = Math.floor(ms / 3600000);
+  const dias = Math.floor(horasTot / 24);
+  const horasRest = horasTot % 24;
+  if (dias >= 1) return `${dias} dia(s)${horasRest ? ` e ${horasRest}h` : ''}`;
+  const mins = Math.floor((ms % 3600000) / 60000);
+  return horasTot > 0 ? `${horasTot}h ${mins}min` : `${mins}min`;
+}
+
+/**
+ * Registra atividade ISOLADA POR GRUPO (from), salvando data e texto da última mensagem
+ * para alimentar !rankativo (só do grupo!) e !inativos (a partir de 1 dia sem falar!).
+ */
+async function registrarAtividadeMensagem(sock, from, msg, sender, pushName, textoMsg = '') {
+  const dbAll = loadDB('level_por_grupo', {});
+  if (!dbAll[from]) dbAll[from] = {};
+  const g = dbAll[from];
+
+  if (!g[sender]) {
+    g[sender] = {
+      id: sender,
+      nome: pushName || 'Membro',
+      msgs: 0,
+      xp: 0,
+      level: 1,
+      ultimoXp: 0,
+      hoje: 0,
+      ultimaMsgTs: Date.now(),
+      ultimaMsgTexto: ''
+    };
+  }
+  const u = g[sender];
+  u.nome = pushName || u.nome;
+  u.msgs += 1;
+  u.hoje += 1;
+  u.ultimaMsgTs = Date.now();
+  u.ultimaMsgTexto = extrairResumoMsg(msg, textoMsg);
+
+  const agora = Date.now();
+  let subiu = false;
+  if (agora - u.ultimoXp > 4000) {
+    u.ultimoXp = agora;
+    u.xp += Math.floor(Math.random() * 15) + 12;
+    const prox = xpNecessario(u.level);
+    if (u.xp >= prox) {
+      u.xp -= prox;
+      u.level += 1;
+      subiu = true;
+    }
+  }
+  saveDB('level_por_grupo', dbAll);
+
+  if (subiu) {
+    await enviarGifOuImagem(sock, from, msg, GIF_LEVELUP, decorarNatal(
+      'Level Up!',
+      `✦ Parabéns, @${sender.split('@')[0]}!\n◈ Você alcançou o *Nível ${u.level}* neste grupo\n♛ *Título:* ${getTituloLevel(u.level)}\n♪ *Mensagens Ativas:* ${u.msgs}\n\n› Use *!perfil* para gerar seu card atualizado com foto.`
+    ));
+  }
+}
+
+const ALL_LEVEL_UTIL_COMMANDS = [
+  'perfil', 'level', 'nivel', 'xp', 'rankativo', 'rankingativo', 'topativos', 'topmensagens',
+  'meurank', 'atividade', 'ativos', 'inativos', 'ultimamsg', 'estatisticasgrupo', 'meuprogresso', 'tituloslevel',
+  'meuid', 'meunivel', 'xpfaltando', 'totalmensagens', 'destaquesemana',
+  'wiki', 'wikipedia', 'pesquisar', 'miraculouswiki', 'definir', 'significado',
+  'resumirwiki', 'biografia', 'curiosidadewiki', 'buscarinfo',
+  'traduzir', 'clima', 'hora', 'data', 'calculadora', 'ping', 'statusbot', 'infobot',
+  'infogrupo', 'regras', 'admins', 'marcartodos', 'criador', 'dono',
+  'uptime', 'prefixo', 'versao', 'suporte', 'convite'
+];
+
+async function handleLevelAndUtils(cmd, ctx) {
+  const { sock, from, msg, sender, pushName, args } = ctx;
+  if (!ALL_LEVEL_UTIL_COMMANDS.includes(cmd)) return false;
+
+  const dbAll = loadDB('level_por_grupo', {});
+  const g = dbAll[from] || {};
+  const ordenados = Object.values(g).sort((a, b) => b.msgs - a.msgs || b.level - a.level);
+
+  // 1. PERFIL COM FOTO (APENAS DADOS DESTE GRUPO!)
+  if (['perfil', 'level', 'nivel', 'xp', 'meurank', 'atividade', 'meuprogresso', 'meunivel', 'xpfaltando'].includes(cmd)) {
+    const alvoJid = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
+      || msg.message?.extendedTextMessage?.contextInfo?.participant
+      || sender;
+    const u = g[alvoJid] || { id: alvoJid, nome: alvoJid === sender ? pushName : alvoJid.split('@')[0], msgs: 1, xp: 10, level: 1 };
+    const pos = Math.max(1, ordenados.findIndex(x => x.id === alvoJid) + 1);
+    let avatarUrl = null;
+    try { avatarUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
+
+    const card = await gerarCardLevel({
+      nome: u.nome || pushName,
+      avatarUrl,
+      level: u.level,
+      xp: u.xp,
+      xpProx: xpNecessario(u.level),
+      posicao: pos,
+      msgs: u.msgs,
+      titulo: getTituloLevel(u.level)
+    });
+
+    await sock.sendMessage(from, {
+      image: card,
+      caption: decorarNatal(
+        `Perfil no Grupo · ${u.nome}`,
+        `✦ *Membro:* @${alvoJid.split('@')[0]}\n◈ *Posição neste grupo:* #${pos}\n◈ *Nível:* ${u.level} (${getTituloLevel(u.level)})\n◈ *XP:* ${u.xp}/${xpNecessario(u.level)}\n♪ *Mensagens aqui:* ${u.msgs}`
+      ),
+      mentions: [alvoJid]
+    }, { quoted: msg });
+    return true;
+  }
+
+  // 2. RANKING DE ATIVOS (FILTRADO E MENCIONANDO APENAS MEMBROS DO GRUPO ATUAL!)
+  if (['rankativo', 'rankingativo', 'topativos', 'topmensagens', 'ativos', 'destaquesemana'].includes(cmd)) {
+    let membrosSet = null;
+    if (from.endsWith('@g.us')) {
+      try {
+        const meta = await sock.groupMetadata(from);
+        membrosSet = new Set((meta?.participants || []).map(p => p.id));
+      } catch {}
+    }
+
+    const filtrados = membrosSet
+      ? ordenados.filter(u => membrosSet.has(u.id))
+      : ordenados;
+    const top10 = filtrados.slice(0, 10);
+
+    if (!top10.length) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('Ativos do Grupo', '◈ Ainda estou começando a contar as mensagens deste grupo! Conversem um pouco e use *!ativos* de novo.')
+      }, { quoted: msg });
+      return true;
+    }
+
+    const card = await gerarCardRanking(top10, 'RANKING DE ATIVOS DESTE GRUPO');
+    const mentions = top10.map(u => u.id).filter(Boolean);
+    const listaTxt = top10.map((u, i) => `${i + 1}º ✦ @${u.id.split('@')[0]} — Nv.${u.level} │ *${u.msgs} msgs*`).join('\n');
+
+    await sock.sendMessage(from, {
+      image: card,
+      caption: decorarNatal('Top 10 Mais Ativos · Este Grupo', listaTxt),
+      mentions
+    }, { quoted: msg });
+    return true;
+  }
+
+  // 3. INATIVOS DO GRUPO (MEMORIZA E EXIBE QUEM ESTÁ HÁ 1+ DIA SEM MANDAR MSG + ÚLTIMA MSG!)
+  if (cmd === 'inativos') {
+    if (!from.endsWith('@g.us')) {
+      await sock.sendMessage(from, { text: decorarNatal('Inativos', '◈ Use este comando dentro de um grupo!') }, { quoted: msg });
+      return true;
+    }
+    const agora = Date.now();
+    const UM_DIA_MS = 24 * 60 * 60 * 1000;
+
+    let participantes = [];
+    try {
+      const meta = await sock.groupMetadata(from);
+      participantes = (meta?.participants || []).map(p => p.id);
+    } catch {}
+
+    const botJidBase = (sock.user?.id || '').split(':')[0];
+    const listaInativos = [];
+
+    for (const pid of participantes) {
+      if (botJidBase && pid.startsWith(botJidBase)) continue;
+      const reg = g[pid];
+      if (reg && reg.ultimaMsgTs) {
+        const diff = agora - reg.ultimaMsgTs;
+        if (diff >= UM_DIA_MS) {
+          listaInativos.push({
+            id: pid,
+            diff,
+            dias: Math.floor(diff / UM_DIA_MS),
+            ultimaMsg: reg.ultimaMsgTexto || '[Mensagem]',
+            dataStr: new Date(reg.ultimaMsgTs).toLocaleDateString('pt-BR')
+          });
+        }
+      }
+    }
+
+    listaInativos.sort((a, b) => b.diff - a.diff);
+
+    // Tambem informa quantos membros ainda nao falaram desde que a contagem iniciou
+    const semRegistro = participantes.filter(pid => !(botJidBase && pid.startsWith(botJidBase)) && !g[pid]);
+
+    if (!listaInativos.length) {
+      const extraSem = semRegistro.length
+        ? `\n\n◈ *Ainda sem nenhuma mensagem registrada desde o início da memória (${semRegistro.length}):*\n` +
+          semRegistro.slice(0, 12).map(id => `› @${id.split('@')[0]}`).join('\n')
+        : '';
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          'Inativos do Grupo (+1 Dia)',
+          `✦ Nenhum membro com mensagem anterior atingiu *1 dia inteiro (24h)* de silêncio ainda!` + extraSem
+        ),
+        mentions: semRegistro.slice(0, 12)
+      }, { quoted: msg });
+      return true;
+    }
+
+    const topInativos = listaInativos.slice(0, 15);
+    const mentions = topInativos.map(x => x.id);
+    const linhas = topInativos.map((x, i) =>
+      `${i + 1}. ❄ @${x.id.split('@')[0]} — *${formatarTempoAusente(x.diff)}* sem falar\n   └ _Última msg (${x.dataStr}): "${x.ultimaMsg}"_`
+    ).join('\n');
+
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        'Mais Inativos do Grupo (+1 Dia)',
+        `${linhas}` + (semRegistro.length ? `\n\n◈ _Além disso, ${semRegistro.length} membro(s) ainda não mandaram nenhuma mensagem desde que a memória iniciou._` : '')
+      ),
+      mentions
+    }, { quoted: msg });
+    return true;
+  }
+
+  // 4. VER ÚLTIMA MENSAGEM DE ALGUÉM (!ultimamsg @pessoa)
+  if (cmd === 'ultimamsg') {
+    const alvoJid = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
+      || msg.message?.extendedTextMessage?.contextInfo?.participant
+      || sender;
+    const reg = g[alvoJid];
+    if (!reg || !reg.ultimaMsgTs) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('Última Mensagem', `◈ Ainda não tenho nenhuma mensagem registrada de @${alvoJid.split('@')[0]} neste grupo!`),
+        mentions: [alvoJid]
+      }, { quoted: msg });
+      return true;
+    }
+    const diff = Date.now() - reg.ultimaMsgTs;
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        'Última Mensagem Registrada',
+        `✦ *Membro:* @${alvoJid.split('@')[0]}\n◈ *Há quanto tempo:* ${formatarTempoAusente(diff)}\n◈ *Total de msgs neste grupo:* ${reg.msgs}\n♪ *Última mensagem:* _"${reg.ultimaMsgTexto || '[Mensagem]'}"_`
+      ),
+      mentions: [alvoJid]
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'estatisticasgrupo' || cmd === 'totalmensagens') {
+    const totalMsgs = ordenados.reduce((acc, x) => acc + (x.msgs || 0), 0);
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        'Estatísticas Deste Grupo',
+        `◈ *Membros registrados aqui:* ${ordenados.length}\n◈ *Total de mensagens contadas:* ${totalMsgs}\n◈ *Líder atual:* ${ordenados[0] ? `@${ordenados[0].id.split('@')[0]} (${ordenados[0].msgs} msgs)` : '—'}`
+      ),
+      mentions: ordenados[0] ? [ordenados[0].id] : undefined
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'tituloslevel') {
+    const txt = TITULOS_LEVEL.map((t, i) => `Nv.${i * 5}+ ✦ *${t}*`).join('\n');
+    await sock.sendMessage(from, { text: decorarNatal('Títulos de Level', txt) }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'meuid') {
+    await sock.sendMessage(from, { text: decorarNatal('Seu Identificador', `◈ *JID:* \`${sender}\`\n◈ *Grupo/Chat:* \`${from}\``) }, { quoted: msg });
+    return true;
+  }
+
+  // WIKI & PESQUISA
+  if (['wiki', 'wikipedia', 'pesquisar', 'miraculouswiki', 'definir', 'significado', 'resumirwiki', 'biografia', 'curiosidadewiki', 'buscarinfo'].includes(cmd)) {
+    const termo = args.join(' ').trim();
+    if (!termo) {
+      await sock.sendMessage(from, { text: decorarNatal('Pesquisa Wiki', `Digite o termo após o comando!\n› Ex: *!${cmd} Luka Couffaine*`) }, { quoted: msg });
+      return true;
+    }
+    try {
+      const data = await apiGetJson('/api/wiki', { q: termo }, 12000);
+      if (data?.imagem) {
+        try {
+          const imgRes = await axios.get(data.imagem, { responseType: 'arraybuffer', timeout: 8000 });
+          await sock.sendMessage(from, {
+            image: Buffer.from(imgRes.data),
+            caption: decorarNatal(data.titulo || termo, `${data.resumo}\n\n› *Fonte:* ${data.fonte || 'Wikipédia'}`)
+          }, { quoted: msg });
+          return true;
+        } catch {}
+      }
+      await sock.sendMessage(from, { text: decorarNatal(data.titulo || termo, `${data.resumo}\n\n› *Fonte:* ${data.fonte || 'Wikipédia'}`) }, { quoted: msg });
+    } catch {
+      await sock.sendMessage(from, { text: decorarNatal('Wiki', `✕ Não encontrei resultados para *"${termo}"*.`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  // CLIMA
+  if (cmd === 'clima') {
+    const cidade = args.join(' ').trim() || 'Rio de Janeiro';
+    try {
+      const data = await apiGetJson('/api/clima', { cidade }, 10000);
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          `Clima · ${data.cidade}`,
+          `◈ *Temperatura:* ${data.temperatura}°C (Sensação: ${data.sensacao}°C)\n◈ *Umidade:* ${data.umidade}%\n◈ *Vento:* ${data.vento} km/h\n✦ *Condição:* ${data.condicao}`
+        )
+      }, { quoted: msg });
+    } catch {
+      await sock.sendMessage(from, { text: decorarNatal('Clima', `✕ Não consegui consultar o clima de "${cidade}".`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  // TRADUZIR
+  if (cmd === 'traduzir') {
+    const idioma = (args[0] || 'en').toLowerCase();
+    const texto = args.slice(1).join(' ').trim();
+    if (!texto) {
+      await sock.sendMessage(from, { text: decorarNatal('Tradutor', 'Use: *!traduzir <idioma> <texto>*\n› Ex: *!traduzir en Boa noite Paris*') }, { quoted: msg });
+      return true;
+    }
+    try {
+      const data = await apiGetJson('/api/traduzir', { para: idioma, texto }, 10000);
+      await sock.sendMessage(from, { text: decorarNatal(`Tradução (${idioma})`, `◈ *Original:* ${texto}\n✦ *Traduzido:* ${data.traduzido}`) }, { quoted: msg });
+    } catch {
+      await sock.sendMessage(from, { text: decorarNatal('Tradutor', '✕ Erro ao traduzir agora.') }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'calculadora') {
+    const expr = args.join('').replace(/[^0-9+\-*/().,%]/g, '').replace(/,/g, '.');
+    if (!expr) {
+      await sock.sendMessage(from, { text: decorarNatal('Calculadora', 'Ex: *!calculadora (15+5)*3*') }, { quoted: msg });
+      return true;
+    }
+    try {
+      const res = Function(`"use strict"; return (${expr});`)();
+      await sock.sendMessage(from, { text: decorarNatal('Calculadora', `◈ \`${expr}\` = *${res}*`) }, { quoted: msg });
+    } catch {
+      await sock.sendMessage(from, { text: decorarNatal('Calculadora', '✕ Expressão inválida.') }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'ping' || cmd === 'uptime') {
+    const up = Math.floor(process.uptime());
+    const h = Math.floor(up / 3600), m = Math.floor((up % 3600) / 60), s = up % 60;
+    await sock.sendMessage(from, {
+      text: decorarNatal('ViperBot Online!', `✦ Respondendo perfeitamente!\n◈ *Tempo ligado:* ${h}h ${m}m ${s}s\n◈ *API Local:* ${BASE_URL}`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'statusbot' || cmd === 'infobot' || cmd === 'versao') {
+    try {
+      const st = await apiGetJson('/api/status', {}, 5000);
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          'Status · ViperBot v16.0',
+          `✦ *API:* Online (${BASE_URL})\n◈ *FFmpeg:* ${st.ffmpeg ? 'Instalado ✓' : 'Ausente ✕'}\n◈ *yt-dlp:* ${st.ytdlp ? 'Instalado ✓' : 'Ausente ✕'}\n◈ *Versão:* 16.0.0 Supremo`
+        )
+      }, { quoted: msg });
+    } catch {
+      await sock.sendMessage(from, { text: decorarNatal('Status · ViperBot v16.0', '✦ Bot online e ativo! (API local em porta 3030)') }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'hora' || cmd === 'data') {
+    const agora = new Date();
+    await sock.sendMessage(from, {
+      text: decorarNatal('Relógio · Brasil', `◈ *Data:* ${agora.toLocaleDateString('pt-BR')}\n◈ *Hora:* ${agora.toLocaleTimeString('pt-BR')}`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'criador' || cmd === 'dono' || cmd === 'suporte') {
+    await sock.sendMessage(from, { text: decorarNatal('Criador & Suporte', '✦ *Criador:* Coelred\n◈ *Bot:* ViperBot · Tempo Ressonado v16.0\n› Digite *!ajuda* ou *!ia <dúvida>*!') }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'prefixo') {
+    await sock.sendMessage(from, { text: decorarNatal('Prefixo', '◈ Prefixo padrão: `!` (ADMs podem mudar neste grupo com *!setprefixo*)') }, { quoted: msg });
+    return true;
+  }
+
+  return false;
+}
+
+module.exports = { registrarAtividadeMensagem, handleLevelAndUtils, ALL_LEVEL_UTIL_COMMANDS };

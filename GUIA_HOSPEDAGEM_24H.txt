@@ -1,0 +1,19 @@
+=== GUIA DE HOSPEDAGEM 24 HORAS DO VIPERBOT ===
+
+Este projeto já vem configurado para rodar 24h/dia fora do seu celular em qualquer uma destas plataformas:
+
+1) SQUARECLOUD (Mais fácil para WhatsApp Bot):
+   - Compacte os arquivos de dentro de `bot-natal-miraculous` (incluindo sua pasta `auth_info` já conectada e `squarecloud.app` na raiz do zip, SEM a pasta `node_modules`).
+   - Envie o .zip no painel da SquareCloud (1 GB de RAM recomendado).
+
+2) DISCLOUD:
+   - Já inclui `discloud.config` com `APT=tools,ffmpeg,python3,librsvg2-bin` e `AUTORESTART=true`.
+   - Envie o .zip no painel da Discloud (sem `node_modules`, com `auth_info` já pareada).
+
+3) SERVIDOR VPS / ORACLE CLOUD (GRÁTIS) / PTERODACTYL / DOCKER:
+   - Com Docker: `docker build -t viperbot . && docker run -d --restart always --name viperbot viperbot`
+   - Com PM2 no Linux: `npm install -g pm2 && pm2 start ecosystem.config.js && pm2 save`
+
+4) NO PRÓPRIO TERMUX (ANDROID 24h):
+   - Rode: `termux-wake-lock` e depois `viper` (ou `npm run 24h`).
+   - Nas configurações do Android > Bateria > Termux > marque "Sem restrições".

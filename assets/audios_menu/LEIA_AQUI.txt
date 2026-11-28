@@ -1,0 +1,4 @@
+=== AUDIOS DO MENU (ViperBot) ===
+Audio padrao instalado: viperion_transformacao.mp3
+Voce pode adicionar mais audios respondendo qualquer audio no WhatsApp com !addaudio
+Ou definir um audio exclusivo para um grupo com !setaudiomenugrupo (so ADMs).
