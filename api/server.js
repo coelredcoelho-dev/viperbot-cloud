@@ -3,6 +3,7 @@ const { URL } = require('url');
 const axios = require('axios');
 const config = require('./config.json');
 const { buscarWiki, buscarImagemAkumatizado } = require('../utils/wiki');
+const { gerarWallpaperFallback } = require('../utils/graphics');
 const { loadDB } = require('../utils/db');
 const { botState } = require('../utils/botState');
 const { backupCompletoNuvem } = require('../utils/cloudStorage');
@@ -105,7 +106,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v18 · Nuvem 24h</h1>
+  <h1>🐍 ViperBot v19 · Nuvem 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -231,7 +232,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v18 Cloud',
+      bot: 'ViperBot v19 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
@@ -376,18 +377,49 @@ async function handleRequest(req, res) {
 
     if (rota === '/api/wallpaper') {
       const q = (urlObj.searchParams.get('q') || 'winter paris').trim();
-      if (/luka|ladybug|miraculous|viperion|cat noir/i.test(q)) {
-        const buf = await buscarImagemAkumatizado(q, q);
-        if (buf) { res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Content-Length': buf.length }); return res.end(buf); }
+      if (/luka|ladybug|miraculous|viperion|cat noir|chat noir|chrysalis|chrysmion|kagami|juleka|adrien|marinette/i.test(q)) {
+        try {
+          const buf = await buscarImagemAkumatizado(q, q);
+          if (buf && buf.length > 2000) {
+            res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Content-Length': buf.length });
+            return res.end(buf);
+          }
+        } catch {}
       }
-      const { data } = await axios.get(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=8&prop=imageinfo&iiprop=url|mime&iiurlwidth=1080&format=json`, { headers: { 'User-Agent': 'ViperAPI/6.0' }, timeout: 9000 });
-      const imgs = Object.values(data?.query?.pages || {}).map(p => p.imageinfo?.[0]).filter(i => i && /^image\/(jpeg|png|webp)/.test(i.mime || ''));
-      if (!imgs.length) return enviarJson(res, 404, { ok: false, erro: 'Wallpaper não encontrado.' });
-      const esc = imgs[Math.floor(Math.random() * imgs.length)];
-      const imgRes = await axios.get(esc.thumburl || esc.url, { responseType: 'arraybuffer', timeout: 10000 });
-      const buf = Buffer.from(imgRes.data);
-      res.writeHead(200, { 'Content-Type': esc.mime || 'image/jpeg', 'Content-Length': buf.length });
-      return res.end(buf);
+      try {
+        const { data: wh } = await axios.get(`https://wallhaven.cc/api/v1/search?q=${encodeURIComponent(q)}&purity=100&sorting=relevance&page=1`, {
+          headers: { 'User-Agent': 'ViperBot/19.0' }, timeout: 8500
+        });
+        const list = (wh?.data || []).filter(x => x.path || x.thumbs?.large);
+        if (list.length) {
+          const pick = list[Math.floor(Math.random() * Math.min(list.length, 10))];
+          const imgRes = await axios.get(pick.path || pick.thumbs.large, { responseType: 'arraybuffer', timeout: 10000 });
+          const buf = Buffer.from(imgRes.data);
+          if (buf.length > 3000) {
+            res.writeHead(200, { 'Content-Type': imgRes.headers['content-type'] || 'image/jpeg', 'Content-Length': buf.length });
+            return res.end(buf);
+          }
+        }
+      } catch {}
+      try {
+        const { data } = await axios.get(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=8&prop=imageinfo&iiprop=url|mime&iiurlwidth=1080&format=json`, { headers: { 'User-Agent': 'ViperAPI/19.0' }, timeout: 8000 });
+        const imgs = Object.values(data?.query?.pages || {}).map(p => p.imageinfo?.[0]).filter(i => i && /^image\/(jpeg|png|webp)/.test(i.mime || ''));
+        if (imgs.length) {
+          const esc = imgs[Math.floor(Math.random() * imgs.length)];
+          const imgRes = await axios.get(esc.thumburl || esc.url, { responseType: 'arraybuffer', timeout: 9000 });
+          const buf = Buffer.from(imgRes.data);
+          if (buf.length > 3000) {
+            res.writeHead(200, { 'Content-Type': esc.mime || 'image/jpeg', 'Content-Length': buf.length });
+            return res.end(buf);
+          }
+        }
+      } catch {}
+      const fb = gerarWallpaperFallback(q);
+      if (fb) {
+        res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': fb.length });
+        return res.end(fb);
+      }
+      return enviarJson(res, 404, { ok: false, erro: 'Wallpaper não encontrado.' });
     }
 
     if (req.method === 'POST' && rota.startsWith('/api/media/')) {

@@ -1,0 +1,1606 @@
+{
+  "yang_house_rpg": [
+    [
+      "placaluka",
+      "Placa Estética · Luka",
+      "𓂃 ࣪˖ ִֶָ 🎸 𝓛𝓾𝓴ɑ 𝓒𝗈𝗎𝖿𝖿ɑ𝗂𝗇ꫀ 🐍 ִֶָ˖ ࣪ 𓂃\n«♪ “Cada coração tem sua própria melodia.” ♪»"
+    ],
+    [
+      "placamari",
+      "Placa Estética · Marinette",
+      "𓂃 ࣪˖ ִֶָ 🎀 𝓜ɑ𝗋𝗂𝗇ꫀ𝗍𝗍ꫀ 𝓛ɑ𝖽𝗒𝖻𝗎𝗀 🐞 ִֶָ˖ ࣪ 𓂃\n«✦ “A sorte é saber o que fazer com a chance.” ✦»"
+    ],
+    [
+      "placaadrien",
+      "Placa Estética · Adrien",
+      "𓂃 ࣪˖ ִֶָ 🐈‍⬛ 𝕬𝖽𝗋𝗂ꫀ𝗇 · 𝓒𝗁ɑ𝗍 𝐍𝗈𝗂𝗋 🐾 ִֶָ˖ ࣪ 𓂃\n«🌙 “Liberdade sob o luar de Paris.” 🌙»"
+    ],
+    [
+      "placaalya",
+      "Placa Estética · Alya",
+      "𓂃 ࣪˖ ִֶָ 🦊 𝕬ℓ𝗒ɑ · 𝓡ꫀ𝗇ɑ 𝐑𝗈𝗎𝗀ꫀ 🎶 ִֶָ˖ ࣪ 𓂃\n«🔎 “Se a verdade existe, eu vou descobrir.” 🔎»"
+    ],
+    [
+      "placakyoko",
+      "Placa Estética · Kyoko",
+      "𓂃 ࣪˖ ִֶָ 🐉 𝓚𝗒𝗈𝗄𝗈 · 𝓡𝗒𝗎𝗄𝗈 ⚔️ ִֶָ˖ ࣪ 𓂃\n«⚡ “Minha vontade é firme como uma lâmina.” ⚡»"
+    ],
+    [
+      "placajuleka",
+      "Placa Estética · Juleka",
+      "𓂃 ࣪˖ ִֶָ 🥀 𝓙𝗎ℓꫀ𝗄ɑ · 𝓟𝗎𝗋𝗉ℓꫀ 𝐓𝗂𝗀𝗋ꫀ𝗌𝗌 🐯 ִֶָ˖ ࣪ 𓂃\n«🎸 “Nem todo silêncio é vazio.” 🎸»"
+    ],
+    [
+      "placamarc",
+      "Placa Estética · Marc",
+      "𓂃 ࣪˖ ִֶָ 🖋️ 𝓜ɑ𝗋𝖼 · 𝓡𝗈𝗈𝗌𝗍ꫀ𝗋 𝐁𝗈ℓ𝖽 🐓 ִֶָ˖ ࣪ 𓂃\n«📖 “Algumas verdades são mais fáceis de escrever.” 📖»"
+    ],
+    [
+      "placanath",
+      "Placa Estética · Nathaniel",
+      "𓂃 ࣪˖ ִֶָ 🎨 𝓝ɑ𝗍𝗁ɑ𝗇𝗂ꫀℓ · 𝓒ɑ𝗉𝗋𝗂𝗄𝗂𝖽 🐐 ִֶָ˖ ࣪ 𓂃\n«✒️ “O que a imaginação desenha ganha vida.” ✒️»"
+    ],
+    [
+      "placacerise",
+      "Placa Estética · Chrysmion",
+      "𓂃 ࣪˖ ִֶָ 🦋 𝓒𝗁𝗋𝗒𝗌𝗆𝗂𝗈𝗇 🪞🐒 ִֶָ˖ ࣪ 𓂃\n«♛ “Sob minhas asas, até máscaras ganham vida.” ♛»"
+    ],
+    [
+      "placafelix",
+      "Placa Estética · Félix",
+      "𓂃 ࣪˖ ִֶָ 🦚 𝓕ꫀ́ℓ𝗂𝗑 · 𝕬𝗋𝗀𝗈𝗌 🪶 ִֶָ˖ ࣪ 𓂃\n«◈ “Liberdade é o maior tesouro.” ◈»"
+    ],
+    [
+      "placaalix",
+      "Placa Estética · Alix",
+      "𓂃 ࣪˖ ִֶָ 🐰 𝕬ℓ𝗂𝗑 · 𝓑𝗎𝗇𝗇𝗂𝗑 ⏳ ִֶָ˖ ࣪ 𓂃\n«∞ “O tempo sempre encontra seu encaixe.” ∞»"
+    ],
+    [
+      "placarose",
+      "Placa Estética · Rose",
+      "𓂃 ࣪˖ ִֶָ 🐷 𝓡𝗈𝗌ꫀ · 𝓟𝗂𝗀ꫀℓℓɑ 🌸 ִֶָ˖ ࣪ 𓂃\n«♡ “Sempre existe luz em cada coração.” ♡»"
+    ],
+    [
+      "placazoe",
+      "Placa Estética · Zoé",
+      "𓂃 ࣪˖ ִֶָ 🐝 𝓩𝗈ꫀ́ · 𝓥ꫀ𝗌𝗉ꫀ𝗋𝗂ɑ ✨ ִֶָ˖ ࣪ 𓂃\n«★ “Gentileza também é coragem.” ★»"
+    ],
+    [
+      "placanino",
+      "Placa Estética · Nino",
+      "𓂃 ࣪˖ ִֶָ 🐢 𝓝𝗂𝗇𝗈 · 𝓒ɑ𝗋ɑ𝗉ɑ𝖼ꫀ 🎧 ִֶָ˖ ࣪ 𓂃\n«🛡️ “Proteger os amigos vem primeiro.” 🛡️»"
+    ],
+    [
+      "placamax",
+      "Placa Estética · Max",
+      "𓂃 ࣪˖ ִֶָ 🐴 𝓜ɑ𝗑 · 𝓟ꫀ𝗀ɑ𝗌𝗎𝗌 🌌 ִֶָ˖ ࣪ 𓂃\n«◈ “Probabilidade de vitória: 99,9%.” ◈»"
+    ],
+    [
+      "placakim",
+      "Placa Estética · Kim",
+      "𓂃 ࣪˖ ִֶָ 🐵 𝓚𝗂𝗆 · 𝓚𝗂𝗇𝗀 𝐌𝗈𝗇𝗄ꫀ𝗒 🍌 ִֶָ˖ ࣪ 𓂃\n«★ “Hora do show!” ★»"
+    ],
+    [
+      "placasabrina",
+      "Placa Estética · Sabrina",
+      "𓂃 ࣪˖ ִֶָ 🐶 𝓢ɑ𝖻𝗋𝗂𝗇ɑ · 𝓜𝗂𝗌𝗌 𝐇𝗈𝗎𝗇𝖽 🎾 ִֶָ˖ ࣪ 𓂃\n«✦ “Lealdade nunca falha.” ✦»"
+    ],
+    [
+      "placamylene",
+      "Placa Estética · Mylène",
+      "𓂃 ࣪˖ ִֶָ 🐭 𝓜𝗒ℓꫀ̀𝗇ꫀ · 𝓟𝗈ℓ𝗒𝗆𝗈𝗎𝗌ꫀ 🌿 ִֶָ˖ ࣪ 𓂃\n«✧ “Pequenos passos mudam o mundo.” ✧»"
+    ],
+    [
+      "placaivan",
+      "Placa Estética · Ivan",
+      "𓂃 ࣪˖ ִֶָ 🐂 𝕴𝗏ɑ𝗇 · 𝓜𝗂𝗇𝗈𝗍ɑ𝗎𝗋𝗈𝗑 🛡️ ִֶָ˖ ࣪ 𓂃\n«◈ “Força verdadeira protege.” ◈»"
+    ],
+    [
+      "placafei",
+      "Placa Estética · Fei Wu",
+      "𓂃 ࣪˖ ִֶָ 🐉 𝓕ꫀ𝗂-𝓦𝗎 · 𝓛ɑ𝖽𝗒 𝐃𝗋ɑ𝗀𝗈𝗇 🏮 ִֶָ˖ ࣪ 𓂃\n«★ “Oito virtudes, um só coração.” ★»"
+    ],
+    [
+      "regrasbatalha",
+      "Regras de Batalha · Yang House",
+      "⚖️ *Regras Principais:*\n1. Nada de controlar o adversário.\n2. Nada de incapacitação instantânea.\n3. Todo golpe decisivo deve ser escrito como *tentativa* permitindo reação!"
+    ],
+    [
+      "regrasprivado",
+      "Regras de Privado · Yang House",
+      "🔒 *Privacidade em 1º Lugar:*\n✦ Proibido chamar membros no PV sem permissão.\n◈ Exceção: ADMs para dúvidas, avisos e fichas."
+    ],
+    [
+      "dicaacao",
+      "Dica de Ação RPG",
+      "DYN_DICA_ACAO"
+    ],
+    [
+      "ideiacena",
+      "Ideia de Cena · Paris",
+      "DYN_IDEIA_CENA"
+    ],
+    [
+      "gatilhorpg",
+      "Gatilho de Reviravolta",
+      "DYN_GATILHO_RPG"
+    ],
+    [
+      "climaatual",
+      "Clima Cinematográfico",
+      "DYN_CLIMA_RPG"
+    ],
+    [
+      "cenarioparis",
+      "Cenário de Paris",
+      "DYN_CENARIO_PARIS"
+    ],
+    [
+      "somambiente",
+      "Trilha / Som da Cena",
+      "DYN_SOM_CENA"
+    ],
+    [
+      "objetooculto",
+      "Objeto Encontrado na Cena",
+      "DYN_OBJETO_CENA"
+    ],
+    [
+      "pistasecreta",
+      "Pista Secreta · Investigação",
+      "DYN_PISTA_RPG"
+    ],
+    [
+      "planoviperion",
+      "Estratégia do Viperion",
+      "DYN_PLANO_VIPER"
+    ],
+    [
+      "planochrysmion",
+      "Armadilha da Chrysmion",
+      "DYN_PLANO_CHRY"
+    ],
+    [
+      "planoladybug",
+      "Plano do Talismã",
+      "DYN_PLANO_LB"
+    ],
+    [
+      "planorena",
+      "Ilusão Tática da Rena",
+      "DYN_PLANO_RENA"
+    ],
+    [
+      "planoryuko",
+      "Combo Elemental da Ryuko",
+      "DYN_PLANO_RYUKO"
+    ],
+    [
+      "planotigresa",
+      "Investida da Tigresa",
+      "DYN_PLANO_TIG"
+    ],
+    [
+      "temporessonado",
+      "Poder · Tempo Ressonado",
+      "⏳ *Cobra — Tempo Ressonado:*\nRetorna a momentos anteriores do mesmo dia mantendo suas memórias. Uso limitado e estratégico!"
+    ],
+    [
+      "poderdelirio",
+      "Poder · Delírio (Raposa)",
+      "🦊 *Raposa — Delírio:*\nEnquanto a flauta toca, distorce distâncias, obstáculos e direções na mente do alvo."
+    ],
+    [
+      "poderalvoroco",
+      "Poder · Alvoroço (Macaco)",
+      "🐒 *Macaco — Alvoroço:*\nInvoca um brinquedo caótico que bagunça poderes e armas ao tocar o alvo."
+    ],
+    [
+      "podercolisao",
+      "Poder · Colisão (Tigre)",
+      "🐯 *Tigre — Colisão:*\nConcentra energia púrpura num golpe de impacto explosivo em área."
+    ],
+    [
+      "poderdragao",
+      "Poder · Dragão Elemental",
+      "🐉 *Dragão — Água, Vento e Raio:*\nTrês formas elementais para ataque rápido, barreira de vento e esquiva líquida."
+    ],
+    [
+      "podertoca",
+      "Poder · Toca Temporal",
+      "🐰 *Coelho — Toca (Burrow):*\nAbre janelas entre passado, presente e futuro — cuidado com paradoxos!"
+    ],
+    [
+      "poderultrakuma",
+      "Poder · Ultrakuma (Chrysalis)",
+      "🦋 *Borboleta — Ultrakuma:*\nBorboletas evoluídas capazes de infiltrar objetos e conceder poderes amplificados."
+    ],
+    [
+      "fichatroca",
+      "Modelo · Ficha de Troca",
+      "📋 *Solicitar Troca de Vaga:*\n• Nick:\n• Personagem antigo:\n• Novo personagem:\n• Motivo da troca:\n› Envie para um ADM aprovar!"
+    ],
+    [
+      "checklistcena",
+      "Checklist Anti-Godmoding",
+      "✦ Antes de enviar sua plaquinha confira:\n1) Usei *tenta/busca* no ataque?\n2) Dei espaço para o outro reagir?\n3) Respeitei o limite do meu poder?"
+    ],
+    [
+      "divisoriayang",
+      "Divisória Yang House",
+      "𓂃 ࣪˖ ִֶָ ୨ৎ ☯ ━━ ∞ ━━ ☯ ୨ৎ ִֶָ˖ ࣪ 𓂃"
+    ],
+    [
+      "divisoriaviper",
+      "Divisória Viperion",
+      "°‧ ⋆｡ ⊹ ₊ 🐍 🎶 ⏳ 🌊 🎸 ₊ ⊹ ｡⋆ ‧°"
+    ],
+    [
+      "divisoriamira",
+      "Divisória Miraculous",
+      "ੈ✩‧₊˚ ── ୨ৎ 🐞 ✦ 🐾 ୨ৎ ── ˚₊‧✩"
+    ],
+    [
+      "divisoriachry",
+      "Divisória Chrysmion",
+      "ㅤ𓆩 🦋 𓆪 𓂃 𓈒𓏸 ୨🪞୧ 𓏸𓈒𓂃 𓆩 ♛ 𓆪"
+    ],
+    [
+      "sortearnpc",
+      "NPC Aleatório em Paris",
+      "DYN_NPC_PARIS"
+    ],
+    [
+      "evoborboleta",
+      "Evolução · Borboleta",
+      "🦋 *Transmissão Evoluída:* Permite múltiplos Ultrakumas e disfarces psicológicos mais sutis."
+    ],
+    [
+      "evocobra",
+      "Evolução · Cobra",
+      "🐍 *Tempo Ressonado:* Permite escolher pontos anteriores do mesmo dia sem ficar preso a um único marco."
+    ],
+    [
+      "evoraposa",
+      "Evolução · Raposa",
+      "🦊 *Delírio:* Ilusões sensoriais contínuas sustentadas pela melodia da flauta."
+    ],
+    [
+      "evojoaninha",
+      "Evolução · Joaninha",
+      "🐞 *Criação Sem Limite:* Invoca Talismãs consecutivos sem destransformar em 5 minutos."
+    ],
+    [
+      "evogato",
+      "Evolução · Gato Negro",
+      "🐾 *Destruição Controlada:* Permite dosar a intensidade do Cataclismo com precisão cirúrgica."
+    ],
+    [
+      "evodragao",
+      "Evolução · Dragão",
+      "🐉 *União Elemental:* Combina vento, água e relâmpago em ataques coordenados."
+    ],
+    [
+      "evotigre",
+      "Evolução · Tigre",
+      "🐯 *Exaltação Contínua:* Dispara ondas de impacto mantendo mobilidade máxima."
+    ],
+    [
+      "evocoelho",
+      "Evolução · Coelho",
+      "🐰 *Salto Quântico:* Visualiza múltiplas ramificações temporais ao mesmo tempo."
+    ],
+    [
+      "evotartaruga",
+      "Evolução · Tartaruga",
+      "🐢 *Cúpula Dupla:* Projeta barreiras móveis que protegem aliados em movimento."
+    ],
+    [
+      "evoabelha",
+      "Evolução · Abelha",
+      "🐝 *Ferroada Tática:* Paralisia precisa que pode ser removida instantaneamente pelo portador."
+    ],
+    [
+      "evocavalo",
+      "Evolução · Cavalo",
+      "🐴 *Portais Encadeados:* Abre duas janelas de viagem simultâneas para redirecionar ataques."
+    ],
+    [
+      "evopavao",
+      "Evolução · Pavão",
+      "🦚 *Emoção Livre:* Cria e sente amoks a longas distâncias com máxima sensibilidade."
+    ],
+    [
+      "evorato",
+      "Evolução · Rato",
+      "🐭 *Enxame Coordenado:* Mantém comunicação mental entre todas as mini-cópias."
+    ],
+    [
+      "evoboi",
+      "Evolução · Boi",
+      "🐂 *Muralha Imune:* Estende a imunidade da Resistência a quem estiver protegido atrás dele."
+    ],
+    [
+      "evocabra",
+      "Evolução · Cabra",
+      "🐐 *Gênese Express:* Materializa ferramentas e cenários em segundos."
+    ],
+    [
+      "evogalo",
+      "Evolução · Galo",
+      "🐓 *Sublimação Flexível:* Escolhe habilidades criativas que não copiam outros Kwamis."
+    ],
+    [
+      "evocachorro",
+      "Evolução · Cachorro",
+      "🐶 *Rastro Infalível:* Marca até dois objetos diferentes com a bola mágica."
+    ],
+    [
+      "evoporco",
+      "Evolução · Porco",
+      "🐷 *Aura de Júbilo:* Acalma a tristeza de várias pessoas juntas afastando akumas."
+    ],
+    [
+      "evomacaco",
+      "Evolução · Macaco",
+      "🐒 *Alvoroço Caótico:* Invoca objetos inesperados que anulam golpes e poderes complexos."
+    ],
+    [
+      "evoaguia",
+      "Evolução · Águia",
+      "🦅 *Libertação Plena:* Quebra travas emocionais e medos profundos num único disparo."
+    ],
+    [
+      "curioluka",
+      "Curiosidade · Luka",
+      "🎸 Luka consegue ouvir a 'melodia interior' das pessoas e foi o único a guardar o segredo de Ladybug e Cat Noir sem contar a ninguém."
+    ],
+    [
+      "curiojuleka",
+      "Curiosidade · Juleka",
+      "🥀 Juleka é irmã gêmea de Luka, toca baixo na banda Kitty Section e ganhou confiança ao receber o Miraculous do Tigre."
+    ],
+    [
+      "curiokyoko",
+      "Curiosidade · Kyoko",
+      "🐉 Kagami (Kyoko) vem de uma linhagem campeã de esgrima e foi escolhida por Ladybug para o Miraculous do Dragão."
+    ],
+    [
+      "curioalya",
+      "Curiosidade · Alya",
+      "🦊 Alya é a criadora do Ladyblog, melhor amiga de Marinette e a única portadora da Raposa que atuou nas sombras como Rena Furtive."
+    ],
+    [
+      "curiomarc",
+      "Curiosidade · Marc",
+      "🖋️ Marc Anciel cria histórias em quadrinhos em parceria com Nathaniel e recebeu o Miraculous do Galo."
+    ],
+    [
+      "curiochrysalis",
+      "Curiosidade · Chrysalis",
+      "🦋 Cerise Bianca usa múltiplas identidades falsas e esconde seus planos atrás de máscaras e manipulações psicológicas."
+    ],
+    [
+      "curiosass",
+      "Curiosidade · Sass",
+      "🐍 Sass é o Kwami da Intuição — calmo, sábio e líder natural entre os Kwamis da Caixa Chinesa."
+    ],
+    [
+      "curionooroo",
+      "Curiosidade · Nooroo",
+      "🦋 Nooroo é gentil e tímido; mesmo forçado a obedecer quem usa o broche da Borboleta, sonha com o dia em que será livre."
+    ],
+    [
+      "curiofluff",
+      "Curiosidade · Fluff",
+      "🐰 Fluff percebe passado, presente e futuro ao mesmo tempo, por isso às vezes se confunde com qual dia é hoje!"
+    ],
+    [
+      "curioplagg",
+      "Curiosidade · Plagg",
+      "🐾 Plagg já causou acidentalmente a inclinação da Torre de Pisa e o fim dos dinossauros... tudo antes do almoço!"
+    ],
+    [
+      "curiotikki",
+      "Curiosidade · Tikki",
+      "🐞 Tikki é o ser mais antigo do universo — surgiu no exato momento em que a Criação nasceu."
+    ],
+    [
+      "curiotrixx",
+      "Curiosidade · Trixx",
+      "🦊 Trixx adora surpresas, teatro e elogios — perfeito para criar ilusões convincentes!"
+    ],
+    [
+      "curioroaar",
+      "Curiosidade · Roaar",
+      "🐯 Roaar é ousada, enérgica e barulhenta — o contraste perfeito com a timidez da Juleka!"
+    ],
+    [
+      "curiolongg",
+      "Curiosidade · Longg",
+      "🐉 Longg é educado, formal e reverente, combinando com a disciplina de Kagami."
+    ],
+    [
+      "curioxuppu",
+      "Curiosidade · Xuppu",
+      "🐒 Xuppu adora bagunça e humor, trazendo caos criativo para desmontar planos sérios."
+    ],
+    [
+      "curioprodigious",
+      "Curiosidade · Prodigious",
+      "🏮 O Prodigious é uma joia ancestral de Xangai mais antiga que os Miraculous, ligada a 8 Renlings de virtudes humanas."
+    ],
+    [
+      "caixachinesa",
+      "Caixa Mãe · Chinesa",
+      "📦 A Caixa Mãe guarda 19 Miraculous: 2 centrais (Criação e Destruição), 5 elementais e 12 do Zodíaco Chinês."
+    ],
+    [
+      "caixanativa",
+      "Caixa · Nativo-Americana",
+      "🦅 A Caixa de Nova York guarda o Miraculous da Águia (Liiri) e diversos outros animais sagrados."
+    ],
+    [
+      "grimoriopag",
+      "Página do Grimório",
+      "DYN_GRIMORIO"
+    ],
+    [
+      "pocaoagua",
+      "Poção · Aqua",
+      "🌊 *Poção Verde (Aqua):* Permite respirar debaixo d'água e nadar em alta velocidade."
+    ],
+    [
+      "pocaogelo",
+      "Poção · Gelo",
+      "❄️ *Poção Azul (Gelo):* Concede resistência ao frio extremo e patins de gelo no traje."
+    ],
+    [
+      "pocaoespaco",
+      "Poção · Cosmo",
+      "🌌 *Poção Roxa (Cosmo):* Concede asas e sobrevivência no espaço sideral."
+    ],
+    [
+      "armasluka",
+      "Arma · Lira do Viperion",
+      "🎸 A lira serve como comunicador, escudo giratório, arremesso tático e amplificador musical."
+    ],
+    [
+      "armaslb",
+      "Arma · Ioiô da Ladybug",
+      "🐞 Indestrutível, purifica Akumas, serve de corda, escudo giratório, rastreador e comunicador."
+    ],
+    [
+      "armaschat",
+      "Arma · Bastão do Cat Noir",
+      "🐾 Extensível, divide em dois, funciona como telefone, radar e alavanca acrobática."
+    ],
+    [
+      "armasrena",
+      "Arma · Flauta da Rena",
+      "🦊 Toca a melodia da Miragem e do Delírio, além de servir como bastão leve e binóculo."
+    ],
+    [
+      "armasryuko",
+      "Arma · Espada da Ryuko",
+      "⚔️ Canaliza relâmpagos, rajadas de vento e defesas de água com cortes precisos."
+    ],
+    [
+      "armasbunnix",
+      "Arma · Guarda-Chuva",
+      "☂️ Funciona como escudo giratório e chave para abrir as janelas da Toca Temporal."
+    ],
+    [
+      "armastigresa",
+      "Arma · Boleadeira",
+      "🟣 Permite prender alvos à distância e impulsionar saltos pelos telhados."
+    ],
+    [
+      "armaschrysalis",
+      "Arma · Bengala Borboleta",
+      "🦋 Armazena borboletas, esconde uma lâmina/estilete e transmite comandos telepáticos."
+    ],
+    [
+      "rankpoder",
+      "Medidor de Poder Miraculous",
+      "DYN_PCT_PODER"
+    ],
+    [
+      "chancesucesso",
+      "Chance de Sucesso no Plano",
+      "DYN_PCT_PLANO"
+    ],
+    [
+      "nivelakuma",
+      "Risco de Akumatização Hoje",
+      "DYN_PCT_AKUMA"
+    ],
+    [
+      "sorteioheroi",
+      "Sorteio · Herói de Paris",
+      "DYN_HEROI_RAND"
+    ],
+    [
+      "sorteiokwami2",
+      "Sorteio · Kwami Parceiro",
+      "DYN_KWAMI_RAND"
+    ],
+    [
+      "sorteiovilao",
+      "Sorteio · Vilão do Dia",
+      "DYN_VILAO_RAND"
+    ],
+    [
+      "sorteiofusao",
+      "Sorteio · Fusão Lendária",
+      "DYN_FUSAO_RAND"
+    ],
+    [
+      "sorteiorenling",
+      "Sorteio · Renling de Xangai",
+      "DYN_RENLING_RAND"
+    ],
+    [
+      "sorteiolocal",
+      "Sorteio · Local de Batalha",
+      "DYN_CENARIO_PARIS"
+    ],
+    [
+      "sorteioarma",
+      "Sorteio · Arma Mágica",
+      "DYN_ARMA_RAND"
+    ],
+    [
+      "duelopoder",
+      "Duelo de Poderes · Simulador",
+      "DYN_DUELO_PODER"
+    ],
+    [
+      "missaorapida",
+      "Missão Relâmpago em Paris",
+      "DYN_MISSAO_RAPIDA"
+    ],
+    [
+      "missaonoturna",
+      "Patrulha da Meia-Noite",
+      "DYN_MISSAO_NOITE"
+    ],
+    [
+      "missaoresgatev19",
+      "Operação de Resgate",
+      "DYN_MISSAO_RESGATE"
+    ],
+    [
+      "missaoinfiltracao",
+      "Missão de Infiltração",
+      "DYN_MISSAO_INFIL"
+    ],
+    [
+      "frasesass",
+      "Sabedoria do Sass",
+      "DYN_FRASE_SASS"
+    ],
+    [
+      "frasetikki",
+      "Conselho da Tikki",
+      "DYN_FRASE_TIKKI"
+    ],
+    [
+      "fraseplagg",
+      "Comentário do Plagg",
+      "DYN_FRASE_PLAGG"
+    ],
+    [
+      "frasenooroo",
+      "Sussurro do Nooroo",
+      "DYN_FRASE_NOOROO"
+    ],
+    [
+      "frasetrixx",
+      "Dica da Trixx",
+      "DYN_FRASE_TRIXX"
+    ],
+    [
+      "frasefluff",
+      "Previsão da Fluff",
+      "DYN_FRASE_FLUFF"
+    ],
+    [
+      "fraseroaar",
+      "Incentivo da Roaar",
+      "DYN_FRASE_ROAAR"
+    ],
+    [
+      "fraselongg",
+      "Lição do Longg",
+      "DYN_FRASE_LONGG"
+    ],
+    [
+      "frasewayzz",
+      "Proteção do Wayzz",
+      "DYN_FRASE_WAYZZ"
+    ],
+    [
+      "frasepollen",
+      "Elegância da Pollen",
+      "DYN_FRASE_POLLEN"
+    ],
+    [
+      "falaepica",
+      "Frase Épica para Plaquinha",
+      "DYN_FALA_EPICA"
+    ],
+    [
+      "falavilao",
+      "Fala de Vilão para Plaquinha",
+      "DYN_FALA_VILAO"
+    ],
+    [
+      "falacalma",
+      "Fala Calma (Estilo Luka)",
+      "DYN_FALA_LUKA"
+    ],
+    [
+      "falaconfiante",
+      "Fala Confiante de Herói",
+      "DYN_FALA_HEROI"
+    ],
+    [
+      "falamisteriosa",
+      "Fala Misteriosa",
+      "DYN_FALA_MIST"
+    ],
+    [
+      "pensamentorpg",
+      "Pensamento Interno · RPG",
+      "DYN_PENS_RPG"
+    ],
+    [
+      "acaoentrada",
+      "Ação de Entrada Triunfal",
+      "DYN_ACAO_ENT"
+    ],
+    [
+      "acaodefesa",
+      "Ação de Defesa Tática",
+      "DYN_ACAO_DEF"
+    ],
+    [
+      "acaoesquiva",
+      "Ação de Esquiva Ágil",
+      "DYN_ACAO_ESQ"
+    ],
+    [
+      "acaofuga",
+      "Ação de Fuga Estratégica",
+      "DYN_ACAO_FUGA"
+    ],
+    [
+      "acaocura",
+      "Ação de Apoio ao Aliado",
+      "DYN_ACAO_APOIO"
+    ],
+    [
+      "statusbatalha",
+      "Clima da Batalha Agora",
+      "DYN_CLIMA_BATALHA"
+    ],
+    [
+      "alertaakumayh",
+      "Sirene de Akuma · Yang House",
+      "DYN_SIRENE_AKUMA"
+    ],
+    [
+      "cartamisterio",
+      "Carta Misteriosa da House",
+      "DYN_CARTA_MIST"
+    ],
+    [
+      "reliquiaparis",
+      "Relíquia Perdida",
+      "DYN_RELIQUIA"
+    ],
+    [
+      "nomeakuma",
+      "Gerador · Nome de Akumatizado",
+      "DYN_NOME_AKUMA"
+    ],
+    [
+      "nomeheroi",
+      "Gerador · Nome de Herói",
+      "DYN_NOME_HEROI"
+    ],
+    [
+      "nomefusao",
+      "Gerador · Nome de Fusão",
+      "DYN_NOME_FUSAO"
+    ],
+    [
+      "nomemiraculous",
+      "Gerador · Miraculous OC",
+      "DYN_MIRA_OC"
+    ],
+    [
+      "nomekwami",
+      "Gerador · Kwami OC",
+      "DYN_KWAMI_OC"
+    ],
+    [
+      "comidakwami",
+      "Lanche Aleatório de Kwami",
+      "DYN_COMIDA_KWAMI"
+    ],
+    [
+      "humorhouse",
+      "Termômetro da Yang House",
+      "DYN_HUMOR_YH"
+    ],
+    [
+      "tagestilo",
+      "Tag Estética Pronta",
+      "DYN_TAG_ESTILO"
+    ],
+    [
+      "kaomojipack",
+      "Pack de Kaomojis Raros",
+      "DYN_KAOMOJI_RARO"
+    ],
+    [
+      "simbolopack",
+      "Pack de Símbolos Bonitos",
+      "DYN_SIMBOLO_RARO"
+    ],
+    [
+      "bioyang",
+      "Bio Pronta · Yang House",
+      "DYN_BIO_YH"
+    ],
+    [
+      "statustextoyh",
+      "Frase Pronta p/ Status",
+      "DYN_STATUS_TXT"
+    ],
+    [
+      "desafiorpg",
+      "Desafio de Cena RPG",
+      "DYN_DESAFIO_RPG"
+    ],
+    [
+      "premiocena",
+      "Selo de Destaque de Cena",
+      "DYN_SELO_CENA"
+    ],
+    [
+      "shipaleatorio",
+      "Ship Surpresa do Universo",
+      "DYN_SHIP_UNI"
+    ],
+    [
+      "compatibilidadekwami",
+      "Afinidade com seu Kwami",
+      "DYN_PCT_KWAMI"
+    ],
+    [
+      "nivelelegancia",
+      "Medidor de Elegância",
+      "DYN_PCT_ELEG"
+    ],
+    [
+      "nivelestrategia",
+      "Medidor de Estratégia",
+      "DYN_PCT_ESTRAT"
+    ],
+    [
+      "nivelsorte2v19",
+      "Sorte na Próxima Rolagem",
+      "DYN_PCT_SORTE2"
+    ],
+    [
+      "horoscopoparis",
+      "Previsão Mágica de Paris",
+      "DYN_HORO_PARIS"
+    ]
+  ],
+  "extras_v19": [
+    [
+      "highfive",
+      "Toca Aqui! ✋",
+      "✋ *${user}* mandou um toca aqui épico para *${alvo}*!"
+    ],
+    [
+      "piscar",
+      "Piscadinha 😉",
+      "😉 *${user}* deu uma piscadinha misteriosa para *${alvo}*!"
+    ],
+    [
+      "aplaudir",
+      "Aplausos de Pé 👏",
+      "👏 *${user}* aplaudiu *${alvo}* de pé — mandou muito bem!"
+    ],
+    [
+      "cutucarv19",
+      "Cutucada 👉",
+      "👉 *${user}* cutucou *${alvo}* só pra ver se tá acordado(a) no chat!"
+    ],
+    [
+      "cobrir",
+      "Cobertor Quentinho 🧣",
+      "🧣 *${user}* jogou um cobertor quentinho em *${alvo}* com chocolate quente!"
+    ],
+    [
+      "brindar",
+      "Brinde Especial 🥂",
+      "🥂 *${user}* levantou a taça num brinde especial com *${alvo}*!"
+    ],
+    [
+      "darflor",
+      "Flor Entregue 🌸",
+      "🌸 *${user}* entregou uma flor brilhante para *${alvo}*!"
+    ],
+    [
+      "darchocolate",
+      "Chocolate Quente ☕",
+      "☕ *${user}* preparou um chocolate quente com marshmallow para *${alvo}*!"
+    ],
+    [
+      "darmacao",
+      "Macaron Fresquinho 🍪",
+      "🍪 *${user}* deu um macaron da Padaria Dupain-Cheng para *${alvo}*!"
+    ],
+    [
+      "darqueijo",
+      "Camembert do Plagg 🧀",
+      "🧀 *${user}* ofereceu um queijo Camembert suspeito para *${alvo}*!"
+    ],
+    [
+      "protegerv19",
+      "Escudo Ativado 🛡️",
+      "🛡️ *${user}* ficou na frente protegendo *${alvo}* de qualquer perigo!"
+    ],
+    [
+      "desafiar",
+      "Desafio Lançado ⚔️",
+      "⚔️ *${user}* lançou um desafio oficial para *${alvo}* — vai encarar?"
+    ],
+    [
+      "dancar",
+      "Dança no Chat 💃",
+      "💃 *${user}* puxou *${alvo}* pra dançar no meio do grupo!"
+    ],
+    [
+      "cantarjuntov19",
+      "Dueto Musical 🎤",
+      "🎤 *${user}* e *${alvo}* começaram um dueto inesquecível!"
+    ],
+    [
+      "tocarviolao",
+      "Acústico no Barco 🎸",
+      "🎸 *${user}* tocou uma melodia calma de violão dedicada a *${alvo}*!"
+    ],
+    [
+      "fazerfesta",
+      "Festa Instantânea 🎉",
+      "🎉 *${user}* soltou confete e transformou o grupo numa festa com *${alvo}*!"
+    ],
+    [
+      "dormirjunto",
+      "Soneca Coletiva 💤",
+      "💤 *${user}* encostou no sofá e chamou *${alvo}* pra tirar um cochilo."
+    ],
+    [
+      "rirjunto",
+      "Crise de Riso 😂",
+      "😂 *${user}* e *${alvo}* não param de rir faz 5 minutos!"
+    ],
+    [
+      "olharserio",
+      "Olhar Desconfiado 👀",
+      "👀 *${user}* estreitou os olhos analisando cada movimento de *${alvo}*..."
+    ],
+    [
+      "mandarsinal",
+      "Sinal Secreto 📡",
+      "📡 *${user}* mandou um sinal codificado só para *${alvo}* entender!"
+    ],
+    [
+      "chamarprochat",
+      "Puxão pro Chat 📢",
+      "📢 *${user}* puxou *${alvo}* de volta pra conversa — sem sumir!"
+    ],
+    [
+      "coroar",
+      "Coroação VIP 👑",
+      "👑 *${user}* colocou a coroa oficial de destaque do dia em *${alvo}*!"
+    ],
+    [
+      "salvar",
+      "Resgate Heroico 🦸",
+      "🦸 *${user}* chegou no último segundo e resgatou *${alvo}*!"
+    ],
+    [
+      "torcer",
+      "Torcida Organizada 📣",
+      "📣 *${user}* levantou a placa torcendo com tudo por *${alvo}*!"
+    ],
+    [
+      "admirar",
+      "Admiração ✨",
+      "✨ *${user}* ficou impressionado(a) com o talento de *${alvo}*!"
+    ],
+    [
+      "suspirar",
+      "Suspiro Dramático 😮‍💨",
+      "😮‍💨 *${user}* deu aquele suspiro dramático olhando pro teto..."
+    ],
+    [
+      "surtar",
+      "Surto Coletivo ⚡",
+      "⚡ *${user}* entrou em modo surto criativo no chat!"
+    ],
+    [
+      "desaparecer",
+      "Modo Ninja 🥷",
+      "🥷 *${user}* jogou uma bomba de fumaça e sumiu nas sombras..."
+    ],
+    [
+      "voltar",
+      "Retorno Triunfal 🌟",
+      "🌟 *${user}* voltou pro grupo como se nunca tivesse saído!"
+    ],
+    [
+      "cafezinho",
+      "Pausa pro Café ☕",
+      "☕ *${user}* serviu café fresquinho pra acordar todo mundo no chat!"
+    ],
+    [
+      "pipocao",
+      "Hora da Fofoca 🍿",
+      "🍿 *${user}* pegou o balde de pipoca pra assistir o que vai acontecer agora!"
+    ],
+    [
+      "pipocayh",
+      "Pipoca no RPG 🍿",
+      "🍿 *${user}* puxou a cadeira pra acompanhar a cena de camarote!"
+    ],
+    [
+      "fogueira",
+      "Fogueira Noturna 🔥",
+      "🔥 *${user}* acendeu uma fogueira aconchegante pro pessoal contar histórias!"
+    ],
+    [
+      "guardachuvav19",
+      "Abrigo da Chuva ☂️",
+      "☂️ *${user}* dividiu o guarda-chuva com *${alvo}* debaixo da chuva!"
+    ],
+    [
+      "cartaamor",
+      "Carta Secreta 💌",
+      "💌 *${user}* deslizou uma carta anônima perfumada para *${alvo}*!"
+    ],
+    [
+      "batalhaolhar",
+      "Duelo de Olhar 👁️",
+      "👁️ *${user}* e *${alvo}* travaram um duelo silencioso — quem piscar perde!"
+    ],
+    [
+      "jokenporapido",
+      "Jokenpô Relâmpago ✊",
+      "DYN_JOKENPO"
+    ],
+    [
+      "moedadasorte",
+      "Moeda do Destino 🪙",
+      "DYN_MOEDA"
+    ],
+    [
+      "dadoepico",
+      "Dado Épico (1-100) 🎲",
+      "DYN_DADO100"
+    ],
+    [
+      "roletadesafio",
+      "Roleta de Desafios 🎡",
+      "DYN_ROLETA_DES"
+    ],
+    [
+      "animehoje",
+      "Anime Recomendado 📺",
+      "DYN_ANIME"
+    ],
+    [
+      "mangahoje",
+      "Mangá Recomendado 📖",
+      "DYN_MANGA"
+    ],
+    [
+      "filmehoje",
+      "Filme para Assistir 🎬",
+      "DYN_FILME"
+    ],
+    [
+      "seriehoje",
+      "Série para Maratonar 🍿",
+      "DYN_SERIE"
+    ],
+    [
+      "musicahoje",
+      "Vibe Musical de Hoje 🎵",
+      "DYN_MUSICA_VIBE"
+    ],
+    [
+      "acordedia",
+      "Acorde de Violão do Dia 🎸",
+      "DYN_ACORDE"
+    ],
+    [
+      "progressaodia",
+      "Progressão de Acordes 🎶",
+      "DYN_PROG"
+    ],
+    [
+      "jogohoje",
+      "Game Recomendado 🎮",
+      "DYN_GAME"
+    ],
+    [
+      "buildmine",
+      "Ideia de Build Minecraft ⛏️",
+      "DYN_MINE_BUILD"
+    ],
+    [
+      "seedmine",
+      "Desafio de Mundo Minecraft 🌍",
+      "DYN_MINE_SEED"
+    ],
+    [
+      "jogoroblox",
+      "Modo Roblox para Jogar 🧱",
+      "DYN_ROBLOX"
+    ],
+    [
+      "pokemonhoje",
+      "Pokémon Companheiro ⚡",
+      "DYN_POKEMON"
+    ],
+    [
+      "heroimarvel",
+      "Herói Marvel do Dia 🕷️",
+      "DYN_MARVEL"
+    ],
+    [
+      "personagemanime",
+      "Personagem Anime Sorteado ⚔️",
+      "DYN_CHAR_ANIME"
+    ],
+    [
+      "vilaoanime",
+      "Vilão Anime Sorteado 😈",
+      "DYN_VILAO_ANIME"
+    ],
+    [
+      "poderanime",
+      "Poder de Anime Despertado 🔥",
+      "DYN_PODER_ANIME"
+    ],
+    [
+      "trilhasonora",
+      "Trilha para Cena 🎧",
+      "DYN_TRILHA"
+    ],
+    [
+      "generomusicalv19",
+      "Gênero Musical Aleatório 🎼",
+      "DYN_GEN_MUS"
+    ],
+    [
+      "instrumentodia",
+      "Instrumento da Sorte 🎻",
+      "DYN_INSTR"
+    ],
+    [
+      "fraseanime",
+      "Frase Marcante de Anime 💬",
+      "DYN_FRASE_ANIME"
+    ],
+    [
+      "frasefilme",
+      "Frase Icônica de Cinema 🎥",
+      "DYN_FRASE_FILME"
+    ],
+    [
+      "frasemusica",
+      "Trecho Poético Musical 🎵",
+      "DYN_FRASE_MUS"
+    ],
+    [
+      "curioanime",
+      "Curiosidade Otaku 🎌",
+      "DYN_CURIO_ANIME"
+    ],
+    [
+      "curiogame",
+      "Curiosidade Gamer 🕹️",
+      "DYN_CURIO_GAME"
+    ],
+    [
+      "curiomusica",
+      "Curiosidade Musical 🎹",
+      "DYN_CURIO_MUS"
+    ],
+    [
+      "curiocine",
+      "Curiosidade de Cinema 🎞️",
+      "DYN_CURIO_CINE"
+    ],
+    [
+      "quizrelampago",
+      "Pergunta Relâmpago ⚡",
+      "DYN_QUIZ_MINI"
+    ],
+    [
+      "charadarapida",
+      "Charada Relâmpago 🧩",
+      "DYN_CHARADA_MINI"
+    ],
+    [
+      "fatoespaco",
+      "Fato do Universo 🪐",
+      "DYN_FATO_ESPACO"
+    ],
+    [
+      "fatociencia",
+      "Fato de Ciência 🔬",
+      "DYN_FATO_CIENCIA"
+    ],
+    [
+      "fatohistoria",
+      "Fato Histórico 🏛️",
+      "DYN_FATO_HIST"
+    ],
+    [
+      "fatoanimal",
+      "Fato do Reino Animal 🦊",
+      "DYN_FATO_ANIMAL"
+    ],
+    [
+      "fatomar",
+      "Fato dos Oceanos 🌊",
+      "DYN_FATO_MAR"
+    ],
+    [
+      "fatomente",
+      "Fato de Psicologia 🧠",
+      "DYN_FATO_MENTE"
+    ],
+    [
+      "fatotech",
+      "Fato de Tecnologia 💻",
+      "DYN_FATO_TECH"
+    ],
+    [
+      "fatobrasil",
+      "Curiosidade do Brasil 🇧🇷",
+      "DYN_FATO_BR"
+    ],
+    [
+      "fatofranca",
+      "Curiosidade de Paris/França 🗼",
+      "DYN_FATO_FR"
+    ],
+    [
+      "fatojapao",
+      "Curiosidade do Japão ⛩️",
+      "DYN_FATO_JP"
+    ],
+    [
+      "palavradodia",
+      "Palavra Rara do Dia 📚",
+      "DYN_PALAVRA_RARA"
+    ],
+    [
+      "idiomadia",
+      "Expressão em Outro Idioma 🌐",
+      "DYN_IDIOMA"
+    ],
+    [
+      "medidorcaos",
+      "Medidor de Caos 🌪️",
+      "DYN_PCT_CAOS2"
+    ],
+    [
+      "medidorfofura",
+      "Medidor de Fofura 🌸",
+      "DYN_PCT_FOFURA"
+    ],
+    [
+      "medidorcarisma",
+      "Medidor de Carisma ✨",
+      "DYN_PCT_CARISMA2"
+    ],
+    [
+      "medidorprotagonista",
+      "Energia de Protagonista 🌟",
+      "DYN_PCT_PROTAG"
+    ],
+    [
+      "medidorvilao",
+      "Potencial de Vilão 🦋",
+      "DYN_PCT_VILAO2"
+    ],
+    [
+      "medidorgenio",
+      "Nível de Gênio 🧠",
+      "DYN_PCT_GENIO"
+    ],
+    [
+      "medidorpreguica",
+      "Medidor de Preguiça 😴",
+      "DYN_PCT_PREGUICA"
+    ],
+    [
+      "medidorcriatividade",
+      "Medidor de Criatividade 🎨",
+      "DYN_PCT_CRIAT2"
+    ],
+    [
+      "medidorlealdade",
+      "Medidor de Lealdade 🐶",
+      "DYN_PCT_LEAL"
+    ],
+    [
+      "medidorcoragem",
+      "Medidor de Coragem 🐯",
+      "DYN_PCT_CORAGEM2"
+    ],
+    [
+      "medidormisterio",
+      "Aura Misteriosa 🌙",
+      "DYN_PCT_MIST2"
+    ],
+    [
+      "medidorhumor",
+      "Nível de Bom Humor 😂",
+      "DYN_PCT_HUMOR2"
+    ],
+    [
+      "medidorfoco",
+      "Nível de Foco Hoje 🎯",
+      "DYN_PCT_FOCO"
+    ],
+    [
+      "medidorpaciencia",
+      "Nível de Paciência ⏳",
+      "DYN_PCT_PACIENCIA"
+    ],
+    [
+      "medidormusical",
+      "Sensibilidade Musical 🎸",
+      "DYN_PCT_MUSICAL"
+    ],
+    [
+      "medidordrama",
+      "Nível de Drama no RPG 🎭",
+      "DYN_PCT_DRAMA"
+    ],
+    [
+      "medidorestilo",
+      "Nível de Estilo 👗",
+      "DYN_PCT_ESTILO2"
+    ],
+    [
+      "medidorazar",
+      "Detector de Azar 🍀",
+      "DYN_PCT_AZAR"
+    ],
+    [
+      "medidorfome",
+      "Detector de Fome 🍕",
+      "DYN_PCT_FOME"
+    ],
+    [
+      "medidorsono",
+      "Detector de Sono 🌙",
+      "DYN_PCT_SONO"
+    ],
+    [
+      "oraculotempo",
+      "Oráculo do Tempo ⏳",
+      "DYN_ORACULO_TEMPO"
+    ],
+    [
+      "oraculoamor",
+      "Oráculo do Coração 💖",
+      "DYN_ORACULO_AMOR"
+    ],
+    [
+      "oraculosorte",
+      "Oráculo da Sorte 🍀",
+      "DYN_ORACULO_SORTE"
+    ],
+    [
+      "oraculoamigo",
+      "Oráculo da Amizade 🤝",
+      "DYN_ORACULO_AMIGO"
+    ],
+    [
+      "oraculomissao",
+      "Oráculo da Missão 🗺️",
+      "DYN_ORACULO_MISSAO"
+    ],
+    [
+      "pedradodia",
+      "Cristal / Pedra do Dia 💎",
+      "DYN_CRISTAL"
+    ],
+    [
+      "cordodia",
+      "Cor da Aura Hoje 🎨",
+      "DYN_COR_AURA"
+    ],
+    [
+      "numerodia",
+      "Número da Sorte 🔢",
+      "DYN_NUM_SORTE"
+    ],
+    [
+      "lanchedia",
+      "Lanche Perfeito Agora 🍔",
+      "DYN_LANCHE"
+    ],
+    [
+      "bebidadia",
+      "Bebida Perfeita Agora 🧋",
+      "DYN_BEBIDA"
+    ],
+    [
+      "sobremesadia",
+      "Sobremesa do Dia 🍰",
+      "DYN_SOBREMESA"
+    ],
+    [
+      "esteticadia",
+      "Estética do Dia ✨",
+      "DYN_ESTETICA"
+    ],
+    [
+      "superpoderdia",
+      "Superpoder por 24h ⚡",
+      "DYN_SUPERPODER"
+    ],
+    [
+      "elementoalma",
+      "Elemento da Sua Alma 🌊",
+      "DYN_ELEMENTO"
+    ],
+    [
+      "animalinterior",
+      "Animal Espiritual 🐺",
+      "DYN_ANIMAL_ESP"
+    ],
+    [
+      "florinterior",
+      "Flor que te Representa 🌺",
+      "DYN_FLOR"
+    ],
+    [
+      "planetaalma",
+      "Astro Regente Hoje 🪐",
+      "DYN_PLANETA2"
+    ],
+    [
+      "estacaocoracao",
+      "Estação do Seu Humor ❄️",
+      "DYN_ESTACAO2"
+    ],
+    [
+      "profissaofuturo",
+      "Profissão Secreta 💼",
+      "DYN_PROFISSAO"
+    ],
+    [
+      "destinoviagem",
+      "Próxima Viagem dos Sonhos ✈️",
+      "DYN_VIAGEM"
+    ],
+    [
+      "ideiadesenho2",
+      "Prompt de Desenho 🎨",
+      "DYN_PROMPT_DESENHO"
+    ],
+    [
+      "ideiahistoria",
+      "Sinopse Instantânea 📝",
+      "DYN_SINOPSE"
+    ],
+    [
+      "ideiapost",
+      "Ideia de Post / Edit 📱",
+      "DYN_IDEIA_POST"
+    ],
+    [
+      "ideiabanner",
+      "Tema para Banner 🖼️",
+      "DYN_IDEIA_BANNER"
+    ],
+    [
+      "ideiaevento",
+      "Ideia de Evento pro Grupo 🎉",
+      "DYN_IDEIA_EVENTO"
+    ],
+    [
+      "ideiadinam",
+      "Dinâmica para Movimentar Chat 💬",
+      "DYN_DINAMICA"
+    ],
+    [
+      "motivacao2",
+      "Impulso do Dia 🌟",
+      "DYN_MOTIVACAO"
+    ],
+    [
+      "dicaestudo",
+      "Dica de Estudo Rápida 📚",
+      "DYN_DICA_ESTUDO"
+    ],
+    [
+      "dicafoco",
+      "Técnica Anti-Procrastinação ⏱️",
+      "DYN_DICA_FOCO"
+    ],
+    [
+      "dicaescrita",
+      "Dica para Escrever Melhor ✒️",
+      "DYN_DICA_ESCRITA"
+    ],
+    [
+      "dicadesign",
+      "Dica de Design / Canva 🎨",
+      "DYN_DICA_DESIGN"
+    ],
+    [
+      "dicabot",
+      "Dica Secreta do ViperBot 🐍",
+      "DYN_DICA_BOT"
+    ],
+    [
+      "elogiorapido",
+      "Elogio Sincero 💖",
+      "DYN_ELOGIO"
+    ],
+    [
+      "bomdiafofo",
+      "Mensagem de Bom Dia ☀️",
+      "DYN_BOM_DIA"
+    ],
+    [
+      "boatardefofo",
+      "Mensagem de Boa Tarde 🌤️",
+      "DYN_BOA_TARDE"
+    ],
+    [
+      "boanoitefofo",
+      "Mensagem de Boa Noite 🌙",
+      "DYN_BOA_NOITE"
+    ],
+    [
+      "cantadaboa",
+      "Cantada Criativa 💘",
+      "DYN_CANTADA2"
+    ],
+    [
+      "piadacurta",
+      "Piada Rápida 😂",
+      "DYN_PIADA2"
+    ],
+    [
+      "trocadilho",
+      "Trocadilho Infame 🤡",
+      "DYN_TROCADILHO"
+    ],
+    [
+      "eununca2",
+      "Eu Nunca · Edição Nova 🙈",
+      "DYN_EUNUNCA2"
+    ],
+    [
+      "quemegrupo",
+      "Quem do Grupo Mais...? 👉",
+      "DYN_QUEM_GRUPO"
+    ],
+    [
+      "perguntachat",
+      "Pergunta Quebra-Gelo 🧊",
+      "DYN_QUEBRA_GELO"
+    ],
+    [
+      "debatechat",
+      "Debate Polêmico Leve 🔥",
+      "DYN_DEBATE"
+    ],
+    [
+      "votoexpress",
+      "Enquete Relâmpago 📊",
+      "DYN_VOTO_EXP"
+    ],
+    [
+      "top3tema",
+      "Desafio: Seu Top 3 🏆",
+      "DYN_TOP3"
+    ],
+    [
+      "palavraproibidav19",
+      "Palavra Proibida da Rodada 🚫",
+      "DYN_PALAVRA_PROIB"
+    ],
+    [
+      "desafiotempov19",
+      "Desafio dos 30 Segundos ⏱️",
+      "DYN_DESAFIO_30S"
+    ],
+    [
+      "mimicachat",
+      "Desafio de Emojis 🎭",
+      "DYN_MIMICA"
+    ],
+    [
+      "completesentenca",
+      "Complete a Frase ✍️",
+      "DYN_COMPLETE"
+    ],
+    [
+      "continuahistoria",
+      "Início de História Coletiva 📖",
+      "DYN_HIST_COL"
+    ],
+    [
+      "sorteiotime2",
+      "Formação de Dupla Rápida 👥",
+      "DYN_DUPLA_RAP"
+    ],
+    [
+      "sorteioordem2",
+      "Ordem de Turnos RPG 🔄",
+      "DYN_ORDEM_TURNO"
+    ],
+    [
+      "dado2d6",
+      "Rolar 2d6 🎲",
+      "DYN_2D6"
+    ],
+    [
+      "dado3d6",
+      "Rolar 3d6 🎲",
+      "DYN_3D6"
+    ],
+    [
+      "dadocritico",
+      "Teste Crítico (1-20) ⚡",
+      "DYN_CRITICO"
+    ],
+    [
+      "moedadupla",
+      "Jogar 2 Moedas 🪙",
+      "DYN_2MOEDAS"
+    ],
+    [
+      "cartabaralho",
+      "Carta de Baralho 🃏",
+      "DYN_BARALHO"
+    ],
+    [
+      "significadoemoji",
+      "Combinação de Emojis ✨",
+      "DYN_COMBO_EMOJI"
+    ],
+    [
+      "statusv19",
+      "Novidades do ViperBot v19 🐍",
+      "✦ *ViperBot v19 · Mega Atualização:*\n• 37 Categorias e +3.800 Comandos!\n• Perfil Personalizado (*!menuperfil*)\n• Akinator, Jogo da Vida e O Que Você Prefere (*!menujogospro*)\n• Resumir RPG (só plaquinhas), Disfarce, Prodígio, Chrysmion & Eventos On (*!menumirav19*)\n• Downloads, Wallpapers, Quiz tolerante, Inativos e Kwamis 100% corrigidos!"
+    ],
+    [
+      "creditosv19",
+      "Créditos · ViperBot v19 🎸",
+      "🐍🎸 *ViperBot v19 · Tempo Ressonado*\n✦ Atualizado para Termux & Nuvem 24h com carinho para a Yang House!"
+    ]
+  ]
+}

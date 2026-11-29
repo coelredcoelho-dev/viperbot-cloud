@@ -27,7 +27,7 @@ const DOWNLOAD_COMMANDS = [
   'gif', 'gifnatal', 'gifmiraculous', 'gifluka', 'gifladybug', 'gifcatnoir', 'gifpet', 'giffutebol',
   'gifanime', 'gifdanca', 'gifneve', 'gifgato', 'gifcachorro', 'gifrock', 'gifabraco', 'gifrindo',
   'gifchocado', 'gifaplauso', 'giftriste', 'giffofo',
-  'wallpapernatal', 'wallpapermiraculous', 'wallpaperluka', 'wallpaperparis', 'wallpaperanime',
+  'wallpaper', 'wallpapernatal', 'wallpapermiraculous', 'wallpaperluka', 'wallpaperparis', 'wallpaperanime',
   'wallpaperneve', 'wallpapergamer', 'wallpaperespaco', 'wallpaperdark', 'wallpaperpastel',
   'letramusica', 'cifra', 'mediafire', 'gdrive', 'apkdl',
   'ytinfo', 'capamusica', 'baixarimagem', 'extratorlink', 'audionota', 'videocurto'
@@ -58,6 +58,7 @@ const GIF_TERMOS = {
 };
 
 const WALLPAPER_TERMOS = {
+  wallpaper: 'aesthetic night sky stars',
   wallpapernatal: 'christmas snow night lights', wallpapermiraculous: 'Ladybug',
   wallpaperluka: 'Luka Couffaine', wallpaperparis: 'Eiffel Tower Paris night',
   wallpaperanime: 'night sky stars aurora', wallpaperneve: 'winter snow forest',
@@ -263,8 +264,11 @@ async function handleDownloads(cmd, ctx) {
     try {
       const { buffer } = await apiGetBuffer('/api/wallpaper', { q: termo }, 18000);
       await sock.sendMessage(from, { image: buffer, caption: decorarNatal(`Wallpaper · ${termo}`, '✦ Alta resolução pronta!') }, { quoted: msg });
-    } catch (err) {
-      await sock.sendMessage(from, { text: decorarNatal('Wallpaper', `✕ ${err.message}`) }, { quoted: msg });
+    } catch {
+      const { gerarWallpaperFallback } = require('../utils/graphics');
+      const fb = gerarWallpaperFallback(termo);
+      if (fb) await sock.sendMessage(from, { image: fb, caption: decorarNatal(`Wallpaper · ${termo}`, '✦ Wallpaper HD gerado!') }, { quoted: msg });
+      else await sock.sendMessage(from, { text: decorarNatal('Wallpaper', '✕ Não foi possível carregar o wallpaper agora.') }, { quoted: msg });
     }
     return true;
   }

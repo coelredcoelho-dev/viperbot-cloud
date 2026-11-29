@@ -36,7 +36,7 @@ async function buscarMidiaKwami(kwamiId) {
 
   const arquivos = fs.readdirSync(KWAMIS_DIR).filter(fn => {
     const low = fn.toLowerCase();
-    return (low.startsWith(`${id}_`) || low.startsWith(`${id}.`)) && /\.(mp4|gif|jpg|jpeg|png)$/i.test(low);
+    return (low.startsWith(`${id}_`) || low.startsWith(`${id}.`)) && /\.(mp4|gif|jpg|jpeg|png|webp)$/i.test(low);
   });
   if (!arquivos.length) return null;
 
@@ -50,15 +50,7 @@ async function buscarMidiaKwami(kwamiId) {
     if (!cur || rank > cur.rank) porBase.set(base, { base, full, ext, rank });
   }
 
-  let candidatos = [...porBase.values()];
-  const numerados = candidatos.filter(c => c.base.includes('_'));
-  const animados = candidatos.filter(c => c.rank >= 2);
-  if (numerados.length >= 2) {
-    candidatos = numerados;
-  } else if (animados.length >= 1 && candidatos.every(c => c.base === id)) {
-    candidatos = animados;
-  }
-
+  const candidatos = [...porBase.values()];
   const ultimo = ultimoUsadoKwami.get(id);
   const filtrados = candidatos.length > 1 ? candidatos.filter(c => c.base !== ultimo) : candidatos;
   const escolhido = filtrados[Math.floor(Math.random() * filtrados.length)];
@@ -82,11 +74,11 @@ async function enviarComMidiaKwami(sock, from, msg, kwamiId, caption, fallbackCa
       caption
     }, { quoted: msg });
   }
-  if (fallbackCardBuffer) {
-    return sock.sendMessage(from, { image: fallbackCardBuffer, caption }, { quoted: msg });
-  }
   if (midia?.tipo === 'image') {
     return sock.sendMessage(from, { image: fs.readFileSync(midia.path), caption }, { quoted: msg });
+  }
+  if (fallbackCardBuffer) {
+    return sock.sendMessage(from, { image: fallbackCardBuffer, caption }, { quoted: msg });
   }
   return sock.sendMessage(from, { text: caption }, { quoted: msg });
 }

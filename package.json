@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "18.0.0",
-  "description": "ViperBot v18.0 Cloud 24h - Memória Permanente no Supabase, Painel Web de Pareamento, Render/Docker Gratis sem Cartao, 32 Categorias e +3.400 Comandos",
+  "version": "19.0.0",
+  "description": "ViperBot v19.0 Mega Atualizacao - 37 Categorias, +3.800 Comandos, Perfil VIP, Akinator, Jogo da Vida, Resumo RPG, Disfarce, Prodigio, Chrysmion & Termux/Cloud 24h",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

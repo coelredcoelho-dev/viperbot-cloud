@@ -675,6 +675,120 @@
       "nome": "Ice Noir",
       "combo": "Poção de Gelo (Cat Noir)",
       "desc": "Cat Noir deslizando sobre o gelo com lâminas mágicas nas botas!"
+    },
+    {
+      "cmd": "chrysmion",
+      "nome": "Chrysmion (Borboleta + Macaco)",
+      "combo": "Nooroo (Borboleta) + Xuppu (Macaco)",
+      "desc": "Fusão sombria e estratégica de Cerise Bianca: une a criação de Ultrakumas e disfarces espelhados com o Alvoroço do Macaco, bagunçando os poderes dos heróis de Paris."
+    },
+    {
+      "cmd": "bugnoire",
+      "nome": "Bug Noire",
+      "combo": "Tikki (Joaninha) + Plagg (Gato Negro)",
+      "desc": "Unificação suprema da Criação e Destruição usada por Marinette no confronto final contra Monarch, unindo Talismã e Cataclismo."
+    },
+    {
+      "cmd": "ladyfly",
+      "nome": "Ladyfly",
+      "combo": "Tikki (Joaninha) + Nooroo (Borboleta)",
+      "desc": "Fusão luminosa que une a Criação à Transmissão para conceder poderes heroicos a aliados em momentos críticos."
+    },
+    {
+      "cmd": "multibug",
+      "nome": "Multibug",
+      "combo": "Mullo (Rato) + Tikki (Joaninha)",
+      "desc": "Permite criar dezenas de mini-Ladybugs estratégicas ao mesmo tempo para executar planos complexos."
+    },
+    {
+      "cmd": "multifox",
+      "nome": "Multifox",
+      "combo": "Mullo (Rato) + Trixx (Raposa)",
+      "desc": "Combina multiplicação com Miragem, preenchendo o campo inteiro com clones reais e ilusórios impossíveis de distinguir."
+    },
+    {
+      "cmd": "multicat",
+      "nome": "Multicat",
+      "combo": "Mullo (Rato) + Plagg (Gato Negro)",
+      "desc": "Mini-heróis ultravelozes capazes de aplicar ataques precisos de Destruição em pontos estratégicos."
+    },
+    {
+      "cmd": "rabbitnoir",
+      "nome": "Rabbit Noir",
+      "combo": "Plagg (Gato Negro) + Fluff (Coelho)",
+      "desc": "Une a Destruição com a Toca Temporal, permitindo neutralizar ameaças atravessando portais no tempo."
+    },
+    {
+      "cmd": "ladybunnix",
+      "nome": "Ladybunnix",
+      "combo": "Tikki (Joaninha) + Fluff (Coelho)",
+      "desc": "Fusão da Criação com o Tempo, gerando Talismãs pensados para múltiplas linhas temporais."
+    },
+    {
+      "cmd": "viperbug",
+      "nome": "Viperbug",
+      "combo": "Tikki (Joaninha) + Sass (Cobra)",
+      "desc": "A combinação tática definitiva: Talismã + Segunda Chance garantem precisão absoluta em qualquer plano."
+    },
+    {
+      "cmd": "viperfox",
+      "nome": "Viperfox",
+      "combo": "Sass (Cobra) + Trixx (Raposa)",
+      "desc": "Combina Tempo Ressonado e Delírio/Miragem para reescrever ilusões até o adversário cair sem saída."
+    },
+    {
+      "cmd": "snakedragon",
+      "nome": "Snake Dragon (Viperyuko)",
+      "combo": "Sass (Cobra) + Longg (Dragão)",
+      "desc": "Domina os elementos da tempestade com a calma temporal da Serpente, corrigindo cada ataque em segundos."
+    },
+    {
+      "cmd": "ryukobug",
+      "nome": "Ryukobug",
+      "combo": "Longg (Dragão) + Tikki (Joaninha)",
+      "desc": "Une a disciplina elemental do Dragão à criatividade da Joaninha em combates de alta velocidade."
+    },
+    {
+      "cmd": "foxbug",
+      "nome": "Foxbug (Ladyfox)",
+      "combo": "Tikki (Joaninha) + Trixx (Raposa)",
+      "desc": "Usa Miragens estratégicas para esconder o verdadeiro uso do Talismã diante de vilões atentos."
+    },
+    {
+      "cmd": "carabug",
+      "nome": "Carabug",
+      "combo": "Tikki (Joaninha) + Wayzz (Tartaruga)",
+      "desc": "Escudo indestrutível aliado à Criação — defesa absoluta para resgates difíceis."
+    },
+    {
+      "cmd": "vesperbug",
+      "nome": "Vesperbug",
+      "combo": "Tikki (Joaninha) + Pollen (Abelha)",
+      "desc": "Elegância, agilidade e Ferroada paralisante coordenadas com precisão cirúrgica."
+    },
+    {
+      "cmd": "tigresadragao",
+      "nome": "Tigresa Dragão",
+      "combo": "Roarr (Tigre) + Longg (Dragão)",
+      "desc": "Explosão de Colisão amplificada por raios e redemoinhos — força devastadora em área."
+    },
+    {
+      "cmd": "chrysalisnoir",
+      "nome": "Chrysalis Noir",
+      "combo": "Nooroo (Borboleta) + Plagg (Gato Negro)",
+      "desc": "Fusão sombria que combina Ultrakumas com o poder destrutivo do Cataclismo."
+    },
+    {
+      "cmd": "shadowbug",
+      "nome": "Shadowbug",
+      "combo": "Nooroo (Borboleta) + Duusu (Pavão) + Tikki",
+      "desc": "Fusão tripla rara capaz de criar sentimonstros, akumas e objetos místicos ao mesmo tempo."
+    },
+    {
+      "cmd": "pegacorn",
+      "nome": "Pegabunny",
+      "combo": "Kaalki (Cavalo) + Fluff (Coelho)",
+      "desc": "Domínio total do espaço e do tempo — teletransporte instantâneo para qualquer lugar e qualquer época."
     }
   ],
   "shipps": [

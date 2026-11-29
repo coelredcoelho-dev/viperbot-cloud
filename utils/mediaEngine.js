@@ -457,6 +457,41 @@ async function baixarTikTokRapido(url, tipo = 'mp4') {
   };
 }
 
+async function baixarAudioFallbackOnline(videoId, meta = {}) {
+  const instancias = [
+    'https://api.piped.private.coffee',
+    'https://pipedapi.kavin.rocks',
+    'https://pipedapi.adminforge.de'
+  ];
+  for (const inst of instancias) {
+    try {
+      const { data } = await axios.get(`${inst}/streams/${encodeURIComponent(videoId)}`, { timeout: 9000 });
+      const streams = (data?.audioStreams || []).filter(s => s.url);
+      if (!streams.length) continue;
+      streams.sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+      const melhor = streams.find(s => /m4a|mp4|mpeg/i.test(s.mimeType || '')) || streams[0];
+      const r = await axios.get(melhor.url, { responseType: 'arraybuffer', timeout: 25000 });
+      let buf = Buffer.from(r.data);
+      let mime = /mpeg/i.test(melhor.mimeType || '') ? 'audio/mpeg' : 'audio/mp4';
+      if (comandoExiste('ffmpeg') && !/mpeg/i.test(melhor.mimeType || '')) {
+        try {
+          buf = await converterMidiaRapido(buf, 'tomp3', 'm4a');
+          mime = 'audio/mpeg';
+        } catch {}
+      }
+      return {
+        buffer: buf,
+        mimetype: mime,
+        titulo: data.title || meta.titulo || 'Música',
+        autor: data.uploader || meta.autor || 'YouTube',
+        duracao: meta.duracao || '',
+        url: `https://www.youtube.com/watch?v=${videoId}`
+      };
+    } catch {}
+  }
+  return null;
+}
+
 async function baixarMidiaRapido(alvo, tipo = 'mp4') {
   const query = String(alvo || '').trim();
   if (!query) throw new Error('Informe um link ou nome da música/vídeo.');
@@ -466,19 +501,21 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
   }
 
   let urlAlvo = query;
-  let meta = { titulo: query, autor: '', duracao: '', thumbnail: '' };
+  let meta = { id: '', titulo: query, autor: '', duracao: '', thumbnail: '' };
+  const ehLink = /^https?:\/\//i.test(query);
 
-  if (!/^https?:\/\//i.test(query)) {
+  if (!ehLink) {
     const achados = await buscarYouTubeRapido(query, 1);
-    if (!achados.length) throw new Error(`Nenhum vídeo encontrado para "${query}".`);
-    urlAlvo = achados[0].url;
-    meta = achados[0];
+    if (achados.length) {
+      urlAlvo = achados[0].url;
+      meta = achados[0];
+    }
+  } else {
+    const idMatch = query.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    if (idMatch) meta.id = idMatch[1];
   }
 
-  if (!comandoExiste('yt-dlp')) {
-    throw new Error('yt-dlp não instalado! No Termux rode: pip install -U yt-dlp');
-  }
-
+  const temYtDlp = comandoExiste('yt-dlp');
   const stamp = `dl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
   const outTemplate = path.join(TEMP_DIR, `${stamp}.%(ext)s`);
 
@@ -491,45 +528,58 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
     '--retries', '2'
   ];
 
-  const tentativas = tipo === 'mp3'
-    ? [
-        ['-f', 'ba[ext=m4a]/ba/b', '-o', outTemplate, urlAlvo],
-        ['-x', '--audio-format', 'mp3', '-o', outTemplate, urlAlvo],
-        ['-o', outTemplate, urlAlvo]
-      ]
-    : [
-        ['-f', 'b[ext=mp4][height<=720]/b[ext=mp4]/bv*[ext=mp4][height<=720]+ba[ext=m4a]/b', '--merge-output-format', 'mp4', '-o', outTemplate, urlAlvo],
-        ['-f', 'bv*[height<=480]+ba/b', '--merge-output-format', 'mp4', '-o', outTemplate, urlAlvo],
-        ['--merge-output-format', 'mp4', '-o', outTemplate, urlAlvo]
-      ];
-
   let ultimoErro = null;
   let finalPath = null;
 
-  for (const extraArgs of tentativas) {
-    for (const f of fs.readdirSync(TEMP_DIR)) {
-      if (f.startsWith(stamp)) limparArquivo(path.join(TEMP_DIR, f));
-    }
-    try {
-      await rodarBinarioSeguro('yt-dlp', [...baseFlags, ...extraArgs], 55000);
-      const encontrados = fs.readdirSync(TEMP_DIR).filter(f => f.startsWith(stamp) && !f.endsWith('.part'));
-      if (encontrados.length) {
-        finalPath = path.join(TEMP_DIR, encontrados[0]);
-        break;
+  if (temYtDlp) {
+    const alvoBuscaYt = ehLink ? urlAlvo : (meta.id ? urlAlvo : `ytsearch1:${query}`);
+    const tentativas = tipo === 'mp3'
+      ? [
+          ['--extractor-args', 'youtube:player_client=android,ios,web', '-f', 'bestaudio[ext=m4a]/bestaudio/best', '-x', '--audio-format', 'mp3', '--audio-quality', '128K', '-o', outTemplate, alvoBuscaYt],
+          ['--extractor-args', 'youtube:player_client=tv_embedded,mweb', '-f', 'bestaudio/best', '-o', outTemplate, alvoBuscaYt],
+          ['-f', 'ba[ext=m4a]/ba/b', '-o', outTemplate, alvoBuscaYt],
+          ...(!ehLink ? [['-f', 'bestaudio/best', '-x', '--audio-format', 'mp3', '-o', outTemplate, `scsearch1:${query}`]] : [])
+        ]
+      : [
+          ['--extractor-args', 'youtube:player_client=android,ios,web', '-f', 'b[ext=mp4][height<=720]/bv*[ext=mp4][height<=720]+ba[ext=m4a]/b', '--merge-output-format', 'mp4', '-o', outTemplate, alvoBuscaYt],
+          ['--extractor-args', 'youtube:player_client=tv_embedded,mweb', '-f', 'bv*[height<=480]+ba/b', '--merge-output-format', 'mp4', '-o', outTemplate, alvoBuscaYt],
+          ['--merge-output-format', 'mp4', '-o', outTemplate, alvoBuscaYt]
+        ];
+
+    for (const extraArgs of tentativas) {
+      for (const f of fs.readdirSync(TEMP_DIR)) {
+        if (f.startsWith(stamp)) limparArquivo(path.join(TEMP_DIR, f));
       }
-    } catch (e) {
-      ultimoErro = e;
+      try {
+        await rodarBinarioSeguro('yt-dlp', [...baseFlags, ...extraArgs], 60000);
+        const encontrados = fs.readdirSync(TEMP_DIR).filter(f => f.startsWith(stamp) && !f.endsWith('.part') && !f.endsWith('.ytdl'));
+        if (encontrados.length) {
+          finalPath = path.join(TEMP_DIR, encontrados[0]);
+          break;
+        }
+      } catch (e) {
+        ultimoErro = e;
+      }
     }
   }
 
+  if ((!finalPath || !fs.existsSync(finalPath)) && tipo === 'mp3' && meta.id) {
+    const fb = await baixarAudioFallbackOnline(meta.id, meta);
+    if (fb) return fb;
+  }
+
   if (!finalPath || !fs.existsSync(finalPath)) {
-    throw new Error(ultimoErro?.message || 'Não foi possível baixar esta mídia. Atualize com: pip install -U yt-dlp');
+    throw new Error(
+      !temYtDlp
+        ? 'yt-dlp não instalado! No Termux rode: pip install -U yt-dlp'
+        : (ultimoErro?.message || 'Não foi possível baixar esta mídia agora. Atualize no Termux: pip install -U yt-dlp')
+    );
   }
 
   const tamanhoMb = fs.statSync(finalPath).size / (1024 * 1024);
   if (tamanhoMb > 45) {
     limparArquivo(finalPath);
-    throw new Error(`O arquivo ficou muito grande (${tamanhoMb.toFixed(1)} MB) para o WhatsApp. Tente um vídeo mais curto!`);
+    throw new Error(`O arquivo ficou muito grande (${tamanhoMb.toFixed(1)} MB) para o WhatsApp. Tente uma faixa mais curta!`);
   }
 
   const ext = path.extname(finalPath).toLowerCase();
@@ -539,9 +589,11 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
       ? (ext === '.mp3' ? 'audio/mpeg' : 'audio/mp4')
       : 'video/mp4';
 
-    if (tipo === 'mp3' && !['.mp3', '.m4a', '.mp4'].includes(ext) && comandoExiste('ffmpeg')) {
-      buffer = await converterMidiaRapido(buffer, 'tomp3', ext.replace('.', '') || 'webm');
-      mimetype = 'audio/mpeg';
+    if (tipo === 'mp3' && ext !== '.mp3' && comandoExiste('ffmpeg')) {
+      try {
+        buffer = await converterMidiaRapido(buffer, 'tomp3', ext.replace('.', '') || 'webm');
+        mimetype = 'audio/mpeg';
+      } catch {}
     } else if (tipo === 'mp4' && ext !== '.mp4' && comandoExiste('ffmpeg')) {
       buffer = await converterMidiaRapido(buffer, 'tomp4', ext.replace('.', '') || 'webm');
       mimetype = 'video/mp4';

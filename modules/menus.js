@@ -19,11 +19,15 @@ const { ALL_NATAL_COMMANDS } = require('./natalEspecial');
 const { ALL_RPG_COMMANDS } = require('./rpg');
 const { ALL_ENIGMAS_COMMANDS } = require('./enigmas');
 const { V16_BY_CAT } = require('./expansaoV16');
+const { ALL_PERFIL_CUSTOM_COMMANDS } = require('./perfilCustom');
+const { ALL_JOGOS_V19_COMMANDS } = require('./jogosV19');
+const { ALL_MIRA_V19_COMMANDS } = require('./miraculousV19');
+const { V19_BY_CAT } = require('./expansaoV19');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos',
+  'menu', 'menuprincipal', 'menutodos', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -35,6 +39,40 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === 5 NOVAS CATEGORIAS v19 · MEGA ATUALIZAÇÃO ===
+  {
+    cmd: 'menuperfil',
+    nome: 'Personalizar Perfil VIP (Banner, Nick & Temas)',
+    sub: 'Banner, Avatar, Nick, Bio, 12 Temas, Molduras, Badges & Pronomes',
+    lista: ALL_PERFIL_CUSTOM_COMMANDS
+  },
+  {
+    cmd: 'menujogospro',
+    nome: 'Akinator, Jogo da Vida & O Que Você Prefere',
+    sub: 'Akinator com Gênio Ilustrado, Tabuleiro Jogo da Vida & 30+ Dilemas',
+    lista: ALL_JOGOS_V19_COMMANDS
+  },
+  {
+    cmd: 'menumirav19',
+    nome: 'RPG Resumo, Disfarce, Prodígio, Chrysmion & Eventos',
+    sub: 'Resumir Plaquinhas, Disfarce Chrysalis, Xangai, Fusões & Eventos On',
+    lista: [
+      ...ALL_MIRA_V19_COMMANDS,
+      'chrysmion', 'bugnoire', 'viperbug', 'viperfox', 'snakedragon', 'ladybunnix', 'tigresadragao'
+    ]
+  },
+  {
+    cmd: 'menuyanghouse',
+    nome: 'Yang House · Estética, Táticas & Lore Miraculous',
+    sub: '160 comandos de Placas, Evoluções, Divisórias, Táticas & Oráculos RPG',
+    lista: V19_BY_CAT.yang_house_rpg || []
+  },
+  {
+    cmd: 'menuextrasv19',
+    nome: 'Extras v19 · Social, Animes, Música & Dinâmicas',
+    sub: '160 comandos novos: Interações, Fatos, Medidores, Dinâmicas & Dicas',
+    lista: V19_BY_CAT.extras_v19 || []
+  },
   // === 3 NOVAS CATEGORIAS ESSENCIAIS v16 ===
   {
     cmd: 'menuguardiao',
@@ -99,7 +137,7 @@ const CATEGORIAS = [
       's', 'sticker', 'stickersom', 'ssom', 'sticker30', 'sticker45', 'togif', 'togifdoc', 'toimg', 'tomp3', 'tomp4', 'baixarstatus',
       'youtube', 'ytbusca', 'ytlista', 'ytinfo', 'capamusica', 'play', 'playmp4', 'ytmp3', 'ytmp4', 'ytshorts', 'audionota', 'videocurto',
       'tiktok', 'tiktokmp3', 'reels', 'insta', 'facebook', 'twitter', 'pinterest', 'spotify',
-      'baixarimagem', 'extratorlink', 'letramusica', 'cifra', 'gif', 'wallpapernatal', 'wallpaperluka', 'wallpaperparis'
+      'baixarimagem', 'extratorlink', 'letramusica', 'cifra', 'gif', 'wallpaper', 'wallpapernatal', 'wallpaperluka', 'wallpaperparis', 'wallpapermiraculous', 'wallpaperanime', 'wallpapergamer'
     ]
   },
   {
@@ -332,8 +370,8 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `│ ✦ 𝐆𝐫𝐮𝐩𝐨: ${ehGrupo ? 'Sim ✦' : 'Não ✕'}  │  Online 🟢`,
     `╰ 𓂃 ♪ ∞ ( ｡ •̀ ᴗ - ｡ ) »`,
     ``,
-    `╭─ ୨ৎ ✧ *${estilizarBoldItalic('Escolha a opção abaixo')}* ✧ ୨ৎ`,
-    `«│ 👇 *Toque nos botões abaixo* para abrir a lista`,
+    `╭─ ୨ৎ ✧ *${estilizarBoldItalic('Abrir Categorias do Menu')}* ✧ ୨ৎ`,
+    `«│ 📂 *Toque no botão "CATEGORIAS" abaixo* para abrir`,
     `│ com todas as *${CATEGORIAS.length} categorias* organizadas!`,
     `│ 𓂃 ࣪˖ _Ou digite *${pref}ia <dúvida>* / *${pref}ajuda*._`,
     `╰ 𓂃 ∘˚˳° 🐍 (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ »`,
@@ -368,8 +406,17 @@ async function handleMenus(cmd, ctx) {
 
     const secoesLista = [
       {
-        title: '✦ ɴᴏᴠɪᴅᴀᴅᴇs · ɢᴜᴀʀᴅɪᴀ̃, ᴀᴛɪᴠɪᴅᴀᴅᴇ, ʀᴘ & ɪᴅᴇɴᴛɪᴅᴀᴅᴇ',
-        rows: CATEGORIAS.slice(0, 6).map(c => ({
+        title: '🌟 ɴᴏᴠɪᴅᴀᴅᴇs ᴠ19 · ᴘᴇʀғɪʟ, ᴊᴏɢᴏs & ʏᴀɴɢ ʜᴏᴜsᴇ',
+        rows: CATEGORIAS.slice(0, 5).map(c => ({
+          header: `✦ ${c.lista.length} cmds`,
+          title: `◈ ${c.nome}`,
+          description: c.sub,
+          id: `${pref}${c.cmd}`
+        }))
+      },
+      {
+        title: '🐞 ɢᴜᴀʀᴅɪᴀ̃, ᴀᴛɪᴠɪᴅᴀᴅᴇ, ʀᴘ & ɪᴅᴇɴᴛɪᴅᴀᴅᴇ',
+        rows: CATEGORIAS.slice(5, 11).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -378,7 +425,7 @@ async function handleMenus(cmd, ctx) {
       },
       {
         title: '◈ ᴅɪᴠᴇʀsᴀ̃ᴏ, ᴅᴏᴡɴʟᴏᴀᴅ, sᴛᴀᴛᴜs, ᴇғᴇɪᴛᴏs & ɢᴏʟᴅs',
-        rows: CATEGORIAS.slice(6, 12).map(c => ({
+        rows: CATEGORIAS.slice(11, 17).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -386,8 +433,8 @@ async function handleMenus(cmd, ctx) {
         }))
       },
       {
-        title: '⚙ ᴀᴜᴛᴏᴍᴀ́ᴛɪᴄᴏs, ᴘᴇʀsᴏɴᴀʟɪᴢᴀʀ, ᴀᴅᴍ, ᴍɪʀᴀᴄᴜʟᴏᴜs & ʀᴘɢ',
-        rows: CATEGORIAS.slice(12, 19).map(c => ({
+        title: '⚙ ᴀᴜᴛᴏᴍᴀ́ᴛɪᴄᴏs, ᴀᴅᴍ, ᴍɪʀᴀᴄᴜʟᴏᴜs, ᴋᴡᴀᴍɪ & ʀᴘɢ',
+        rows: CATEGORIAS.slice(17, 24).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -395,8 +442,8 @@ async function handleMenus(cmd, ctx) {
         }))
       },
       {
-        title: '♪ ɴᴀᴛᴀʟ, ᴇɴɪɢᴍᴀs, ᴄɪᴅᴀᴅᴇ ᴅᴏʀᴍᴇ, ᴍᴜ́sɪᴄᴀ, ᴊᴏɢᴏs & ᴀᴘᴘs',
-        rows: CATEGORIAS.slice(19, 26).map(c => ({
+        title: '♪ ɴᴀᴛᴀʟ, ᴇɴɪɢᴍᴀs, ᴄɪᴅᴀᴅᴇ ᴅᴏʀᴍᴇ, ᴍᴜ́sɪᴄᴀ & ᴀᴘᴘs',
+        rows: CATEGORIAS.slice(24, 31).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -405,7 +452,7 @@ async function handleMenus(cmd, ctx) {
       },
       {
         title: '★ sᴏᴄɪᴀʟ, ᴀʀᴇɴᴀ, ᴇsᴄᴏʟᴀ, ɢᴇᴇᴋ, ᴀʀᴛᴇs & ᴇxᴛʀᴀs',
-        rows: CATEGORIAS.slice(26, 32).map(c => ({
+        rows: CATEGORIAS.slice(31).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -415,16 +462,16 @@ async function handleMenus(cmd, ctx) {
     ];
 
     const buttons = [
-      botaoLista('👇 ESCOLHA A OPÇÃO ABAIXO 🐍🎸', secoesLista),
-      botaoRapido('🤖 Assistente IA', `${pref}ia`),
-      botaoRapido('🐞 Caixa Miraculous', `${pref}menuguardiao`),
+      botaoLista('📂 CATEGORIAS DO MENU ✦', secoesLista),
+      botaoRapido('🎨 Meu Perfil VIP', `${pref}menuperfil`),
+      botaoRapido('🎮 Jogos & Akinator', `${pref}menujogospro`),
       botaoUrl(`🐍🎸 CRIADOR · ${pers.dono}`, 'https://wa.me/' + numero)
     ];
 
     await enviarInterativo(sock, from, msg, {
       mediaPath: mediaMenu,
       bodyText,
-      footerText: `© ${pers.nomeBot} · Escolha a opção abaixo`,
+      footerText: `© ${pers.nomeBot} · Toque em Categorias do Menu`,
       buttons
     });
 

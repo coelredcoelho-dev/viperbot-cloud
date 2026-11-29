@@ -1,0 +1,15 @@
+VIPERBOT v19.0 - GUIA RAPIDO NO TERMUX
+======================================
+1. Garanta que o Render e o UptimeRobot estejam pausados antes de ligar no Termux.
+2. Extraia o arquivo: unzip -o viperbot-supremo-v19-termux-cloud.zip
+3. Entre na pasta: cd bot-natal-miraculous
+4. Atualize o yt-dlp e dependencias de midia (1x): pkg install -y ffmpeg librsvg && pip install -U yt-dlp
+5. Instale pacotes Node (se for pasta nova): npm install
+6. Ligue o bot: npm start
+
+NOVIDADES v19:
+- !menuperfil (Banner, Avatar, Nick, Bio, 12 Temas, Molduras, Badges)
+- !menujogospro (Akinator Ilustrado, Jogo da Vida Ilustrado, O Que Voce Prefere)
+- !menumirav19 (!resumirrpg, !disfarce, !prodigio, !fusaocard chrysmion, eventos on/off, Kwami fome/papo)
+- !menuyanghouse & !menuextrasv19 (+320 novos comandos)
+- Correcoes: !play/musicas, !wallpaper, !inativos, quiz tolerante, falas naturais do Nooroo e Kwamis, botao Categorias no menu e novas fotos dos Kwamis!

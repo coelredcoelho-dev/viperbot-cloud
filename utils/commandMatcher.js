@@ -50,6 +50,9 @@ function getEmojiReacao(cmdRaw, chatJid = null) {
   if (/^(ia|achar|comofaz|buscarcomando|perguntarbot|setia|statusia)/.test(c)) return '🤖';
   if (/^(placapoder|listapoderes)/.test(c)) return '🐉';
   if (/^(setgiftransformacao|setfotokwami)/.test(c)) return '🎞️';
+  if (/^(setnick|setbio|setbanner|setavatar|setcorperfil|settemaperfil|setmolduraperfil|settituloperfil|setbadges|setpronome|setsigno|setaniversario|setmusicaperfil|setfraseperfil|perfilcard|meuperfilcustom|verperfil|temasperfil|moldurasperfil|menuperfil)/.test(c)) return '🎨';
+  if (/^(akinator|aksim|aknao|aknaosei|akprov|akacertei|akerrei|akparar|jogodavida|vida|oqvcprefere|prefere|preferir|menujogospro)/.test(c)) return '🧞';
+  if (/^(resumirrpg|resumir|rpgplaquinhas|disfarce|tirardisfarce|verdisfarces|prodigio|renling|chrysmion|fusaocard|listafusoes|eventos|kwamifome|alimentarkwami|menumirav19|menuyanghouse)/.test(c)) return '🦋';
   if (/^(menu|ajuda|comojogar|comousar|tutorialbot|explicar)/.test(c)) return '🎸';
   if (/^(auto|set|verpersonalizacao|resetpersonalizacao|botoff|boton|leveloff|levelon|antilink|hidetag|enquete|promover|rebaixar|banir|fechar|abrir)/.test(c)) return '⚙️';
   if (/^(postarstatus|swgrupo|statustexto|statusfoto|statusvideo|statusaudio|statuscor|statusfonte|statusinfo)/.test(c)) return '📢';

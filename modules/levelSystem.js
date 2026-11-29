@@ -21,6 +21,52 @@ function xpNecessario(level) {
   return level * 120 + 80;
 }
 
+function normalizarJidChave(jid) {
+  const s = String(jid || '').trim();
+  if (!s) return '';
+  const [user, dom] = s.split('@');
+  const baseUser = (user || '').split(':')[0];
+  if (!baseUser) return s;
+  return dom ? `${baseUser}@${dom}` : baseUser;
+}
+
+function extrairNumeroLimpo(jid) {
+  return String(jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
+}
+
+function encontrarRegistroUsuario(g, pid, participantObj = null) {
+  if (!g) return null;
+  const candidatos = new Set();
+  if (pid) {
+    candidatos.add(pid);
+    candidatos.add(normalizarJidChave(pid));
+  }
+  if (participantObj) {
+    for (const k of ['id', 'lid', 'phoneNumber']) {
+      if (participantObj[k]) {
+        candidatos.add(participantObj[k]);
+        candidatos.add(normalizarJidChave(participantObj[k]));
+      }
+    }
+  }
+  for (const c of candidatos) {
+    if (c && g[c]) return g[c];
+  }
+  const nums = new Set([...candidatos].map(extrairNumeroLimpo).filter(n => n.length >= 8));
+  if (nums.size) {
+    let melhor = null;
+    for (const [k, reg] of Object.entries(g)) {
+      const nk = extrairNumeroLimpo(k);
+      const nal = extrairNumeroLimpo(reg?.altId || '');
+      if ((nk && nums.has(nk)) || (nal && nums.has(nal))) {
+        if (!melhor || (reg.ultimaMsgTs || 0) > (melhor.ultimaMsgTs || 0)) melhor = reg;
+      }
+    }
+    if (melhor) return melhor;
+  }
+  return null;
+}
+
 function extrairResumoMsg(msg, textoFallback = '') {
   const raw = String(textoFallback || '').trim();
   if (raw) return raw.replace(/\s+/g, ' ').slice(0, 75);
@@ -42,53 +88,54 @@ function formatarTempoAusente(ms) {
   return horasTot > 0 ? `${horasTot}h ${mins}min` : `${mins}min`;
 }
 
-/**
- * Registra atividade ISOLADA POR GRUPO (from), salvando data e texto da última mensagem
- * para alimentar !rankativo (só do grupo!) e !inativos (a partir de 1 dia sem falar!).
- */
-async function registrarAtividadeMensagem(sock, from, msg, sender, pushName, textoMsg = '') {
+async function registrarAtividadeMensagem(sock, from, msg, sender, pushName, textoMsg = '', { contarLevel = true } = {}) {
   const dbAll = loadDB('level_por_grupo', {});
   if (!dbAll[from]) dbAll[from] = {};
   const g = dbAll[from];
 
-  if (!g[sender]) {
-    g[sender] = {
-      id: sender,
-      nome: pushName || 'Membro',
-      msgs: 0,
-      xp: 0,
-      level: 1,
-      ultimoXp: 0,
-      hoje: 0,
-      ultimaMsgTs: Date.now(),
-      ultimaMsgTexto: ''
+  const chave = normalizarJidChave(sender);
+  const altJid = msg?.key?.participantPn || msg?.key?.senderPn || '';
+  const altChave = altJid ? normalizarJidChave(altJid) : '';
+
+  let u = g[chave] || (altChave && g[altChave]) || encontrarRegistroUsuario(g, chave);
+  if (!u) {
+    u = {
+      id: chave, altId: altChave || '', nome: pushName || 'Membro',
+      msgs: 0, xp: 0, level: 1, ultimoXp: 0, hoje: 0,
+      ultimaMsgTs: Date.now(), ultimaMsgTexto: ''
     };
   }
-  const u = g[sender];
+  u.id = chave;
+  if (altChave) u.altId = altChave;
   u.nome = pushName || u.nome;
   u.msgs += 1;
   u.hoje += 1;
   u.ultimaMsgTs = Date.now();
   u.ultimaMsgTexto = extrairResumoMsg(msg, textoMsg);
 
-  const agora = Date.now();
   let subiu = false;
-  if (agora - u.ultimoXp > 4000) {
-    u.ultimoXp = agora;
-    u.xp += Math.floor(Math.random() * 15) + 12;
-    const prox = xpNecessario(u.level);
-    if (u.xp >= prox) {
-      u.xp -= prox;
-      u.level += 1;
-      subiu = true;
+  if (contarLevel) {
+    const agora = Date.now();
+    if (agora - (u.ultimoXp || 0) > 4000) {
+      u.ultimoXp = agora;
+      u.xp = (u.xp || 0) + Math.floor(Math.random() * 15) + 12;
+      const prox = xpNecessario(u.level || 1);
+      if (u.xp >= prox) {
+        u.xp -= prox;
+        u.level = (u.level || 1) + 1;
+        subiu = true;
+      }
     }
   }
+
+  g[chave] = u;
+  if (altChave && altChave !== chave && g[altChave]) delete g[altChave];
   saveDB('level_por_grupo', dbAll);
 
-  if (subiu) {
+  if (subiu && contarLevel) {
     await enviarGifOuImagem(sock, from, msg, GIF_LEVELUP, decorarNatal(
       'Level Up!',
-      `✦ Parabéns, @${sender.split('@')[0]}!\n◈ Você alcançou o *Nível ${u.level}* neste grupo\n♛ *Título:* ${getTituloLevel(u.level)}\n♪ *Mensagens Ativas:* ${u.msgs}\n\n› Use *!perfil* para gerar seu card atualizado com foto.`
+      `✦ Parabéns, @${chave.split('@')[0]}!\n◈ Você alcançou o *Nível ${u.level}* neste grupo\n♛ *Título:* ${getTituloLevel(u.level)}\n♪ *Mensagens Ativas:* ${u.msgs}\n\n› Use *!perfil* para gerar seu card (ou *!menuperfil* para personalizar!).`
     ));
   }
 }
@@ -117,11 +164,13 @@ async function handleLevelAndUtils(cmd, ctx) {
     const alvoJid = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
       || msg.message?.extendedTextMessage?.contextInfo?.participant
       || sender;
-    const u = g[alvoJid] || { id: alvoJid, nome: alvoJid === sender ? pushName : alvoJid.split('@')[0], msgs: 1, xp: 10, level: 1 };
+    const u = encontrarRegistroUsuario(g, alvoJid) || { id: alvoJid, nome: alvoJid === sender ? pushName : alvoJid.split('@')[0], msgs: 1, xp: 10, level: 1 };
     const pos = Math.max(1, ordenados.findIndex(x => x.id === alvoJid) + 1);
     let avatarUrl = null;
     try { avatarUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
 
+    const perfisCustom = loadDB('perfil_custom', {});
+    const customAlvo = perfisCustom[normalizarJidChave(alvoJid)] || perfisCustom[alvoJid] || null;
     const card = await gerarCardLevel({
       nome: u.nome || pushName,
       avatarUrl,
@@ -130,7 +179,8 @@ async function handleLevelAndUtils(cmd, ctx) {
       xpProx: xpNecessario(u.level),
       posicao: pos,
       msgs: u.msgs,
-      titulo: getTituloLevel(u.level)
+      titulo: getTituloLevel(u.level),
+      custom: customAlvo
     });
 
     await sock.sendMessage(from, {
@@ -178,62 +228,71 @@ async function handleLevelAndUtils(cmd, ctx) {
     return true;
   }
 
-  // 3. INATIVOS DO GRUPO (MEMORIZA E EXIBE QUEM ESTÁ HÁ 1+ DIA SEM MANDAR MSG + ÚLTIMA MSG!)
+  // 3. INATIVOS DO GRUPO (CORRIGIDO v19: RESOLVE @lid / @s.whatsapp.net E NÃO MARCA QUEM FALOU!)
   if (cmd === 'inativos') {
     if (!from.endsWith('@g.us')) {
       await sock.sendMessage(from, { text: decorarNatal('Inativos', '◈ Use este comando dentro de um grupo!') }, { quoted: msg });
       return true;
     }
+    const diasMin = Math.max(1, Math.min(30, parseInt(args[0], 10) || 1));
     const agora = Date.now();
-    const UM_DIA_MS = 24 * 60 * 60 * 1000;
+    const LIMITE_MS = diasMin * 24 * 60 * 60 * 1000;
 
-    let participantes = [];
+    let participantesObjs = [];
     try {
       const meta = await sock.groupMetadata(from);
-      participantes = (meta?.participants || []).map(p => p.id);
+      participantesObjs = meta?.participants || [];
     } catch {}
 
-    const botJidBase = (sock.user?.id || '').split(':')[0];
+    const botNum = extrairNumeroLimpo(sock.user?.id || '');
+    const botLid = extrairNumeroLimpo(sock.user?.lid || '');
     const listaInativos = [];
+    const semRegistro = [];
+    let totalAtivosRecentes = 0;
 
-    for (const pid of participantes) {
-      if (botJidBase && pid.startsWith(botJidBase)) continue;
-      const reg = g[pid];
+    for (const pObj of participantesObjs) {
+      const pid = pObj.id;
+      const pNum = extrairNumeroLimpo(pObj.phoneNumber || pid);
+      const pLid = extrairNumeroLimpo(pObj.lid || pid);
+      if ((botNum && (pNum === botNum || pLid === botNum)) || (botLid && (pLid === botLid || pNum === botLid))) continue;
+
+      const reg = encontrarRegistroUsuario(g, pid, pObj);
       if (reg && reg.ultimaMsgTs) {
         const diff = agora - reg.ultimaMsgTs;
-        if (diff >= UM_DIA_MS) {
+        if (diff >= LIMITE_MS) {
           listaInativos.push({
             id: pid,
             diff,
-            dias: Math.floor(diff / UM_DIA_MS),
+            dias: Math.floor(diff / (24 * 60 * 60 * 1000)),
             ultimaMsg: reg.ultimaMsgTexto || '[Mensagem]',
             dataStr: new Date(reg.ultimaMsgTs).toLocaleDateString('pt-BR')
           });
+        } else {
+          totalAtivosRecentes += 1;
         }
+      } else {
+        semRegistro.push(pid);
       }
     }
 
     listaInativos.sort((a, b) => b.diff - a.diff);
 
-    // Tambem informa quantos membros ainda nao falaram desde que a contagem iniciou
-    const semRegistro = participantes.filter(pid => !(botJidBase && pid.startsWith(botJidBase)) && !g[pid]);
-
     if (!listaInativos.length) {
       const extraSem = semRegistro.length
-        ? `\n\n◈ *Ainda sem nenhuma mensagem registrada desde o início da memória (${semRegistro.length}):*\n` +
-          semRegistro.slice(0, 12).map(id => `› @${id.split('@')[0]}`).join('\n')
+        ? `\n\n◈ *Ainda sem mensagem registrada desde que o bot ligou (${semRegistro.length}):*\n` +
+          semRegistro.slice(0, 15).map(id => `› @${id.split('@')[0]}`).join('\n')
         : '';
       await sock.sendMessage(from, {
         text: decorarNatal(
-          'Inativos do Grupo (+1 Dia)',
-          `✦ Nenhum membro com mensagem anterior atingiu *1 dia inteiro (24h)* de silêncio ainda!` + extraSem
+          `Inativos do Grupo (+${diasMin} dia${diasMin > 1 ? 's' : ''})`,
+          `✦ Nenhum membro com mensagem anterior está há *${diasMin}+ dia(s)* sem falar!\n◈ *Membros ativos recentemente:* ${totalAtivosRecentes}` + extraSem
         ),
-        mentions: semRegistro.slice(0, 12)
+        mentions: semRegistro.slice(0, 15)
       }, { quoted: msg });
       return true;
     }
 
-    const topInativos = listaInativos.slice(0, 15);
+    const topInativos = listaInativos.slice(0, 20);
     const mentions = topInativos.map(x => x.id);
     const linhas = topInativos.map((x, i) =>
       `${i + 1}. ❄ @${x.id.split('@')[0]} — *${formatarTempoAusente(x.diff)}* sem falar\n   └ _Última msg (${x.dataStr}): "${x.ultimaMsg}"_`
@@ -241,8 +300,10 @@ async function handleLevelAndUtils(cmd, ctx) {
 
     await sock.sendMessage(from, {
       text: decorarNatal(
-        'Mais Inativos do Grupo (+1 Dia)',
-        `${linhas}` + (semRegistro.length ? `\n\n◈ _Além disso, ${semRegistro.length} membro(s) ainda não mandaram nenhuma mensagem desde que a memória iniciou._` : '')
+        `Mais Inativos do Grupo (+${diasMin} dia${diasMin > 1 ? 's' : ''})`,
+        `${linhas}\n\n✦ *Ativos recentemente (ignorados corretamente):* ${totalAtivosRecentes}` +
+        (semRegistro.length ? `\n◈ _Outros ${semRegistro.length} membro(s) nunca falaram desde o início da memória._` : '') +
+        `\n› Dica: use *!inativos 3* para filtrar quem está há +3 dias sem falar.`
       ),
       mentions
     }, { quoted: msg });
@@ -254,7 +315,7 @@ async function handleLevelAndUtils(cmd, ctx) {
     const alvoJid = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
       || msg.message?.extendedTextMessage?.contextInfo?.participant
       || sender;
-    const reg = g[alvoJid];
+    const reg = encontrarRegistroUsuario(g, alvoJid);
     if (!reg || !reg.ultimaMsgTs) {
       await sock.sendMessage(from, {
         text: decorarNatal('Última Mensagem', `◈ Ainda não tenho nenhuma mensagem registrada de @${alvoJid.split('@')[0]} neste grupo!`),

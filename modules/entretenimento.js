@@ -106,6 +106,57 @@ function pontuarAdivinha(userId, nome, pts = 20) {
  * Assim que alguém escreve uma tentativa para Quem Sou Eu, Adivinha por Emojis ou Quiz/Trivia,
  * o bot confere na hora e já anuncia se acertou ou revela a resposta certa!
  */
+
+function distanciaLevenshtein(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+function limparArtigosQuiz(s) {
+  return String(s || '')
+    .replace(/^(o|a|os|as|um|uma|uns|umas|do|da|de)\s+/i, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function avaliarAproximacaoQuiz(tentativaNorm, respostaRaw) {
+  const t = limparArtigosQuiz(tentativaNorm);
+  const r = limparArtigosQuiz(norm(respostaRaw));
+  if (!t || !r) return { ok: false, exato: false };
+  if (t === r) return { ok: true, exato: true };
+  if (r.length >= 4 && (t.includes(r) || (t.length >= 4 && r.includes(t) && t.length >= Math.ceil(r.length * 0.7)))) {
+    return { ok: true, exato: false };
+  }
+  const dist = distanciaLevenshtein(t, r);
+  const maxLen = Math.max(t.length, r.length);
+  const sim = 1 - (dist / maxLen);
+  if ((r.length >= 4 && dist <= 1) || (r.length >= 6 && dist <= 2) || (r.length >= 9 && dist <= 3) || sim >= 0.74) {
+    return { ok: true, exato: false };
+  }
+  const pR = r.split(' ').filter(w => w.length >= 4);
+  const pT = t.split(' ').filter(w => w.length >= 3);
+  if (pR.length && pT.length) {
+    let hits = 0;
+    for (const wr of pR) {
+      if (pT.some(wt => wt === wr || distanciaLevenshtein(wt, wr) <= (wr.length >= 6 ? 2 : 1))) hits++;
+    }
+    if (hits / pR.length >= 0.65) return { ok: true, exato: false };
+  }
+  return { ok: false, exato: false };
+}
+
 async function verificarRespostaAtiva(sock, from, msg, sender, pushName, texto) {
   if (!texto || texto.startsWith('!')) return false;
   const jogos = loadDB('adivinha_ativos', {});
@@ -194,21 +245,27 @@ async function verificarRespostaAtiva(sock, from, msg, sender, pushName, texto) 
   // 3. QUEM SOU EU / ADIVINHA POR EMOJIS / QUIZ & TRIVIA:
   // Assim que alguém responde no chat, o bot confere e já diz se acertou OU revela a resposta certa!
   if (['quemsoueu', 'emoji', 'quiz'].includes(jogo.tipo)) {
-    const acertou = jogo.respostas.some(r => {
-      const rn = norm(r);
-      return tentativa === rn || (rn.length >= 4 && tentativa.includes(rn));
-    });
+    let acertou = false;
+    let foiAproximado = false;
+    for (const r of jogo.respostas) {
+      const res = avaliarAproximacaoQuiz(tentativa, r);
+      if (res.ok) {
+        acertou = true;
+        if (!res.exato) foiAproximado = true;
+        break;
+      }
+    }
     const respostaPrincipal = jogo.respostas[0].toUpperCase();
     delete jogos[from];
     saveDB('adivinha_ativos', jogos);
 
     if (acertou) {
       const u = pontuarAdivinha(sender, pushName, 25, from);
+      const msgAcerto = foiAproximado
+        ? `★ *${pushName}* chegou super perto e *GANHOU A RODADA!* (tolerância ativa ✦)\n◈ *Grafia oficial:* ${respostaPrincipal}\n◈ Pontuação total: *${u.pts} pts* (${u.acertos} acertos)`
+        : `★ *${pushName}* acertou em cheio!\n◈ *Resposta:* ${respostaPrincipal}\n◈ Pontuação total: *${u.pts} pts* (${u.acertos} acertos)`;
       await sock.sendMessage(from, {
-        text: decorarNatal(
-          'Resposta Certa!',
-          `★ *${pushName}* acertou em cheio!\n◈ *Resposta:* ${respostaPrincipal}\n◈ Pontuação total: *${u.pts} pts* (${u.acertos} acertos)`
-        )
+        text: decorarNatal(foiAproximado ? 'Acertou por Pouco · Ponto Validado!' : 'Resposta Certa!', msgAcerto)
       }, { quoted: msg });
     } else {
       await sock.sendMessage(from, {
@@ -304,9 +361,18 @@ async function handleEntretenimento(cmd, ctx) {
   // 2. MEDIDORES ENGRAÇADOS (!gado, !sorte, !ship @p1 @p2, !qi)
   // =========================================================================
   if (cmd === 'ship') {
+    const PERSONAGENS_SHIP = [
+      'Luka Couffaine (Viperion)', 'Marinette Dupain-Cheng (Ladybug)', 'Adrien Agreste (Cat Noir)',
+      'Alya Césaire (Rena Rouge)', 'Nino Lahiffe (Carapace)', 'Kagami Tsurugi (Ryuko)',
+      'Juleka Couffaine (Tigresa Púrpura)', 'Rose Lavillant (Pigella)', 'Marc Anciel (Rooster Bold)',
+      'Nathaniel Kurtzberg (Caprikid)', 'Félix Fathom (Argos)', 'Alix Kubdel (Bunnyx)',
+      'Cerise Bianca (Chrysmion)', 'Zoé Lee (Vesperia)', 'Fei Wu (Lady Dragon)',
+      'Kim (King Monkey)', 'Max Kanté (Pegasus)', 'Mylène (Polymouse)', 'Ivan (Minotaurox)', 'Sabrina (Miss Hound)'
+    ];
     let pA = pushName;
-    let pB = textoArg || 'Alguém Misterioso';
+    let pB = textoArg || '';
     let mentions = [];
+    let sorteioPersonagens = false;
 
     if (mentionedList.length >= 2) {
       pA = '@' + mentionedList[0].split('@')[0];
@@ -320,13 +386,18 @@ async function handleEntretenimento(cmd, ctx) {
       pA = pushName;
       pB = '@' + quotedPart.split('@')[0];
       mentions = [quotedPart];
+    } else if (!textoArg) {
+      sorteioPersonagens = true;
+      const embaralhado = [...PERSONAGENS_SHIP].sort(() => Math.random() - 0.5);
+      pA = embaralhado[0];
+      pB = embaralhado[1];
     }
 
     const pct = Math.floor(Math.random() * 101);
     const { item: frase } = sacarSemRepetir(`ship_${from}`, p1.frases_ship);
     await sock.sendMessage(from, {
       text: decorarNatal(
-        'Compatibilidade Amorosa · Ship',
+        sorteioPersonagens ? 'Ship Aleatório · Dupla de Personagens' : 'Compatibilidade Amorosa · Ship',
         `♡ *${pA}*  +  *${pB}*\n\n◈ ${barraProgresso(pct, 100, 10)}\n✦ _"${frase}"_`
       ),
       mentions
@@ -435,7 +506,46 @@ async function handleEntretenimento(cmd, ctx) {
   // =========================================================================
   if (['procurado', 'wanted', 'wasted', 'preso', 'jail', 'triggered', 'lenda', 'mito', 'gadofoto', 'lixo', 'meme'].includes(cmd)) {
     try {
-      const { buffer, nome } = await pegarFotoParaMeme(sock, msg, sender);
+      let buffer = null;
+      let nome = pushName;
+      let legendaExtra = '';
+      const alvoJidMeme = mentionedList[0] || quotedPart || sender;
+
+      if ((cmd === 'procurado' || cmd === 'wanted') && !m?.imageMessage && !desembrulhar(m?.extendedTextMessage?.contextInfo?.quotedMessage)?.imageMessage) {
+        try {
+          const { getIdentidade } = require('./identidadeMiraculous');
+          const { buscarImagemAkumatizado } = require('../utils/wiki');
+          const { buscarMidiaKwami } = require('../utils/kwamiMedia');
+          const ident = getIdentidade(alvoJidMeme, pushName, from);
+          if (ident) {
+            const nomeBusca = (ident.heroi || ident.personagem || '').split('(')[0].trim();
+            const nomeCivil = (ident.personagem || '').split('(')[0].trim();
+            buffer = await buscarImagemAkumatizado(nomeBusca, nomeBusca) || await buscarImagemAkumatizado(nomeCivil, nomeCivil);
+            if (!buffer && ident.kwamiId) {
+              const km = await buscarMidiaKwami(ident.kwamiId);
+              if (km?.tipo === 'image' && require('fs').existsSync(km.path)) {
+                buffer = require('fs').readFileSync(km.path);
+              }
+            }
+            nome = `${ident.heroi} (${alvoJidMeme.split('@')[0]})`;
+            const crimes = [
+              'Roubar a cena no RPG com estilo demais',
+              'Fugir do cerco dos heróis em Paris',
+              'Esconder pistas secretas na Feira Literária',
+              'Usar poderes evoluídos sem avisar o grupo',
+              'Sumir do chat deixando todo mundo curioso'
+            ];
+            legendaExtra = `\n◈ *Personagem:* ${ident.personagem} (*${ident.heroi}*)\n⚠️ *Motivo da Busca:* _${crimes[Math.floor(Math.random() * crimes.length)]}_`;
+          }
+        } catch {}
+      }
+
+      if (!buffer) {
+        const resFoto = await pegarFotoParaMeme(sock, msg, sender);
+        buffer = resFoto.buffer;
+        if (!legendaExtra) nome = resFoto.nome;
+      }
+
       let textoCima = '', textoBaixo = '';
       if (cmd === 'meme') {
         const partes = textoArg.split('|').map(x => x.trim());
@@ -445,7 +555,8 @@ async function handleEntretenimento(cmd, ctx) {
       const png = await gerarMemeImagem(cmd, buffer, { nome, textoCima, textoBaixo });
       await sock.sendMessage(from, {
         image: png,
-        caption: decorarNatal(`Meme · ${cmd}`, `✦ Gerado para *${nome}*!`)
+        caption: decorarNatal(cmd === 'procurado' || cmd === 'wanted' ? 'Cartaz de Procurado · Paris' : `Meme · ${cmd}`, `✦ Gerado para @${alvoJidMeme.split('@')[0]}!${legendaExtra}`),
+        mentions: [alvoJidMeme]
       }, { quoted: msg });
     } catch (err) {
       await sock.sendMessage(from, {

@@ -11,7 +11,7 @@ const { enviarFigurinhaComSomReal } = require('../utils/soundSticker');
 
 const ALL_STATUS_VIDEO_COMMANDS = [
   // Status no Grupo (Nova Atualização WhatsApp!)
-  'postarstatus', 'swgrupo', 'statustexto', 'statusfoto', 'statusvideo', 'statusaudio',
+  'postarstatus', 'statusnogrupo', 'storygrupo', 'swgrupo', 'statustexto', 'statusfoto', 'statusvideo', 'statusaudio',
   'statuscor', 'statusfonte', 'statusinfo',
   // Vídeo -> GIF & Stickers Longos (30s / 45s)
   'togif', 'videogif', 'paragif', 'togifdoc',
@@ -106,7 +106,7 @@ async function handleStatusGrupo(cmd, ctx) {
   }
 
   // ==================== 2. POSTAR STATUS NO GRUPO (TEXTO / FOTO / VÍDEO / ÁUDIO!) ====================
-  if (['postarstatus', 'swgrupo', 'statustexto', 'statusfoto', 'statusvideo', 'statusaudio'].includes(cmd)) {
+  if (['postarstatus', 'statusnogrupo', 'storygrupo', 'swgrupo', 'statustexto', 'statusfoto', 'statusvideo', 'statusaudio'].includes(cmd)) {
     if (!from.endsWith('@g.us')) {
       await sock.sendMessage(from, { text: decorarNatal('Status no Grupo', '◈ Use este comando dentro de um *grupo* para publicar no Status do grupo!') }, { quoted: msg });
       return true;

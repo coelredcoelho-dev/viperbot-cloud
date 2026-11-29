@@ -2,7 +2,7 @@ const path = require('path');
 const dbData = require('../data/miraculous_db.json');
 const { decorarNatal, escolher } = require('../utils/natal');
 const { buscarImagemAkumatizado } = require('../utils/wiki');
-const { gerarCardAkumatizado } = require('../utils/graphics');
+const { gerarCardAkumatizado, gerarCardFusao } = require('../utils/graphics');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
 const { loadDB, saveDB } = require('../utils/db');
 const { handleEventoAkuma } = require('./eventoAkuma');
@@ -101,11 +101,19 @@ async function handleMiraculous(cmd, ctx) {
     return true;
   }
 
-  // 4. Fusões & Poções
+  // 4. Fusões & Poções (com Card SVG exclusivo v19!)
   if (fusaoMap.has(cmd)) {
     const f = fusaoMap.get(cmd);
+    const ehChry = f.cmd === 'chrysmion';
+    const card = gerarCardFusao({
+      nomeFusao: f.nome,
+      combo: f.combo,
+      desc: f.desc,
+      cor1: ehChry ? '#3b0764' : '#0f4c5c',
+      cor2: ehChry ? '#d97706' : '#7c3aed'
+    });
     const txt = decorarNatal(`⚡ FUSÃO / FORMA: ${f.nome}`, `🔗 *Combinação:* ${f.combo}\n\n✨ *Detalhes:* ${f.desc}`);
-    await sock.sendMessage(from, { text: txt }, { quoted: msg });
+    await sock.sendMessage(from, card ? { image: card, caption: txt } : { text: txt }, { quoted: msg });
     return true;
   }
 

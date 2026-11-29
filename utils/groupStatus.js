@@ -44,10 +44,6 @@ function resolverFonte(fonteInput) {
   return (!isNaN(n) && n >= 0 && n <= 5) ? n : 1;
 }
 
-/**
- * Publica um Status (Story) diretamente DENTRO de um Grupo do WhatsApp!
- * Suporta: texto colorido, imagem, vídeo e áudio.
- */
 async function enviarStatusNoGrupo(sock, groupJid, { text = '', mediaBuf = null, mediaType = null, caption = '', color = 'viper', font = 'sans' } = {}) {
   if (!groupJid || !groupJid.endsWith('@g.us')) {
     throw new Error('Este comando só funciona dentro de um grupo do WhatsApp!');
@@ -58,7 +54,6 @@ async function enviarStatusNoGrupo(sock, groupJid, { text = '', mediaBuf = null,
   const ctxInfo = { isGroupStatus: true };
 
   let innerMessage = {};
-
   if (mediaBuf && mediaType === 'image') {
     const up = await prepareWAMessageMedia({ image: mediaBuf }, { upload: sock.waUploadToServer });
     up.imageMessage.caption = caption || '';
@@ -86,41 +81,36 @@ async function enviarStatusNoGrupo(sock, groupJid, { text = '', mediaBuf = null,
         textArgb: 0xFFFFFFFF >>> 0,
         backgroundArgb: argb >>> 0,
         font: fontId,
+        previewType: 0,
         contextInfo: ctxInfo
       }
     };
   }
 
-  // Envelopa com groupStatusMessageV2 (padrão WhatsApp 2026) ou groupStatusMessage dependendo da versão do proto
+  const wrappers = [];
   const temV2 = Boolean(proto.Message?.prototype && 'groupStatusMessageV2' in proto.Message.prototype)
     || Boolean(proto.Message?.fields?.groupStatusMessageV2);
-
-  const wrapper = temV2
-    ? { groupStatusMessageV2: { message: innerMessage } }
-    : { groupStatusMessage: { message: innerMessage } };
-
-  const waMsg = generateWAMessageFromContent(groupJid, wrapper, {
-    userJid: sock.user?.id
+  if (temV2) wrappers.push({ groupStatusMessageV2: { message: innerMessage } });
+  wrappers.push({ groupStatusMessage: { message: innerMessage } });
+  wrappers.push({
+    messageContextInfo: { messageSecret: Buffer.alloc(32, 7) },
+    groupStatusMessageV2: { message: innerMessage }
   });
 
-  await sock.relayMessage(groupJid, waMsg.message, {
-    messageId: waMsg.key.id,
-    additionalNodes: [
-      {
-        tag: 'meta',
-        attrs: {
-          is_group_status: 'true',
-          origin: 'group_status'
-        }
-      }
-    ]
-  });
-
-  return { ok: true, id: waMsg.key.id };
+  let ultimoErr = null;
+  for (const wrapper of wrappers) {
+    try {
+      const waMsg = generateWAMessageFromContent(groupJid, wrapper, { userJid: sock.user?.id });
+      await sock.relayMessage(groupJid, waMsg.message, {
+        messageId: waMsg.key.id,
+        additionalNodes: [{ tag: 'meta', attrs: { is_group_status: 'true', origin: 'group_status' } }]
+      });
+      return { ok: true, id: waMsg.key.id };
+    } catch (e) {
+      ultimoErr = e;
+    }
+  }
+  throw new Error(ultimoErr?.message || 'Não foi possível enviar o Status do Grupo nesta versão do WhatsApp/Baileys.');
 }
 
-module.exports = {
-  enviarStatusNoGrupo,
-  CORES_STATUS,
-  FONTES_STATUS
-};
+module.exports = { enviarStatusNoGrupo, CORES_STATUS, FONTES_STATUS };

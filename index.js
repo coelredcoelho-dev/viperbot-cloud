@@ -82,6 +82,10 @@ const { handleAleatorios, ALL_ALEATORIOS_COMMANDS } = require('./modules/aleator
 const { handleExpansao, ALL_EXP_COMMANDS } = require('./modules/expansao');
 const { handleExpansaoV8, V8_ALL_CMDS } = require('./modules/expansaoV8');
 const { handleExpansaoV16, V16_ALL_CMDS } = require('./modules/expansaoV16');
+const { handlePerfilCustom, ALL_PERFIL_CUSTOM_COMMANDS } = require('./modules/perfilCustom');
+const { handleJogosV19, verificarRespostaJogosV19, ALL_JOGOS_V19_COMMANDS } = require('./modules/jogosV19');
+const { handleMiraculousV19, processarEventosV19, ALL_MIRA_V19_COMMANDS } = require('./modules/miraculousV19');
+const { handleExpansaoV19, V19_ALL_CMDS } = require('./modules/expansaoV19');
 
 // Lista limpa de comandos principais priorizados para sugestão quando o usuário digita errado
 const COMANDOS_PARA_SUGESTAO = [...new Set([
@@ -95,7 +99,8 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_JOGOS_COMMANDS, ...ALL_LEVEL_UTIL_COMMANDS, ...ALL_SOCIAL_COMMANDS,
   ...ALL_COMBATE_COMMANDS, ...ALL_ESCOLA_COMMANDS, ...ALL_GEEK_COMMANDS,
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
-  ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS
+  ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
+  ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS
 ])];
 
 const DISPATCH_UNIFICADOS = {
@@ -136,6 +141,7 @@ function perguntar(texto) {
 function desembrulharMensagem(raw) {
   let m = raw;
   if (!m) return null;
+  if (m.deviceSentMessage?.message) m = m.deviceSentMessage.message;
   if (m.ephemeralMessage?.message) m = m.ephemeralMessage.message;
   if (m.viewOnceMessage?.message) m = m.viewOnceMessage.message;
   if (m.viewOnceMessageV2?.message) m = m.viewOnceMessageV2.message;
@@ -180,7 +186,7 @@ async function iniciarBot() {
     try { sockAtual.ws?.close(); } catch {}
     sockAtual = null;
   }
-  const logger = pino({ level: 'silent' });
+  const logger = pino({ level: "error" });
   const { state, saveCreds } = await useMultiFileAuthState('./auth_info');
 
   let version;
@@ -309,8 +315,8 @@ async function iniciarBot() {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v18.0 Cloud 24h conectado! (｡•̀ᴗ-)✧');
-      console.log('  › 32 Categorias · +3.400 Comandos · Memória Permanente na Nuvem');
+      console.log('  ✦ ViperBot v19.0 Mega Atualização conectado! (｡•̀ᴗ-)✧');
+      console.log('  › 37 Categorias · +3.800 Comandos · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
   });
@@ -365,10 +371,10 @@ async function iniciarBot() {
         continue;
       }
 
-      // Contador de Level Automático (respeita !leveloff / !autolevel off)
-      if (!msg.key.fromMe && !(ehGrupo && levelDesativado)) {
+      // Contador de Atividade (SEMPRE registra última mensagem para !inativos não bugar; XP respeita !leveloff)
+      if (!msg.key.fromMe) {
         try {
-          await registrarAtividadeMensagem(sock, from, msg, sender, pushName, texto);
+          await registrarAtividadeMensagem(sock, from, msg, sender, pushName, texto, { contarLevel: !(ehGrupo && levelDesativado) });
         } catch (e) {
           console.error('Erro no contador de atividade:', e.message);
         }
@@ -403,6 +409,20 @@ async function iniciarBot() {
         } catch (e) {
           console.error('Erro no evento Akuma:', e.message);
         }
+
+        // 2C. Eventos v19: gatilho "eventos on/off", gravação automática de plaquinhas p/ !resumirrpg, Kwami espontâneo (fome/conversa) e eventos aleatórios!
+        try {
+          const consumidoV19 = await processarEventosV19(sock, from, msg, sender, pushName, texto);
+          if (consumidoV19) continue;
+        } catch (e) {
+          console.error('Erro em eventos v19:', e.message);
+        }
+
+        // 2D. Respostas naturais para Akinator e O Que Você Prefere
+        try {
+          const consumidoJogoV19 = await verificarRespostaJogosV19(sock, from, msg, sender, pushName, texto);
+          if (consumidoJogoV19) continue;
+        } catch {}
 
         // 3. Verifica respostas diretas no chat para jogos ativos (Forca, Termo, Quem Sou Eu, Emoji, Quiz)
         try {
@@ -454,6 +474,9 @@ async function iniciarBot() {
           const handlers = [
             handleMenus,
             handleAjuda,
+            handlePerfilCustom,
+            handleJogosV19,
+            handleMiraculousV19,
             handlePersonalizar,
             handleAutomaticos,
             handleIdentidade,
@@ -485,7 +508,8 @@ async function iniciarBot() {
             handleAleatorios,
             handleExpansao,
             handleExpansaoV8,
-            handleExpansaoV16
+            handleExpansaoV16,
+            handleExpansaoV19
           ];
 
           // Verifica antes se o comando pertence a algum handler para reagir imediatamente
