@@ -54,6 +54,38 @@ for (const lista of Object.values(expV16)) {
 }
 
 const MANUAIS = {
+  // === NOVIDADES v20 SUPREMO YANG HOUSE ===
+  menuv20: 'Abre as novidades v20 (Magicarrons, Kwagatama, Renunciar, Amok, Akuma 6ª+, Resumo IA)',
+  menuredes: 'Abre Prints Reais de X/Twitter, Instagram, Story, DM, Live e IA Portais de Paris',
+  menuia: 'Abre +55 comandos de IA (Gerador de Imagens IA, Fanfics, Plaquinhas, Resumos)',
+  menurpgv20: 'Abre +110 comandos novos de Vínculo com Kwami, Baile, Combate e Paris',
+  evoluir: 'Entrega Magicarron ao seu Kwami para evoluir poderes (!evoluir aqua/gelo/astro...)',
+  magicarron: 'Atalho para entregar Magicarron de evolução ao seu Kwami',
+  kwagatama: 'Ritual sagrado desbloqueado em 100% de vínculo para falar com antigos portadores',
+  ancestrais: 'Usa o Kwagatama para conversar com antigos portadores do Miraculous',
+  amokizar: 'Cria um Sentimonstro ligado a um objeto (!amokizar anel | guardião)',
+  desamokizar: 'Libera o Amok e desfaz seu Sentimonstro ativo',
+  renunciar: 'Renuncia ao seu Miraculous e entrega sua missão a @membro',
+  miraculousladybug: 'Ativa a onda de restauração mágica Miraculous Ladybug no RP',
+  talisma: 'Entrega um Talismã Mágico protetor permanente para @membro',
+  addevento: '[ADM] Anuncia evento oficial, marca todos, fixa a mensagem e inicia cena do !resumir',
+  marcarcena: 'Marca início de nova cena para o !resumir IA',
+  offline: 'Analisa quem está há mais tempo offline no grupo (ranking completo)',
+  akumaoc: 'IA gera vilão Akumatizado OC baseado em tema (!akumaoc-chuva)',
+  tweet: 'Gera imagem realista de print do X/Twitter (modo escuro, selo azul, views e foto!)',
+  instapost: 'Gera imagem realista de post do Instagram Feed com foto, likes e legenda!',
+  storypost: 'Gera imagem realista de Instagram Story 9:16 com foto ou gradiente!',
+  dmprint: 'Gera imagem realista de conversa privada DM/PV!',
+  liveprint: 'Gera imagem realista de transmissão AO VIVO com espectadores e chat!',
+  noticiaprint: 'Gera imagem realista de Plantão TVi Paris / Ladyblog!',
+  iaredes: '[ADM] Liga/desliga IA automática de tweets e portais de Paris no grupo de redes',
+  tweetia: 'Gera na hora um tweet/print de portal de Paris sobre o RP',
+  gerarimg: 'Gera qualquer imagem inédita por Inteligência Artificial gratuita!',
+  akumaimg: 'Gera imagem por IA de um vilão Akumatizado em Paris!',
+  trajeia: 'Gera imagem por IA de um traje de gala/herói personalizado!',
+  cenarioia: 'Gera imagem por IA de um cenário cinematográfico de RPG!',
+  resetfotokwami: 'Restaura a foto/GIF padrão de um Kwami',
+
   // === NOVIDADES v19 (5 CATEGORIAS + 395 COMANDOS!) ===
   menuperfil: 'Abre a categoria VIP de Personalização de Perfil (banner, nick, temas, moldura)',
   menujogospro: 'Abre Akinator Ilustrado, Jogo da Vida em Tabuleiro e O Que Você Prefere',

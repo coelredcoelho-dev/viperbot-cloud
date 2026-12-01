@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "19.0.0",
-  "description": "ViperBot v19.0 Mega Atualizacao - 37 Categorias, +3.800 Comandos, Perfil VIP, Akinator, Jogo da Vida, Resumo RPG, Disfarce, Prodigio, Chrysmion & Termux/Cloud 24h",
+  "version": "20.0.0",
+  "description": "ViperBot v20.0 Supremo Yang House - Perfil VIP c/ GIF & Unicode Fix, Prints Reais X/Insta/DM/Live, Kwagatama, Magicarrons, Akuma 6ª Temp.+ OC, +55 Comandos IA (c/ Gerador de Imagens), +110 Comandos RPG & Nuvem 24h",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

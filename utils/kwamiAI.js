@@ -9,6 +9,39 @@ const KWAMI_BY_ID = new Map(kwData.kwamis.map(k => [k.id.toLowerCase(), k]));
 
 // Memória curta de conversa por usuário+kwami (últimos 8 turnos!)
 const memoriaConversa = new Map();
+const ultimasEscolhasKw = new Map();
+function escolherSemRepetirKw(chave, arr) {
+  if (!Array.isArray(arr) || !arr.length) return '';
+  if (arr.length === 1) return arr[0];
+  const hist = ultimasEscolhasKw.get(chave) || [];
+  let cands = arr.map((_, i) => i).filter(i => !hist.includes(i));
+  if (!cands.length) {
+    cands = arr.map((_, i) => i).filter(i => i !== hist[hist.length - 1]);
+    ultimasEscolhasKw.set(chave, []);
+  }
+  const idx = cands[Math.floor(Math.random() * cands.length)];
+  ultimasEscolhasKw.set(chave, [...(ultimasEscolhasKw.get(chave) || []), idx].slice(-Math.min(4, arr.length - 1)));
+  return arr[idx];
+}
+
+function avaliarVinculoLocal(msgOriginal, kw) {
+  const low = String(msgOriginal || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (/odeio|idiota|inutil|cala a boca|cale a boca|lixo|horrivel|terrivel|burro|chato|irritante|some|mando|obedec|imobiliz/.test(low)) {
+    return { deltaVinculo: -6, motivoVinculo: 'Fala rude ou agressiva deixou o Kwami chateado' };
+  }
+  if (/amo|obrigad|valeu|fofo|lindo|melhor kwami|desculpa|carinho|abraco|gentil|amigo|parceir|confio|orgulho|saudade/.test(low)) {
+    return { deltaVinculo: 6, motivoVinculo: 'Carinho e gentileza fortaleceram o vínculo!' };
+  }
+  const comNorm = String(kw?.comida || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (/comer|comida|lanche|queijo|macaron|morango|mel|cookie|uva|cenoura|banana|biscoito/.test(low) || (comNorm && low.includes(comNorm.split(' ')[0]))) {
+    return { deltaVinculo: 5, motivoVinculo: 'Lembrou do lanche do Kwami!' };
+  }
+  if (/triste|desabaf|ajuda|conselho|juntos|proteger|equipe|plano|melodia|musica/.test(low)) {
+    return { deltaVinculo: 4, motivoVinculo: 'Conversa sincera aproximou vocês!' };
+  }
+  return { deltaVinculo: 2, motivoVinculo: 'Boa conversa aumentou a sintonia!' };
+}
+
 
 const PERSONALIDADES_KWAMI = {
   tikki:  { estilo: 'doce, sábia, carinhosa e otimista', prefixo: 'Awn, ', jeito: 'fala com ternura, sabedoria gentil e acredita sempre na criatividade' },
@@ -60,7 +93,7 @@ function salvarChaveIA(novaKey, modeloOpcional = '') {
 
 async function chamarLLMReal(systemPrompt, historicoMsgs, userMessage) {
   const cfg = lerApiConfigVivo();
-  const key = process.env.IA_API_KEY || cfg.iaApiKey || '';
+  const key = process.env.IA_API_KEY || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || cfg.iaApiKey || '';
 
   // 1. Google Gemini API (AI Studio — chave gratuita AIza...)
   if (key && key.startsWith('AIza')) {
@@ -379,11 +412,44 @@ function respostaContextualPersonalidade(kw, pers, pushName, msgOriginal) {
   }
 
   if (/o que voce acha|o que vc acha|qual eu|me ajuda|me diz|me fala|conselho|escolho|devo|vale a pena|\?/.test(low)) {
+    const temaCurto = raw.replace(/[?!.]+$/g, '').slice(0, 48);
+    const opcoesPergunta = id === 'plagg'
+      ? [
+          `Olha, ${pushName}, sobre "${temaCurto}": faz o que der menos dor de cabeça e mais tempo livre pra comer ${kw.comida}!`,
+          `Minha opinião de ser cósmico milenar? Vai sem pensar demais, ${pushName} — no máximo a gente resolve no improviso!`,
+          `Se eu fosse você, ${pushName}, escolhia a opção mais divertida e menos chata. Regra número 1 do Plagg!`
+        ]
+      : id === 'sass'
+        ? [
+            `Ssss... pensando com calma no que você perguntou, ${pushName}: escute qual escolha mantém sua melodia em paz mesmo depois que a poeira baixar.`,
+            `Se fosse um compasso musical, ${pushName}, eu pausaria um segundo antes de responder — a intuição quase sempre mostra a nota certa no silêncio.`,
+            `Mesmo sem girar a Segunda Chance, ${pushName}, olhe qual caminho te faria olhar pra trás com orgulho amanhã.`
+          ]
+        : [
+            voz(`sobre isso, ${pushName}: avalia com calma qual opção combina mais com o que você realmente quer agora — sem pressão dos outros!`),
+            voz(`boa pergunta, ${pushName}! Às vezes testar o primeiro passo já responde metade da dúvida — e eu tô aqui com a energia de ${kw.conceito} pra te apoiar!`),
+            voz(`se eu estivesse no seu lugar, ${pushName}, ouviria tanto a cabeça quanto o coração antes de fechar essa escolha!`),
+            voz(`curioso você perguntar isso agora, ${pushName}... no fundo acho que você já sabe qual lado pesa mais, só queria confirmar em voz alta!`)
+          ];
+    const acoesPerg = [
+      `${kw.nome} apoia o queixo nas mãozinhas flutuando pensativo sobre a pergunta de ${pushName}`,
+      `${kw.nome} gira devagar no ar ponderando cada detalhe do que ${pushName} perguntou`,
+      `${kw.nome} inclina a cabecinha atento, olhando direto nos olhos de ${pushName}`
+    ];
+    const posPerg = [
+      `${kw.nome} sorri sereno aguardando o que ${pushName} vai decidir`,
+      `${kw.nome} faz um leve aceno de confiança flutuando perto do seu ombro`,
+      `${kw.nome} pisca encorajando ${pushName} a seguir com firmeza`
+    ];
     return {
-      acao: `${kw.nome} apoia o queixo nas mãozinhas flutuando pensativo sobre a sua pergunta`,
-      fala: voz(`pensando bem nisso, ${pushName}: eu seguiria o caminho que te deixa mais tranquilo(a) e fiel ao que você acredita — confia no seu instinto de ${kw.conceito}!`),
-      posFala: `${kw.nome} olha firme para você com confiança`,
-      pensamento: `No fundo ${pushName} já tem a intuição certa pra decidir`
+      acao: escolherSemRepetirKw(`ac_q_${id}`, acoesPerg),
+      fala: escolherSemRepetirKw(`fl_q_${id}_${pushName}`, opcoesPergunta),
+      posFala: escolherSemRepetirKw(`ps_q_${id}`, posPerg),
+      pensamento: escolherSemRepetirKw(`pn_q_${id}`, [
+        `No fundo ${pushName} tem a clareza certa pra decidir`,
+        `Adoro quando ${pushName} confia em mim pra pensar junto`,
+        `Com um pouco de calma tudo se encaixa`
+      ])
     };
   }
 
@@ -442,8 +508,10 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
     `REGRAS IMPORTANTES:\n` +
     `1) Responda DIRETAMENTE ao que "${pushName}" escreveu — nunca mude de assunto aleatoriamente.\n` +
     `2) Entre 100% no personagem como ${kw.nome} falando em português natural do Brasil. Faça uma fala expressiva e envolvente de 2 a 3 frases completas, reagindo aos detalhes do que ${pushName} disse!\n` +
-    `3) Responda APENAS um JSON puro válido (sem crases/markdown) neste formato:\n` +
-    `{"acao":"ação curta de ${kw.nome} antes de falar","fala":"resposta direta e natural na voz de ${kw.nome}","posFala":"ação curta após falar","pensamento":"pensamento interno curto de ${kw.nome}"}`;
+    `3) NUNCA repita falas anteriores (${historico.filter(h => h.role === 'assistant').map(h => h.content.slice(0, 60)).slice(-3).join(' | ') || 'nenhuma'}). Seja criativo e específico!\n` +
+    `4) Avalie o tom de ${pushName} com você e defina "deltaVinculo" (número inteiro de -8 a +8: positivo se foi gentil/carinhoso/legal/criativo, negativo se foi grosso/rude/ameaçador).\n` +
+    `5) Responda APENAS um JSON puro válido (sem crases/markdown) neste formato:\n` +
+    `{"acao":"ação curta de ${kw.nome}","fala":"resposta direta e natural na voz de ${kw.nome}","posFala":"ação curta após falar","pensamento":"pensamento interno curto","deltaVinculo":4,"motivoVinculo":"motivo curto"}`;
 
   const raw = await chamarLLMReal(systemPrompt, historico, msgLimpa);
 
@@ -462,6 +530,8 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
             fala: String(parsed.fala).trim(),
             posFala: String(parsed.posFala || `${kw.nome} observa ${pushName} perto da joia de ${kw.miraculous}`).replace(/\.$/, ''),
             pensamento: String(parsed.pensamento || `Boa conversa com ${pushName}`).replace(/\.$/, ''),
+            deltaVinculo: Math.max(-8, Math.min(10, parseInt(parsed.deltaVinculo, 10) || avaliarVinculoLocal(msgLimpa, kw).deltaVinculo)),
+            motivoVinculo: String(parsed.motivoVinculo || avaliarVinculoLocal(msgLimpa, kw).motivoVinculo),
             usouIA: true
           };
         }
@@ -484,7 +554,8 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
   }
 
   const fb = respostaContextualPersonalidade(kw, pers, pushName, msgLimpa);
-  return { ...fb, usouIA: false };
+  const av = avaliarVinculoLocal(msgLimpa, kw);
+  return { ...fb, ...av, usouIA: false };
 }
 
 async function gerarRespostaIAGeral(pergunta, comandosCandidatosTexto = '') {
@@ -501,5 +572,6 @@ module.exports = {
   gerarDialogoKwamiIA,
   gerarRespostaIAGeral,
   salvarChaveIA,
-  lerApiConfigVivo
+  lerApiConfigVivo,
+  avaliarVinculoLocal
 };

@@ -1,0 +1,44 @@
+====================================================================
+  VIPERBOT v20.0 SUPREMO · YANG HOUSE (ATUALIZAÇÃO COMPLETA)
+====================================================================
+
+COMO ATUALIZAR NO TERMUX (CELULAR) - MANTENDO SEUS GIFS E BANCOS:
+1) Baixe "viperbot-v20-supremo-atualizacao.zip" (vai para Downloads).
+2) No Termux, pause o bot (Ctrl+C) e rode:
+   termux-setup-storage
+   cd ~
+   unzip -o ~/storage/downloads/viperbot-v20-supremo-atualizacao.zip
+   cd bot-natal-miraculous
+   npm start
+   (OBS: O unzip -o atualiza TODOS os códigos mantendo seus 55MB de
+    assets/ GIFs/MP3s, seu auth_info e seu database intactos!)
+
+COMO ATUALIZAR NO GITHUB + RENDER (HOST 24H):
+OPÇÃO A — Pelo Termux com Git (mais rápido):
+   cd ~/bot-natal-miraculous
+   git add .
+   git commit -m "ViperBot v20 Supremo Yang House"
+   git push origin main
+
+OPÇÃO B — Pelo navegador (github.com):
+   Descompacte o zip no celular e suba os arquivos novos/modificados
+   no seu repositório (Add file -> Upload files -> Commit changes).
+   O Render vai detectar o commit e reconstruir com as novas fontes
+   do Dockerfile automaticamente! (Se preferir: Manual Deploy -> Deploy latest commit.)
+
+NOVIDADES & CORREÇÕES v20:
+- Banner & Nick 100% corrigidos (fontes especiais não viram mais quadradinhos!)
+- !setbanner e !setavatar agora aceitam FOTO, GIF, VÍDEO CURTO e FIGURINHA!
+- Personalização consertada para ADMs (@lid resolvido) + 20 temas + 8 molduras!
+- !setfotokwami agora pega em 100% dos comandos de Kwami!
+- Kwamis com acentuação corrigida, anti-repetição e vínculo medido por IA!
+- !offline / !inativos analisando todos por tempo ausente!
+- Magicarrons (!evoluir), Kwagatama 100% (!kwagatama + !ancestrais),
+  !renunciar @membro, !amokizar, !miraculousladybug, !talisma @membro!
+- !addevento (ADM: marca todos, fixa e inicia cena) + !resumir IA (diz onde cada um está)!
+- !akuma somente 6ª Temporada+ ou OC + !akumaoc-chuva (gera OC por IA)!
+- Prints REALISTAS de Apps (!tweet, !instapost, !storypost, !dmprint, !liveprint, !noticiaprint)!
+- IA Automática de Portais/Tweets de Paris (!iaredes on/off + !tweetia)!
+- +55 Comandos de IA (!menuia, incluindo Gerador de Imagens !gerarimg)!
+- +110 Comandos Novos de RPG & Vínculo Kwami (!menurpgv20)!
+====================================================================

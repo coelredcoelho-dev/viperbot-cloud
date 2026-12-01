@@ -1,3 +1,4 @@
+const { ehAdminGrupo } = require('../utils/adminHelper');
 const fs = require('fs');
 const path = require('path');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
@@ -44,15 +45,7 @@ async function baixarMidia(msg) {
 }
 
 async function verificarAdmin(sock, from, sender, msg) {
-  if (!from.endsWith('@g.us')) return true; // No privado, o dono pode testar livremente
-  if (msg.key?.fromMe) return true;
-  try {
-    const meta = await sock.groupMetadata(from);
-    const admins = (meta?.participants || []).filter(p => p.admin === 'admin' || p.admin === 'superadmin').map(p => p.id);
-    return admins.includes(sender);
-  } catch {
-    return false;
-  }
+  return await ehAdminGrupo(sock, from, sender, msg);
 }
 
 async function handlePersonalizar(cmd, ctx) {

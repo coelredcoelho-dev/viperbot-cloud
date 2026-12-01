@@ -1,3 +1,4 @@
+const { ehAdminGrupo } = require('../utils/adminHelper');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { getGroupSettings, updateGroupSettings } = require('../utils/groupConfig');
 const { decorarNatal, escolher } = require('../utils/natal');
@@ -30,15 +31,7 @@ const msgCounterGrupo = new Map();
 const floodTracker = new Map();
 
 async function verificarAdmin(sock, from, sender, msg) {
-  if (!from.endsWith('@g.us')) return true;
-  if (msg.key?.fromMe) return true;
-  try {
-    const meta = await sock.groupMetadata(from);
-    const admins = (meta?.participants || []).filter(p => p.admin === 'admin' || p.admin === 'superadmin').map(p => p.id);
-    return admins.includes(sender);
-  } catch {
-    return false;
-  }
+  return await ehAdminGrupo(sock, from, sender, msg);
 }
 
 async function handleAutomaticos(cmd, ctx) {

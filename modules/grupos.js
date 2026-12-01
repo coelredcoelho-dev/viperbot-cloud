@@ -1,3 +1,4 @@
+const { ehAdminGrupo } = require('../utils/adminHelper');
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, escolher } = require('../utils/natal');
 
@@ -50,7 +51,7 @@ async function handleGrupos(cmd, ctx) {
   }
   const participantes = meta?.participants || [];
   const admins = participantes.filter(p => p.admin === 'admin' || p.admin === 'superadmin').map(p => p.id);
-  const ehAdmin = admins.includes(sender) || msg.key?.fromMe;
+  const ehAdmin = await ehAdminGrupo(sock, from, sender, msg);
 
   // HIDETAG / MARCAR TODOS
   if (['hidetag', 'totag', 'marcar', 'chamargeral'].includes(cmd)) {
