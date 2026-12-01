@@ -1,0 +1,59 @@
+========================================================================
+  VIPERBOT v20.0 SUPREMO · GUIA DE ATUALIZAÇÃO (TERMUX & HOST 24H)
+========================================================================
+
+NOVIDADES DA v20.0:
+- Corrigido crash de import duplicado no index.js
+- Corrigidos banners com nicks cheios de fontes especiais (sem quadradinhos!)
+- Corrigidos comandos de personalização, checagem ADM (@lid/phoneNumber) e !inativos
+- !setfotokwami agora aplica em TODOS os comandos do Kwami imediatamente
+- Kwamis não repetem a mesma fala + vínculo sobe/desce pelo tom de voz via IA!
+- Sugestões da Amelia & Yuuh:
+  * !rankinginativos / !maisoffline / !inativos (quem está mais tempo offline)
+  * !magicarrons / !darmagicarron <tipo> (evolução de poderes!)
+  * !kwagatama (ritual exclusivo com 100% de vínculo!) + !falarportadores
+  * !amokizar <objeto> | <emoção> (Sentimonstros!)
+  * !renunciar @membro (transfere o Miraculous com a fala oficial!)
+  * !talisma / !miraculousladybug
+  * !addevento <texto> (ADM marca todos, fixa a msg e marca início do cenário!)
+  * !resumir / !resumiria (lê as plaquinhas do evento e usa IA dizendo onde estão agora!)
+- Akumatizados SOMENTE 6ª Temporada+ (Chrysalis) ou OC na hora (!akumaoc-chuva)
+- IA Geradora de Imagens gratuita (!imaginar, !gerarimg, !desenhar)
+- Auto-Post de Notícias/Fã-Clubes/Fofocas de Paris (!autopost on / off)
+- Templates Realistas de Prints de Apps (!tweet, !instapost, !instastory, !printdm, !printperfilig, !plantaoparis)
+- +55 novos comandos de IA (!menuia50) e +110 novos comandos RPG & Normais (!menurpg100)
+
+------------------------------------------------------------------------
+1) COMO ATUALIZAR NO TERMUX (ANDROID) SEM PERDER DADOS NEM CONEXÃO:
+------------------------------------------------------------------------
+# 1. Pare o bot com CTRL + C
+# 2. Instale os pacotes gráficos necessários (essencial para banners e prints!):
+pkg update -y && pkg install -y nodejs git ffmpeg librsvg
+
+# 3. Faça backup da sua sessão e banco atual:
+cp -r ~/bot-natal-miraculous/auth_info ~/backup_auth
+cp -r ~/bot-natal-miraculous/data ~/backup_data
+
+# 4. Descompacte o novo zip v20 por cima:
+unzip -o ~/storage/downloads/viperbot-supremo-v20-termux-cloud.zip -d ~/
+
+# 5. Restaure sua sessão (para não precisar conectar o WhatsApp de novo):
+cp -r ~/backup_auth/* ~/bot-natal-miraculous/auth_info/
+
+# 6. Entre na pasta, atualize e ligue 24h:
+cd ~/bot-natal-miraculous
+npm install
+npm run 24h
+
+------------------------------------------------------------------------
+2) COMO ATUALIZAR EM SITES DE HOSPEDAGEM (DISCLOUD / SQUARECLOUD / RENDER):
+------------------------------------------------------------------------
+A) DISCLOUD / SQUARECLOUD:
+   - Compacte o CONTEÚDO de dentro da pasta bot-natal-miraculous (index.js e package.json na raiz).
+   - No painel do site, faça Commit / Upload do novo .zip mantendo a pasta auth_info.
+   - Clique em Restart / Reiniciar.
+
+B) RENDER / KOYEB / RAILWAY (VIA GITHUB):
+   - Suba os arquivos atualizados da pasta bot-natal-miraculous no seu repositório GitHub.
+   - Clique em Manual Deploy -> Deploy latest commit.
+   - O Dockerfile já instala o librsvg/ffmpeg automaticamente!

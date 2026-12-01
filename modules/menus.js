@@ -23,15 +23,11 @@ const { ALL_PERFIL_CUSTOM_COMMANDS } = require('./perfilCustom');
 const { ALL_JOGOS_V19_COMMANDS } = require('./jogosV19');
 const { ALL_MIRA_V19_COMMANDS } = require('./miraculousV19');
 const { V19_BY_CAT } = require('./expansaoV19');
-const { ALL_YANGV20_COMMANDS } = require('./yangHouseV20');
-const { ALL_REDES_COMMANDS } = require('./redesSociaisRP');
-const { ALL_IASUPREMA_COMMANDS } = require('./iaSupremaV20');
-const { ALL_RPGEXTRA_COMMANDS } = require('./rpgExtraV20');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuv20', 'menuredes', 'menuia', 'menurpgv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -43,30 +39,60 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
-  // === 4 NOVAS CATEGORIAS v20 · SUPREMO YANG HOUSE ===
   {
     cmd: 'menuv20',
-    nome: 'Novidades v20 · Kwagatama, Magicarrons & Akuma 6ª+',
-    sub: 'Evoluir, Kwagatama 100%, Renunciar, Amok, Talismã, Eventos & Resumo IA',
-    lista: ALL_YANGV20_COMMANDS
+    nome: 'NOVIDADES v20 · MIRACULOUS S6+',
+    sub: 'Kwagatama 100%, Magicarrons, Amokizar, Renunciar, Talismã, Akuma S6+ & OC',
+    lista: [
+      'magicarrons', 'darmagicarron', 'meusmagicarrons', 'kwagatama', 'falarportadores',
+      'amokizar', 'destruiramok', 'renunciar', 'talisma', 'miraculousladybug',
+      'akumas6', 'listaakumas6', 'akumaoc', 'addevento', 'verevento', 'marcarevento',
+      'resumir', 'resumiria', 'rankinginativos', 'maisoffline', 'vinculo',
+      'carinhokwami', 'brincarkwami', 'treinarkwami', 'musicaokwami', 'passearkwami', 'comidakwami'
+    ]
   },
   {
-    cmd: 'menuredes',
-    nome: 'Yang Net · Prints Reais X/Insta/Story/DM & IA Paris',
-    sub: 'Gera Prints Reais de Tweet, Instagram, Story, DM, Live + IA Portais Paris',
-    lista: ALL_REDES_COMMANDS
+    cmd: 'menutemplates',
+    nome: 'TEMPLATES DE APPS & AUTO-POST PARIS',
+    sub: 'Prints realistas de X/Tweet, Instagram Post, Story, DM, Perfil IG & TVi Paris',
+    lista: [
+      'tweet', 'instapost', 'instastory', 'printdm', 'printperfilig', 'plantaoparis',
+      'autopost', 'autopoststatus', 'noticiasparis', 'tweetia', 'postia', 'fofocaparis', 'ladyblogia'
+    ]
   },
   {
-    cmd: 'menuia',
-    nome: 'IA Suprema · +55 Comandos (Imagens IA & Criatividade)',
-    sub: 'Gerar Imagens IA (!gerarimg, !akumaimg), Fanfics, Plaquinhas & Utilidades',
-    lista: ALL_IASUPREMA_COMMANDS
+    cmd: 'menuia50',
+    nome: 'CENTRAL IA SUPREMA (+55 COMANDOS)',
+    sub: 'IA de Imagens, Akuma OC, Ficha OC, Cenas, Diários, Bios, Roteiros, Estudos & Mais',
+    lista: [
+      'imaginar', 'gerarimg', 'desenhar', 'akumaoc', 'sentimonstroia', 'planoheroi', 'planovilao',
+      'cenaia', 'dialogoia', 'monologochrysalis', 'fichaoc', 'historiaoc', 'poderoc', 'fusaoia',
+      'enigmaia', 'missaoia', 'reviravoltaia', 'npcparis', 'entrevistaladyblog', 'diarioluka',
+      'conselholuka', 'terapiakwami', 'profeciaia', 'armamiraculousia', 'vilaooc', 'resumocenaia',
+      'bioia', 'legendaia', 'threadia', 'roteirotiktok', 'ideiavideo', 'nomegrupoia', 'regrasia',
+      'anuncioia', 'criticaia', 'entrevistaia', 'mancheteia', 'slogania', 'hashtagsparis', 'nickia',
+      'conviteia', 'descgrupoia', 'poemaia', 'rapia', 'musicaia', 'cartaia', 'horoscopoia',
+      'sonhoia', 'conselhoia', 'debateria', 'traduziria', 'corrigiria', 'explicaria',
+      'resumotexto', 'quizia', 'historiaia', 'elogioia', 'desculpaia', 'cantadaia', 'teoriaia'
+    ]
   },
   {
-    cmd: 'menurpgv20',
-    nome: 'RPG Extra v20 · +110 Comandos (Vínculo Kwami & Baile)',
-    sub: '10 Comandos Vínculo Kwami + 100 Ações de Baile, Tática, Combate & Paris',
-    lista: ALL_RPGEXTRA_COMMANDS
+    cmd: 'menurpg100',
+    nome: 'MEGA RPG PARIS & EXTRAS (+110 CMDS)',
+    sub: 'Locais de Paris, Missões, Facções, Laços, Ações Sociais, Estética & Jogos Rápidos',
+    lista: [
+      'mapa', 'padaria', 'barcoliberty', 'torreeiffel', 'louvre', 'colegio', 'parque', 'esgotos',
+      'grandpalais', 'trocadero', 'pontedasartes', 'patrulhar', 'investigar', 'esconderijo',
+      'comprarcroissant', 'comprarmacaron', 'fama', 'diarioheroi', 'medalhas', 'inventario',
+      'usarpocao', 'equipar', 'missoesdiarias', 'aceitarmissao', 'concluirmissao',
+      'entrarherois', 'entrarviloes', 'virarcivil', 'rankherois', 'rankviloes', 'placarfaccao',
+      'climaemparis', 'horarioemparis', 'boletimparis', 'cardapiokwami', 'humor', 'setstatusrpg',
+      'relacionamento', 'pedirnamoro', 'melhoramigo', 'rival', 'abracar', 'cafune', 'tocarviolao',
+      'cantarpara', 'elogiar', 'provocar', 'desculpar', 'piscar', 'corar', 'dancar', 'enviarflor',
+      'enviarchocolate', 'brindar', 'selfie', 'proteger', 'sussurrar', 'desafiar', 'alianca',
+      'esquivar', 'contraataque', 'curaraliado', 'escudotime', 'batalharpg', 'abrirbau',
+      'fonte', 'kaomoji', 'divisoria', 'shipreal', 'sortearcena', 'verdade', 'desafio', 'boladecristal'
+    ]
   },
   // === 5 NOVAS CATEGORIAS v19 · MEGA ATUALIZAÇÃO ===
   {
@@ -119,7 +145,7 @@ const CATEGORIAS = [
     nome: 'Atividade, Ranking & Inativos do Grupo',
     sub: 'Top Ativos só deste grupo, Inativos (+1 dia + última msg) & Perfil',
     lista: [
-      'ativos', 'rankativo', 'inativos', 'offline', 'ultimamsg', 'perfil', 'level',
+      'ativos', 'rankativo', 'inativos', 'ultimamsg', 'perfil', 'level',
       'estatisticasgrupo', 'destaquesemana', 'tituloslevel', 'meuid'
     ]
   },
@@ -435,17 +461,8 @@ async function handleMenus(cmd, ctx) {
 
     const secoesLista = [
       {
-        title: '🌌 ɴᴏᴠɪᴅᴀᴅᴇs ᴠ20 · ʏᴀɴɢ ʜᴏᴜsᴇ, ʀᴇᴅᴇs & ɪᴀ sᴜᴘʀᴇᴍᴀ',
-        rows: CATEGORIAS.slice(0, 4).map(c => ({
-          header: `✦ ${c.lista.length} cmds`,
-          title: `◈ ${c.nome}`,
-          description: c.sub,
-          id: `${pref}${c.cmd}`
-        }))
-      },
-      {
-        title: '🌟 ᴘᴇʀғɪʟ ᴠɪᴘ, ᴊᴏɢᴏs & ᴍɪʀᴀᴄᴜʟᴏᴜs ʏᴀɴɢ ʜᴏᴜsᴇ',
-        rows: CATEGORIAS.slice(4, 9).map(c => ({
+        title: '🌟 ɴᴏᴠɪᴅᴀᴅᴇs ᴠ19 · ᴘᴇʀғɪʟ, ᴊᴏɢᴏs & ʏᴀɴɢ ʜᴏᴜsᴇ',
+        rows: CATEGORIAS.slice(0, 5).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -454,7 +471,7 @@ async function handleMenus(cmd, ctx) {
       },
       {
         title: '🐞 ɢᴜᴀʀᴅɪᴀ̃, ᴀᴛɪᴠɪᴅᴀᴅᴇ, ʀᴘ & ɪᴅᴇɴᴛɪᴅᴀᴅᴇ',
-        rows: CATEGORIAS.slice(9, 15).map(c => ({
+        rows: CATEGORIAS.slice(5, 11).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -463,7 +480,7 @@ async function handleMenus(cmd, ctx) {
       },
       {
         title: '◈ ᴅɪᴠᴇʀsᴀ̃ᴏ, ᴅᴏᴡɴʟᴏᴀᴅ, sᴛᴀᴛᴜs, ᴇғᴇɪᴛᴏs & ɢᴏʟᴅs',
-        rows: CATEGORIAS.slice(15, 21).map(c => ({
+        rows: CATEGORIAS.slice(11, 17).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -472,7 +489,7 @@ async function handleMenus(cmd, ctx) {
       },
       {
         title: '⚙ ᴀᴜᴛᴏᴍᴀ́ᴛɪᴄᴏs, ᴀᴅᴍ, ᴍɪʀᴀᴄᴜʟᴏᴜs, ᴋᴡᴀᴍɪ & ʀᴘɢ',
-        rows: CATEGORIAS.slice(21, 28).map(c => ({
+        rows: CATEGORIAS.slice(17, 24).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -481,7 +498,7 @@ async function handleMenus(cmd, ctx) {
       },
       {
         title: '♪ ɴᴀᴛᴀʟ, ᴇɴɪɢᴍᴀs, ᴄɪᴅᴀᴅᴇ ᴅᴏʀᴍᴇ, ᴍᴜ́sɪᴄᴀ & ᴀᴘᴘs',
-        rows: CATEGORIAS.slice(28, 35).map(c => ({
+        rows: CATEGORIAS.slice(24, 31).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,
@@ -490,7 +507,7 @@ async function handleMenus(cmd, ctx) {
       },
       {
         title: '★ sᴏᴄɪᴀʟ, ᴀʀᴇɴᴀ, ᴇsᴄᴏʟᴀ, ɢᴇᴇᴋ, ᴀʀᴛᴇs & ᴇxᴛʀᴀs',
-        rows: CATEGORIAS.slice(35).map(c => ({
+        rows: CATEGORIAS.slice(31).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
           description: c.sub,

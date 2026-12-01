@@ -5,91 +5,60 @@ const { spawnSync } = require('child_process');
 
 const FALLBACK_IMG = path.join(__dirname, '..', 'assets', 'imagens', 'fallback_card.png');
 
-
-// ============================================================================
-//  NORMALIZADOR DE FONTES UNICODE PARA SVG (CORRIGE OS QUADRADINHOS NO BANNER!)
-// ============================================================================
-const MAPA_UNIC_EXTRA = {
-  'ɑ':'a','⍺':'a','ᴀ':'A','ʙ':'B','ᴄ':'C','ᴅ':'D','ᑯ':'d','ᴇ':'E','ᧉ':'e','ꫀ':'e',
-  'ғ':'F','ɢ':'G','ց':'g','ʜ':'H','𝗁':'h','ɪ':'I','ꪱ':'i','ᴊ':'J','ᴋ':'K','𝗄':'k',
-  'ʟ':'L','ℓ':'l','ᴍ':'M','ꭑ':'m','ɴ':'N','ᥒ':'n','ᴏ':'O','᪈':'o','ᴘ':'P','ρ':'p',
-  'ǫ':'Q','ʀ':'R','ɾ':'r','s':'s','𝘀':'s','ᴛ':'T','𝗍':'t','ᴜ':'U','υ':'u','ᴠ':'V',
-  'ꪜ':'v','ᴡ':'W','ʏ':'Y','𝗒':'y','ᴢ':'Z','ƶ':'z','Ł':'L','ł':'l','Đ':'D','đ':'d',
-  'Ø':'O','ø':'o','ß':'ss','Æ':'AE','æ':'ae','Œ':'OE','œ':'oe','「':'[','」':']',
-  '『':'[','』':']','【':'[','】':']','〔':'(','〕':')','《':'«','》':'»','〈':'<','〉':'>',
-  '⚡':'*','✦':'*','✧':'*','◈':'*','❖':'*','★':'*','☆':'*','∞':'∞','♪':'♪','♫':'♫'
-};
-
-function mapearLetraMatematica(cp) {
-  // Mathematical Alphanumeric Symbols (U+1D400 .. U+1D7FF)
-  const ranges = [
-    [0x1D400, 0x1D419, 65], [0x1D41A, 0x1D433, 97], // Bold
-    [0x1D434, 0x1D44D, 65], [0x1D44E, 0x1D467, 97], // Italic
-    [0x1D468, 0x1D481, 65], [0x1D482, 0x1D49B, 97], // Bold Italic
-    [0x1D49C, 0x1D4B5, 65], [0x1D4B6, 0x1D4CF, 97], // Script
-    [0x1D4D0, 0x1D4E9, 65], [0x1D4EA, 0x1D503, 97], // Bold Script
-    [0x1D504, 0x1D51D, 65], [0x1D51E, 0x1D537, 97], // Fraktur
-    [0x1D538, 0x1D551, 65], [0x1D552, 0x1D56B, 97], // Double-struck
-    [0x1D56C, 0x1D585, 65], [0x1D586, 0x1D59F, 97], // Bold Fraktur
-    [0x1D5A0, 0x1D5B9, 65], [0x1D5BA, 0x1D5D3, 97], // Sans-serif
-    [0x1D5D4, 0x1D5ED, 65], [0x1D5EE, 0x1D607, 97], // Sans Bold
-    [0x1D608, 0x1D621, 65], [0x1D622, 0x1D63B, 97], // Sans Italic
-    [0x1D63C, 0x1D655, 65], [0x1D656, 0x1D66F, 97], // Sans Bold Italic
-    [0x1D670, 0x1D689, 65], [0x1D68A, 0x1D6A3, 97], // Monospace
-    [0x1D7CE, 0x1D7D7, 48], [0x1D7D8, 0x1D7E1, 48], // Digits
-    [0x1D7E2, 0x1D7EB, 48], [0x1D7EC, 0x1D7F5, 48], [0x1D7F6, 0x1D7FF, 48]
-  ];
-  for (const [s, e, base] of ranges) {
-    if (cp >= s && cp <= e) return String.fromCharCode(base + (cp - s));
-  }
-  // Exceptions in Letterlike Symbols (U+2100..U+214F)
-  const letterlike = {
-    0x2102:'C',0x210A:'g',0x210B:'H',0x210C:'H',0x210D:'H',0x210E:'h',0x2110:'I',0x2111:'I',
-    0x2112:'L',0x2113:'l',0x2115:'N',0x2119:'P',0x211A:'Q',0x211B:'R',0x211C:'R',0x211D:'R',
-    0x2124:'Z',0x2128:'Z',0x212C:'B',0x212D:'C',0x212F:'e',0x2130:'E',0x2131:'F',0x2133:'M',0x2134:'o'
-  };
-  if (letterlike[cp]) return letterlike[cp];
-  return null;
-}
-
-function sanitizarTextoSvg(str, fallback = '') {
-  let out = '';
-  for (const ch of String(str ?? '')) {
-    const cp = ch.codePointAt(0);
-    // Ignora variation selectors, zero-width e marcas combinantes isoladas estranhas (como 08EA)
-    if (cp === 0xFE0E || cp === 0xFE0F || cp === 0x200D || cp === 0x200B || cp === 0x200C) continue;
-    if (cp >= 0x0800 && cp <= 0x08FF) continue; // marcas árabes estéticas que viram 08EA
-    if (cp >= 0x1680 && cp <= 0x16FF) continue; // runas/ogham decorativas que viram 1695
-    if (cp >= 0x10000 && cp <= 0x10FFF) continue; // linear/egípcios tipo 𐚁
-    if (cp >= 0x13000 && cp <= 0x1345F) continue; // hieróglifos estéticos 𓍯
-    if (cp >= 0x1F000) {
-      // Remove emojis no SVG de texto puro (DejaVu Sans vira caixinha 01FAA9 / 01F40D)
-      continue;
-    }
-    const mathMapped = mapearLetraMatematica(cp);
-    if (mathMapped) { out += mathMapped; continue; }
-    if (MAPA_UNIC_EXTRA[ch]) { out += MAPA_UNIC_EXTRA[ch]; continue; }
-    // Mantém ASCII imprimível + Latin-1 / Latin Extended PT-BR + símbolos básicos suportados por DejaVu Sans
-    if (
-      (cp >= 0x0020 && cp <= 0x024F) ||
-      (cp >= 0x2010 && cp <= 0x203A) ||
-      (cp >= 0x2190 && cp <= 0x22FF) ||
-      (cp >= 0x2600 && cp <= 0x26FF)
-    ) {
-      out += ch;
-    }
-  }
-  const limpo = out.replace(/\s+/g, ' ').trim();
-  return limpo || fallback;
-}
-
 function esc(str) {
-  return sanitizarTextoSvg(str)
+  return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+
+function normalizarTextoBanner(str, maxLen = 28) {
+  let out = '';
+  for (const ch of String(str || '')) {
+    const cp = ch.codePointAt(0);
+    if (cp >= 0x1D400 && cp <= 0x1D7FF) {
+      const blocks = [
+        [0x1D400, 26, 65], [0x1D41A, 26, 97], [0x1D434, 26, 65], [0x1D44E, 26, 97],
+        [0x1D468, 26, 65], [0x1D482, 26, 97], [0x1D49C, 26, 65], [0x1D4B6, 26, 97],
+        [0x1D4D0, 26, 65], [0x1D4EA, 26, 97], [0x1D504, 26, 65], [0x1D51E, 26, 97],
+        [0x1D538, 26, 65], [0x1D552, 26, 97], [0x1D56C, 26, 65], [0x1D586, 26, 97],
+        [0x1D5A0, 26, 65], [0x1D5BA, 26, 97], [0x1D5D4, 26, 65], [0x1D5EE, 26, 97],
+        [0x1D608, 26, 65], [0x1D622, 26, 97], [0x1D63C, 26, 65], [0x1D656, 26, 97],
+        [0x1D670, 26, 65], [0x1D68A, 26, 97], [0x1D7CE, 10, 48], [0x1D7D8, 10, 48],
+        [0x1D7E2, 10, 48], [0x1D7EC, 10, 48], [0x1D7F6, 10, 48]
+      ];
+      let mapped = '';
+      for (const [start, len, baseCode] of blocks) {
+        if (cp >= start && cp < start + len) {
+          mapped = String.fromCharCode(baseCode + (cp - start));
+          break;
+        }
+      }
+      out += mapped;
+      continue;
+    }
+    if (cp >= 0xFF01 && cp <= 0xFF5E) {
+      out += String.fromCharCode(cp - 0xFEE0);
+      continue;
+    }
+    const mapaExtra = {
+      'Ł':'L','ł':'l','Ø':'O','ø':'o','ß':'ss','Æ':'AE','æ':'ae',
+      'ᴀ':'a','ʙ':'b','ᴄ':'c','ᴅ':'d','ᴇ':'e','ғ':'f','ɢ':'g','ʜ':'h','ɪ':'i','ᴊ':'j','ᴋ':'k',
+      'ʟ':'l','ᴍ':'m','ɴ':'n','ᴏ':'o','ᴘ':'p','ǫ':'q','ʀ':'r','ᴛ':'t','ᴜ':'u','ᴠ':'v','ᴡ':'w','ʏ':'y','ᴢ':'z',
+      'ₐ':'a','ₑ':'e','ᵢ':'i','ₒ':'o','ᵤ':'u','ˢ':'s','ᵃ':'a','ᵉ':'e','ⁱ':'i','ᵒ':'o','ᵘ':'u'
+    };
+    if (mapaExtra[ch]) { out += mapaExtra[ch]; continue; }
+    if (cp < 0x20 || (cp >= 0xFE00 && cp <= 0xFE0F) || cp === 0x200D || cp === 0x200B || cp === 0x200E || cp === 0x200F) continue;
+    if (cp <= 0x024F || (cp >= 0x2000 && cp <= 0x27BF)) {
+      out += ch;
+    }
+  }
+  const limpo = out.replace(/\s+/g, ' ').trim();
+  if (!limpo) return 'Membro';
+  return [...limpo].slice(0, maxLen).join('');
 }
 
 function snowSvg(w, h, count = 45) {
@@ -158,26 +127,26 @@ function svgToPng(svgString) {
  * 1. CARD DE LEVEL / PERFIL NATALINO COM FOTO DE PERFIL
  */
 const TEMAS_PERFIL = {
-  viper:        ['#061822', '#0f4c5c', '#1b8a78', '#48f5c7'],
-  noitesafira:  ['#050a1e', '#0c1e4a', '#1e3a8a', '#60a5fa'],
-  roxoimperial: ['#0e0521', '#2e1065', '#581c87', '#c084fc'],
-  azulmeianoite:['#030712', '#0f172a', '#1d4ed8', '#38bdf8'],
-  yanghouse:    ['#0a192f', '#134e4a', '#065f46', '#6ee7b7'],
-  ladybug:      ['#24060b', '#8c101b', '#d62828', '#ffccd5'],
-  catnoir:      ['#090b10', '#16241a', '#1b4332', '#52b788'],
-  chrysmion:    ['#140724', '#3c096c', '#7b2cbf', '#e0aaff'],
-  argos:        ['#06132b', '#0f2c59', '#1d4ed8', '#93c5fd'],
-  viperion_pro: ['#031a1c', '#0d4a4f', '#0f766e', '#2dd4bf'],
-  stellar:      ['#09061f', '#1e1b4b', '#312e81', '#818cf8'],
-  coquette:     ['#2d1022', '#6b2147', '#be185d', '#fbcfe8'],
-  eclipse:      ['#050509', '#181829', '#312e81', '#a78bfa'],
-  galaxia:      ['#0b0924', '#240046', '#3c096c', '#9d4edd'],
-  sakura:       ['#2b0d1f', '#72264f', '#c94a7c', '#ffc8dd'],
-  cyberpunk:    ['#090d1e', '#1a1040', '#0a3d62', '#00f5d4'],
-  ouro:         ['#1a1204', '#5c4009', '#b8860b', '#ffd700'],
-  gelo:         ['#061a2b', '#0d4f8b', '#38bdf8', '#e0f2fe'],
-  fogo:         ['#1f0704', '#7f1d1d', '#ea580c', '#fde047'],
-  floresta:     ['#071a12', '#14532d', '#15803d', '#86efac']
+  viper:      ['#061822', '#0f4c5c', '#1b8a78', '#48f5c7'],
+  yanghouse:  ['#0a192f', '#134e4a', '#065f46', '#6ee7b7'],
+  ladybug:    ['#24060b', '#8c101b', '#d62828', '#ffccd5'],
+  catnoir:    ['#090b10', '#16241a', '#1b4332', '#52b788'],
+  chrysmion:  ['#140724', '#3c096c', '#7b2cbf', '#e0aaff'],
+  galaxia:    ['#0b0924', '#240046', '#3c096c', '#9d4edd'],
+  sakura:     ['#2b0d1f', '#72264f', '#c94a7c', '#ffc8dd'],
+  cyberpunk:  ['#090d1e', '#1a1040', '#0a3d62', '#00f5d4'],
+  ouro:       ['#1a1204', '#5c4009', '#b8860b', '#ffd700'],
+  gelo:       ['#061a2b', '#0d4f8b', '#38bdf8', '#e0f2fe'],
+  fogo:       ['#1f0704', '#7f1d1d', '#ea580c', '#fde047'],
+  floresta:   ['#071a12', '#14532d', '#15803d', '#86efac'],
+  paris:      ['#1a1026', '#4a1d5c', '#9d4edd', '#f9a8d4'],
+  coquette:   ['#3b0d24', '#831843', '#db2777', '#fbcfe8'],
+  oceano:     ['#041526', '#0c4a6e', '#0284c7', '#7dd3fc'],
+  noite:      ['#05070e', '#111827', '#1f2937', '#a5b4fc'],
+  esmeralda:  ['#041f18', '#065f46', '#059669', '#6ee7b7'],
+  rubi:       ['#24040a', '#7f1d1d', '#be123c', '#fda4af'],
+  lunar:      ['#0f172a', '#312e81', '#4338ca', '#e0e7ff'],
+  melodia:    ['#071b26', '#0e7490', '#14b8a6', '#99f6e4']
 };
 
 async function gerarCardLevel({
@@ -187,17 +156,15 @@ async function gerarCardLevel({
   extraInfo = null
 }) {
   const w = 980, h = 440;
-  const cx = 162, cy = 204, radius = 102;
+  const cx = 160, cy = 200, radius = 102;
 
-  const temaKey = (custom?.tema && TEMAS_PERFIL[custom.tema]) ? custom.tema : 'noitesafira';
+  const temaKey = (custom?.tema && TEMAS_PERFIL[custom.tema]) ? custom.tema : 'viper';
   const [c1, c2, c3, accentDef] = TEMAS_PERFIL[temaKey];
   const accent = (custom?.cor && /^#[0-9a-f]{6}$/i.test(custom.cor)) ? custom.cor : accentDef;
 
   let bannerUri = null;
   if (custom?.bannerPath && fs.existsSync(custom.bannerPath)) {
     try { bannerUri = bufferToDataUri(fs.readFileSync(custom.bannerPath)); } catch {}
-  } else if (custom?.bannerBase64) {
-    try { bannerUri = bufferToDataUri(Buffer.from(custom.bannerBase64, 'base64')); } catch {}
   }
 
   let dataUri = null;
@@ -205,64 +172,56 @@ async function gerarCardLevel({
     dataUri = bufferToDataUri(avatarBuffer);
   } else if (custom?.avatarPath && fs.existsSync(custom.avatarPath)) {
     try { dataUri = bufferToDataUri(fs.readFileSync(custom.avatarPath)); } catch {}
-  } else if (custom?.avatarBase64) {
-    try { dataUri = bufferToDataUri(Buffer.from(custom.avatarBase64, 'base64')); } catch {}
   }
   if (!dataUri) dataUri = await urlToDataUri(avatarUrl);
 
-  const nomeLimpo = sanitizarTextoSvg(custom?.nick || nome || 'Membro', 'Portador').slice(0, 26);
-  const tituloExib = sanitizarTextoSvg(custom?.titulo || titulo || 'Estrela Ressonada', 'GUARDIAO').slice(0, 34);
-  const bioExib = sanitizarTextoSvg(custom?.bio || 'Personalize sua bio com !setbio e banner/GIF com !setbanner!', 'Perfil VIP').slice(0, 62);
-  const badgesExib = sanitizarTextoSvg(custom?.badges || '* VIP *', '* VIP *').slice(0, 20);
-  const userRede = sanitizarTextoSvg(custom?.userRede || '', '').slice(0, 28);
-  const personagem = sanitizarTextoSvg(custom?.personagem || extraInfo?.personagem || '', '').slice(0, 30);
+  const nomeExib = normalizarTextoBanner(custom?.nick || nome || 'Membro', 24);
+  const tituloExib = normalizarTextoBanner(custom?.titulo || titulo || 'Estrela Ressonada', 32);
+  const bioExib = normalizarTextoBanner(custom?.bio || 'Personalize seu perfil VIP com !ajudaperfil!', 60);
+  const badgesExib = normalizarTextoBanner(custom?.badges || '✦ ★ ∞', 16);
 
   const extras = [];
-  if (custom?.pronome) extras.push(sanitizarTextoSvg(custom.pronome));
-  if (custom?.signo) extras.push(`Signo: ${sanitizarTextoSvg(custom.signo)}`);
-  if (custom?.aniversario) extras.push(`Niver: ${sanitizarTextoSvg(custom.aniversario)}`);
-  if (custom?.musica) extras.push(`Som: ${sanitizarTextoSvg(custom.musica).slice(0, 22)}`);
-  const linhaExtras = extras.filter(Boolean).join('  •  ').slice(0, 72);
+  if (custom?.pronome) extras.push(normalizarTextoBanner(custom.pronome, 16));
+  if (custom?.signo) extras.push(`Signo: ${normalizarTextoBanner(custom.signo, 14)}`);
+  if (custom?.aniversario) extras.push(`Niver: ${normalizarTextoBanner(custom.aniversario, 12)}`);
+  if (custom?.musica) extras.push(`Som: ${normalizarTextoBanner(custom.musica, 20)}`);
+  const linhaExtras = extras.join('  •  ').slice(0, 72);
 
-  const miraLinhaParts = [];
-  if (extraInfo?.kwamiNome) miraLinhaParts.push(`Kwami: ${extraInfo.kwamiNome} (${extraInfo.vinculo ?? 60}%)`);
-  if (extraInfo?.kwagatama) miraLinhaParts.push('Kwagatama: ATIVO');
-  if (extraInfo?.magicarrons?.length) miraLinhaParts.push(`Magicarrons: ${extraInfo.magicarrons.length}`);
-  if (extraInfo?.talisma) miraLinhaParts.push('Talisma: OK');
-  const linhaMira = sanitizarTextoSvg(miraLinhaParts.join('  |  ')).slice(0, 72);
+  const miraLinha = [];
+  if (extraInfo?.miraculous) miraLinha.push(`Miraculous: ${normalizarTextoBanner(extraInfo.miraculous, 20)}`);
+  if (extraInfo?.kwami) miraLinha.push(`Kwami: ${normalizarTextoBanner(extraInfo.kwami, 16)}`);
+  if (typeof extraInfo?.vinculo === 'number') miraLinha.push(`Vinculo: ${extraInfo.vinculo}%`);
+  if (custom?.status) miraLinha.push(normalizarTextoBanner(custom.status, 24));
+  const linhaMira = miraLinha.join('  |  ').slice(0, 74);
 
-  const inicial = esc((nomeLimpo || 'U')[0].toUpperCase());
+  const inicial = esc((nomeExib || 'U')[0].toUpperCase());
   const moldura = custom?.moldura || 'dourada';
   let frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${accent}" stroke-width="7" />`;
   if (moldura === 'dupla') {
-    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 7}" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${accent}" stroke-width="6" />`;
+    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 8}" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${accent}" stroke-width="6" />`;
   } else if (moldura === 'neon') {
-    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 6}" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="12" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#ffffff" stroke-width="4" />`;
+    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 6}" fill="none" stroke="${accent}" stroke-opacity="0.48" stroke-width="11" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#ffffff" stroke-width="4" />`;
   } else if (moldura === 'coroa') {
-    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#ffd700" stroke-width="7" /><polygon points="${cx-34},${cy-radius-4} ${cx-20},${cy-radius-32} ${cx},${cy-radius-14} ${cx+20},${cy-radius-32} ${cx+34},${cy-radius-4}" fill="#ffd700" stroke="#7a4f00" stroke-width="2" />`;
-  } else if (moldura === 'safira') {
-    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 8}" fill="none" stroke="#60a5fa" stroke-dasharray="10 6" stroke-width="3" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#3b82f6" stroke-width="7" />`;
-  } else if (moldura === 'cristal') {
-    frameSvg = `<polygon points="${cx},${cy-radius-12} ${cx+radius+10},${cy} ${cx},${cy+radius+12} ${cx-radius-10},${cy}" fill="none" stroke="${accent}" stroke-opacity="0.55" stroke-width="3" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#e0f2fe" stroke-width="6" />`;
+    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#ffd700" stroke-width="7" /><polygon points="${cx-36},${cy-radius-4} ${cx-22},${cy-radius-34} ${cx},${cy-radius-14} ${cx+22},${cy-radius-34} ${cx+36},${cy-radius-4}" fill="#ffd700" stroke="#7a4f00" stroke-width="2" />`;
+  } else if (moldura === 'diamante') {
+    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 6}" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-dasharray="10 6" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#ffffff" stroke-width="5" />`;
   } else if (moldura === 'borboleta') {
-    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 6}" fill="none" stroke="#c084fc" stroke-width="4" stroke-dasharray="14 6" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#a855f7" stroke-width="7" />`;
-  } else if (moldura === 'estrela') {
-    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 8}" fill="none" stroke="#fde047" stroke-opacity="0.7" stroke-width="3" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${accent}" stroke-width="7" />`;
+    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 7}" fill="none" stroke="#c084fc" stroke-width="5" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#f0abfc" stroke-width="4" />`;
+  } else if (moldura === 'sakura') {
+    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 6}" fill="none" stroke="#f9a8d4" stroke-width="6" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#fff1f2" stroke-width="4" />`;
+  } else if (moldura === 'galaxia') {
+    frameSvg = `<circle cx="${cx}" cy="${cy}" r="${radius + 8}" fill="none" stroke="#818cf8" stroke-width="6" stroke-dasharray="16 6" /><circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${accent}" stroke-width="5" />`;
   }
-
-  const opacidade = Number(custom?.opacidade) >= 0.2 && Number(custom?.opacidade) <= 0.9 ? Number(custom.opacidade) : 0.56;
 
   const avatarPart = dataUri
     ? `<image href="${dataUri}" x="${cx - radius}" y="${cy - radius}" width="${radius * 2}" height="${radius * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)" />`
-    : `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="#1e293b" />
+    : `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="#1f4e3d" />
        <text x="${cx}" y="${cy + 26}" text-anchor="middle" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="74" font-weight="bold">${inicial}</text>`;
 
   const bannerPart = bannerUri
     ? `<image href="${bannerUri}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" />
-       <rect width="${w}" height="${h}" fill="#050b14" fill-opacity="${opacidade}" />`
+       <rect width="${w}" height="${h}" fill="#050b14" fill-opacity="0.58" />`
     : `<rect width="${w}" height="${h}" fill="url(#bg)" />`;
-
-  const subIdent = [personagem, userRede].filter(Boolean).join('  •  ');
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -277,28 +236,29 @@ async function gerarCardLevel({
     </clipPath>
   </defs>
   ${bannerPart}
-  ${snowSvg(w, h, 42)}
-  <rect x="12" y="12" width="${w - 24}" height="${h - 24}" rx="22" fill="none" stroke="${accent}" stroke-width="5" />
-  <rect x="284" y="32" width="662" height="376" rx="18" fill="#040814" fill-opacity="0.52" stroke="${accent}" stroke-opacity="0.48" stroke-width="2" />
+  ${snowSvg(w, h, 45)}
+  <rect x="12" y="12" width="${w - 24}" height="${h - 24}" rx="20" fill="none" stroke="${accent}" stroke-width="5" />
+  <rect x="282" y="30" width="662" height="380" rx="18" fill="#000000" fill-opacity="0.44" stroke="${accent}" stroke-opacity="0.5" stroke-width="2" />
   ${avatarPart}
   ${frameSvg}
 
-  <rect x="${cx - 64}" y="${cy + 78}" width="128" height="38" rx="16" fill="${c2}" stroke="${accent}" stroke-width="3" />
-  <text x="${cx}" y="${cy + 104}" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold">LVL ${esc(level)}</text>
+  <rect x="${cx - 64}" y="${cy + 78}" width="128" height="40" rx="16" fill="${c2}" stroke="${accent}" stroke-width="3" />
+  <text x="${cx}" y="${cy + 105}" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold">LVL ${esc(level)}</text>
 
-  <text x="310" y="72" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">${esc(tituloExib.toUpperCase())}</text>
+  <text x="308" y="72" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">${esc(tituloExib.toUpperCase())}</text>
   <text x="920" y="72" text-anchor="end" fill="#ffd700" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold">${esc(badgesExib)}</text>
 
-  <text x="310" y="120" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="bold">${esc(nomeLimpo)}</text>
-  ${subIdent ? `<text x="310" y="148" fill="#93c5fd" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="bold">${esc(subIdent)}</text>` : ''}
-  <text x="310" y="${subIdent ? 178 : 158}" fill="#cbd5e1" font-family="DejaVu Sans, sans-serif" font-size="17" font-style="italic">"${esc(bioExib)}"</text>
+  <text x="308" y="122" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="bold">${esc(nomeExib)}</text>
+  <text x="308" y="156" fill="#cbd5e1" font-family="DejaVu Sans, sans-serif" font-size="17" font-style="italic">"${esc(bioExib)}"</text>
 
-  <text x="310" y="218" fill="#e2f8f0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">RANK: #${esc(posicao)}   |   MENSAGENS: ${esc(msgs)}</text>
-  ${barSvg(310, 234, 608, 34, xp / (xpProx || 100), accent, `XP: ${xp} / ${xpProx}`)}
-  <text x="310" y="296" fill="#ffd700" font-family="DejaVu Sans, sans-serif" font-size="16">Faltam ${Math.max(0, (xpProx || 100) - (xp || 0))} XP para o Nivel ${(level || 1) + 1}</text>
+  <text x="308" y="200" fill="#e2f8f0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">RANK: #${esc(posicao)}   |   MENSAGENS: ${esc(msgs)}</text>
+  ${barSvg(308, 220, 610, 34, xp / (xpProx || 100), accent, `XP: ${xp} / ${xpProx}`)}
+  <text x="308" y="282" fill="#ffd700" font-family="DejaVu Sans, sans-serif" font-size="16">Faltam ${Math.max(0, (xpProx || 100) - (xp || 0))} XP para o Nivel ${(level || 1) + 1}</text>
 
-  ${linhaMira ? `<rect x="310" y="312" width="608" height="32" rx="10" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-opacity="0.4" stroke-width="1.5" /><text x="324" y="333" fill="#e0f2fe" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">${esc(linhaMira)}</text>` : ''}
-  ${linhaExtras ? `<text x="310" y="376" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">${esc(linhaExtras)}</text>` : `<text x="310" y="376" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="14">Use !menuperfil para trocar banner/GIF, nick, temas (20), moldura e bio</text>`}
+  <rect x="308" y="302" width="610" height="42" rx="10" fill="#ffffff" fill-opacity="0.08" />
+  <text x="322" y="328" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold">${esc(linhaMira || 'Use !escolhermiraculous e !vinculo para exibir seu Kwami aqui!')}</text>
+
+  <text x="308" y="382" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">${esc(linhaExtras || 'Personalize com !setnick, !setbio, !setbanner, !setavatar, !settemaperfil')}</text>
 </svg>`;
   return svgToPng(svg);
 }
@@ -734,13 +694,15 @@ async function gerarCardKwami(kwami, estado) {
   const cor = kwami.cor || '#d62828';
   const inicial = esc((kwami.nome || 'K')[0].toUpperCase());
 
-  // Prioriza foto/thumb customizada do !setfotokwami em TODOS os cards!
+  // Procura foto real do Kwami em assets/kwamis/<id>.jpg|.png
   let kwFotoUri = null;
-  try {
-    const { buscarFotoCardKwami } = require('./kwamiMedia');
-    const fotoP = buscarFotoCardKwami(kwami.id);
-    if (fotoP && fs.existsSync(fotoP)) kwFotoUri = bufferToDataUri(fs.readFileSync(fotoP));
-  } catch {}
+  const kwDir = path.join(__dirname, '..', 'assets', 'kwamis');
+  for (const ext of ['.jpg', '.jpeg', '.png', '.webp']) {
+    const p = path.join(kwDir, `${kwami.id}${ext}`);
+    if (fs.existsSync(p)) {
+      try { kwFotoUri = bufferToDataUri(fs.readFileSync(p)); break; } catch {}
+    }
+  }
 
   const retratoKwami = kwFotoUri
     ? `<circle cx="165" cy="210" r="110" fill="#ffffff" fill-opacity="0.15" />
@@ -1328,12 +1290,12 @@ function gerarWallpaperFallback(termo = 'ViperBot Paris') {
 }
 
 module.exports = {
-  TEMAS_PERFIL,
-  sanitizarTextoSvg,
-  svgToPng,
+  esc,
+  normalizarTextoBanner,
   bufferToDataUri,
   urlToDataUri,
-  esc,
+  svgToPng,
+  TEMAS_PERFIL,
   gerarCardLevel,
   gerarCardRanking,
   gerarCardAnagrama,

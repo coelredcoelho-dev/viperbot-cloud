@@ -2,6 +2,7 @@ const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, escolher, montarPlacaSimih, aplicarFonte, estilizarBoldItalic } = require('../utils/natal');
 const { gerarCardDisfarce, gerarCardProdigio, gerarCardFusao } = require('../utils/graphics');
 const { enviarComMidiaKwami } = require('../utils/kwamiMedia');
+const { gerarTextoIA } = require('../utils/aiEngine');
 const kwData = require('../data/kwamis_db.json');
 const miraData = require('../data/miraculous_db.json');
 
@@ -229,28 +230,46 @@ async function handleMiraculousV19(cmd, ctx) {
   // ==================== 1. RESUMIR RPG (SOMENTE PLAQUINHAS!) ====================
   if (['resumirrpg', 'resumir', 'rpgplaquinhas'].includes(cmd)) {
     const db = loadDB('rpg_plaquinhas_log', {});
-    const lista = db[from] || [];
+    const evDb = loadDB('eventos_cenario_v20', {});
+    const evAtual = evDb[from] || null;
+    let lista = db[from] || [];
+
+    if (evAtual?.ts) {
+      const desdeEvento = lista.filter(p => (p.ts || 0) >= evAtual.ts);
+      if (desdeEvento.length > 0) lista = desdeEvento;
+    }
+
     if (!lista.length) {
       await sock.sendMessage(from, {
         text: decorarNatal(
-          'Resumo do RPG · Sem Plaquinhas Ainda',
-          '◈ Ainda não capturei nenhuma *plaquinha de RPG* neste grupo desde que o bot ligou!\n\n✦ Assim que o pessoal mandar plaquinhas (com Ação / Fala / Pensamento), eu salvo automaticamente e pulo as conversas normais — depois basta digitar *!resumirrpg*!'
+          'Resumo IA do RPG · Sem Plaquinhas Ainda',
+          '◈ Ainda não capturei nenhuma *plaquinha de RPG* neste cenário!\n\n✦ Assim que o pessoal mandar plaquinhas (Ação / Fala / Pensamento), eu salvo automaticamente ignorando conversas normais — depois basta digitar *!resumir*!\n› Dica ADM: use *!addevento <texto>* ou *!marcarevento <cenário>* para definir o início da cena.'
         )
       }, { quoted: msg });
       return true;
     }
-    const qtd = Math.max(3, Math.min(35, parseInt(args[0], 10) || 20));
+
+    const qtd = Math.max(4, Math.min(45, parseInt(args[0], 10) || 30));
     const recorte = lista.slice(-qtd);
-    const corpo = recorte.map((p, idx) => {
+    const bruto = recorte.map((p, i) => `${i + 1}. [${p.hora}] ${p.personagem} (${p.autor}) -> Ação: ${p.acao || '-'} | Fala: ${p.fala || '-'}`).join('\n');
+
+    const resumoIA = await gerarTextoIA(
+      'Você é o narrador oficial de um RPG de Miraculous no WhatsApp. Com base nas plaquinhas abaixo, faça um resumo claro, detalhado e fácil de ler em português dividido em:\n1) *Resumo do Que Aconteceu* (o desenrolar da história até aqui)\n2) *Onde Estão Agora* (local exato atual, quem está com quem e o que acabou de acontecer)\n3) *Personagens Ativos* (estado rápido de cada um)\n4) *Como Entrar na Cena* (dica rápida de 1 linha).',
+      `Cenário/Evento inicial: ${evAtual ? evAtual.texto : 'Cena atual do grupo'}\n\nPlaquinhas (${recorte.length}):\n${bruto}`,
+      { maxChars: 1850 }
+    );
+
+    const ultima = recorte[recorte.length - 1];
+    const fallback = recorte.slice(-12).map((p, idx) => {
       const linhaAcao = p.acao ? `\n   ◈ _${p.acao}_` : '';
       const linhaFala = p.fala ? `\n   💬 “${p.fala}”` : '';
       return `*${idx + 1}. [${p.hora}] ${p.personagem}* (${p.autor})${linhaAcao}${linhaFala}`;
-    }).join('\n\n');
+    }).join('\n\n') + `\n\n📍 *Último turno (${ultima.hora}):* ${ultima.personagem} — ${ultima.acao}`;
 
     await sock.sendMessage(from, {
       text: decorarNatal(
-        `Resumo do RPG · Últimas ${recorte.length} Plaquinhas`,
-        `✦ _Mensagens comuns foram ignoradas automaticamente._\n\n${corpo}\n\n› Total guardado neste grupo: *${lista.length} plaquinhas* · Limpar com *!limparresumir*`
+        `Resumo IA do RPG · ${evAtual?.titulo || `Últimas ${recorte.length} Plaquinhas`}`,
+        `✦ _Analisadas ${recorte.length} plaquinhas (conversas comuns ignoradas)._\n\n${resumoIA || fallback}\n\n› Total guardado: *${lista.length}* · Novo cenário: *!addevento* · Limpar: *!limparresumir*`
       )
     }, { quoted: msg });
     return true;

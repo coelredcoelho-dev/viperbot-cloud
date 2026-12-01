@@ -103,7 +103,7 @@ async function handleKwami(cmd, ctx) {
       st.energia = Math.max(0, st.energia - 25);
       st.vinculo = Math.min(100, st.vinculo + 8);
       saveDB('kwamis_users', db);
-      await enviarComMidiaKwami(sock, from, msg, alvo.id, decorarNatal(
+      await enviarGifOuImagem(sock, from, msg, GIF_KWAMI, decorarNatal(
         `⚡ PODER ATIVADO: ${alvo.poder.toUpperCase()}`,
         `🦋 *${pushName}* invocou a magia de *${alvo.nome}* (${alvo.miraculous})!\n✨ *${alvo.frase}*\n🔋 Energia restante: ${st.energia}% | ❤️ Vínculo: ${st.vinculo}%`
       ));
@@ -118,9 +118,9 @@ async function handleKwami(cmd, ctx) {
     st.fome = Math.min(100, st.fome + c.energia);
     st.vinculo = Math.min(100, st.vinculo + 5);
     saveDB('kwamis_users', db);
-    await enviarComMidiaKwami(sock, from, msg, kw.id, decorarNatal(
+    await enviarGifOuImagem(sock, from, msg, GIF_KWAMI, decorarNatal(
       `🍪 LANCHE MÁGICO: ${c.nome}`,
-      `🦋 *${kw.nome}* comeu *${c.nome}* flutuando feliz!\n🔋 Energia: ${st.energia}% | 🍽️ Saciedade: ${st.fome}% | ❤️ Vínculo: ${st.vinculo}%`
+      `🦋 *${kw.nome}* comeu *${c.nome}* flutuando feliz em volta da árvore de Natal!\n🔋 Energia: ${st.energia}% | 🍽️ Saciedade: ${st.fome}% | ❤️ Vínculo: ${st.vinculo}%`
     ));
     return true;
   }
@@ -157,7 +157,7 @@ async function handleKwami(cmd, ctx) {
       st.energia = Math.max(0, st.energia - 20);
       st.vinculo = Math.min(100, st.vinculo + 6);
       saveDB('kwamis_users', db);
-      await enviarComMidiaKwami(sock, from, msg, kw.id, decorarNatal(`✨ TRANSFORMAÇÃO!`, `🗣️ *"${kw.frase}"*\n\n🌟 *${pushName}* se transformou com o Miraculous de *${kw.miraculous}*! Poder *${kw.poder}* pronto para ação!`));
+      await enviarGifOuImagem(sock, from, msg, GIF_KWAMI, decorarNatal(`✨ TRANSFORMAÇÃO!`, `🗣️ *"${kw.frase}"*\n\n🌟 *${pushName}* se transformou com o Miraculous de *${kw.miraculous}*! Poder *${kw.poder}* pronto para ação!`));
       return true;
     }
     if (cmd === 'kwamidestransformar') {
@@ -197,7 +197,7 @@ async function handleKwami(cmd, ctx) {
       st.kwamiId = sort.id;
       saveDB('kwamis_users', db);
       const card = await gerarCardKwami(sort, st);
-      await enviarComMidiaKwami(sock, from, msg, sort.id, decorarNatal('🎲 DESTINO ESCOLHEU SEU KWAMI!', `🦋 *${sort.nome}* (${sort.miraculous}) escolheu *${pushName}*!`), card);
+      await sock.sendMessage(from, { image: card, caption: decorarNatal('🎲 DESTINO ESCOLHEU SEU KWAMI!', `🦋 *${sort.nome}* (${sort.miraculous}) escolheu *${pushName}*!`) }, { quoted: msg });
       return true;
     }
     if (cmd === 'kwamiranking') {
@@ -210,10 +210,12 @@ async function handleKwami(cmd, ctx) {
 
     st.vinculo = Math.min(100, st.vinculo + 4);
     saveDB('kwamis_users', db);
-    await enviarComMidiaKwami(sock, from, msg, kw.id, decorarNatal(
-      `🦋 ${acao.nome.toUpperCase()}`,
-      `✨ *${pushName}* e *${kw.nome}* (${kw.miraculous}) executaram: *${acao.nome}*!\n🔋 Energia: ${st.energia}% | ❤️ Vínculo: ${st.vinculo}% | 🍪 Favorita: ${kw.comida}`
-    ));
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        `🦋 ${acao.nome.toUpperCase()}`,
+        `✨ *${pushName}* e *${kw.nome}* (${kw.miraculous}) executaram: *${acao.nome}*!\n🔋 Energia: ${st.energia}% | ❤️ Vínculo: ${st.vinculo}% | 🍪 Favorita: ${kw.comida}`
+      )
+    }, { quoted: msg });
     return true;
   }
 

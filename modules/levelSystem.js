@@ -142,7 +142,7 @@ async function registrarAtividadeMensagem(sock, from, msg, sender, pushName, tex
 
 const ALL_LEVEL_UTIL_COMMANDS = [
   'perfil', 'level', 'nivel', 'xp', 'rankativo', 'rankingativo', 'topativos', 'topmensagens',
-  'meurank', 'atividade', 'ativos', 'inativos', 'offline', 'ausentes', 'ultimamsg', 'estatisticasgrupo', 'meuprogresso', 'tituloslevel',
+  'meurank', 'atividade', 'ativos', 'inativos', 'ultimamsg', 'estatisticasgrupo', 'meuprogresso', 'tituloslevel',
   'meuid', 'meunivel', 'xpfaltando', 'totalmensagens', 'destaquesemana',
   'wiki', 'wikipedia', 'pesquisar', 'miraculouswiki', 'definir', 'significado',
   'resumirwiki', 'biografia', 'curiosidadewiki', 'buscarinfo',
@@ -159,31 +159,69 @@ async function handleLevelAndUtils(cmd, ctx) {
   const g = dbAll[from] || {};
   const ordenados = Object.values(g).sort((a, b) => b.msgs - a.msgs || b.level - a.level);
 
-  // 1. PERFIL COMPLETO VIP + MIRACULOUS (UNIFICADO v20!)
+  // 1. PERFIL COM FOTO (APENAS DADOS DESTE GRUPO!)
   if (['perfil', 'level', 'nivel', 'xp', 'meurank', 'atividade', 'meuprogresso', 'meunivel', 'xpfaltando'].includes(cmd)) {
-    const { renderizarCardPerfil } = require('./perfilCustom');
     const alvoJid = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
       || msg.message?.extendedTextMessage?.contextInfo?.participant
       || sender;
-    const { card, u, pos, custom, extraInfo } = await renderizarCardPerfil(sock, from, alvoJid, alvoJid === sender ? pushName : alvoJid.split('@')[0]);
+    const u = encontrarRegistroUsuario(g, alvoJid) || { id: alvoJid, nome: alvoJid === sender ? pushName : alvoJid.split('@')[0], msgs: 1, xp: 10, level: 1 };
+    const pos = Math.max(1, ordenados.findIndex(x => x.id === alvoJid) + 1);
+    let avatarUrl = null;
+    try { avatarUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
 
-    const cap =
-      `✦ *Membro:* @${alvoJid.split('@')[0]}\n` +
-      (custom?.personagem || extraInfo.personagem ? `🎭 *Personagem:* ${custom?.personagem || extraInfo.personagem}\n` : '') +
-      (custom?.userRede ? `📱 *Rede:* ${custom.userRede}\n` : '') +
-      `◈ *Posição no grupo:* #${pos}  │  *Nível:* ${u.level} (${getTituloLevel(u.level)})\n` +
-      `◈ *XP:* ${u.xp}/${xpNecessario(u.level)}  │  *Mensagens:* ${u.msgs}\n` +
-      (extraInfo.kwamiNome ? `🦋 *Kwami:* ${extraInfo.kwamiNome} — Vínculo *${extraInfo.vinculo}%*${extraInfo.kwagatama ? ' · 💎 Kwagatama ✓' : ''}\n` : '') +
-      (extraInfo.magicarrons?.length ? `✨ *Magicarrons:* ${extraInfo.magicarrons.join(', ')}\n` : '') +
-      (extraInfo.talisma ? `🛡️ *Talismã Mágico:* Protegido ✓\n` : '') +
-      (extraInfo.sentimonstro ? `🦚 *Sentimonstro:* ${extraInfo.sentimonstro.nome}\n` : '') +
-      (custom?.bio ? `📝 _“${custom.bio}”_\n` : '') +
-      `\n› Personalize banner/GIF, bio, temas e avatar em *!menuperfil*!`;
+    const perfisCustom = loadDB('perfil_custom', {});
+    const kAlvo = normalizarJidChave(alvoJid);
+    const customAlvo = perfisCustom[kAlvo] || perfisCustom[alvoJid] || null;
+    const idDb = loadDB('identidades_por_grupo', {});
+    const identAlvo = idDb[from]?.[alvoJid] || idDb[from]?.[kAlvo] || null;
+    const vincDb = loadDB('kwami_vinculos_v20', {});
+    const vincAlvo = vincDb[from]?.[kAlvo] || vincDb[from]?.[alvoJid] || null;
 
-    await sock.sendMessage(from, card
-      ? { image: card, caption: decorarNatal(`Perfil VIP · ${custom?.nick || u.nome}`, cap), mentions: [alvoJid] }
-      : { text: decorarNatal(`Perfil VIP · ${custom?.nick || u.nome}`, cap), mentions: [alvoJid] },
-      { quoted: msg });
+    const card = await gerarCardLevel({
+      nome: u.nome || pushName,
+      avatarUrl,
+      level: u.level,
+      xp: u.xp,
+      xpProx: xpNecessario(u.level),
+      posicao: pos,
+      msgs: u.msgs,
+      titulo: customAlvo?.titulo || getTituloLevel(u.level),
+      custom: customAlvo,
+      extraInfo: {
+        miraculous: identAlvo?.miraculous || '',
+        kwami: identAlvo?.kwamiNome || '',
+        vinculo: typeof vincAlvo?.vinculo === 'number' ? vincAlvo.vinculo : null
+      }
+    });
+
+    const linhasPerfil = [
+      `✦ *Membro:* @${alvoJid.split('@')[0]}`,
+      `◈ *Nick VIP:* ${customAlvo?.nick || u.nome}  │  *Badges:* ${customAlvo?.badges || '✦ 🐍 ∞'}`,
+      `◈ *Bio:* _${customAlvo?.bio || 'Use !setbio para escrever sua bio!'} _`,
+      `◈ *Rank neste grupo:* #${pos}  │  *Nível:* ${u.level} (${customAlvo?.titulo || getTituloLevel(u.level)})`,
+      `◈ *XP:* ${u.xp}/${xpNecessario(u.level)}  │  *Mensagens:* ${u.msgs}`,
+      `◈ *Tema:* ${customAlvo?.tema || 'viper'}  │  *Banner:* ${customAlvo?.bannerPath ? 'Personalizado ✓' : 'Gradiente'}  │  *Avatar:* ${customAlvo?.avatarPath ? 'Personalizado ✓' : 'WhatsApp'}`
+    ];
+    if (identAlvo) {
+      linhasPerfil.push(`🦋 *Miraculous:* ${identAlvo.miraculous} (*${identAlvo.heroi}*)  │  *Kwami:* ${identAlvo.kwamiNome}`);
+    }
+    if (vincAlvo) {
+      linhasPerfil.push(`💫 *Vínculo Kwami:* ${vincAlvo.vinculo}%  │  *Kwagatama:* ${vincAlvo.kwagatama ? 'Sim 🔮' : 'Não'}`);
+    }
+    if (customAlvo?.pronome || customAlvo?.signo || customAlvo?.aniversario) {
+      linhasPerfil.push(`✧ *Info:* ${[customAlvo.pronome, customAlvo.signo, customAlvo.aniversario].filter(Boolean).join(' · ')}`);
+    }
+    if (customAlvo?.musica) linhasPerfil.push(`♪ *Música:* ${customAlvo.musica}`);
+    if (customAlvo?.frase) linhasPerfil.push(`
+«♪ _"${customAlvo.frase}"_ ♪»`);
+    linhasPerfil.push(`
+› Personalize tudo com *!ajudaperfil* (*!setbanner*, *!setbio*, *!setavatar*, *!settemaperfil*)!`);
+
+    await sock.sendMessage(from, {
+      image: card,
+      caption: decorarNatal(`Perfil Completo · ${customAlvo?.nick || u.nome}`, linhasPerfil.join('\n')),
+      mentions: [alvoJid]
+    }, { quoted: msg });
     return true;
   }
 
@@ -221,31 +259,16 @@ async function handleLevelAndUtils(cmd, ctx) {
     return true;
   }
 
-  // 3. INATIVOS / OFFLINE DO GRUPO (CORRIGIDO v20: ANALISA QUEM ESTÁ HÁ MAIS TEMPO OFFLINE!)
-  if (cmd === 'inativos' || cmd === 'offline' || cmd === 'ausentes') {
+  // 3. INATIVOS DO GRUPO (CORRIGIDO v19: RESOLVE @lid / @s.whatsapp.net E NÃO MARCA QUEM FALOU!)
+  if (cmd === 'inativos') {
     if (!from.endsWith('@g.us')) {
-      await sock.sendMessage(from, { text: decorarNatal('Inativos / Offline', '◈ Use este comando dentro de um grupo!') }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Inativos', '◈ Use este comando dentro de um grupo!') }, { quoted: msg });
       return true;
     }
-
-    const argRaw = String(args[0] || '').toLowerCase().trim();
-    let limiteMs = 0;
-    let rotuloFiltro = 'Ranking Completo (Mais Tempo Offline Primeiro)';
-    if (argRaw) {
-      const mH = argRaw.match(/^(\d+)h$/);
-      const mD = argRaw.match(/^(\d+)d?$/);
-      if (mH) {
-        const hrs = Math.max(1, Math.min(720, parseInt(mH[1], 10)));
-        limiteMs = hrs * 3600000;
-        rotuloFiltro = `Offline há +${hrs}h`;
-      } else if (mD) {
-        const dias = Math.max(1, Math.min(60, parseInt(mD[1], 10)));
-        limiteMs = dias * 86400000;
-        rotuloFiltro = `Offline há +${dias} dia(s)`;
-      }
-    }
-
+    const diasMin = Math.max(1, Math.min(30, parseInt(args[0], 10) || 1));
     const agora = Date.now();
+    const LIMITE_MS = diasMin * 24 * 60 * 60 * 1000;
+
     let participantesObjs = [];
     try {
       const meta = await sock.groupMetadata(from);
@@ -254,8 +277,9 @@ async function handleLevelAndUtils(cmd, ctx) {
 
     const botNum = extrairNumeroLimpo(sock.user?.id || '');
     const botLid = extrairNumeroLimpo(sock.user?.lid || '');
-    const comRegistro = [];
+    const listaInativos = [];
     const semRegistro = [];
+    let totalAtivosRecentes = 0;
 
     for (const pObj of participantesObjs) {
       const pid = pObj.id;
@@ -265,45 +289,52 @@ async function handleLevelAndUtils(cmd, ctx) {
 
       const reg = encontrarRegistroUsuario(g, pid, pObj);
       if (reg && reg.ultimaMsgTs) {
-        const diff = Math.max(0, agora - reg.ultimaMsgTs);
-        comRegistro.push({
-          id: pid,
-          diff,
-          msgs: reg.msgs || 1,
-          ultimaMsg: reg.ultimaMsgTexto || '[Mensagem]',
-          dataStr: new Date(reg.ultimaMsgTs).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
-        });
+        const diff = agora - reg.ultimaMsgTs;
+        if (diff >= LIMITE_MS) {
+          listaInativos.push({
+            id: pid,
+            diff,
+            dias: Math.floor(diff / (24 * 60 * 60 * 1000)),
+            ultimaMsg: reg.ultimaMsgTexto || '[Mensagem]',
+            dataStr: new Date(reg.ultimaMsgTs).toLocaleDateString('pt-BR')
+          });
+        } else {
+          totalAtivosRecentes += 1;
+        }
       } else {
         semRegistro.push(pid);
       }
     }
 
-    comRegistro.sort((a, b) => b.diff - a.diff);
-    const filtrados = limiteMs > 0 ? comRegistro.filter(x => x.diff >= limiteMs) : comRegistro;
+    listaInativos.sort((a, b) => b.diff - a.diff);
 
-    const topComReg = filtrados.slice(0, 18);
-    const topSemReg = semRegistro.slice(0, 12);
-    const mentions = [...new Set([...topComReg.map(x => x.id), ...topSemReg])];
+    if (!listaInativos.length) {
+      const extraSem = semRegistro.length
+        ? `\n\n◈ *Ainda sem mensagem registrada desde que o bot ligou (${semRegistro.length}):*\n` +
+          semRegistro.slice(0, 15).map(id => `› @${id.split('@')[0]}`).join('\n')
+        : '';
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          `Inativos do Grupo (+${diasMin} dia${diasMin > 1 ? 's' : ''})`,
+          `✦ Nenhum membro com mensagem anterior está há *${diasMin}+ dia(s)* sem falar!\n◈ *Membros ativos recentemente:* ${totalAtivosRecentes}` + extraSem
+        ),
+        mentions: semRegistro.slice(0, 15)
+      }, { quoted: msg });
+      return true;
+    }
 
-    const linhasCom = topComReg.map((x, i) => {
-      const icone = x.diff >= 3 * 86400000 ? '🔴' : x.diff >= 86400000 ? '🟠' : x.diff >= 6 * 3600000 ? '🟡' : '🟢';
-      return `${i + 1}. ${icone} @${x.id.split('@')[0]} — *${formatarTempoAusente(x.diff)}* offline (${x.msgs} msgs)\n   └ _Última (${x.dataStr}): "${x.ultimaMsg}"_`;
-    }).join('\n');
-
-    const blocoSem = topSemReg.length
-      ? `\n\n⚫ *Sem nenhuma mensagem registrada ainda (${semRegistro.length}):*\n` +
-        topSemReg.map(id => `› @${id.split('@')[0]}`).join('\n')
-      : '';
-
-    const resumoAtivos = comRegistro.filter(x => x.diff < 86400000).length;
+    const topInativos = listaInativos.slice(0, 20);
+    const mentions = topInativos.map(x => x.id);
+    const linhas = topInativos.map((x, i) =>
+      `${i + 1}. ❄ @${x.id.split('@')[0]} — *${formatarTempoAusente(x.diff)}* sem falar\n   └ _Última msg (${x.dataStr}): "${x.ultimaMsg}"_`
+    ).join('\n');
 
     await sock.sendMessage(from, {
       text: decorarNatal(
-        `Análise de Inatividade · ${rotuloFiltro}`,
-        (linhasCom || '✦ Nenhum membro com mensagem registrada atingiu este filtro ainda!') +
-        blocoSem +
-        `\n\n📊 *Resumo:* ${resumoAtivos} ativo(s) nas últimas 24h │ ${semRegistro.length} sem registro\n` +
-        `› *Filtros:* *!offline* (todos) · *!inativos 12h* · *!inativos 3* (3 dias)`
+        `Mais Inativos do Grupo (+${diasMin} dia${diasMin > 1 ? 's' : ''})`,
+        `${linhas}\n\n✦ *Ativos recentemente (ignorados corretamente):* ${totalAtivosRecentes}` +
+        (semRegistro.length ? `\n◈ _Outros ${semRegistro.length} membro(s) nunca falaram desde o início da memória._` : '') +
+        `\n› Dica: use *!inativos 3* para filtrar quem está há +3 dias sem falar.`
       ),
       mentions
     }, { quoted: msg });

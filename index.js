@@ -86,10 +86,8 @@ const { handlePerfilCustom, ALL_PERFIL_CUSTOM_COMMANDS } = require('./modules/pe
 const { handleJogosV19, verificarRespostaJogosV19, ALL_JOGOS_V19_COMMANDS } = require('./modules/jogosV19');
 const { handleMiraculousV19, processarEventosV19, ALL_MIRA_V19_COMMANDS } = require('./modules/miraculousV19');
 const { handleExpansaoV19, V19_ALL_CMDS } = require('./modules/expansaoV19');
-const { handleYangHouseV20, ALL_YANGV20_COMMANDS } = require('./modules/yangHouseV20');
-const { handleRedesSociaisRP, processarIARedesAuto, ALL_REDES_COMMANDS } = require('./modules/redesSociaisRP');
-const { handleIASupremaV20, ALL_IASUPREMA_COMMANDS } = require('./modules/iaSupremaV20');
-const { handleRpgExtraV20, ALL_RPGEXTRA_COMMANDS } = require('./modules/rpgExtraV20');
+const { handleV20Supremo, processarAutoPostParis, ALL_V20_COMMANDS } = require('./modules/v20Supremo');
+const { handleExpansaoV20, ALL_EXPANSAO_V20_COMMANDS } = require('./modules/expansaoV20');
 
 // Lista limpa de comandos principais priorizados para sugestão quando o usuário digita errado
 const COMANDOS_PARA_SUGESTAO = [...new Set([
@@ -105,7 +103,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_YANGV20_COMMANDS, ...ALL_REDES_COMMANDS, ...ALL_IASUPREMA_COMMANDS, ...ALL_RPGEXTRA_COMMANDS
+  ...ALL_V20_COMMANDS, ...ALL_EXPANSAO_V20_COMMANDS
 ])];
 
 const DISPATCH_UNIFICADOS = {
@@ -319,8 +317,8 @@ async function iniciarBot() {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v20.0 Supremo Yang House conectado! (｡•̀ᴗ-)✧');
-      console.log('  › 41 Categorias · +4.000 Comandos · IA Imagens, Prints X/Insta & Nuvem 24h');
+      console.log('  ✦ ViperBot v20.0 Supremo IA & Miraculous S6+ conectado! (｡•̀ᴗ-)✧');
+      console.log('  › 41 Categorias · +4.000 Comandos · IA Imagens & Templates · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
   });
@@ -434,10 +432,12 @@ async function iniciarBot() {
           if (consumido) continue;
         } catch {}
 
-        // 3B. IA Automática de Portais/Tweets no Grupo de Redes (quando !iaredes on)
+        // 3B. Auto-Post IA de Notícias/Tweets de Paris (ativado com !autopost on)
         try {
-          await processarIARedesAuto(sock, from, msg, texto);
-        } catch {}
+          await processarAutoPostParis(sock, from, msg, texto);
+        } catch (e) {
+          console.error('Erro no Auto-Post Paris:', e.message);
+        }
 
         // 4. Processa os Automáticos do grupo (Auto-Figurinha, Auto-Reação, Auto-Resposta, Auto-Akuma, Auto-Golds, Auto-Kwami, Auto-AntiFlood, Auto-AntiLink)
         try {
@@ -472,22 +472,7 @@ async function iniciarBot() {
           executado = await handleAssistenteIA(cmd, ctx, COMANDOS_PARA_SUGESTAO);
         }
 
-        // 0B. Módulos Supremo v20 (prioridade para !akuma 6ª+, !akumaoc-tema, !resumir IA, !evoluir, !kwagatama, !renunciar, !addevento, !tweet/!instapost, +55 IA & +110 RPG!)
-        if (!executado) {
-          const v20Handlers = [handleYangHouseV20, handleRedesSociaisRP, handleIASupremaV20, handleRpgExtraV20];
-          const ehCmdV20 = cmd.startsWith('akumaoc-') ||
-            ALL_YANGV20_COMMANDS.includes(cmd) || ALL_REDES_COMMANDS.includes(cmd) ||
-            ALL_IASUPREMA_COMMANDS.includes(cmd) || ALL_RPGEXTRA_COMMANDS.includes(cmd);
-          if (ehCmdV20) {
-            await sock.sendMessage(from, { react: { text: emoji, key: msg.key } }).catch(() => {});
-            for (const fn20 of v20Handlers) {
-              const ok20 = await fn20(cmd, ctx);
-              if (ok20) { executado = true; break; }
-            }
-          }
-        }
-
-        // 1. Verifica comandos unificados (!medidor, !qual, !status, !casa, etc.)
+        // 1. Verifica comandos unificados (!medidor, !qual, !status, !casa, !akuma, etc.)
         if (!executado && ALL_UNIFICADOS_COMMANDS.includes(cmd)) {
           await sock.sendMessage(from, { react: { text: emoji, key: msg.key } }).catch(() => {});
           executado = await handleUnificados(cmd, ctx, DISPATCH_UNIFICADOS);
@@ -498,6 +483,8 @@ async function iniciarBot() {
           const handlers = [
             handleMenus,
             handleAjuda,
+            handleV20Supremo,
+            handleExpansaoV20,
             handlePerfilCustom,
             handleJogosV19,
             handleMiraculousV19,

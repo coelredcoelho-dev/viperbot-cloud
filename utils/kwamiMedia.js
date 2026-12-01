@@ -1,12 +1,25 @@
 const fs = require('fs');
 const path = require('path');
-const { loadDB, saveDB } = require('./db');
 const { comandoExiste, rodarBinarioSeguro } = require('./mediaEngine');
+const { loadDB, saveDB } = require('./db');
 
 const KWAMIS_DIR = path.join(__dirname, '..', 'assets', 'kwamis');
 if (!fs.existsSync(KWAMIS_DIR)) fs.mkdirSync(KWAMIS_DIR, { recursive: true });
 
 const ultimoUsadoKwami = new Map();
+
+function definirFotoKwamiPrioritaria(kwamiId, filePath, tipo = 'image', chatJid = 'global') {
+  const id = String(kwamiId || '').toLowerCase().trim();
+  if (!id || !filePath) return;
+  const db = loadDB('kwami_foto_custom', {});
+  if (!db.global) db.global = {};
+  db.global[id] = { path: filePath, tipo, atualizadoEm: Date.now() };
+  if (chatJid && chatJid !== 'global') {
+    if (!db[chatJid]) db[chatJid] = {};
+    db[chatJid][id] = { path: filePath, tipo, atualizadoEm: Date.now() };
+  }
+  saveDB('kwami_foto_custom', db);
+}
 
 async function garantirMp4DoGif(gifPath) {
   const mp4Path = gifPath.replace(/\.gif$/i, '.mp4');
@@ -31,105 +44,29 @@ async function garantirMp4DoGif(gifPath) {
   return null;
 }
 
-function salvarMidiaCustomKwami(kwamiId, { tipo, buffer, thumbJpgBuffer = null }) {
+async function buscarMidiaKwami(kwamiId, chatJid = 'global') {
   const id = String(kwamiId || '').toLowerCase().trim();
-  const db = loadDB('kwamis_midia_custom', {});
-  const ext = tipo === 'gif' ? 'mp4' : 'jpg';
-  const customFile = path.join(KWAMIS_DIR, `${id}_custom.${ext}`);
-  const customThumb = path.join(KWAMIS_DIR, `${id}_custom.jpg`);
+  if (!id) return null;
 
-  // Remove custom anterior
-  for (const oldExt of ['.mp4', '.gif', '.jpg', '.jpeg', '.png', '.webp']) {
-    const p = path.join(KWAMIS_DIR, `${id}_custom${oldExt}`);
-    try { if (fs.existsSync(p)) fs.unlinkSync(p); } catch {}
+  // 1. PRIORIDADE ABSOLUTA: foto/GIF definida com !setfotokwami (funciona em TODOS os comandos!)
+  const customDb = loadDB('kwami_foto_custom', {});
+  const custom = (chatJid && customDb[chatJid]?.[id]) || customDb.global?.[id];
+  if (custom?.path && fs.existsSync(custom.path)) {
+    const ext = path.extname(custom.path).toLowerCase();
+    if (custom.tipo === 'gif' || ext === '.mp4') return { tipo: 'gif', path: custom.path };
+    if (ext === '.gif') {
+      const mp4 = await garantirMp4DoGif(custom.path);
+      if (mp4) return { tipo: 'gif', path: mp4 };
+      return { tipo: 'image', path: custom.path };
+    }
+    return { tipo: 'image', path: custom.path };
   }
 
-  fs.writeFileSync(customFile, buffer);
-  if (thumbJpgBuffer && Buffer.isBuffer(thumbJpgBuffer)) {
-    fs.writeFileSync(customThumb, thumbJpgBuffer);
-  }
-
-  db[id] = {
-    tipo,
-    ext,
-    updatedAt: Date.now(),
-    base64: buffer.length <= 1500000 ? buffer.toString('base64') : null,
-    thumbBase64: thumbJpgBuffer && thumbJpgBuffer.length <= 500000 ? thumbJpgBuffer.toString('base64') : null
-  };
-  saveDB('kwamis_midia_custom', db);
-  return { tipo, path: customFile };
-}
-
-function removerMidiaCustomKwami(kwamiId) {
-  const id = String(kwamiId || '').toLowerCase().trim();
-  const db = loadDB('kwamis_midia_custom', {});
-  delete db[id];
-  saveDB('kwamis_midia_custom', db);
-  for (const oldExt of ['.mp4', '.gif', '.jpg', '.jpeg', '.png', '.webp']) {
-    const p = path.join(KWAMIS_DIR, `${id}_custom${oldExt}`);
-    try { if (fs.existsSync(p)) fs.unlinkSync(p); } catch {}
-  }
-}
-
-function buscarFotoCardKwami(kwamiId) {
-  const id = String(kwamiId || '').toLowerCase().trim();
-  if (!id || !fs.existsSync(KWAMIS_DIR)) return null;
-
-  // 1) Sempre prioriza foto/thumb customizada do !setfotokwami (restaurando do DB se precisar!)
-  const db = loadDB('kwamis_midia_custom', {});
-  const reg = db[id];
-  const customJpg = path.join(KWAMIS_DIR, `${id}_custom.jpg`);
-  if (fs.existsSync(customJpg) && fs.statSync(customJpg).size > 200) return customJpg;
-  if (reg?.thumbBase64) {
-    try {
-      fs.writeFileSync(customJpg, Buffer.from(reg.thumbBase64, 'base64'));
-      return customJpg;
-    } catch {}
-  } else if (reg?.tipo === 'image' && reg?.base64) {
-    try {
-      fs.writeFileSync(customJpg, Buffer.from(reg.base64, 'base64'));
-      return customJpg;
-    } catch {}
-  }
-
-  // 2) Fallback para arquivos padrão na pasta assets/kwamis/
-  const imgs = fs.readdirSync(KWAMIS_DIR).filter(f =>
-    (f.toLowerCase().startsWith(`${id}.`) || f.toLowerCase().startsWith(`${id}_`)) &&
-    /\.(jpg|jpeg|png|webp)$/i.test(f)
-  );
-  return imgs.length ? path.join(KWAMIS_DIR, imgs[0]) : null;
-}
-
-async function buscarMidiaKwami(kwamiId) {
-  const id = String(kwamiId || '').toLowerCase().trim();
-  if (!id || !fs.existsSync(KWAMIS_DIR)) return null;
-
-  // 1) PRIORIDADE ABSOLUTA: mídia definida com !setfotokwami (pega em TODOS os comandos!)
-  const db = loadDB('kwamis_midia_custom', {});
-  const reg = db[id];
-  const customMp4 = path.join(KWAMIS_DIR, `${id}_custom.mp4`);
-  const customJpg = path.join(KWAMIS_DIR, `${id}_custom.jpg`);
-
-  if (fs.existsSync(customMp4) && fs.statSync(customMp4).size > 500) {
-    return { tipo: 'gif', path: customMp4, custom: true };
-  }
-  if (fs.existsSync(customJpg) && fs.statSync(customJpg).size > 300) {
-    return { tipo: 'image', path: customJpg, custom: true };
-  }
-  if (reg?.base64) {
-    try {
-      const dest = path.join(KWAMIS_DIR, `${id}_custom.${reg.ext || (reg.tipo === 'gif' ? 'mp4' : 'jpg')}`);
-      fs.writeFileSync(dest, Buffer.from(reg.base64, 'base64'));
-      return { tipo: reg.tipo === 'gif' ? 'gif' : 'image', path: dest, custom: true };
-    } catch {}
-  }
-
-  // 2) Mídia padrão da pasta assets/kwamis/
+  // 2. Fallback para mídia padrão da pasta assets/kwamis
+  if (!fs.existsSync(KWAMIS_DIR)) return null;
   const arquivos = fs.readdirSync(KWAMIS_DIR).filter(fn => {
     const low = fn.toLowerCase();
-    return (low.startsWith(`${id}_`) || low.startsWith(`${id}.`)) &&
-      !low.includes('_custom') &&
-      /\.(mp4|gif|jpg|jpeg|png|webp)$/i.test(low);
+    return (low.startsWith(`${id}_`) || low.startsWith(`${id}.`)) && /\.(mp4|gif|jpg|jpeg|png|webp)$/i.test(low);
   });
   if (!arquivos.length) return null;
 
@@ -158,32 +95,28 @@ async function buscarMidiaKwami(kwamiId) {
   return { tipo: 'image', path: escolhido.full };
 }
 
-async function enviarComMidiaKwami(sock, from, msg, kwamiId, caption, fallbackCardBuffer = null, extraOpts = {}) {
-  const midia = await buscarMidiaKwami(kwamiId);
-  const quoteOpt = msg ? { quoted: msg } : {};
+async function enviarComMidiaKwami(sock, from, msg, kwamiId, caption, fallbackCardBuffer = null) {
+  const midia = await buscarMidiaKwami(kwamiId, from);
   if (midia?.tipo === 'gif') {
     return sock.sendMessage(from, {
       video: fs.readFileSync(midia.path),
       gifPlayback: true,
-      caption,
-      ...extraOpts
-    }, quoteOpt);
+      caption
+    }, { quoted: msg });
   }
   if (midia?.tipo === 'image') {
-    return sock.sendMessage(from, { image: fs.readFileSync(midia.path), caption, ...extraOpts }, quoteOpt);
+    return sock.sendMessage(from, { image: fs.readFileSync(midia.path), caption }, { quoted: msg });
   }
   if (fallbackCardBuffer) {
-    return sock.sendMessage(from, { image: fallbackCardBuffer, caption, ...extraOpts }, quoteOpt);
+    return sock.sendMessage(from, { image: fallbackCardBuffer, caption }, { quoted: msg });
   }
-  return sock.sendMessage(from, { text: caption, ...extraOpts }, quoteOpt);
+  return sock.sendMessage(from, { text: caption }, { quoted: msg });
 }
 
 module.exports = {
   KWAMIS_DIR,
+  definirFotoKwamiPrioritaria,
   buscarMidiaKwami,
-  buscarFotoCardKwami,
-  salvarMidiaCustomKwami,
-  removerMidiaCustomKwami,
   enviarComMidiaKwami,
   garantirMp4DoGif
 };

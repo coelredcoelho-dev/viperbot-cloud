@@ -1,4 +1,3 @@
-const { ehAdminGrupo } = require('../utils/adminHelper');
 const akumasCanon = require('../data/akuma_eventos.json');
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, montarPlacaSimih, barraProgresso, aplicarFonte, estilizarBoldItalic } = require('../utils/natal');
@@ -35,7 +34,15 @@ function acharPortadoraBorboleta(chatJid = 'global') {
 }
 
 async function verificarAdmin(sock, from, sender, msg) {
-  return await ehAdminGrupo(sock, from, sender, msg);
+  if (!from.endsWith('@g.us')) return true;
+  if (msg.key?.fromMe) return true;
+  try {
+    const meta = await sock.groupMetadata(from);
+    const admins = (meta?.participants || []).filter(p => p.admin === 'admin' || p.admin === 'superadmin').map(p => p.id);
+    return admins.includes(sender);
+  } catch {
+    return false;
+  }
 }
 
 function sacarAkumaSemRepetir(groupJid) {

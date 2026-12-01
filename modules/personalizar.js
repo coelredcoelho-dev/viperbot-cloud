@@ -1,4 +1,3 @@
-const { ehAdminGrupo } = require('../utils/adminHelper');
 const fs = require('fs');
 const path = require('path');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
@@ -44,8 +43,27 @@ async function baixarMidia(msg) {
   return null;
 }
 
+function soNumPers(jid) {
+  return String(jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
+}
+
 async function verificarAdmin(sock, from, sender, msg) {
-  return await ehAdminGrupo(sock, from, sender, msg);
+  if (!from.endsWith('@g.us')) return true; // No privado, o dono pode testar livremente
+  if (msg.key?.fromMe) return true;
+  try {
+    const meta = await sock.groupMetadata(from);
+    const sNum = soNumPers(sender);
+    const sPn = soNumPers(msg.key?.participantPn || '');
+    return (meta?.participants || []).some(p => {
+      if (p.admin !== 'admin' && p.admin !== 'superadmin') return false;
+      const ids = [p.id, p.lid, p.phoneNumber].filter(Boolean);
+      if (ids.includes(sender)) return true;
+      const nums = ids.map(soNumPers).filter(Boolean);
+      return (sNum && nums.includes(sNum)) || (sPn && nums.includes(sPn));
+    });
+  } catch {
+    return false;
+  }
 }
 
 async function handlePersonalizar(cmd, ctx) {

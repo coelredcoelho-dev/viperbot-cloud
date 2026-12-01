@@ -1,4 +1,3 @@
-const { ehAdminGrupo } = require('../utils/adminHelper');
 const fs = require('fs');
 const path = require('path');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
@@ -9,7 +8,9 @@ const { decorarNatal, montarPlacaSimih, estilizarBoldItalic, aplicarFonte } = re
 const { gerarCardKwami } = require('../utils/graphics');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
 const { gerarDialogoKwamiIA } = require('../utils/kwamiAI');
-const { KWAMIS_DIR, buscarMidiaKwami, salvarMidiaCustomKwami, removerMidiaCustomKwami, enviarComMidiaKwami } = require('../utils/kwamiMedia');
+const { KWAMIS_DIR, definirFotoKwamiPrioritaria, buscarMidiaKwami, enviarComMidiaKwami } = require('../utils/kwamiMedia');
+const { avaliarTomParaVinculo } = require('../utils/aiEngine');
+const { alterarVinculoKwami } = require('./v20Supremo');
 const { comandoExiste, rodarBinarioSeguro } = require('../utils/mediaEngine');
 
 const TRANS_DIR = path.join(__dirname, '..', 'assets', 'transformacoes');
@@ -453,23 +454,14 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
   const est = ESTETICA_KWAMI[kw.id] || { simbolos: '🦋 ✦ ∞ ✧', ornamento: '୨ৎ', icone: '🦋', cit: kw.frase };
 
   const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${userId}`, nomeOficial, mensagemUsuario);
-  const nomeBonito = aplicarFonte(kw.nome, 'boldScript');
-
-  // Atualiza vínculo do Kwami com base na precisão da IA (tom da conversa!)
-  let rodapeVinculo = `${kw.nome} · ${kw.miraculous}`;
+  let vinculoLinha = '';
   try {
-    const kdb = loadDB('kwamis_users', {});
-    const kKey = `${chatJid}_${userId}`;
-    if (!kdb[kKey]) kdb[kKey] = { portador: nomeOficial, personagem: nomeOficial, kwamiId: kw.id, energia: 100, vinculo: 60, fome: 85, transformado: false, pocaoAtiva: 'Nenhuma' };
-    const delta = Number(iaRes.deltaVinculo || 0);
-    const antes = Number(kdb[kKey].vinculo ?? 60);
-    const depois = Math.max(0, Math.min(100, antes + delta));
-    kdb[kKey].vinculo = depois;
-    kdb[userId] = { ...(kdb[userId] || {}), ...kdb[kKey] };
-    saveDB('kwamis_users', kdb);
-    const sinal = delta >= 0 ? `+${delta}%` : `${delta}%`;
-    rodapeVinculo = `Vínculo: ${depois}% (${sinal})` + (depois >= 100 ? ' · 💎 !kwagatama liberado!' : '');
+    const tom = await avaliarTomParaVinculo(kw.nome, kw.conceito, mensagemUsuario, kw.comida);
+    const resVinc = alterarVinculoKwami(chatJid, userId, tom.delta, { humor: tom.humor });
+    const sinal = tom.delta >= 0 ? `+${tom.delta}%` : `${tom.delta}%`;
+    vinculoLinha = `Vínculo: ${resVinc.st.vinculo}% (${sinal} · ${tom.motivo})` + (resVinc.st.vinculo >= 100 && !resVinc.st.kwagatama ? ' · 🔮 !kwagatama PRONTO!' : '');
   } catch {}
+  const nomeBonito = aplicarFonte(kw.nome, 'boldScript');
 
   const placa = montarPlacaSimih({
     cabecalho: `${est.icone} ${nomeBonito} · ${estilizarBoldItalic(kw.miraculous)}`,
@@ -485,7 +477,7 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
     fala: iaRes.fala,
     posFala: iaRes.posFala,
     pensamento: iaRes.pensamento,
-    rodape: rodapeVinculo
+    rodape: `${kw.nome} · ${kw.miraculous}`
   });
 
   return { placa, kw, usouIA: iaRes.usouIA };
@@ -577,7 +569,15 @@ async function enviarFalaKwamiAuto(sock, from, msg, sender, pushName) {
 }
 
 async function verificarAdmin(sock, from, sender, msg) {
-  return await ehAdminGrupo(sock, from, sender, msg);
+  if (!from.endsWith('@g.us')) return true;
+  if (msg.key?.fromMe) return true;
+  try {
+    const meta = await sock.groupMetadata(from);
+    const admins = (meta?.participants || []).filter(p => p.admin === 'admin' || p.admin === 'superadmin').map(p => p.id);
+    return admins.includes(sender);
+  } catch {
+    return false;
+  }
 }
 
 function desembrulhar(raw) {
@@ -595,7 +595,7 @@ const ALL_IDENTIDADE_COMMANDS = [
   'escolhermiraculous', 'escolherpersonagem', 'meumiraculous', 'meupersonagem',
   'listapersonagens', 'portadores', 'registrarmiraculous', 'removermiraculous',
   'conversarkwami', 'falarkwami', 'kwamidialogo', 'interpretar', 'minhaplaca',
-  'placapoder', 'listapoderes', 'setgiftransformacao', 'setfotokwami', 'resetfotokwami', 'entregarmiraculous', 'aceitarmiraculous', 'devolvermiraculous', 'juramentoladybug', 'caixaoficial'
+  'placapoder', 'listapoderes', 'setgiftransformacao', 'setfotokwami', 'entregarmiraculous', 'aceitarmiraculous', 'devolvermiraculous', 'juramentoladybug', 'caixaoficial'
 ];
 
 async function handleIdentidade(cmd, ctx) {
@@ -849,18 +849,6 @@ async function handleIdentidade(cmd, ctx) {
 
 
   // ==================== 2B. TROCAR GIF/FOTO DO PERFIL & FALA DO KWAMI (100% CORRIGIDO!) ====================
-  if (cmd === 'resetfotokwami') {
-    const identUser = getIdentidade(sender, pushName, from);
-    let kw = args[0] ? KWAMI_BY_ID.get(norm(args[0])) : (identUser?.kwamiId ? KWAMI_BY_ID.get(identUser.kwamiId) : null);
-    if (!kw) {
-      await sock.sendMessage(from, { text: decorarNatal('Resetar Foto do Kwami', 'Informe o Kwami: *!resetfotokwami sass*') }, { quoted: msg });
-      return true;
-    }
-    removerMidiaCustomKwami(kw.id);
-    await sock.sendMessage(from, { text: decorarNatal('Mídia Restaurada!', `✦ A foto/GIF padrão de *${kw.nome}* foi restaurada!`) }, { quoted: msg });
-    return true;
-  }
-
   if (cmd === 'setfotokwami') {
     const identUser = getIdentidade(sender, pushName, from);
     let kw = null;
@@ -914,45 +902,55 @@ async function handleIdentidade(cmd, ctx) {
       for await (const chunk of stream) buf = Buffer.concat([buf, chunk]);
       if (!buf.length) throw new Error('Arquivo vazio recebido.');
 
-      // Salva como mídia prioritária (sobrescreve todas as fotos antigas em TODOS os comandos + backup Supabase!)
+      // IMPORTANTE: apaga versões antigas (.mp4, .gif, .jpg, .png) para a nova foto/GIF entrar IMEDIATAMENTE!
+      for (const oldExt of ['.mp4', '.gif', '.jpg', '.jpeg', '.png', '.webp']) {
+        const oldPath = path.join(KWAMIS_DIR, `${kw.id}${oldExt}`);
+        try { if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath); } catch {}
+      }
+
       if (ehAnimado) {
+        const destMp4 = path.join(KWAMIS_DIR, `${kw.id}.mp4`);
+        const destJpg = path.join(KWAMIS_DIR, `${kw.id}.jpg`);
         const tmpIn = path.join(KWAMIS_DIR, `tmp_${kw.id}_${Date.now()}.${mediaTipo === 'sticker' ? 'webp' : 'mp4'}`);
-        const tmpMp4 = path.join(KWAMIS_DIR, `tmp_out_${kw.id}_${Date.now()}.mp4`);
-        const tmpJpg = path.join(KWAMIS_DIR, `tmp_thumb_${kw.id}_${Date.now()}.jpg`);
         fs.writeFileSync(tmpIn, buf);
-        let mp4Buf = buf;
-        let thumbBuf = null;
         try {
           if (comandoExiste('ffmpeg')) {
             await rodarBinarioSeguro('ffmpeg', [
               '-nostdin', '-y', '-i', tmpIn, '-an', '-t', '10',
               '-movflags', '+faststart', '-pix_fmt', 'yuv420p',
               '-vf', 'scale=min(480\\,iw):-2,scale=trunc(iw/2)*2:trunc(ih/2)*2',
-              '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', tmpMp4
+              '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', destMp4
             ], 25000);
-            if (fs.existsSync(tmpMp4)) mp4Buf = fs.readFileSync(tmpMp4);
-            await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', tmpMp4, '-vframes', '1', tmpJpg], 12000).catch(() => {});
-            if (fs.existsSync(tmpJpg)) thumbBuf = fs.readFileSync(tmpJpg);
+            // Extrai frame 1 como .jpg para atualizar também o Card Gráfico do Kwami!
+            await rodarBinarioSeguro('ffmpeg', [
+              '-nostdin', '-y', '-i', destMp4, '-vframes', '1', destJpg
+            ], 12000).catch(() => {});
+          } else {
+            fs.writeFileSync(destMp4, buf);
           }
         } finally {
-          for (const tf of [tmpIn, tmpMp4, tmpJpg]) { try { if (fs.existsSync(tf)) fs.unlinkSync(tf); } catch {} }
+          try { if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn); } catch {}
         }
-        salvarMidiaCustomKwami(kw.id, { tipo: 'gif', buffer: mp4Buf, thumbJpgBuffer: thumbBuf });
       } else {
-        let imgBuf = buf;
+        const destJpg = path.join(KWAMIS_DIR, `${kw.id}.jpg`);
         if ((mediaTipo === 'sticker' || mediaTipo === 'document') && comandoExiste('ffmpeg')) {
           const tmpIn = path.join(KWAMIS_DIR, `tmp_${kw.id}_${Date.now()}.bin`);
-          const tmpJpg = path.join(KWAMIS_DIR, `tmp_out_${kw.id}_${Date.now()}.jpg`);
           fs.writeFileSync(tmpIn, buf);
           try {
-            await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', tmpIn, '-vframes', '1', tmpJpg], 15000);
-            if (fs.existsSync(tmpJpg)) imgBuf = fs.readFileSync(tmpJpg);
-          } catch {} finally {
-            for (const tf of [tmpIn, tmpJpg]) { try { if (fs.existsSync(tf)) fs.unlinkSync(tf); } catch {} }
+            await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', tmpIn, '-vframes', '1', destJpg], 15000);
+          } catch {
+            fs.writeFileSync(destJpg, buf);
+          } finally {
+            try { if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn); } catch {}
           }
+        } else {
+          fs.writeFileSync(destJpg, buf);
         }
-        salvarMidiaCustomKwami(kw.id, { tipo: 'image', buffer: imgBuf, thumbJpgBuffer: imgBuf });
       }
+
+      // Salva com prioridade absoluta para aparecer em TODOS os comandos do bot!
+      const caminhoFinalKw = ehAnimado ? path.join(KWAMIS_DIR, `${kw.id}.mp4`) : path.join(KWAMIS_DIR, `${kw.id}.jpg`);
+      definirFotoKwamiPrioritaria(kw.id, caminhoFinalKw, ehAnimado ? 'gif' : 'image', from);
 
       // Envia uma PRÉVIA imediata com a nova mídia salva!
       await enviarComMidiaKwami(

@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
   "version": "20.0.0",
-  "description": "ViperBot v20.0 Supremo Yang House - Perfil VIP c/ GIF & Unicode Fix, Prints Reais X/Insta/DM/Live, Kwagatama, Magicarrons, Akuma 6ª Temp.+ OC, +55 Comandos IA (c/ Gerador de Imagens), +110 Comandos RPG & Nuvem 24h",
+  "description": "ViperBot v20.0 Supremo - 41 Categorias, +4.000 Comandos, IA de Imagens, Akuma S6+/OC, Templates X/IG/Story/DM, Kwagatama 100%, Magicarrons, Auto-Post Paris & Termux/Cloud 24h",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
