@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "20.0.0",
-  "description": "ViperBot v20.0 Super Atualizacao - 41 Categorias, +4.000 Comandos, Perfil VIP, Kwagatama, Magicarrons, Amokizar, Ultrakuma S6/OC, IA Imagens, Prints Realistas & Termux/Cloud 24h",
+  "version": "21.0.0",
+  "description": "ViperBot v21.0 Blindagem Suprema & Turbo - 42 Categorias, +4.200 Comandos, RAM Cache Anti-Lag, Anti-Flood Videos/18+, Auditoria ADMs, Advertencias, Limpar Chat & Listas Decoradas",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

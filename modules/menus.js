@@ -27,11 +27,13 @@ const { ALL_MIRA_V20_COMMANDS } = require('./miraculousV20');
 const { ALL_MIDIA_PARIS_COMMANDS } = require('./midiaParisV20');
 const { ALL_IA_V20_COMMANDS } = require('./iaComandosV20');
 const { ALL_EXTRAS_V20_COMMANDS } = require('./extrasV20');
+const { ALL_SEGURANCA_V21_COMMANDS } = require('./segurancaV21');
+const { ALL_LISTAS_COMMANDS } = require('./listasComandosV21');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -43,6 +45,13 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVA CATEGORIA v21 · BLINDAGEM SUPREMA & SEGURANÇA ADM (+165 COMANDOS) ===
+  {
+    cmd: 'menuseguranca',
+    nome: 'Segurança Suprema & Blindagem ADM (+165 Comandos)',
+    sub: 'Anti-Flood Vídeos/Msgs, Anti-18+ IA, Auditoria ADMs, Advertências, Lockdown, Apagar Chat & Listas',
+    lista: [...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS]
+  },
   // === 4 NOVAS CATEGORIAS v20 · SUPER ATUALIZAÇÃO ===
   {
     cmd: 'menumirav20',

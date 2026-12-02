@@ -48,11 +48,21 @@ async function baixarMidia(msg) {
   return null;
 }
 
+const metaAdminCache = new Map();
+async function getGroupMetadataCached(sock, from, force = false) {
+  const hit = metaAdminCache.get(from);
+  if (!force && hit && Date.now() - hit.ts < 45000) return hit.meta;
+  const meta = await getGroupMetadataCached(sock, from);
+  metaAdminCache.set(from, { meta, ts: Date.now() });
+  return meta;
+}
+function invalidarMetaGrupo(from) { metaAdminCache.delete(from); }
+
 async function verificarAdmin(sock, from, sender, msg) {
   if (!from.endsWith('@g.us')) return true;
   if (msg.key?.fromMe) return true;
   try {
-    const meta = await sock.groupMetadata(from);
+    const meta = await getGroupMetadataCached(sock, from);
     const senderNum = limparNum(sender);
     const senderPn = limparNum(msg?.key?.participantPn || msg?.key?.senderPn || '');
     const botNum = limparNum(sock.user?.id || '');
@@ -247,4 +257,4 @@ async function handlePersonalizar(cmd, ctx) {
   return false;
 }
 
-module.exports = { handlePersonalizar, ALL_PERSONALIZAR_COMMANDS, verificarAdmin };
+module.exports = { handlePersonalizar, ALL_PERSONALIZAR_COMMANDS, verificarAdmin, getGroupMetadataCached, invalidarMetaGrupo };

@@ -147,6 +147,7 @@ async function restaurarNuvemSeAtivo() {
 
     botState.cloudTotalRegistros = restoredDb + restoredAuth;
     botState.cloudStatus = `Supabase Ativo (${restoredDb} bancos · ${restoredAuth} chaves)`;
+    try { require('./db').invalidarCacheDB(); } catch {}
     console.log(`✦ [CLOUD] Restauração concluída: ${restoredDb} banco(s) e ${restoredAuth} arquivo(s) de sessão recuperados!`);
   } catch (err) {
     const detalhe = err.response?.data?.message || err.message;
@@ -168,7 +169,7 @@ function agendarSyncDB(name, data) {
   const timer = setTimeout(() => {
     pendingTimers.delete(name);
     upsertChave(`db:${name}`, snapshot).catch(() => {});
-  }, 1500);
+  }, 4000);
   pendingTimers.set(name, timer);
 }
 
@@ -214,6 +215,7 @@ async function sincronizarAuthParaNuvem(forcarTodos = false) {
  * Faz backup completo de TODOS os arquivos de database/ e auth_info/ para a nuvem!
  */
 async function backupCompletoNuvem() {
+  try { require('./db').flushAllDBSync(); } catch {}
   if (!cloudEnabled) return { ok: false, motivo: 'Modo local (sem SUPABASE_URL)' };
 
   const rows = [];
@@ -258,11 +260,11 @@ async function limparSessaoNuvem() {
  */
 async function limparChavesBadMacNuvem() {
   for (const k of [...authHashes.keys()]) {
-    if (k.startsWith('session-') || k.startsWith('sender-key-')) authHashes.delete(k);
+    if (k.startsWith('session-') || k.startsWith('sender-key-') || k.startsWith('sender-key-memory-')) authHashes.delete(k);
   }
   if (!cloudEnabled) return true;
   let ok = true;
-  for (const padrao of ['like.auth:session-%', 'like.auth:sender-key-%']) {
+  for (const padrao of ['like.auth:session-%', 'like.auth:sender-key-%', 'like.auth:sender-key-memory-%']) {
     try {
       await axios.delete(endpoint(), {
         params: { key: padrao },

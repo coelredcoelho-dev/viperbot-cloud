@@ -5,6 +5,7 @@ const { gerarCardBoasVindas } = require('../utils/graphics');
 const { criarStickerRapido } = require('../utils/mediaEngine');
 const { enviarAkumatizadoCompleto, akumaList } = require('./miraculous');
 const { loadDB, saveDB } = require('../utils/db');
+const { verificarAdmin } = require('./personalizar');
 
 const AUTO_MAP = {
   autoboasvindas: { campo: 'autoBoasVindas', nome: 'Boas-Vindas Automáticas', desc: 'Recebe novos membros automaticamente com menção' },
@@ -29,17 +30,7 @@ const ALL_AUTOMATICOS_COMMANDS = [
 const msgCounterGrupo = new Map();
 const floodTracker = new Map();
 
-async function verificarAdmin(sock, from, sender, msg) {
-  if (!from.endsWith('@g.us')) return true;
-  if (msg.key?.fromMe) return true;
-  try {
-    const meta = await sock.groupMetadata(from);
-    const admins = (meta?.participants || []).filter(p => p.admin === 'admin' || p.admin === 'superadmin').map(p => p.id);
-    return admins.includes(sender);
-  } catch {
-    return false;
-  }
-}
+// verificarAdmin importado de personalizar.js (suporte @lid + @s.whatsapp.net)
 
 async function handleAutomaticos(cmd, ctx) {
   const { sock, from, msg, sender, args } = ctx;

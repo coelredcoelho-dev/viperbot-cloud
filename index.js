@@ -43,7 +43,7 @@ const {
   iniciarRotinaCloud24h
 } = require('./utils/cloudStorage');
 const { ensureSoundStickerEncoderPatch } = require('./utils/soundSticker');
-const { loadDB } = require('./utils/db');
+const { loadDB, flushAllDBSync } = require('./utils/db');
 const { getGroupSettings } = require('./utils/groupConfig');
 const { decorarNatal, setCurrentChat } = require('./utils/natal');
 const { descreverComando } = require('./utils/descriptions');
@@ -94,6 +94,15 @@ const { handleMiraculousV20, ALL_MIRA_V20_COMMANDS } = require('./modules/miracu
 const { handleMidiaParisV20, processarMidiaParisAuto, ALL_MIDIA_PARIS_COMMANDS } = require('./modules/midiaParisV20');
 const { handleIAComandosV20, ALL_IA_V20_COMMANDS } = require('./modules/iaComandosV20');
 const { handleExtrasV20, ALL_EXTRAS_V20_COMMANDS } = require('./modules/extrasV20');
+const {
+  handleSegurancaV21,
+  processarSegurancaEntrada,
+  registrarParticipantsUpdateAuditoria,
+  registrarGroupsUpdateAuditoria,
+  registrarJoinRequestAuditoria,
+  ALL_SEGURANCA_V21_COMMANDS
+} = require('./modules/segurancaV21');
+const { handleListasComandosV21, ALL_LISTAS_COMMANDS } = require('./modules/listasComandosV21');
 
 // Lista limpa de comandos principais priorizados para sugestão quando o usuário digita errado
 const COMANDOS_PARA_SUGESTAO = [...new Set([
@@ -109,6 +118,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
+  ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
 ])];
 
@@ -205,7 +215,7 @@ function limparBadMacLocal() {
   try {
     if (!fs.existsSync(AUTH_DIR)) return 0;
     for (const arq of fs.readdirSync(AUTH_DIR)) {
-      if (arq.startsWith('session-') || arq.startsWith('sender-key-')) {
+      if (arq.startsWith('session-') || arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-')) {
         try { fs.unlinkSync(path.join(AUTH_DIR, arq)); removidos++; } catch {}
       }
     }
@@ -408,13 +418,28 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     sincronizarAuthParaNuvem(false).catch(() => {});
   });
 
-  // Evento de entrada / saída para Automáticos (Boas-vindas & Despedida)
+  // Evento de entrada / saída + Auditoria Completa de Membros & ADMs (v21)
   sock.ev.on('group-participants.update', async (update) => {
+    try {
+      await registrarParticipantsUpdateAuditoria(sock, update);
+    } catch (e) {
+      console.error('Erro auditoria participants:', e.message);
+    }
     try {
       await processarEntradaSaidaGrupo(sock, update);
     } catch (e) {
       console.error('Erro em group-participants.update:', e.message);
     }
+  });
+
+  // Auditoria de alterações do grupo (nome, descrição, tranca, aprovação de membros)
+  sock.ev.on('groups.update', (updates) => {
+    try { registrarGroupsUpdateAuditoria(updates); } catch {}
+  });
+
+  // Auditoria de pedidos de entrada pelo link e quem aceitou/recusou!
+  sock.ev.on('group.join-request', (ev) => {
+    try { registrarJoinRequestAuditoria(ev); } catch {}
   });
 
   sock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
@@ -451,8 +476,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v20.0 Mega Atualização conectado! (｡•̀ᴗ-)✧');
-      console.log('  › 41 Categorias · +4.000 Comandos · Termux & Nuvem 24h');
+      console.log('  ✦ ViperBot v21.0 Blindagem & Turbo conectado! (｡•̀ᴗ-)✧');
+      console.log('  › 42 Categorias · +4.200 Comandos · Anti-Raid & RAM Turbo · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
   });
@@ -485,6 +510,14 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       const botDesativado = Boolean(auto.botDesativado || gcfgLegacy.botDesativado);
       const levelDesativado = Boolean(auto.levelDesativado || gcfgLegacy.levelDesativado);
       const prefixoGrupo = pers.prefixo || '!';
+
+      // 🛡️ MOTOR DE SEGURANÇA v21 (Anti-Video Flood, Anti-Trava, Anti-18+, Quarentena, Anti-Flood Comandos 5/min, Cooldown API 2min!)
+      try {
+        const resSeg = await processarSegurancaEntrada(sock, from, msg, sender, pushName, texto, prefixoGrupo);
+        if (resSeg?.bloquear) continue;
+      } catch (e) {
+        console.error('Erro no escudo v21:', e.message);
+      }
 
       // Se o bot estiver desativado neste grupo, só aceita boton / ativarbot
       if (ehGrupo && botDesativado) {
@@ -599,6 +632,16 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
 
       try {
         let executado = false;
+
+        // 00. Listas Decoradas (!lista1..42, !todoscomandos) & Segurança Suprema v21 (!menuseguranca, !advertir, !apagarmensagem, !blindargrupo...)
+        if (!executado && (ALL_LISTAS_COMMANDS.includes(cmd) || /^lista\d+$/i.test(cmd))) {
+          await sock.sendMessage(from, { react: { text: '📜', key: msg.key } }).catch(() => {});
+          executado = await handleListasComandosV21(cmd, ctx, CATEGORIAS);
+        }
+        if (!executado && ALL_SEGURANCA_V21_COMMANDS.includes(cmd)) {
+          await sock.sendMessage(from, { react: { text: '🛡️', key: msg.key } }).catch(() => {});
+          executado = await handleSegurancaV21(cmd, ctx);
+        }
 
         // 0. Assistente IA de Comandos (!ia, !achar, !comofaz...)
         if (ALL_IA_COMMANDS.includes(cmd)) {
@@ -725,6 +768,7 @@ async function bootstrap() {
 // Salva backup final na nuvem se a host reiniciar o container (zero perda de registros!)
 async function encerramentoSeguro(sinal) {
   console.log(`◈ [${sinal}] Salvando backup final na nuvem antes de encerrar...`);
+  try { flushAllDBSync(); } catch {}
   try { await backupCompletoNuvem(); } catch {}
   process.exit(0);
 }

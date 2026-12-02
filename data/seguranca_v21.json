@@ -1,0 +1,648 @@
+{
+  "toggles": [
+    [
+      "antiflood",
+      "Anti-Flood de Mensagens",
+      "antiFlood",
+      "Detecta rajadas rápidas de mensagens e aplica punição automática."
+    ],
+    [
+      "antivideoflood",
+      "Anti-Flood de Vídeos (Anti-Raid)",
+      "antiVideoFlood",
+      "Detecta 4+ vídeos em 10s, apaga tudo, bane o invasor e tranca o grupo!"
+    ],
+    [
+      "antifotoflood",
+      "Anti-Flood de Fotos",
+      "antiFotoFlood",
+      "Bloqueia rajadas de imagens repetidas enviadas por invasores."
+    ],
+    [
+      "antistickerflood",
+      "Anti-Flood de Figurinhas",
+      "antiStickerFlood",
+      "Bloqueia spam de figurinhas em sequência."
+    ],
+    [
+      "antiaudioflood",
+      "Anti-Flood de Áudios",
+      "antiAudioFlood",
+      "Bloqueia flood de áudios/notas de voz."
+    ],
+    [
+      "antitrava",
+      "Anti-Trava / Crash",
+      "antiTrava",
+      "Apaga textos gigantes (+4500 chars) e bombas Unicode que travam celulares."
+    ],
+    [
+      "antiraid",
+      "Escudo Anti-Raid (Auto-Lockdown)",
+      "antiRaid",
+      "Se detectar invasão em massa, tranca o grupo automaticamente para só ADMs."
+    ],
+    [
+      "anti18",
+      "Anti-18+ Inteligente (IA + Filtro)",
+      "anti18",
+      "Bloqueia links/conteúdo explícito 18+ sem apagar fotos ou textos normais."
+    ],
+    [
+      "antigore",
+      "Anti-Gore / Violência Extrema",
+      "antiGore",
+      "Bloqueia links e mídias marcadas com violência extrema."
+    ],
+    [
+      "antifloodcmd",
+      "Anti-Flood de Comandos (5/min = Ban)",
+      "antiFloodCmd",
+      "Bloqueia !cmd!cmd!cmd (silencia 5 min) e bane quem usar +5 comandos em 1 min."
+    ],
+    [
+      "anticmdduplo",
+      "Anti-Comandos Colados (!a!b!c)",
+      "antiCmdDuplo",
+      "Ignora usuário por 5 min se mandar vários comandos colados na mesma mensagem."
+    ],
+    [
+      "cooldownapi",
+      "Cooldown 2min em Comandos API",
+      "cooldownApiAtivo",
+      "Limita !play, !gerarimg, !postia e downloads a 1 uso a cada 2 minutos."
+    ],
+    [
+      "isentaradm",
+      "Isentar ADMs de Cooldown/Ban",
+      "isentarAdm",
+      "Mantém ADMs protegidos contra ban automático de anti-flood."
+    ],
+    [
+      "antilinkgrupos",
+      "Anti-Link de Grupos WhatsApp",
+      "antiLinkGrupos",
+      "Apaga automaticamente convites chat.whatsapp.com de outros grupos."
+    ],
+    [
+      "antilinkgeral",
+      "Anti-Link Externo Total",
+      "antiLinkGeral",
+      "Apaga qualquer URL/link enviado por não-administradores."
+    ],
+    [
+      "antilink18",
+      "Anti-Link Sites 18+",
+      "antiLink18",
+      "Apaga e bane imediatamente quem enviar links de sites adultos."
+    ],
+    [
+      "antifake",
+      "Anti-Número Gringo / Fake",
+      "antiFake",
+      "Remove automaticamente números estrangeiros suspeitos (fora DDI +55) que entrarem."
+    ],
+    [
+      "antidoc",
+      "Anti-Arquivos / APK Malicioso",
+      "antiDoc",
+      "Bloqueia arquivos .apk/.exe/.bat suspeitos enviados no grupo."
+    ],
+    [
+      "antivcard",
+      "Anti-Trava Contato (vCard)",
+      "antiVcard",
+      "Bloqueia envio em massa de contatos usados para travar WhatsApp."
+    ],
+    [
+      "antiviewonce",
+      "Anti-Visualização Única Suspeita",
+      "antiViewOnce",
+      "Alerta ADMs quando membros novos enviam mídia de visualização única."
+    ],
+    [
+      "antiencaminhada",
+      "Anti-Spam Encaminhado",
+      "antiEncaminhada",
+      "Bloqueia mensagens encaminhadas com frequência (correntes/spam)."
+    ],
+    [
+      "antimenemassa",
+      "Anti-Menção Fantasma/Massa",
+      "antiMencaoMassa",
+      "Bloqueia membros comuns que tentam marcar todo o grupo de uma vez."
+    ],
+    [
+      "antimencao",
+      "Anti-Marcação de Status",
+      "antiMencaoStatus",
+      "Bloqueia menções de status spam dentro do grupo."
+    ],
+    [
+      "antibotexterno",
+      "Anti-Bot Invasor",
+      "antiBotExterno",
+      "Sinaliza contas enviando mensagens automáticas repetitivas em milissegundos."
+    ],
+    [
+      "logentradas",
+      "Auditoria de Entradas",
+      "logEntradas",
+      "Registra no histórico quem entrou e quem adicionou/aceitou."
+    ],
+    [
+      "logsaidas",
+      "Auditoria de Saídas/Bans",
+      "logSaidas",
+      "Registra no histórico quem saiu ou quem baniu quem."
+    ],
+    [
+      "logcargos",
+      "Auditoria de Promoções/Rebaixos",
+      "logCargos",
+      "Registra quem promoveu ou rebaixou administradores."
+    ],
+    [
+      "logmudancas",
+      "Auditoria de Alterações do Grupo",
+      "logMudancas",
+      "Registra quem mudou nome, descrição, foto ou tranca do grupo."
+    ],
+    [
+      "logaprovacoes",
+      "Auditoria de Solicitações",
+      "logAprovacoes",
+      "Registra pedidos de entrada e qual ADM aprovou ou recusou."
+    ],
+    [
+      "logdeletes",
+      "Auditoria de Mensagens Apagadas",
+      "logDeletes",
+      "Registra ações de limpeza e remoção de spam no grupo."
+    ],
+    [
+      "alertaadms",
+      "Alerta Automático aos ADMs",
+      "alertaAdms",
+      "Marca ADMs automaticamente quando ocorre bloqueio de raid ou 18+."
+    ],
+    [
+      "antipvaviso",
+      "Aviso Automático Anti-PV",
+      "antiPvAviso",
+      "Lembra regras contra abordagem indesejada no privado quando alguém pede PV."
+    ],
+    [
+      "autoban18",
+      "Ban Imediato em 18+ Confirmado",
+      "autoBan18",
+      "Remove imediatamente quem disparar conteúdo 18+ confirmado."
+    ],
+    [
+      "autobanflood",
+      "Ban Imediato em Flood Pesado",
+      "autoBanFlood",
+      "Remove automaticamente invasores que floodam vídeos/mensagens."
+    ],
+    [
+      "autolockraid",
+      "Tranca Automática em Raid",
+      "autoLockRaid",
+      "Fecha o grupo para só ADMs se houver ataque simultâneo de flood."
+    ],
+    [
+      "protegerlink",
+      "Alerta de Link Aberto",
+      "protegerLink",
+      "Avisa ADMs sempre que o modo de aprovação de membros estiver desligado."
+    ],
+    [
+      "modoparanoid",
+      "Modo Blindagem Máxima",
+      "modoParanoid",
+      "Liga tolerância mínima contra spam de contas recém-entradas (primeiros 10 min)."
+    ],
+    [
+      "quarentenanovato",
+      "Quarentena de Novos Membros (5m)",
+      "quarentenaNovato",
+      "Impede recém-entrados de enviar vídeos/links nos primeiros 5 minutos!"
+    ],
+    [
+      "antipalavrao18",
+      "Filtro Palavrões Explícitos",
+      "antiPalavrao18",
+      "Bloqueia assédio sexual explícito mantendo gírias comuns liberadas."
+    ],
+    [
+      "antiemoji",
+      "Anti-Spam de Emojis (Trava)",
+      "antiEmoji",
+      "Bloqueia mensagens com mais de 180 emojis seguidos usados para travar."
+    ],
+    [
+      "anticaps",
+      "Anti-Gritaria Extrema (Spam)",
+      "antiCaps",
+      "Avisa em caso de textos gigantes totalmente em maiúsculas repetitivas."
+    ],
+    [
+      "antirepetida",
+      "Anti-Mensagem Repetida (3x)",
+      "antiRepetida",
+      "Apaga automaticamente se alguém mandar a mesma frase 3+ vezes seguidas."
+    ],
+    [
+      "antifigurinha18",
+      "Anti-Figurinha 18+ (IA)",
+      "antiFigurinha18",
+      "Analisa figurinhas suspeitas quando o Anti-18+ estiver ativo."
+    ],
+    [
+      "antigif18",
+      "Anti-GIF 18+ (IA)",
+      "antiGif18",
+      "Analisa GIFs suspeitos de flood 18+."
+    ],
+    [
+      "antipdfspam",
+      "Anti-PDF / Documento Spam",
+      "antiPdfSpam",
+      "Bloqueia documentos enviados por não-admins em rajada."
+    ],
+    [
+      "antilocalizacao",
+      "Anti-Localização (Privacidade)",
+      "antiLocalizacao",
+      "Apaga localizações reais enviadas por engano para proteger a privacidade dos membros!"
+    ],
+    [
+      "antienquetes",
+      "Bloquear Enquetes de Não-ADMs",
+      "antiEnquetes",
+      "Impede spam de enquetes criadas por membros comuns."
+    ],
+    [
+      "modosilencioadm",
+      "Modo Resposta Discreta",
+      "modoSilencioAdm",
+      "Faz alertas de segurança serem enviados em formato compacto."
+    ],
+    [
+      "autolimparflood",
+      "Auto-Apagar Flood do Invasor",
+      "autoLimparFlood",
+      "Ao banir um invasor, varre automaticamente todas as mensagens recentes dele!"
+    ],
+    [
+      "protecaopv",
+      "Escudo de Denúncia Anti-PV",
+      "protecaoPv",
+      "Habilita o comando !denunciarpv para membros reportarem assédio no privado."
+    ]
+  ],
+  "guides": [
+    [
+      "brechasgrupo",
+      "Relatório de Brechas de Segurança",
+      "As 7 maiores brechas de invasão em grupos do WhatsApp:\n1. *Aprovação de novos membros DESLIGADA* (qualquer pessoa com link entra direto).\n2. *Link de convite antigo vazado* (use *!revogarlink* agora!).\n3. *Permissão de 'Adicionar membros' aberta* para todos em vez de só ADMs.\n4. *Editar configurações do grupo* liberado para membros.\n5. *Excesso de ADMs* sem controle (qualquer conta invadida vira porta de entrada).\n6. *Número de telefone visível* no grupo comum (permite irem no PV — só oculta em Grupo de Avisos de Comunidade).\n7. *Sem quarentena de novatos* (invasor entra e dispara 1000 vídeos em 5 segundos — ative *!quarentenanovato on* e *!antivideoflood on*!)."
+    ],
+    [
+      "guiaantiraid",
+      "Manual Anti-Raid de Emergência",
+      "Se o grupo sofrer ataque de flood/vídeos 18+:\n1. Digite *!lockdown* (tranca o grupo + revoga link na hora!).\n2. Digite *!apagardemembro @invasor* ou responda um vídeo com *!apagarmensagem*.\n3. Se o celular travar, ative *!antivideoflood on*, *!quarentenanovato on* e *!antiraid on*.\n4. Nunca apague o grupo antes de revogar o link e remover o invasor!"
+    ],
+    [
+      "regrapv",
+      "Regra Oficial Anti-PV da House",
+      "🔒 *AVISO DE PRIVACIDADE · YANG HOUSE*\n• É proibido chamar membros no privado (PV) sem permissão explícita no grupo!\n• O WhatsApp não permite que bots bloqueiem tecnicamente o PV entre contas, mas *qualquer abordagem indesejada gera BAN imediato*.\n• Se alguém te chamar no PV sem permissão, use *!denunciarpv @pessoa <motivo>* ou chame um ADM com print!\n• Dica de segurança no WhatsApp: *Configurações → Privacidade → Grupos / Foto / Recado → Meus contatos*."
+    ],
+    [
+      "guiaprivacidade",
+      "Blindagem de Privacidade no Celular",
+      "Proteja seu WhatsApp pessoal contra desconhecidos de grupos:\n• *Foto de perfil:* Privacidade → Foto → *Meus contatos*\n• *Recado / Bio:* Privacidade → Recado → *Meus contatos*\n• *Visto por último e Online:* *Ninguém* ou *Meus contatos*\n• *Chamadas:* Privacidade → Chamadas → *Silenciar números desconhecidos (ON)*\n• *Grupos:* Privacidade → Grupos → *Meus contatos* (impede te colocarem em grupos falsos)\n• *Mídia automática:* Armazenamento e dados → Desmarque *Vídeos* em Download automático (evita travar o celular com flood 18+!)."
+    ],
+    [
+      "dicaautodownload",
+      "Impedir Travamento por Flood de Vídeos",
+      "Para NUNCA mais ter o celular travado por flood de 1000 vídeos:\n1. Abra o WhatsApp → *Configurações → Armazenamento e dados*.\n2. Em *Download automático de mídia* (Dados móveis e Wi-Fi), **desmarque Vídeos e Documentos**.\n3. Assim os vídeos não baixam sozinhos e não travam a memória do celular!"
+    ],
+    [
+      "checklistadm",
+      "Checklist de Segurança dos ADMs",
+      "☑️ *Aprovar novos participantes:* LIGADO (Configurações do grupo)\n☑️ *Link de convite:* Revogado após qualquer suspeita (*!revogarlink*)\n☑️ *Editar dados do grupo:* Somente ADMs\n☑️ *Adicionar membros:* Somente ADMs\n☑️ *Escudos do Bot:* Rode *!blindargrupo* para ligar Anti-Flood, Anti-Vídeo, Anti-18+, Anti-Trava, Quarentena e Auditoria em 1 comando!"
+    ],
+    [
+      "protocolo18",
+      "Protocolo Contra Conteúdo 18+",
+      "Se alguém mandar conteúdo 18+:\n1. Não responda nem dê atenção (invasores querem reação).\n2. ADMs usam *!lockdown* e *!banir @invasor* + *!apagardemembro @invasor*.\n3. Denuncie a conta diretamente no WhatsApp (toque no número → *Denunciar e Bloquear*) para o próprio WhatsApp derrubar o chip do invasor."
+    ],
+    [
+      "protocololockdown",
+      "Protocolo de Lockdown",
+      "O comando *!lockdown* fecha o grupo para somente ADMs, revoga o link de convite atual e ativa o bloqueio de flood. Para reabrir depois com calma, use *!destrancar* ou *!abrirgrupo*."
+    ],
+    [
+      "avisoseguranca",
+      "Aviso Geral de Segurança",
+      "🛡️ *YANG HOUSE PROTEGIDA · VIPERBOT v21*\nEste grupo agora conta com *Anti-Flood de Vídeos*, *Anti-Trava*, *Anti-18+*, *Quarentena de Novatos*, *Auditoria de ADMs* e *Anti-Flood de Comandos* (mais de 5 comandos por minuto = ban automático)!"
+    ],
+    [
+      "avisocomandos",
+      "Regras de Uso dos Comandos",
+      "⚡ *REGRAS DO BOT (ANTI-LAG & ANTI-FLOOD):*\n• Não envie comandos colados (`!menu!menu!menu`) → bloqueio de 5 minutos!\n• Máximo de *5 comandos por minuto* → acima disso gera punição/ban automático!\n• Comandos pesados de API (`!play`, `!gerarimg`, `!postia`, `!baixar`) têm intervalo de *2 minutos* por pessoa."
+    ],
+    [
+      "comoaprovar",
+      "Como Ativar Aprovação de ADMs",
+      "No WhatsApp:\n1. Toque no nome do grupo → *Permissões do grupo*.\n2. Ative *Aprovar novos participantes* (ON).\n3. Desative *Adicionar outros participantes* (deixe só ADMs).\n4. Faça isso em *TODOS* os grupos da house (RPG Principal, Off, Insta, Trends)!"
+    ],
+    [
+      "comocomunidade",
+      "Como Esconder Números (Anti-PV)",
+      "A única forma nativa do WhatsApp ocultar números entre membros para impedir que vão no PV é:\n• Usar o *Grupo de Avisos da Comunidade* (membros comuns não veem a lista nem o número de outros membros, só dos ADMs).\n• Nos grupos normais de RPG, ative *Aprovação de ADMs* + *!regrapv* + *!denunciarpv*."
+    ],
+    [
+      "politicaadvertencia",
+      "Política de Advertências",
+      "⚠️ *Sistema de Advertências:*\n• *1ª ADV:* Aviso formal registrado.\n• *2ª ADV:* Alerta final com registro no histórico.\n• *3ª ADV:* Remoção automática do grupo!\n› ADMs usam: *!advertir @membro motivo*, *!veradv @membro*, *!tiraradv @membro*."
+    ],
+    [
+      "dicasenhas",
+      "Segurança das Contas dos ADMs",
+      "Ative a *Confirmação em duas etapas (PIN de 6 dígitos)* no WhatsApp de todos os ADMs (Configurações → Conta → Confirmação em duas etapas) para impedir clonagem de conta de ADM!"
+    ],
+    [
+      "relatorioprivacidade",
+      "Status de Privacidade da House",
+      "Use *!auditoria* para escanear as permissões reais deste grupo ao vivo e descobrir se o link, aprovação ou edição estão abertos!"
+    ],
+    [
+      "limitezap",
+      "Limites Técnicos do WhatsApp",
+      "O que um bot PODE fazer: apagar spam/flood em segundos, banir invasores, trancar grupo, revogar link, auditar quem adicionou/mudou tudo daqui em diante, filtrar links/18+ e limitar comandos.\nO que o WhatsApp NÃO libera para nenhum bot: impedir tecnicamente 2 pessoas de abrirem PV uma com a outra, nem ler o histórico de auditoria antigo de dias antes do bot estar ligado."
+    ],
+    [
+      "modosseguranca",
+      "Perfis de Proteção Prontos",
+      "Use um destes comandos rápidos:\n• *!blindargrupo* — Liga TODOS os escudos essenciais de uma vez!\n• *!modoleve* — Só Anti-Flood de Vídeos, Anti-Trava e Anti-18+.\n• *!modoparanoid* — Tolerância zero + Quarentena de Novatos.\n• *!desblindar* — Desliga os escudos automáticos."
+    ],
+    [
+      "antispaminfo",
+      "Como Funciona o Anti-Spam v21",
+      "O motor v21 analisa em memória RAM (0ms de lag) rajadas de vídeos, mensagens repetidas, comandos colados e flood de API — travando o invasor ANTES que ele derrube o bot!"
+    ],
+    [
+      "antifakeinfo",
+      "Como Funciona o Anti-Fake",
+      "Com *!antifake on*, números com DDI estrangeiro (fora do Brasil +55) que entrarem pelo link são sinalizados/removidos automaticamente (exceto se estiverem na *!whitelist @pessoa*)."
+    ],
+    [
+      "quarentenainfo",
+      "Como Funciona a Quarentena",
+      "Com *!quarentenanovato on*, qualquer pessoa que acabou de entrar no grupo não consegue mandar vídeos, figurinhas em massa ou links durante os primeiros 5 minutos — neutralizando raids instantâneos!"
+    ],
+    [
+      "guiaapagar",
+      "Como Apagar Flood / Mensagens",
+      "• *!apagarmensagem* (responda uma mensagem ou digite texto): apaga a mensagem E todas as repetidas dela no grupo!\n• *!apagardemembro @pessoa*: apaga todas as mensagens recentes daquela pessoa!\n• *!limparchat 50* ou *!apagartudo*: varre o chat apagando as mensagens armazenadas na memória do bot!"
+    ],
+    [
+      "guialistas",
+      "Como Ver Todos os Comandos",
+      "• *!todoscomandos* / *!listacompleta* — Lista decorada de TODOS os comandos do bot!\n• *!lista1*, *!lista2*, *!lista3*... — Ver por categoria numerada!\n• *!indiceslistas* — Mostra o número de cada categoria!"
+    ],
+    [
+      "guiaauditoria",
+      "Comandos de Histórico & Auditoria",
+      "• *!historico* — Últimas 25 ações de segurança/membros/ADMs\n• *!historicoadm* — Quem promoveu, rebaixou, baniu ou mudou configs\n• *!historicomembros* — Quem entrou, saiu ou foi adicionado\n• *!quemadicionou* · *!quemaceitou* · *!quemmudou* · *!quembaniu*\n• *!auditoria* — Escaneia brechas atuais + criador e editores do passado!"
+    ]
+  ],
+  "presets": [
+    [
+      "verificaraprovacao",
+      "Verificar Aprovação de Entrada",
+      "check_approval"
+    ],
+    [
+      "verificarlink",
+      "Verificar Risco de Link",
+      "check_link"
+    ],
+    [
+      "verificaradmins",
+      "Auditar Quantidade de ADMs",
+      "check_admins"
+    ],
+    [
+      "verificarbotadm",
+      "Verificar se o Bot é ADM",
+      "check_bot_adm"
+    ],
+    [
+      "verificartrava",
+      "Checar Proteção Anti-Trava",
+      "check_trava"
+    ],
+    [
+      "verificar18",
+      "Checar Proteção Anti-18+",
+      "check_18"
+    ],
+    [
+      "verificarflood",
+      "Checar Proteção Anti-Flood",
+      "check_flood"
+    ],
+    [
+      "verificarquarentena",
+      "Checar Quarentena de Novatos",
+      "check_quarentena"
+    ],
+    [
+      "verificarcooldown",
+      "Checar Cooldown de Comandos",
+      "check_cooldown"
+    ],
+    [
+      "verificarblacklist",
+      "Ver Lista Negra Global",
+      "view_blacklist"
+    ],
+    [
+      "verificarwhitelist",
+      "Ver Lista Branca (VIPs)",
+      "view_whitelist"
+    ],
+    [
+      "verificarsilenciados",
+      "Ver Usuários em Castigo (5min)",
+      "view_muted"
+    ],
+    [
+      "verificarlogs",
+      "Resumo de Logs Registrados",
+      "view_logs_count"
+    ],
+    [
+      "verificarcache",
+      "Ver Mensagens em Memória p/ Limpeza",
+      "view_cache_count"
+    ],
+    [
+      "verificarbadmac",
+      "Status de Saúde Signal/Chaves",
+      "view_signal_health"
+    ],
+    [
+      "verificarram",
+      "Uso de Memória & Performance",
+      "view_ram"
+    ],
+    [
+      "verificardenuncias",
+      "Ver Denúncias Anti-PV",
+      "view_pv_reports"
+    ],
+    [
+      "verificarraids",
+      "Histórico de Raids Bloqueados",
+      "view_raids"
+    ],
+    [
+      "verificarpunicoes",
+      "Resumo de Punições Aplicadas",
+      "view_punishments"
+    ],
+    [
+      "verificarconfigseg",
+      "Painel Completo de Segurança",
+      "view_seg_panel"
+    ],
+    [
+      "limparcastigos",
+      "Liberar Todos do Castigo 5min",
+      "clear_mutes"
+    ],
+    [
+      "limparcachechat",
+      "Zerar Memória de Mensagens do Grupo",
+      "clear_chat_cache"
+    ],
+    [
+      "limparblacklist",
+      "Limpar Lista Negra do Grupo",
+      "clear_blacklist"
+    ],
+    [
+      "limparwhitelist",
+      "Limpar Lista Branca do Grupo",
+      "clear_whitelist"
+    ],
+    [
+      "limpardenuncias",
+      "Limpar Denúncias Anti-PV",
+      "clear_pv_reports"
+    ],
+    [
+      "destrancar",
+      "Destrancar Grupo (Abrir p/ Todos)",
+      "unlock_group"
+    ],
+    [
+      "trancar",
+      "Trancar Grupo (Só ADMs)",
+      "lock_group"
+    ],
+    [
+      "soadmseditar",
+      "Restringir Edição Só p/ ADMs",
+      "restrict_edit"
+    ],
+    [
+      "liberareditar",
+      "Liberar Edição do Grupo",
+      "unrestrict_edit"
+    ],
+    [
+      "ativaraprovacao",
+      "Ligar Aprovação de Novos Membros",
+      "enable_approval"
+    ],
+    [
+      "desativaraprovacao",
+      "Desligar Aprovação de Membros",
+      "disable_approval"
+    ],
+    [
+      "soadmsadicionar",
+      "Só ADMs Podem Adicionar",
+      "only_admins_add"
+    ],
+    [
+      "novolink",
+      "Revogar e Gerar Novo Link Seguro",
+      "reset_invite_link"
+    ],
+    [
+      "banirnovatos",
+      "Listar Quem Entrou na Última Hora",
+      "list_recent_joins"
+    ],
+    [
+      "expulsarinvasor",
+      "Banir + Apagar Tudo do Invasor",
+      "nuke_raider"
+    ],
+    [
+      "silenciarbot5m",
+      "Pausar Leitura de Comandos (5min)",
+      "pause_cmds_5m"
+    ],
+    [
+      "retomarbot",
+      "Retomar Leitura de Comandos",
+      "resume_cmds"
+    ],
+    [
+      "testarantiflood",
+      "Testar Sensor Anti-Flood",
+      "test_flood"
+    ],
+    [
+      "testaranti18",
+      "Testar Sensor Anti-18+",
+      "test_18"
+    ],
+    [
+      "testarauditoria",
+      "Testar Gravação de Auditoria",
+      "test_audit"
+    ],
+    [
+      "statusescudos",
+      "Resumo Rápido dos Escudos",
+      "view_seg_panel"
+    ],
+    [
+      "segurancastatus",
+      "Status Geral da Blindagem",
+      "view_seg_panel"
+    ],
+    [
+      "relatorioseguranca",
+      "Relatório Completo de Segurança",
+      "view_seg_panel"
+    ],
+    [
+      "nivelblindagem",
+      "Calcular Nota de Blindagem (0-100)",
+      "calc_shield_score"
+    ],
+    [
+      "dicaemergencia",
+      "Cartão de Emergência Anti-Raid",
+      "emergency_card"
+    ]
+  ]
+}

@@ -9,7 +9,7 @@ if (!fs.existsSync(authDir)) {
 
 let removidos = 0;
 for (const arq of fs.readdirSync(authDir)) {
-  if (arq.startsWith('session-') || arq.startsWith('sender-key-')) {
+  if (arq.startsWith('session-') || arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-')) {
     fs.unlinkSync(path.join(authDir, arq));
     removidos++;
   }
