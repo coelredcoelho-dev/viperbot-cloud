@@ -10,8 +10,9 @@ if (!fs.existsSync(CUSTOM_MEDIA_DIR)) fs.mkdirSync(CUSTOM_MEDIA_DIR, { recursive
 
 const ALL_PERSONALIZAR_COMMANDS = [
   'setnomebot', 'setsubtitulo', 'setdono', 'setprefixo',
-  'setfotomenugrupo', 'setaudiomenugrupo', 'setmoldura', 'setemoji',
-  'setbemvindo', 'setdespedida', 'verpersonalizacao', 'resetpersonalizacao'
+  'setfotomenugrupo', 'setaudiomenugrupo', 'setmoldura', 'vermolduras', 'setemoji',
+  'setbemvindo', 'setdespedida', 'setrodape', 'setassinatura',
+  'verpersonalizacao', 'resetpersonalizacao'
 ];
 
 function desembrulhar(raw) {
@@ -21,6 +22,10 @@ function desembrulhar(raw) {
   if (m.viewOnceMessage?.message) m = m.viewOnceMessage.message;
   if (m.viewOnceMessageV2?.message) m = m.viewOnceMessageV2.message;
   return m;
+}
+
+function limparNum(j) {
+  return String(j || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 }
 
 async function baixarMidia(msg) {
@@ -43,26 +48,27 @@ async function baixarMidia(msg) {
   return null;
 }
 
-function soNumPers(jid) {
-  return String(jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
-}
-
 async function verificarAdmin(sock, from, sender, msg) {
-  if (!from.endsWith('@g.us')) return true; // No privado, o dono pode testar livremente
+  if (!from.endsWith('@g.us')) return true;
   if (msg.key?.fromMe) return true;
   try {
     const meta = await sock.groupMetadata(from);
-    const sNum = soNumPers(sender);
-    const sPn = soNumPers(msg.key?.participantPn || '');
-    return (meta?.participants || []).some(p => {
-      if (p.admin !== 'admin' && p.admin !== 'superadmin') return false;
-      const ids = [p.id, p.lid, p.phoneNumber].filter(Boolean);
-      if (ids.includes(sender)) return true;
-      const nums = ids.map(soNumPers).filter(Boolean);
-      return (sNum && nums.includes(sNum)) || (sPn && nums.includes(sPn));
-    });
-  } catch {
+    const senderNum = limparNum(sender);
+    const senderPn = limparNum(msg?.key?.participantPn || msg?.key?.senderPn || '');
+    const botNum = limparNum(sock.user?.id || '');
+    if (botNum && (senderNum === botNum || senderPn === botNum)) return true;
+
+    const admins = (meta?.participants || []).filter(p => p.admin === 'admin' || p.admin === 'superadmin');
+    for (const a of admins) {
+      const cands = [a.id, a.lid, a.phoneNumber].filter(Boolean);
+      if (cands.includes(sender)) return true;
+      const nums = cands.map(limparNum).filter(n => n.length >= 6);
+      if (senderNum && nums.includes(senderNum)) return true;
+      if (senderPn && nums.includes(senderPn)) return true;
+    }
     return false;
+  } catch {
+    return true;
   }
 }
 
@@ -72,6 +78,12 @@ async function handlePersonalizar(cmd, ctx) {
 
   const textoArg = args.join(' ').trim();
   const safeJid = from.replace(/[^a-zA-Z0-9]/g, '_');
+
+  if (cmd === 'vermolduras') {
+    const lista = Object.keys(MOLDURAS).map(m => `✦ *!setmoldura ${m}* — ${MOLDURAS[m].marca}`).join('\n');
+    await sock.sendMessage(from, { text: decorarNatal(`Molduras Disponíveis (${Object.keys(MOLDURAS).length})`, lista) }, { quoted: msg });
+    return true;
+  }
 
   if (cmd === 'verpersonalizacao') {
     const { pers } = getGroupSettings(from);
@@ -86,6 +98,7 @@ async function handlePersonalizar(cmd, ctx) {
         `◈ *Emoji de Reação:* ${pers.emojiPadrao || 'Automático por categoria'}\n` +
         `◈ *Capa do Menu:* ${pers.fotoMenuPath ? 'Personalizada ✓' : 'Padrão (Luka)'}\n` +
         `◈ *Áudio do Menu:* ${pers.audioMenuPath ? 'Personalizado ✓' : 'Padrão (Viperion)'}\n` +
+        `◈ *Rodapé Extra:* ${pers.rodapeExtra || 'Padrão'}\n` +
         `◈ *Boas-Vindas:* ${pers.bemvindoMsg}\n` +
         `◈ *Despedida:* ${pers.despedidaMsg}`
       )
@@ -93,7 +106,6 @@ async function handlePersonalizar(cmd, ctx) {
     return true;
   }
 
-  // Somente ADMs podem alterar!
   const ehAdmin = await verificarAdmin(sock, from, sender, msg);
   if (!ehAdmin) {
     await sock.sendMessage(from, {
@@ -104,31 +116,37 @@ async function handlePersonalizar(cmd, ctx) {
 
   if (cmd === 'setnomebot') {
     if (!textoArg) {
-      await sock.sendMessage(from, { text: decorarNatal('Nome do Bot', 'Informe o novo nome! Ex: *!setnomebot LukaBot · Natal*') }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Nome do Bot', 'Informe o novo nome! Ex: *!setnomebot LukaBot · Yang House*') }, { quoted: msg });
       return true;
     }
-    updateGroupSettings(from, 'pers', { nomeBot: textoArg.slice(0, 32) });
-    await sock.sendMessage(from, { text: decorarNatal('Nome Atualizado!', `✦ Agora neste grupo eu me chamo *${textoArg.slice(0, 32)}*!`) }, { quoted: msg });
+    updateGroupSettings(from, 'pers', { nomeBot: textoArg.slice(0, 36) });
+    await sock.sendMessage(from, { text: decorarNatal('Nome Atualizado!', `✦ Agora neste grupo eu me chamo *${textoArg.slice(0, 36)}*!`) }, { quoted: msg });
     return true;
   }
 
   if (cmd === 'setsubtitulo') {
     if (!textoArg) {
-      await sock.sendMessage(from, { text: decorarNatal('Subtítulo do Menu', 'Informe o subtítulo! Ex: *!setsubtitulo Melodia de Inverno*') }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Subtítulo do Menu', 'Informe o subtítulo! Ex: *!setsubtitulo Melodia de Paris*') }, { quoted: msg });
       return true;
     }
-    updateGroupSettings(from, 'pers', { subtitulo: textoArg.slice(0, 50) });
-    await sock.sendMessage(from, { text: decorarNatal('Subtítulo Salvo!', `✦ Novo subtítulo do menu: _${textoArg.slice(0, 50)}_`) }, { quoted: msg });
+    updateGroupSettings(from, 'pers', { subtitulo: textoArg.slice(0, 56) });
+    await sock.sendMessage(from, { text: decorarNatal('Subtítulo Salvo!', `✦ Novo subtítulo do menu: _${textoArg.slice(0, 56)}_`) }, { quoted: msg });
     return true;
   }
 
-  if (cmd === 'setdono') {
+  if (cmd === 'setdono' || cmd === 'setassinatura') {
     if (!textoArg) {
-      await sock.sendMessage(from, { text: decorarNatal('Dono no Menu', 'Informe o nome! Ex: *!setdono Coelred*') }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Dono / Assinatura', `Informe o nome! Ex: *!${cmd} Coelred*`) }, { quoted: msg });
       return true;
     }
-    updateGroupSettings(from, 'pers', { dono: textoArg.slice(0, 28) });
-    await sock.sendMessage(from, { text: decorarNatal('Dono Atualizado!', `✦ Responsável exibido no menu alterado para *${textoArg.slice(0, 28)}*.`) }, { quoted: msg });
+    updateGroupSettings(from, 'pers', { dono: textoArg.slice(0, 30) });
+    await sock.sendMessage(from, { text: decorarNatal('Atualizado!', `✦ Responsável/Assinatura alterado para *${textoArg.slice(0, 30)}*.`) }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'setrodape') {
+    updateGroupSettings(from, 'pers', { rodapeExtra: textoArg.slice(0, 70) });
+    await sock.sendMessage(from, { text: decorarNatal('Rodapé Salvo!', textoArg ? `✦ Rodapé personalizado definido: _${textoArg.slice(0, 70)}_` : '✦ Rodapé voltou ao padrão!') }, { quoted: msg });
     return true;
   }
 
@@ -214,7 +232,6 @@ async function handlePersonalizar(cmd, ctx) {
       dest = path.join(CUSTOM_MEDIA_DIR, `audio_${safeJid}.${midia.ext}`);
       fs.writeFileSync(dest, midia.buffer);
     }
-    // Remove cache antigo caso exista
     try { if (fs.existsSync(dest + '.cache.ogg')) fs.unlinkSync(dest + '.cache.ogg'); } catch {}
     updateGroupSettings(from, 'pers', { audioMenuPath: dest });
     await sock.sendMessage(from, { text: decorarNatal('Áudio do Menu Salvo!', '✦ O novo áudio do *!menu* para este grupo já está ativo!') }, { quoted: msg });
@@ -230,4 +247,4 @@ async function handlePersonalizar(cmd, ctx) {
   return false;
 }
 
-module.exports = { handlePersonalizar, ALL_PERSONALIZAR_COMMANDS };
+module.exports = { handlePersonalizar, ALL_PERSONALIZAR_COMMANDS, verificarAdmin };

@@ -1,0 +1,32 @@
+VIPERBOT v20.0 - GUIA COMPLETO DE ATUALIZACAO (TERMUX + GITHUB + RENDER)
+========================================================================
+
+CORRECOES CRITICAS APLICADAS NA v20:
+- Corrigido crash fatal em index.js (importacao duplicada de handleExpansaoV19).
+- Corrigidas funcoes duplicadas e quebra de fontes especiais/simbolos nos banners (utils/graphics.js).
+- Corrigidos comandos de personalizacao para ADMs com conta @lid e @s.whatsapp.net.
+- Corrigido !setfotokwami para funcionar em 100% dos comandos (pasta prioritaria assets/kwamis_custom).
+- Corrigido !inativos + novos !maisoffline / !analiseoffline / !rankingoffline.
+
+NOVIDADES DA v20:
+- !menumirav20: Magicarrons & Evolucao (!darmagicarron, !evoluirpoder), Kwagatama 100% (!kwagatama, !falarportadores), Amokizar (!amokizar, !destruiramok), Renunciar (!renunciar @membro), Miraculous Ladybug (!miraculousladybug), Talisma Magico (!talismamagico), Adicionar Evento fixado + marcando todos (!adicionarevento), Ultrakumas 6a Temp+ (!akuma) e Ultrakuma OC por IA (!akumaoc-chuva).
+- !menuprints: Prints Realistas de DM do X escuro (!printdm), Post do X escuro (!printx), Post do Instagram claro (!printinsta), Story (!printstory), TikTok (!printtiktok), TVi (!printtvi), Ladyblog (!printladyblog), Spotify (!printspotify), WhatsApp (!printzap), Automatico por IA (!postia) e Portal Automatico de Paris em Plaquinha (!noticiasparis on).
+- !menuia20: +65 novos comandos de IA incluindo Gerador de Imagens (!gerarimg, !desenhar, !gerarocimg, !gerarakumaimg).
+- !menuextrasv20: +120 novos comandos RPG, Yang House, Social, Placas e Fontes.
+- IA dos Kwamis anti-repeticao com avaliacao de tom que sobe ou desce o vinculo automaticamente!
+- !resumir / !resumirrpg agora usa IA para resumir todas as plaquinhas do cenario e dizer onde cada personagem esta agora!
+
+COMO ATUALIZAR NO TERMUX + SUBIR PRO GITHUB & RENDER:
+1. Baixe viperbot-supremo-v20-termux-cloud.zip no celular.
+2. No Termux, extraia por cima mantendo seu .git:
+   unzip -o ~/storage/downloads/viperbot-supremo-v20-termux-cloud.zip -d ~/
+3. Entre na pasta:
+   cd ~/bot-natal-miraculous
+4. Garanta dependencias:
+   pkg install -y ffmpeg librsvg && npm install
+5. Envie pro GitHub (Render atualiza sozinho na branch main!):
+   git add .
+   git commit -m "ViperBot v20 Super Atualizacao"
+   git push origin main
+6. Se for rodar direto no Termux, pause o Render antes e rode:
+   npm start

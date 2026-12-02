@@ -137,18 +137,6 @@ async function chamarLLMReal(systemPrompt, historicoMsgs, userMessage) {
     } catch {}
   }
 
-  // 4. Fallback GET Pollinations com seed aleatório (rápido e anti-repetição no Termux)
-  try {
-    const seed = Math.floor(Math.random() * 9999999);
-    const combined = `${systemPrompt}\n\nMensagem atual: ${userMessage}`;
-    const url = `https://text.pollinations.ai/${encodeURIComponent(combined.slice(0, 2200))}?seed=${seed}&model=openai`;
-    const { data } = await axios.get(url, { timeout: 11000, headers: { 'User-Agent': 'ViperBot/20.0' } });
-    const txt = typeof data === 'string' ? data.trim() : '';
-    if (txt && txt.length > 8 && !/api key|unauthorized|rate limit|bad gateway|<!doctype/i.test(txt.slice(0, 90))) {
-      return txt;
-    }
-  } catch {}
-
   return null;
 }
 
@@ -440,23 +428,69 @@ function respostaContextualPersonalidade(kw, pers, pushName, msgOriginal) {
   };
 }
 
+const ultimasFalasKwami = new Map();
+
+function avaliarTomMensagem(msg, kwId = 'sass') {
+  const low = String(msg || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (!low || low.length < 2) return { delta: 1, motivo: 'gostou da sua companhia' };
+
+  const muitoCarinhoso = /\b(amo|adoro|obrigad|obg|valeu|fofo|fofa|lindo|linda|melhor amigo|melhor kwami|carinho|abraco|biscoito|macaron|queijo|camembert|lanche|comida|parabens|incrivel|perfeito|confio|desculpa|gentil|querido|querida|te cuido|voce e demais)\b/.test(low);
+  const animadoPositivo = /\b(oi+|ola+|bom dia|boa tarde|boa noite|tudo bem|como voce ta|vamos|juntos|parceiro|parceira|equipe|ajuda|conselho|musica|cantar|brincar|treinar|legal|maneiro|feliz|alegre|proteger|paris)\b/.test(low);
+  const grosseiro = /\b(cala a boca|cale a boca|inutil|idiota|burro|lixo|odeio|chato|irritante|horrivel|terrivel|sai daqui|sumir|pessimo|cala boca|otario|ridiculo|nao presta|escravo|obedeca|calado|te odeio)\b/.test(low);
+  const frio = /\b(tanto faz|nao ligo|foda|fodase|dane-se|chato demais|para de falar|me deixa|ninguem perguntou)\b/.test(low);
+
+  if (grosseiro) {
+    const d = kwId === 'nooroo' ? -4 : -3;
+    return { delta: d, motivo: kwId === 'nooroo' ? 'ficou assustado e magoado com o tom duro' : 'não gostou nada do jeito que você falou' };
+  }
+  if (frio) {
+    return { delta: -2, motivo: 'sentiu seu tom meio frio e distante' };
+  }
+  if (muitoCarinhoso) {
+    return { delta: 5, motivo: 'ficou radiante com o seu carinho e gentileza!' };
+  }
+  if (animadoPositivo) {
+    return { delta: 3, motivo: 'adorou conversar com você nesse clima bom!' };
+  }
+  return { delta: 1, motivo: 'gostou de bater papo com você' };
+}
+
+function registrarFalaAntiRepeticao(chaveMem, fala) {
+  const arr = ultimasFalasKwami.get(chaveMem) || [];
+  arr.push(String(fala || '').trim().toLowerCase().slice(0, 90));
+  while (arr.length > 6) arr.shift();
+  ultimasFalasKwami.set(chaveMem, arr);
+}
+
+function jaRepetiuFala(chaveMem, fala) {
+  const arr = ultimasFalasKwami.get(chaveMem) || [];
+  const normF = String(fala || '').trim().toLowerCase().slice(0, 90);
+  return arr.some(x => x === normF || (normF.length > 20 && x.includes(normF.slice(0, 28))));
+}
+
 async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
   const kw = KWAMI_BY_ID.get(String(kwamiId || 'sass').toLowerCase()) || kwData.kwamis[0];
   const pers = PERSONALIDADES_KWAMI[kw.id] || PERSONALIDADES_KWAMI.tikki;
 
   const chaveMem = `${userId}_${kw.id}`;
   const historico = memoriaConversa.get(chaveMem) || [];
+  const recentes = ultimasFalasKwami.get(chaveMem) || [];
   const msgLimpa = String(mensagemUsuario || '').trim() || `Oi ${kw.nome}!`;
+  const tomLocal = avaliarTomMensagem(msgLimpa, kw.id);
+
+  const evitarTxt = recentes.length
+    ? `\nNUNCA repita nem recicle nenhuma destas falas recentes: ${recentes.slice(-4).map(r => `"${r}"`).join(' | ')}`
+    : '';
 
   const systemPrompt =
     `Você é ${kw.nome}, o Kwami do Miraculous de ${kw.miraculous} (conceito: ${kw.conceito}, poder: ${kw.poder}, comida favorita: ${kw.comida}, transformação: "${kw.frase}") da série Miraculous.\n` +
-    `PERSONALIDADE FIXA: ${pers.estilo}. ${pers.jeito}.\n` +
-    `REGRAS IMPORTANTES:\n` +
-    `1) Responda DIRETAMENTE ao que "${pushName}" escreveu — nunca mude de assunto aleatoriamente.\n` +
-    `2) Entre 100% no personagem como ${kw.nome} falando em português natural do Brasil. Faça uma fala expressiva e envolvente de 2 a 3 frases completas, reagindo aos detalhes do que ${pushName} disse!\n` +
-    `2.5) NUNCA repita respostas anteriores desta conversa — varie ações, expressões, metáforas e reações a cada turno!\n` +
-    `3) Responda APENAS um JSON puro válido (sem crases/markdown) neste formato:\n` +
-    `{"acao":"ação curta de ${kw.nome} antes de falar","fala":"resposta direta e natural na voz de ${kw.nome}","posFala":"ação curta após falar","pensamento":"pensamento interno curto de ${kw.nome}"}`;
+    `PERSONALIDADE VIVA E ÚNICA: ${pers.estilo}. ${pers.jeito}.\n` +
+    `REGRAS OBRIGATÓRIAS:\n` +
+    `1) Responda DIRETAMENTE ao que "${pushName}" disse, com naturalidade, criatividade e emoção real — NUNCA dê respostas genéricas ou repetitivas!${evitarTxt}\n` +
+    `2) Fale em português do Brasil fluente, com 2 a 3 frases expressivas bem no jeito de ${kw.nome}.\n` +
+    `3) Avalie o TOM da mensagem do portador para você (carinhoso/gentil = +3 a +6; amigável = +1 a +3; frio = -1 a -2; grosseiro/cruel = -3 a -5).\n` +
+    `4) Retorne APENAS JSON puro válido (sem markdown):\n` +
+    `{"acao":"ação expressiva curta de ${kw.nome}","fala":"fala original e direta de ${kw.nome}","posFala":"ação pós-fala curta","pensamento":"pensamento íntimo de ${kw.nome}","tom_delta":3,"tom_motivo":"motivo curto do porquê o vínculo mudou"}`;
 
   const raw = await chamarLLMReal(systemPrompt, historico, msgLimpa);
 
@@ -465,63 +499,115 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
       const jsonMatch = raw.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
         const parsed = JSON.parse(jsonMatch[0]);
-        if (parsed.fala) {
+        if (parsed.fala && !jaRepetiuFala(chaveMem, parsed.fala)) {
           historico.push({ role: 'user', content: msgLimpa });
           historico.push({ role: 'assistant', content: parsed.fala });
-          while (historico.length > 8) historico.shift();
+          while (historico.length > 10) historico.shift();
           memoriaConversa.set(chaveMem, historico);
+          registrarFalaAntiRepeticao(chaveMem, parsed.fala);
+
+          let delta = Number(parsed.tom_delta);
+          if (isNaN(delta)) delta = tomLocal.delta;
+          delta = Math.max(-5, Math.min(6, Math.round(delta)));
+
           return {
             acao: String(parsed.acao || `${kw.nome} flutua atento a ${pushName}`).replace(/\.$/, ''),
             fala: String(parsed.fala).trim(),
             posFala: String(parsed.posFala || `${kw.nome} observa ${pushName} perto da joia de ${kw.miraculous}`).replace(/\.$/, ''),
             pensamento: String(parsed.pensamento || `Boa conversa com ${pushName}`).replace(/\.$/, ''),
+            tomDelta: delta,
+            tomMotivo: String(parsed.tom_motivo || tomLocal.motivo).slice(0, 80),
             usouIA: true
           };
         }
       }
-      const falaLimpa = raw.replace(/```json|```/g, '').trim().slice(0, 320);
-      if (falaLimpa.length > 4) {
+      const falaLimpa = raw.replace(/```json|```/g, '').trim().slice(0, 340);
+      if (falaLimpa.length > 6 && !jaRepetiuFala(chaveMem, falaLimpa)) {
         historico.push({ role: 'user', content: msgLimpa });
         historico.push({ role: 'assistant', content: falaLimpa });
-        while (historico.length > 8) historico.shift();
+        while (historico.length > 10) historico.shift();
         memoriaConversa.set(chaveMem, historico);
+        registrarFalaAntiRepeticao(chaveMem, falaLimpa);
         return {
           acao: `${kw.nome} olha para ${pushName} reagindo com seu jeito ${pers.estilo}`,
           fala: falaLimpa,
           posFala: `${kw.nome} flutua animado perto de ${pushName}`,
           pensamento: `Sempre bom conversar com ${pushName}`,
+          tomDelta: tomLocal.delta,
+          tomMotivo: tomLocal.motivo,
           usouIA: true
         };
       }
     } catch {}
   }
 
-  const fb = respostaContextualPersonalidade(kw, pers, pushName, msgLimpa);
-  const ultimaFala = historico.length ? historico[historico.length - 1].content : '';
-  if (ultimaFala && fb.fala && fb.fala.slice(0, 35) === ultimaFala.slice(0, 35)) {
-    const extrasVar = [
-      `E pensando melhor sobre "${msgLimpa.slice(0, 45)}", ${pushName}, eu adoraria ouvir o que mais passou pela sua cabeça agora!`,
-      `Sabe o que me veio à mente com o que você disse, ${pushName}? Com a energia de ${kw.conceito}, a gente pode virar esse jogo juntos!`,
-      `${pers.prefixo}não vou repetir o mesmo papo não, ${pushName}! Me conta o próximo passo que eu tô 100% contigo — só me traz ${kw.comida} depois!`,
-      `Cada conversa com você me surpreende, ${pushName}! Sobre "${msgLimpa.slice(0, 40)}", confia no que faz seu coração vibrar!`
+  // Fallback contextual com variação anti-repetição!
+  let fb = respostaContextualPersonalidade(kw, pers, pushName, msgLimpa);
+  if (jaRepetiuFala(chaveMem, fb.fala)) {
+    const assunto = limparAssuntoMensagem(msgLimpa, kw.nome) || 'isso';
+    const variacoes = [
+      `${pers.prefixo}estava pensando no que você disse sobre "${assunto.slice(0, 40)}", ${pushName}! Como Kwami de ${kw.miraculous}, eu sinto que a melhor jogada agora é confiar no nosso vínculo.`,
+      `${pushName}, cada vez que você fala comigo sobre "${assunto.slice(0, 40)}", eu fico com mais vontade de te ajudar — aliás, não esquece do meu ${kw.comida} depois, hein!`,
+      `Hmm... ouvindo você dizer "${assunto.slice(0, 40)}", ${pushName}, me deu uma ideia incrível usando o conceito de ${kw.conceito}! Quer testar comigo?`,
+      `Sabe, ${pushName}, adoro quando você puxa papo comigo! Sobre "${assunto.slice(0, 40)}", pode contar comigo pro que der e vier em Paris!`
     ];
-    fb.fala = extrasVar[Math.floor(Math.random() * extrasVar.length)];
-    fb.acao = `${kw.nome} dá uma pirueta animada no ar olhando curioso para ${pushName}`;
-    fb.posFala = `${kw.nome} pousa no ombro de ${pushName} com os olhinhos brilhando`;
+    fb = {
+      ...fb,
+      fala: variacoes[Math.floor(Math.random() * variacoes.length)]
+    };
   }
-  historico.push({ role: 'user', content: msgLimpa });
-  historico.push({ role: 'assistant', content: fb.fala });
-  while (historico.length > 8) historico.shift();
-  memoriaConversa.set(chaveMem, historico);
-  return { ...fb, usouIA: false };
+  registrarFalaAntiRepeticao(chaveMem, fb.fala);
+  return { ...fb, tomDelta: tomLocal.delta, tomMotivo: tomLocal.motivo, usouIA: false };
 }
 
 async function gerarRespostaIAGeral(pergunta, comandosCandidatosTexto = '') {
   const sys =
-    `Você é a IA assistente integrada do ViperBot no WhatsApp (dono: Coelred). ` +
-    `Responda em português do Brasil de forma clara, direta e útil (máximo 4 linhas). ` +
+    `Você é a IA assistente integrada do ViperBot v20 no WhatsApp (dono: Coelred). ` +
+    `Responda em português do Brasil de forma clara, criativa e útil. ` +
     (comandosCandidatosTexto ? `Recomende os comandos mais certos desta lista real do bot:\n${comandosCandidatosTexto}` : '');
   return await chamarLLMReal(sys, [], pergunta);
+}
+
+/**
+ * GERADOR DE IMAGENS POR IA ZERO-CONFIG (Pollinations Flux/Turbo + Fallback SVG HD)
+ */
+async function gerarImagemIA(promptUsuario, { largura = 768, altura = 768, estilo = 'vibrant 3d animation style, miraculous paris aesthetic, high detail' } = {}) {
+  const promptLimpo = String(promptUsuario || 'superhero in paris at sunset').trim();
+  const promptFinal = `${promptLimpo}, ${estilo}`;
+  const seed = Math.floor(Math.random() * 999999);
+  const urls = [
+    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFinal)}?width=${largura}&height=${altura}&seed=${seed}&nologo=true&model=flux`,
+    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptLimpo)}?width=${largura}&height=${altura}&seed=${seed}&nologo=true`
+  ];
+  for (const url of urls) {
+    try {
+      const res = await axios.get(url, {
+        responseType: 'arraybuffer',
+        timeout: 28000,
+        headers: { 'User-Agent': 'ViperBot/20.0' }
+      });
+      const buf = Buffer.from(res.data);
+      if (buf && buf.length > 4000) {
+        return { buffer: buf, usouIA: true };
+      }
+    } catch (e) {
+      console.log('[IA IMG AVISO]', e.message);
+    }
+  }
+  // Fallback gráfico bonito se a API de imagem estiver fora do ar no momento
+  try {
+    const { gerarCardEspecialV20 } = require('./socialTemplates');
+    const fb = await gerarCardEspecialV20({
+      cabecalho: 'ARTE GERADA · VIPERBOT IA',
+      titulo: promptLimpo.slice(0, 32),
+      subtitulo: 'Visual estilizado local (servidor de imagem ocupado)',
+      detalhes: ['Prompt: ' + promptLimpo.slice(0, 50), 'Tente novamente em alguns segundos para imagem IA completa!'],
+      cor1: '#0f172a', cor2: '#134e4a', accent: '#48f5c7'
+    });
+    return { buffer: fb, usouIA: false };
+  } catch {
+    return { buffer: null, usouIA: false };
+  }
 }
 
 module.exports = {
@@ -529,6 +615,8 @@ module.exports = {
   chamarLLMReal,
   gerarDialogoKwamiIA,
   gerarRespostaIAGeral,
+  gerarImagemIA,
+  avaliarTomMensagem,
   salvarChaveIA,
   lerApiConfigVivo
 };

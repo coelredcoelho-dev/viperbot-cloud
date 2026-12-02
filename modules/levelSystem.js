@@ -142,7 +142,7 @@ async function registrarAtividadeMensagem(sock, from, msg, sender, pushName, tex
 
 const ALL_LEVEL_UTIL_COMMANDS = [
   'perfil', 'level', 'nivel', 'xp', 'rankativo', 'rankingativo', 'topativos', 'topmensagens',
-  'meurank', 'atividade', 'ativos', 'inativos', 'ultimamsg', 'estatisticasgrupo', 'meuprogresso', 'tituloslevel',
+  'meurank', 'atividade', 'ativos', 'inativos', 'maisoffline', 'analiseoffline', 'rankingoffline', 'ultimamsg', 'estatisticasgrupo', 'meuprogresso', 'tituloslevel',
   'meuid', 'meunivel', 'xpfaltando', 'totalmensagens', 'destaquesemana',
   'wiki', 'wikipedia', 'pesquisar', 'miraculouswiki', 'definir', 'significado',
   'resumirwiki', 'biografia', 'curiosidadewiki', 'buscarinfo',
@@ -170,13 +170,9 @@ async function handleLevelAndUtils(cmd, ctx) {
     try { avatarUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
 
     const perfisCustom = loadDB('perfil_custom', {});
-    const kAlvo = normalizarJidChave(alvoJid);
-    const customAlvo = perfisCustom[kAlvo] || perfisCustom[alvoJid] || null;
-    const idDb = loadDB('identidades_por_grupo', {});
-    const identAlvo = idDb[from]?.[alvoJid] || idDb[from]?.[kAlvo] || null;
-    const vincDb = loadDB('kwami_vinculos_v20', {});
-    const vincAlvo = vincDb[from]?.[kAlvo] || vincDb[from]?.[alvoJid] || null;
-
+    const customAlvo = perfisCustom[normalizarJidChave(alvoJid)] || perfisCustom[alvoJid] || null;
+    const { coletarExtraInfoPerfil } = require('./perfilCustom');
+    const extraInfoAlvo = coletarExtraInfoPerfil(alvoJid, from);
     const card = await gerarCardLevel({
       nome: u.nome || pushName,
       avatarUrl,
@@ -185,41 +181,17 @@ async function handleLevelAndUtils(cmd, ctx) {
       xpProx: xpNecessario(u.level),
       posicao: pos,
       msgs: u.msgs,
-      titulo: customAlvo?.titulo || getTituloLevel(u.level),
+      titulo: customAlvo?.titulo || extraInfoAlvo?.heroi || getTituloLevel(u.level),
       custom: customAlvo,
-      extraInfo: {
-        miraculous: identAlvo?.miraculous || '',
-        kwami: identAlvo?.kwamiNome || '',
-        vinculo: typeof vincAlvo?.vinculo === 'number' ? vincAlvo.vinculo : null
-      }
+      extraInfo: extraInfoAlvo
     });
-
-    const linhasPerfil = [
-      `✦ *Membro:* @${alvoJid.split('@')[0]}`,
-      `◈ *Nick VIP:* ${customAlvo?.nick || u.nome}  │  *Badges:* ${customAlvo?.badges || '✦ 🐍 ∞'}`,
-      `◈ *Bio:* _${customAlvo?.bio || 'Use !setbio para escrever sua bio!'} _`,
-      `◈ *Rank neste grupo:* #${pos}  │  *Nível:* ${u.level} (${customAlvo?.titulo || getTituloLevel(u.level)})`,
-      `◈ *XP:* ${u.xp}/${xpNecessario(u.level)}  │  *Mensagens:* ${u.msgs}`,
-      `◈ *Tema:* ${customAlvo?.tema || 'viper'}  │  *Banner:* ${customAlvo?.bannerPath ? 'Personalizado ✓' : 'Gradiente'}  │  *Avatar:* ${customAlvo?.avatarPath ? 'Personalizado ✓' : 'WhatsApp'}`
-    ];
-    if (identAlvo) {
-      linhasPerfil.push(`🦋 *Miraculous:* ${identAlvo.miraculous} (*${identAlvo.heroi}*)  │  *Kwami:* ${identAlvo.kwamiNome}`);
-    }
-    if (vincAlvo) {
-      linhasPerfil.push(`💫 *Vínculo Kwami:* ${vincAlvo.vinculo}%  │  *Kwagatama:* ${vincAlvo.kwagatama ? 'Sim 🔮' : 'Não'}`);
-    }
-    if (customAlvo?.pronome || customAlvo?.signo || customAlvo?.aniversario) {
-      linhasPerfil.push(`✧ *Info:* ${[customAlvo.pronome, customAlvo.signo, customAlvo.aniversario].filter(Boolean).join(' · ')}`);
-    }
-    if (customAlvo?.musica) linhasPerfil.push(`♪ *Música:* ${customAlvo.musica}`);
-    if (customAlvo?.frase) linhasPerfil.push(`
-«♪ _"${customAlvo.frase}"_ ♪»`);
-    linhasPerfil.push(`
-› Personalize tudo com *!ajudaperfil* (*!setbanner*, *!setbio*, *!setavatar*, *!settemaperfil*)!`);
 
     await sock.sendMessage(from, {
       image: card,
-      caption: decorarNatal(`Perfil Completo · ${customAlvo?.nick || u.nome}`, linhasPerfil.join('\n')),
+      caption: decorarNatal(
+        `Perfil no Grupo · ${u.nome}`,
+        `✦ *Membro:* @${alvoJid.split('@')[0]}\n◈ *Nick:* ${customAlvo?.nick || u.nome}\n◈ *Bio:* _${customAlvo?.bio || 'Use !setbio para colocar sua bio!'}_\n◈ *Posição:* #${pos}  │  *Nível:* ${u.level} (${customAlvo?.titulo || getTituloLevel(u.level)})\n◈ *XP:* ${u.xp}/${xpNecessario(u.level)}  │  ♪ *Msgs:* ${u.msgs}` + (extraInfoAlvo?.miraculous ? `\n🐞 *Miraculous:* ${extraInfoAlvo.miraculous} · *Kwami:* ${extraInfoAlvo.kwami || '—'} (${extraInfoAlvo.vinculo ?? 50}%)${extraInfoAlvo.kwagatama ? ' · ★ Kwagatama' : ''}` : '') + (extraInfoAlvo?.golds !== undefined ? `\n🪙 *Golds:* ${extraInfoAlvo.golds}` : '') + (customAlvo?.status ? `\n✧ *Status:* ${customAlvo.status}` : '') + `\n\n› Personalize banner, foto, bio e tema em *!menuperfil*!`
+      ),
       mentions: [alvoJid]
     }, { quoted: msg });
     return true;
@@ -260,14 +232,15 @@ async function handleLevelAndUtils(cmd, ctx) {
   }
 
   // 3. INATIVOS DO GRUPO (CORRIGIDO v19: RESOLVE @lid / @s.whatsapp.net E NÃO MARCA QUEM FALOU!)
-  if (cmd === 'inativos') {
+  if (['inativos', 'maisoffline', 'analiseoffline', 'rankingoffline'].includes(cmd)) {
     if (!from.endsWith('@g.us')) {
       await sock.sendMessage(from, { text: decorarNatal('Inativos', '◈ Use este comando dentro de um grupo!') }, { quoted: msg });
       return true;
     }
-    const diasMin = Math.max(1, Math.min(30, parseInt(args[0], 10) || 1));
+    const modoAnaliseTotal = ['maisoffline', 'analiseoffline', 'rankingoffline'].includes(cmd) && !args[0];
+    const diasMin = modoAnaliseTotal ? 0 : Math.max(1, Math.min(30, parseInt(args[0], 10) || 1));
     const agora = Date.now();
-    const LIMITE_MS = diasMin * 24 * 60 * 60 * 1000;
+    const LIMITE_MS = modoAnaliseTotal ? (60 * 60 * 1000) : (diasMin * 24 * 60 * 60 * 1000);
 
     let participantesObjs = [];
     try {

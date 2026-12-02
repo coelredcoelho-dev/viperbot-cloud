@@ -1,0 +1,1042 @@
+{
+  "rpg_miraculous_v20": [
+    [
+      "missaoyang",
+      "Missão da Yang House",
+      [
+        "Interceptar um sinal misterioso vindo do topo da Torre Eiffel antes da meia-noite!",
+        "Escoltar um baú antigo da Ordem dos Guardiões até o Barco Liberty sem ser visto!",
+        "Investigar pegadas brilhantes deixadas no Museu do Louvre após um apagão!",
+        "Descobrir quem espalhou panfletos falsos tentando revelar identidades na escola!"
+      ]
+    ],
+    [
+      "lootparis",
+      "Baú de Loot em Paris",
+      [
+        "Você encontrou 1 Magicarron Dourado + 120 Golds escondidos perto da Ponte das Artes!",
+        "Achou um Fragmento de Tempo Ressonado (+15% sorte na próxima batalha)!",
+        "Encontrou uma caixa de Macarons Raros da Padaria Dupain-Cheng!",
+        "Desbloqueou um Bilhete VIP para o Baile de Máscaras de Paris!"
+      ]
+    ],
+    [
+      "climaevento",
+      "Clima do Cenário RPG",
+      [
+        "Noite estrelada com brisa fresca sobre o Rio Sena — perfeito para cenas românticas ou patrulhas!",
+        "Chuva fina com névoa misteriosa nas ruas de pedra — clima ideal para suspense e Ultrakumas!",
+        "Pôr do sol alaranjado refletindo na Torre Eiffel — energia heroica no máximo!",
+        "Tempestade elétrica dramática cortando o céu de Paris — algo grande está chegando!"
+      ]
+    ],
+    [
+      "localcena",
+      "Sortear Local de Cena",
+      [
+        "Convés do Barco Liberty sob as luzes coloridas",
+        "Topo da Torre Eiffel com vista panorâmica de Paris",
+        "Padaria Dupain-Cheng cheia de cheirinho de croissant",
+        "Jardins de Luxemburgo perto da fonte principal",
+        "Telhados perto da Catedral de Notre-Dame",
+        "Salão de Baile do Hotel Le Grand Paris",
+        "Biblioteca Secreta do Colégio Françoise Dupont",
+        "Ponte das Artes ao pôr do sol"
+      ]
+    ],
+    [
+      "humorpersonagem",
+      "Humor do Personagem",
+      [
+        "Misterioso e observador — sabe mais do que está dizendo",
+        "Super animado e pronto pra agitar toda a Yang House!",
+        "Reflexivo ouvindo a melodia das pessoas ao redor",
+        "Dramático nível máximo — pronto pra causar no chat!",
+        "Protetor e focado em defender os amigos"
+      ]
+    ],
+    [
+      "segredorpg",
+      "Segredo Secreto de Cena",
+      [
+        "Você percebeu uma sombra te observando há 10 minutos, mas fingiu não notar.",
+        "Você guarda uma carta lacrada que pode mudar uma amizade no grupo.",
+        "Seu Kwami sussurrou que sentiu a aura da Chrysalis por perto!",
+        "Você descobriu uma passagem secreta debaixo da praça principal."
+      ]
+    ],
+    [
+      "sorteiorole",
+      "Papel na Cena",
+      [
+        "Estrategista silencioso do plano",
+        "Quem chega na hora H salvando todo mundo",
+        "Alívio cômico que quebra a tensão no momento perfeito",
+        "Guardião do segredo que ninguém pode descobrir",
+        "Protagonista do plot twist de hoje"
+      ]
+    ],
+    [
+      "armaespecial",
+      "Arma Lendária Sorteada",
+      [
+        "Lira Ressonada de Cristal",
+        "Ioiô Estelar Inquebrável",
+        "Bastão Sombrio Retrátil",
+        "Flauta de Miragem Prateada",
+        "Escudo Esmeralda dos Guardiões",
+        "Espada Elemental do Dragão",
+        "Leque de Plumas Safira"
+      ]
+    ],
+    [
+      "aura",
+      "Leitura de Aura Musical",
+      [
+        "Sua aura hoje toca um solo calmo de violão em tom turquesa — paz e confiança!",
+        "Sua aura vibra como bateria acelerada — energia explosiva para grandes feitos!",
+        "Sua aura soa como piano à meia-noite — mistério, elegância e charme!",
+        "Sua aura ressoa em harmonia dourada — liderança e criatividade pura!"
+      ]
+    ],
+    [
+      "melodiacoracao",
+      "Melodia do Coração (Luka)",
+      [
+        "Se o seu coração fosse uma música hoje, seria uma balada indie suave cheia de esperança.",
+        "A melodia do seu coração hoje é rock vibrante — coragem para enfrentar qualquer desafio!",
+        "Seu coração toca um lo-fi chuvoso super aconchegante — hora de cuidar de si mesmo.",
+        "Uma sinfonia épica ecoa em você hoje — grandes novidades estão vindo!"
+      ]
+    ],
+    [
+      "frasechrysalis",
+      "Sussurro de Chrysalis",
+      [
+        "“Sinta essa pequena faísca de frustração crescer... eu posso te dar tudo o que você deseja.”",
+        "“As máscaras sempre caem quando a verdade mais dói...”",
+        "“Um único segredo bem usado vale mais que mil golpes de força bruta.”",
+        "“Voe, meu pequeno Ultrakuma, e encontre o coração que clama por justiça...”"
+      ]
+    ],
+    [
+      "fraseluka",
+      "Sabedoria do Luka",
+      [
+        "“A música muitas vezes diz o que as palavras não conseguem explicar.”",
+        "“Mesmo quando o tempo volta atrás, o que sentimos de verdade permanece.”",
+        "“Escute com calma antes de julgar — cada pessoa carrega sua própria melodia.”",
+        "“Não tenha pressa: as melhores notas surgem no silêncio entre os acordes.”"
+      ]
+    ],
+    [
+      "fraseladybug",
+      "Frase da Ladybug",
+      [
+        "“Com criatividade e trabalho em equipe, sempre existe uma saída!”",
+        "“Ninguém precisa ser perfeito para ser um herói de verdade.”",
+        "“Confie no seu instinto — o Talismã sempre faz sentido na hora certa!”"
+      ]
+    ],
+    [
+      "frasechatnoir",
+      "Frase do Chat Noir",
+      [
+        "“Relaxa, meu bem — com um gatinho por perto, o dia sempre fica purr-feito!”",
+        "“Pode contar comigo até o fim do mundo... literalmente!”",
+        "“Cataclismo no tédio! Bora animar esse grupo!”"
+      ]
+    ],
+    [
+      "cartatarot",
+      "Carta dos Guardiões",
+      [
+        "★ A Estrela — Um desejo antigo começa a se alinhar ao seu favor!",
+        "⏳ O Tempo — Uma segunda chance inesperada vai aparecer hoje!",
+        "🦋 A Transformação — Algo que parecia fim é na verdade um recomeço épico!",
+        "☀️ O Sol — Energia criativa e boas notícias iluminam seu caminho!"
+      ]
+    ],
+    [
+      "elementoheroi",
+      "Afinidade Elemental",
+      [
+        "Água & Maré — flexível, intuitivo e imparável!",
+        "Relâmpago & Vento — ágil, criativo e imprevisível!",
+        "Luz & Estrelas — inspirador, leal e brilhante!",
+        "Sombras & Lua — estratégico, misterioso e elegante!"
+      ]
+    ],
+    [
+      "patente",
+      "Patente na Yang House",
+      [
+        "Guardião Supremo da Harmonia ♛",
+        "Estrategista das Sombras ❖",
+        "Estrela dos Trending Topics ★",
+        "Mestre das Plaquinhas Épicas ✦",
+        "Lenda do Barco Liberty 🎸"
+      ]
+    ],
+    [
+      "nivelheroismo",
+      "Medidor de Heroísmo",
+      [
+        "98% — Já pode liderar a Liga dos Heróis de Paris!",
+        "85% — Coragem de sobra e coração gigante!",
+        "72% — Herói estiloso que sempre chega na hora dramática!",
+        "100% — Digno do Kwagatama Ancestral!"
+      ]
+    ],
+    [
+      "nivelvilania",
+      "Medidor de Vilania",
+      [
+        "15% — Um anjinho... quase!",
+        "48% — Só vira vilão se mexerem com seus amigos ou comida!",
+        "82% — Chrysalis já mandou convite VIP pra você!",
+        "99% — Mente brilhante capaz de enganar Paris inteira!"
+      ]
+    ],
+    [
+      "chanceakuma",
+      "Risco de Ultrakuma Hoje",
+      [
+        "5% — Blindado(a) pela paz interior!",
+        "35% — Fique longe de drama e tome uma aguinha!",
+        "70% — Cuidado! Uma borboleta roxa acabou de passar perto do seu celular!",
+        "95% — ALERTA MÁXIMO! Peça um !talismamagico agora!"
+      ]
+    ],
+    [
+      "parceirocombate",
+      "Parceiro Ideal de Combate",
+      [
+        "Viperion — garante sua Segunda Chance em qualquer erro!",
+        "Ladybug — monta o plano perfeito enquanto você executa!",
+        "Chat Noir — cobre suas costas com estilo e Cataclismo!",
+        "Rena Rouge — cria a ilusão certa para virar o jogo!",
+        "Bunnyx — já sabe como a luta termina!"
+      ]
+    ],
+    [
+      "ritualguardiao",
+      "Treinamento dos Guardiões",
+      [
+        "Respiração profunda por 10 segundos para alinhar seu foco mental (+10 energia RP)!",
+        "Treino de equilíbrio acrobático pelos telhados imaginários de Paris!",
+        "Meditação musical ouvindo o ritmo do ambiente antes de agir!"
+      ]
+    ],
+    [
+      "codinome",
+      "Codinome Secreto",
+      [
+        "Sombra Turquesa",
+        "Eco de Paris",
+        "Estrela Carmesim",
+        "Voz do Crepúsculo",
+        "Lâmina Lunar",
+        "Harmonia Infinita",
+        "Brisa de Safira"
+      ]
+    ],
+    [
+      "reliquia",
+      "Relíquia Miraculous",
+      [
+        "Grimório Antigo dos Guardiões",
+        "Bússola Temporal de Fluff",
+        "Palheta Encantada do Rio Sena",
+        "Ampulheta de Cristal de Sass",
+        "Espelho das Ilusões de Trixx"
+      ]
+    ],
+    [
+      "profeciayang",
+      "Profecia da Yang House",
+      [
+        "Quando três heróis unirem suas vozes no chat, um evento inesquecível surgirá!",
+        "Uma aliança inesperada vai surpreender até os veteranos esta semana!",
+        "Quem mandar a próxima plaquinha épica vai roubar a cena do dia!"
+      ]
+    ],
+    [
+      "bencaokwami",
+      "Bênção dos Kwamis",
+      [
+        "Tikki abençoa seu dia com criatividade infinita! 🐞",
+        "Sass abençoa seu dia com calma, ritmo e boas escolhas! 🐍",
+        "Plagg abençoa seu dia com sorte caótica e lanches deliciosos! 🐾",
+        "Daizzi abençoa seu dia com alegria contagiante! 🐷"
+      ]
+    ],
+    [
+      "desafiorpg",
+      "Desafio Relâmpago RPG",
+      [
+        "Escreva sua próxima placa sem usar a letra 'A' na fala!",
+        "Faça seu personagem reagir a uma chuva repentina de pétalas!",
+        "Inclua um segredo escondido no pensamento da sua próxima plaquinha!",
+        "Crie um diálogo surpresa com alguém que está online agora!"
+      ]
+    ],
+    [
+      "ganchocena",
+      "Gancho de Cena Instantâneo",
+      [
+        "De repente, todas as luzes do quarteirão apagam e um celular desconhecido começa a tocar...",
+        "Um envelope dourado com o símbolo da Yang House desliza por baixo da porta...",
+        "Um estrondo ecoa perto da Torre Eiffel enquanto pétalas roxas caem do céu...",
+        "Alguém chama o seu nome civil no meio da multidão — mas você estava transformado!"
+      ]
+    ],
+    [
+      "roupabaile",
+      "Look para o Baile de Máscaras",
+      [
+        "Terno/Vestido azul-turquesa com máscara prateada de escamas cintilantes!",
+        "Traje vermelho-rubi com detalhes dourados e máscara rendada de joaninha!",
+        "Visual preto-galáxia com capa estrelada e máscara holográfica!",
+        "Look branco-pérola estilo coquette com detalhes de cerejeira e laços!"
+      ]
+    ],
+    [
+      "mascarabaile",
+      "Máscara de Baile Sorteada",
+      [
+        "Máscara de Serpente Turquesa com fio de prata",
+        "Máscara de Borboleta Violeta Cristalizada",
+        "Máscara de Raposa Dourada Ilusória",
+        "Máscara de Gato Noturno com olhos esmeralda"
+      ]
+    ],
+    [
+      "poderagua",
+      "Forma Aquática",
+      [
+        "🌊 *Forma Sereia Ativada!* Respiração subaquática e nado em alta velocidade no Rio Sena!"
+      ]
+    ],
+    [
+      "podergelo",
+      "Forma Glacial",
+      [
+        "❄️ *Forma Glacial Ativada!* Patins de gelo afiados e rajadas árticas perfeitas!"
+      ]
+    ],
+    [
+      "poderespaco",
+      "Forma Espacial",
+      [
+        "🚀 *Forma Cosmo Ativada!* Escudo estelar e voo supersônico acima das nuvens!"
+      ]
+    ],
+    [
+      "poderfogo",
+      "Forma Solar",
+      [
+        "🔥 *Forma Solar Ativada!* Aura incandescente que derrete qualquer armadilha!"
+      ]
+    ],
+    [
+      "podertempo",
+      "Forma Ressonada",
+      [
+        "⏳ *Forma Crono Ativada!* Reflexos acelerados e visão de 3 segundos no futuro!"
+      ]
+    ],
+    [
+      "podersombra",
+      "Forma Eclipse",
+      [
+        "🌑 *Forma Eclipse Ativada!* Camuflagem total nas sombras dos telhados de Paris!"
+      ]
+    ],
+    [
+      "podermusica",
+      "Forma Harmônica",
+      [
+        "🎸 *Forma Sinfonia Ativada!* Ondas sonoras quebram ilusões e inspiram aliados!"
+      ]
+    ],
+    [
+      "chamarkwami",
+      "Chamar Kwami Rápido",
+      [
+        "✨ Seu Kwami saiu correndo do esconderijo dando piruetas no ar pronto pra te ouvir!"
+      ]
+    ],
+    [
+      "esconderkwami",
+      "Esconder Kwami",
+      [
+        "🤫 Shhh! Seu Kwami mergulhou rapidinho no seu bolso/bolsa antes que alguém visse!"
+      ]
+    ],
+    [
+      "alertachrysalis",
+      "Alerta Vermelho Chrysalis",
+      [
+        "🚨🦋 *ALERTA NA YANG HOUSE!* Energia de Ultrakuma detectada no radar — todos os heróis em posição!"
+      ]
+    ],
+    [
+      "pazamemoria",
+      "Restaurar Clima",
+      [
+        "🕊️ Uma brisa serena passou pelo grupo trazendo paz, respeito e boas risadas!"
+      ]
+    ],
+    [
+      "tocarguitarra",
+      "Solo do Luka",
+      [
+        "🎸 *Luka toca um acorde suave em Ré menor...* a melodia acalma até o coração mais agitado!"
+      ]
+    ],
+    [
+      "barcoliberty",
+      "Visitar Barco Liberty",
+      [
+        "⛵ Você chegou ao convés do Barco Liberty! Luzes coloridas acesas, som rolando e vista incrível do Rio Sena!"
+      ]
+    ],
+    [
+      "padariadupain",
+      "Padaria Dupain-Cheng",
+      [
+        "🥐 Cheirinho irresistível de macarons fresquinhos! Você garantiu uma caixa especial pro grupo!"
+      ]
+    ],
+    [
+      "torreeiffel",
+      "Topo da Torre Eiffel",
+      [
+        "🗼 Vento forte no topo da Torre Eiffel — vista 360° perfeita para vigiar toda Paris!"
+      ]
+    ],
+    [
+      "pontedasartes",
+      "Ponte das Artes",
+      [
+        "🌉 Clima poético na Ponte das Artes enquanto barcos iluminados deslizam pelo Sena!"
+      ]
+    ],
+    [
+      "colegiofran",
+      "Colégio Françoise Dupont",
+      [
+        "🏫 O sinal acabou de tocar no pátio do colégio — perfeito para começar uma cena escolar!"
+      ]
+    ],
+    [
+      "hotelparis",
+      "Hotel Le Grand Paris",
+      [
+        "🏨 Tapete vermelho estendido e lustres brilhando no salão VIP do Le Grand Paris!"
+      ]
+    ],
+    [
+      "museulouvre",
+      "Pirâmide do Louvre",
+      [
+        "🏛️ A pirâmide de vidro brilha sob a lua — cuidado com segredos escondidos nas galerias!"
+      ]
+    ],
+    [
+      "catacumbas",
+      "Catacumbas de Paris",
+      [
+        "🕯️ Eco misterioso nos túneis antigos abaixo de Paris — só heróis corajosos entram aqui!"
+      ]
+    ],
+    [
+      "radarherois",
+      "Radar de Heróis",
+      [
+        "📡 Escaneando Paris... múltiplos Miraculous ativos detectados na Yang House!"
+      ]
+    ],
+    [
+      "radarviloes",
+      "Radar de Vilões",
+      [
+        "📡 Escaneando emoções... 1 borboleta suspeita avistada perto do horizonte!"
+      ]
+    ],
+    [
+      "diarioluka",
+      "Anotação Musical",
+      [
+        "📓 *Nota #20:* Hoje a sintonia da Yang House soou como uma música que dá vontade de ouvir no repeat."
+      ]
+    ],
+    [
+      "cartaamor",
+      "Bilhete Secreto",
+      [
+        "💌 Um bilhete anônimo perfumado apareceu no seu armário: _“Você ilumina esse lugar muito mais do que imagina.”_"
+      ]
+    ],
+    [
+      "medalhayang",
+      "Medalha Yang House",
+      [
+        "🏅 Medalha de Honra da Yang House concedida pela participação lendária!"
+      ]
+    ],
+    [
+      "seloguardiao",
+      "Selo dos Guardiões",
+      [
+        "💮 O Selo Ancestral da Ordem dos Guardiões brilhou confirmando sua lealdade!"
+      ]
+    ],
+    [
+      "ritualtempo",
+      "Pulso Temporal",
+      [
+        "∞ *Tic-tac...* O relógio da Cobra girou para trás devolvendo calma e clareza para sua próxima decisão!"
+      ]
+    ],
+    [
+      "brindemacaron",
+      "Rodada de Macarons",
+      [
+        "🍪 Rodada dupla de macarons mágicos servida para todos os portadores e Kwamis da sala!"
+      ]
+    ],
+    [
+      "festaonline",
+      "Modo Festa Ativado",
+      [
+        "🪩 Luzes neon ligadas! Som no máximo! A festa da Yang House começou oficialmente!! 🎶✨"
+      ]
+    ],
+    [
+      "creditosv20",
+      "Sobre o ViperBot v20",
+      [
+        "🐍 *ViperBot v20 · Luka Couffaine Edition*\n✦ +4.000 comandos · Prints Realistas · IA de Imagens & Kwamis · RPG Miraculous 6ª Temp+ · Yang House!"
+      ]
+    ]
+  ],
+  "social_extras_v20": [
+    [
+      "vibe",
+      "Vibe do Dia",
+      [
+        "Vibe 10/10 — protagonista de série hoje!",
+        "Vibe zen musical — nada tira sua paz!",
+        "Vibe caótica divertida — vai render muitas risadas!",
+        "Vibe criativa inspirada — bora tirar projetos do papel!"
+      ]
+    ],
+    [
+      "elogiar",
+      "Elogio Sincero",
+      [
+        "Sua criatividade e energia fazem toda diferença por aqui! ✦",
+        "Você tem um jeito único de deixar qualquer conversa muito mais legal!",
+        "Continue acreditando nas suas ideias — você vai longe demais!",
+        "Presença nota 1000 na Yang House!"
+      ]
+    ],
+    [
+      "abracovirtual",
+      "Abraço Virtual",
+      [
+        "enviou um abraço quentinho cheio de energia positiva! (っ˘ω˘ς )♡",
+        "deu um abraço de urso capaz de recarregar 100% da bateria social!"
+      ]
+    ],
+    [
+      "cafune",
+      "Cafuné",
+      [
+        "fez um cafuné super calmo e relaxante — estresse zerado! ✦"
+      ]
+    ],
+    [
+      "tocaai",
+      "Toca Aqui!",
+      [
+        "mandou um toca aqui épico que ecoou pelo grupo inteiro! ✋⚡"
+      ]
+    ],
+    [
+      "brinde",
+      "Brinde da Galera",
+      [
+        "ergueu um brinde especial de suco gelado e macarons para celebrar o grupo! 🥂🥐"
+      ]
+    ],
+    [
+      "piscadinha",
+      "Piscadinha Estilosa",
+      [
+        "mandou aquela piscadinha cheia de confiança nível Chat Noir! (｡•̀ᴗ-)✧"
+      ]
+    ],
+    [
+      "aplaudir",
+      "Aplausos de Pé",
+      [
+        "levantou e aplaudiu de pé essa obra-prima!! 👏👏👏★"
+      ]
+    ],
+    [
+      "coroavip",
+      "Coroar Membro",
+      [
+        "colocou a coroa VIP de destaque do dia! ♛✨"
+      ]
+    ],
+    [
+      "fofometro",
+      "Fofômetro",
+      [
+        "Fofura medida em 96% — nível Daizzi e Tikki juntos! ୨ৎ",
+        "Fofura medida em 88% — impossível ficar bravo com você!",
+        "Fofura medida em 100% — quebrou o medidor do bot!"
+      ]
+    ],
+    [
+      "caosmetro",
+      "Caosômetro",
+      [
+        "Nível de caos: 87% — Plagg ficaria orgulhoso!",
+        "Nível de caos: 24% — surpreendentemente comportado hoje!",
+        "Nível de caos: 99% — alguém chama o Carapace pra conter!"
+      ]
+    ],
+    [
+      "carismametro",
+      "Carismômetro",
+      [
+        "Carisma 94% — conquista qualquer grupo em 5 minutos!",
+        "Carisma 100% — estrela natural da Yang House!"
+      ]
+    ],
+    [
+      "energiametro",
+      "Medidor de Energia",
+      [
+        "Energia: 92% — pronto pra virar a noite jogando ou fazendo RP!",
+        "Energia: 45% — precisando de um lanche e boa música!",
+        "Energia: 78% — ritmo perfeito e equilibrado!"
+      ]
+    ],
+    [
+      "criatividademetro",
+      "Medidor de Criatividade",
+      [
+        "Criatividade em 99% — mente borbulhando de ideias geniais!",
+        "Criatividade em 86% — já pode roteirizar a 7ª temporada!"
+      ]
+    ],
+    [
+      "sortehoje",
+      "Sorte de Hoje",
+      [
+        "Sorte 95% — hoje é dia de arriscar e vencer!",
+        "Sorte 77% — boas surpresas aparecendo no caminho!",
+        "Sorte 100% — Lucky Charm ativado na vida real!"
+      ]
+    ],
+    [
+      "compatibilidade",
+      "Compatibilidade",
+      [
+        "Compatibilidade de 93% — dupla lendária invencível! ✨",
+        "Compatibilidade de 84% — sintonia musical perfeita! ♪",
+        "Compatibilidade de 76% — caos divertido garantido!"
+      ]
+    ],
+    [
+      "verdadeoupista",
+      "Verdade Relâmpago",
+      [
+        "Qual foi o momento mais engraçado que já aconteceu nesse grupo?",
+        "Qual personagem de Miraculous mais combina com sua personalidade real?",
+        "Se você pudesse escolher um Miraculous na vida real por 1 dia, qual seria?",
+        "Qual foi sua melhor cena de RPG até hoje?"
+      ]
+    ],
+    [
+      "desafiodogrupo",
+      "Desafio do Grupo",
+      [
+        "Mande um áudio ou frase imitando o seu Kwami favorito!",
+        "Troque o recado do perfil por uma frase do Luka por 1 hora!",
+        "Faça um elogio sincero para a pessoa que falou antes de você!",
+        "Crie uma mini-plaquinha de 3 linhas sobre o que seu personagem está comendo agora!"
+      ]
+    ],
+    [
+      "perguntadodia",
+      "Pergunta do Dia",
+      [
+        "Se a Yang House virasse uma série na TV, qual seria o nome do primeiro episódio?",
+        "Qual poder de Miraculous seria o mais útil na escola?",
+        "Você prefere um baile de máscaras na Torre Eiffel ou um luau no Barco Liberty?",
+        "Qual vilão da 6ª temporada deu mais trabalho até agora?"
+      ]
+    ],
+    [
+      "enqueterapida",
+      "Enquete Rápida",
+      [
+        "📊 *Enquete:* O próximo grande evento do grupo deve ser:\n1️⃣ Baile de Máscaras\n2️⃣ Invasão de Ultrakuma OC\n3️⃣ Torneio de Talentos em Paris\n4️⃣ Mistério na Mansão!",
+        "📊 *Enquete:* Melhor dupla de Miraculous:\n1️⃣ Ladybug & Chat Noir\n2️⃣ Viperion & Ladybug\n3️⃣ Rena Rouge & Carapace\n4️⃣ Vesperia & Ryuko!"
+      ]
+    ],
+    [
+      "topdodia",
+      "Destaque Aleatório",
+      [
+        "★ Hoje o destaque vai para quem sempre mantém o chat vivo e criativo!",
+        "★ Prêmio de Melhor Energia do Grupo entregue com sucesso!"
+      ]
+    ],
+    [
+      "notadoestilo",
+      "Nota do Estilo",
+      [
+        "Nota 10/10 — elegância pura digna das passarelas de Paris! ✨",
+        "Nota 9.5/10 — super estiloso e cheio de personalidade!"
+      ]
+    ],
+    [
+      "apelidocarinhoso",
+      "Apelido Carinhoso",
+      [
+        "Estrelinha de Paris",
+        "Melodia Turquesa",
+        "Guardião VIP",
+        "Brilho da Yang House",
+        "Solzinho Criativo"
+      ]
+    ],
+    [
+      "cantadamira",
+      "Cantada Miraculous",
+      [
+        "Você não é o Miraculous da Cobra, mas eu usaria a Segunda Chance só pra reviver esse momento com você! 🐍",
+        "Nem o Talismã da Ladybug consegue criar algo tão perfeito quanto o seu sorriso! 🐞",
+        "Você não é o Cataclismo, mas destruiu todas as minhas defesas! 🐾"
+      ]
+    ],
+    [
+      "piadamira",
+      "Piada do Chat Noir",
+      [
+        "Por que o Plagg não joga esconde-esconde? Porque dá pra sentir o cheiro do Camembert a três quarteirões!",
+        "Qual é o app favorito da Ladybug? O Insta-joaninha! 🐞",
+        "Por que o Viperion nunca se atrasa? Porque ele sempre tem uma Segunda Chance! 🐍"
+      ]
+    ],
+    [
+      "curiosidademira",
+      "Curiosidade Miraculous",
+      [
+        "Na 6ª temporada, o visual da série passou a ser produzido na Unreal Engine 5, trazendo iluminação cinematográfica nova para Paris!",
+        "O símbolo do Miraculous da Cobra (Ouroboros) representa o ciclo eterno do tempo e renovação!",
+        "Kwagatamas são feitos pelos Kwamis juntando um fio de cabelo do portador atual com os dos antigos portadores!"
+      ]
+    ],
+    [
+      "curiosidadegeek",
+      "Curiosidade Geek",
+      [
+        "O primeiro Easter Egg da história dos videogames foi escondido em 1980 no jogo Adventure do Atari!",
+        "No Minecraft, os Creepers nasceram por acidente quando o criador errou as dimensões ao tentar modelar um porco!",
+        "A linguagem Lua, usada no Roblox Studio, foi criada no Brasil (na PUC-Rio)!"
+      ]
+    ],
+    [
+      "curiosidademusica",
+      "Curiosidade Musical",
+      [
+        "Ouvir músicas que você ama libera dopamina no cérebro em poucos segundos, melhorando foco e humor!",
+        "A guitarra acústica moderna ganhou seu formato clássico no século XIX e virou símbolo de compositores solo!"
+      ]
+    ],
+    [
+      "dicaestudo",
+      "Dica Rápida de Estudo",
+      [
+        "Técnica Pomodoro: 25 min focado + 5 min descansando — rende o dobro sem cansar a mente!",
+        "Explique a matéria em voz alta como se estivesse ensinando para seu Kwami: fixa 3x mais rápido!",
+        "Crie macetes e siglas curtas para listas de História e Ciências — seu cérebro ama padrões!"
+      ]
+    ],
+    [
+      "dicatreino",
+      "Dica de Treino & Mobilidade",
+      [
+        "Antes de treinar bananeira ou força, aqueça bem punhos, ombros e abdômen por 5 minutos!",
+        "Consistência ganha de exagero: 20 minutos bem feitos quase todo dia transformam seu condicionamento!"
+      ]
+    ],
+    [
+      "motivacao",
+      "Frase Motivacional",
+      [
+        "Pequenos passos todos os dias constroem resultados gigantes que ninguém consegue derrubar! ★",
+        "Você não precisa ter tudo perfeito hoje — só precisa dar o próximo passo com coragem!"
+      ]
+    ],
+    [
+      "bomdiayang",
+      "Bom Dia Yang House",
+      [
+        "☀️ Bom dia, Yang House!! Que a melodia de hoje seja leve, criativa e cheia de cenas épicas! (｡•̀ᴗ-)✧"
+      ]
+    ],
+    [
+      "boatardeyang",
+      "Boa Tarde Yang House",
+      [
+        "🌤️ Boa tarde, heróis de Paris!! Hora de movimentar o chat e recarregar as energias! ✨"
+      ]
+    ],
+    [
+      "boanoiteyang",
+      "Boa Noite Yang House",
+      [
+        "🌙 Boa noite, Yang House! Que as estrelas sobre o Rio Sena tragam um descanso incrível! ★"
+      ]
+    ],
+    [
+      "chamarchat",
+      "Acordar o Chat!",
+      [
+        "📣 Ei, Yang House!! O Barco Liberty tá parado e os Kwamis tão entediados — bora movimentar esse chat!! 🎸🐍✨"
+      ]
+    ],
+    [
+      "statusonline",
+      "Check-in de Presença",
+      [
+        "✦ Check-in confirmado! Presente, ativo(a) e pronto(a) para o RPG em Paris!"
+      ]
+    ],
+    [
+      "fichaexpress",
+      "Template Ficha Express",
+      [
+        "╭─ ✦ 𝓕𝓲𝓬𝓱𝓪 𝓔𝔁𝓹𝓻𝓮𝓼𝓼 ✦ ─╮\n│ 👤 Nome:\n│ 🎂 Idade:\n│ 🐞 Miraculous / Kwami:\n│ ⚡ Poder:\n│ 💭 Personalidade:\n╰──────────────────╯"
+      ]
+    ],
+    [
+      "placavazia",
+      "Template Plaquinha Limpa",
+      [
+        "୨ৎ 𓂃 ࣪˖ ִֶָ ✦ 𝑺𝒆𝒖 𝑵𝒐𝒎𝒆 ✦ ִֶָ˖ ࣪ 𓂃 ୨ৎ\n\n╭─ ୨ৎ ✦ 𝑨𝒄̧𝒂̃𝒐 ✧\n«│ *escreva sua ação aqui*\n╰ 𓂃 ࣪˖ ◈ »\n\n╭─ ୨ৎ 💬 𝑭𝒂𝒍𝒂 ♪\n│ “ escreva sua fala aqui ”\n╰ 𓂃 ࣪˖ ◈\n\n╭─ ୨ৎ 💭 𝑷𝒆𝒏𝒔𝒂𝒎𝒆𝒏𝒕𝒐 ༄\n«│ _escreva seu pensamento aqui_\n╰ 𓂃 ࣪˖ ◈ »"
+      ]
+    ],
+    [
+      "divisoria",
+      "Divisória Estética",
+      [
+        "╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮",
+        "𓂃 ࣪˖ ִֶָ ✦ ━━━━ ♪ ━━━━ ✦ ִֶָ˖ ࣪ 𓂃",
+        "⋆｡°✩ ━━ ୨ৎ ━━ ∞ ━━ ୨ৎ ━━ ✩°｡⋆",
+        "╔═══ ❖ ━━ ✧ ━━ ❖ ═══╗"
+      ]
+    ],
+    [
+      "kaomoji",
+      "Kaomoji Aleatório",
+      [
+        "(｡•̀ᴗ-)✧",
+        "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧",
+        "(˶˃ ᵕ ˂˶)",
+        "♪(´ε｀ )",
+        "(✧ω✧)",
+        "(っ˘ω˘ς )♡",
+        "☆*:.｡.o(≧▽≦)o.｡.:*☆",
+        "(๑•̀ㅂ•́)و✧"
+      ]
+    ],
+    [
+      "simbolosesteticos",
+      "Pack de Símbolos",
+      [
+        "✦ ✧ ★ ☆ ◈ ❖ ∞ ♪ ♫ ୨ৎ 𓂃 ࣪˖ ִֶָ ༄° ⋆｡°✩ ♡ 🦋 🐍 🐞 🎸"
+      ]
+    ],
+    [
+      "fonteestilo",
+      "Gerador de Fonte Bonita",
+      [
+        "Use *!fonteestilo seu texto* para transformar em letras estilizadas!"
+      ]
+    ],
+    [
+      "bioprinta",
+      "Ideia de Bio Curta",
+      [
+        "♪ cada coração tem sua própria melodia · ∞",
+        "✦ guardião de paris · yang house 🐍",
+        "୨ৎ vivendo entre estrelas, música e segredos ⋆｡°✩",
+        "🦋 a verdade sempre aparece quando menos esperam"
+      ]
+    ],
+    [
+      "temagrupo",
+      "Ideia de Tema pro Grupo",
+      [
+        "Noite Neon em Paris (roxo + ciano)",
+        "Baile de Máscaras Dourado (preto + ouro)",
+        "Cherry Blossom Coquette (rosa pastel + branco)",
+        "Barco Liberty Acústico (azul-turquesa + prata)"
+      ]
+    ],
+    [
+      "ideiaevento",
+      "Ideia de Evento pro Grupo",
+      [
+        "Festival de Música no Barco Liberty com votação de melhores letras!",
+        "Caça ao Tesouro de Enigmas da Ordem dos Guardiões!",
+        "Noite de Invasão de 3 Ultrakumas OCs simultâneos!",
+        "Premiação Oscar da Yang House (melhor placa, melhor herói, mais ativo)!"
+      ]
+    ],
+    [
+      "miniquiz",
+      "Mini-Quiz Relâmpago",
+      [
+        "❓ Qual o nome do Kwami da Cabra? (Resposta: Ziggy!)",
+        "❓ Qual o nome da irmã gêmea do Luka? (Resposta: Juleka!)",
+        "❓ Qual poder o Miraculous do Pavão concede? (Resposta: Emoção / Amokização!)",
+        "❓ O que o portador precisa para receber um Kwagatama? (Resposta: Vínculo máximo com seu Kwami!)"
+      ]
+    ],
+    [
+      "dadocritico",
+      "Rolagem Crítica RPG",
+      [
+        "🎲 Rolou *20 NATURAL (CRÍTICO ÉPICO!)* — seu movimento saiu perfeito!",
+        "🎲 Rolou *15 (SUCESSO FORTE!)* — golpe certeiro na cena!",
+        "🎲 Rolou *9 (PARCIAL)* — funcionou, mas deixou uma abertura!",
+        "🎲 Rolou *1 (FALHA CÔMICA)* — tropeçou no próprio plano mas riu da situação!"
+      ]
+    ],
+    [
+      "moedarpg",
+      "Cara ou Coroa RPG",
+      [
+        "🪙 Caiu *CARA* — o plano arriscado funciona!",
+        "🪙 Caiu *COROA* — melhor improvisar outra rota!"
+      ]
+    ],
+    [
+      "bolacristal",
+      "Bola de Cristal",
+      [
+        "🔮 A névoa se abre... *SIM, COM CERTEZA!*",
+        "🔮 Os ventos de Paris dizem... *TALVEZ, DEPENDE DA SUA ESCOLHA!*",
+        "🔮 As estrelas sussurram... *MELHOR ESPERAR O MOMENTO CERTO!*",
+        "🔮 Brilho dourado intenso... *VAI DAR MUITO CERTO!*"
+      ]
+    ],
+    [
+      "horoscoporpg",
+      "Clima Astral do RPG",
+      [
+        "✨ Hoje é dia de encontros inesperados e alianças novas!",
+        "⚡ Dia de adrenalina alta — prepare-se para uma cena de ação!",
+        "🎶 Dia harmonioso — ótimo para aprofundar vínculos e amizades!"
+      ]
+    ],
+    [
+      "rankfofura",
+      "Ranking Fofura da Sala",
+      [
+        "1º Os Kwamis · 2º Quem mandou o comando · 3º Toda a Yang House!"
+      ]
+    ],
+    [
+      "statusservidor",
+      "Pulso do ViperBot v20",
+      [
+        "🐍 ViperBot v20 rodando liso — todos os módulos RPG, Prints e IA prontos!"
+      ]
+    ],
+    [
+      "dicaroblox",
+      "Dica Dev Roblox Studio",
+      [
+        "Use ModuleScripts em ReplicatedStorage para compartilhar dados de personagens entre cliente e servidor!",
+        "Sempre valide dano e moedas no ServerScript para evitar exploits em jogos multiplayer!"
+      ]
+    ],
+    [
+      "dicamine",
+      "Dica Minecraft SMP",
+      [
+        "Coloque Waystones em áreas centrais do SMP para agilizar encontros de RPG sem perder a imersão!",
+        "Use lanternas e blocos de cerejeira com folhas iluminadas para um visual coquette incrível!"
+      ]
+    ],
+    [
+      "sugestaofilme",
+      "Sugestão de Filme",
+      [
+        "Miraculous: O Filme (Despertar)",
+        "Homem-Aranha: Através do Aranhaverso",
+        "Kimi no Na wa (Your Name)",
+        "O Castelo Animado",
+        "Klaus"
+      ]
+    ],
+    [
+      "sugestaomusica",
+      "Sugestão de Vibe Musical",
+      [
+        "Indie Acoustic / Lo-fi Paris para escrever plaquinhas!",
+        "Pop Rock energético para cenas de batalha contra Ultrakumas!",
+        "Trilha orquestral épica para rituais de Kwagatama e bailes!"
+      ]
+    ],
+    [
+      "palavraproibida",
+      "Mini-Game Palavra Proibida",
+      [
+        "🎮 *Palavra Proibida da Rodada:* Quem escrever *“sim”* ou *“não”* nos próximos 3 minutos paga 1 elogio no chat!"
+      ]
+    ],
+    [
+      "imitacao",
+      "Desafio de Imitação",
+      [
+        "🎭 Próxima mensagem sua tem que ser escrita no jeito exato do *Plagg*!",
+        "🎭 Próxima mensagem sua tem que ser escrita no jeito elegante da *Pollen*!",
+        "🎭 Próxima mensagem sua tem que ser escrita no jeito calmo do *Luka*!"
+      ]
+    ],
+    [
+      "escolhercor",
+      "Cor da Sorte",
+      [
+        "Turquesa Viperion (#48f5c7)",
+        "Roxo Chrysalis (#a855f7)",
+        "Rosa Sakura (#f472b6)",
+        "Dourado Guardião (#ffd700)",
+        "Azul Estelar (#38bdf8)"
+      ]
+    ],
+    [
+      "presentesurpresa",
+      "Presente Surpresa",
+      [
+        "🎁 Você abriu uma caixa misteriosa e achou um ingresso VIP pro show da Kitty Section!",
+        "🎁 Você abriu e ganhou um estoque infinito de brigadeiro e macarons!",
+        "🎁 Você achou um bilhete premiado de +500 pontos de moral na Yang House!"
+      ]
+    ]
+  ]
+}

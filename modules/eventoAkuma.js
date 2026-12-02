@@ -4,6 +4,7 @@ const { decorarNatal, montarPlacaSimih, barraProgresso, aplicarFonte, estilizarB
 const { chamarLLMReal } = require('../utils/kwamiAI');
 const { buscarImagemAkumatizado } = require('../utils/wiki');
 const { gerarCardAkumatizado } = require('../utils/graphics');
+const { verificarAdmin } = require('./personalizar');
 
 const ALL_EVENTOAKUMA_COMMANDS = [
   'eventoaku', 'enviarakuma', 'soltarakuma', 'invocarakuma', 'statusakuma', 'encerrarakuma', 'ajudaakuma'
@@ -33,17 +34,7 @@ function acharPortadoraBorboleta(chatJid = 'global') {
   return grupo.find(x => x.kwamiId === 'nooroo') || null;
 }
 
-async function verificarAdmin(sock, from, sender, msg) {
-  if (!from.endsWith('@g.us')) return true;
-  if (msg.key?.fromMe) return true;
-  try {
-    const meta = await sock.groupMetadata(from);
-    const admins = (meta?.participants || []).filter(p => p.admin === 'admin' || p.admin === 'superadmin').map(p => p.id);
-    return admins.includes(sender);
-  } catch {
-    return false;
-  }
-}
+// verificarAdmin importado de personalizar.js (suporte @lid + @s.whatsapp.net)
 
 function sacarAkumaSemRepetir(groupJid) {
   const decks = loadDB('akuma_eventos_deck', {});
@@ -91,11 +82,11 @@ function montarPlacaAkumatizado(vilao, { acao, fala, posFala, pensamento, hp, hp
   });
 }
 
-async function iniciarEventoAkumatizado(sock, from, quotedMsg = null, { nomeOpcional = '', vitimaMarcada = null, enviadaPorNome = 'Chrysalis' } = {}) {
+async function iniciarEventoAkumatizado(sock, from, quotedMsg = null, { nomeOpcional = '', vitimaMarcada = null, enviadaPorNome = 'Chrysalis', vilaoCustom = null } = {}) {
   const db = loadDB('akuma_eventos_ativos', { configs: {}, ativos: {} });
 
-  let vilaoBase = null;
-  if (nomeOpcional) {
+  let vilaoBase = vilaoCustom || null;
+  if (!vilaoBase && nomeOpcional) {
     const t = norm(nomeOpcional);
     vilaoBase = akumasCanon.find(a => norm(a.nome).includes(t) || norm(a.civil).includes(t));
   }
@@ -499,6 +490,7 @@ async function handleEventoAkuma(cmd, ctx) {
 
 module.exports = {
   handleEventoAkuma,
+  iniciarEventoAkumatizado,
   processarEventoAkumaMensagem,
   ehPortadoraBorboleta,
   ALL_EVENTOAKUMA_COMMANDS

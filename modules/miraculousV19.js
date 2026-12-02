@@ -2,7 +2,7 @@ const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, escolher, montarPlacaSimih, aplicarFonte, estilizarBoldItalic } = require('../utils/natal');
 const { gerarCardDisfarce, gerarCardProdigio, gerarCardFusao } = require('../utils/graphics');
 const { enviarComMidiaKwami } = require('../utils/kwamiMedia');
-const { gerarTextoIA } = require('../utils/aiEngine');
+const { chamarLLMReal } = require('../utils/kwamiAI');
 const kwData = require('../data/kwamis_db.json');
 const miraData = require('../data/miraculous_db.json');
 
@@ -10,7 +10,7 @@ const KWAMI_BY_ID = new Map(kwData.kwamis.map(k => [k.id.toLowerCase(), k]));
 
 const ALL_MIRA_V19_COMMANDS = [
   // Resumir RPG (plaquinhas!)
-  'resumirrpg', 'resumir', 'rpgplaquinhas', 'statusresumo', 'limparresumir',
+  'resumirrpg', 'resumir', 'rpgplaquinhas', 'statusresumo', 'limparresumir', 'iniciarcena', 'cenarioatual',
   // Disfarce da Chrysalis
   'disfarce', 'tirardisfarce', 'verdisfarces',
   // Prodígio de Xangai (Renlings)
@@ -121,7 +121,7 @@ function registrarPlaquinhaRPG(from, sender, pushName, texto) {
   if (!Array.isArray(db[from])) db[from] = [];
   const item = extrairDadosPlaquinha(texto, pushName);
   db[from].push(item);
-  if (db[from].length > 80) db[from] = db[from].slice(-80);
+  if (db[from].length > 120) db[from] = db[from].slice(-120);
   saveDB('rpg_plaquinhas_log', db);
   return true;
 }
@@ -227,49 +227,109 @@ async function handleMiraculousV19(cmd, ctx) {
   const mentioned = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
     || msg.message?.extendedTextMessage?.contextInfo?.participant;
 
-  // ==================== 1. RESUMIR RPG (SOMENTE PLAQUINHAS!) ====================
+  // ==================== 1. RESUMIR RPG COM IA (PLAQUINHAS A PARTIR DO CENÁRIO + ONDE ESTÃO AGORA!) ====================
+  if (cmd === 'iniciarcena' || cmd === 'cenarioatual') {
+    const cenaDb = loadDB('rpg_cenas_marcador', {});
+    if (cmd === 'cenarioatual' && !textoArg) {
+      const c = cenaDb[from];
+      await sock.sendMessage(from, {
+        text: decorarNatal('Cenário Atual do RPG', c ? `✦ *Cenário/Evento:* *${c.nome}*\n◈ *Iniciado por:* ${c.por}\n› Use *!resumir* para a IA resumir tudo desde este ponto!` : '◈ Nenhum cenário marcado ainda. Use *!iniciarcena <nome do evento/cenário>*!')
+      }, { quoted: msg });
+      return true;
+    }
+    const nomeCena = textoArg || 'Nova Cena em Paris';
+    const logDb = loadDB('rpg_plaquinhas_log', {});
+    const totalAtual = (logDb[from] || []).length;
+    cenaDb[from] = { nome: nomeCena, por: pushName, indiceInicio: totalAtual, ts: Date.now() };
+    saveDB('rpg_cenas_marcador', cenaDb);
+    await sock.sendMessage(from, {
+      text: decorarNatal('Cenário Marcado para Resumo IA!', `✦ *Evento/Cenário:* *${nomeCena}*\n◈ A partir de agora, quando alguém usar *!resumir*, a IA vai resumir todas as plaquinhas deste cenário e dizer exatamente *onde os personagens estão agora*!`)
+    }, { quoted: msg });
+    return true;
+  }
+
   if (['resumirrpg', 'resumir', 'rpgplaquinhas'].includes(cmd)) {
     const db = loadDB('rpg_plaquinhas_log', {});
-    const evDb = loadDB('eventos_cenario_v20', {});
-    const evAtual = evDb[from] || null;
-    let lista = db[from] || [];
-
-    if (evAtual?.ts) {
-      const desdeEvento = lista.filter(p => (p.ts || 0) >= evAtual.ts);
-      if (desdeEvento.length > 0) lista = desdeEvento;
-    }
-
+    const lista = db[from] || [];
     if (!lista.length) {
       await sock.sendMessage(from, {
         text: decorarNatal(
-          'Resumo IA do RPG · Sem Plaquinhas Ainda',
-          '◈ Ainda não capturei nenhuma *plaquinha de RPG* neste cenário!\n\n✦ Assim que o pessoal mandar plaquinhas (Ação / Fala / Pensamento), eu salvo automaticamente ignorando conversas normais — depois basta digitar *!resumir*!\n› Dica ADM: use *!addevento <texto>* ou *!marcarevento <cenário>* para definir o início da cena.'
+          'Resumo do RPG · Sem Plaquinhas Ainda',
+          '◈ Ainda não capturei nenhuma *plaquinha de RPG* neste grupo desde que o bot ligou!\n\n✦ Assim que o pessoal mandar plaquinhas (com Ação / Fala / Pensamento), eu salvo automaticamente e pulo as conversas normais — depois basta digitar *!resumir* ou *!resumirrpg*!'
         )
       }, { quoted: msg });
       return true;
     }
 
-    const qtd = Math.max(4, Math.min(45, parseInt(args[0], 10) || 30));
-    const recorte = lista.slice(-qtd);
-    const bruto = recorte.map((p, i) => `${i + 1}. [${p.hora}] ${p.personagem} (${p.autor}) -> Ação: ${p.acao || '-'} | Fala: ${p.fala || '-'}`).join('\n');
+    const cenaDb = loadDB('rpg_cenas_marcador', {});
+    const cenaAtual = cenaDb[from];
+    const filtroTexto = (args.length && isNaN(parseInt(args[0], 10))) ? textoArg.toLowerCase() : '';
+    let baseLista = lista;
+    let tituloCena = cenaAtual?.nome || 'Cena Atual do Grupo';
 
-    const resumoIA = await gerarTextoIA(
-      'Você é o narrador oficial de um RPG de Miraculous no WhatsApp. Com base nas plaquinhas abaixo, faça um resumo claro, detalhado e fácil de ler em português dividido em:\n1) *Resumo do Que Aconteceu* (o desenrolar da história até aqui)\n2) *Onde Estão Agora* (local exato atual, quem está com quem e o que acabou de acontecer)\n3) *Personagens Ativos* (estado rápido de cada um)\n4) *Como Entrar na Cena* (dica rápida de 1 linha).',
-      `Cenário/Evento inicial: ${evAtual ? evAtual.texto : 'Cena atual do grupo'}\n\nPlaquinhas (${recorte.length}):\n${bruto}`,
-      { maxChars: 1850 }
-    );
+    if (filtroTexto) {
+      const idxAch = lista.findIndex(p =>
+        `${p.personagem} ${p.acao} ${p.fala}`.toLowerCase().includes(filtroTexto)
+      );
+      if (idxAch >= 0) {
+        baseLista = lista.slice(idxAch);
+        tituloCena = `A partir de "${textoArg}"`;
+      }
+    } else if (cenaAtual && typeof cenaAtual.indiceInicio === 'number' && cenaAtual.indiceInicio < lista.length) {
+      const daCena = lista.slice(cenaAtual.indiceInicio);
+      if (daCena.length >= 2) baseLista = daCena;
+    }
 
-    const ultima = recorte[recorte.length - 1];
-    const fallback = recorte.slice(-12).map((p, idx) => {
-      const linhaAcao = p.acao ? `\n   ◈ _${p.acao}_` : '';
-      const linhaFala = p.fala ? `\n   💬 “${p.fala}”` : '';
-      return `*${idx + 1}. [${p.hora}] ${p.personagem}* (${p.autor})${linhaAcao}${linhaFala}`;
-    }).join('\n\n') + `\n\n📍 *Último turno (${ultima.hora}):* ${ultima.personagem} — ${ultima.acao}`;
+    const qtd = (!filtroTexto && !isNaN(parseInt(args[0], 10)))
+      ? Math.max(5, Math.min(60, parseInt(args[0], 10)))
+      : Math.min(45, baseLista.length);
+    const recorte = baseLista.slice(-qtd);
+
+    const transcricao = recorte.map((p, idx) =>
+      `[${idx + 1} - ${p.hora}] ${p.personagem} (${p.autor}): Ação: ${p.acao || '—'} | Fala: ${p.fala || '—'}`
+    ).join('\n');
+
+    const sysPrompt =
+      `Você é o narrador-cronista oficial de um RPG de Miraculous no WhatsApp (Yang House).\n` +
+      `Recebeu as plaquinhas recentes da cena "${tituloCena}". Faça um RESUMO COMPLETO, CLARO E ORGANIZADO em português do Brasil para quem chegou agora não precisar ler dezenas de placas!\n` +
+      `ESTRUTURA OBRIGATÓRIA:\n` +
+      `1) 📖 *O que aconteceu até agora:* (resuma os acontecimentos principais em ordem cronológica, 1 a 2 parágrafos bem escritos)\n` +
+      `2) 👥 *Quem participou e o que fez:* (bullet curto por personagem)\n` +
+      `3) 📍 *Onde estão e qual a situação AGORA:* (deixe super claro o ponto exato em que a cena parou para a pessoa já entrar jogando!)\n` +
+      `Use linguagem envolvente e direta. Não invente personagens que não estão nas plaquinhas.`;
+
+    const resumoIA = await chamarLLMReal(sysPrompt, [], transcricao.slice(0, 6000));
+
+    if (resumoIA && resumoIA.length > 40) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          `Resumo IA do RPG · ${tituloCena}`,
+          `${resumoIA}\n\n◈ _Analisadas ${recorte.length} plaquinha(s) reais (chat comum ignorado)._\n› Marque novos eventos com *!iniciarcena <nome>* ou limpe com *!limparresumir*.`
+        )
+      }, { quoted: msg });
+      return true;
+    }
+
+    // Fallback estruturado super claro se a IA estiver offline
+    const porPersonagem = new Map();
+    for (const p of recorte) {
+      porPersonagem.set(p.personagem, p);
+    }
+    const ultimo = recorte[recorte.length - 1];
+    const mapaAtual = [...porPersonagem.values()].map(p =>
+      `✦ *${p.personagem}* _(${p.hora})_: ${p.acao || 'em cena'}${p.fala ? ` — _“${p.fala}”_` : ''}`
+    ).join('\n');
+
+    const linhaTempo = recorte.slice(-12).map((p, idx) =>
+      `*${idx + 1}. [${p.hora}] ${p.personagem}:* ${p.acao || ''}${p.fala ? ` 💬 “${p.fala}”` : ''}`
+    ).join('\n');
 
     await sock.sendMessage(from, {
       text: decorarNatal(
-        `Resumo IA do RPG · ${evAtual?.titulo || `Últimas ${recorte.length} Plaquinhas`}`,
-        `✦ _Analisadas ${recorte.length} plaquinhas (conversas comuns ignoradas)._\n\n${resumoIA || fallback}\n\n› Total guardado: *${lista.length}* · Novo cenário: *!addevento* · Limpar: *!limparresumir*`
+        `Resumo do RPG · ${tituloCena}`,
+        `📖 *Cronologia Recente (${recorte.length} plaquinhas):*\n${linhaTempo}\n\n` +
+        `📍 *Onde cada personagem está AGORA:*\n${mapaAtual}\n\n` +
+        `★ *Último movimento:* *${ultimo.personagem}* às ${ultimo.hora}.\n› Total guardado: *${lista.length}/120* · Limpar com *!limparresumir*`
       )
     }, { quoted: msg });
     return true;

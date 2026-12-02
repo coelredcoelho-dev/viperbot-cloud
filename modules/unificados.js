@@ -1,4 +1,5 @@
 const mir = require('../data/miraculous_db.json');
+const akumasS6 = require('../data/akuma_eventos.json');
 const golds = require('../data/golds_db.json');
 const pets = require('../data/pets_db.json');
 const kw = require('../data/kwamis_db.json');
@@ -133,14 +134,13 @@ const GRUPOS_UNIFICADOS = {
     modulo: 'pets'
   },
   akuma: {
-    titulo: 'Akumatizados · 6ª Temporada+ & OC (Chrysalis)',
-    exemplo: '!akuma climatiqueen  ou  !akuma oc chuva  ou  !akumaoc-chuva',
-    itens: require('../data/akuma_s6_plus.json').map(a => ({
-      chave: a.nome.toLowerCase().replace(/[^a-z0-9]/g, ''),
-      cmdReal: 'akumas6',
-      rotulo: `${a.nome} (${a.local})`
-    })),
-    modulo: 'v20'
+    titulo: 'Ultrakumas 6ª Temporada+ & Gerador OC (!akumaoc)',
+    exemplo: '!akuma climatiqueen  ou  !akuma revelator  ou  !akumaoc chuva',
+    itens: [
+      ...akumasS6.map(a => ({ chave: a.id.replace(/-s6$/, ''), cmdReal: 'akumas6_' + a.id, rotulo: `${a.nome} (${a.civil})` })),
+      { chave: 'oc', cmdReal: 'akumaoc', rotulo: 'Criar Ultrakuma OC na hora com IA' }
+    ],
+    modulo: 'miraculousV20'
   },
   heroi: {
     titulo: 'Heróis de Miraculous',
@@ -225,18 +225,6 @@ const GRUPOS_UNIFICADOS = {
 const ALL_UNIFICADOS_COMMANDS = Object.keys(GRUPOS_UNIFICADOS);
 
 async function handleUnificados(cmd, ctx, dispatchMap) {
-  if (cmd === 'akuma') {
-    const { handleV20Supremo } = require('./v20Supremo');
-    const a0 = (ctx.args[0] || '').toLowerCase();
-    if (a0 === 'oc' || a0 === 'criar' || a0 === 'ia') {
-      return await handleV20Supremo('akumaoc', { ...ctx, args: ctx.args.slice(1) });
-    }
-    if (a0 === 'lista' || a0 === 'todos') {
-      return await handleV20Supremo('listaakumas6', ctx);
-    }
-    return await handleV20Supremo('akumas6', ctx);
-  }
-
   if (!GRUPOS_UNIFICADOS[cmd]) return false;
   const { sock, from, msg, args } = ctx;
   const grupo = GRUPOS_UNIFICADOS[cmd];

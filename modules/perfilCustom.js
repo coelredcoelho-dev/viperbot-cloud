@@ -2,27 +2,29 @@ const fs = require('fs');
 const path = require('path');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { loadDB, saveDB } = require('../utils/db');
-const { decorarNatal, aplicarFonte } = require('../utils/natal');
+const { decorarNatal } = require('../utils/natal');
 const { gerarCardLevel, TEMAS_PERFIL } = require('../utils/graphics');
 const { enviarInterativo, botaoRapido } = require('../utils/interactive');
 
 const PERFIL_MEDIA_DIR = path.join(__dirname, '..', 'assets', 'perfis_custom');
 if (!fs.existsSync(PERFIL_MEDIA_DIR)) fs.mkdirSync(PERFIL_MEDIA_DIR, { recursive: true });
 
-const MOLDURAS_PERFIL = ['dourada', 'dupla', 'neon', 'coroa', 'diamante', 'borboleta', 'sakura', 'galaxia'];
+const MOLDURAS_PERFIL = ['dourada', 'dupla', 'neon', 'coroa', 'borboleta', 'sakura', 'galaxia', 'cobra'];
 
 const CORES_PERFIL = {
   turquesa: '#48f5c7', esmeralda: '#10b981', dourado: '#ffd700', roxo: '#c084fc',
   rosa: '#f472b6', vermelho: '#ef4444', azul: '#38bdf8', laranja: '#fb923c',
-  branco: '#f8fafc', ciano: '#22d3ee', lilas: '#d8b4fe', menta: '#6ee7b7'
+  branco: '#f8fafc', ciano: '#22d3ee', lilas: '#d8b4fe', menta: '#6ee7b7',
+  chrysalis: '#a855f7', vinho: '#be123c', limao: '#a3e635'
 };
 
 const ALL_PERFIL_CUSTOM_COMMANDS = [
-  'meuperfilcustom', 'perfilcard', 'verperfil', 'previewperfil',
+  'meuperfilcustom', 'perfilcard', 'verperfil', 'previewperfil', 'perfilcompleto',
   'setnick', 'setbio', 'setbanner', 'removerbanner', 'setavatar', 'removeravatar',
-  'setcorperfil', 'settemaperfil', 'temasperfil', 'setmolduraperfil', 'moldurasperfil',
-  'settituloperfil', 'setbadges', 'setpronome', 'setsigno', 'setaniversario',
-  'setmusicaperfil', 'setfraseperfil', 'setstatusperfil', 'copiarlayout', 'resetperfil', 'ajudaperfil'
+  'setcorperfil', 'setcorbarra', 'setopacidadebanner', 'settemaperfil', 'temasperfil',
+  'setmolduraperfil', 'moldurasperfil', 'settituloperfil', 'setbadges', 'setpronome',
+  'setsigno', 'setaniversario', 'setmusicaperfil', 'setfraseperfil', 'setstatusperfil',
+  'setinstagram', 'settiktok', 'copiarlayout', 'resetperfil', 'ajudaperfil'
 ];
 
 function normJid(jid) {
@@ -60,12 +62,35 @@ function getPerfilUsuario(db, jid) {
   const k = normJid(jid);
   if (!db[k]) {
     db[k] = {
-      nick: '', bio: '', titulo: '', tema: 'viper', cor: '', moldura: 'dourada',
-      badges: '✦ 🐍 ∞', pronome: '', signo: '', aniversario: '', musica: '',
-      frase: '', bannerPath: null, avatarPath: null
+      nick: '', bio: '', titulo: '', tema: 'viper', cor: '', corBarra: '',
+      opacidadeBanner: 0.56, moldura: 'dourada',
+      badges: '★ ∞ ♪', pronome: '', signo: '', aniversario: '', musica: '',
+      frase: '', status: '', instagram: '', tiktok: '', bannerPath: null, avatarPath: null
     };
   }
   return { k, p: db[k] };
+}
+
+function coletarExtraInfoPerfil(alvoJid, from) {
+  const k = normJid(alvoJid);
+  const idDb = loadDB('identidades_por_grupo', {});
+  const ident = idDb[from]?.[alvoJid] || idDb[from]?.[k] || loadDB('identidades_miraculous', {})[alvoJid] || null;
+  const kwUsers = loadDB('kwamis_users', {});
+  const kwSt = kwUsers[alvoJid] || kwUsers[k] || null;
+  const goldsDb = loadDB('golds_vida', {});
+  const gSt = goldsDb[alvoJid] || goldsDb[k] || null;
+  const evoDb = loadDB('kwami_evolucoes_v20', {});
+  const evoSt = evoDb[alvoJid] || evoDb[k] || null;
+
+  return {
+    miraculous: ident?.miraculous || null,
+    heroi: ident?.heroi || null,
+    kwami: ident?.kwamiNome || kwSt?.kwamiId || null,
+    vinculo: kwSt?.vinculo ?? null,
+    kwagatama: Boolean(evoSt?.kwagatama),
+    evolucao: evoSt?.nivelPoder || 1,
+    golds: gSt ? ((gSt.carteira || 0) + (gSt.banco || 0)) : undefined
+  };
 }
 
 async function renderizarCardPerfil(sock, from, alvoJid, pushName) {
@@ -78,13 +103,10 @@ async function renderizarCardPerfil(sock, from, alvoJid, pushName) {
 
   const pDb = loadDB('perfil_custom', {});
   const custom = pDb[k] || pDb[alvoJid] || null;
+  const extraInfo = coletarExtraInfoPerfil(alvoJid, from);
   let avatarUrl = null;
   try { avatarUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
 
-  const idDb = loadDB('identidades_por_grupo', {});
-  const identG = idDb[from]?.[alvoJid] || idDb[from]?.[k] || null;
-  const vincDb = loadDB('kwami_vinculos_v20', {});
-  const vincSt = vincDb[from]?.[k] || vincDb[from]?.[alvoJid] || null;
   const card = await gerarCardLevel({
     nome: u.nome || pushName,
     avatarUrl,
@@ -93,15 +115,11 @@ async function renderizarCardPerfil(sock, from, alvoJid, pushName) {
     xpProx: (u.level || 1) * 120 + 80,
     posicao: pos,
     msgs: u.msgs || 1,
-    titulo: custom?.titulo || 'Guardião Ressonado',
+    titulo: custom?.titulo || extraInfo.heroi || 'Guardião Ressonado',
     custom,
-    extraInfo: {
-      miraculous: identG?.miraculous || '',
-      kwami: identG?.kwamiNome || '',
-      vinculo: typeof vincSt?.vinculo === 'number' ? vincSt.vinculo : null
-    }
+    extraInfo
   });
-  return { card, u, pos, custom };
+  return { card, u, pos, custom, extraInfo };
 }
 
 async function handlePerfilCustom(cmd, ctx) {
@@ -116,19 +134,20 @@ async function handlePerfilCustom(cmd, ctx) {
   if (cmd === 'ajudaperfil') {
     await sock.sendMessage(from, {
       text: decorarNatal(
-        'Personalizar Perfil · Guia Especial',
-        `✦ *Monte seu card VIP exclusivo do ViperBot!*\n\n` +
-        `◈ *!setnick <nome>* — Muda seu nick no card\n` +
+        'Personalizar Perfil VIP v20 · Guia Completo',
+        `✦ *Monte seu card VIP completo do ViperBot v20!*\n\n` +
+        `◈ *!setnick <nome>* — Muda seu nick no card (compatível com fontes especiais!)\n` +
         `◈ *!setbio <frase>* — Escreve sua bio\n` +
         `◈ *!setbanner* (responda foto) — Coloca imagem de fundo\n` +
+        `◈ *!setopacidadebanner <30-85>* — Controla brilho do banner\n` +
         `◈ *!setavatar* (responda foto) — Troca a foto do perfil no card\n` +
-        `◈ *!settemaperfil <tema>* — 12 temas prontos (*!temasperfil*)\n` +
-        `◈ *!setcorperfil <cor/#hex>* — Cor do destaque e barras\n` +
-        `◈ *!setmolduraperfil <estilo>* — dourada, dupla, neon, coroa\n` +
-        `◈ *!settituloperfil <título>* — Subtítulo VIP no topo\n` +
-        `◈ *!setbadges <emojis>* — Insígnias no canto superior\n` +
-        `◈ *!setpronome* · *!setsigno* · *!setaniversario* · *!setmusicaperfil*\n\n` +
-        `› Veja o resultado na hora com *!perfil* ou *!perfilcard*!`
+        `◈ *!settemaperfil <tema>* — 16 temas prontos (*!temasperfil*)\n` +
+        `◈ *!setcorperfil <cor/#hex>* · *!setcorbarra <cor/#hex>*\n` +
+        `◈ *!setmolduraperfil <estilo>* — 8 molduras (*!moldurasperfil*)\n` +
+        `◈ *!settituloperfil* · *!setbadges* · *!setstatusperfil*\n` +
+        `◈ *!setpronome* · *!setsigno* · *!setaniversario* · *!setmusicaperfil*\n` +
+        `◈ *!setinstagram* · *!settiktok* · *!setfraseperfil*\n\n` +
+        `› Veja seu card completo com *!perfil* ou *!perfilcompleto*!`
       )
     }, { quoted: msg });
     return true;
@@ -136,33 +155,39 @@ async function handlePerfilCustom(cmd, ctx) {
 
   if (cmd === 'temasperfil') {
     const lista = Object.keys(TEMAS_PERFIL).map(t => `✦ *!settemaperfil ${t}*`).join('\n');
-    await sock.sendMessage(from, { text: decorarNatal('Temas de Perfil (12)', lista) }, { quoted: msg });
+    await sock.sendMessage(from, { text: decorarNatal(`Temas de Perfil (${Object.keys(TEMAS_PERFIL).length})`, lista) }, { quoted: msg });
     return true;
   }
 
   if (cmd === 'moldurasperfil') {
     const lista = MOLDURAS_PERFIL.map(m => `✦ *!setmolduraperfil ${m}*`).join('\n');
-    await sock.sendMessage(from, { text: decorarNatal('Molduras de Avatar', lista) }, { quoted: msg });
+    await sock.sendMessage(from, { text: decorarNatal(`Molduras de Avatar (${MOLDURAS_PERFIL.length})`, lista) }, { quoted: msg });
     return true;
   }
 
-  if (['meuperfilcustom', 'perfilcard', 'verperfil', 'previewperfil'].includes(cmd)) {
+  if (['meuperfilcustom', 'perfilcard', 'verperfil', 'previewperfil', 'perfilcompleto'].includes(cmd)) {
     const m = desembrulhar(msg.message);
     const alvoJid = m?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
       || m?.extendedTextMessage?.contextInfo?.participant
       || sender;
-    const { card, u, pos, custom } = await renderizarCardPerfil(sock, from, alvoJid, alvoJid === sender ? pushName : alvoJid.split('@')[0]);
+    const { card, u, pos, custom, extraInfo } = await renderizarCardPerfil(sock, from, alvoJid, alvoJid === sender ? pushName : alvoJid.split('@')[0]);
     const resumo =
       `✦ *Membro:* @${alvoJid.split('@')[0]}\n` +
       `◈ *Nick:* ${custom?.nick || u.nome || 'Padrão'}  │  *Tema:* ${custom?.tema || 'viper'}\n` +
+      `◈ *Bio:* _${custom?.bio || 'Sem bio definida (!setbio)'}_\n` +
       `◈ *Moldura:* ${custom?.moldura || 'dourada'}  │  *Banner:* ${custom?.bannerPath ? 'Personalizado ✓' : 'Gradiente'}\n` +
-      `◈ *Rank no Grupo:* #${pos}  │  *Nível:* ${u.level || 1} (${u.msgs || 1} msgs)` +
+      `◈ *Rank:* #${pos}  │  *Nível:* ${u.level || 1} (${u.msgs || 1} msgs)` +
+      (extraInfo.miraculous ? `\n🐞 *Miraculous:* ${extraInfo.miraculous} · *Kwami:* ${extraInfo.kwami || '—'} (${extraInfo.vinculo ?? 50}%)${extraInfo.kwagatama ? ' · ✦ *Kwagatama*' : ''}` : '') +
+      (extraInfo.golds !== undefined ? `\n🪙 *Golds Totais:* ${extraInfo.golds}` : '') +
+      (custom?.status ? `\n✧ *Status:* ${custom.status}` : '') +
+      (custom?.instagram ? `\n📸 *Instagram:* @${custom.instagram.replace(/^@/, '')}` : '') +
+      (custom?.tiktok ? `\n🎬 *TikTok:* @${custom.tiktok.replace(/^@/, '')}` : '') +
       (custom?.frase ? `\n\n«♪ _"${custom.frase}"_ ♪»` : '');
 
     if (card) {
-      await sock.sendMessage(from, { image: card, caption: decorarNatal('Card de Perfil VIP', resumo), mentions: [alvoJid] }, { quoted: msg });
+      await sock.sendMessage(from, { image: card, caption: decorarNatal('Perfil VIP Completo', resumo), mentions: [alvoJid] }, { quoted: msg });
     } else {
-      await sock.sendMessage(from, { text: decorarNatal('Card de Perfil VIP', resumo), mentions: [alvoJid] }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Perfil VIP Completo', resumo), mentions: [alvoJid] }, { quoted: msg });
     }
     return true;
   }
@@ -186,6 +211,18 @@ async function handlePerfilCustom(cmd, ctx) {
     p.bannerPath = null;
     saveDB('perfil_custom', db);
     await sock.sendMessage(from, { text: decorarNatal('Banner Removido', '◈ Seu perfil voltou ao fundo gradiente do tema escolhido!') }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'setopacidadebanner') {
+    const val = parseInt(args[0], 10);
+    if (isNaN(val) || val < 25 || val > 85) {
+      await sock.sendMessage(from, { text: decorarNatal('Opacidade do Banner', 'Informe um número entre *25* (mais claro) e *85* (mais escuro)!\n› Ex: *!setopacidadebanner 45*') }, { quoted: msg });
+      return true;
+    }
+    p.opacidadeBanner = val / 100;
+    saveDB('perfil_custom', db);
+    await sock.sendMessage(from, { text: decorarNatal('Opacidade Salva!', `✦ Escurecimento do banner ajustado para *${val}%*! Veja com *!perfil*.`) }, { quoted: msg });
     return true;
   }
 
@@ -214,7 +251,7 @@ async function handlePerfilCustom(cmd, ctx) {
   if (cmd === 'settemaperfil') {
     const t = (args[0] || '').toLowerCase();
     if (!TEMAS_PERFIL[t]) {
-      await sock.sendMessage(from, { text: decorarNatal('Escolher Tema', `Escolha um dos 12 temas:\n${Object.keys(TEMAS_PERFIL).map(x => `› *!settemaperfil ${x}*`).join('\n')}`) }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Escolher Tema', `Escolha um dos ${Object.keys(TEMAS_PERFIL).length} temas:\n${Object.keys(TEMAS_PERFIL).map(x => `› *!settemaperfil ${x}*`).join('\n')}`) }, { quoted: msg });
       return true;
     }
     p.tema = t;
@@ -224,23 +261,24 @@ async function handlePerfilCustom(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'setcorperfil') {
+  if (cmd === 'setcorperfil' || cmd === 'setcorbarra') {
     const cRaw = (args[0] || '').toLowerCase();
     const corFinal = CORES_PERFIL[cRaw] || (/^#[0-9a-f]{6}$/i.test(cRaw) ? cRaw : null);
     if (!corFinal) {
-      await sock.sendMessage(from, { text: decorarNatal('Cor do Perfil', `Escolha uma cor pronta ou código HEX:\n${Object.keys(CORES_PERFIL).join(' · ')}\n› Ex: *!setcorperfil turquesa* ou *!setcorperfil #48f5c7*`) }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Escolher Cor', `Escolha uma cor pronta ou HEX:\n${Object.keys(CORES_PERFIL).join(' · ')}\n› Ex: *!${cmd} turquesa* ou *!${cmd} #48f5c7*`) }, { quoted: msg });
       return true;
     }
-    p.cor = corFinal;
+    if (cmd === 'setcorbarra') p.corBarra = corFinal;
+    else p.cor = corFinal;
     saveDB('perfil_custom', db);
-    await sock.sendMessage(from, { text: decorarNatal('Cor Salva!', `✦ Cor de destaque alterada para *${corFinal}*!`) }, { quoted: msg });
+    await sock.sendMessage(from, { text: decorarNatal('Cor Salva!', `✦ Cor aplicada: *${corFinal}*! Veja no *!perfil*.`) }, { quoted: msg });
     return true;
   }
 
   if (cmd === 'setmolduraperfil') {
     const mEst = (args[0] || '').toLowerCase();
     if (!MOLDURAS_PERFIL.includes(mEst)) {
-      await sock.sendMessage(from, { text: decorarNatal('Moldura do Avatar', `Opções disponíveis: ${MOLDURAS_PERFIL.map(x => `\`${x}\``).join(' · ')}\n› Ex: *!setmolduraperfil coroa*`) }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Moldura do Avatar', `Opções disponíveis: ${MOLDURAS_PERFIL.map(x => `\`${x}\``).join(' · ')}\n› Ex: *!setmolduraperfil borboleta*`) }, { quoted: msg });
       return true;
     }
     p.moldura = mEst;
@@ -261,7 +299,7 @@ async function handlePerfilCustom(cmd, ctx) {
       await sock.sendMessage(from, { text: decorarNatal('Copiar Layout', 'Essa pessoa ainda usa o layout padrão!') }, { quoted: msg });
       return true;
     }
-    p.tema = alvoP.tema; p.cor = alvoP.cor; p.moldura = alvoP.moldura;
+    p.tema = alvoP.tema; p.cor = alvoP.cor; p.corBarra = alvoP.corBarra || ''; p.moldura = alvoP.moldura;
     saveDB('perfil_custom', db);
     await sock.sendMessage(from, { text: decorarNatal('Layout Copiado!', `✦ Tema (*${p.tema}*), cor e moldura (*${p.moldura}*) aplicados ao seu perfil!`) }, { quoted: msg });
     return true;
@@ -274,18 +312,19 @@ async function handlePerfilCustom(cmd, ctx) {
     return true;
   }
 
-  // Campos de texto simples
   const camposTexto = {
-    setnick:         ['nick', 'Nick no Card', 24, 'Luka 🐍'],
-    setbio:          ['bio', 'Bio do Perfil', 56, 'A música sempre encontra o caminho certo'],
-    settituloperfil: ['titulo', 'Título VIP', 30, 'Mestre do Tempo Ressonado'],
-    setbadges:       ['badges', 'Badges / Insígnias', 16, '🐍 🎸 ⏳ ★'],
+    setnick:         ['nick', 'Nick no Card', 26, 'Luka Couffaine'],
+    setbio:          ['bio', 'Bio do Perfil', 62, 'A música sempre encontra o caminho certo'],
+    settituloperfil: ['titulo', 'Título VIP', 34, 'Mestre do Tempo Ressonado'],
+    setbadges:       ['badges', 'Badges / Insígnias', 18, '★ ∞ ♪ ✦'],
     setpronome:      ['pronome', 'Pronomes', 16, 'ele/dele'],
     setsigno:        ['signo', 'Signo', 16, 'Peixes'],
     setaniversario:  ['aniversario', 'Aniversário', 14, '28/11'],
     setmusicaperfil: ['musica', 'Música Favorita', 28, 'Second Chance'],
-    setfraseperfil:  ['frase', 'Frase Assinatura', 90, 'Cada coração tem sua própria melodia.'],
-    setstatusperfil: ['status', 'Status VIP', 28, 'Online em Paris ✨']
+    setfraseperfil:  ['frase', 'Frase Assinatura', 95, 'Cada coração tem sua própria melodia.'],
+    setstatusperfil: ['status', 'Status / Humor', 24, 'Em missão em Paris'],
+    setinstagram:    ['instagram', 'Instagram RP', 28, '@luka.yanghouse'],
+    settiktok:       ['tiktok', 'TikTok RP', 28, '@lukacouffaine.rp']
   };
 
   if (camposTexto[cmd]) {
@@ -297,10 +336,10 @@ async function handlePerfilCustom(cmd, ctx) {
     p[campo] = textoArg.slice(0, maxLen);
     saveDB('perfil_custom', db);
     await enviarInterativo(sock, from, msg, {
-      bodyText: decorarNatal(`${rotulo} Salvo!`, `✦ *Novo valor:* ${p[campo]}\n› Toque abaixo para visualizar seu card atualizado!`),
-      footerText: '© ViperBot · Perfil VIP',
+      bodyText: decorarNatal(`${rotulo} Salvo!`, `✦ *Novo valor:* ${p[campo]}\n› Toque abaixo para ver seu *!perfil* atualizado!`),
+      footerText: '© ViperBot v20 · Perfil VIP',
       buttons: [
-        botaoRapido('🖼️ Ver Meu Card', '!perfilcard'),
+        botaoRapido('🖼️ Ver Meu Perfil', '!perfil'),
         botaoRapido('🎨 Ver Temas', '!temasperfil')
       ]
     });
@@ -310,4 +349,4 @@ async function handlePerfilCustom(cmd, ctx) {
   return false;
 }
 
-module.exports = { handlePerfilCustom, ALL_PERFIL_CUSTOM_COMMANDS };
+module.exports = { handlePerfilCustom, ALL_PERFIL_CUSTOM_COMMANDS, coletarExtraInfoPerfil, renderizarCardPerfil };
