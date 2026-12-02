@@ -28,6 +28,8 @@ const {
   fetchLatestBaileysVersion
 } = require('@whiskeysockets/baileys');
 const pino = require('pino');
+const fs = require('fs');
+const path = require('path');
 const readline = require('readline');
 
 const { iniciarApi } = require('./api/server');
@@ -36,6 +38,8 @@ const {
   restaurarNuvemSeAtivo,
   sincronizarAuthParaNuvem,
   backupCompletoNuvem,
+  limparSessaoNuvem,
+  limparChavesBadMacNuvem,
   iniciarRotinaCloud24h
 } = require('./utils/cloudStorage');
 const { ensureSoundStickerEncoderPatch } = require('./utils/soundSticker');
@@ -180,17 +184,116 @@ function extrairTexto(msg) {
 
 let numeroSalvoNaExecucao = process.env.NUMERO || '';
 let reconectando = false;
+let resetEmAndamento = false;
 let sockAtual = null;
 let tentativasReconexao = 0;
+let socketProntoParaParear = false;
 
-async function iniciarBot() {
-  reconectando = false;
-  // Limpa listeners do socket antigo para evitar conflito de sessão e retries fantasmas
+const AUTH_DIR = path.join(__dirname, 'auth_info');
+
+function limparAuthLocalCompleto() {
+  try {
+    if (fs.existsSync(AUTH_DIR)) fs.rmSync(AUTH_DIR, { recursive: true, force: true });
+    fs.mkdirSync(AUTH_DIR, { recursive: true });
+  } catch (e) {
+    console.error('⚠️ Erro ao limpar auth_info local:', e.message);
+  }
+}
+
+function limparBadMacLocal() {
+  let removidos = 0;
+  try {
+    if (!fs.existsSync(AUTH_DIR)) return 0;
+    for (const arq of fs.readdirSync(AUTH_DIR)) {
+      if (arq.startsWith('session-') || arq.startsWith('sender-key-')) {
+        try { fs.unlinkSync(path.join(AUTH_DIR, arq)); removidos++; } catch {}
+      }
+    }
+  } catch {}
+  return removidos;
+}
+
+async function fecharSocketAtual() {
+  socketProntoParaParear = false;
   if (sockAtual) {
     try { sockAtual.ev.removeAllListeners(); } catch {}
     try { sockAtual.ws?.close(); } catch {}
+    try { sockAtual.end?.(new Error('reset')); } catch {}
     sockAtual = null;
   }
+}
+
+async function resetarSessaoEReconectar(motivo = 'Reset manual') {
+  if (resetEmAndamento) return;
+  resetEmAndamento = true;
+  reconectando = true;
+  botState.conectado = false;
+  botState.status = 'resetando';
+  botState.codigoPareamento = '';
+  botState.numeroConectado = '';
+  console.log(`🧹 [AUTO-FIX 401/SESSÃO] ${motivo} — limpando chaves antigas (bancos db:* 100% preservados)...`);
+  try {
+    await fecharSocketAtual();
+    limparAuthLocalCompleto();
+    await limparSessaoNuvem().catch(() => {});
+  } finally {
+    resetEmAndamento = false;
+    reconectando = false;
+    tentativasReconexao = 0;
+  }
+  await new Promise(r => setTimeout(r, 1500));
+  await iniciarBot({ pularAutoPareamento: true });
+}
+
+async function limparBadMacEReconectar() {
+  const nLocal = limparBadMacLocal();
+  await limparChavesBadMacNuvem().catch(() => {});
+  console.log(`🧹 [ANTI-BADMAC] ${nLocal} chave(s) corrompida(s) removida(s). Reconectando socket...`);
+  if (!reconectando) {
+    reconectando = true;
+    setTimeout(() => iniciarBot({ pularAutoPareamento: true }), 1200);
+  }
+  return nLocal;
+}
+
+// Detector silencioso de loop "Decrypted message with closed session" / "Bad MAC" (auto-reparo automático!)
+let contadorClosedSession = 0;
+let ultimoResetClosedSession = 0;
+const _origConsoleError = console.error.bind(console);
+const _origConsoleInfo = console.info.bind(console);
+function checarErroChavesSignal(args) {
+  const txt = args.map(a => String(a || '')).join(' ');
+  if (/Bad MAC|Decrypted message with closed session|No matching sessions found/i.test(txt)) {
+    contadorClosedSession += 1;
+    const agora = Date.now();
+    if (contadorClosedSession >= 12 && agora - ultimoResetClosedSession > 5 * 60 * 1000) {
+      contadorClosedSession = 0;
+      ultimoResetClosedSession = agora;
+      console.log('⚠️ [AUTO-REPARO SIGNAL] Múltiplos erros de chave/sessão detectados! Limpando chaves corrompidas automaticamente...');
+      limparBadMacEReconectar().catch(() => {});
+    }
+  }
+}
+console.error = (...args) => { checarErroChavesSignal(args); _origConsoleError(...args); };
+console.info = (...args) => { checarErroChavesSignal(args); _origConsoleInfo(...args); };
+
+botState.resetarSessaoFn = () => resetarSessaoEReconectar('Reset solicitado pelo Painel Web');
+botState.limparBadMacFn = () => limparBadMacEReconectar();
+
+async function aguardarSocketAberto(timeoutMs = 12000) {
+  const inicio = Date.now();
+  while (Date.now() - inicio < timeoutMs) {
+    if (sockAtual && sockAtual.ws && sockAtual.ws.readyState === 1) return true;
+    await new Promise(r => setTimeout(r, 250));
+  }
+  return Boolean(sockAtual && sockAtual.ws && sockAtual.ws.readyState === 1);
+}
+
+async function iniciarBot({ pularAutoPareamento = false } = {}) {
+  reconectando = false;
+  await fecharSocketAtual();
+
+  if (!fs.existsSync(AUTH_DIR)) fs.mkdirSync(AUTH_DIR, { recursive: true });
   const logger = pino({ level: 'silent' });
   const { state, saveCreds } = await useMultiFileAuthState('./auth_info');
 
@@ -224,6 +327,8 @@ async function iniciarBot() {
   });
 
   sockAtual = sock;
+  socketProntoParaParear = true;
+
   const originalSendMessage = sock.sendMessage.bind(sock);
   sock.sendMessage = async (...args) => {
     const res = await originalSendMessage(...args);
@@ -245,9 +350,21 @@ async function iniciarBot() {
     const numeroLimpo = String(numeroRaw || '').replace(/\D/g, '');
     if (numeroLimpo.length < 10) throw new Error('Número inválido! Use DDI + DDD + número (ex: 5521999999999).');
     numeroSalvoNaExecucao = numeroLimpo;
+
+    // Se o socket atual estiver fechado, desconectado ou com sessão antiga revogada, cria um socket limpo antes de pedir o código!
+    const wsAberto = sockAtual && sockAtual.ws && sockAtual.ws.readyState === 1;
+    const jaRegistradoVelho = Boolean(sockAtual?.authState?.creds?.registered);
+    if (!sockAtual || !wsAberto || jaRegistradoVelho) {
+      console.log('🔄 [PAREAMENTO] Preparando nova sessão limpa antes de gerar o código...');
+      await resetarSessaoEReconectar('Preparando socket limpo para pareamento');
+      await aguardarSocketAberto(12000);
+      await new Promise(r => setTimeout(r, 1200));
+    }
+
+    if (!sockAtual) throw new Error('Socket ainda reiniciando. Aguarde 5 segundos e clique novamente.');
     botState.status = 'pareando';
     botState.numeroPareamento = numeroLimpo;
-    const codigo = await sock.requestPairingCode(numeroLimpo);
+    const codigo = await sockAtual.requestPairingCode(numeroLimpo);
     const formatado = codigo?.match(/.{1,4}/g)?.join('-') || codigo;
     botState.codigoPareamento = formatado;
     console.log('\n✦====================================================✦');
@@ -262,6 +379,7 @@ async function iniciarBot() {
 
   if (!sock.authState.creds.registered) {
     botState.conectado = false;
+    botState.status = 'aguardando_numero';
     if (!numeroSalvoNaExecucao && !ehAmbienteNuvem) {
       console.log('\n╭🐍━━◈━━∞━━◈━━🎸╮');
       console.log('  ViperBot · Conexão por Código de Pareamento');
@@ -271,16 +389,17 @@ async function iniciarBot() {
       numeroSalvoNaExecucao = await perguntar('› Seu número do WhatsApp: ');
     }
 
-    if (numeroSalvoNaExecucao) {
+    if (numeroSalvoNaExecucao && !pularAutoPareamento) {
       setTimeout(() => {
-        gerarCodigoPareamento(numeroSalvoNaExecucao).catch((err) => {
-          botState.ultimaErroPareamento = err?.message || String(err);
-          console.error('✕ Erro ao gerar código:', err?.message || err);
-        });
-      }, 3000);
+        if (sockAtual === sock && !botState.conectado) {
+          gerarCodigoPareamento(numeroSalvoNaExecucao).catch((err) => {
+            botState.ultimaErroPareamento = err?.message || String(err);
+            console.error('✕ Erro ao gerar código:', err?.message || err);
+          });
+        }
+      }, 3500);
     } else {
-      botState.status = 'aguardando_numero';
-      console.log('🌐 [CLOUD] Abra o link do Painel Web no navegador para digitar seu número e gerar o código de pareamento!');
+      console.log('🌐 [CLOUD] Sessão limpa pronta! Abra o Painel Web para digitar seu número e gerar o código de pareamento.');
     }
   }
 
@@ -299,20 +418,32 @@ async function iniciarBot() {
   });
 
   sock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
+    if (sock !== sockAtual) return; // Ignora eventos de sockets antigos já fechados!
+
     if (connection === 'close') {
       botState.conectado = false;
       const statusCode = lastDisconnect?.error?.output?.statusCode;
-      const reconectar = statusCode !== DisconnectReason.loggedOut;
-      botState.status = reconectar ? 'reconectando' : 'desconectado';
+      const foiDeslogado = statusCode === DisconnectReason.loggedOut || statusCode === 401;
+
+      if (foiDeslogado) {
+        console.log('◈ Conexão fechada (401). Sessão revogada/encerrada — limpando chaves antigas automaticamente para liberar novo pareamento!');
+        resetarSessaoEReconectar('Erro 401 (loggedOut) detectado').catch((e) => {
+          console.error('✕ Erro no auto-reset 401:', e.message);
+        });
+        return;
+      }
+
+      botState.status = 'reconectando';
       tentativasReconexao += 1;
       const esperaMs = Math.min(30000, 3000 * Math.min(tentativasReconexao, 5));
-      console.log(`◈ Conexão fechada (${statusCode || '?'}). ${reconectar ? `Reconectando em ${Math.round(esperaMs / 1000)}s...` : 'Sessão encerrada.'}`);
-      if (reconectar && !reconectando) {
+      console.log(`◈ Conexão fechada (${statusCode || '?'}). Reconectando em ${Math.round(esperaMs / 1000)}s...`);
+      if (!reconectando && !resetEmAndamento) {
         reconectando = true;
-        setTimeout(iniciarBot, esperaMs);
+        setTimeout(() => iniciarBot({ pularAutoPareamento: true }), esperaMs);
       }
     } else if (connection === 'open') {
       tentativasReconexao = 0;
+      contadorClosedSession = 0;
       botState.conectado = true;
       botState.status = 'conectado';
       botState.codigoPareamento = '';

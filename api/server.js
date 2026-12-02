@@ -106,7 +106,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v19 · Nuvem 24h</h1>
+  <h1>🐍 ViperBot v20 · Nuvem 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -134,6 +134,8 @@ function htmlPainel() {
     <h3>☁️ Memória Permanente &amp; Status</h3>
     <p class="muted" id="txtInfo">Verificando servidor...</p>
     <button class="sec" onclick="fazerBackup()">Salvar Backup na Nuvem Agora</button>
+    <button class="sec" onclick="limparBadMac()" style="border-color:#f59e0b;color:#fde68a;">🧹 Limpar Chaves Signal (Anti-BadMAC / Travamento)</button>
+    <button class="sec" onclick="resetarSessao()" style="border-color:#ef4444;color:#fca5a5;">🔄 Resetar Sessão do WhatsApp (Mantém Bancos)</button>
     <p id="msgBackup" class="muted"></p>
   </div>
 
@@ -216,6 +218,41 @@ async function fazerBackup() {
   } catch (e) { msg.textContent = 'Erro: ' + e.message; }
 }
 
+async function limparBadMac() {
+  const msg = document.getElementById('msgBackup');
+  const senhaEl = document.getElementById('inpSenha');
+  const senha = senhaEl ? senhaEl.value : '';
+  msg.textContent = 'Limpando chaves Signal corrompidas (bancos preservados)...';
+  try {
+    const r = await fetch('/cloud/limpar-badmac', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senha })
+    });
+    const d = await r.json();
+    msg.textContent = d.ok ? ('Pronto! ' + d.mensagem) : ('Aviso: ' + (d.erro || 'Falha'));
+    setTimeout(atualizar, 2500);
+  } catch (e) { msg.textContent = 'Erro: ' + e.message; }
+}
+
+async function resetarSessao() {
+  if (!confirm('Limpar apenas a sessão antiga do WhatsApp (erro 401/Connection Closed) para gerar um código novo? Seus bancos de dados (ranking, perfis, Miraculous) NÃO serão apagados!')) return;
+  const msg = document.getElementById('msgBackup');
+  const senhaEl = document.getElementById('inpSenha');
+  const senha = senhaEl ? senhaEl.value : '';
+  msg.textContent = 'Limpando sessão antiga na nuvem e reiniciando socket...';
+  try {
+    const r = await fetch('/cloud/reset-sessao', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senha })
+    });
+    const d = await r.json();
+    msg.textContent = d.ok ? ('Pronto! ' + d.mensagem) : ('Aviso: ' + (d.erro || 'Falha'));
+    setTimeout(atualizar, 3000);
+  } catch (e) { msg.textContent = 'Erro: ' + e.message; }
+}
+
 atualizar();
 setInterval(atualizar, 5000);
 </script>
@@ -232,7 +269,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v19 Cloud',
+      bot: 'ViperBot v20 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
@@ -276,6 +313,38 @@ async function handleRequest(req, res) {
   if (rota === '/cloud/backup' && req.method === 'POST') {
     const resBkp = await backupCompletoNuvem();
     return enviarJson(res, 200, resBkp);
+  }
+
+  if (rota === '/cloud/reset-sessao' && req.method === 'POST') {
+    const body = await lerJsonBody(req);
+    if (process.env.PAINEL_SENHA && body.senha !== process.env.PAINEL_SENHA) {
+      return enviarJson(res, 403, { ok: false, erro: 'Digite a senha do painel (PAINEL_SENHA) no campo acima primeiro.' });
+    }
+    if (typeof botState.resetarSessaoFn !== 'function') {
+      return enviarJson(res, 503, { ok: false, erro: 'Função ainda carregando. Aguarde 5s.' });
+    }
+    try {
+      await botState.resetarSessaoFn();
+      return enviarJson(res, 200, { ok: true, mensagem: 'Sessão antiga apagada (bancos preservados!). Aguarde 5 segundos e clique em Gerar Código de Pareamento.' });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message || 'Erro ao resetar sessão.' });
+    }
+  }
+
+  if (rota === '/cloud/limpar-badmac' && req.method === 'POST') {
+    const body = await lerJsonBody(req);
+    if (process.env.PAINEL_SENHA && body.senha !== process.env.PAINEL_SENHA) {
+      return enviarJson(res, 403, { ok: false, erro: 'Digite a senha do painel (PAINEL_SENHA) no campo acima primeiro.' });
+    }
+    if (typeof botState.limparBadMacFn !== 'function') {
+      return enviarJson(res, 503, { ok: false, erro: 'Função ainda carregando. Aguarde 5s.' });
+    }
+    try {
+      const n = await botState.limparBadMacFn();
+      return enviarJson(res, 200, { ok: true, mensagem: `${n} chave(s) Signal corrompida(s) limpa(s)! Bot reconectando...` });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message || 'Erro ao limpar BadMAC.' });
+    }
   }
 
   if (rota === '/' && req.method === 'GET') {

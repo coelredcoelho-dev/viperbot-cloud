@@ -176,7 +176,7 @@ function agendarSyncDB(name, data) {
  * Sincroniza apenas os arquivos novos ou alterados de ./auth_info/ para o Supabase.
  */
 async function sincronizarAuthParaNuvem(forcarTodos = false) {
-  if (!cloudEnabled || syncAuthEmAndamento) return { enviados: 0 };
+  if (!cloudEnabled || syncAuthEmAndamento || botState.status === 'resetando') return { enviados: 0 };
   if (!fs.existsSync(AUTH_DIR)) return { enviados: 0 };
 
   syncAuthEmAndamento = true;
@@ -236,18 +236,46 @@ async function backupCompletoNuvem() {
  * Limpa a sessão salva na nuvem (útil se precisar desconectar e parear outro número)
  */
 async function limparSessaoNuvem() {
-  if (!cloudEnabled) return false;
+  authHashes.clear();
+  if (!cloudEnabled) return true;
   try {
     await axios.delete(endpoint(), {
       params: { key: 'like.auth:%' },
       headers: getHeaders(),
-      timeout: 15000
+      timeout: 20000
     });
-    authHashes.clear();
+    console.log('🧹 [CLOUD] Chaves antigas de sessão (auth:*) removidas do Supabase (bancos db:* 100% preservados!).');
     return true;
-  } catch {
+  } catch (err) {
+    console.error('⚠️ [CLOUD] Erro ao limpar sessão na nuvem:', err.response?.data?.message || err.message);
     return false;
   }
+}
+
+/**
+ * Remove APENAS chaves de criptografia Signal corrompidas (session-* e sender-key-*)
+ * no Supabase, preservando creds.json e TODOS os bancos (db:*)!
+ */
+async function limparChavesBadMacNuvem() {
+  for (const k of [...authHashes.keys()]) {
+    if (k.startsWith('session-') || k.startsWith('sender-key-')) authHashes.delete(k);
+  }
+  if (!cloudEnabled) return true;
+  let ok = true;
+  for (const padrao of ['like.auth:session-%', 'like.auth:sender-key-%']) {
+    try {
+      await axios.delete(endpoint(), {
+        params: { key: padrao },
+        headers: getHeaders(),
+        timeout: 20000
+      });
+    } catch (err) {
+      ok = false;
+      console.error(`⚠️ [CLOUD] Erro ao limpar ${padrao}:`, err.response?.data?.message || err.message);
+    }
+  }
+  if (ok) console.log('🧹 [CLOUD] Chaves BadMAC (session-* e sender-key-*) limpas no Supabase!');
+  return ok;
 }
 
 function iniciarRotinaCloud24h() {
@@ -270,6 +298,7 @@ module.exports = {
   sincronizarAuthParaNuvem,
   backupCompletoNuvem,
   limparSessaoNuvem,
+  limparChavesBadMacNuvem,
   iniciarRotinaCloud24h,
   deletarChave
 };
