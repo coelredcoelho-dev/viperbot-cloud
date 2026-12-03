@@ -174,6 +174,26 @@
       "cmd": "empregoestilista",
       "nome": "Estilista de Moda",
       "salario": 445
+    },
+    {
+      "cmd": "empregoprefeito",
+      "nome": "Prefeito da Civilização",
+      "salario": 1800
+    },
+    {
+      "cmd": "empregojuiz",
+      "nome": "Juiz Supremo",
+      "salario": 1600
+    },
+    {
+      "cmd": "empregocinema",
+      "nome": "Diretor de Cinema em Paris",
+      "salario": 1250
+    },
+    {
+      "cmd": "empregostylist",
+      "nome": "Estilista Famoso de Paris",
+      "salario": 1100
     }
   ],
   "casas": [
@@ -326,6 +346,31 @@
       "nome": "Palácio Real Dourado",
       "preco": 250000,
       "conforto": 150
+    },
+    {
+      "cmd": "casabarcoliberty",
+      "nome": "Barco Liberty VIP no Sena",
+      "preco": 35000
+    },
+    {
+      "cmd": "casacasteloparis",
+      "nome": "Castelo Real de Paris",
+      "preco": 250000
+    },
+    {
+      "cmd": "casailhaprivada",
+      "nome": "Ilha Particular Paradisíaca",
+      "preco": 500000
+    },
+    {
+      "cmd": "casacoberturaeiffel",
+      "nome": "Cobertura com Vista p/ Torre Eiffel",
+      "preco": 120000
+    },
+    {
+      "cmd": "casabunker",
+      "nome": "Base Secreta Subterrânea VIP",
+      "preco": 85000
     }
   ],
   "moveis": [
@@ -530,6 +575,16 @@
       "cmd": "carrotreno",
       "nome": "Trenó Turbo Edição Inverno",
       "preco": 48000
+    },
+    {
+      "cmd": "carriate",
+      "nome": "Iate de Luxo no Rio Sena",
+      "preco": 190000
+    },
+    {
+      "cmd": "carromotofuturista",
+      "nome": "Moto Cyber Neon",
+      "preco": 28000
     }
   ],
   "empresas": [
@@ -652,6 +707,24 @@
       "nome": "Companhia Aérea VIP",
       "preco": 180000,
       "lucro": 19000
+    },
+    {
+      "cmd": "empresamoda",
+      "nome": "Grife de Alta Costura Paris",
+      "preco": 75000,
+      "lucro": 9200
+    },
+    {
+      "cmd": "empresaestudiogames",
+      "nome": "Estúdio de Jogos AAA",
+      "preco": 95000,
+      "lucro": 12500
+    },
+    {
+      "cmd": "empresashopping",
+      "nome": "Shopping Center da Civilização",
+      "preco": 260000,
+      "lucro": 34000
     }
   ],
   "compras": [
@@ -864,6 +937,76 @@
       "preco": 2500,
       "fome": 0,
       "feliz": 35
+    },
+    {
+      "cmd": "comprarcoroadiamante",
+      "nome": "Coroa de Diamante Real",
+      "preco": 42000,
+      "fome": 0,
+      "feliz": 45
+    },
+    {
+      "cmd": "comprarguitarravip",
+      "nome": "Guitarra Turquesa Autografada",
+      "preco": 8500,
+      "fome": 0,
+      "feliz": 35
+    },
+    {
+      "cmd": "comprardrone4k",
+      "nome": "Drone Cinematográfico 4K",
+      "preco": 6200,
+      "fome": 0,
+      "feliz": 22
+    },
+    {
+      "cmd": "comprarpcquantum",
+      "nome": "Super PC Gamer RGB Ultra",
+      "preco": 18000,
+      "fome": 0,
+      "feliz": 40
+    },
+    {
+      "cmd": "compraranelrubi",
+      "nome": "Anel de Rubi Imperial",
+      "preco": 15000,
+      "fome": 0,
+      "feliz": 30
+    },
+    {
+      "cmd": "comprarperfumeparis",
+      "nome": "Perfume Raro de Paris",
+      "preco": 2400,
+      "fome": 0,
+      "feliz": 18
+    },
+    {
+      "cmd": "comprarcolaresmeralda",
+      "nome": "Colar de Esmeralda",
+      "preco": 19500,
+      "fome": 0,
+      "feliz": 32
+    },
+    {
+      "cmd": "comerbanquete",
+      "nome": "Banquete Real de Paris",
+      "preco": 1800,
+      "fome": 100,
+      "feliz": 35
+    },
+    {
+      "cmd": "comermacarons",
+      "nome": "Caixa Premium de Macarons",
+      "preco": 350,
+      "fome": 45,
+      "feliz": 25
+    },
+    {
+      "cmd": "comercroissant",
+      "nome": "Croissant Quentinho da Padaria",
+      "preco": 120,
+      "fome": 35,
+      "feliz": 15
     }
   ],
   "viagens": [

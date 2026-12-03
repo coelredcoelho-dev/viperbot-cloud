@@ -12,7 +12,8 @@ const {
   criarStickerRapido,
   converterMidiaRapido,
   buscarYouTubeRapido,
-  baixarMidiaRapido
+  baixarMidiaRapido,
+  buscarImagemWebReal
 } = require('../utils/mediaEngine');
 
 
@@ -106,7 +107,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v21 · Blindagem & Turbo 24h</h1>
+  <h1>🐍 ViperBot v22 · Super Atualização 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -117,11 +118,16 @@ function htmlPainel() {
     <div class="tag">Cards SVG: ${temRsvg ? 'OK ✓' : '—'}</div>
   </div>
 
+  ${precisaSenha ? `<div class="card" id="cardSenhaAdmin">
+    <h3>🔐 Senha de Administração (PAINEL_SENHA)</h3>
+    <p class="muted">Digite sua senha do painel uma vez aqui para liberar todos os botões abaixo (parear, reconectar, limpar chaves e resetar sessão).</p>
+    <input id="inpSenha" type="password" placeholder="Digite sua PAINEL_SENHA aqui" oninput="salvarSenhaLocal()" />
+  </div>` : ''}
+
   <div class="card" id="cardParear">
     <h3>📱 Conectar WhatsApp (Código de Pareamento)</h3>
     <p class="muted">Quando o bot ainda não estiver conectado, digite o número do WhatsApp com <b>DDI + DDD</b> (só números, ex: <code>5521999999999</code>) para gerar o código de 8 dígitos aqui mesmo.</p>
     <input id="inpNumero" placeholder="5521999999999" inputmode="numeric" />
-    ${precisaSenha ? '<input id="inpSenha" type="password" placeholder="Senha do painel (PAINEL_SENHA)" />' : ''}
     <button id="btnParear" onclick="pedirCodigo()">Gerar Código de Pareamento</button>
     <div id="boxCodigo" style="display:none;">
       <div class="codebox" id="txtCodigo">----</div>
@@ -131,11 +137,12 @@ function htmlPainel() {
   </div>
 
   <div class="card">
-    <h3>☁️ Memória Permanente &amp; Status</h3>
+    <h3>☁️ Memória Permanente &amp; Controle Admin</h3>
     <p class="muted" id="txtInfo">Verificando servidor...</p>
-    <button class="sec" onclick="fazerBackup()">Salvar Backup na Nuvem Agora</button>
-    <button class="sec" onclick="limparBadMac()" style="border-color:#f59e0b;color:#fde68a;">🧹 Limpar Chaves Signal (Anti-BadMAC / Travamento)</button>
-    <button class="sec" onclick="resetarSessao()" style="border-color:#ef4444;color:#fca5a5;">🔄 Resetar Sessão do WhatsApp (Mantém Bancos)</button>
+    <button class="sec" onclick="fazerBackup()">☁️ Salvar Backup na Nuvem Agora</button>
+    <button class="sec" onclick="reconectarSocket()" style="border-color:#38bdf8;color:#7dd3fc;">⚡ Reconectar Socket (Sem Apagar Chaves)</button>
+    <button class="sec" onclick="limparBadMac()" style="border-color:#f59e0b;color:#fde68a;">🧹 Limpar Chaves de Grupo (Sender-Keys)</button>
+    <button class="sec" onclick="resetarSessao()" style="border-color:#ef4444;color:#fca5a5;">🔄 Resetar Sessão do WhatsApp (Novo Código · Mantém Bancos)</button>
     <p id="msgBackup" class="muted"></p>
   </div>
 
@@ -145,6 +152,32 @@ function htmlPainel() {
   </div>
 
 <script>
+function salvarSenhaLocal() {
+  const el = document.getElementById('inpSenha');
+  if (el) try { sessionStorage.setItem('viper_painel_senha', el.value); } catch {}
+}
+(function carregarSenhaLocal() {
+  const el = document.getElementById('inpSenha');
+  if (el) try { el.value = sessionStorage.getItem('viper_painel_senha') || ''; } catch {}
+})();
+
+async function reconectarSocket() {
+  const msg = document.getElementById('msgBackup');
+  const senhaEl = document.getElementById('inpSenha');
+  const senha = senhaEl ? senhaEl.value : '';
+  msg.textContent = 'Reiniciando conexão do WhatsApp sem apagar chaves...';
+  try {
+    const r = await fetch('/cloud/reconectar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senha })
+    });
+    const d = await r.json();
+    msg.textContent = d.ok ? ('Pronto! ' + d.mensagem) : ('Aviso: ' + (d.erro || 'Falha'));
+    setTimeout(atualizar, 2500);
+  } catch (e) { msg.textContent = 'Erro: ' + e.message; }
+}
+
 async function atualizar() {
   try {
     const r = await fetch('/cloud/status');
@@ -173,7 +206,10 @@ async function atualizar() {
       '<b>Tempo ligado:</b> ' + min + ' min' +
       (d.numeroConectado ? '<br><b>Número ativo:</b> +' + d.numeroConectado : '') +
       '<br><b>Registros na nuvem:</b> ' + (d.cloudTotalRegistros || 0) +
-      '<br><b>Último backup:</b> ' + (d.cloudUltimoBackup ? new Date(d.cloudUltimoBackup).toLocaleString('pt-BR') : 'Aguardando alteração');
+      '<br><b>Último backup:</b> ' + (d.cloudUltimoBackup ? new Date(d.cloudUltimoBackup).toLocaleString('pt-BR') : 'Aguardando alteração') +
+      '<br><b>Mensagens recebidas:</b> ' + (d.totalMensagensRecebidas || 0) + ' &nbsp;|&nbsp; <b>Comandos:</b> ' + (d.totalComandosExecutados || 0) +
+      '<br><b>Última msg recebida:</b> ' + (d.ultimaMensagemEm ? new Date(d.ultimaMensagemEm).toLocaleString('pt-BR') : 'Nenhuma ainda') +
+      (d.errosDecrypt ? '<br><span style="color:#fde68a;"><b>⚠️ Erros decrypt (CIPHERTEXT):</b> ' + d.errosDecrypt + '</span>' : '');
   } catch (e) {}
 }
 
@@ -269,7 +305,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v21 Cloud',
+      bot: 'ViperBot v22 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
@@ -287,6 +323,10 @@ async function handleRequest(req, res) {
       cloudStatus: botState.cloudStatus,
       cloudUltimoBackup: botState.cloudUltimoBackup,
       cloudTotalRegistros: botState.cloudTotalRegistros,
+      ultimaMensagemEm: botState.ultimaMensagemEm,
+      totalMensagensRecebidas: botState.totalMensagensRecebidas,
+      totalComandosExecutados: botState.totalComandosExecutados,
+      errosDecrypt: botState.errosDecrypt,
       uptimeSegundos: Math.floor(process.uptime())
     });
   }
@@ -313,6 +353,22 @@ async function handleRequest(req, res) {
   if (rota === '/cloud/backup' && req.method === 'POST') {
     const resBkp = await backupCompletoNuvem();
     return enviarJson(res, 200, resBkp);
+  }
+
+  if (rota === '/cloud/reconectar' && req.method === 'POST') {
+    const body = await lerJsonBody(req);
+    if (process.env.PAINEL_SENHA && body.senha !== process.env.PAINEL_SENHA) {
+      return enviarJson(res, 403, { ok: false, erro: 'Senha do painel incorreta. Digite sua PAINEL_SENHA no campo acima.' });
+    }
+    if (typeof botState.reconectarFn !== 'function') {
+      return enviarJson(res, 503, { ok: false, erro: 'Bot ainda inicializando. Aguarde 5s.' });
+    }
+    try {
+      await botState.reconectarFn();
+      return enviarJson(res, 200, { ok: true, mensagem: 'WebSocket reiniciado com sucesso!' });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message || 'Erro ao reconectar.' });
+    }
   }
 
   if (rota === '/cloud/reset-sessao' && req.method === 'POST') {
@@ -446,6 +502,13 @@ async function handleRequest(req, res) {
 
     if (rota === '/api/wallpaper') {
       const q = (urlObj.searchParams.get('q') || 'winter paris').trim();
+      try {
+        const hit = await buscarImagemWebReal(q);
+        if (hit?.buffer) {
+          res.writeHead(200, { 'Content-Type': hit.mimetype || 'image/jpeg', 'Content-Length': hit.buffer.length });
+          return res.end(hit.buffer);
+        }
+      } catch {}
       if (/luka|ladybug|miraculous|viperion|cat noir|chat noir|chrysalis|chrysmion|kagami|juleka|adrien|marinette/i.test(q)) {
         try {
           const buf = await buscarImagemAkumatizado(q, q);

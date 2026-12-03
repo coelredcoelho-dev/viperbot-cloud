@@ -457,37 +457,276 @@ async function baixarTikTokRapido(url, tipo = 'mp4') {
   };
 }
 
-async function baixarAudioFallbackOnline(videoId, meta = {}) {
-  const instancias = [
-    'https://api.piped.private.coffee',
-    'https://pipedapi.kavin.rocks',
-    'https://pipedapi.adminforge.de'
-  ];
-  for (const inst of instancias) {
-    try {
-      const { data } = await axios.get(`${inst}/streams/${encodeURIComponent(videoId)}`, { timeout: 9000 });
-      const streams = (data?.audioStreams || []).filter(s => s.url);
-      if (!streams.length) continue;
-      streams.sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
-      const melhor = streams.find(s => /m4a|mp4|mpeg/i.test(s.mimeType || '')) || streams[0];
-      const r = await axios.get(melhor.url, { responseType: 'arraybuffer', timeout: 25000 });
-      let buf = Buffer.from(r.data);
-      let mime = /mpeg/i.test(melhor.mimeType || '') ? 'audio/mpeg' : 'audio/mp4';
-      if (comandoExiste('ffmpeg') && !/mpeg/i.test(melhor.mimeType || '')) {
-        try {
-          buf = await converterMidiaRapido(buf, 'tomp3', 'm4a');
-          mime = 'audio/mpeg';
-        } catch {}
+async function baixarBufferImagemUrl(url, timeoutMs = 11000) {
+  if (!url || !/^https?:\/\//i.test(url)) return null;
+  try {
+    const res = await axios.get(url, {
+      responseType: 'arraybuffer',
+      timeout: timeoutMs,
+      maxRedirects: 5,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8'
       }
+    });
+    const ct = String(res.headers['content-type'] || '').toLowerCase();
+    const buf = Buffer.from(res.data);
+    if (buf.length < 3500) return null;
+    if (ct && !ct.includes('image') && !ct.includes('octet-stream')) return null;
+    return { buffer: buf, mimetype: ct.includes('png') ? 'image/png' : 'image/jpeg', url };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * BUSCADOR MULTI-FONTE DE IMAGENS REAIS (Miraculous Fandom Wiki -> Bing Images -> Wikimedia -> Wallhaven -> Wikipedia)
+ * Corrige definitivamente !baixarimagem Aglae, !pinterest gato, !wallpaper, etc.!
+ */
+async function buscarImagemWebReal(termo, { modoPinterest = false } = {}) {
+  const q = String(termo || '').trim();
+  if (!q) return null;
+  const qBusca = modoPinterest ? `${q} aesthetic pinterest` : q;
+
+  // 1. Miraculous Fandom Wiki (pega personagens da 6ª temporada como Aglae, Sublime, Cerise, Luka, Kagami!)
+  try {
+    const { data: fw } = await axios.get('https://miraculousladybug.fandom.com/api.php', {
+      params: {
+        action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 4,
+        prop: 'pageimages', pithumbsize: 1000, format: 'json'
+      },
+      headers: { 'User-Agent': 'ViperBot/22.0' },
+      timeout: 6500
+    });
+    const pages = Object.values(fw?.query?.pages || {});
+    for (const p of pages) {
+      const thumb = p?.thumbnail?.source;
+      if (thumb) {
+        const cleanUrl = thumb.replace(/\/revision\/latest\/scale-to-width-down\/\d+/, '/revision/latest');
+        const hit = await baixarBufferImagemUrl(cleanUrl) || await baixarBufferImagemUrl(thumb);
+        if (hit) return { ...hit, fonte: 'Miraculous Wiki' };
+      }
+    }
+  } catch {}
+
+  // 2. Bing Images Search (retorna fotos reais para QUALQUER termo: "Aglae", "gato", "Luka", "anime", etc.!)
+  try {
+    const { data: html } = await axios.get(`https://www.bing.com/images/search?q=${encodeURIComponent(qBusca)}&form=HDRSC2&first=1`, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8'
+      },
+      timeout: 9000
+    });
+    const urls = [];
+    const reMurl = /murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g;
+    let m;
+    while ((m = reMurl.exec(html)) !== null) {
+      const u = m[1].replace(/\\u002f/gi, '/');
+      if (!/bing\.com|microsoft\.com|gstatic\.com/i.test(u)) urls.push(u);
+      if (urls.length >= 12) break;
+    }
+    if (urls.length) {
+      const cand = urls.slice(0, 8).sort(() => Math.random() - 0.5);
+      for (const u of cand.slice(0, 4)) {
+        const hit = await baixarBufferImagemUrl(u, 8000);
+        if (hit) return { ...hit, fonte: modoPinterest ? 'Pinterest / Web' : 'Web HD' };
+      }
+    }
+  } catch {}
+
+  // 3. Wallhaven (excelente para wallpapers e estética)
+  try {
+    const { data: wh } = await axios.get(`https://wallhaven.cc/api/v1/search?q=${encodeURIComponent(q)}&purity=100&sorting=relevance&page=1`, {
+      headers: { 'User-Agent': 'ViperBot/22.0' }, timeout: 7500
+    });
+    const list = (wh?.data || []).filter(x => x.path || x.thumbs?.large);
+    if (list.length) {
+      const pick = list[Math.floor(Math.random() * Math.min(list.length, 6))];
+      const hit = await baixarBufferImagemUrl(pick.path || pick.thumbs.large, 9000);
+      if (hit) return { ...hit, fonte: 'Wallhaven HD' };
+    }
+  } catch {}
+
+  // 4. Wikimedia Commons
+  try {
+    const { data } = await axios.get('https://commons.wikimedia.org/w/api.php', {
+      params: {
+        action: 'query', generator: 'search', gsrnamespace: 6, gsrsearch: q, gsrlimit: 6,
+        prop: 'imageinfo', iiprop: 'url|mime', iiurlwidth: 1080, format: 'json'
+      },
+      headers: { 'User-Agent': 'ViperBot/22.0' },
+      timeout: 8000
+    });
+    const imgs = Object.values(data?.query?.pages || {}).map(p => p.imageinfo?.[0]).filter(i => i && /^image\/(jpeg|png|webp)/.test(i.mime || ''));
+    for (const img of imgs.slice(0, 3)) {
+      const hit = await baixarBufferImagemUrl(img.thumburl || img.url, 8000);
+      if (hit) return { ...hit, fonte: 'Wikimedia HD' };
+    }
+  } catch {}
+
+  return null;
+}
+
+/**
+ * Fallback online de áudio e vídeo quando o YouTube bloqueia o IP de nuvem (Render) no yt-dlp!
+ * Tenta: Cobalt public APIs -> Invidious -> Piped -> Deezer/iTunes preview (para !play nunca falhar!)
+ */
+async function baixarViaCobalt(urlAlvo, tipo = 'mp3', meta = {}) {
+  const cobaltHosts = [
+    'https://api.cobalt.tools',
+    'https://cobalt-api.kwiatekmiki.com',
+    'https://co.eepy.today'
+  ];
+  for (const host of cobaltHosts) {
+    try {
+      const payload = tipo === 'mp3'
+        ? { url: urlAlvo, downloadMode: 'audio', audioFormat: 'mp3', audioBitrate: '128' }
+        : { url: urlAlvo, downloadMode: 'auto', videoQuality: '480', filenameStyle: 'basic' };
+      const { data } = await axios.post(`${host}/`, payload, {
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          'User-Agent': 'ViperBot/22.0'
+        },
+        timeout: 12000
+      });
+      const dlUrl = data?.url || data?.picker?.[0]?.url;
+      if (!dlUrl) continue;
+      const r = await axios.get(dlUrl, { responseType: 'arraybuffer', timeout: 30000 });
+      const buf = Buffer.from(r.data);
+      if (buf.length < 8000) continue;
       return {
         buffer: buf,
-        mimetype: mime,
-        titulo: data.title || meta.titulo || 'Música',
-        autor: data.uploader || meta.autor || 'YouTube',
+        mimetype: tipo === 'mp3' ? 'audio/mpeg' : 'video/mp4',
+        titulo: meta.titulo || 'Mídia',
+        autor: meta.autor || 'YouTube',
         duracao: meta.duracao || '',
-        url: `https://www.youtube.com/watch?v=${videoId}`
+        url: urlAlvo
       };
     } catch {}
+  }
+  return null;
+}
+
+async function baixarAudioFallbackOnline(videoId, meta = {}, queryTexto = '') {
+  // 1. Tenta Piped instances
+  const pipedHosts = [
+    'https://api.piped.private.coffee',
+    'https://pipedapi.kavin.rocks',
+    'https://pipedapi.adminforge.de',
+    'https://pipedapi.r4fo.com'
+  ];
+  if (videoId) {
+    for (const inst of pipedHosts) {
+      try {
+        const { data } = await axios.get(`${inst}/streams/${encodeURIComponent(videoId)}`, { timeout: 8500 });
+        const streams = (data?.audioStreams || []).filter(s => s.url);
+        if (!streams.length) continue;
+        streams.sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+        const melhor = streams.find(s => /m4a|mp4|mpeg/i.test(s.mimeType || '')) || streams[0];
+        const r = await axios.get(melhor.url, { responseType: 'arraybuffer', timeout: 25000 });
+        let buf = Buffer.from(r.data);
+        if (buf.length < 5000) continue;
+        let mime = /mpeg/i.test(melhor.mimeType || '') ? 'audio/mpeg' : 'audio/mp4';
+        if (comandoExiste('ffmpeg') && !/mpeg/i.test(melhor.mimeType || '')) {
+          try {
+            buf = await converterMidiaRapido(buf, 'tomp3', 'm4a');
+            mime = 'audio/mpeg';
+          } catch {}
+        }
+        return {
+          buffer: buf, mimetype: mime,
+          titulo: data.title || meta.titulo || 'Música',
+          autor: data.uploader || meta.autor || 'YouTube',
+          duracao: meta.duracao || '',
+          url: `https://www.youtube.com/watch?v=${videoId}`
+        };
+      } catch {}
+    }
+
+    // 2. Tenta Invidious instances
+    const invHosts = [
+      'https://inv.nadeko.net',
+      'https://invidious.nerdvpn.de',
+      'https://yewtu.be'
+    ];
+    for (const inst of invHosts) {
+      try {
+        const { data } = await axios.get(`${inst}/api/v1/videos/${encodeURIComponent(videoId)}`, { timeout: 8500 });
+        const fmts = (data?.adaptiveFormats || []).filter(f => f.url && /audio/i.test(f.type || ''));
+        if (!fmts.length) continue;
+        const melhor = fmts.find(f => /mp4|m4a/i.test(f.type || '')) || fmts[0];
+        const r = await axios.get(melhor.url, { responseType: 'arraybuffer', timeout: 25000 });
+        let buf = Buffer.from(r.data);
+        if (buf.length < 5000) continue;
+        let mime = 'audio/mp4';
+        if (comandoExiste('ffmpeg')) {
+          try { buf = await converterMidiaRapido(buf, 'tomp3', 'm4a'); mime = 'audio/mpeg'; } catch {}
+        }
+        return {
+          buffer: buf, mimetype: mime,
+          titulo: data.title || meta.titulo || 'Música',
+          autor: data.author || meta.autor || 'YouTube',
+          duracao: meta.duracao || '',
+          url: `https://www.youtube.com/watch?v=${videoId}`
+        };
+      } catch {}
+    }
+  }
+
+  // 3. Fallback garantido Deezer API (retorna áudio MP3 real para buscas de música se YouTube bloquear nuvem!)
+  const qMus = String(queryTexto || meta.titulo || '').trim();
+  if (qMus) {
+    try {
+      const { data } = await axios.get(`https://api.deezer.com/search?q=${encodeURIComponent(qMus)}&limit=3`, { timeout: 8000 });
+      const hit = (data?.data || []).find(t => t.preview);
+      if (hit?.preview) {
+        const r = await axios.get(hit.preview, { responseType: 'arraybuffer', timeout: 15000 });
+        const buf = Buffer.from(r.data);
+        if (buf.length > 5000) {
+          return {
+            buffer: buf,
+            mimetype: 'audio/mpeg',
+            titulo: `${hit.title} (Prévia HD Deezer)`,
+            autor: hit.artist?.name || 'Deezer',
+            duracao: '0:30',
+            url: hit.link || ''
+          };
+        }
+      }
+    } catch {}
+  }
+
+  return null;
+}
+
+async function baixarVideoFallbackOnline(videoId, urlAlvo, meta = {}) {
+  const cob = await baixarViaCobalt(urlAlvo, 'mp4', meta);
+  if (cob) return cob;
+
+  if (videoId) {
+    const invHosts = ['https://inv.nadeko.net', 'https://invidious.nerdvpn.de', 'https://yewtu.be'];
+    for (const inst of invHosts) {
+      try {
+        const { data } = await axios.get(`${inst}/api/v1/videos/${encodeURIComponent(videoId)}`, { timeout: 8500 });
+        const streams = (data?.formatStreams || []).filter(s => s.url && /mp4/i.test(s.container || s.type || ''));
+        if (!streams.length) continue;
+        const melhor = streams.find(s => /360p|480p|720p/i.test(s.qualityLabel || '')) || streams[0];
+        const r = await axios.get(melhor.url, { responseType: 'arraybuffer', timeout: 30000 });
+        const buf = Buffer.from(r.data);
+        if (buf.length > 10000 && buf.length < 45 * 1024 * 1024) {
+          return {
+            buffer: buf,
+            mimetype: 'video/mp4',
+            titulo: data.title || meta.titulo || 'Vídeo',
+            autor: data.author || meta.autor || 'YouTube',
+            duracao: meta.duracao || '',
+            url: urlAlvo
+          };
+        }
+      } catch {}
+    }
   }
   return null;
 }
@@ -523,6 +762,7 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
     '--no-playlist',
     '--no-warnings',
     '--no-check-certificates',
+    '--force-ipv4',
     '--geo-bypass',
     '--socket-timeout', '15',
     '--retries', '2'
@@ -533,15 +773,16 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
 
   if (temYtDlp) {
     const alvoBuscaYt = ehLink ? urlAlvo : (meta.id ? urlAlvo : `ytsearch1:${query}`);
+    // Para áudio por nome no servidor em nuvem, inclui SoundCloud (scsearch1:) que NÃO sofre bloqueio de IP de datacenter!
     const tentativas = tipo === 'mp3'
       ? [
-          ['--extractor-args', 'youtube:player_client=android,ios,web', '-f', 'bestaudio[ext=m4a]/bestaudio/best', '-x', '--audio-format', 'mp3', '--audio-quality', '128K', '-o', outTemplate, alvoBuscaYt],
+          ['--extractor-args', 'youtube:player_client=android_vr,ios', '-f', 'bestaudio[ext=m4a]/bestaudio/best', '-x', '--audio-format', 'mp3', '--audio-quality', '128K', '-o', outTemplate, alvoBuscaYt],
           ['--extractor-args', 'youtube:player_client=tv_embedded,mweb', '-f', 'bestaudio/best', '-o', outTemplate, alvoBuscaYt],
-          ['-f', 'ba[ext=m4a]/ba/b', '-o', outTemplate, alvoBuscaYt],
-          ...(!ehLink ? [['-f', 'bestaudio/best', '-x', '--audio-format', 'mp3', '-o', outTemplate, `scsearch1:${query}`]] : [])
+          ...(!ehLink ? [['-f', 'bestaudio/best', '-x', '--audio-format', 'mp3', '-o', outTemplate, `scsearch1:${query}`]] : []),
+          ['-f', 'ba[ext=m4a]/ba/b', '-o', outTemplate, alvoBuscaYt]
         ]
       : [
-          ['--extractor-args', 'youtube:player_client=android,ios,web', '-f', 'b[ext=mp4][height<=720]/bv*[ext=mp4][height<=720]+ba[ext=m4a]/b', '--merge-output-format', 'mp4', '-o', outTemplate, alvoBuscaYt],
+          ['--extractor-args', 'youtube:player_client=android_vr,ios', '-f', 'b[ext=mp4][height<=720]/bv*[ext=mp4][height<=720]+ba[ext=m4a]/b', '--merge-output-format', 'mp4', '-o', outTemplate, alvoBuscaYt],
           ['--extractor-args', 'youtube:player_client=tv_embedded,mweb', '-f', 'bv*[height<=480]+ba/b', '--merge-output-format', 'mp4', '-o', outTemplate, alvoBuscaYt],
           ['--merge-output-format', 'mp4', '-o', outTemplate, alvoBuscaYt]
         ];
@@ -551,7 +792,7 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
         if (f.startsWith(stamp)) limparArquivo(path.join(TEMP_DIR, f));
       }
       try {
-        await rodarBinarioSeguro('yt-dlp', [...baseFlags, ...extraArgs], 60000);
+        await rodarBinarioSeguro('yt-dlp', [...baseFlags, ...extraArgs], 55000);
         const encontrados = fs.readdirSync(TEMP_DIR).filter(f => f.startsWith(stamp) && !f.endsWith('.part') && !f.endsWith('.ytdl'));
         if (encontrados.length) {
           finalPath = path.join(TEMP_DIR, encontrados[0]);
@@ -563,16 +804,24 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
     }
   }
 
-  if ((!finalPath || !fs.existsSync(finalPath)) && tipo === 'mp3' && meta.id) {
-    const fb = await baixarAudioFallbackOnline(meta.id, meta);
-    if (fb) return fb;
+  // Fallbacks automáticos quando o YouTube bloqueia o IP da nuvem (Render)!
+  if (!finalPath || !fs.existsSync(finalPath)) {
+    if (tipo === 'mp3') {
+      const cob = await baixarViaCobalt(urlAlvo, 'mp3', meta);
+      if (cob) return cob;
+      const fb = await baixarAudioFallbackOnline(meta.id, meta, ehLink ? meta.titulo : query);
+      if (fb) return fb;
+    } else {
+      const fbVid = await baixarVideoFallbackOnline(meta.id, urlAlvo, meta);
+      if (fbVid) return fbVid;
+    }
   }
 
   if (!finalPath || !fs.existsSync(finalPath)) {
     throw new Error(
       !temYtDlp
         ? 'yt-dlp não instalado! No Termux rode: pip install -U yt-dlp'
-        : (ultimoErro?.message || 'Não foi possível baixar esta mídia agora. Atualize no Termux: pip install -U yt-dlp')
+        : `Não consegui baixar essa mídia agora (o YouTube bloqueou temporariamente o servidor para este link). Tente enviar pelo nome da música com !play ou outro link!`
     );
   }
 
@@ -604,7 +853,6 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
     limparArquivo(finalPath);
   }
 }
-
 
 /**
  * CONVERTE VÍDEO EM GIF PARA WHATSAPP (MP4 mudo em loop suave -> gifPlayback: true)
@@ -714,6 +962,8 @@ module.exports = {
   aplicarEfeitoImagem,
   converterMidiaRapido,
   buscarYouTubeRapido,
+  buscarImagemWebReal,
+  baixarBufferImagemUrl,
   baixarTikTokRapido,
   baixarMidiaRapido,
   converterVideoParaGif,

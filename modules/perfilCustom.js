@@ -335,6 +335,15 @@ async function handlePerfilCustom(cmd, ctx) {
     }
     p[campo] = textoArg.slice(0, maxLen);
     saveDB('perfil_custom', db);
+    if (cmd === 'setaniversario') {
+      const mNiv = textoArg.match(/^(\d{1,2})\/(\d{1,2})/);
+      if (mNiv) {
+        try {
+          const ddmm = `${String(parseInt(mNiv[1], 10)).padStart(2, '0')}/${String(parseInt(mNiv[2], 10)).padStart(2, '0')}`;
+          require('./comemoracoesV22').salvarAniversarioGrupo(from, sender, pushName, ddmm);
+        } catch {}
+      }
+    }
     await enviarInterativo(sock, from, msg, {
       bodyText: decorarNatal(`${rotulo} Salvo!`, `✦ *Novo valor:* ${p[campo]}\n› Toque abaixo para ver seu *!perfil* atualizado!`),
       footerText: '© ViperBot v20 · Perfil VIP',

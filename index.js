@@ -103,6 +103,8 @@ const {
   ALL_SEGURANCA_V21_COMMANDS
 } = require('./modules/segurancaV21');
 const { handleListasComandosV21, ALL_LISTAS_COMMANDS } = require('./modules/listasComandosV21');
+const { handleComemoracoesV22, iniciarRotinaAniversarios, ALL_COMEMORACOES_V22_COMMANDS } = require('./modules/comemoracoesV22');
+const { handleKwamiV22, ALL_KWAMI_V22_COMMANDS } = require('./modules/kwamiV22');
 
 // Lista limpa de comandos principais priorizados para sugestão quando o usuário digita errado
 const COMANDOS_PARA_SUGESTAO = [...new Set([
@@ -118,6 +120,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
+  ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
 ])];
@@ -215,13 +218,34 @@ function limparBadMacLocal() {
   try {
     if (!fs.existsSync(AUTH_DIR)) return 0;
     for (const arq of fs.readdirSync(AUTH_DIR)) {
-      if (arq.startsWith('session-') || arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-')) {
+      // Remove APENAS chaves de grupo (sender-key*), preservando sessões 1:1 (session-*) e creds.json!
+      if (arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-')) {
         try { fs.unlinkSync(path.join(AUTH_DIR, arq)); removidos++; } catch {}
       }
     }
   } catch {}
   return removidos;
 }
+
+// Cache de retries Signal para Baileys recuperar Bad MAC / CIPHERTEXT automaticamente sem apagar chaves!
+const retryMap = new Map();
+const msgRetryCounterCache = {
+  get: (key) => {
+    const hit = retryMap.get(key);
+    if (!hit) return undefined;
+    if (Date.now() > hit.exp) { retryMap.delete(key); return undefined; }
+    return hit.val;
+  },
+  set: (key, val) => {
+    if (retryMap.size > 1500) {
+      const firstKey = retryMap.keys().next().value;
+      if (firstKey !== undefined) retryMap.delete(firstKey);
+    }
+    retryMap.set(key, { val, exp: Date.now() + 10 * 60 * 1000 });
+  },
+  del: (key) => { retryMap.delete(key); },
+  flushAll: () => { retryMap.clear(); }
+};
 
 async function fecharSocketAtual() {
   socketProntoParaParear = false;
@@ -231,6 +255,16 @@ async function fecharSocketAtual() {
     try { sockAtual.end?.(new Error('reset')); } catch {}
     sockAtual = null;
   }
+}
+
+async function reconectarSocketLimpo(motivo = 'Reconexão solicitada') {
+  if (resetEmAndamento) return;
+  console.log(`⚡ [RECONECTAR] ${motivo} — reiniciando WebSocket sem apagar chaves...`);
+  botState.conectado = false;
+  botState.status = 'reconectando';
+  await fecharSocketAtual();
+  await new Promise(r => setTimeout(r, 1200));
+  await iniciarBot({ pularAutoPareamento: true });
 }
 
 async function resetarSessaoEReconectar(motivo = 'Reset manual') {
@@ -256,37 +290,32 @@ async function resetarSessaoEReconectar(motivo = 'Reset manual') {
 }
 
 async function limparBadMacEReconectar() {
+  botState.status = 'resetando';
+  await fecharSocketAtual();
   const nLocal = limparBadMacLocal();
   await limparChavesBadMacNuvem().catch(() => {});
-  console.log(`🧹 [ANTI-BADMAC] ${nLocal} chave(s) corrompida(s) removida(s). Reconectando socket...`);
+  console.log(`🧹 [LIMPAR SENDER-KEYS] ${nLocal} chave(s) de grupo removida(s) (sessões 1:1 mantidas). Reconectando...`);
+  botState.status = 'reconectando';
   if (!reconectando) {
     reconectando = true;
-    setTimeout(() => iniciarBot({ pularAutoPareamento: true }), 1200);
+    setTimeout(() => iniciarBot({ pularAutoPareamento: true }), 1500);
   }
   return nLocal;
 }
 
-// Detector silencioso de loop "Decrypted message with closed session" / "Bad MAC" (auto-reparo automático!)
-let contadorClosedSession = 0;
-let ultimoResetClosedSession = 0;
-const _origConsoleError = console.error.bind(console);
-const _origConsoleInfo = console.info.bind(console);
-function checarErroChavesSignal(args) {
-  const txt = args.map(a => String(a || '')).join(' ');
-  if (/Bad MAC|Decrypted message with closed session|No matching sessions found/i.test(txt)) {
-    contadorClosedSession += 1;
-    const agora = Date.now();
-    if (contadorClosedSession >= 12 && agora - ultimoResetClosedSession > 5 * 60 * 1000) {
-      contadorClosedSession = 0;
-      ultimoResetClosedSession = agora;
-      console.log('⚠️ [AUTO-REPARO SIGNAL] Múltiplos erros de chave/sessão detectados! Limpando chaves corrompidas automaticamente...');
-      limparBadMacEReconectar().catch(() => {});
+// Watchdog anti-socket-zumbi: a cada 3 minutos verifica se o WebSocket morreu silenciosamente!
+setInterval(() => {
+  if (resetEmAndamento || reconectando) return;
+  if (botState.conectado && sockAtual) {
+    const wsState = sockAtual.ws?.readyState;
+    if (wsState !== undefined && wsState !== 1) {
+      console.log(`⚠️ [WATCHDOG] WebSocket zumbi detectado (readyState=${wsState}). Reconectando automaticamente...`);
+      reconectarSocketLimpo('Watchdog WebSocket zumbi').catch(() => {});
     }
   }
-}
-console.error = (...args) => { checarErroChavesSignal(args); _origConsoleError(...args); };
-console.info = (...args) => { checarErroChavesSignal(args); _origConsoleInfo(...args); };
+}, 3 * 60 * 1000);
 
+botState.reconectarFn = () => reconectarSocketLimpo('Reconexão solicitada pelo Painel Web');
 botState.resetarSessaoFn = () => resetarSessaoEReconectar('Reset solicitado pelo Painel Web');
 botState.limparBadMacFn = () => limparBadMacEReconectar();
 
@@ -333,6 +362,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     keepAliveIntervalMs: 25000,
     connectTimeoutMs: 60000,
     retryRequestDelayMs: 1500,
+    defaultQueryTimeoutMs: 30000,
+    msgRetryCounterCache,
     getMessage: async (key) => msgCache.get(key?.id) || undefined
   });
 
@@ -468,7 +499,6 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       }
     } else if (connection === 'open') {
       tentativasReconexao = 0;
-      contadorClosedSession = 0;
       botState.conectado = true;
       botState.status = 'conectado';
       botState.codigoPareamento = '';
@@ -476,8 +506,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v21.0 Blindagem & Turbo conectado! (｡•̀ᴗ-)✧');
-      console.log('  › 42 Categorias · +4.200 Comandos · Anti-Raid & RAM Turbo · Termux & Nuvem 24h');
+      console.log('  ✦ ViperBot v22.0 Super Atualização conectado! (｡•̀ᴗ-)✧');
+      console.log('  › 44 Categorias · Civilização, Pet Arena, Kwami Necessidades, Aniversários & Anti-Raid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
   });
@@ -487,7 +517,17 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     const agoraSeg = Math.floor(Date.now() / 1000);
 
     for (const msg of messages) {
-      if (!msg?.message) continue;
+      if (!msg?.message) {
+        if (msg?.messageStubType === 2) {
+          botState.errosDecrypt += 1;
+          if (botState.errosDecrypt <= 5 || botState.errosDecrypt % 10 === 0) {
+            console.log(`⚠️ [DECRYPT CIPHERTEXT #${botState.errosDecrypt}] Mensagem sem chave decifrável em ${msg?.key?.remoteJid || '?'} (Baileys solicitando retry automático)`);
+          }
+        }
+        continue;
+      }
+      botState.ultimaMensagemEm = new Date().toISOString();
+      botState.totalMensagensRecebidas += 1;
 
       const msgId = msg.key?.id;
       const from = msg.key?.remoteJid;
@@ -552,7 +592,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       // Detecta prefixo configurado no grupo (ou '!' como fallback seguro)
       const usouPrefixoGrupo = texto.startsWith(prefixoGrupo);
       const usouExclamacao = prefixoGrupo !== '!' && texto.startsWith('!');
-      const ehComando = usouPrefixoGrupo || usouExclamacao;
+      const usouBarraKwami = /^\/(opinar|reclamar|surpreender|preferencias|preferências|humor|humorkwami)/i.test(texto);
+      const ehComando = usouPrefixoGrupo || usouExclamacao || usouBarraKwami;
 
       if (!ehComando) {
         // 1. Verifica gatilhos naturais de Transformação (em qualquer texto!) e Chamada Direta ao Kwami ("kwami" ou nome do Kwami)
@@ -613,7 +654,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         continue;
       }
 
-      const prefUsado = usouPrefixoGrupo ? prefixoGrupo : '!';
+      const prefUsado = usouBarraKwami ? '/' : (usouPrefixoGrupo ? prefixoGrupo : '!');
       const corpoCmd = texto.slice(prefUsado.length).trim();
       if (!corpoCmd) continue;
 
@@ -625,6 +666,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       const args = partes;
       const ctx = { sock, from, msg, sender, pushName, args, texto };
 
+      botState.totalComandosExecutados += 1;
       console.log(`✦ [CMD] ${prefUsado}${cmd} recebido de ${pushName}`);
 
       // Reage com o emoji específico da categoria/comando!
@@ -662,6 +704,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleAjuda,
             handlePerfilCustom,
             handleJogosV19,
+            handleComemoracoesV22,
+            handleKwamiV22,
             handleMiraculousV20,
             handleMidiaParisV20,
             handleIAComandosV20,
@@ -762,6 +806,7 @@ async function bootstrap() {
   // Restaura TODOS os bancos (rankings, miraculous, golds...) e sessão WhatsApp do Supabase antes de iniciar o bot
   await restaurarNuvemSeAtivo();
   iniciarRotinaCloud24h();
+  iniciarRotinaAniversarios(() => sockAtual);
   await iniciarBot();
 }
 

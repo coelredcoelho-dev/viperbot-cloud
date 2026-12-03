@@ -2,22 +2,35 @@ const { decorarNatal, aplicarFonte, estilizarBoldItalic, paraSmallCaps, escolher
 const { getGroupSettings } = require('../utils/groupConfig');
 
 const ALL_LISTAS_COMMANDS = [
-  'todoscomandos', 'listacompleta', 'listageral', 'listatodos', 'indiceslistas', 'listas', 'lista'
+  'todos', 'comandos', 'todoscomandos', 'listacompleta', 'listageral', 'listatodos', 'indiceslistas', 'listas', 'lista'
 ];
+
+// Comandos repetidos/sinônimos redundantes ocultados apenas da mega-lista visual (continuam funcionando normalmente!)
+const REDUNDANTES_OCULTAR = new Set([
+  'menuprincipal', 's', 'f', 'st', 'fig', 'sgif', 'paraimg', 'paramp3', 'paramp4',
+  'playmp3', 'playmp4', 'adv', 'addevento', 'dmx', 'printdmx', 'tweetprint', 'postinsta',
+  'instapost', 'storyinsta', 'instastory', 'tiktokprint', 'ladyblogprint', 'spotifyprint',
+  'printwhatsapp', 'dardinheiro', 'tirardinheiro', 'addgolds', 'remgolds', 'petbatalha',
+  'duelopet', 'petlutar', 'toppets', 'petcampeao', 'banhomágico', 'prepararrefeição', 'preferências',
+  'apagarrepetidas', 'apagarduplicadas', 'varrerchat', 'fechargrupo', 'abrirgrupo',
+  'trancargrupo', 'destrancargrupo', 'desativarbot', 'ativarbot', 'desativarlevel', 'ativarlevel',
+  'listatodos', 'listageral', 'listacompleta', 'perfilcard', 'verperfil', 'previewperfil'
+]);
 
 function montarListaDecoradaCategoria(cat, idxNum, pref) {
   const kao = escolher(KAOMOJIS);
   const nomeBonito = aplicarFonte(cat.nome, 'boldScript');
-  const cmdsFmt = cat.lista.map(c => `${pref}${c}`).join('  ✦  ');
+  const unicos = [...new Set(cat.lista)];
+  const cmdsFmt = unicos.map(c => `${pref}${c}`).join('  ✦  ');
   return (
     `╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮\n` +
     `   ♪ ★ *${estilizarBoldItalic(`Lista ${idxNum}`)}* · ${nomeBonito} ★ ♪\n` +
-    `   ༄° _${paraSmallCaps(cat.sub || 'ViperBot v21')}_ °༄\n` +
-    `╰───────── ◈ *${cat.lista.length} cmds* ◈ ─────────╯\n\n` +
+    `   ༄° _${paraSmallCaps(cat.sub || 'ViperBot v22')}_ °༄\n` +
+    `╰───────── ◈ *${unicos.length} cmds* ◈ ─────────╯\n\n` +
     `𓂃 ࣪˖ ִֶָ 🎸 🎶 🐍 🌊 ִֶָ˖ ࣪ 𓂃\n\n` +
     `${cmdsFmt}\n\n` +
     `╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n` +
-    `   ${kao}  › Próxima: *${pref}lista${idxNum + 1}*  │  Índice: *${pref}indiceslistas*`
+    `   ${kao}  › Próxima: *${pref}lista${idxNum + 1}*  │  Lista Única: *${pref}todos*`
   );
 }
 
@@ -29,9 +42,8 @@ async function handleListasComandosV21(cmd, ctx, CATEGORIAS) {
   const { pers } = getGroupSettings(from);
   const pref = pers.prefixo || '!';
 
-  // 1. !indiceslistas / !listas / !lista -> Índice numerado super decorado de todas as listas!
+  // 1. !indiceslistas / !listas / !lista -> Índice numerado
   if (cmd === 'indiceslistas' || cmd === 'listas' || (cmd === 'lista' && !args[0])) {
-    const totalCmds = CATEGORIAS.reduce((acc, c) => acc + c.lista.length, 0);
     const linhas = CATEGORIAS.map((c, i) =>
       `│♪│ ★ *${pref}lista${i + 1}* — ${estilizarBoldItalic(c.nome)} _(${c.lista.length})_`
     ).join('\n');
@@ -39,67 +51,66 @@ async function handleListasComandosV21(cmd, ctx, CATEGORIAS) {
     await sock.sendMessage(from, {
       text: decorarNatal(
         `Índice de Listas · ${CATEGORIAS.length} Categorias`,
-        `✦ *Total catalogado:* *${totalCmds}+ comandos*\n` +
-        `◈ Digite *${pref}lista1*, *${pref}lista2*... para abrir uma lista específica!\n` +
-        `◈ Ou digite *${pref}todoscomandos* para ver *TODOS em uma mega lista decorada*!\n\n` +
-        `${linhas}`
+        `✦ Digite *${pref}todos* para ver *TODOS os comandos limpos em 1 única mensagem*!\n` +
+        `◈ Ou abra por número: *${pref}lista1*, *${pref}lista2*...\n\n${linhas}`
       )
     }, { quoted: msg });
     return true;
   }
 
-  // 2. !lista1, !lista2, ... ou !lista 3
+  // 2. !lista1, !lista2, ...
   if (ehListaNum || (cmd === 'lista' && args[0])) {
     const num = ehListaNum ? parseInt(cmd.replace(/^lista/i, ''), 10) : parseInt(args[0], 10);
     if (isNaN(num) || num < 1 || num > CATEGORIAS.length) {
       await sock.sendMessage(from, {
-        text: decorarNatal('Lista Não Encontrada', `◈ Escolha um número entre *${pref}lista1* e *${pref}lista${CATEGORIAS.length}* (veja o índice em *${pref}indiceslistas*)!`)
+        text: decorarNatal('Lista Não Encontrada', `◈ Escolha um número entre *${pref}lista1* e *${pref}lista${CATEGORIAS.length}* (veja *${pref}indiceslistas*)!`)
       }, { quoted: msg });
       return true;
     }
-    const cat = CATEGORIAS[num - 1];
-    const textoLista = montarListaDecoradaCategoria(cat, num, pref);
-    await sock.sendMessage(from, { text: textoLista }, { quoted: msg });
+    await sock.sendMessage(from, { text: montarListaDecoradaCategoria(CATEGORIAS[num - 1], num, pref) }, { quoted: msg });
     return true;
   }
 
-  // 3. !todoscomandos / !listacompleta / !listageral / !listatodos -> MEGA LISTA ÚNICA DECORADA!
-  const totalCmds = CATEGORIAS.reduce((acc, c) => acc + c.lista.length, 0);
+  // 3. COMANDO ÚNICO (!todos / !comandos / !todoscomandos) -> LISTA LIMPA, SEM REPETIDOS, EM 1 ÚNICA MENSAGEM!
+  const vistos = new Set();
+  const blocos = [];
+  let totalLimpo = 0;
+
+  for (let i = 0; i < CATEGORIAS.length; i++) {
+    const cat = CATEGORIAS[i];
+    const filtrados = [];
+    for (const c of cat.lista) {
+      const k = String(c || '').toLowerCase();
+      if (!k || vistos.has(k) || REDUNDANTES_OCULTAR.has(k)) continue;
+      vistos.add(k);
+      filtrados.push(k);
+    }
+    if (!filtrados.length) continue;
+    totalLimpo += filtrados.length;
+    const cmdsLinha = filtrados.map(c => `${pref}${c}`).join(' · ');
+    blocos.push(
+      `╭─ ୨ৎ ★ *${estilizarBoldItalic(`${blocos.length + 1}. ${cat.nome}`)}* _(${filtrados.length})_ ✧\n` +
+      `│ ${cmdsLinha}\n` +
+      `╰ 𓂃 ࣪˖ ◈ »`
+    );
+  }
+
   const cabecalho =
     `╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮\n` +
-    `   🎸 ✦ *${aplicarFonte('ViperBot v21 · Lista Completa', 'boldScript')}* ✦ 🐍\n` +
-    `   ༄° _${paraSmallCaps(`${CATEGORIAS.length} categorias · ${totalCmds} comandos oficiais`)}_ °༄\n` +
+    `   🎸 ✦ *${aplicarFonte('ViperBot v22 · Todos os Comandos', 'boldScript')}* ✦ 🐍\n` +
+    `   ༄° _${paraSmallCaps(`${blocos.length} categorias · ${totalLimpo} comandos limpos e sem repetição`)}_ °༄\n` +
     `╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n` +
     `   (｡•̀ᴗ-)✧  𓂃 ࣪˖ ִֶָ 🎸 🎶 🐍 🌊 ִֶָ˖ ࣪ 𓂃\n\n`;
 
-  const blocos = CATEGORIAS.map((cat, i) => {
-    const cmds = cat.lista.map(c => `${pref}${c}`).join(' · ');
-    return (
-      `╭─ ୨ৎ ★ *${estilizarBoldItalic(`${i + 1}. ${cat.nome}`)}* _(${cat.lista.length})_ ✧\n` +
-      `│ ${cmds}\n` +
-      `╰ 𓂃 ࣪˖ ◈ »`
-    );
-  });
+  const rodape = `\n\n╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n  ☆*:.｡.o(≧▽≦)o.｡.:*☆  © ${aplicarFonte('ViperBot v22', 'script')} · ∞`;
 
-  const rodape = `\n\n╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n  ☆*:.｡.o(≧▽≦)o.｡.:*☆  © ${aplicarFonte('ViperBot v21', 'script')} · ∞`;
-
-  // Monta em uma ÚNICA mensagem decorada (e só divide em parte 2 se ultrapassar o limite técnico de 56.000 chars do WhatsApp!)
   const completo = cabecalho + blocos.join('\n\n') + rodape;
-  if (completo.length <= 56000) {
+  if (completo.length <= 60000) {
     await sock.sendMessage(from, { text: completo }, { quoted: msg });
   } else {
-    let parteAtual = cabecalho;
-    let partNum = 1;
-    for (const b of blocos) {
-      if ((parteAtual + '\n\n' + b).length > 52000) {
-        await sock.sendMessage(from, { text: parteAtual + `\n\n◈ _Continua na Parte ${partNum + 1}..._` }, { quoted: msg });
-        partNum++;
-        parteAtual = `╭─ ୨ৎ ✦ *Lista Completa · Parte ${partNum}* ✦ ୨ৎ ─╮\n\n` + b;
-      } else {
-        parteAtual += (parteAtual === cabecalho ? '' : '\n\n') + b;
-      }
-    }
-    await sock.sendMessage(from, { text: parteAtual + rodape }, { quoted: msg });
+    // Se algum dia passar de 60.000 chars (limite físico do WhatsApp), compacta mantendo 1 única mensagem!
+    const compacto = cabecalho + blocos.map(b => b.replace(/ · /g, ' ')).join('\n') + rodape;
+    await sock.sendMessage(from, { text: compacto.slice(0, 62000) }, { quoted: msg });
   }
   return true;
 }

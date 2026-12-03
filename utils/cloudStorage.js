@@ -260,11 +260,11 @@ async function limparSessaoNuvem() {
  */
 async function limparChavesBadMacNuvem() {
   for (const k of [...authHashes.keys()]) {
-    if (k.startsWith('session-') || k.startsWith('sender-key-') || k.startsWith('sender-key-memory-')) authHashes.delete(k);
+    if (k.startsWith('sender-key-') || k.startsWith('sender-key-memory-')) authHashes.delete(k);
   }
   if (!cloudEnabled) return true;
   let ok = true;
-  for (const padrao of ['like.auth:session-%', 'like.auth:sender-key-%', 'like.auth:sender-key-memory-%']) {
+  for (const padrao of ['like.auth:sender-key-%', 'like.auth:sender-key-memory-%']) {
     try {
       await axios.delete(endpoint(), {
         params: { key: padrao },
@@ -276,7 +276,7 @@ async function limparChavesBadMacNuvem() {
       console.error(`⚠️ [CLOUD] Erro ao limpar ${padrao}:`, err.response?.data?.message || err.message);
     }
   }
-  if (ok) console.log('🧹 [CLOUD] Chaves BadMAC (session-* e sender-key-*) limpas no Supabase!');
+  if (ok) console.log('🧹 [CLOUD] Chaves de grupo (sender-key-* e sender-key-memory-*) limpas no Supabase (sessões 1:1 preservadas)!');
   return ok;
 }
 

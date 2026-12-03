@@ -29,11 +29,13 @@ const { ALL_IA_V20_COMMANDS } = require('./iaComandosV20');
 const { ALL_EXTRAS_V20_COMMANDS } = require('./extrasV20');
 const { ALL_SEGURANCA_V21_COMMANDS } = require('./segurancaV21');
 const { ALL_LISTAS_COMMANDS } = require('./listasComandosV21');
+const { ALL_COMEMORACOES_V22_COMMANDS } = require('./comemoracoesV22');
+const { ALL_KWAMI_V22_COMMANDS } = require('./kwamiV22');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -45,6 +47,19 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVAS CATEGORIAS v22 · COMEMORAÇÕES, KWAMI PERSONALIDADE & CIVILIZAÇÃO ===
+  {
+    cmd: 'menucomemoracoes',
+    nome: 'Aniversários Automáticos, Zueiras & Natal',
+    sub: 'Lembrete Auto de Aniversário, Feliz Aniversário, Farinha/Ovo/Terra/Água & Feliz Natal',
+    lista: ALL_COMEMORACOES_V22_COMMANDS
+  },
+  {
+    cmd: 'menukwamiv22',
+    nome: 'Kwami Necessidades, Guarda-Roupa & Personalidade',
+    sub: '6 Barras de Necessidades, Vestir, Banho Mágico, Refeição, Foto Polaroid, /opinar & /reclamar',
+    lista: ALL_KWAMI_V22_COMMANDS
+  },
   // === NOVA CATEGORIA v21 · BLINDAGEM SUPREMA & SEGURANÇA ADM (+165 COMANDOS) ===
   {
     cmd: 'menuseguranca',
@@ -214,7 +229,7 @@ const CATEGORIAS = [
       'bolsa', 'investir', 'resgatar', 'cripto', 'abrirgoldsbox',
       'apostar', 'roletagold', 'cassino', 'loteria', 'raspadinha',
       'dormirvida', 'banho', 'academia', 'hospital', 'cozinhar', 'sairamigos',
-      'extrato', 'patrimonio', 'rankgolds', 'guiagolds'
+      'extrato', 'patrimonio', 'rankgolds', 'rankdinheiro', 'rankingdinheiro', 'lojacivilizacao', 'adddinheiro', 'removerdinheiro', 'setdinheiro', 'guiagolds'
     ]
   },
   {

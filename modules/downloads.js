@@ -5,7 +5,8 @@ const {
   criarStickerRapido,
   converterMidiaRapido,
   buscarYouTubeRapido,
-  baixarMidiaRapido
+  baixarMidiaRapido,
+  buscarImagemWebReal
 } = require('../utils/mediaEngine');
 const { apiGetJson, apiGetBuffer } = require('../utils/apiClient');
 
@@ -17,7 +18,7 @@ const DOWNLOAD_COMMANDS = [
   // Vídeo & YouTube & Redes Sociais (30)
   'youtube', 'ytbusca', 'ytlista', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'ytshorts', 'ytcapa', 'ytplaylist', 'ytlive',
   'tiktok', 'tiktokhd', 'tiktokslide', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
-  'facebook', 'twitter', 'xvideo', 'kwai', 'pinterest', 'pinvideo', 'redditdl', 'vimeo',
+  'facebook', 'twitter', 'xvideo', 'kwai', 'pinvideo', 'redditdl', 'vimeo',
   'dailymotion', 'twitchclip', 'baixarvideostatus',
   // Figurinhas (512x512 esticada + vídeo c/ som!) & Conversores (20)
   'sticker', 's', 'fig', 'figurinha', 'stickergif', 'sgif', 'f', 'st',
@@ -30,7 +31,7 @@ const DOWNLOAD_COMMANDS = [
   'wallpaper', 'wallpapernatal', 'wallpapermiraculous', 'wallpaperluka', 'wallpaperparis', 'wallpaperanime',
   'wallpaperneve', 'wallpapergamer', 'wallpaperespaco', 'wallpaperdark', 'wallpaperpastel',
   'letramusica', 'cifra', 'mediafire', 'gdrive', 'apkdl',
-  'ytinfo', 'capamusica', 'baixarimagem', 'extratorlink', 'audionota', 'videocurto'
+  'ytinfo', 'capamusica', 'baixarimagem', 'buscarimagem', 'foto', 'img', 'extratorlink', 'audionota', 'videocurto'
 ];
 
 const AUDIO_CMDS = new Set([
@@ -42,7 +43,7 @@ const AUDIO_CMDS = new Set([
 const VIDEO_CMDS = new Set([
   'youtube', 'ytbusca', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'ytshorts', 'ytplaylist', 'ytlive',
   'tiktok', 'tiktokhd', 'tiktokslide', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
-  'facebook', 'twitter', 'xvideo', 'kwai', 'pinterest', 'pinvideo', 'redditdl', 'vimeo',
+  'facebook', 'twitter', 'xvideo', 'kwai', 'pinvideo', 'redditdl', 'vimeo',
   'dailymotion', 'twitchclip', 'baixarvideostatus', 'mediafire', 'gdrive', 'apkdl'
 ]);
 
@@ -114,13 +115,28 @@ async function handleDownloads(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'baixarimagem') {
-    const termo = query || 'paris eiffel tower night';
+  if (['baixarimagem', 'buscarimagem', 'foto', 'img', 'pinterest'].includes(cmd)) {
+    const termo = query || (cmd === 'pinterest' ? 'miraculous aesthetic paris' : 'paris eiffel tower night');
+    // Se enviou link direto do Pinterest (pin.it / pinterest.com), tenta baixar mídia real do link!
+    if (cmd === 'pinterest' && /^https?:\/\//i.test(termo)) {
+      try {
+        const dl = await baixarMidiaRapido(termo, 'mp4');
+        await sock.sendMessage(from, { video: dl.buffer, caption: decorarNatal('Pinterest · Download', `✦ *${dl.titulo || 'Pin baixado'}*`) }, { quoted: msg });
+        return true;
+      } catch {}
+    }
     try {
-      const { buffer } = await apiGetBuffer('/api/wallpaper', { q: termo }, 18000);
-      await sock.sendMessage(from, { image: buffer, caption: decorarNatal(`Imagem HD · ${termo}`, '✦ Encontrada e enviada!') }, { quoted: msg });
+      const hit = await buscarImagemWebReal(termo, { modoPinterest: cmd === 'pinterest' });
+      if (hit?.buffer) {
+        await sock.sendMessage(from, {
+          image: hit.buffer,
+          caption: decorarNatal(`${cmd === 'pinterest' ? 'Pinterest' : 'Imagem HD'} · ${termo}`, `✦ Encontrada e enviada! _(${hit.fonte})_`)
+        }, { quoted: msg });
+        return true;
+      }
+      await sock.sendMessage(from, { text: decorarNatal('Buscar Imagem', `✕ Não encontrei nenhuma imagem real para *"${termo}"*. Tente com mais detalhes (ex: *!baixarimagem ${termo} miraculous*)!`) }, { quoted: msg });
     } catch (err) {
-      await sock.sendMessage(from, { text: decorarNatal('Baixar Imagem', `✕ ${err.message}`) }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Buscar Imagem', `✕ ${err.message}`) }, { quoted: msg });
     }
     return true;
   }
@@ -258,18 +274,17 @@ async function handleDownloads(cmd, ctx) {
     return true;
   }
 
-  // ==================== 4. WALLPAPERS ====================
+  // ==================== 4. WALLPAPERS (IMAGENS REAIS HD!) ====================
   if (WALLPAPER_TERMOS[cmd]) {
     const termo = query || WALLPAPER_TERMOS[cmd];
     try {
-      const { buffer } = await apiGetBuffer('/api/wallpaper', { q: termo }, 18000);
-      await sock.sendMessage(from, { image: buffer, caption: decorarNatal(`Wallpaper · ${termo}`, '✦ Alta resolução pronta!') }, { quoted: msg });
-    } catch {
-      const { gerarWallpaperFallback } = require('../utils/graphics');
-      const fb = gerarWallpaperFallback(termo);
-      if (fb) await sock.sendMessage(from, { image: fb, caption: decorarNatal(`Wallpaper · ${termo}`, '✦ Wallpaper HD gerado!') }, { quoted: msg });
-      else await sock.sendMessage(from, { text: decorarNatal('Wallpaper', '✕ Não foi possível carregar o wallpaper agora.') }, { quoted: msg });
-    }
+      const hit = await buscarImagemWebReal(`${termo} wallpaper hd`, { modoPinterest: false }) || await buscarImagemWebReal(termo);
+      if (hit?.buffer) {
+        await sock.sendMessage(from, { image: hit.buffer, caption: decorarNatal(`Wallpaper · ${termo}`, `✦ Alta resolução pronta! _(${hit.fonte})_`) }, { quoted: msg });
+        return true;
+      }
+    } catch {}
+    await sock.sendMessage(from, { text: decorarNatal('Wallpaper', `✕ Não consegui carregar wallpaper para *"${termo}"* agora. Tente outro termo!`) }, { quoted: msg });
     return true;
   }
 
@@ -339,6 +354,12 @@ async function handleDownloads(cmd, ctx) {
           mimetype: dl.mimetype,
           ptt: false
         }, { quoted: msg });
+        if (dl.titulo) {
+          await sock.sendMessage(from, {
+            text: decorarNatal('Áudio Enviado ♪', `🎵 *${dl.titulo}*` + (dl.autor ? `
+◈ *Artista/Canal:* ${dl.autor}` : '') + (dl.duracao ? ` │ *Duração:* ${dl.duracao}` : ''))
+          }).catch(() => {});
+        }
       } else {
         await sock.sendMessage(from, {
           video: dl.buffer,

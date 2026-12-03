@@ -1,6 +1,7 @@
 const dbData = require('../data/golds_db.json');
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, barraProgresso, escolher } = require('../utils/natal');
+const { gerarCardCarteiraGolds, gerarCardRankingUniversal } = require('../utils/cardsV22');
 
 const empMap = new Map(dbData.empregos.map(x => [x.cmd, x]));
 const casaMap = new Map(dbData.casas.map(x => [x.cmd, x]));
@@ -15,7 +16,9 @@ const ALL_GOLDS_COMMANDS = [
   ...empMap.keys(), ...casaMap.keys(), ...movMap.keys(),
   ...veiMap.keys(), ...emprMap.keys(), ...compMap.keys(),
   ...viajMap.keys(), ...acaoMap.keys(),
-  'roubar', 'bolsa', 'missoesgolds', 'resgatarmissao', 'abrirgoldsbox'
+  'roubar', 'bolsa', 'missoesgolds', 'resgatarmissao', 'abrirgoldsbox',
+  'rankdinheiro', 'rankingdinheiro', 'topricos', 'lojacivilizacao', 'catalogogolds',
+  'adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro'
 ];
 
 function fmt(n) {
@@ -86,12 +89,115 @@ function pagar(u, valor) {
   return false;
 }
 
+function limparNumGolds(j) {
+  return String(j || '').split('@')[0].split(':')[0].replace(/\D/g, '');
+}
+
+function ehSomenteNumeroDoBot(sock, msg, sender) {
+  if (msg?.key?.fromMe) return true;
+  const botNum = limparNumGolds(sock?.user?.id || process.env.NUMERO || '');
+  const botLid = limparNumGolds(sock?.user?.lid || '');
+  const sNum = limparNumGolds(sender);
+  const sPn = limparNumGolds(msg?.key?.participantPn || msg?.key?.senderPn || '');
+  if (botNum && (sNum === botNum || sPn === botNum)) return true;
+  if (botLid && (sNum === botLid || sPn === botLid)) return true;
+  return false;
+}
+
 async function handleGolds(cmd, ctx) {
   const { sock, from, msg, sender, pushName, args } = ctx;
   if (!ALL_GOLDS_COMMANDS.includes(cmd)) return false;
 
   const db = loadDB('golds_vida', {});
   const u = getVida(db, sender, pushName);
+
+  // ==================== CONTROLE EXCLUSIVO DO NÚMERO DO BOT (!adddinheiro / !removerdinheiro / !setdinheiro) ====================
+  if (['adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro'].includes(cmd)) {
+    if (!ehSomenteNumeroDoBot(sock, msg, sender)) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('🔒 Acesso Exclusivo · Número do Bot', '◈ Apenas o *próprio número do bot* pode adicionar, remover ou definir dinheiro na civilização!')
+      }, { quoted: msg });
+      return true;
+    }
+
+    const mentioned = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
+      || msg.message?.extendedTextMessage?.contextInfo?.participant
+      || null;
+    const valorArg = args.find(a => /^\d+$/.test(a.replace(/[.,]/g, '')));
+    const valor = parseInt(String(valorArg || '').replace(/[.,]/g, ''), 10);
+
+    if (isNaN(valor) || valor < 0) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          'Banco Central · Controle do Bot',
+          `Use informando o valor (sem marcar ninguém = altera o saldo do *PRÓPRIO BOT*, ou marque @membro!):\n\n` +
+          `› *!adddinheiro 5000* _(adiciona no saldo do próprio bot)_\n` +
+          `› *!adddinheiro 5000 @membro* _(adiciona para o membro)_\n` +
+          `› *!removerdinheiro 2000* _(tira do próprio bot)_\n` +
+          `› *!removerdinheiro 2000 @membro* _(tira do membro)_\n` +
+          `› *!setdinheiro 10000 @membro* _(define saldo exato)_`
+        )
+      }, { quoted: msg });
+      return true;
+    }
+
+    // Se não marcou ninguém -> altera o saldo do PRÓPRIO NÚMERO DO BOT!
+    const botJid = sock?.user?.id ? `${limparNumGolds(sock.user.id)}@s.whatsapp.net` : sender;
+    const alvoJid = mentioned || botJid;
+    const ehProprioBot = !mentioned || limparNumGolds(alvoJid) === limparNumGolds(botJid);
+    const alvoNome = ehProprioBot ? (pushName || 'Bot (Banco Central)') : `@${limparNumGolds(alvoJid)}`;
+    const alvoU = getVida(db, alvoJid, alvoNome);
+
+    let acaoTxt = '';
+    if (['adddinheiro', 'addgolds', 'dardinheiro'].includes(cmd)) {
+      alvoU.carteira = (alvoU.carteira || 0) + valor;
+      logExtrato(alvoU, `+${valor} G (Banco Central · Bot)`);
+      acaoTxt = `✦ Adicionado *+${fmt(valor)}* na carteira de *${alvoNome}*!`;
+    } else if (['removerdinheiro', 'remgolds', 'tirardinheiro'].includes(cmd)) {
+      let restante = valor;
+      if (alvoU.carteira >= restante) {
+        alvoU.carteira -= restante;
+      } else {
+        restante -= alvoU.carteira;
+        alvoU.carteira = 0;
+        alvoU.banco = Math.max(0, (alvoU.banco || 0) - restante);
+      }
+      logExtrato(alvoU, `-${valor} G (Removido · Bot)`);
+      acaoTxt = `◈ Removido *-${fmt(valor)}* da conta de *${alvoNome}*!`;
+    } else {
+      alvoU.carteira = valor;
+      logExtrato(alvoU, `= ${valor} G (Definido · Bot)`);
+      acaoTxt = `✦ Carteira de *${alvoNome}* definida para *${fmt(valor)}*!`;
+    }
+
+    saveDB('golds_vida', db);
+    let avUrl = null;
+    try { avUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
+    const card = await gerarCardCarteiraGolds({ u: alvoU, avatarUrl: avUrl, classe: classeSocial(alvoU), posicao: 1 });
+    const cap = decorarNatal(
+      '🏦 Banco Central · Operação Concluída',
+      `${acaoTxt}\n\n◈ *Carteira Atual:* ${fmt(alvoU.carteira)}\n◈ *Banco:* ${fmt(alvoU.banco)}\n★ *Total:* ${fmt(alvoU.carteira + alvoU.banco + alvoU.investido)}`
+    );
+    await sock.sendMessage(from, card ? { image: card, caption: cap, mentions: mentioned ? [mentioned] : undefined } : { text: cap, mentions: mentioned ? [mentioned] : undefined }, { quoted: msg });
+    return true;
+  }
+
+  // ==================== LOJA COMPLETA DA CIVILIZAÇÃO ====================
+  if (cmd === 'lojacivilizacao' || cmd === 'catalogogolds') {
+    const corpo =
+      `🏙️ *CONSTRUA SUA CIVILIZAÇÃO NA YANG HOUSE!*\n\n` +
+      `💼 *Empregos (${dbData.empregos.length}):* use *!emprego* _(ex: !emprego prefeito, !emprego astronauta, !emprego musico)_\n` +
+      `🏠 *Imóveis & Mansões (${dbData.casas.length}):* use *!casa* _(ex: !casabarcoliberty, !casacasteloparis, !casailhaprivada)_\n` +
+      `🛋️ *Móveis (${dbData.moveis.length}):* use *!movel* _(ex: !movelpcgamer, !movelpiscina)_\n` +
+      `🏎️ *Veículos & Jatinhos (${dbData.veiculos.length}):* use *!carro* _(ex: !carrojatinho, !carriate, !carrotesla)_\n` +
+      `🏢 *Empresas Lucrativas (${dbData.empresas.length}):* use *!empresa* _(ex: !empresabanco, !empresagravadora, !empresashopping)_\n` +
+      `🛍️ *Shopping & Luxo (${dbData.compras.length}):* use *!comprar* _(ex: !comprarcoroadiamante, !comprarrolex, !comerbanquete)_\n` +
+      `✈️ *Viagens (${dbData.viagens.length}):* use *!viajar* _(ex: !viajar paris, !viajar toquio)_\n` +
+      `🐾 *Loja Pet:* use *!lojapet* para equipar seu pet para batalhas!\n\n` +
+      `› Veja seu cartão bancário em *!golds* e o Top 10 em *!rankdinheiro*!`;
+    await sock.sendMessage(from, { text: decorarNatal('Catálogo da Civilização · Golds', corpo) }, { quoted: msg });
+    return true;
+  }
 
   // 1. ESCOLHER PROFISSÃO (35 cmds)
   if (empMap.has(cmd)) {
@@ -217,18 +323,25 @@ async function handleGolds(cmd, ctx) {
   }
 
   // 8. AÇÕES PRINCIPAIS DE GOLDS, BANCO, TRABALHO E VIDA REAL (85 cmds)
-  if (['golds', 'saldo', 'carteira', 'banco'].includes(cmd)) {
-    await sock.sendMessage(from, {
-      text: decorarNatal(
-        `Finanças · ${pushName}`,
-        `◈ *Carteira:* ${fmt(u.carteira)}\n` +
-        `◈ *Banco:* ${fmt(u.banco)}\n` +
-        `◈ *Investido:* ${fmt(u.investido)}\n` +
-        `◈ *Dívida:* ${fmt(u.divida)}\n` +
-        `★ *Total Líquido:* ${fmt(u.carteira + u.banco + u.investido)}\n` +
-        `♛ *Status:* ${classeSocial(u)}`
-      )
-    }, { quoted: msg });
+  if (['golds', 'saldo', 'carteira', 'banco', 'patrimonio'].includes(cmd)) {
+    const alvoJid = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
+      || msg.message?.extendedTextMessage?.contextInfo?.participant
+      || sender;
+    const alvoU = alvoJid === sender ? u : getVida(db, alvoJid, '@' + limparNumGolds(alvoJid));
+    const ordenados = Object.values(db).sort((a, b) => (b.carteira + b.banco + b.investido + b.valorCasa) - (a.carteira + a.banco + a.investido + a.valorCasa));
+    const pos = Math.max(1, ordenados.findIndex(x => x.id === alvoJid) + 1);
+    let avUrl = null;
+    try { avUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
+
+    const card = await gerarCardCarteiraGolds({ u: alvoU, avatarUrl: avUrl, classe: classeSocial(alvoU), posicao: pos });
+    const cap = decorarNatal(
+      `Finanças · ${alvoU.nome}`,
+      `◈ *Carteira:* ${fmt(alvoU.carteira)}  │  *Banco:* ${fmt(alvoU.banco)}\n` +
+      `◈ *Investido:* ${fmt(alvoU.investido)}  │  *Imóvel:* ${fmt(alvoU.valorCasa)}\n` +
+      `★ *Patrimônio Total:* ${fmt(alvoU.carteira + alvoU.banco + alvoU.investido + alvoU.valorCasa)}\n` +
+      `♛ *Rank:* #${pos} · *Classe:* ${classeSocial(alvoU)}\n\n› Veja tudo pra comprar em *!lojacivilizacao*!`
+    );
+    await sock.sendMessage(from, card ? { image: card, caption: cap, mentions: [alvoJid] } : { text: cap, mentions: [alvoJid] }, { quoted: msg });
     return true;
   }
 
@@ -400,14 +513,20 @@ async function handleGolds(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'rankgolds' || cmd === 'topricos') {
+  if (['rankgolds', 'topricos', 'rankdinheiro', 'rankingdinheiro'].includes(cmd)) {
     const top = Object.values(db)
-      .map(x => ({ id: x.id, nome: x.nome, total: x.carteira + x.banco + x.investido + x.valorCasa, emprego: x.emprego }))
+      .map(x => ({ id: x.id, nome: x.nome, total: (x.carteira || 0) + (x.banco || 0) + (x.investido || 0) + (x.valorCasa || 0), emprego: x.emprego }))
       .sort((a, b) => b.total - a.total)
       .slice(0, 10);
     const mentions = top.map(x => x.id).filter(Boolean);
     const txt = top.map((x, i) => `${i + 1}º ♛ ${x.id ? '@' + x.id.split('@')[0] : '*' + x.nome + '*'} — *${fmt(x.total)}* _(${x.emprego})_`).join('\n') || 'Ninguém no ranking ainda!';
-    await sock.sendMessage(from, { text: decorarNatal('Top 10 Mais Ricos · Golds', txt), mentions }, { quoted: msg });
+    const card = top.length ? await gerarCardRankingUniversal({
+      titulo: 'TOP 10 MAIS RICOS · CIVILIZAÇÃO',
+      subtitulo: 'RANKING DE PATRIMÔNIO EM GOLDS (CARTEIRA + BANCO + IMÓVEIS)',
+      cor1: '#090d16', cor2: '#422006', accent: '#facc15',
+      itens: top.map(x => ({ nome: x.nome || x.id?.split('@')[0], valorNum: x.total, rotulo: fmt(x.total) }))
+    }) : null;
+    await sock.sendMessage(from, card ? { image: card, caption: decorarNatal('Ranking Dinheiro · Top 10 Golds', txt), mentions } : { text: decorarNatal('Top 10 Mais Ricos · Golds', txt), mentions }, { quoted: msg });
     return true;
   }
 

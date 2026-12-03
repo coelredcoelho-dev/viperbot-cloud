@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "21.0.0",
-  "description": "ViperBot v21.0 Blindagem Suprema & Turbo - 42 Categorias, +4.200 Comandos, RAM Cache Anti-Lag, Anti-Flood Videos/18+, Auditoria ADMs, Advertencias, Limpar Chat & Listas Decoradas",
+  "version": "22.0.0",
+  "description": "ViperBot v22.0 Super Atualizacao - Aniversarios Auto, Natal, Kwami Necessidades & Personalidade, Civilizacao Golds, Pet Arena & Ranking Cards, Downloads/Play/Imagens Corrigidos & Painel Admin v21.2",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

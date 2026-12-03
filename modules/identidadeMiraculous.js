@@ -8,7 +8,7 @@ const { decorarNatal, montarPlacaSimih, estilizarBoldItalic, aplicarFonte } = re
 const { gerarCardKwami } = require('../utils/graphics');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
 const { gerarDialogoKwamiIA } = require('../utils/kwamiAI');
-const { KWAMIS_DIR, buscarMidiaKwami, enviarComMidiaKwami } = require('../utils/kwamiMedia');
+const { KWAMIS_DIR, KWAMIS_CUSTOM_DIR, limparMidiaCustomKwami, buscarMidiaKwami, enviarComMidiaKwami } = require('../utils/kwamiMedia');
 const { comandoExiste, rodarBinarioSeguro } = require('../utils/mediaEngine');
 
 const TRANS_DIR = path.join(__dirname, '..', 'assets', 'transformacoes');
