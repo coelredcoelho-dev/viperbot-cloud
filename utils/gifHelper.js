@@ -1,25 +1,24 @@
 const fs = require('fs');
-const path = require('path');
 const axios = require('axios');
 const { comandoExiste, rodarBinarioSeguro } = require('./mediaEngine');
 
 async function enviarGifOuImagem(sock, from, msg, caminhoArquivo, caption = '') {
-  const mp4Alternativo = caminhoArquivo.replace(/\.gif$/i, '.mp4');
+  const mp4Alternativo = caminhoArquivo.replace(/\.gif$/i, '_v23.mp4');
 
-  // Se for .gif e ainda nao tiver .mp4, converte na hora uma unica vez para animar no WhatsApp!
   if (caminhoArquivo.toLowerCase().endsWith('.gif') && fs.existsSync(caminhoArquivo) && !fs.existsSync(mp4Alternativo) && comandoExiste('ffmpeg')) {
     try {
       await rodarBinarioSeguro('ffmpeg', [
         '-nostdin', '-y', '-i', caminhoArquivo,
         '-an', '-movflags', '+faststart', '-pix_fmt', 'yuv420p',
-        '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2',
-        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24',
+        '-profile:v', 'baseline', '-level', '3.0',
+        '-vf', 'fps=18,scale=min(540\\,iw):-2:flags=lanczos,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+        '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23',
         mp4Alternativo
-      ], 25000);
+      ], 35000);
     } catch {}
   }
 
-  if (fs.existsSync(mp4Alternativo) && fs.statSync(mp4Alternativo).size > 500) {
+  if (fs.existsSync(mp4Alternativo) && fs.statSync(mp4Alternativo).size > 2000) {
     return sock.sendMessage(from, {
       video: fs.readFileSync(mp4Alternativo),
       gifPlayback: true,

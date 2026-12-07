@@ -103,7 +103,7 @@ async function handleKwami(cmd, ctx) {
       st.energia = Math.max(0, st.energia - 25);
       st.vinculo = Math.min(100, st.vinculo + 8);
       saveDB('kwamis_users', db);
-      await enviarGifOuImagem(sock, from, msg, GIF_KWAMI, decorarNatal(
+      await enviarComMidiaKwami(sock, from, msg, kw.id, decorarNatal(
         `⚡ PODER ATIVADO: ${alvo.poder.toUpperCase()}`,
         `🦋 *${pushName}* invocou a magia de *${alvo.nome}* (${alvo.miraculous})!\n✨ *${alvo.frase}*\n🔋 Energia restante: ${st.energia}% | ❤️ Vínculo: ${st.vinculo}%`
       ));
@@ -118,7 +118,7 @@ async function handleKwami(cmd, ctx) {
     st.fome = Math.min(100, st.fome + c.energia);
     st.vinculo = Math.min(100, st.vinculo + 5);
     saveDB('kwamis_users', db);
-    await enviarGifOuImagem(sock, from, msg, GIF_KWAMI, decorarNatal(
+    await enviarComMidiaKwami(sock, from, msg, kw.id, decorarNatal(
       `🍪 LANCHE MÁGICO: ${c.nome}`,
       `🦋 *${kw.nome}* comeu *${c.nome}* flutuando feliz em volta da árvore de Natal!\n🔋 Energia: ${st.energia}% | 🍽️ Saciedade: ${st.fome}% | ❤️ Vínculo: ${st.vinculo}%`
     ));
@@ -157,7 +157,7 @@ async function handleKwami(cmd, ctx) {
       st.energia = Math.max(0, st.energia - 20);
       st.vinculo = Math.min(100, st.vinculo + 6);
       saveDB('kwamis_users', db);
-      await enviarGifOuImagem(sock, from, msg, GIF_KWAMI, decorarNatal(`✨ TRANSFORMAÇÃO!`, `🗣️ *"${kw.frase}"*\n\n🌟 *${pushName}* se transformou com o Miraculous de *${kw.miraculous}*! Poder *${kw.poder}* pronto para ação!`));
+      await enviarComMidiaKwami(sock, from, msg, kw.id, decorarNatal(`✨ TRANSFORMAÇÃO!`, `🗣️ *"${kw.frase}"*\n\n🌟 *${pushName}* se transformou com o Miraculous de *${kw.miraculous}*! Poder *${kw.poder}* pronto para ação!`));
       return true;
     }
     if (cmd === 'kwamidestransformar') {
@@ -173,7 +173,7 @@ async function handleKwami(cmd, ctx) {
       st.transformado = true;
       st.energia = Math.max(0, st.energia - 30);
       saveDB('kwamis_users', db);
-      await enviarGifOuImagem(sock, from, msg, GIF_KWAMI, decorarNatal(
+      await enviarComMidiaKwami(sock, from, msg, kw.id, decorarNatal(
         `⚡ UNIFICAÇÃO DE MIRACULOUS!`,
         `🗣️ *"${kw.nome}, ${kw2.nome}, UNIFICAR!"*\n\n🔥 *${pushName}* fundiu os poderes de *${kw.miraculous}* (${kw.poder}) + *${kw2.miraculous}* (${kw2.poder})!`
       ));

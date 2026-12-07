@@ -18,7 +18,8 @@ const ALL_GOLDS_COMMANDS = [
   ...viajMap.keys(), ...acaoMap.keys(),
   'roubar', 'bolsa', 'missoesgolds', 'resgatarmissao', 'abrirgoldsbox',
   'rankdinheiro', 'rankingdinheiro', 'topricos', 'lojacivilizacao', 'catalogogolds',
-  'adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro'
+  'adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro',
+  'minerar', 'pescar', 'fazenda'
 ];
 
 function fmt(n) {
@@ -112,7 +113,8 @@ async function handleGolds(cmd, ctx) {
   const u = getVida(db, sender, pushName);
 
   // ==================== CONTROLE EXCLUSIVO DO NÚMERO DO BOT (!adddinheiro / !removerdinheiro / !setdinheiro) ====================
-  if (['adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro'].includes(cmd)) {
+  if (['adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro',
+  'minerar', 'pescar', 'fazenda'].includes(cmd)) {
     if (!ehSomenteNumeroDoBot(sock, msg, sender)) {
       await sock.sendMessage(from, {
         text: decorarNatal('🔒 Acesso Exclusivo · Número do Bot', '◈ Apenas o *próprio número do bot* pode adicionar, remover ou definir dinheiro na civilização!')
@@ -179,6 +181,27 @@ async function handleGolds(cmd, ctx) {
       `${acaoTxt}\n\n◈ *Carteira Atual:* ${fmt(alvoU.carteira)}\n◈ *Banco:* ${fmt(alvoU.banco)}\n★ *Total:* ${fmt(alvoU.carteira + alvoU.banco + alvoU.investido)}`
     );
     await sock.sendMessage(from, card ? { image: card, caption: cap, mentions: mentioned ? [mentioned] : undefined } : { text: cap, mentions: mentioned ? [mentioned] : undefined }, { quoted: msg });
+    return true;
+  }
+
+  // ==================== MINERAÇÃO, PESCA & FAZENDA (ECONOMIA ATÔMICA v23!) ====================
+  if (['minerar', 'pescar', 'fazenda'].includes(cmd)) {
+    const mapas = {
+      minerar: { tit: '⛏️ Mineração em Paris', min: 140, max: 420, achados: ['Cristal Turquesa', 'Pepita de Ouro', 'Minério de Prata', 'Rubi Bruto'] },
+      pescar:  { tit: '🎣 Pesca no Rio Sena',  min: 110, max: 360, achados: ['Salmão Dourado', 'Baú Submerso', 'Carpa Brilhante', 'Relíquia Antiga'] },
+      fazenda: { tit: '🌾 Colheita da Fazenda',min: 150, max: 450, achados: ['Trigo Premium', 'Cesta de Morangos', 'Mel Puro de Pollen', 'Maçãs Douradas'] }
+    };
+    const info = mapas[cmd];
+    const ganho = Math.floor(Math.random() * (info.max - info.min)) + info.min;
+    const item = escolher(info.achados);
+    u.carteira = (u.carteira || 0) + ganho;
+    u.energia = Math.max(10, (u.energia || 90) - 8);
+    logExtrato(u, `+${ganho} G (${cmd}: ${item})`);
+    saveDB('golds_vida', db);
+    const saldoAtual = (u.carteira || 0) + (u.banco || 0);
+    await sock.sendMessage(from, {
+      text: decorarNatal(info.tit, `✦ *${pushName}* conseguiu *${item}* e vendeu por *+${fmt(ganho)}*!\n💰 *Saldo atualizado na hora:* *${fmt(saldoAtual)}* (Carteira: ${fmt(u.carteira)})`)
+    }, { quoted: msg });
     return true;
   }
 
@@ -298,7 +321,7 @@ async function handleGolds(cmd, ctx) {
     logExtrato(u, `-${item.preco} G (${item.nome})`);
     saveDB('golds_vida', db);
     await sock.sendMessage(from, {
-      text: decorarNatal(item.fome > 0 ? 'Refeição Deliciosa!' : 'Compra Realizada!', `✦ *${pushName}* adquiriu *${item.nome}* por *${fmt(item.preco)}*!\n◈ Saciedade: ${u.fome}% │ Felicidade: ${u.felicidade}% │ Saldo: ${fmt(u.carteira + u.banco)}`)
+      text: decorarNatal(item.fome > 0 ? 'Refeição Deliciosa!' : 'Compra Realizada!', `✦ *${pushName}* adquiriu *${item.nome}* por *${fmt(item.preco)}*!\n◈ Saciedade: ${u.fome}% │ Felicidade: ${u.felicidade}% │ Saldo restante atualizado: ${fmt(u.carteira + u.banco)}`)
     }, { quoted: msg });
     return true;
   }

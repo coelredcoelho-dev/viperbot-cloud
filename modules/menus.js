@@ -31,11 +31,32 @@ const { ALL_SEGURANCA_V21_COMMANDS } = require('./segurancaV21');
 const { ALL_LISTAS_COMMANDS } = require('./listasComandosV21');
 const { ALL_COMEMORACOES_V22_COMMANDS } = require('./comemoracoesV22');
 const { ALL_KWAMI_V22_COMMANDS } = require('./kwamiV22');
+const { ALL_JOGOS_V23_COMMANDS } = require('./jogosV23');
+const { ALL_REDES_V23_COMMANDS } = require('./redesSociaisV23');
+const { ALL_PETS_V23_COMMANDS } = require('./petsV23');
+const { ALL_FAMILIA_V23_COMMANDS } = require('./familiaV23');
+const { ALL_POKEMON_V23_COMMANDS } = require('./pokemonV23');
+const { ALL_BOT_IA_V23_COMMANDS } = require('./botIAV23');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
+const MENUS_GIFS_DIR = path.join(__dirname, '..', 'assets', 'menus_gifs');
+let idxMenuGif = 0;
+function escolherMenuGifRotativo() {
+  try {
+    if (fs.existsSync(MENUS_GIFS_DIR)) {
+      const arr = fs.readdirSync(MENUS_GIFS_DIR).filter(f => /\.(gif|mp4)$/i.test(f) && !f.includes('_v23.mp4')).sort();
+      if (arr.length) {
+        const pick = arr[idxMenuGif % arr.length];
+        idxMenuGif++;
+        return path.join(MENUS_GIFS_DIR, pick);
+      }
+    }
+  } catch {}
+  return MENU_MEDIA_PADRAO;
+}
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuredes', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -47,6 +68,37 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVAS CATEGORIAS v23 · MEGA ATUALIZAÇÃO ===
+  {
+    cmd: 'menuredes',
+    nome: 'Redes Sociais & Prints (Perfis X/Insta/TikTok + Thread)',
+    sub: 'Criar Perfil 1x, !tweet, !respondertwitter, IA Organizadora, !postarinsta & !naodenemagua',
+    lista: [...ALL_REDES_V23_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS]
+  },
+  {
+    cmd: 'menupetsv23',
+    nome: 'Pets v2.3 · Evolução, Genética, Torneios & Bestiário',
+    sub: 'Estágios, Personalidades, Vet, Inventário, Filhotes, Missões, Diário & Arena Pet',
+    lista: ALL_PETS_V23_COMMANDS
+  },
+  {
+    cmd: 'menufamilia',
+    nome: 'Família 2.0 · Moradia Evolutiva, Cofre & Sucessão',
+    sub: 'Cabana até Castelo (+25% !diario), Cofre Familiar, Almoço, Netos, Testamento & Foto',
+    lista: ALL_FAMILIA_V23_COMMANDS
+  },
+  {
+    cmd: 'menupokemon',
+    nome: 'Sistema Pokémon · Pokédex Nacional & Treino Rápido',
+    sub: 'Spawns no Chat, !capturar, !pokedex Card, !rtreino, !pocaoxp, Evolução & Batalhas',
+    lista: ALL_POKEMON_V23_COMMANDS
+  },
+  {
+    cmd: 'menujogosv23',
+    nome: 'Jogos Gráficos v23 (Velha Neon, PPT, WhatBeatsRock & Akinator IA)',
+    sub: 'Jogo da Velha Neon, Pedra Papel Tesoura, What Beats Rock IA & Akinator Global',
+    lista: ALL_JOGOS_V23_COMMANDS
+  },
   // === NOVAS CATEGORIAS v22 · COMEMORAÇÕES, KWAMI PERSONALIDADE & CIVILIZAÇÃO ===
   {
     cmd: 'menucomemoracoes',
@@ -452,7 +504,7 @@ async function handleMenus(cmd, ctx) {
   const ehGrupo = from.endsWith('@g.us');
   const { pers } = getGroupSettings(from);
   const pref = pers.prefixo || '!';
-  const mediaMenu = (pers.fotoMenuPath && fs.existsSync(pers.fotoMenuPath)) ? pers.fotoMenuPath : MENU_MEDIA_PADRAO;
+  const mediaMenu = (pers.fotoMenuPath && fs.existsSync(pers.fotoMenuPath)) ? pers.fotoMenuPath : escolherMenuGifRotativo();
 
   if (cmd === 'menu' || cmd === 'menuprincipal') {
     const bodyText = construirCorpoPrincipal({ pushName, numero, ehGrupo, pers });

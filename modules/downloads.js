@@ -6,8 +6,10 @@ const {
   converterMidiaRapido,
   buscarYouTubeRapido,
   baixarMidiaRapido,
-  buscarImagemWebReal
+  buscarImagemWebReal,
+  buscarTikTokSearch
 } = require('../utils/mediaEngine');
+const { gerarCardPlayMusica } = require('../utils/cardsV23');
 const { apiGetJson, apiGetBuffer } = require('../utils/apiClient');
 
 const DOWNLOAD_COMMANDS = [
@@ -17,7 +19,7 @@ const DOWNLOAD_COMMANDS = [
   'rockdl', 'popdl', 'rapdl', 'trapdl', 'acusticodl', 'remixdl', 'instrumental',
   // Vídeo & YouTube & Redes Sociais (30)
   'youtube', 'ytbusca', 'ytlista', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'ytshorts', 'ytcapa', 'ytplaylist', 'ytlive',
-  'tiktok', 'tiktokhd', 'tiktokslide', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
+  'tiktok', 'tiktokhd', 'tiktokslide', 'tiktoksearch', 'tiktokserch', 'ttsearch', 'buscartiktok', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
   'facebook', 'twitter', 'xvideo', 'kwai', 'pinvideo', 'redditdl', 'vimeo',
   'dailymotion', 'twitchclip', 'baixarvideostatus',
   // Figurinhas (512x512 esticada + vídeo c/ som!) & Conversores (20)
@@ -42,7 +44,7 @@ const AUDIO_CMDS = new Set([
 
 const VIDEO_CMDS = new Set([
   'youtube', 'ytbusca', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'ytshorts', 'ytplaylist', 'ytlive',
-  'tiktok', 'tiktokhd', 'tiktokslide', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
+  'tiktok', 'tiktokhd', 'tiktokslide', 'tiktoksearch', 'tiktokserch', 'ttsearch', 'buscartiktok', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
   'facebook', 'twitter', 'xvideo', 'kwai', 'pinvideo', 'redditdl', 'vimeo',
   'dailymotion', 'twitchclip', 'baixarvideostatus', 'mediafire', 'gdrive', 'apkdl'
 ]);
@@ -106,6 +108,27 @@ async function handleDownloads(cmd, ctx) {
 
 
   // ==================== 0. NOVAS FUNÇÕES DO MENU DOWNLOAD ====================
+  if (['tiktoksearch', 'tiktokserch', 'ttsearch', 'buscartiktok'].includes(cmd)) {
+    if (!query) {
+      await sock.sendMessage(from, { text: decorarNatal('🎬 TikTok Search', 'Digite o que quer buscar no TikTok!\n› Exemplo: *!tiktoksearch Messi edit* ou *!tiktoksearch Luka Couffaine*') }, { quoted: msg });
+      return true;
+    }
+    await sock.sendMessage(from, { text: decorarNatal('🎬 Buscando no TikTok...', `◈ Procurando vídeo HD para: _${query}_...`) }, { quoted: msg });
+    try {
+      const res = await buscarTikTokSearch(query);
+      const leg =
+        `🎬 *TikTok encontrado!*\n\n` +
+        `👤 *Criador:* ${res.criador}\n` +
+        `📝 *Descrição:* ${String(res.titulo || query).slice(0, 140)}` +
+        (res.curtidas ? `\n❤️ *Curtidas:* ${Number(res.curtidas).toLocaleString('pt-BR')}` : '') +
+        (res.duracao ? ` │ ⏱️ *Duração:* ${res.duracao}` : '');
+      await sock.sendMessage(from, { video: res.buffer, caption: leg }, { quoted: msg });
+    } catch (err) {
+      await sock.sendMessage(from, { text: decorarNatal('TikTok Search', `✕ ${err.message}`) }, { quoted: msg });
+    }
+    return true;
+  }
+
   if (cmd === 'extratorlink') {
     const fonte = query || desembrulhar(msg.message)?.extendedTextMessage?.contextInfo?.quotedMessage?.conversation || '';
     const links = fonte.match(/https?:\/\/[^\s]+/gi) || [];
@@ -349,17 +372,27 @@ async function handleDownloads(cmd, ctx) {
     try {
       const dl = await baixarMidiaRapido(buscaFinal, ehAudio ? 'mp3' : 'mp4');
       if (ehAudio) {
+        try {
+          const thumb = dl.url && dl.url.includes('watch?v=') ? `https://i.ytimg.com/vi/${dl.url.split('v=')[1].slice(0, 11)}/hqdefault.jpg` : null;
+          const cardPlay = await gerarCardPlayMusica({
+            titulo: dl.titulo || buscaFinal,
+            canal: dl.autor || 'ViperBot Music',
+            duracao: dl.duracao || 'HD',
+            thumbnailUrl: thumb,
+            plataforma: 'VIPER PLAYER HD'
+          });
+          if (cardPlay) {
+            await sock.sendMessage(from, {
+              image: cardPlay,
+              caption: decorarNatal('♪ Tocando Agora!', `🎵 *${dl.titulo || buscaFinal}*\n◈ *Artista/Canal:* ${dl.autor || 'YouTube/Deezer'}${dl.duracao ? ` │ *Duração:* ${dl.duracao}` : ''}`)
+            }, { quoted: msg });
+          }
+        } catch {}
         await sock.sendMessage(from, {
           audio: dl.buffer,
           mimetype: dl.mimetype,
           ptt: false
         }, { quoted: msg });
-        if (dl.titulo) {
-          await sock.sendMessage(from, {
-            text: decorarNatal('Áudio Enviado ♪', `🎵 *${dl.titulo}*` + (dl.autor ? `
-◈ *Artista/Canal:* ${dl.autor}` : '') + (dl.duracao ? ` │ *Duração:* ${dl.duracao}` : ''))
-          }).catch(() => {});
-        }
       } else {
         await sock.sendMessage(from, {
           video: dl.buffer,

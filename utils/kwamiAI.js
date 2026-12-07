@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const apiConfig = require('../api/config.json');
 const kwData = require('../data/kwamis_db.json');
+const { loadDB, saveDB } = require('./db');
 
 const CONFIG_PATH = path.join(__dirname, '..', 'api', 'config.json');
 const KWAMI_BY_ID = new Map(kwData.kwamis.map(k => [k.id.toLowerCase(), k]));
@@ -473,7 +474,10 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
   const pers = PERSONALIDADES_KWAMI[kw.id] || PERSONALIDADES_KWAMI.tikki;
 
   const chaveMem = `${userId}_${kw.id}`;
-  const historico = memoriaConversa.get(chaveMem) || [];
+  const memDb = loadDB('kwami_memoria_v23', {});
+  const regMem = memDb[chaveMem] || { historico: [], fatos: [] };
+  const historico = memoriaConversa.get(chaveMem) || regMem.historico || [];
+  const fatosSalvos = Array.isArray(regMem.fatos) ? regMem.fatos : [];
   const recentes = ultimasFalasKwami.get(chaveMem) || [];
   const msgLimpa = String(mensagemUsuario || '').trim() || `Oi ${kw.nome}!`;
   const tomLocal = avaliarTomMensagem(msgLimpa, kw.id);
@@ -486,7 +490,7 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
     `Você é ${kw.nome}, o Kwami do Miraculous de ${kw.miraculous} (conceito: ${kw.conceito}, poder: ${kw.poder}, comida favorita: ${kw.comida}, transformação: "${kw.frase}") da série Miraculous.\n` +
     `PERSONALIDADE VIVA E ÚNICA: ${pers.estilo}. ${pers.jeito}.\n` +
     `REGRAS OBRIGATÓRIAS:\n` +
-    `1) Responda DIRETAMENTE ao que "${pushName}" disse, com naturalidade, criatividade e emoção real — NUNCA dê respostas genéricas ou repetitivas!${evitarTxt}\n` +
+    `1) Responda DIRETAMENTE ao assunto ATUAL que "${pushName}" acabou de mandar — NÃO fique preso em assuntos antigos se a pessoa mudou de tema! Porém, se ela perguntar algo sobre conversas passadas, USE a memória salva para lembrar com precisão.${fatosSalvos.length ? `\nMEMÓRIA DE ASSUNTOS ANTERIORES COM ${pushName}: ${fatosSalvos.slice(-8).join(' | ')}` : ''}${evitarTxt}\n` +
     `2) Fale em português do Brasil fluente, com 2 a 3 frases expressivas bem no jeito de ${kw.nome}.\n` +
     `3) Avalie o TOM da mensagem do portador para você (carinhoso/gentil = +3 a +6; amigável = +1 a +3; frio = -1 a -2; grosseiro/cruel = -3 a -5).\n` +
     `4) Retorne APENAS JSON puro válido (sem markdown):\n` +
@@ -504,6 +508,15 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
           historico.push({ role: 'assistant', content: parsed.fala });
           while (historico.length > 10) historico.shift();
           memoriaConversa.set(chaveMem, historico);
+          try {
+            const mDb2 = loadDB('kwami_memoria_v23', {});
+            const prevF = mDb2[chaveMem]?.fatos || [];
+            if (msgLimpa.length >= 12 && !prevF.some(x => x.includes(msgLimpa.slice(0, 28)))) {
+              prevF.push(`${new Date().toLocaleDateString('pt-BR')}: ${msgLimpa.slice(0, 85)}`);
+            }
+            mDb2[chaveMem] = { historico: historico.slice(-10), fatos: prevF.slice(-15) };
+            saveDB('kwami_memoria_v23', mDb2);
+          } catch {}
           registrarFalaAntiRepeticao(chaveMem, parsed.fala);
 
           let delta = Number(parsed.tom_delta);
@@ -527,6 +540,15 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
         historico.push({ role: 'assistant', content: falaLimpa });
         while (historico.length > 10) historico.shift();
         memoriaConversa.set(chaveMem, historico);
+          try {
+            const mDb2 = loadDB('kwami_memoria_v23', {});
+            const prevF = mDb2[chaveMem]?.fatos || [];
+            if (msgLimpa.length >= 12 && !prevF.some(x => x.includes(msgLimpa.slice(0, 28)))) {
+              prevF.push(`${new Date().toLocaleDateString('pt-BR')}: ${msgLimpa.slice(0, 85)}`);
+            }
+            mDb2[chaveMem] = { historico: historico.slice(-10), fatos: prevF.slice(-15) };
+            saveDB('kwami_memoria_v23', mDb2);
+          } catch {}
         registrarFalaAntiRepeticao(chaveMem, falaLimpa);
         return {
           acao: `${kw.nome} olha para ${pushName} reagindo com seu jeito ${pers.estilo}`,
@@ -571,42 +593,54 @@ async function gerarRespostaIAGeral(pergunta, comandosCandidatosTexto = '') {
 /**
  * GERADOR DE IMAGENS POR IA ZERO-CONFIG (Pollinations Flux/Turbo + Fallback SVG HD)
  */
-async function gerarImagemIA(promptUsuario, { largura = 768, altura = 768, estilo = 'vibrant 3d animation style, miraculous paris aesthetic, high detail' } = {}) {
-  const promptLimpo = String(promptUsuario || 'superhero in paris at sunset').trim();
-  const promptFinal = `${promptLimpo}, ${estilo}`;
-  const seed = Math.floor(Math.random() * 999999);
+async function gerarImagemIA(promptUsuario, { largura = 1024, altura = 1024, estilo = 'masterpiece, ultra detailed, cinematic lighting, vibrant colors, sharp focus' } = {}) {
+  const promptOriginal = String(promptUsuario || 'superhero in paris at sunset').trim();
+  let promptMelhorado = promptOriginal;
+
+  // IA traduz e enriquece o prompt em português para inglês cinematográfico detalhado (gera imagens MUITO melhores!)
+  try {
+    const sysEnh =
+      'You are an expert AI image prompt engineer. Translate the user request into a vivid, rich, accurate English image prompt (max 45 words) preserving every subject, character, pose, clothing, lighting, and setting accurately. Output ONLY the final English prompt, nothing else.';
+    const enh = await chamarLLMReal(sysEnh, [], promptOriginal);
+    if (enh && enh.length > 8 && enh.length < 320 && !/error|limit|sorry/i.test(enh.slice(0, 40))) {
+      promptMelhorado = enh.replace(/^["']|["']$/g, '').trim();
+    }
+  } catch {}
+
+  const promptFinal = `${promptMelhorado}, ${estilo}`;
+  const seed = Math.floor(Math.random() * 9999999);
   const urls = [
-    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFinal)}?width=${largura}&height=${altura}&seed=${seed}&nologo=true&model=flux`,
-    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptLimpo)}?width=${largura}&height=${altura}&seed=${seed}&nologo=true`
+    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFinal)}?width=${largura}&height=${altura}&seed=${seed}&nologo=true&enhance=true&model=flux`,
+    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFinal)}?width=768&height=768&seed=${seed}&nologo=true&model=flux-realism`,
+    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptMelhorado)}?width=768&height=768&seed=${seed}&nologo=true&model=turbo`
   ];
   for (const url of urls) {
     try {
       const res = await axios.get(url, {
         responseType: 'arraybuffer',
-        timeout: 28000,
-        headers: { 'User-Agent': 'ViperBot/20.0' }
+        timeout: 32000,
+        headers: { 'User-Agent': 'ViperBot/23.0' }
       });
       const buf = Buffer.from(res.data);
-      if (buf && buf.length > 4000) {
-        return { buffer: buf, usouIA: true };
+      if (buf && buf.length > 4500) {
+        return { buffer: buf, usouIA: true, promptUsado: promptMelhorado };
       }
     } catch (e) {
       console.log('[IA IMG AVISO]', e.message);
     }
   }
-  // Fallback gráfico bonito se a API de imagem estiver fora do ar no momento
   try {
     const { gerarCardEspecialV20 } = require('./socialTemplates');
     const fb = await gerarCardEspecialV20({
       cabecalho: 'ARTE GERADA · VIPERBOT IA',
-      titulo: promptLimpo.slice(0, 32),
+      titulo: promptOriginal.slice(0, 32),
       subtitulo: 'Visual estilizado local (servidor de imagem ocupado)',
-      detalhes: ['Prompt: ' + promptLimpo.slice(0, 50), 'Tente novamente em alguns segundos para imagem IA completa!'],
+      detalhes: ['Prompt: ' + promptOriginal.slice(0, 50), 'Tente novamente em alguns segundos para render Flux HD!'],
       cor1: '#0f172a', cor2: '#134e4a', accent: '#48f5c7'
     });
-    return { buffer: fb, usouIA: false };
+    return { buffer: fb, usouIA: false, promptUsado: promptOriginal };
   } catch {
-    return { buffer: null, usouIA: false };
+    return { buffer: null, usouIA: false, promptUsado: promptOriginal };
   }
 }
 

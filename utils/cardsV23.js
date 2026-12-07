@@ -1,0 +1,585 @@
+const fs = require('fs');
+const { esc, normalizarTextoSvg, svgToPng, bufferToDataUri, urlToDataUri, fontSizeAuto } = require('./graphics');
+
+function wrapSvg(text, maxChars = 48, maxLines = 12) {
+  const clean = normalizarTextoSvg(text);
+  const out = [];
+  for (const par of String(text || '').split('\n')) {
+    const pClean = normalizarTextoSvg(par);
+    if (!pClean) {
+      if (out.length && out[out.length - 1] !== '') out.push('');
+      continue;
+    }
+    const words = pClean.split(' ').filter(Boolean);
+    let cur = '';
+    for (const w of words) {
+      if ((cur + ' ' + w).trim().length <= maxChars) {
+        cur = (cur + ' ' + w).trim();
+      } else {
+        if (cur) out.push(cur);
+        cur = w.slice(0, maxChars);
+        if (out.length >= maxLines) break;
+      }
+    }
+    if (cur && out.length < maxLines) out.push(cur);
+    if (out.length >= maxLines) break;
+  }
+  return out.length ? out.slice(0, maxLines) : [clean.slice(0, maxChars)];
+}
+
+function barraV23(x, y, w, h, pct, cor = '#48f5c7', bg = '#1e293b') {
+  const c = Math.max(0, Math.min(100, Number(pct) || 0));
+  const fw = c > 0 ? Math.max(h, Math.round((w * c) / 100)) : 0;
+  const r = Math.round(h / 2);
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${bg}" />${fw > 0 ? `<rect x="${x}" y="${y}" width="${fw}" height="${h}" rx="${r}" fill="${cor}" />` : ''}`;
+}
+
+/**
+ * 1. MOTOR UNIVERSAL DE CARDS (Transforma automaticamente qualquer comando de texto em Card Gráfico HD!)
+ */
+function gerarCardUniversalAuto({ titulo = 'ViperBot v23', corpo = '', categoria = 'VIPERBOT · YANG HOUSE', cor1 = '#061522', cor2 = '#0f3d4c', accent = '#48f5c7' }) {
+  // Limpa bordas ASCII antigas do decorarNatal para o texto brilhar limpo dentro do Card SVG!
+  const linhasRaw = String(corpo || '')
+    .split('\n')
+    .map(l => l.trim())
+    .filter(l => l && !/^[╭╰╔╚╟─═★✦✧◈♪❄❖୨ৎ𓂃\s]+$/.test(l) && !/©\s*.*Viper/i.test(l));
+
+  let titFinal = titulo;
+  if (linhasRaw.length && /^[*♪✦★◈\s]*[^:]{3,48}[*♪✦★◈\s]*$/.test(linhasRaw[0]) && !titFinal) {
+    titFinal = linhasRaw.shift();
+  }
+  const corpoLimpo = linhasRaw.join('\n').replace(/[*_~`]/g, '');
+  const wrapped = wrapSvg(corpoLimpo, 56, 13);
+
+  const w = 960;
+  const h = Math.max(360, Math.min(780, 195 + wrapped.length * 36));
+  const titSize = fontSizeAuto(titFinal, 30, 32, 20);
+
+  const textoSvg = wrapped.map((ln, i) => {
+    const isBullet = /^[•›◈✦★⚡🎯🧬🐾🏠💰🎮]/.test(ln);
+    return `<text x="58" y="${156 + i * 36}" fill="${isBullet ? '#f8fafc' : '#cbd5e1'}" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="${isBullet ? 'bold' : 'normal'}">${esc(ln)}</text>`;
+  }).join('\n');
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="uBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${cor1}" />
+      <stop offset="100%" stop-color="${cor2}" />
+    </linearGradient>
+  </defs>
+  <rect width="${w}" height="${h}" fill="url(#uBg)" />
+  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="22" fill="none" stroke="${accent}" stroke-width="4" />
+  <rect x="34" y="34" width="${w - 68}" height="74" rx="16" fill="#000000" fill-opacity="0.42" stroke="${accent}" stroke-opacity="0.45" />
+  <text x="56" y="64" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold">★ ${esc(categoria.toUpperCase())}</text>
+  <text x="56" y="96" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="${titSize}" font-weight="bold">${esc(titFinal)}</text>
+  <rect x="34" y="122" width="${w - 68}" height="${h - 178}" rx="16" fill="#000000" fill-opacity="0.35" />
+  ${textoSvg}
+  <text x="${w - 42}" y="${h - 26}" text-anchor="end" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="14">VIPERBOT v23 · LUKA EDITION</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 2. CARD BONITO DO COMANDO !PLAY (Com capa real da música + player!)
+ */
+async function gerarCardPlayMusica({ titulo = 'Música', canal = 'YouTube / Deezer', duracao = '3:15', thumbnailUrl = null, plataforma = 'VIPER PLAYER HD' }) {
+  const w = 960, h = 420;
+  const thumbUri = await urlToDataUri(thumbnailUrl);
+  const titSize = fontSizeAuto(titulo, 32, 26, 20);
+
+  const coverPart = thumbUri
+    ? `<image href="${thumbUri}" x="42" y="54" width="312" height="312" preserveAspectRatio="xMidYMid slice" clip-path="url(#plCov)" />`
+    : `<rect x="42" y="54" width="312" height="312" rx="22" fill="#134e4a" />
+       <text x="198" y="236" text-anchor="middle" fill="#48f5c7" font-family="DejaVu Sans, sans-serif" font-size="110">♪</text>`;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="plBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05131f" />
+      <stop offset="55%" stop-color="#0c3645" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <clipPath id="plCov"><rect x="42" y="54" width="312" height="312" rx="22" /></clipPath>
+  </defs>
+  <rect width="${w}" height="${h}" fill="url(#plBg)" />
+  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="24" fill="none" stroke="#48f5c7" stroke-width="4" />
+  ${coverPart}
+  <rect x="42" y="54" width="312" height="312" rx="22" fill="none" stroke="#48f5c7" stroke-width="3" />
+
+  <text x="386" y="96" fill="#48f5c7" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">♪ TOCANDO AGORA · ${esc(plataforma)}</text>
+  <text x="386" y="152" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="${titSize}" font-weight="bold">${esc(titulo.slice(0, 34))}</text>
+  <text x="386" y="194" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="22">${esc(canal.slice(0, 38))}</text>
+
+  <!-- Progress Bar -->
+  ${barraV23(386, 246, 520, 12, 42, '#48f5c7', '#1e293b')}
+  <circle cx="604" cy="252" r="10" fill="#ffffff" />
+  <text x="386" y="286" fill="#cbd5e1" font-family="DejaVu Sans, sans-serif" font-size="18">0:00</text>
+  <text x="906" y="286" text-anchor="end" fill="#cbd5e1" font-family="DejaVu Sans, sans-serif" font-size="18">${esc(duracao || 'HD')}</text>
+
+  <!-- Player Controls -->
+  <circle cx="646" cy="336" r="32" fill="#48f5c7" />
+  <polygon points="638,322 664,336 638,350" fill="#04131c" />
+  <polygon points="562,324 584,336 562,348" fill="#cbd5e1" transform="rotate(180 573 336)" />
+  <polygon points="710,324 732,336 710,348" fill="#cbd5e1" />
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 3. CARD JOGO DA VELHA NEON (Idêntico ao visual do print 44: X rosa neon vs O ciano neon!)
+ */
+async function gerarCardJogoDaVelha({ board = ['','','','','','','','',''], p1Nome = 'Jogador 1', p2Nome = 'Bot', av1Url = null, av2Url = null, turno = 'X', statusTexto = '' }) {
+  const w = 1040, h = 620;
+  const av1 = await urlToDataUri(av1Url);
+  const av2 = await urlToDataUri(av2Url);
+
+  const cellSize = 136, gap = 14;
+  const gridX = 304, gridY = 104;
+  let cellsSvg = '';
+  for (let i = 0; i < 9; i++) {
+    const r = Math.floor(i / 3), c = i % 3;
+    const cx = gridX + c * (cellSize + gap);
+    const cy = gridY + r * (cellSize + gap);
+    const val = board[i];
+    const strokeCol = val === 'X' ? '#f43f5e' : (val === 'O' ? '#22d3ee' : '#334155');
+    cellsSvg += `<rect x="${cx}" y="${cy}" width="${cellSize}" height="${cellSize}" rx="18" fill="#0f172a" stroke="${strokeCol}" stroke-width="${val ? 3.5 : 2}" />`;
+    if (val === 'X') {
+      cellsSvg += `
+        <line x1="${cx+32}" y1="${cy+32}" x2="${cx+cellSize-32}" y2="${cy+cellSize-32}" stroke="#fb7185" stroke-width="14" stroke-linecap="round" />
+        <line x1="${cx+cellSize-32}" y1="${cy+32}" x2="${cx+32}" y2="${cy+cellSize-32}" stroke="#fb7185" stroke-width="14" stroke-linecap="round" />`;
+    } else if (val === 'O') {
+      cellsSvg += `<circle cx="${cx+cellSize/2}" cy="${cy+cellSize/2}" r="42" fill="none" stroke="#22d3ee" stroke-width="14" />`;
+    } else {
+      cellsSvg += `<text x="${cx+cellSize/2}" y="${cy+cellSize/2+12}" text-anchor="middle" fill="#64748b" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="bold">${i + 1}</text>`;
+    }
+  }
+
+  const av1Part = av1
+    ? `<image href="${av1}" x="96" y="148" width="108" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#vAv1)" />`
+    : `<circle cx="150" cy="202" r="54" fill="#3f1024" /><text x="150" y="220" text-anchor="middle" fill="#fb7185" font-family="DejaVu Sans, sans-serif" font-size="44" font-weight="bold">${esc((p1Nome || 'X')[0].toUpperCase())}</text>`;
+  const av2Part = av2
+    ? `<image href="${av2}" x="${w - 204}" y="148" width="108" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#vAv2)" />`
+    : `<circle cx="${w - 150}" cy="202" r="54" fill="#083344" /><text x="${w - 150}" y="220" text-anchor="middle" fill="#22d3ee" font-family="DejaVu Sans, sans-serif" font-size="44" font-weight="bold">${esc((p2Nome || 'O')[0].toUpperCase())}</text>`;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <clipPath id="vAv1"><circle cx="150" cy="202" r="54" /></clipPath>
+    <clipPath id="vAv2"><circle cx="${w - 150}" cy="202" r="54" /></clipPath>
+  </defs>
+  <rect width="${w}" height="${h}" fill="#080b12" />
+  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="24" fill="#0b101b" stroke="#1e293b" stroke-width="2" />
+
+  <text x="${w/2}" y="54" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="bold">◈ JOGO DA VELHA ◈</text>
+  <text x="${w/2}" y="82" text-anchor="middle" fill="${turno === 'X' ? '#fb7185' : '#22d3ee'}" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold">${esc(statusTexto || `VEZ DE: ${turno === 'X' ? p1Nome : p2Nome} (${turno})`)}</text>
+
+  <!-- Left Player Card (X) -->
+  <rect x="38" y="104" width="224" height="436" rx="20" fill="#12121f" stroke="#f43f5e" stroke-width="${turno === 'X' ? 4 : 1.5}" />
+  <rect x="74" y="116" width="152" height="24" rx="12" fill="#f43f5e" />
+  <text x="150" y="133" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold">JOGADOR [ X ]</text>
+  ${av1Part}
+  <circle cx="150" cy="202" r="54" fill="none" stroke="#f43f5e" stroke-width="4" />
+  <text x="150" y="294" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">${esc(p1Nome.slice(0, 15))}</text>
+  <text x="150" y="378" text-anchor="middle" fill="#fb7185" font-family="DejaVu Sans, sans-serif" font-size="68" font-weight="bold">X</text>
+  <rect x="78" y="476" width="144" height="36" rx="18" fill="${turno === 'X' ? '#10b981' : '#1e293b'}" />
+  <text x="150" y="500" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold">${turno === 'X' ? 'SUA VEZ!' : 'AGUARDANDO'}</text>
+
+  <!-- Center 3x3 Board -->
+  ${cellsSvg}
+
+  <!-- Right Player Card (O) -->
+  <rect x="${w - 262}" y="104" width="224" height="436" rx="20" fill="#0d1724" stroke="#22d3ee" stroke-width="${turno === 'O' ? 4 : 1.5}" />
+  <rect x="${w - 226}" y="116" width="152" height="24" rx="12" fill="#0ea5e9" />
+  <text x="${w - 150}" y="133" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold">JOGADOR [ O ]</text>
+  ${av2Part}
+  <circle cx="${w - 150}" cy="202" r="54" fill="none" stroke="#22d3ee" stroke-width="4" />
+  <text x="${w - 150}" y="294" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">${esc(p2Nome.slice(0, 15))}</text>
+  <text x="${w - 150}" y="378" text-anchor="middle" fill="#22d3ee" font-family="DejaVu Sans, sans-serif" font-size="68" font-weight="bold">O</text>
+  <rect x="${w - 222}" y="476" width="144" height="36" rx="18" fill="${turno === 'O' ? '#10b981' : '#1e293b'}" />
+  <text x="${w - 150}" y="500" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold">${turno === 'O' ? 'SUA VEZ!' : 'AGUARDANDO'}</text>
+
+  <text x="${w/2}" y="${h - 26}" text-anchor="middle" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="15">Digite apenas o número de 1 a 9 no chat para fazer sua jogada!</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 4. CARD PEDRA, PAPEL E TESOURA (!ppt)
+ */
+function gerarCardPPT({ nome1, esc1, nome2, esc2, resultado, premio = '' }) {
+  const w = 940, h = 440;
+  const corRes = resultado.includes('VITÓRIA') || resultado.includes('VENCEU') ? '#4ade80' : (resultado.includes('EMPATE') ? '#facc15' : '#f87171');
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="pptBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+  </defs>
+  <rect width="${w}" height="${h}" fill="url(#pptBg)" />
+  <rect x="14" y="14" width="${w-28}" height="${h-28}" rx="22" fill="none" stroke="${corRes}" stroke-width="4" />
+  <text x="${w/2}" y="64" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="bold">PEDRA • PAPEL • TESOURA</text>
+
+  <rect x="48" y="96" width="350" height="200" rx="18" fill="#000000" fill-opacity="0.45" stroke="#38bdf8" stroke-width="2.5" />
+  <text x="223" y="144" text-anchor="middle" fill="#7dd3fc" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">${esc(nome1.slice(0, 20))}</text>
+  <text x="223" y="232" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="bold">${esc(esc1.toUpperCase())}</text>
+
+  <circle cx="${w/2}" cy="196" r="40" fill="#f43f5e" stroke="#ffffff" stroke-width="3" />
+  <text x="${w/2}" y="209" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold">VS</text>
+
+  <rect x="${w-398}" y="96" width="350" height="200" rx="18" fill="#000000" fill-opacity="0.45" stroke="#c084fc" stroke-width="2.5" />
+  <text x="${w-223}" y="144" text-anchor="middle" fill="#e9d5ff" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">${esc(nome2.slice(0, 20))}</text>
+  <text x="${w-223}" y="232" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="bold">${esc(esc2.toUpperCase())}</text>
+
+  <rect x="48" y="320" width="${w-96}" height="82" rx="16" fill="#000000" fill-opacity="0.55" stroke="${corRes}" stroke-width="2" />
+  <text x="${w/2}" y="358" text-anchor="middle" fill="${corRes}" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="bold">${esc(resultado)}</text>
+  <text x="${w/2}" y="388" text-anchor="middle" fill="#cbd5e1" font-family="DejaVu Sans, sans-serif" font-size="16">${esc(premio || 'Jogue de novo com !ppt pedra / papel / tesoura')}</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 5. CARD WHAT BEATS ROCK GAME (!whatbeatsrock)
+ */
+function gerarCardWhatBeatsRock({ itemAtual, itemNovo, venceu = true, motivo = '', sequencia = 1, recorde = 1, jogador = '' }) {
+  const w = 960, h = 480;
+  const cor = venceu ? '#22c55e' : '#ef4444';
+  const motLinhas = wrapSvg(motivo, 56, 3);
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="wbrBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b" />
+      <stop offset="100%" stop-color="${venceu ? '#052e16' : '#450a0a'}" />
+    </linearGradient>
+  </defs>
+  <rect width="${w}" height="${h}" fill="url(#wbrBg)" />
+  <rect x="14" y="14" width="${w-28}" height="${h-28}" rx="22" fill="none" stroke="${cor}" stroke-width="4" />
+  <text x="48" y="60" fill="${cor}" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold">WHAT BEATS ROCK? · IA JUIZ</text>
+  <text x="${w-48}" y="60" text-anchor="end" fill="#fde047" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">SEQUÊNCIA: ${sequencia}  |  RECORDE: ${recorde}</text>
+
+  <rect x="48" y="96" width="376" height="148" rx="18" fill="#18181b" stroke="#a1a1aa" stroke-width="2" />
+  <text x="236" y="132" text-anchor="middle" fill="#a1a1aa" font-family="DejaVu Sans, sans-serif" font-size="16">ATUAL NO RINGUE</text>
+  <text x="236" y="198" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="${fontSizeAuto(itemAtual, 34, 16, 20)}" font-weight="bold">${esc(itemAtual)}</text>
+
+  <text x="${w/2}" y="182" text-anchor="middle" fill="${cor}" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="bold">${venceu ? '«' : '✕'}</text>
+
+  <rect x="${w-424}" y="96" width="376" height="148" rx="18" fill="#18181b" stroke="${cor}" stroke-width="3" />
+  <text x="${w-236}" y="132" text-anchor="middle" fill="${cor}" font-family="DejaVu Sans, sans-serif" font-size="16">DESAFIANTE (${esc(jogador.slice(0, 14))})</text>
+  <text x="${w-236}" y="198" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="${fontSizeAuto(itemNovo, 34, 16, 20)}" font-weight="bold">${esc(itemNovo)}</text>
+
+  <rect x="48" y="270" width="${w-96}" height="162" rx="18" fill="#000000" fill-opacity="0.55" stroke="${cor}" stroke-opacity="0.6" stroke-width="2" />
+  <text x="${w/2}" y="312" text-anchor="middle" fill="${cor}" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="bold">${venceu ? `${esc(itemNovo)} VENCE ${esc(itemAtual)}!` : `${esc(itemNovo)} PERDEU PARA ${esc(itemAtual)}!`}</text>
+  ${motLinhas.map((ln, idx) => `<text x="${w/2}" y="${350 + idx * 28}" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="18">${esc(ln)}</text>`).join('')}
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 6. CARD POKÉDEX NACIONAL (Idêntico ao visual do print 45!)
+ */
+async function gerarCardPokedex({ treinador, avatarUrl = null, capturados = 0, total = 151, vistos = 0, shinies = 0, melhorPoke = null, pagina = 1, totalPags = 6 }) {
+  const w = 1040, h = 580;
+  const avUri = await urlToDataUri(avatarUrl);
+  const pct = ((capturados / (total || 1)) * 100).toFixed(1);
+  const pokeImgUri = melhorPoke?.sprite ? await urlToDataUri(melhorPoke.sprite) : null;
+
+  const avPart = avUri
+    ? `<image href="${avUri}" x="52" y="102" width="76" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#pkAv)" />`
+    : `<circle cx="90" cy="140" r="38" fill="#1e293b" /><text x="90" y="152" text-anchor="middle" fill="#38bdf8" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold">${esc((treinador || 'T')[0].toUpperCase())}</text>`;
+
+  const pokePart = pokeImgUri
+    ? `<image href="${pokeImgUri}" x="680" y="148" width="210" height="210" preserveAspectRatio="xMidYMid meet" />`
+    : `<circle cx="785" cy="252" r="78" fill="#1e293b" stroke="#facc15" stroke-width="4" /><text x="785" y="272" text-anchor="middle" fill="#facc15" font-family="DejaVu Sans, sans-serif" font-size="52" font-weight="bold">⚡</text>`;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <clipPath id="pkAv"><circle cx="90" cy="140" r="38" /></clipPath>
+  </defs>
+  <rect width="${w}" height="${h}" fill="#0c101b" />
+  <!-- Red Pokédex Top Bar -->
+  <rect width="${w}" height="74" fill="#b91c1c" />
+  <circle cx="48" cy="37" r="22" fill="#38bdf8" stroke="#ffffff" stroke-width="4" />
+  <circle cx="92" cy="26" r="6" fill="#ef4444" /><circle cx="110" cy="26" r="6" fill="#facc15" /><circle cx="128" cy="26" r="6" fill="#4ade80" />
+  <text x="156" y="45" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="bold">POKÉDEX NACIONAL</text>
+  <rect x="${w - 204}" y="18" width="174" height="38" rx="19" fill="#7f1d1d" stroke="#fca5a5" />
+  <text x="${w - 117}" y="43" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold">PÁG ${pagina} / ${totalPags}</text>
+
+  <!-- Left Panel (Trainer Progress) -->
+  <rect x="30" y="92" width="520" height="440" rx="18" fill="#111827" stroke="#1e3a8a" stroke-width="2" />
+  ${avPart}
+  <circle cx="90" cy="140" r="38" fill="none" stroke="#38bdf8" stroke-width="3" />
+  <text x="144" y="134" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold">${esc(treinador.slice(0, 22))}</text>
+  <text x="144" y="162" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="16">Treinador Oficial · Yang House</text>
+
+  <text x="52" y="216" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">PROGRESSO GERAL DO TREINADOR</text>
+  <text x="52" y="256" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold">${capturados} <tspan fill="#64748b" font-size="20">/ ${total}</tspan></text>
+  <text x="524" y="256" text-anchor="end" fill="#38bdf8" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="bold">${pct}%</text>
+  ${barraV23(52, 272, 472, 16, Number(pct), '#38bdf8', '#1f2937')}
+
+  <!-- 4 Stat Boxes -->
+  <rect x="52" y="314" width="110" height="84" rx="12" fill="#0f172a" stroke="#10b981" />
+  <text x="107" y="340" text-anchor="middle" fill="#6ee7b7" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold">CAPTURADOS</text>
+  <text x="107" y="380" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="bold">${capturados}</text>
+
+  <rect x="172" y="314" width="110" height="84" rx="12" fill="#0f172a" stroke="#ef4444" />
+  <text x="227" y="340" text-anchor="middle" fill="#fca5a5" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold">FALTANDO</text>
+  <text x="227" y="380" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="bold">${Math.max(0, total - capturados)}</text>
+
+  <rect x="292" y="314" width="110" height="84" rx="12" fill="#0f172a" stroke="#38bdf8" />
+  <text x="347" y="340" text-anchor="middle" fill="#7dd3fc" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold">VISTOS</text>
+  <text x="347" y="380" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="bold">${vistos}</text>
+
+  <rect x="412" y="314" width="112" height="84" rx="12" fill="#0f172a" stroke="#facc15" />
+  <text x="468" y="340" text-anchor="middle" fill="#fde047" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold">SHINIES</text>
+  <text x="468" y="380" text-anchor="middle" fill="#facc15" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="bold">${shinies}</text>
+
+  <text x="52" y="454" fill="#cbd5e1" font-family="DejaVu Sans, sans-serif" font-size="16">Comandos rápidos: !capturar · !meuspokemons · !treinarpokemon</text>
+  <text x="52" y="486" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="15">Treino rápido: !repetirtreino (!rtreino) · !pocaoxp · !lojapokemon</text>
+
+  <!-- Right Panel (Best Pokémon Showcase) -->
+  <rect x="572" y="92" width="438" height="440" rx="18" fill="#111827" stroke="#facc15" stroke-width="2.5" />
+  <rect x="596" y="108" width="390" height="32" rx="12" fill="#ca8a04" />
+  <text x="791" y="130" text-anchor="middle" fill="#000000" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold">★ MELHOR POKÉMON DO TREINADOR ★</text>
+  ${pokePart}
+  <text x="791" y="394" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold">${esc(melhorPoke ? `${melhorPoke.nome.toUpperCase()}${melhorPoke.shiny ? ' ★' : ''}` : 'NENHUM AINDA')}</text>
+  <text x="791" y="426" text-anchor="middle" fill="#facc15" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">${melhorPoke ? `NV.${melhorPoke.nivel} · PODER: ${melhorPoke.poder} PTS · ${esc(melhorPoke.tipo)}` : 'Use !capturar quando um Pokémon aparecer!'}</text>
+
+  ${melhorPoke ? `
+    <text x="618" y="476" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="15">ATK: <tspan fill="#f87171" font-weight="bold">${melhorPoke.atk}</tspan></text>
+    <text x="742" y="476" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="15">DEF: <tspan fill="#38bdf8" font-weight="bold">${melhorPoke.def}</tspan></text>
+    <text x="866" y="476" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="15">HP: <tspan fill="#4ade80" font-weight="bold">${melhorPoke.hp}</tspan></text>
+  ` : ''}
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 7. CARD MEME "ATENÇÃO!!!! NÃO DÊ NEM ÁGUA" (Idêntico à imagem anexada 46!)
+ */
+async function gerarCardNaoDeNemAgua({ nomeAlvo = '', avatarUrl = null, avatarBuf = null }) {
+  const w = 740, h = 1020;
+  const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
+  const cx = 370, cy = 515, r = 205;
+
+  const avPart = avUri
+    ? `<image href="${avUri}" x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#naClip)" />`
+    : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e5e7eb" /><text x="${cx}" y="${cy + 36}" text-anchor="middle" fill="#111111" font-family="DejaVu Sans, sans-serif" font-size="96" font-weight="bold">${esc((nomeAlvo || '?')[0].toUpperCase())}</text>`;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <clipPath id="naClip"><circle cx="${cx}" cy="${cy}" r="${r - 12}" /></clipPath>
+  </defs>
+  <rect width="${w}" height="${h}" fill="#ffffff" />
+  <rect x="28" y="28" width="${w - 56}" height="${h - 56}" rx="34" fill="#ffffff" stroke="#111111" stroke-width="10" />
+
+  <!-- Red Header -->
+  <path d="M 33 62 Q 33 33 62 33 L ${w - 62} 33 Q ${w - 33} 33 ${w - 33} 62 L ${w - 33} 254 L 33 254 Z" fill="#ef0808" />
+  <text x="${w / 2}" y="138" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="92" font-weight="bold">ATENÇÃO</text>
+  <text x="${w / 2}" y="228" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="88" font-weight="bold">!!!!</text>
+
+  <!-- Photo inside red prohibition circle -->
+  ${avPart}
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ef0808" stroke-width="22" />
+  <line x1="${cx - 142}" y1="${cy - 142}" x2="${cx + 142}" y2="${cy + 142}" stroke="#ef0808" stroke-width="22" stroke-linecap="round" />
+
+  <!-- Footer text -->
+  <text x="${w / 2}" y="828" text-anchor="middle" fill="#09090b" font-family="DejaVu Sans, sans-serif" font-size="78" font-weight="bold">NÃO DÊ NEM</text>
+  <text x="${w / 2}" y="914" text-anchor="middle" fill="#09090b" font-family="DejaVu Sans, sans-serif" font-size="80" font-weight="bold">ÁGUA</text>
+  ${nomeAlvo ? `<text x="${w / 2}" y="968" text-anchor="middle" fill="#ef0808" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="bold">ALVO: ${esc(nomeAlvo.slice(0, 28).toUpperCase())}</text>` : ''}
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 8. PRINT REALISTA: PERFIL DO X / TWITTER MODO ESCURO (Idêntico ao print 41!)
+ */
+async function gerarPrintPerfilX({
+  nome = 'Coelred',
+  arroba = '@Coelred',
+  bio = 'Vivendo entre música, estrelas e Miraculous',
+  nasceu = 'abril 29, 2001',
+  entrou = 'novembro 2025',
+  seguindo = '55',
+  seguidores = '1.2K',
+  avatarBuf = null,
+  avatarUrl = null,
+  bannerBuf = null,
+  ultimoPost = null
+}) {
+  const w = 780, h = ultimoPost ? 1140 : 840;
+  const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
+  const bnUri = bannerBuf ? bufferToDataUri(bannerBuf) : null;
+  const nomeLimpo = normalizarTextoSvg(nome).slice(0, 22);
+  const handle = '@' + normalizarTextoSvg(arroba).replace(/^@/, '').slice(0, 24);
+  const bioLinhas = wrapSvg(bio, 42, 3);
+
+  const bnPart = bnUri
+    ? `<image href="${bnUri}" x="0" y="0" width="${w}" height="240" preserveAspectRatio="xMidYMid slice" />`
+    : `<rect width="${w}" height="240" fill="url(#xpBn)" />`;
+
+  const avPart = avUri
+    ? `<image href="${avUri}" x="28" y="176" width="132" height="132" preserveAspectRatio="xMidYMid slice" clip-path="url(#xpAv)" />`
+    : `<circle cx="94" cy="242" r="66" fill="#1e293b" /><text x="94" y="264" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="52" font-weight="bold">${esc(nomeLimpo[0]?.toUpperCase() || 'U')}</text>`;
+
+  const postPart = ultimoPost ? `
+    <line x1="0" y1="792" x2="${w}" y2="792" stroke="#2f3336" stroke-width="1.5" />
+    <text x="32" y="838" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold">${esc(nomeLimpo)} <tspan fill="#71767b" font-weight="normal">${esc(handle)} · agora</tspan></text>
+    ${wrapSvg(ultimoPost, 42, 4).map((ln, idx) => `<text x="32" y="${882 + idx * 36}" fill="#e7e9ea" font-family="DejaVu Sans, sans-serif" font-size="26">${esc(ln)}</text>`).join('')}
+  ` : '';
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="xpBn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f4c5c" /><stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+    <clipPath id="xpAv"><circle cx="94" cy="242" r="66" /></clipPath>
+  </defs>
+  <rect width="${w}" height="${h}" fill="#000000" />
+  ${bnPart}
+  ${avPart}
+  <circle cx="94" cy="242" r="66" fill="none" stroke="#000000" stroke-width="6" />
+
+  <text x="32" y="366" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="bold">${esc(nomeLimpo)}</text>
+  <text x="32" y="404" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="24">${esc(handle)}</text>
+  ${bioLinhas.map((ln, idx) => `<text x="32" y="${456 + idx * 34}" fill="#e7e9ea" font-family="DejaVu Sans, sans-serif" font-size="24">${esc(ln)}</text>`).join('')}
+
+  <text x="32" y="576" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="22">★ Nasceu em ${esc(nasceu)}</text>
+  <text x="32" y="612" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="22">◈ Participa desde ${esc(entrou)}</text>
+  <text x="32" y="658" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="23"><tspan fill="#ffffff" font-weight="bold">${esc(seguindo)}</tspan> Seguindo    <tspan fill="#ffffff" font-weight="bold">${esc(seguidores)}</tspan> Seguidores</text>
+
+  <!-- Buttons -->
+  <rect x="32" y="688" width="340" height="58" rx="29" fill="#000000" stroke="#536471" stroke-width="2" />
+  <text x="202" y="725" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold">Compartilhar</text>
+  <rect x="404" y="688" width="340" height="58" rx="29" fill="#000000" stroke="#536471" stroke-width="2" />
+  <text x="574" y="725" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold">Editar perfil</text>
+
+  <!-- Tabs -->
+  <text x="90" y="782" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold">Posts</text>
+  <rect x="36" y="786" width="108" height="4" rx="2" fill="#1d9bf0" />
+  <text x="290" y="782" text-anchor="middle" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="22">Respostas</text>
+  <text x="510" y="782" text-anchor="middle" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="22">Mídia</text>
+  <text x="690" y="782" text-anchor="middle" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="22">Curtidas</text>
+  ${postPart}
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 9. PRINT REALISTA: TWEET DO X COM THREAD DE COMENTÁRIOS (!respondertwitter!)
+ */
+async function gerarPrintTweetThread({ tweet, comentarios = [] }) {
+  const w = 780;
+  const avUri = tweet.avatarBuf ? bufferToDataUri(tweet.avatarBuf) : await urlToDataUri(tweet.avatarUrl);
+  const fotoUri = tweet.fotoBuf ? bufferToDataUri(tweet.fotoBuf) : null;
+
+  const nomeLimpo = normalizarTextoSvg(tweet.nome || 'Usuário').slice(0, 24);
+  const handle = '@' + normalizarTextoSvg(tweet.arroba || nomeLimpo).replace(/^@/, '').slice(0, 26);
+  const textoLinhas = wrapSvg(tweet.texto || '', 34, 5);
+  const photoY = 166 + textoLinhas.length * 42 + 12;
+  const photoH = fotoUri ? 380 : 0;
+  const metaY = fotoUri ? (photoY + photoH + 46) : (photoY + 30);
+
+  let yCur = metaY + 76;
+  let repliesSvg = '';
+  for (let idx = 0; idx < comentarios.slice(-5).length; idx++) {
+    const rep = comentarios.slice(-5)[idx];
+    const rAv = rep.avatarBuf ? bufferToDataUri(rep.avatarBuf) : await urlToDataUri(rep.avatarUrl);
+    const rNome = normalizarTextoSvg(rep.nome || 'Membro').slice(0, 20);
+    const rHandle = '@' + normalizarTextoSvg(rep.arroba || rNome).replace(/^@/, '').slice(0, 20);
+    const rLinhas = wrapSvg(rep.texto || '', 38, 3);
+    const clipId = `repAv${idx}`;
+
+    repliesSvg += `<line x1="28" y1="${yCur - 24}" x2="${w - 28}" y2="${yCur - 24}" stroke="#2f3336" stroke-width="1.2" />`;
+    if (rAv) {
+      repliesSvg += `<clipPath id="${clipId}"><circle cx="66" cy="${yCur + 22}" r="28" /></clipPath>
+        <image href="${rAv}" x="38" y="${yCur - 6}" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})" />`;
+    } else {
+      repliesSvg += `<circle cx="66" cy="${yCur + 22}" r="28" fill="#1e293b" /><text x="66" y="${yCur + 32}" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold">${esc(rNome[0]?.toUpperCase() || 'U')}</text>`;
+    }
+    repliesSvg += `<text x="112" y="${yCur + 14}" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold">${esc(rNome)} <tspan fill="#71767b" font-weight="normal" font-size="20">${esc(rHandle)} · ${esc(rep.tempo || 'agora')}</tspan></text>`;
+    repliesSvg += `<text x="112" y="${yCur + 42}" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="18">Respondendo a <tspan fill="#1d9bf0">${esc(handle)}</tspan></text>`;
+    rLinhas.forEach((ln, li) => {
+      repliesSvg += `<text x="112" y="${yCur + 76 + li * 32}" fill="#e7e9ea" font-family="DejaVu Sans, sans-serif" font-size="24">${esc(ln)}</text>`;
+    });
+    yCur += 94 + rLinhas.length * 32;
+  }
+
+  const h = Math.max(metaY + 95, yCur + 20);
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs><clipPath id="ttAv"><circle cx="70" cy="68" r="36" /></clipPath></defs>
+  <rect width="${w}" height="${h}" fill="#000000" />
+  ${avUri
+    ? `<image href="${avUri}" x="34" y="32" width="72" height="72" preserveAspectRatio="xMidYMid slice" clip-path="url(#ttAv)" />`
+    : `<circle cx="70" cy="68" r="36" fill="#27272a" /><text x="70" y="80" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold">${esc(nomeLimpo[0]?.toUpperCase() || 'U')}</text>`}
+  <text x="122" y="60" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="bold">${esc(nomeLimpo)}</text>
+  <text x="122" y="94" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="23">${esc(handle)}</text>
+  <text x="${w - 40}" y="76" text-anchor="end" fill="#e7e9ea" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="bold">X</text>
+
+  ${textoLinhas.map((ln, idx) => `<text x="34" y="${164 + idx * 42}" fill="#e7e9ea" font-family="DejaVu Sans, sans-serif" font-size="31">${esc(ln)}</text>`).join('')}
+  ${fotoUri ? `<clipPath id="ttPh"><rect x="34" y="${photoY}" width="${w - 68}" height="${photoH}" rx="20" /></clipPath><image href="${fotoUri}" x="34" y="${photoY}" width="${w - 68}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#ttPh)" />` : ''}
+
+  <text x="34" y="${metaY}" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="22">${esc(tweet.horaData || 'Agora')}  ·  <tspan fill="#ffffff" font-weight="bold">${esc(tweet.views || '42K')}</tspan> Views  ·  <tspan fill="#1d9bf0" font-weight="bold">${comentarios.length} respostas</tspan></text>
+  ${repliesSvg}
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 10. CARD FAMÍLIA 2.0 (Moradia Evolutiva & Cofre Familiar!)
+ */
+async function gerarCardFamiliaV23({ nomeFamilia, moradiaNome, nivel, xpPct, bonusPct, cofre, membrosCount, liderNome, fotoPath = null }) {
+  const w = 980, h = 480;
+  let fotoUri = null;
+  try { if (fotoPath && fs.existsSync(fotoPath)) fotoUri = bufferToDataUri(fs.readFileSync(fotoPath)); } catch {}
+  const fmtG = (n) => Number(n || 0).toLocaleString('pt-BR') + ' G';
+
+  const fotoPart = fotoUri
+    ? `<image href="${fotoUri}" x="42" y="88" width="256" height="340" preserveAspectRatio="xMidYMid slice" clip-path="url(#famImg)" />`
+    : `<rect x="42" y="88" width="256" height="340" rx="20" fill="#1e1b4b" stroke="#f472b6" stroke-width="3" />
+       <text x="170" y="256" text-anchor="middle" fill="#f472b6" font-family="DejaVu Sans, sans-serif" font-size="88">♥</text>`;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="famBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#170b2b" />
+      <stop offset="100%" stop-color="#0f2942" />
+    </linearGradient>
+    <clipPath id="famImg"><rect x="42" y="88" width="256" height="340" rx="20" /></clipPath>
+  </defs>
+  <rect width="${w}" height="${h}" fill="url(#famBg)" />
+  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="22" fill="none" stroke="#f472b6" stroke-width="4" />
+  <text x="42" y="60" fill="#f9a8d4" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold">★ SISTEMA DE FAMÍLIA 2.0 · MORADIA EVOLUTIVA</text>
+  ${fotoPart}
+  <rect x="326" y="88" width="612" height="340" rx="20" fill="#000000" fill-opacity="0.42" stroke="#f472b6" stroke-opacity="0.45" />
+  <text x="352" y="140" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="bold">${esc(nomeFamilia.slice(0, 26))}</text>
+  <text x="352" y="178" fill="#fde047" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold">Moradia: ${esc(moradiaNome)} (Nível ${nivel})</text>
+  ${barraV23(352, 200, 560, 24, xpPct, '#f472b6', '#1e293b')}
+  <text x="352" y="256" fill="#86efac" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">Bônus Passivo: +${bonusPct}% no !diario e XP acelerado</text>
+  <text x="352" y="302" fill="#38bdf8" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold">Cofre Familiar: ${esc(fmtG(cofre))}</text>
+  <text x="352" y="346" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="18">Líder: ${esc(liderNome.slice(0, 22))}  •  Parentes: ${membrosCount}</text>
+  <text x="352" y="396" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="15">!cofrefamilia · !depositarfamilia · !almocofamilia · !fotofamilia</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
+module.exports = {
+  gerarCardUniversalAuto,
+  gerarCardPlayMusica,
+  gerarCardJogoDaVelha,
+  gerarCardPPT,
+  gerarCardWhatBeatsRock,
+  gerarCardPokedex,
+  gerarCardNaoDeNemAgua,
+  gerarPrintPerfilX,
+  gerarPrintTweetThread,
+  gerarCardFamiliaV23
+};

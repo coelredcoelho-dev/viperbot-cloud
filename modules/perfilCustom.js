@@ -24,7 +24,7 @@ const ALL_PERFIL_CUSTOM_COMMANDS = [
   'setcorperfil', 'setcorbarra', 'setopacidadebanner', 'settemaperfil', 'temasperfil',
   'setmolduraperfil', 'moldurasperfil', 'settituloperfil', 'setbadges', 'setpronome',
   'setsigno', 'setaniversario', 'setmusicaperfil', 'setfraseperfil', 'setstatusperfil',
-  'setinstagram', 'settiktok', 'copiarlayout', 'resetperfil', 'ajudaperfil'
+  'setinstagram', 'settiktok', 'setcidade', 'setpersonagem', 'setcorborda', 'setfrase2', 'copiarlayout', 'resetperfil', 'ajudaperfil'
 ];
 
 function normJid(jid) {
@@ -324,7 +324,11 @@ async function handlePerfilCustom(cmd, ctx) {
     setfraseperfil:  ['frase', 'Frase Assinatura', 95, 'Cada coração tem sua própria melodia.'],
     setstatusperfil: ['status', 'Status / Humor', 24, 'Em missão em Paris'],
     setinstagram:    ['instagram', 'Instagram RP', 28, '@luka.yanghouse'],
-    settiktok:       ['tiktok', 'TikTok RP', 28, '@lukacouffaine.rp']
+    settiktok:       ['tiktok', 'TikTok RP', 28, '@lukacouffaine.rp'],
+    setcidade:       ['cidade', 'Cidade no Perfil', 24, 'Paris, França'],
+    setpersonagem:   ['personagem', 'Personagem Favorito', 26, 'Luka Couffaine'],
+    setcorborda:     ['cor', 'Cor da Borda (#hex)', 16, '#48f5c7'],
+    setfrase2:       ['frase', 'Segunda Frase', 95, 'O tempo sempre encontra a melodia certa.']
   };
 
   if (camposTexto[cmd]) {

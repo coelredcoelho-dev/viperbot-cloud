@@ -133,43 +133,39 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
 
   try {
     if (!animado) {
+      // Ultra-rápido para imagens (<0.3s!)
       const args = [
-        '-nostdin', '-y', '-i', inPath,
+        '-nostdin', '-y', '-threads', '0', '-i', inPath,
         '-vframes', '1',
-        '-vf', 'scale=512:512,setsar=1',
-        '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '3', '-q:v', '78',
+        '-vf', 'scale=512:512:flags=fast_bilinear,setsar=1',
+        '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '1', '-q:v', '75',
         outPath
       ];
-      await rodarBinarioSeguro('ffmpeg', args, 18000);
+      await rodarBinarioSeguro('ffmpeg', args, 15000);
     } else {
-      // Escalonamento inteligente para conseguir figurinhas de até 20 segundos dentro do limite de peso do WhatsApp!
-      // Escalonamento adaptativo para suportar vídeos de 30s (e até 45s!) abaixo do limite de peso do WhatsApp (~960KB)
+      // Conversão turbo em menos tentativas (até 3x mais rápido!)
       const tentativas = durLimite <= 12
         ? [
-            { fps: 12, dur: durLimite, q: 50, size: 512 },
-            { fps: 9,  dur: durLimite, q: 36, size: 360 },
-            { fps: 6,  dur: durLimite, q: 25, size: 256 }
+            { fps: 12, dur: durLimite, q: 46, size: 400 },
+            { fps: 8,  dur: durLimite, q: 30, size: 280 }
           ]
         : [
-            { fps: 9,  dur: durLimite, q: 38, size: 360 },
-            { fps: 7,  dur: durLimite, q: 28, size: 280 },
-            { fps: 5,  dur: durLimite, q: 22, size: 220 },
-            { fps: 4,  dur: durLimite, q: 16, size: 180 },
-            { fps: 5,  dur: Math.min(durLimite, 20), q: 20, size: 200 }
+            { fps: 8,  dur: durLimite, q: 32, size: 300 },
+            { fps: 6,  dur: durLimite, q: 22, size: 220 },
+            { fps: 5,  dur: Math.min(durLimite, 20), q: 18, size: 192 }
           ];
       for (const cfg of tentativas) {
         limparArquivo(outPath);
         const args = [
-          '-nostdin', '-y', '-i', inPath,
-          '-map', '0:v:0',
-          '-an',
+          '-nostdin', '-y', '-threads', '0', '-i', inPath,
+          '-map', '0:v:0', '-an',
           '-t', String(cfg.dur),
-          '-vf', `fps=${cfg.fps},scale=${cfg.size}:${cfg.size},setsar=1`,
-          '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '2',
+          '-vf', `fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:flags=fast_bilinear,setsar=1`,
+          '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0',
           '-q:v', String(cfg.q), '-loop', '0', '-preset', 'default',
           outPath
         ];
-        await rodarBinarioSeguro('ffmpeg', args, 65000);
+        await rodarBinarioSeguro('ffmpeg', args, 50000);
         if (fs.existsSync(outPath) && fs.statSync(outPath).size <= 960 * 1024) {
           break;
         }
@@ -870,9 +866,9 @@ async function converterVideoParaGif(buffer, { ext = 'mp4', maxDur = 15, comoArq
   try {
     if (comoArquivoGif) {
       await rodarBinarioSeguro('ffmpeg', [
-        '-nostdin', '-y', '-i', inPath,
+        '-nostdin', '-y', '-threads', '0', '-i', inPath,
         '-t', String(Math.min(dur, 12)),
-        '-vf', 'fps=12,scale=380:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse',
+        '-vf', 'fps=12,scale=360:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse',
         '-loop', '0',
         outGif
       ], 55000);
@@ -880,11 +876,12 @@ async function converterVideoParaGif(buffer, { ext = 'mp4', maxDur = 15, comoArq
     }
 
     await rodarBinarioSeguro('ffmpeg', [
-      '-nostdin', '-y', '-i', inPath,
+      '-nostdin', '-y', '-threads', '0', '-i', inPath,
       '-map', '0:v:0', '-an',
       '-t', String(dur),
-      '-vf', 'scale=min(480\\,iw):-2,scale=trunc(iw/2)*2:trunc(ih/2)*2',
-      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26',
+      '-vf', 'fps=18,scale=min(480\\,iw):-2:flags=fast_bilinear,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+      '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24',
+      '-profile:v', 'baseline', '-level', '3.0',
       '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
       outMp4
     ], 45000);
@@ -894,6 +891,65 @@ async function converterVideoParaGif(buffer, { ext = 'mp4', maxDur = 15, comoArq
     limparArquivo(outMp4);
     limparArquivo(outGif);
   }
+}
+
+/**
+ * BUSCAR VÍDEO NO TIKTOK POR PALAVRA-CHAVE (!tiktoksearch / !tiktokserch) -> HD sem marca d'água!
+ */
+async function buscarTikTokSearch(query) {
+  const q = String(query || '').trim();
+  if (!q) throw new Error('Informe o que deseja buscar no TikTok! Ex: !tiktoksearch Messi edit');
+
+  // 1. TikWM Feed Search API (super rápida e gratuita!)
+  try {
+    const { data } = await axios.post(
+      'https://www.tikwm.com/api/feed/search',
+      new URLSearchParams({ keywords: q, count: '6', cursor: '0', hd: '1' }).toString(),
+      {
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        },
+        timeout: 14000
+      }
+    );
+    const videos = data?.data?.videos || [];
+    if (videos.length) {
+      const pick = videos[Math.floor(Math.random() * Math.min(videos.length, 4))];
+      const mediaUrl = pick.hdplay || pick.play || pick.wmplay;
+      if (mediaUrl) {
+        const res = await axios.get(mediaUrl, { responseType: 'arraybuffer', timeout: 28000 });
+        const buf = Buffer.from(res.data);
+        if (buf.length > 10000) {
+          return {
+            buffer: buf,
+            criador: pick.author?.unique_id ? `@${pick.author.unique_id}` : (pick.author?.nickname || '@tiktok'),
+            apelido: pick.author?.nickname || 'Criador',
+            titulo: pick.title || q,
+            curtidas: pick.digg_count || 0,
+            views: pick.play_count || 0,
+            duracao: pick.duration ? `${pick.duration}s` : '',
+            url: pick.video_id ? `https://www.tiktok.com/@${pick.author?.unique_id || 'user'}/video/${pick.video_id}` : ''
+          };
+        }
+      }
+    }
+  } catch (e) {
+    console.log('[TIKTOKSEARCH AVISO]', e.message);
+  }
+
+  // 2. Fallback: busca vídeo curto compatível no YouTube Shorts!
+  const dl = await baixarMidiaRapido(`${q} tiktok edit shorts`, 'mp4');
+  return {
+    buffer: dl.buffer,
+    criador: dl.autor || 'Criador',
+    apelido: dl.autor || 'Shorts/Edit',
+    titulo: dl.titulo || q,
+    curtidas: 0,
+    views: 0,
+    duracao: dl.duracao || '',
+    url: dl.url || ''
+  };
 }
 
 /**
@@ -965,6 +1021,7 @@ module.exports = {
   buscarImagemWebReal,
   baixarBufferImagemUrl,
   baixarTikTokRapido,
+  buscarTikTokSearch,
   baixarMidiaRapido,
   converterVideoParaGif,
   editarVideoRapido,

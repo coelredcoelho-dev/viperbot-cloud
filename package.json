@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "22.0.0",
-  "description": "ViperBot v22.0 Super Atualizacao - Aniversarios Auto, Natal, Kwami Necessidades & Personalidade, Civilizacao Golds, Pet Arena & Ranking Cards, Downloads/Play/Imagens Corrigidos & Painel Admin v21.2",
+  "version": "23.0.0",
+  "description": "ViperBot v23.0 Mega Atualizacao - Auto-Cards HD, Redes Sociais + Perfis + Thread, Pets v2.3, Familia 2.0, Pokemon + Pokedex, Jogos Neon, TikTokSearch, /bot IA & Kwamis Corrigidos",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

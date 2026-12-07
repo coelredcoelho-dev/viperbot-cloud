@@ -105,6 +105,13 @@ const {
 const { handleListasComandosV21, ALL_LISTAS_COMMANDS } = require('./modules/listasComandosV21');
 const { handleComemoracoesV22, iniciarRotinaAniversarios, ALL_COMEMORACOES_V22_COMMANDS } = require('./modules/comemoracoesV22');
 const { handleKwamiV22, ALL_KWAMI_V22_COMMANDS } = require('./modules/kwamiV22');
+const { handleJogosV23, verificarRespostaJogosV23, ALL_JOGOS_V23_COMMANDS } = require('./modules/jogosV23');
+const { handleRedesSociaisV23, detectarResponderTwitterNatural, ALL_REDES_V23_COMMANDS } = require('./modules/redesSociaisV23');
+const { handlePetsV23, ALL_PETS_V23_COMMANDS } = require('./modules/petsV23');
+const { handleFamiliaV23, registrarInteracaoFamilia, ALL_FAMILIA_V23_COMMANDS } = require('./modules/familiaV23');
+const { handlePokemonV23, processarSpawnPokemonMensagem, ALL_POKEMON_V23_COMMANDS } = require('./modules/pokemonV23');
+const { handleBotIAV23, comandoEstaRestritoNoGrupo, autoCardEstaAtivo, ALL_BOT_IA_V23_COMMANDS } = require('./modules/botIAV23');
+const { gerarCardUniversalAuto } = require('./utils/cardsV23');
 
 // Lista limpa de comandos principais priorizados para sugestão quando o usuário digita errado
 const COMANDOS_PARA_SUGESTAO = [...new Set([
@@ -120,6 +127,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
+  ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -489,6 +497,13 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         return;
       }
 
+      const aindaNaoRegistrado = !sock.authState?.creds?.registered;
+      if (aindaNaoRegistrado) {
+        botState.status = 'aguardando_numero';
+        botState.codigoPareamento = '';
+        console.log(`◈ Socket sem pareamento encerrado (${statusCode || '?'}). Aguardando número no Painel Web para gerar novo código!`);
+        return;
+      }
       botState.status = 'reconectando';
       tentativasReconexao += 1;
       const esperaMs = Math.min(30000, 3000 * Math.min(tentativasReconexao, 5));
@@ -506,8 +521,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v22.0 Super Atualização conectado! (｡•̀ᴗ-)✧');
-      console.log('  › 44 Categorias · Civilização, Pet Arena, Kwami Necessidades, Aniversários & Anti-Raid · Termux & Nuvem 24h');
+      console.log('  ✦ ViperBot v23.0 Mega Atualização conectado! (｡•̀ᴗ-)✧');
+      console.log('  › 49 Categorias · Auto-Cards HD, Redes Sociais, Pets v2.3, Família 2.0, Pokémon & /bot IA · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
   });
@@ -635,6 +650,16 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           console.error('Erro em MidiaParis v20:', e.message);
         }
 
+        // 2C-v23. Família 2.0 XP passivo + Spawn Pokémon + respondertwitter natural + Jogo da Velha (1-9) / Akinator IA!
+        try { registrarInteracaoFamilia(sender); } catch {}
+        try { await processarSpawnPokemonMensagem(sock, from, msg); } catch {}
+        try {
+          if (await detectarResponderTwitterNatural(sock, from, msg, sender, pushName, texto)) continue;
+        } catch {}
+        try {
+          if (await verificarRespostaJogosV23(sock, from, msg, sender, pushName, texto)) continue;
+        } catch {}
+
         // 2D. Respostas naturais para Akinator e O Que Você Prefere
         try {
           const consumidoJogoV19 = await verificarRespostaJogosV19(sock, from, msg, sender, pushName, texto);
@@ -664,7 +689,46 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       if (!/^[a-z0-9à-ÿ_-]+$/i.test(cmd)) continue;
 
       const args = partes;
-      const ctx = { sock, from, msg, sender, pushName, args, texto };
+
+      // 🔒 Checa se ADMs restringiram este comando ou categoria neste grupo!
+      const motivoRestr = comandoEstaRestritoNoGrupo(from, cmd, CATEGORIAS);
+      if (motivoRestr) {
+        const ehAdmRestr = await require('./modules/personalizar').verificarAdmin(sock, from, sender, msg);
+        if (!ehAdmRestr) {
+          await sock.sendMessage(from, { text: decorarNatal('Comando Restrito Neste Grupo', `🚫 ${motivoRestr}`) }, { quoted: msg }).catch(() => {});
+          continue;
+        }
+      }
+
+      // 🎨 UNIVERSAL AUTO-CARD ENGINE v23: transforma respostas de texto puro de comandos em Cards Gráficos HD automaticamente!
+      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'menu', 'menutodos', 'resumir', 'resumirrpg'].includes(cmd) && !/^lista\d+$/i.test(cmd);
+      const sockParaCmd = !usarAutoCard ? sock : new Proxy(sock, {
+        get(target, prop) {
+          if (prop === 'sendMessage') {
+            return async (jid, content, opts) => {
+              const ehTextoPuro = content && typeof content.text === 'string' && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 28 && content.text.length <= 1650 && !content.text.includes('╭─ ୨ৎ');
+              if (ehTextoPuro) {
+                try {
+                  const cardBuf = gerarCardUniversalAuto({
+                    titulo: `!${cmd.toUpperCase()}`,
+                    corpo: content.text,
+                    categoria: `VIPERBOT v23 · !${cmd}`
+                  });
+                  if (cardBuf) {
+                    const { text, ...rest } = content;
+                    return await target.sendMessage(jid, { ...rest, image: cardBuf, caption: text }, opts);
+                  }
+                } catch {}
+              }
+              return await target.sendMessage(jid, content, opts);
+            };
+          }
+          const val = target[prop];
+          return typeof val === 'function' ? val.bind(target) : val;
+        }
+      });
+
+      const ctx = { sock: sockParaCmd, from, msg, sender, pushName, args, texto };
 
       botState.totalComandosExecutados += 1;
       console.log(`✦ [CMD] ${prefUsado}${cmd} recebido de ${pushName}`);
@@ -683,6 +747,12 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         if (!executado && ALL_SEGURANCA_V21_COMMANDS.includes(cmd)) {
           await sock.sendMessage(from, { react: { text: '🛡️', key: msg.key } }).catch(() => {});
           executado = await handleSegurancaV21(cmd, ctx);
+        }
+
+        // 0-v23. IA /bot (lê todos os arquivos), Restrições ADM & Auto-Card
+        if (!executado && ALL_BOT_IA_V23_COMMANDS.includes(cmd)) {
+          await sock.sendMessage(from, { react: { text: '🤖', key: msg.key } }).catch(() => {});
+          executado = await handleBotIAV23(cmd, ctx, { CATEGORIAS, TODOS_COMANDOS: COMANDOS_PARA_SUGESTAO });
         }
 
         // 0. Assistente IA de Comandos (!ia, !achar, !comofaz...)
@@ -704,6 +774,11 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleAjuda,
             handlePerfilCustom,
             handleJogosV19,
+            handleJogosV23,
+            handleRedesSociaisV23,
+            handlePetsV23,
+            handleFamiliaV23,
+            handlePokemonV23,
             handleComemoracoesV22,
             handleKwamiV22,
             handleMiraculousV20,

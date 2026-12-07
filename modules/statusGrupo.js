@@ -37,7 +37,8 @@ async function baixarMidia(msg) {
     for (const [k, tipo, ext] of [
       ['videoMessage', 'video', 'mp4'],
       ['imageMessage', 'image', 'jpg'],
-      ['audioMessage', 'audio', 'ogg']
+      ['audioMessage', 'audio', 'ogg'],
+      ['stickerMessage', 'sticker', 'webp']
     ]) {
       if (f[k]) {
         const stream = await downloadContentFromMessage(f[k], tipo);
@@ -143,7 +144,7 @@ async function handleStatusGrupo(cmd, ctx) {
   // ==================== 3. TRANSFORMAR VÍDEO EM GIF (!togif / !videogif / !paragif / !togifdoc) ====================
   if (['togif', 'videogif', 'paragif', 'togifdoc'].includes(cmd)) {
     const midia = await baixarMidia(msg);
-    if (!midia || midia.tipo !== 'video') {
+    if (!midia || (midia.tipo !== 'video' && midia.tipo !== 'sticker')) {
       await sock.sendMessage(from, {
         text: decorarNatal('Vídeo → GIF', `◈ Envie ou *responda* um vídeo com *!${cmd}* (ou *!${cmd} 10* para escolher os segundos)!\n› *!togif* envia GIF animado tocando em loop no WhatsApp.\n› *!togifdoc* envia o arquivo \`.gif\` real para salvar na galeria!`)
       }, { quoted: msg });
@@ -179,7 +180,7 @@ async function handleStatusGrupo(cmd, ctx) {
   // ==================== 4. STICKERS LONGOS ATÉ 30s / 45s (!sticker30 / !s30 / !sticker45 / !s45) ====================
   if (['sticker30', 's30', 'sticker45', 's45'].includes(cmd)) {
     const midia = await baixarMidia(msg);
-    if (!midia || midia.tipo !== 'video') {
+    if (!midia || (midia.tipo !== 'video' && midia.tipo !== 'sticker')) {
       await sock.sendMessage(from, {
         text: decorarNatal(`Figurinha Longa (${cmd.includes('45') ? '45s' : '30s'})`, `◈ Responda um vídeo com *!${cmd}* (ou *!${cmd} som* para enviar com som até 30s!)`)
       }, { quoted: msg });
@@ -207,7 +208,7 @@ async function handleStatusGrupo(cmd, ctx) {
   // ==================== 5. EDITORES RÁPIDOS DE VÍDEO ====================
   if (['cortarvideo', 'velocidadevideo', 'videoreverso', 'semsom', 'boomerang'].includes(cmd)) {
     const midia = await baixarMidia(msg);
-    if (!midia || midia.tipo !== 'video') {
+    if (!midia || (midia.tipo !== 'video' && midia.tipo !== 'sticker')) {
       await sock.sendMessage(from, {
         text: decorarNatal(`Editor de Vídeo · !${cmd}`, `◈ Responda um *vídeo* com *!${cmd}*!\n› Exemplos:\n• *!cortarvideo 0 10* (início e duração em seg)\n• *!velocidadevideo 1.5* (0.5 a 2.0)\n• *!videoreverso* · *!semsom* · *!boomerang*`)
       }, { quoted: msg });
