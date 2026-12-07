@@ -43,7 +43,7 @@ const IDENTIDADES_DISFARCE = [
   { nome: 'Volpina (Ilusão)', papel: 'Heroína falsa da Raposa', motivo: 'Distrair os heróis enquanto o plano real acontece' },
   { nome: 'Sombra de Paris', papel: 'Visitante misterioso do barco Liberty', motivo: 'Ouvir todas as conversas do chat em segredo' },
   { nome: 'Guardião Disfarçado', papel: 'Mensageiro da Ordem dos Guardiões', motivo: 'Testar quem realmente merece um Miraculous' },
-  { nome: 'Cerise Bianca', papel: 'Mestra das Máscaras da Yang House', motivo: 'Descobrir as identidades ocultas do grupo' },
+  { nome: 'Cerise Bianca', papel: 'Mestra das Máscaras do Grupo', motivo: 'Descobrir as identidades ocultas do grupo' },
   { nome: 'Agente da Torre Eiffel', papel: 'Espião de cobertura noturna', motivo: 'Interceptar pistas antes dos outros heróis' }
 ];
 
@@ -55,7 +55,7 @@ const EVENTOS_ALEATORIOS_POOL = [
   { tit: '⏳ Fenda do Tempo Ressonado!', msg: 'Um portal da Bunnyx piscou por 3 segundos deixando cair uma pista misteriosa de uma linha do tempo alternativa...' },
   { tit: '🦊 Truque da Miragem!', msg: 'Alguém usou uma ilusão no chat: por 1 minuto, cuidado para não confiar na primeira aparência!' },
   { tit: '🐉 Vento de Xangai!', msg: 'O medalhão Prodigious brilhou! Use *!prodigio* agora para descobrir qual Renling respondeu ao chamado!' },
-  { tit: '🎁 Baú Surpresa da Yang House!', msg: 'Um baú misterioso caiu no meio da praça! O próximo que mandar *!diario* ou *!sorte* está com a sorte dobrada!' }
+  { tit: '🎁 Baú Surpresa do Grupo!', msg: 'Um baú misterioso caiu no meio da praça! O próximo que mandar *!diario* ou *!sorte* está com a sorte dobrada!' }
 ];
 
 const contadorEventosGrupo = new Map();
@@ -290,7 +290,7 @@ async function handleMiraculousV19(cmd, ctx) {
     ).join('\n');
 
     const sysPrompt =
-      `Você é o narrador-cronista oficial de um RPG de Miraculous no WhatsApp (Yang House).\n` +
+      `Você é o narrador-cronista oficial de um RPG de Miraculous no WhatsApp (Comunidade).\n` +
       `Recebeu as plaquinhas recentes da cena "${tituloCena}". Faça um RESUMO COMPLETO, CLARO E ORGANIZADO em português do Brasil para quem chegou agora não precisar ler dezenas de placas!\n` +
       `ESTRUTURA OBRIGATÓRIA:\n` +
       `1) 📖 *O que aconteceu até agora:* (resuma os acontecimentos principais em ordem cronológica, 1 a 2 parágrafos bem escritos)\n` +

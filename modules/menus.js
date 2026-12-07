@@ -37,6 +37,7 @@ const { ALL_PETS_V23_COMMANDS } = require('./petsV23');
 const { ALL_FAMILIA_V23_COMMANDS } = require('./familiaV23');
 const { ALL_POKEMON_V23_COMMANDS } = require('./pokemonV23');
 const { ALL_BOT_IA_V23_COMMANDS } = require('./botIAV23');
+const { ALL_RPG_IA_V24_COMMANDS } = require('./rpgIAV24');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 const MENUS_GIFS_DIR = path.join(__dirname, '..', 'assets', 'menus_gifs');
@@ -56,7 +57,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuredes', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -68,6 +69,13 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVAS CATEGORIAS v24 · REDES SOCIAIS PRO, TIMELINE & RPG IA ===
+  {
+    cmd: 'menurpgia',
+    nome: 'RPG IA Dinâmico (Tema Aleatório ou Livre)',
+    sub: 'Mestre de RPG IA com D20, HP, Inventário e Cards: !rpgia [tema], !rpgacao, !rpgstatus',
+    lista: ALL_RPG_IA_V24_COMMANDS
+  },
   // === NOVAS CATEGORIAS v23 · MEGA ATUALIZAÇÃO ===
   {
     cmd: 'menuredes',
@@ -141,7 +149,7 @@ const CATEGORIAS = [
   {
     cmd: 'menuextrasv20',
     nome: 'Extras v20 (+120 Novos Comandos RPG & Social)',
-    sub: 'Missões Yang House, Baile, Medidores, Social, Placas, Fontes, Formas & Locais de Paris',
+    sub: 'Missões Comunidade, Baile, Medidores, Social, Placas, Fontes, Formas & Locais de Paris',
     lista: ALL_EXTRAS_V20_COMMANDS
   },
   // === 5 NOVAS CATEGORIAS v19 · MEGA ATUALIZAÇÃO ===
@@ -168,7 +176,7 @@ const CATEGORIAS = [
   },
   {
     cmd: 'menuyanghouse',
-    nome: 'Yang House · Estética, Táticas & Lore Miraculous',
+    nome: 'Comunidade · Estética, Táticas & Lore Miraculous',
     sub: '160 comandos de Placas, Evoluções, Divisórias, Táticas & Oráculos RPG',
     lista: V19_BY_CAT.yang_house_rpg || []
   },

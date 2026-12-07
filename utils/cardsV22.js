@@ -170,7 +170,7 @@ async function gerarCardCarteiraGolds({ u, avatarUrl = null, classe = 'Cidadão'
   <!-- Top Header -->
   ${avPart}
   <circle cx="114" cy="114" r="68" fill="none" stroke="#facc15" stroke-width="5" />
-  <text x="208" y="80" fill="#fde047" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">BANCO CENTRAL · CIVILIZAÇÃO YANG HOUSE  |  RANK #${posicao}</text>
+  <text x="208" y="80" fill="#fde047" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">BANCO CENTRAL · CIVILIZAÇÃO Comunidade  |  RANK #${posicao}</text>
   <text x="208" y="128" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="${nSize}" font-weight="bold">${esc(nome)}</text>
   <text x="208" y="164" fill="#93c5fd" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">${esc(classe)}  •  ${esc((u.emprego || 'Estagiário').slice(0, 26))} (Nv.${u.nivelCargo || 1})</text>
 
@@ -208,7 +208,7 @@ async function gerarCardCarteiraGolds({ u, avatarUrl = null, classe = 'Cidadão'
 /**
  * 4. CARD RANKING UNIVERSAL TOP 10 (RANKING DINHEIRO & RANKING PET!)
  */
-async function gerarCardRankingUniversal({ titulo = 'TOP 10 RANKING', subtitulo = 'YANG HOUSE', cor1 = '#0f172a', cor2 = '#312e81', accent = '#facc15', itens = [] }) {
+async function gerarCardRankingUniversal({ titulo = 'TOP 10 RANKING', subtitulo = 'Comunidade', cor1 = '#0f172a', cor2 = '#312e81', accent = '#facc15', itens = [] }) {
   const w = 940, h = 720;
   const maxVal = Math.max(1, ...itens.map(x => Number(x.valorNum) || 0));
 
@@ -351,7 +351,7 @@ async function gerarCardComemoracao({ tipo = 'aniversario', titulo = 'FELIZ ANIV
   <text x="336" y="182" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="${nSize}" font-weight="bold">${esc(nomeLimpo)}</text>
   <text x="336" y="246" fill="#f1f5f9" font-family="DejaVu Sans, sans-serif" font-size="21">${esc(mensagem.slice(0, 48))}</text>
   <text x="336" y="282" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="21">${esc(mensagem.slice(48, 96))}</text>
-  <text x="336" y="388" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">YANG HOUSE · VIPERBOT v22</text>
+  <text x="336" y="388" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">Comunidade · VIPERBOT v22</text>
 </svg>`;
   return svgToPng(svg);
 }

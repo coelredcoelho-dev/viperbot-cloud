@@ -65,6 +65,43 @@ function esc(str) {
     .replace(/'/g, '&apos;');
 }
 
+const FONT_STACK = 'DejaVu Sans, Noto Sans, Symbola, Noto Color Emoji, sans-serif';
+
+/**
+ * Escapa texto XML PRESERVANDO 100% dos emojis, símbolos Tumblr e fontes estilizadas
+ * (ex: "oioii★☻︴ ꫀׁׅܻ݊tׁׅᝯׁ֒", kaomojis, corações, emojis coloridos)!
+ */
+function escRich(str) {
+  return String(str ?? '')
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+/**
+ * Formata texto para SVG destacando @arrobas e #hashtags em azul (#1d9bf0) preservando emojis e símbolos!
+ */
+function formatRichMentionsSvg(str, highlightColor = '#1d9bf0') {
+  const s = String(str ?? '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+  const parts = s.split(/((?:@|#)[a-zA-Z0-9À-ÿ_.-]+)/g);
+  return parts.map(part => {
+    if (!part) return '';
+    if (/^(?:@|#)[a-zA-Z0-9À-ÿ_.-]+$/.test(part)) {
+      return `<tspan fill="${highlightColor}" font-weight="bold">${escRich(part)}</tspan>`;
+    }
+    return escRich(part);
+  }).join('');
+}
+
+function fontSizeRichAuto(texto, baseSize, maxChars, minSize = 16) {
+  const len = [...String(texto || '')].length;
+  if (len <= maxChars) return baseSize;
+  return Math.max(minSize, Math.floor((baseSize * maxChars) / len));
+}
+
 function escRaw(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -192,11 +229,11 @@ async function gerarCardLevel({
   }
   if (!dataUri) dataUri = await urlToDataUri(avatarUrl);
 
-  const nomeExib = normalizarTextoSvg(custom?.nick || nome || 'Membro').slice(0, 26);
+  const nomeExib = String(custom?.nick || nome || 'Membro').trim().slice(0, 30);
   const nomeSize = fontSizeAuto(nomeExib, 38, 16, 24);
   const tituloExib = normalizarTextoSvg(custom?.titulo || titulo || 'Estrela Ressonada').slice(0, 34);
-  const bioExib = normalizarTextoSvg(custom?.bio || 'Personalize com !setbio, !setbanner e !menuperfil').slice(0, 62);
-  const badgesExib = normalizarTextoSvg(custom?.badges || '★ ∞ ♪').slice(0, 18);
+  const bioExib = String(custom?.bio || 'Personalize com !setbio, !setbanner e !musicaperfil').trim().slice(0, 68);
+  const badgesExib = String(custom?.badges || '★ ∞ ♪').trim().slice(0, 22);
 
   const extras1 = [];
   if (custom?.pronome) extras1.push(custom.pronome);
@@ -270,10 +307,10 @@ async function gerarCardLevel({
   ${kwagatamaBadge}
 
   <text x="318" y="76" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">${esc(tituloExib.toUpperCase())}</text>
-  <text x="984" y="76" text-anchor="end" fill="#ffd700" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">${esc(badgesExib)}</text>
+  <text x="984" y="76" text-anchor="end" fill="#ffd700" font-family="${FONT_STACK}" font-size="20" font-weight="bold">${escRich(badgesExib)}</text>
 
-  <text x="318" y="128" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="${nomeSize}" font-weight="bold">${esc(nomeExib)}</text>
-  <text x="318" y="164" fill="#cbd5e1" font-family="DejaVu Sans, sans-serif" font-size="17" font-style="italic">"${esc(bioExib)}"</text>
+  <text x="318" y="128" fill="#ffffff" font-family="${FONT_STACK}" font-size="${fontSizeRichAuto(nomeExib, 36, 18, 22)}" font-weight="bold">${escRich(nomeExib)}</text>
+  <text x="318" y="164" fill="#cbd5e1" font-family="${FONT_STACK}" font-size="17" font-style="italic">"${escRich(bioExib)}"</text>
 
   <text x="318" y="210" fill="#e2f8f0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">RANK: #${esc(posicao)}   |   MENSAGENS: ${esc(msgs)}${extraInfo?.evolucao ? `   |   PODER NV.${esc(extraInfo.evolucao)}` : ''}</text>
   ${barSvg(318, 228, 662, 34, xp / (xpProx || 100), corBarra, `XP: ${xp} / ${xpProx}`)}
@@ -421,55 +458,101 @@ async function gerarCardDino({ score, distObstaculo, dinoPulando, vidas, velocid
  * 5. CARD DO PET (SUPORTA FOTO ESCOLHIDA PELO USUÁRIO!)
  */
 async function gerarCardPet(pet) {
-  const w = 900, h = 440;
-  const px = 48, py = 60, size = 250;
+  const w = 1020, h = 520;
+  const px = 46, py = 74, size = 270;
   let fotoUri = null;
   if (pet.fotoPath && fs.existsSync(pet.fotoPath)) {
-    try {
-      fotoUri = bufferToDataUri(fs.readFileSync(pet.fotoPath));
-    } catch {}
+    try { fotoUri = bufferToDataUri(fs.readFileSync(pet.fotoPath)); } catch {}
   }
+
+  const nomePet = String(pet.nome || 'Companheiro').replace(/\s+de\s*$/i, '').trim() || 'Companheiro';
+  const especie = String(pet.especie || 'Pet Especial').trim();
+  const estagio = String(pet.estagio || 'Filhote');
+  const personalidade = String(pet.personalidade || 'Carinhoso');
+  const nivel = Number(pet.nivel || 1);
+  const xp = Number(pet.xp || 0);
+  const xpMax = nivel * 100;
+  const fome = Math.max(0, Math.min(100, Number(pet.fome ?? 80)));
+  const feliz = Math.max(0, Math.min(100, Number(pet.felicidade ?? 85)));
+  const energia = Math.max(0, Math.min(100, Number(pet.energia ?? 90)));
+  const saude = Math.max(0, Math.min(100, Number(pet.saude ?? 100)));
+  const atk = 22 + nivel * 9 + (pet.atkBonus || 0);
+  const def = 12 + nivel * 5 + (pet.defBonus || 0);
+  const vitorias = Number(pet.vitorias || 0);
+  const roupa = String(pet.roupa || 'Coleira Estelar').replace(/Gorro de Papai Noel/i, 'Coleira Estelar');
+  const humor = String(pet.humor || 'Radiante').replace(/🎄/g, '✨');
+
+  const petBar = (x, y, bw, pct, cor, label) => {
+    const fw = pct > 0 ? Math.max(22, Math.round((bw * pct) / 100)) : 0;
+    return `
+      <rect x="${x}" y="${y}" width="${bw}" height="28" rx="14" fill="#090d16" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.1" />
+      ${fw ? `<rect x="${x}" y="${y}" width="${fw}" height="28" rx="14" fill="${cor}" />` : ''}
+      <text x="${x + 14}" y="${y + 20}" fill="#ffffff" font-family="${FONT_STACK}" font-size="15" font-weight="bold">${escRich(label)}: ${pct}%</text>
+    `;
+  };
 
   const fotoPart = fotoUri
     ? `<image href="${fotoUri}" x="${px}" y="${py}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid slice" clip-path="url(#petClip)" />`
-    : `<rect x="${px}" y="${py}" width="${size}" height="${size}" rx="24" ry="24" fill="#245947" />
-       <circle cx="${px + 125}" cy="${py + 145}" r="68" fill="#e0a96d" />
-       <polygon points="${px + 65},${py + 110} ${px + 55},${py + 55} ${px + 105},${py + 92}" fill="#c4874d" />
-       <polygon points="${px + 185},${py + 110} ${px + 195},${py + 55} ${px + 145},${py + 92}" fill="#c4874d" />
-       <circle cx="${px + 100}" cy="${py + 135}" r="9" fill="#1a1a1a" />
-       <circle cx="${px + 150}" cy="${py + 135}" r="9" fill="#1a1a1a" />
-       <circle cx="${px + 125}" cy="${py + 158}" r="10" fill="#1a1a1a" />
-       <polygon points="${px + 85},${py + 82} ${px + 125},${py + 24} ${px + 165},${py + 82}" fill="#d62828" />
-       <circle cx="${px + 125}" cy="${py + 22}" r="10" fill="#ffffff" />`;
+    : `<rect x="${px}" y="${py}" width="${size}" height="${size}" rx="28" fill="url(#petAvBg)" />
+       <circle cx="${px + 135}" cy="${py + 150}" r="76" fill="#f3c68f" />
+       <ellipse cx="${px + 74}" cy="${py + 94}" rx="24" ry="42" fill="#c88a4b" transform="rotate(-22 ${px+74} ${py+94})" />
+       <ellipse cx="${px + 196}" cy="${py + 94}" rx="24" ry="42" fill="#c88a4b" transform="rotate(22 ${px+196} ${py+94})" />
+       <ellipse cx="${px + 135}" cy="${py + 168}" rx="34" ry="24" fill="#fff7ed" />
+       <circle cx="${px + 106}" cy="${py + 138}" r="11" fill="#18181b" />
+       <circle cx="${px + 164}" cy="${py + 138}" r="11" fill="#18181b" />
+       <circle cx="${px + 103}" cy="${py + 134}" r="3.5" fill="#ffffff" />
+       <circle cx="${px + 161}" cy="${py + 134}" r="3.5" fill="#ffffff" />
+       <ellipse cx="${px + 135}" cy="${py + 158}" rx="10" ry="7" fill="#18181b" />
+       <path d="M ${px+124} ${py+172} Q ${px+135} ${py+184} ${px+146} ${py+172}" fill="none" stroke="#18181b" stroke-width="3.5" stroke-linecap="round" />
+       <circle cx="${px + 88}" cy="${py + 156}" r="10" fill="#fb7185" fill-opacity="0.45" />
+       <circle cx="${px + 182}" cy="${py + 156}" r="10" fill="#fb7185" fill-opacity="0.45" />`;
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#14362b" />
-      <stop offset="50%" stop-color="#7c1824" />
-      <stop offset="100%" stop-color="#10253a" />
+    <linearGradient id="petBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071320" />
+      <stop offset="52%" stop-color="#0f2942" />
+      <stop offset="100%" stop-color="#1e1b4b" />
     </linearGradient>
-    <clipPath id="petClip">
-      <rect x="${px}" y="${py}" width="${size}" height="${size}" rx="24" ry="24" />
-    </clipPath>
+    <linearGradient id="petAvBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+    <clipPath id="petClip"><rect x="${px}" y="${py}" width="${size}" height="${size}" rx="28" /></clipPath>
   </defs>
-  <rect width="${w}" height="${h}" fill="url(#bg)" />
-  ${snowSvg(w, h, 45)}
-  ${borderSvg(w, h)}
+  <rect width="${w}" height="${h}" fill="url(#petBg)" />
+  <circle cx="910" cy="90" r="140" fill="#48f5c7" fill-opacity="0.08" />
+  <circle cx="120" cy="460" r="160" fill="#8b5cf6" fill-opacity="0.1" />
+  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="26" fill="none" stroke="#48f5c7" stroke-width="4" />
+
+  <!-- Left Avatar & Badges -->
   ${fotoPart}
-  <rect x="${px}" y="${py}" width="${size}" height="${size}" rx="24" ry="24" fill="none" stroke="#ffd700" stroke-width="5" />
+  <rect x="${px}" y="${py}" width="${size}" height="${size}" rx="28" fill="none" stroke="#48f5c7" stroke-width="4" />
 
-  <text x="335" y="78" fill="#ffd700" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">PET NATALINO  •  ${esc((pet.especie || 'Pet').toUpperCase())}</text>
-  <text x="335" y="126" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="bold">${esc(pet.nome)} (Nv. ${esc(pet.nivel || 1)})</text>
-  <text x="335" y="162" fill="#e0f2f1" font-family="DejaVu Sans, sans-serif" font-size="19">Humor: ${esc(pet.humor || 'Feliz')}  |  Roupa: ${esc(pet.roupa || 'Gorro de Natal')}</text>
+  <rect x="${px}" y="364" width="${size}" height="44" rx="14" fill="#000000" fill-opacity="0.48" stroke="#48f5c7" stroke-opacity="0.5" />
+  <text x="${px + size/2}" y="392" text-anchor="middle" fill="#48f5c7" font-family="${FONT_STACK}" font-size="17" font-weight="bold">★ ${escRich(estagio.toUpperCase())}  •  NV. ${nivel}</text>
 
-  ${barSvg(335, 188, 510, 30, (pet.fome ?? 80) / 100, '#f4a261', `SACIEDADE: ${pet.fome ?? 80}%`)}
-  ${barSvg(335, 232, 510, 30, (pet.felicidade ?? 85) / 100, '#e76f51', `FELICIDADE: ${pet.felicidade ?? 85}%`)}
-  ${barSvg(335, 276, 510, 30, (pet.energia ?? 90) / 100, '#2a9d8f', `ENERGIA: ${pet.energia ?? 90}%`)}
-  ${barSvg(335, 320, 510, 30, (pet.saude ?? 100) / 100, '#2ecc71', `SAUDE: ${pet.saude ?? 100}%`)}
+  <rect x="${px}" y="420" width="${size}" height="44" rx="14" fill="#000000" fill-opacity="0.42" stroke="#a78bfa" stroke-opacity="0.5" />
+  <text x="${px + size/2}" y="448" text-anchor="middle" fill="#e9d5ff" font-family="${FONT_STACK}" font-size="16" font-weight="bold">⚔️ ATK ${atk}  |  🛡️ DEF ${def}  |  🏆 ${vitorias}V</text>
 
-  <text x="48" y="392" fill="#ffd700" font-family="DejaVu Sans, sans-serif" font-size="18">Troque a foto do seu pet respondendo uma imagem com !petfoto</text>
+  <!-- Right Glass Info Panel -->
+  <rect x="346" y="42" width="632" height="436" rx="22" fill="#000000" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.14" />
+  <text x="374" y="84" fill="#48f5c7" font-family="${FONT_STACK}" font-size="17" font-weight="bold">🐾 COMPANHEIRO VIRTUAL  •  ${escRich(especie.toUpperCase())}</text>
+  <text x="374" y="134" fill="#ffffff" font-family="${FONT_STACK}" font-size="${fontSizeRichAuto(nomePet, 38, 18, 24)}" font-weight="bold">${escRich(nomePet.slice(0, 26))}</text>
+  <text x="374" y="168" fill="#cbd5e1" font-family="${FONT_STACK}" font-size="17">Humor: ${escRich(humor)}  •  Personalidade: ${escRich(personalidade)}  •  Look: ${escRich(roupa.slice(0, 18))}</text>
+
+  <!-- 4 Stat Bars -->
+  ${petBar(374, 196, 576, fome, '#f59e0b', 'SACIEDADE')}
+  ${petBar(374, 238, 576, feliz, '#ec4899', 'FELICIDADE')}
+  ${petBar(374, 280, 576, energia, '#06b6d4', 'ENERGIA')}
+  ${petBar(374, 322, 576, saude, '#22c55e', 'SAÚDE')}
+
+  <!-- XP Bar -->
+  <text x="374" y="382" fill="#fde047" font-family="${FONT_STACK}" font-size="15" font-weight="bold">PROGRESSO DE EVOLUÇÃO: XP ${xp} / ${xpMax}</text>
+  ${petBar(374, 392, 576, Math.round((xp / (xpMax || 100)) * 100), '#8b5cf6', 'EXPERIÊNCIA')}
+
+  <text x="374" y="454" fill="#94a3b8" font-family="${FONT_STACK}" font-size="15">📸 Troque a foto com !petfoto  •  Central completa: !menupet  •  Arena: !batalhapet @</text>
 </svg>`;
   return svgToPng(svg);
 }
@@ -1081,6 +1164,10 @@ module.exports = {
   normalizarTextoSvg,
   esc,
   escRaw,
+  escRich,
+  formatRichMentionsSvg,
+  fontSizeRichAuto,
+  FONT_STACK,
   svgToPng,
   bufferToDataUri,
   urlToDataUri,

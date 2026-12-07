@@ -554,7 +554,7 @@ async function handleMiraculousV20(cmd, ctx) {
       ornamento: '୨ৎ', iconeAcao: '🐞', iconeFala: '✨', iconePos: '🌟', iconePens: '💭',
       acao: `${pushName} lança o objeto do Talismã para o alto em direção aos céus de Paris`,
       fala: `MIRACULOUS LADYBUG!!`,
-      posFala: `Milhares de joaninhas cintilantes varrem todo o cenário da Yang House, consertando cada prédio, curando todos os ferimentos e devolvendo a paz a Paris`,
+      posFala: `Milhares de joaninhas cintilantes varrem todo o cenário do Grupo, consertando cada prédio, curando todos os ferimentos e devolvendo a paz a Paris`,
       pensamento: `Missão cumprida — Paris está segura mais uma vez!`,
       rodape: `Restauração completa concluída!`
     });

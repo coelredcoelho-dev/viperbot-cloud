@@ -4,6 +4,7 @@ const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal } = require('../utils/natal');
 const { gerarCardLevel, TEMAS_PERFIL } = require('../utils/graphics');
+const { baixarMidiaRapido } = require('../utils/mediaEngine');
 const { enviarInterativo, botaoRapido } = require('../utils/interactive');
 
 const PERFIL_MEDIA_DIR = path.join(__dirname, '..', 'assets', 'perfis_custom');
@@ -23,7 +24,7 @@ const ALL_PERFIL_CUSTOM_COMMANDS = [
   'setnick', 'setbio', 'setbanner', 'removerbanner', 'setavatar', 'removeravatar',
   'setcorperfil', 'setcorbarra', 'setopacidadebanner', 'settemaperfil', 'temasperfil',
   'setmolduraperfil', 'moldurasperfil', 'settituloperfil', 'setbadges', 'setpronome',
-  'setsigno', 'setaniversario', 'setmusicaperfil', 'setfraseperfil', 'setstatusperfil',
+  'setsigno', 'setaniversario', 'musicaperfil', 'músicaperfil', 'setmusicaperfil', 'removermusicaperfil', 'setfraseperfil', 'setstatusperfil',
   'setinstagram', 'settiktok', 'setcidade', 'setpersonagem', 'setcorborda', 'setfrase2', 'copiarlayout', 'resetperfil', 'ajudaperfil'
 ];
 
@@ -186,6 +187,9 @@ async function handlePerfilCustom(cmd, ctx) {
 
     if (card) {
       await sock.sendMessage(from, { image: card, caption: decorarNatal('Perfil VIP Completo', resumo), mentions: [alvoJid] }, { quoted: msg });
+      if (custom?.musicaAudioPath && fs.existsSync(custom.musicaAudioPath)) {
+        await sock.sendMessage(from, { audio: fs.readFileSync(custom.musicaAudioPath), mimetype: 'audio/mpeg', ptt: false }, { quoted: msg }).catch(() => {});
+      }
     } else {
       await sock.sendMessage(from, { text: decorarNatal('Perfil VIP Completo', resumo), mentions: [alvoJid] }, { quoted: msg });
     }
@@ -223,6 +227,79 @@ async function handlePerfilCustom(cmd, ctx) {
     p.opacidadeBanner = val / 100;
     saveDB('perfil_custom', db);
     await sock.sendMessage(from, { text: decorarNatal('Opacidade Salva!', `✦ Escurecimento do banner ajustado para *${val}%*! Veja com *!perfil*.`) }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'removermusicaperfil') {
+    p.musica = '';
+    if (p.musicaAudioPath && fs.existsSync(p.musicaAudioPath)) {
+      try { fs.unlinkSync(p.musicaAudioPath); } catch {}
+    }
+    p.musicaAudioPath = null;
+    saveDB('perfil_custom', db);
+    await sock.sendMessage(from, { text: decorarNatal('Música do Perfil Removida', '◈ A música e o áudio do seu *!perfil* foram removidos!') }, { quoted: msg });
+    return true;
+  }
+
+  if (['musicaperfil', 'músicaperfil', 'setmusicaperfil'].includes(cmd)) {
+    const mUnw = desembrulhar(msg.message);
+    const qUnw = desembrulhar(mUnw?.extendedTextMessage?.contextInfo?.quotedMessage);
+    let audioBuf = null;
+    for (const f of [mUnw, qUnw].filter(Boolean)) {
+      if (f.audioMessage) {
+        const stream = await downloadContentFromMessage(f.audioMessage, 'audio');
+        let b = Buffer.from([]);
+        for await (const c of stream) b = Buffer.concat([b, c]);
+        audioBuf = b;
+        break;
+      }
+    }
+
+    if (!textoArg && !audioBuf) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '🎵 Música / Áudio do Perfil VIP',
+          'Escolha a música que vai tocar quando alguém abrir o seu *!perfil*:\n' +
+          '› *!musicaperfil Super Fantástico* _(o bot busca e salva o áudio automaticamente!)_\n' +
+          '› Ou *responda um áudio* com *!musicaperfil Nome da Música*!\n' +
+          '› Remover depois: *!removermusicaperfil*'
+        )
+      }, { quoted: msg });
+      return true;
+    }
+
+    const tituloMus = textoArg.slice(0, 42) || 'Áudio Personalizado';
+    p.musica = tituloMus;
+    const destAud = path.join(PERFIL_MEDIA_DIR, `musica_${safeId}.mp3`);
+
+    if (audioBuf && audioBuf.length > 1000) {
+      fs.writeFileSync(destAud, audioBuf);
+      p.musicaAudioPath = destAud;
+      saveDB('perfil_custom', db);
+      await sock.sendMessage(from, { text: decorarNatal('🎵 Áudio do Perfil Salvo!', `✦ *Música:* ${tituloMus}\n◈ Agora toda vez que alguém usar *!perfil*, o áudio será enviado junto com seu card VIP!`) }, { quoted: msg });
+      return true;
+    }
+
+    // Busca e baixa automaticamente o áudio da música escolhida (YouTube/SoundCloud/Deezer)!
+    await sock.sendMessage(from, { text: decorarNatal('🎵 Buscando Música do Perfil...', `◈ Procurando o áudio de *"${tituloMus}"* para salvar no seu perfil VIP...`) }, { quoted: msg });
+    try {
+      const dl = await baixarMidiaRapido(tituloMus, 'mp3');
+      if (dl?.buffer && dl.buffer.length > 3000) {
+        fs.writeFileSync(destAud, dl.buffer);
+        p.musica = (dl.titulo || tituloMus).slice(0, 42);
+        p.musicaAudioPath = destAud;
+        saveDB('perfil_custom', db);
+        await sock.sendMessage(from, {
+          text: decorarNatal('🎵 Música do Perfil Salva!', `✦ *Faixa:* ${p.musica}\n◈ Áudio salvo! Sempre que abrirem seu *!perfil*, essa música será enviada junto!`)
+        }, { quoted: msg });
+        await sock.sendMessage(from, { audio: dl.buffer, mimetype: dl.mimetype || 'audio/mpeg', ptt: false }, { quoted: msg }).catch(() => {});
+        return true;
+      }
+    } catch {}
+
+    // Se a API falhar, salva pelo menos o nome no card!
+    saveDB('perfil_custom', db);
+    await sock.sendMessage(from, { text: decorarNatal('🎵 Música Salva no Card', `✦ Nome *"${tituloMus}"* salvo no card do *!perfil*! (Dica: você também pode responder qualquer áudio com *!musicaperfil ${tituloMus}* para anexar o som.)`) }, { quoted: msg });
     return true;
   }
 
@@ -323,7 +400,7 @@ async function handlePerfilCustom(cmd, ctx) {
     setmusicaperfil: ['musica', 'Música Favorita', 28, 'Second Chance'],
     setfraseperfil:  ['frase', 'Frase Assinatura', 95, 'Cada coração tem sua própria melodia.'],
     setstatusperfil: ['status', 'Status / Humor', 24, 'Em missão em Paris'],
-    setinstagram:    ['instagram', 'Instagram RP', 28, '@luka.yanghouse'],
+    setinstagram:    ['instagram', 'Instagram RP', 28, '@usuario.oficial'],
     settiktok:       ['tiktok', 'TikTok RP', 28, '@lukacouffaine.rp'],
     setcidade:       ['cidade', 'Cidade no Perfil', 24, 'Paris, França'],
     setpersonagem:   ['personagem', 'Personagem Favorito', 26, 'Luka Couffaine'],

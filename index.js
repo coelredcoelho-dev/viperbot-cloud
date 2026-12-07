@@ -111,6 +111,7 @@ const { handlePetsV23, ALL_PETS_V23_COMMANDS } = require('./modules/petsV23');
 const { handleFamiliaV23, registrarInteracaoFamilia, ALL_FAMILIA_V23_COMMANDS } = require('./modules/familiaV23');
 const { handlePokemonV23, processarSpawnPokemonMensagem, ALL_POKEMON_V23_COMMANDS } = require('./modules/pokemonV23');
 const { handleBotIAV23, comandoEstaRestritoNoGrupo, autoCardEstaAtivo, ALL_BOT_IA_V23_COMMANDS } = require('./modules/botIAV23');
+const { handleRpgIAV24, ALL_RPG_IA_V24_COMMANDS } = require('./modules/rpgIAV24');
 const { gerarCardUniversalAuto } = require('./utils/cardsV23');
 
 // Lista limpa de comandos principais priorizados para sugestão quando o usuário digita errado
@@ -127,7 +128,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -521,8 +522,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v23.0 Mega Atualização conectado! (｡•̀ᴗ-)✧');
-      console.log('  › 49 Categorias · Auto-Cards HD, Redes Sociais, Pets v2.3, Família 2.0, Pokémon & /bot IA · Termux & Nuvem 24h');
+      console.log('  ✦ ViperBot v24.0 Super Rede & RPG IA conectado! (｡•̀ᴗ-)✧');
+      console.log('  › 50 Categorias · Perfis Próprios, Timelines IA, DM Interativa, RPG IA, Auto-Cards & YouTube Fix · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
   });
@@ -684,7 +685,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       if (!corpoCmd) continue;
 
       const partes = corpoCmd.split(/\s+/);
-      const cmd = (partes.shift() || '').toLowerCase();
+      const cmdRaw = (partes.shift() || '').toLowerCase();
+      const cmd = COMANDOS_PARA_SUGESTAO.includes(cmdRaw) ? cmdRaw : cmdRaw.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       // Ignora pontuação solta tipo "!!!" ou "???"
       if (!/^[a-z0-9à-ÿ_-]+$/i.test(cmd)) continue;
 
@@ -706,7 +708,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         get(target, prop) {
           if (prop === 'sendMessage') {
             return async (jid, content, opts) => {
-              const ehTextoPuro = content && typeof content.text === 'string' && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 28 && content.text.length <= 1650 && !content.text.includes('╭─ ୨ৎ');
+              const ehPlacaSimih = content && typeof content.text === 'string' && (content.text.includes('𝑨𝒄̧𝒂̃𝒐') || content.text.includes('Ação Pós-Fala') || content.text.includes('Página '));
+              const ehTextoPuro = content && typeof content.text === 'string' && !ehPlacaSimih && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 24 && content.text.length <= 1650;
               if (ehTextoPuro) {
                 try {
                   const cardBuf = gerarCardUniversalAuto({
@@ -774,6 +777,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleAjuda,
             handlePerfilCustom,
             handleJogosV19,
+            handleRpgIAV24,
             handleJogosV23,
             handleRedesSociaisV23,
             handlePetsV23,

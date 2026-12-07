@@ -126,7 +126,7 @@ async function handlePersonalizar(cmd, ctx) {
 
   if (cmd === 'setnomebot') {
     if (!textoArg) {
-      await sock.sendMessage(from, { text: decorarNatal('Nome do Bot', 'Informe o novo nome! Ex: *!setnomebot LukaBot · Yang House*') }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('Nome do Bot', 'Informe o novo nome! Ex: *!setnomebot LukaBot · Comunidade*') }, { quoted: msg });
       return true;
     }
     updateGroupSettings(from, 'pers', { nomeBot: textoArg.slice(0, 36) });

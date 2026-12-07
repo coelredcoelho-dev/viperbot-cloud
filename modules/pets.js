@@ -32,7 +32,7 @@ function getPet(db, userId, pushName) {
   if (!db[userId]) {
     db[userId] = {
       dono: pushName,
-      nome: `Bolinha de ${pushName.split(' ')[0]}`,
+      nome: `Bolinha (${String(pushName || 'Pet').trim().slice(0, 14)})`,
       especie: 'Vira-Lata Caramelo',
       nivel: 1,
       xp: 0,
@@ -40,10 +40,10 @@ function getPet(db, userId, pushName) {
       felicidade: 85,
       energia: 90,
       saude: 100,
-      roupa: 'Gorro de Papai Noel',
+      roupa: 'Coleira Estelar',
       humor: 'Alegre',
       truques: [],
-      bio: 'Melhor companheiro de Natal!',
+      bio: 'Melhor companheiro de aventuras!',
       fotoPath: null
     };
   }

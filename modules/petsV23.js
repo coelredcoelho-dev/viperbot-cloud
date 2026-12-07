@@ -31,7 +31,7 @@ const PERSONALIDADES_PET = [
 
 const HABILIDADES_POR_ESTAGIO = [
   'Investida Veloz', 'Olhar Fofo (Reduz ATK inimigo)', 'Escudo de Patinhas',
-  'Uivo Inspirador (+20% Crítico)', 'Aura Lendária da Yang House'
+  'Uivo Inspirador (+20% Crítico)', 'Aura Lendária do Grupo'
 ];
 
 const CONSUMIVEIS_PET = {

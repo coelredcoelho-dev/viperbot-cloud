@@ -251,7 +251,7 @@ async function gerarPrintInstaPost({
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const fotoUri = fotoBuf ? bufferToDataUri(fotoBuf) : null;
 
-  const userLimpo = normalizarTextoSvg(usuario).replace(/^@/, '').replace(/\s+/g, '').slice(0, 28) || 'yanghouse.paris';
+  const userLimpo = normalizarTextoSvg(usuario).replace(/^@/, '').replace(/\s+/g, '').slice(0, 28) || 'perfil.oficial';
   const localLimpo = local ? normalizarTextoSvg(local).slice(0, 34) : '';
   const capLinhas = wrapLines(`${userLimpo}  ${legenda}`, 44, 4);
 
@@ -396,7 +396,7 @@ async function gerarPrintInstaStory({
  * 5. PRINT REALISTA: TIKTOK POST / VIDEO SCREENSHOT
  */
 async function gerarPrintTikTok({
-  arroba = '@yanghouse.oficial',
+  arroba = '@perfil.oficial',
   legenda = 'Bastidores da patrulha noturna em Paris #miraculous #paris',
   musica = 'Som original - Luka Couffaine',
   curtidas = '48.2K',
@@ -524,7 +524,7 @@ async function gerarPrintSpotify({
     <clipPath id="spCover"><rect x="70" y="90" width="580" height="520" rx="20" /></clipPath>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#spBg)" />
-  <text x="${w/2}" y="54" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">TOCANDO AGORA · YANG HOUSE</text>
+  <text x="${w/2}" y="54" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">TOCANDO AGORA · Comunidade</text>
   ${fotoUri
     ? `<image href="${fotoUri}" x="70" y="90" width="580" height="520" preserveAspectRatio="xMidYMid slice" clip-path="url(#spCover)" />`
     : `<rect x="70" y="90" width="580" height="520" rx="20" fill="#18181b" stroke="#2dd4bf" stroke-width="3" />
@@ -550,7 +550,7 @@ async function gerarPrintSpotify({
  */
 async function gerarPrintWhatsApp({
   nome = 'Luka Couffaine',
-  texto = 'A melodia da Yang House esta incrivel hoje!',
+  texto = 'A melodia do Grupo esta incrivel hoje!',
   hora = '21:30',
   avatarBuf = null,
   avatarUrl = null
@@ -614,7 +614,7 @@ async function gerarCardEspecialV20({
   <text x="350" y="144" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="${titSize}" font-weight="bold">${esc(titulo)}</text>
   <text x="350" y="182" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold">${esc(subtitulo.slice(0, 52))}</text>
   ${detLinhas.map((d, idx) => `<text x="350" y="${234 + idx * 36}" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="18">• ${esc(String(d).slice(0, 56))}</text>`).join('')}
-  <text x="900" y="410" text-anchor="end" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="14">VIPERBOT v20 · YANG HOUSE</text>
+  <text x="900" y="410" text-anchor="end" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="14">VIPERBOT v20 · Comunidade</text>
 </svg>`;
   return svgToPng(svg);
 }

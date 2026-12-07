@@ -82,7 +82,7 @@ function iniciarRotinaAniversarios(getSockFn) {
             tipo: 'aniversario',
             titulo: `ANIVERSARIANTE DO DIA · ${hoje.ddmm}`,
             nomeAlvo: info.nome || `@${numLimpo(userJid)}`,
-            mensagem: 'A Yang House inteira deseja um ano incrível, cheio de saúde, alegria e momentos épicos!',
+            mensagem: 'a Comunidade inteira deseja um ano incrível, cheio de saúde, alegria e momentos épicos!',
             avatarUrl: avUrl
           });
 
@@ -188,7 +188,7 @@ async function handleComemoracoesV22(cmd, ctx) {
       tipo: 'aniversario',
       titulo: 'FELIZ ANIVERSÁRIO!',
       nomeAlvo: alvoNome,
-      mensagem: `${pushName} e toda a Yang House desejam um dia inesquecível cheio de alegria!`,
+      mensagem: `${pushName} e toda a Comunidade desejam um dia inesquecível cheio de alegria!`,
       avatarUrl: avUrl
     });
 
@@ -219,7 +219,7 @@ async function handleComemoracoesV22(cmd, ctx) {
       tit: '🥚 OVADA DE ANIVERSÁRIO!!',
       frases: [
         (p, a) => `🥚 *SPLASH!!* *${p}* quebrou *3 ovos* direto no topo da cabeça de ${a}!! Só falta a farinha pra assar o bolo! 🤣🎂`,
-        (p, a) => `🥚 *${p}* lançou uma dúzia de ovos certeiros em ${a} no clássico ritual de aniversário da Yang House!!`
+        (p, a) => `🥚 *${p}* lançou uma dúzia de ovos certeiros em ${a} no clássico ritual de aniversário do Grupo!!`
       ]
     },
     jogarterra: {
@@ -245,7 +245,7 @@ async function handleComemoracoesV22(cmd, ctx) {
     jogarconfete: {
       tit: '🎊 EXPLOSÃO DE CONFETES!!',
       frases: [
-        (p, a) => `🎊 *BOOM!!* *${p}* estourou um canhão de confetes brilhantes e serpentinas em cima de ${a}!! Festa total na Yang House!! ✨🥳`
+        (p, a) => `🎊 *BOOM!!* *${p}* estourou um canhão de confetes brilhantes e serpentinas em cima de ${a}!! Festa total no Grupo!! ✨🥳`
       ]
     }
   };
@@ -298,7 +298,7 @@ async function handleComemoracoesV22(cmd, ctx) {
     }
     const card = await gerarCardComemoracao({
       tipo: 'natal',
-      titulo: 'FELIZ NATAL · YANG HOUSE! ❄',
+      titulo: 'FELIZ NATAL · Comunidade! ❄',
       nomeAlvo: 'Para Todos do Grupo!',
       mensagem: `${pushName} deseja a todos um Natal inesquecível, cheio de luz, paz e união!`
     });

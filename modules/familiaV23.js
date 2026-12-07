@@ -100,7 +100,7 @@ async function handleFamiliaV23(cmd, ctx) {
 
   if (cmd === 'menufamilia') {
     const corpo =
-      `👨‍👩‍👧‍👦 SISTEMA DE FAMÍLIA 2.0 · YANG HOUSE\n` +
+      `👨‍👩‍👧‍👦 SISTEMA DE FAMÍLIA 2.0 · Comunidade\n` +
       `• Criar / Árvore: !criarfamilia <nome> · !arvorefamilia · !fotofamilia (ou remover)\n` +
       `• Moradia Evolutiva: !moradia (Cabana -> Casa -> Sobrado -> Mansão -> Castelo +25%!)\n` +
       `• Cofre & Economia: !cofrefamilia · !depositarfamilia <valor> · !sacarfamilia <valor> · !dividirheranca\n` +

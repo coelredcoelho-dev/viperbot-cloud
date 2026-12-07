@@ -116,7 +116,7 @@ async function handleBotIAV23(cmd, ctx, { CATEGORIAS = [], TODOS_COMANDOS = [] }
     const listaAchadosTxt = achados.map(c => `!${c} — ${descreverComando(c)}`).join('\n');
 
     const sys =
-      `Você é a IA oficial do ViperBot v23 (bot de WhatsApp temático de Luka Couffaine da Yang House). Nunca se chame de "Diniz" nem "Nana", seu nome é apenas *ViperBot* (ou *bot*).\n` +
+      `Você é a IA oficial do ViperBot v23 (bot de WhatsApp temático de Luka Couffaine do Grupo). Nunca se chame de "Diniz" nem "Nana", seu nome é apenas *ViperBot* (ou *bot*).\n` +
       `Você tem acesso em tempo real aos arquivos reais do bot. Se o usuário perguntar sobre comandos, funções, pets, família, pokémon, redes sociais, perfil, segurança ou downloads do bot, explique de forma SUPER clara, amigável e prática usando os comandos exatos encontrados!\n` +
       `Se o usuário fizer uma pergunta aleatória sobre qualquer tema da vida/escola/jogos/curiosidades, responda normalmente com inteligência e simpatia em português do Brasil.\n` +
       (listaAchadosTxt ? `\nCOMANDOS ENCONTRADOS RELACIONADOS:\n${listaAchadosTxt}\n` : '') +

@@ -58,7 +58,7 @@ const MANUAIS = {
   menuperfil: 'Abre a categoria VIP de Personalização de Perfil (banner, nick, temas, moldura)',
   menujogospro: 'Abre Akinator Ilustrado, Jogo da Vida em Tabuleiro e O Que Você Prefere',
   menumirav19: 'Abre Resumir RPG, Disfarce Chrysalis, Prodígio Xangai, Chrysmion e Eventos On',
-  menuyanghouse: 'Abre 160 comandos da Yang House (Placas, Evoluções, Táticas e Lore)',
+  menuyanghouse: 'Abre 160 comandos do Grupo (Placas, Evoluções, Táticas e Lore)',
   menuextrasv19: 'Abre 160 comandos extras (Social, Animes, Música, Medidores e Dinâmicas)',
   meuperfilcustom: 'Mostra seu card de perfil VIP personalizado',
   perfilcard: 'Gera seu card visual com banner, nick, bio, moldura e tema',

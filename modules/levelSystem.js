@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
 const { loadDB, saveDB } = require('../utils/db');
@@ -194,6 +195,9 @@ async function handleLevelAndUtils(cmd, ctx) {
       ),
       mentions: [alvoJid]
     }, { quoted: msg });
+    if (customAlvo?.musicaAudioPath && fs.existsSync(customAlvo.musicaAudioPath)) {
+      await sock.sendMessage(from, { audio: fs.readFileSync(customAlvo.musicaAudioPath), mimetype: 'audio/mpeg', ptt: false }, { quoted: msg }).catch(() => {});
+    }
     return true;
   }
 

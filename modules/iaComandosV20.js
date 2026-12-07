@@ -20,7 +20,7 @@ const IA_TEXT_CMDS = {
   iafichaoc:       ['Ficha de OC Miraculous IA',  'Crie uma ficha completa de personagem OC para RPG de Miraculous (Nome, Idade, Personalidade, Miraculous, Kwami, Poder, Arma, História) com tema:'],
   iabio:           ['Bio Estilizada por IA',      'Crie 3 opções de bio estilizadas e curtas (com símbolos bonitos) para perfil do WhatsApp/Instagram sobre:'],
   iadialogo:       ['Diálogo de Personagens IA',  'Escreva um diálogo natural, emocionante e fiel aos personagens em PT-BR sobre:'],
-  iaplot:          ['Plot Twist / Enredo IA',     'Crie 3 ideias criativas de enredo principal para o RPG da Yang House envolvendo:'],
+  iaplot:          ['Plot Twist / Enredo IA',     'Crie 3 ideias criativas de enredo principal para o RPG do Grupo envolvendo:'],
   iaakuma:         ['Conceito de Akuma IA',       'Crie um conceito rápido de Ultrakuma de Chrysalis (nome, objeto, poder e fraqueza) com o tema:'],
   iasentimonstro:  ['Conceito Sentimonstro IA',   'Crie um Sentimonstro original do Miraculous do Pavão (nome, emoção, objeto do Amok e poder) com base em:'],
   iatwist:         ['Reviravolta Surpresa IA',    'Crie uma reviravolta chocante e genial para agitar o RPG agora envolvendo:'],
@@ -65,7 +65,7 @@ const IA_TEXT_CMDS = {
   iareview:        ['Crítica / Review IA',        'Escreva uma review divertida com nota de 0 a 10 sobre:'],
   iafatos:         ['Curiosidades por IA',        'Liste 4 curiosidades fascinantes e pouco conhecidas sobre:'],
   iateoria:        ['Teoria Maluca Miraculous IA','Crie uma teoria mirabolante mas convincente da 6ª/7ª temporada de Miraculous sobre:'],
-  iamissao:        ['Missão Secreta RPG IA',      'Crie uma missão secreta urgente para os heróis da Yang House (objetivo, local, obstáculo e recompensa) sobre:'],
+  iamissao:        ['Missão Secreta RPG IA',      'Crie uma missão secreta urgente para os heróis do Grupo (objetivo, local, obstáculo e recompensa) sobre:'],
   iadesafio:       ['Desafio Criativo IA',        'Crie um desafio divertido e seguro para movimentar o grupo do WhatsApp envolvendo:'],
   iaevento:        ['Planejar Evento RPG IA',     'Crie um roteiro completo de evento especial para a house de RPG (tema, atividades, premiação) sobre:'],
   iaboss:          ['Chefão de Raid RPG IA',      'Crie um Chefão épico de RPG (nome, HP, 3 ataques especiais e loot lendário) baseado em:'],
@@ -112,9 +112,9 @@ async function handleIAComandosV20(cmd, ctx) {
   // 2. COMANDOS DE IA DE TEXTO / RPG / SOCIAL (52 comandos!)
   if (IA_TEXT_CMDS[cmd]) {
     const [titulo, instrucao] = IA_TEXT_CMDS[cmd];
-    const entrada = textoArg || escolher(['Luka Couffaine e Viperion em Paris', 'Yang House RPG Miraculous', 'Chrysalis e os Ultrakumas da 6ª temporada', 'Uma noite musical no Barco Liberty']);
+    const entrada = textoArg || escolher(['Luka Couffaine e Viperion em Paris', 'Comunidade RPG Miraculous', 'Chrysalis e os Ultrakumas da 6ª temporada', 'Uma noite musical no Barco Liberty']);
     const sys =
-      `Você é a IA criativa oficial do ViperBot v20 (bot de WhatsApp temático de Luka Couffaine / Miraculous da Yang House).\n` +
+      `Você é a IA criativa oficial do ViperBot v20 (bot de WhatsApp temático de Luka Couffaine / Miraculous do Grupo).\n` +
       `Responda sempre em português do Brasil, de forma criativa, organizada, envolvente e sem enrolação (máximo 14 linhas).`;
     const resp = await chamarLLMReal(sys, [], `${instrucao}\n"${entrada}"`);
 

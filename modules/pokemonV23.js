@@ -130,7 +130,7 @@ async function handlePokemonV23(cmd, ctx) {
       `• Coleção & Card: !pokedex [pág] · !meuspokemons · !evoluirpokemon <nº>\n` +
       `• Treino Rápido: !treinarpokemon <nº> · !repetirtreino (!rtreino) · !pocaoxp <nº>\n` +
       `• Batalha & Loja: !batalhapokemon @membro · !lojapokemon · !comprarpokebola · !comprarpocaoxp`;
-    const card = gerarCardUniversalAuto({ titulo: 'CENTRAL POKÉMON · YANG HOUSE', corpo, categoria: 'SISTEMA POKÉMON v23', cor1: '#450a0a', cor2: '#1e1b4b', accent: '#facc15' });
+    const card = gerarCardUniversalAuto({ titulo: 'CENTRAL POKÉMON · Comunidade', corpo, categoria: 'SISTEMA POKÉMON v23', cor1: '#450a0a', cor2: '#1e1b4b', accent: '#facc15' });
     await sock.sendMessage(from, card ? { image: card, caption: decorarNatal('⚡ Menu Pokémon', corpo) } : { text: decorarNatal('⚡ Menu Pokémon', corpo) }, { quoted: msg });
     return true;
   }

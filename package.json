@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "23.0.0",
-  "description": "ViperBot v23.0 Mega Atualizacao - Auto-Cards HD, Redes Sociais + Perfis + Thread, Pets v2.3, Familia 2.0, Pokemon + Pokedex, Jogos Neon, TikTokSearch, /bot IA & Kwamis Corrigidos",
+  "version": "24.0.0",
+  "description": "ViperBot v24.0 - Perfis Proprios (X/Insta/TikTok/Zap) c/ Emojis & Tumblr, Timelines Interativas, DM 2-Pessoas, Tweets Sem Limite c/ @Azul & Midias, IA Comentarios, Musica no Perfil VIP, RPG IA, Pet Card Redesign & YouTube Multi-Relay",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

@@ -126,7 +126,7 @@ const EVENTOS_CASAS_VIDA = [
   { t: 'Consertou o Carro', d: 'Pneu furado no meio da chuva — oficina cobrou caro.', money: -2400, fel: -5 },
   { t: 'Promoção no Trabalho!', d: 'Seu chefe elogiou sua criatividade e subiu seu bônus!', money: 7000, fel: 12 },
   { t: 'Adotou um Pet Fofo', d: 'Um gatinho entrou na sua casa e aumentou sua alegria!', money: -900, fel: 16 },
-  { t: 'Festa da Yang House!', d: 'Você organizou um encontrão épico com toda a galera.', money: -1500, fel: 14 },
+  { t: 'Festa do Grupo!', d: 'Você organizou um encontrão épico com toda a galera.', money: -1500, fel: 14 },
   { t: 'Investimento Rendendo!', d: 'Suas ações valorizaram muito nesta semana!', money: 6800, fel: 10 },
   { t: 'Dia de Chuva Calma', d: 'Ficou em casa maratonando séries com chocolate quente.', money: -300, fel: 11 },
   { t: 'Prêmio de Destaque!', d: 'Você venceu um concurso criativo na cidade!', money: 8500, fel: 15 }

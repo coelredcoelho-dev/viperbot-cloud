@@ -208,7 +208,7 @@ async function handleGolds(cmd, ctx) {
   // ==================== LOJA COMPLETA DA CIVILIZAÇÃO ====================
   if (cmd === 'lojacivilizacao' || cmd === 'catalogogolds') {
     const corpo =
-      `🏙️ *CONSTRUA SUA CIVILIZAÇÃO NA YANG HOUSE!*\n\n` +
+      `🏙️ *CONSTRUA SUA CIVILIZAÇÃO no Grupo!*\n\n` +
       `💼 *Empregos (${dbData.empregos.length}):* use *!emprego* _(ex: !emprego prefeito, !emprego astronauta, !emprego musico)_\n` +
       `🏠 *Imóveis & Mansões (${dbData.casas.length}):* use *!casa* _(ex: !casabarcoliberty, !casacasteloparis, !casailhaprivada)_\n` +
       `🛋️ *Móveis (${dbData.moveis.length}):* use *!movel* _(ex: !movelpcgamer, !movelpiscina)_\n` +

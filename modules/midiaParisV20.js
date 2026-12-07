@@ -27,17 +27,16 @@ const ALL_MIDIA_PARIS_COMMANDS = [
   'postia', 'ajudaprints',
   // Portal Automático de Notícias & Tweets em Plaquinha (Grupo Instagram/Redes!)
   'noticiasparis', 'autopostparis', 'tweetparis', 'noticiaparis',
-  'faclubeparis', 'fofocaparis', 'ladyblogia', 'tendenciasparis'
+  'faclubeparis', 'fofocaparis', 'ladyblogia', 'tendenciasparis', 'portalnoticias', 'noticiasgerais', 'jornal'
 ];
 
 const CONTAS_PARIS = [
-  { nome: 'TVi Paris · Plantão', arroba: '@TViParisOficial', tipo: 'portal de notícias sério e urgente de Paris (Nadja Chamack)', icone: '📺' },
-  { nome: 'Ladyblog Oficial', arroba: '@LadyblogAlya', tipo: 'blog apaixonado pelos heróis de Paris escrito por Alya Césaire', icone: '🐞' },
-  { nome: 'Fã-Clube Viperion & Luka', arroba: '@ViperionMelodiaBR', tipo: 'fã-clube super animado elogiando Luka Couffaine / Viperion e sua música', icone: '🐍' },
-  { nome: 'Fofocas de Paris', arroba: '@ChoqueiParisRP', tipo: 'página de fofocas e trends sobre a Yang House e os heróis de Paris', icone: '👀' },
-  { nome: 'Fã-Clube Chat Noir', arroba: '@GatinhoDeParisFC', tipo: 'fã-clube apaixonado pelas piadas e charme do Chat Noir', icone: '🐾' },
-  { nome: 'Jornal Le Parisien', arroba: '@LeParisienNews', tipo: 'portal jornalístico elegante cobrindo eventos, moda e alertas de Ultrakumas', icone: '🗞️' },
-  { nome: 'Trends Yang House', arroba: '@YangHouseTrends', tipo: 'conta de trending topics comentando os acontecimentos mais quentes do RPG', icone: '✨' }
+  { nome: 'Plantão Notícias · Ao Vivo', arroba: '@PlantaoNoticiasBR', tipo: 'portal jornalístico formal e ágil trazendo manchetes de cultura, ciência, tecnologia e eventos', icone: '📺' },
+  { nome: 'Diário de Paris', arroba: '@DiarioDeParisNews', tipo: 'jornal elegante cobrindo cultura, música, eventos e notícias gerais', icone: '🗞️' },
+  { nome: 'Radar Cultura & Pop', arroba: '@RadarCulturaPop', tipo: 'portal de notícias de música, cinema, séries e entretenimento', icone: '🎬' },
+  { nome: 'Giro Tech & Games', arroba: '@GiroTechGames', tipo: 'portal de novidades sobre jogos, tecnologia e internet', icone: '🎮' },
+  { nome: 'Trends do Momento', arroba: '@TrendsOficialBR', tipo: 'conta de trending topics resumindo os assuntos mais comentados do dia', icone: '✨' },
+  { nome: 'Ladyblog Oficial', arroba: '@LadyblogNews', tipo: 'portal especializado em notícias de heróis e acontecimentos em Paris', icone: '🐞' }
 ];
 
 const contadorAutoPost = new Map();
@@ -70,14 +69,14 @@ async function gerarPostParisIA(temaOpcional = '', contaForcada = null) {
   const tema = temaOpcional || escolher([
     'avistamento misterioso de borboletas roxas perto da Torre Eiffel',
     'show acústico surpresa no Barco Liberty reunindo os jovens de Paris',
-    'rumores de um novo herói ou fusão na Yang House',
+    'rumores de um novo herói ou fusão no Grupo',
     'baile de máscaras e looks de gala comentados em toda Paris',
     'patrulha noturna emocionante de Ladybug, Chat Noir e Viperion',
     'polêmica viral entre estudantes e influenciadores em Paris'
   ]);
 
   const sys =
-    `Você escreve posts curtos, super realistas e divertidos em português do Brasil para a conta "${conta.nome}" (${conta.arroba}), que é um(a) ${conta.tipo} no universo de Miraculous (Temporada 6, Yang House).\n` +
+    `Você escreve posts curtos, super realistas e divertidos em português do Brasil para a conta "${conta.nome}" (${conta.arroba}), que é um(a) ${conta.tipo} no universo de Miraculous (Temporada 6, Comunidade).\n` +
     `Tema do post: "${tema}".\n` +
     `Retorne APENAS JSON puro válido:\n` +
     `{"texto":"texto do tweet/notícia (máximo 220 caracteres, com hashtags de Paris)","manchete":"título curto em até 7 palavras","views":"ex: 84K","likes":"ex: 12.4K","rts":"ex: 1.9K","coments":"ex: 432","promptImg":"descrição curta em inglês para foto do post em Paris"}`;
@@ -96,7 +95,7 @@ async function gerarPostParisIA(temaOpcional = '', contaForcada = null) {
   return {
     conta,
     manchete: `URGENTE EM PARIS: ${tema.slice(0, 42).toUpperCase()}`,
-    texto: `GENTE?! Acabou de acontecer em Paris: ${tema}! Fontes ligadas à Yang House já estão de olho em tudo. Quem aí também viu? #Paris #Miraculous #YangHouse`,
+    texto: `GENTE?! Acabou de acontecer em Paris: ${tema}! Fontes ligadas ao Grupo já estão de olho em tudo. Quem aí também viu? #Paris #Miraculous #YangHouse`,
     views: `${Math.floor(Math.random() * 140) + 25}K`,
     likes: `${Math.floor(Math.random() * 25) + 4}.${Math.floor(Math.random() * 9)}K`,
     rts: `${Math.floor(Math.random() * 800) + 120}`,
@@ -114,7 +113,7 @@ function montarPlaquinhaTweetParis(post) {
     acao: `${post.conta.nome} acaba de publicar uma nova atualização quente nos trending topics de Paris`,
     fala: post.texto,
     posFala: `💬 ${post.coments} comentários  ·  🔁 ${post.rts} reposts  ·  ❤️ ${post.likes} curtidas  ·  👁️ ${post.views} views`,
-    pensamento: `Os comentários da Yang House já estão fervendo com essa novidade!`,
+    pensamento: `Os comentários do Grupo já estão fervendo com essa novidade!`,
     rodape: `Portal Automático de Paris · Desative com !noticiasparis off`
   });
 }
@@ -331,7 +330,7 @@ async function handleMidiaParisV20(cmd, ctx) {
     const partes = textoArg.split('|').map(x => x.trim());
     const png = await gerarPrintTikTok({
       arroba: partes[0] || '@' + pushName.toLowerCase().replace(/\s+/g, ''),
-      legenda: partes[1] || 'Tendência nova da Yang House! #paris #miraculous',
+      legenda: partes[1] || 'Tendência nova do Grupo! #paris #miraculous',
       musica: partes[2] || `Som original - ${pushName}`,
       avatarUrl, fotoBuf: foto
     });
@@ -347,7 +346,7 @@ async function handleMidiaParisV20(cmd, ctx) {
       portal: ehLady ? 'LADYBLOG · EXCLUSIVO DE PARIS' : 'TVi PARIS · PLANTÃO AO VIVO',
       corPortal: ehLady ? '#e11d48' : '#dc2626',
       manchete: partes[0] || (ehLady ? 'HERÓIS SALVAM PARIS MAIS UMA VEZ!' : 'ALERTA DE ULTRAKUMA NO CENTRO DE PARIS!'),
-      subtitulo: partes[1] || (ehLady ? 'Por Alya Césaire · Cobertura exclusiva da Yang House' : 'Nadja Chamack ao vivo · Fique ligado nas atualizações!'),
+      subtitulo: partes[1] || (ehLady ? 'Por Alya Césaire · Cobertura exclusiva do Grupo' : 'Nadja Chamack ao vivo · Fique ligado nas atualizações!'),
       fotoBuf: foto
     });
     if (png) await sock.sendMessage(from, { image: png, caption: decorarNatal(ehLady ? 'Matéria Ladyblog!' : 'Plantão TVi Paris!', '📺 Print de notícia gerado!') }, { quoted: msg });
@@ -370,7 +369,7 @@ async function handleMidiaParisV20(cmd, ctx) {
     const partes = textoArg.split('|').map(x => x.trim());
     const png = await gerarPrintWhatsApp({
       nome: partes[0] || pushName,
-      texto: partes[1] || partes[0] || 'Oi! Tudo bem na Yang House?',
+      texto: partes[1] || partes[0] || 'Oi! Tudo bem no Grupo?',
       hora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
       avatarUrl
     });
@@ -381,7 +380,7 @@ async function handleMidiaParisV20(cmd, ctx) {
   // ==================== 6. POST AUTOMÁTICO COMPLETO POR IA (!postia insta/x/story/dm/tvi/ladyblog <tema>) ====================
   if (cmd === 'postia') {
     const tipo = (args[0] || 'x').toLowerCase();
-    const tema = args.slice(1).join(' ').trim() || 'heróis de Paris na Yang House';
+    const tema = args.slice(1).join(' ').trim() || 'heróis de Paris no Grupo';
     await sock.sendMessage(from, { text: decorarNatal('IA Social · Gerando Post', `🤖 Criando imagem + texto + print estilo *${tipo.toUpperCase()}* sobre *"${tema}"*...`) }, { quoted: msg });
 
     const post = await gerarPostParisIA(tema);
@@ -419,14 +418,14 @@ async function handleMidiaParisV20(cmd, ctx) {
       text: decorarNatal(
         `Portal IA de Paris · ${novo ? 'ATIVADO ✦' : 'DESATIVADO'}`,
         novo
-          ? `📱 *Ativado neste grupo!* A cada *${intervalo} mensagens*, a IA vai postar automaticamente tweets em plaquinha + print de portais de notícias de Paris, fã-clubes e fofocas da Yang House!\n› Você também pode disparar na hora com *!tweetparis*, *!noticiaparis*, *!faclubeparis* ou *!fofocaparis*!`
+          ? `📱 *Ativado neste grupo!* A cada *${intervalo} mensagens*, a IA vai postar automaticamente tweets em plaquinha + print de portais de notícias de Paris, fã-clubes e fofocas do Grupo!\n› Você também pode disparar na hora com *!tweetparis*, *!noticiaparis*, *!faclubeparis* ou *!fofocaparis*!`
           : '◈ Postagens automáticas de notícias/tweets de Paris desativadas neste grupo.'
       )
     }, { quoted: msg });
     return true;
   }
 
-  if (['tweetparis', 'noticiaparis', 'faclubeparis', 'fofocaparis', 'ladyblogia', 'tendenciasparis'].includes(cmd)) {
+  if (['tweetparis', 'noticiaparis', 'faclubeparis', 'fofocaparis', 'ladyblogia', 'tendenciasparis', 'portalnoticias', 'noticiasgerais', 'jornal'].includes(cmd)) {
     const mapaConta = {
       noticiaparis: CONTAS_PARIS[0],
       ladyblogia: CONTAS_PARIS[1],
