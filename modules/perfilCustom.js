@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { loadDB, saveDB } = require('../utils/db');
+const { resolverJidUnificado, acharOuMigrarRegistro, resolverNomeLimpo } = require('../utils/jidResolver');
 const { decorarNatal } = require('../utils/natal');
 const { gerarCardLevel, TEMAS_PERFIL } = require('../utils/graphics');
 const { baixarMidiaRapido } = require('../utils/mediaEngine');
@@ -60,8 +61,8 @@ async function baixarFotoMsg(msg) {
 }
 
 function getPerfilUsuario(db, jid) {
-  const k = normJid(jid);
-  if (!db[k]) {
+  const { chave: k, reg } = acharOuMigrarRegistro(db, jid);
+  if (!reg) {
     db[k] = {
       nick: '', bio: '', titulo: '', tema: 'viper', cor: '', corBarra: '',
       opacidadeBanner: 0.56, moldura: 'dourada',
@@ -103,13 +104,13 @@ async function renderizarCardPerfil(sock, from, alvoJid, pushName) {
   const pos = Math.max(1, ordenados.findIndex(x => normJid(x.id) === k) + 1);
 
   const pDb = loadDB('perfil_custom', {});
-  const custom = pDb[k] || pDb[alvoJid] || null;
+  const { reg: custom } = acharOuMigrarRegistro(pDb, alvoJid);
   const extraInfo = coletarExtraInfoPerfil(alvoJid, from);
   let avatarUrl = null;
   try { avatarUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
 
   const card = await gerarCardLevel({
-    nome: u.nome || pushName,
+    nome: resolverNomeLimpo(alvoJid, u.nome || pushName),
     avatarUrl,
     level: u.level || 1,
     xp: u.xp || 0,

@@ -1,5 +1,8 @@
 const fs = require('fs');
 const { esc, escRich, fontSizeRichAuto, FONT_STACK, normalizarTextoSvg, svgToPng, bufferToDataUri, urlToDataUri, fontSizeAuto } = require('./graphics');
+const { prepararEmojisTexto, renderLinhaColoridaSvg, FONT_CLEAN } = require('./emojiEngine');
+const { getGroupSettings, TEMAS_CARDS_GRUPO } = require('./groupConfig');
+const { limparLidsEmTexto } = require('./jidResolver');
 
 function wrapSvg(text, maxChars = 48, maxLines = 12) {
   const clean = normalizarTextoSvg(text);
@@ -37,47 +40,74 @@ function barraV23(x, y, w, h, pct, cor = '#48f5c7', bg = '#1e293b') {
 /**
  * 1. MOTOR UNIVERSAL DE CARDS (Transforma automaticamente qualquer comando de texto em Card Gráfico HD!)
  */
-function gerarCardUniversalAuto({ titulo = 'ViperBot v23', corpo = '', categoria = 'VIPERBOT · Comunidade', cor1 = '#061522', cor2 = '#0f3d4c', accent = '#48f5c7' }) {
-  // Limpa bordas ASCII antigas do decorarNatal para o texto brilhar limpo dentro do Card SVG!
-  const linhasRaw = String(corpo || '')
+function resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria) {
+  if (chatJid) {
+    try {
+      const { pers } = getGroupSettings(chatJid);
+      const tArr = TEMAS_CARDS_GRUPO[pers.temaCards] || TEMAS_CARDS_GRUPO.viper;
+      const c1 = cor1 || tArr[0];
+      const c2 = cor2 || tArr[1];
+      const acc = pers.corGrupo || accent || tArr[2];
+      const catFinal = pers.nomeCasa ? `${pers.nomeCasa} · ${categoria}` : categoria;
+      return { c1, c2, acc, catFinal };
+    } catch {}
+  }
+  return { c1: cor1 || '#061522', c2: cor2 || '#0f3d4c', acc: accent || '#48f5c7', catFinal: categoria };
+}
+
+function gerarCardUniversalAuto({ titulo = 'ViperBot v25', corpo = '', categoria = 'VIPERBOT', cor1 = '', cor2 = '', accent = '', chatJid = null }) {
+  const { c1, c2, acc, catFinal } = resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria);
+  const linhasRaw = limparLidsEmTexto(String(corpo || ''))
     .split('\n')
     .map(l => l.trim())
     .filter(l => l && !/^[╭╰╔╚╟─═★✦✧◈♪❄❖୨ৎ𓂃\s]+$/.test(l) && !/©\s*.*Viper/i.test(l));
 
-  let titFinal = titulo;
-  if (linhasRaw.length && /^[*♪✦★◈\s]*[^:]{3,48}[*♪✦★◈\s]*$/.test(linhasRaw[0]) && !titFinal) {
-    titFinal = linhasRaw.shift();
-  }
+  const titFinal = limparLidsEmTexto(titulo || 'ViperBot');
   const corpoLimpo = linhasRaw.join('\n').replace(/[*_~`]/g, '');
-  const wrapped = wrapSvg(corpoLimpo, 56, 13);
+  const wrapped = wrapSvg(corpoLimpo, 54, 14);
 
-  const w = 960;
-  const h = Math.max(360, Math.min(780, 195 + wrapped.length * 36));
-  const titSize = fontSizeAuto(titFinal, 30, 32, 20);
+  const w = 980;
+  const h = Math.max(370, Math.min(820, 205 + wrapped.length * 36));
+  const titSize = fontSizeRichAuto(titFinal, 30, 30, 20);
+  const titRen = renderLinhaColoridaSvg({ texto: titFinal, x: 58, y: 98, fontSize: titSize, fill: '#ffffff', fontWeight: 'bold' });
 
   const textoSvg = wrapped.map((ln, i) => {
     const isBullet = /^[•›◈✦★⚡🎯🧬🐾🏠💰🎮]/.test(ln);
-    return `<text x="58" y="${156 + i * 36}" fill="${isBullet ? '#f8fafc' : '#cbd5e1'}" font-family="${FONT_STACK}" font-size="20" font-weight="${isBullet ? 'bold' : 'normal'}">${esc(ln)}</text>`;
+    return renderLinhaColoridaSvg({
+      texto: ln,
+      x: 58,
+      y: 162 + i * 36,
+      fontSize: 20,
+      fill: isBullet ? '#f8fafc' : '#cbd5e1',
+      fontWeight: isBullet ? 'bold' : 'normal'
+    }).svg;
   }).join('\n');
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>
     <linearGradient id="uBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${cor1}" />
-      <stop offset="100%" stop-color="${cor2}" />
+      <stop offset="0%" stop-color="${c1}" />
+      <stop offset="100%" stop-color="${c2}" />
     </linearGradient>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#uBg)" />
-  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="22" fill="none" stroke="${accent}" stroke-width="4" />
-  <rect x="34" y="34" width="${w - 68}" height="74" rx="16" fill="#000000" fill-opacity="0.42" stroke="${accent}" stroke-opacity="0.45" />
-  <text x="56" y="64" fill="${accent}" font-family="${FONT_STACK}" font-size="14" font-weight="bold">★ ${esc(categoria.toUpperCase())}</text>
-  <text x="56" y="96" fill="#ffffff" font-family="${FONT_STACK}" font-size="${titSize}" font-weight="bold">${esc(titFinal)}</text>
-  <rect x="34" y="122" width="${w - 68}" height="${h - 178}" rx="16" fill="#000000" fill-opacity="0.35" />
+  <circle cx="${w - 80}" cy="70" r="130" fill="${acc}" fill-opacity="0.09" />
+  <circle cx="90" cy="${h - 40}" r="140" fill="${acc}" fill-opacity="0.07" />
+  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="24" fill="none" stroke="${acc}" stroke-width="4" />
+  <rect x="34" y="34" width="${w - 68}" height="80" rx="18" fill="#000000" fill-opacity="0.46" stroke="${acc}" stroke-opacity="0.5" />
+  <text x="58" y="64" fill="${acc}" font-family="${FONT_CLEAN}" font-size="14" font-weight="bold">★ ${escRich(catFinal.toUpperCase().slice(0, 44))}</text>
+  ${titRen.svg}
+  <rect x="34" y="128" width="${w - 68}" height="${h - 182}" rx="18" fill="#000000" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.1" />
   ${textoSvg}
-  <text x="${w - 42}" y="${h - 26}" text-anchor="end" fill="#94a3b8" font-family="${FONT_STACK}" font-size="14">VIPERBOT v23 · LUKA EDITION</text>
+  <text x="${w - 42}" y="${h - 24}" text-anchor="end" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="14">VIPERBOT v25</text>
 </svg>`;
   return svgToPng(svg);
+}
+
+async function gerarCardUniversalAutoAsync(opts) {
+  await prepararEmojisTexto(opts.titulo, opts.corpo);
+  return gerarCardUniversalAuto(opts);
 }
 
 /**
@@ -573,6 +603,7 @@ async function gerarCardFamiliaV23({ nomeFamilia, moradiaNome, nivel, xpPct, bon
 
 module.exports = {
   gerarCardUniversalAuto,
+  gerarCardUniversalAutoAsync,
   gerarCardPlayMusica,
   gerarCardJogoDaVelha,
   gerarCardPPT,

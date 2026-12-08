@@ -38,6 +38,7 @@ const { ALL_FAMILIA_V23_COMMANDS } = require('./familiaV23');
 const { ALL_POKEMON_V23_COMMANDS } = require('./pokemonV23');
 const { ALL_BOT_IA_V23_COMMANDS } = require('./botIAV23');
 const { ALL_RPG_IA_V24_COMMANDS } = require('./rpgIAV24');
+const { ALL_CAI_V25_COMMANDS } = require('./characterAIV25');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 const MENUS_GIFS_DIR = path.join(__dirname, '..', 'assets', 'menus_gifs');
@@ -57,7 +58,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -69,6 +70,13 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVA CATEGORIA v25 · CHARACTER.AI (c.ai) COM MEMÓRIA & SALAS EM GRUPO ===
+  {
+    cmd: 'menucai',
+    nome: 'Character.AI (c.ai) · Personagens, Universos & Salas',
+    sub: 'Criar Personagens/Universos, Conversar c/ Memória Permanente & Salas em Grupo (!salachar)',
+    lista: ALL_CAI_V25_COMMANDS
+  },
   // === NOVAS CATEGORIAS v24 · REDES SOCIAIS PRO, TIMELINE & RPG IA ===
   {
     cmd: 'menurpgia',

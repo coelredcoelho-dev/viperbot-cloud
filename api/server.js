@@ -6,7 +6,7 @@ const { buscarWiki, buscarImagemAkumatizado } = require('../utils/wiki');
 const { gerarWallpaperFallback } = require('../utils/graphics');
 const { loadDB } = require('../utils/db');
 const { botState } = require('../utils/botState');
-const { backupCompletoNuvem } = require('../utils/cloudStorage');
+const { backupCompletoNuvem, restaurarSnapshotNuvem, exportarBackupCompletoJson, importarBackupCompletoJson } = require('../utils/cloudStorage');
 const {
   comandoExiste,
   criarStickerRapido,
@@ -66,7 +66,7 @@ function validarKey(urlObj, req) {
 function lerJsonBody(req) {
   return new Promise((resolve) => {
     let raw = '';
-    req.on('data', c => { raw += c.toString(); if (raw.length > 50000) req.destroy(); });
+    req.on('data', c => { raw += c.toString(); if (raw.length > 25 * 1024 * 1024) req.destroy(); });
     req.on('end', () => {
       try { resolve(JSON.parse(raw || '{}')); } catch { resolve({}); }
     });
@@ -107,7 +107,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v24 · Super Rede & RPG IA 24h</h1>
+  <h1>🐍 ViperBot v25 · Backup Blindado, c.ai & Redes 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -139,7 +139,11 @@ function htmlPainel() {
   <div class="card">
     <h3>☁️ Memória Permanente &amp; Controle Admin</h3>
     <p class="muted" id="txtInfo">Verificando servidor...</p>
-    <button class="sec" onclick="fazerBackup()">☁️ Salvar Backup na Nuvem Agora</button>
+    <button class="sec" onclick="fazerBackup()">☁️ Salvar Backup Completo (Bancos + Mídias + Snapshot)</button>
+    <button class="sec" onclick="baixarBackupArquivo()" style="border-color:#22c55e;color:#86efac;">💾 Baixar Backup Completo (.json) no Celular</button>
+    <button class="sec" onclick="document.getElementById('inpArquivoBkp').click()" style="border-color:#a78bfa;color:#ddd6fe;">📂 Restaurar Backup (.json) do Celular</button>
+    <input id="inpArquivoBkp" type="file" accept=".json,application/json" style="display:none;" onchange="subirBackupArquivo(event)" />
+    <button class="sec" onclick="restaurarSnapshotOntem()" style="border-color:#14b8a6;color:#5eead4;">🕰️ Restaurar Snapshot Automático de Ontem</button>
     <button class="sec" onclick="reconectarSocket()" style="border-color:#38bdf8;color:#7dd3fc;">⚡ Reconectar Socket (Sem Apagar Chaves)</button>
     <button class="sec" onclick="limparBadMac()" style="border-color:#f59e0b;color:#fde68a;">🧹 Limpar Chaves de Grupo (Sender-Keys)</button>
     <button class="sec" onclick="resetarSessao()" style="border-color:#ef4444;color:#fca5a5;">🔄 Resetar Sessão do WhatsApp (Novo Código · Mantém Bancos)</button>
@@ -243,6 +247,52 @@ async function pedirCodigo() {
   }
 }
 
+function baixarBackupArquivo() {
+  const senhaEl = document.getElementById('inpSenha');
+  const senha = senhaEl ? senhaEl.value : '';
+  window.location.href = '/cloud/export-json?senha=' + encodeURIComponent(senha);
+}
+
+async function subirBackupArquivo(ev) {
+  const file = ev.target?.files?.[0];
+  if (!file) return;
+  const msg = document.getElementById('msgBackup');
+  const senhaEl = document.getElementById('inpSenha');
+  const senha = senhaEl ? senhaEl.value : '';
+  if (!confirm('Restaurar este arquivo de backup (.json) na nuvem?')) return;
+  msg.textContent = 'Restaurando bancos e mídias do arquivo...';
+  try {
+    const txt = await file.text();
+    const dados = JSON.parse(txt);
+    const r = await fetch('/cloud/import-json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senha, dados })
+    });
+    const d = await r.json();
+    msg.textContent = d.ok ? ('Restaurado! ' + d.bancos + ' banco(s) e ' + d.midias + ' mídia(s) salvos na nuvem!') : ('Aviso: ' + (d.erro || 'Falha'));
+    atualizar();
+  } catch (e) { msg.textContent = 'Erro ao ler arquivo: ' + e.message; }
+}
+
+async function restaurarSnapshotOntem() {
+  if (!confirm('Restaurar o snapshot automático de ontem salvo no Supabase?')) return;
+  const msg = document.getElementById('msgBackup');
+  const senhaEl = document.getElementById('inpSenha');
+  const senha = senhaEl ? senhaEl.value : '';
+  msg.textContent = 'Recuperando snapshot diário no Supabase...';
+  try {
+    const r = await fetch('/cloud/restaurar-snapshot', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senha })
+    });
+    const d = await r.json();
+    msg.textContent = d.ok ? ('Snapshot (' + d.dia + ') restaurado! ' + d.bancos + ' banco(s) recuperados!') : ('Aviso: ' + (d.erro || 'Nenhum snapshot encontrado'));
+    atualizar();
+  } catch (e) { msg.textContent = 'Erro: ' + e.message; }
+}
+
 async function fazerBackup() {
   const msg = document.getElementById('msgBackup');
   msg.textContent = 'Salvando bancos e chaves no Supabase...';
@@ -305,7 +355,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v24 Cloud',
+      bot: 'ViperBot v25 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
@@ -348,6 +398,38 @@ async function handleRequest(req, res) {
     } catch (e) {
       return enviarJson(res, 500, { ok: false, erro: e.message || 'Erro ao gerar código.' });
     }
+  }
+
+  if (rota === '/cloud/export-json' && req.method === 'GET') {
+    const senha = urlObj.searchParams.get('senha') || '';
+    if (process.env.PAINEL_SENHA && senha !== process.env.PAINEL_SENHA) {
+      return enviarJson(res, 403, { ok: false, erro: 'Digite sua PAINEL_SENHA no campo acima primeiro.' });
+    }
+    const snap = exportarBackupCompletoJson();
+    const jsonStr = JSON.stringify(snap);
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Disposition': `attachment; filename="viperbot-backup-${new Date().toISOString().slice(0,10)}.json"`
+    });
+    return res.end(jsonStr);
+  }
+
+  if (rota === '/cloud/import-json' && req.method === 'POST') {
+    const body = await lerJsonBody(req);
+    if (process.env.PAINEL_SENHA && body.senha !== process.env.PAINEL_SENHA) {
+      return enviarJson(res, 403, { ok: false, erro: 'Digite sua PAINEL_SENHA no campo acima primeiro.' });
+    }
+    const rImp = await importarBackupCompletoJson(body.dados);
+    return enviarJson(res, rImp.ok ? 200 : 400, rImp);
+  }
+
+  if (rota === '/cloud/restaurar-snapshot' && req.method === 'POST') {
+    const body = await lerJsonBody(req);
+    if (process.env.PAINEL_SENHA && body.senha !== process.env.PAINEL_SENHA) {
+      return enviarJson(res, 403, { ok: false, erro: 'Digite sua PAINEL_SENHA no campo acima primeiro.' });
+    }
+    const rSnap = await restaurarSnapshotNuvem(body.dia || '');
+    return enviarJson(res, rSnap.ok ? 200 : 400, rSnap);
   }
 
   if (rota === '/cloud/backup' && req.method === 'POST') {

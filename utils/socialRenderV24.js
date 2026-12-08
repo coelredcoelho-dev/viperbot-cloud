@@ -1,17 +1,93 @@
 const fs = require('fs');
+const path = require('path');
 const {
   escRich,
-  formatRichMentionsSvg,
   fontSizeRichAuto,
   svgToPng,
   bufferToDataUri,
-  urlToDataUri,
-  FONT_STACK
+  urlToDataUri
 } = require('./graphics');
+const {
+  prepararEmojisTexto,
+  renderLinhaColoridaSvg,
+  FONT_CLEAN
+} = require('./emojiEngine');
 
-/**
- * Quebra texto SEM LIMITE artificial de caracteres preservando emojis, acentos e símbolos Tumblr!
- */
+const FONT_STACK = FONT_CLEAN;
+const AI_AVATARS_DIR = path.join(__dirname, '..', 'assets', 'ai_avatars');
+if (!fs.existsSync(AI_AVATARS_DIR)) fs.mkdirSync(AI_AVATARS_DIR, { recursive: true });
+
+// Paletas e estilos únicos para gerar fotos de perfil estilizadas de cada persona de IA!
+const AI_AVATAR_STYLES = {
+  '@centralnewsbr':  { c1: '#b91c1c', c2: '#1e1b4b', acc: '#facc15', sym: 'TV',  tipo: 'news' },
+  '@cineseriesofc':  { c1: '#7c3aed', c2: '#0f172a', acc: '#f472b6', sym: '★',   tipo: 'cinema' },
+  '@dudinha_txt':    { c1: '#ec4899', c2: '#4c1d95', acc: '#fbcfe8', sym: 'D',   tipo: 'girl' },
+  '@rafa_play':      { c1: '#0284c7', c2: '#0f172a', acc: '#38bdf8', sym: 'R',   tipo: 'gamer' },
+  '@mundomusicabr':  { c1: '#0d9488', c2: '#134e4a', acc: '#48f5c7', sym: '♪',   tipo: 'music' },
+  '@clarinha_off':   { c1: '#f43f5e', c2: '#3b0764', acc: '#fde047', sym: 'C',   tipo: 'girl' },
+  '@pedro_real01':   { c1: '#1d4ed8', c2: '#111827', acc: '#60a5fa', sym: 'P',   tipo: 'boy' },
+  '@sofi.vibes':     { c1: '#a855f7', c2: '#831843', acc: '#f9a8d4', sym: 'S',   tipo: 'girl' },
+  '@lucaz_br':       { c1: '#059669', c2: '#064e3b', acc: '#6ee7b7', sym: 'L',   tipo: 'boy' },
+  '@bianca_txt':     { c1: '#d946ef', c2: '#312e81', acc: '#f0abfc', sym: 'B',   tipo: 'girl' },
+  '@chefemcasa':     { c1: '#ea580c', c2: '#431407', acc: '#fdba74', sym: '★',   tipo: 'food' },
+  '@viagensbr':      { c1: '#0891b2', c2: '#0c4a6e', acc: '#67e8f9', sym: '✈',   tipo: 'travel' },
+  '@esteticadiaria': { c1: '#db2777', c2: '#1f2937', acc: '#fbcfe8', sym: '✦',   tipo: 'art' }
+};
+
+function obterAvatarPersonaIA(arroba, nome = 'IA') {
+  const key = String(arroba || nome || 'ia').toLowerCase().trim();
+  const safe = key.replace(/[^a-z0-9]/g, '_') || 'ia_default';
+  const cachePath = path.join(AI_AVATARS_DIR, `av_${safe}.png`);
+  if (fs.existsSync(cachePath)) {
+    try { return fs.readFileSync(cachePath); } catch {}
+  }
+
+  const st = AI_AVATAR_STYLES[key] || {
+    c1: ['#0f766e', '#7c3aed', '#be123c', '#1d4ed8', '#c2410c'][safe.length % 5],
+    c2: '#0f172a',
+    acc: '#fde047',
+    sym: (String(nome || 'I')[0] || 'I').toUpperCase(),
+    tipo: 'person'
+  };
+
+  // Gera avatar ilustrado estilizado em alta nitidez (retrato moderno ou ícone de portal!)
+  const ilustra = (st.tipo === 'girl' || st.tipo === 'boy' || st.tipo === 'gamer' || st.tipo === 'person')
+    ? `
+      <circle cx="100" cy="78" r="34" fill="#fde6d2" />
+      <path d="M 52 178 Q 100 122 148 178 Z" fill="${st.acc}" fill-opacity="0.92" />
+      ${st.tipo === 'girl'
+        ? `<path d="M 60 76 Q 62 34 100 34 Q 138 34 140 76 L 146 116 Q 130 98 128 74 Q 100 56 72 74 Q 70 98 54 116 Z" fill="#1e1b4b" />`
+        : `<path d="M 64 74 Q 68 38 100 38 Q 132 38 136 74 Q 118 54 100 56 Q 82 54 64 74 Z" fill="#18181b" />`}
+      <circle cx="88" cy="78" r="4" fill="#18181b" />
+      <circle cx="112" cy="78" r="4" fill="#18181b" />
+      <path d="M 91 92 Q 100 100 109 92" fill="none" stroke="#9f1239" stroke-width="3" stroke-linecap="round" />
+      ${st.tipo === 'gamer' ? `<path d="M 62 74 A 38 38 0 0 1 138 74" fill="none" stroke="#38bdf8" stroke-width="6" /><rect x="56" y="66" width="12" height="24" rx="5" fill="#38bdf8" /><rect x="132" y="66" width="12" height="24" rx="5" fill="#38bdf8" />` : ''}
+    `
+    : `
+      <circle cx="100" cy="100" r="62" fill="#000000" fill-opacity="0.28" stroke="${st.acc}" stroke-width="5" />
+      <text x="100" y="122" text-anchor="middle" fill="${st.acc}" font-family="${FONT_STACK}" font-size="60" font-weight="bold">${escRich(st.sym)}</text>
+    `;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="aBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${st.c1}" />
+      <stop offset="100%" stop-color="${st.c2}" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#aBg)" />
+  <circle cx="165" cy="35" r="40" fill="${st.acc}" fill-opacity="0.16" />
+  <circle cx="35" cy="165" r="32" fill="#ffffff" fill-opacity="0.08" />
+  ${ilustra}
+</svg>`;
+  const png = svgToPng(svg);
+  if (png) {
+    try { fs.writeFileSync(cachePath, png); } catch {}
+  }
+  return png;
+}
+
 function wrapRichLines(text, maxChars = 36, maxLines = 80) {
   const out = [];
   const raw = String(text ?? '').replace(/\r/g, '');
@@ -29,7 +105,6 @@ function wrapRichLines(text, maxChars = 36, maxLines = 80) {
         cur = candidate;
       } else {
         if (cur) out.push(cur);
-        // Quebra palavras gigantes em pedaços de maxChars
         let rem = [...w];
         while (rem.length > maxChars && out.length < maxLines) {
           out.push(rem.slice(0, maxChars).join(''));
@@ -45,24 +120,11 @@ function wrapRichLines(text, maxChars = 36, maxLines = 80) {
   return out.length ? out : [''];
 }
 
-function estimateTextWidthPx(str, fontSize) {
-  const chars = [...String(str || '')];
-  let w = 0;
-  for (const ch of chars) {
-    const cp = ch.codePointAt(0);
-    if (cp >= 0x1F000) w += fontSize * 1.12;
-    else if ('ilI1|!.,;:\'" '.includes(ch)) w += fontSize * 0.36;
-    else if ('MW@#%'.includes(ch)) w += fontSize * 0.92;
-    else w += fontSize * 0.62;
-  }
-  return Math.round(w);
-}
-
 function verifiedBadgeV24(x, y, size = 24, cor = 'azul') {
   const fill = cor === 'ouro' || cor === 'gold' ? '#eab308' : (cor === 'cinza' || cor === 'gray' ? '#94a3b8' : '#1d9bf0');
   const r = size / 2;
   return `
-    <g transform="translate(${x}, ${y})">
+    <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
       <circle cx="${r}" cy="${r}" r="${r}" fill="${fill}" />
       <path d="M ${size*0.28} ${size*0.52} L ${size*0.44} ${size*0.68} L ${size*0.74} ${size*0.34}" fill="none" stroke="#ffffff" stroke-width="${Math.max(2, size*0.11)}" stroke-linecap="round" stroke-linejoin="round" />
     </g>`;
@@ -106,7 +168,7 @@ function lerBufPath(p) {
 }
 
 /**
- * 1. PERFIL X / TWITTER (SEM ESPAÇOS VAZIOS, COM EMOJIS/TUMBLR, VERIFICADO & POSTS RECENTES!)
+ * 1. PERFIL X / TWITTER v25 (Full-Color Twemoji, Zero Overlap no Selo, Números Limpos!)
  */
 async function gerarPrintPerfilX_V24({
   nome = 'Usuário',
@@ -126,6 +188,7 @@ async function gerarPrintPerfilX_V24({
   bannerBuf = null,
   ultimoPost = null
 }) {
+  await prepararEmojisTexto(nome, bio, local, ultimoPost, '📍🔗🎂📅');
   const w = 780;
   const bg = temaClaro ? '#ffffff' : '#000000';
   const fg = temaClaro ? '#0f1419' : '#ffffff';
@@ -138,12 +201,13 @@ async function gerarPrintPerfilX_V24({
   const bioLinhas = wrapRichLines(bio, 44, 6);
   const postLinhas = ultimoPost ? wrapRichLines(ultimoPost, 42, 6) : [];
 
-  const nomeW = Math.min(540, estimateTextWidthPx(nome, 34));
-  let y = 358;
-  const yHandle = y + 36;
-  let yBio = yHandle + 44;
-  const bioH = bioLinhas.length * 32;
-  y = yBio + bioH + 14;
+  const nomeSize = fontSizeRichAuto(nome, 33, 21, 21);
+  const nomeRender = renderLinhaColoridaSvg({ texto: nome, x: 32, y: 356, fontSize: nomeSize, fill: fg, fontWeight: 'bold' });
+  const badgeX = Math.min(w - 64, 32 + nomeRender.widthPx + 12);
+
+  const yHandle = 392;
+  const yBio = yHandle + 42;
+  let y = yBio + bioLinhas.length * 32 + 12;
 
   const metaLinhas = [];
   if (local) metaLinhas.push(`📍 ${local}`);
@@ -155,16 +219,19 @@ async function gerarPrintPerfilX_V24({
   y = yMetaStart + metaLinhas.length * 32 + 12;
   const yStats = y + 6;
   const yBtns = yStats + 26;
-  const yTabs = yBtns + 90;
+  const yTabs = yBtns + 88;
   let yEnd = yTabs + 24;
 
   let postSvg = '';
   if (postLinhas.length) {
     const yPostTop = yTabs + 36;
+    const pHead = renderLinhaColoridaSvg({ texto: nome, x: 32, y: yPostTop + 20, fontSize: 22, fill: fg, fontWeight: 'bold' });
+    const hX = Math.min(w - 220, 32 + pHead.widthPx + 10);
     postSvg = `
       <line x1="0" y1="${yTabs + 12}" x2="${w}" y2="${yTabs + 12}" stroke="${border}" stroke-width="1.5" />
-      <text x="32" y="${yPostTop + 20}" fill="${fg}" font-family="${FONT_STACK}" font-size="22" font-weight="bold">${escRich(nome)} <tspan fill="${sub}" font-weight="normal">${escRich(handle)} · recente</tspan></text>
-      ${postLinhas.map((ln, i) => `<text x="32" y="${yPostTop + 58 + i * 33}" fill="${fg}" font-family="${FONT_STACK}" font-size="24">${formatRichMentionsSvg(ln)}</text>`).join('')}
+      ${pHead.svg}
+      <text x="${hX}" y="${yPostTop + 20}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${escRich(handle)} · recente</text>
+      ${postLinhas.map((ln, i) => renderLinhaColoridaSvg({ texto: ln, x: 32, y: yPostTop + 58 + i * 33, fontSize: 24, fill: fg, highlightMentions: true }).svg).join('')}
     `;
     yEnd = yPostTop + 64 + postLinhas.length * 33 + 18;
   }
@@ -187,15 +254,14 @@ async function gerarPrintPerfilX_V24({
   ${avatarSvgV24(avUri, 94, 232, 64, nome, 'xpAv24', '#1e293b')}
   <circle cx="94" cy="232" r="64" fill="none" stroke="${bg}" stroke-width="6" />
 
-  <text x="32" y="358" fill="${fg}" font-family="${FONT_STACK}" font-size="${fontSizeRichAuto(nome, 34, 22, 22)}" font-weight="bold">${escRich(nome)}</text>
-  ${verificado ? verifiedBadgeV24(42 + nomeW, 333, 26, corVerificado) : ''}
-  <text x="32" y="${yHandle}" fill="${sub}" font-family="${FONT_STACK}" font-size="23">${escRich(handle)}</text>
+  ${nomeRender.svg}
+  ${verificado ? verifiedBadgeV24(badgeX, 356 - nomeSize * 0.78, 25, corVerificado) : ''}
+  <text x="32" y="${yHandle}" fill="${sub}" font-family="${FONT_STACK}" font-size="22">${escRich(handle)}</text>
 
-  ${bioLinhas.map((ln, i) => `<text x="32" y="${yBio + i * 32}" fill="${fg}" font-family="${FONT_STACK}" font-size="23">${formatRichMentionsSvg(ln)}</text>`).join('')}
+  ${bioLinhas.map((ln, i) => renderLinhaColoridaSvg({ texto: ln, x: 32, y: yBio + i * 32, fontSize: 23, fill: fg, highlightMentions: true }).svg).join('')}
+  ${metaLinhas.map((ln, i) => renderLinhaColoridaSvg({ texto: ln, x: 32, y: yMetaStart + i * 32, fontSize: 21, fill: sub }).svg).join('')}
 
-  ${metaLinhas.map((ln, i) => `<text x="32" y="${yMetaStart + i * 32}" fill="${sub}" font-family="${FONT_STACK}" font-size="21">${escRich(ln)}</text>`).join('')}
-
-  <text x="32" y="${yStats}" fill="${sub}" font-family="${FONT_STACK}" font-size="23"><tspan fill="${fg}" font-weight="bold">${escRich(seguindo)}</tspan> Seguindo    <tspan fill="${fg}" font-weight="bold">${escRich(seguidores)}</tspan> Seguidores</text>
+  <text x="32" y="${yStats}" fill="${sub}" font-family="${FONT_STACK}" font-size="22"><tspan fill="${fg}" font-weight="bold">${escRich(seguindo)}</tspan> Seguindo    <tspan fill="${fg}" font-weight="bold">${escRich(seguidores)}</tspan> Seguidores</text>
 
   <rect x="32" y="${yBtns}" width="344" height="52" rx="26" fill="none" stroke="${border}" stroke-width="2" />
   <text x="204" y="${yBtns + 33}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="21" font-weight="bold">Compartilhar</text>
@@ -213,7 +279,7 @@ async function gerarPrintPerfilX_V24({
 }
 
 /**
- * 2. PERFIL PRÓPRIO DO INSTAGRAM (Baseado fielmente na imagem 54: nota, pronomes, música, Encontrar pessoas & grade 3x3!)
+ * 2. PERFIL PRÓPRIO DO INSTAGRAM v25 (Full-Color Twemoji + Sugestões com Foto!)
  */
 async function gerarPrintPerfilInsta_V24({
   usuario = 'usuario.oficial',
@@ -232,6 +298,7 @@ async function gerarPrintPerfilInsta_V24({
   sugestoes = [],
   fotosPosts = []
 }) {
+  await prepararEmojisTexto(nome, bio, nota, musica, '🔒👤🏷️', ...sugestoes.map(s => s.nome));
   const w = 780;
   const bg = temaClaro ? '#ffffff' : '#0c0f14';
   const cardBg = temaClaro ? '#f4f4f5' : '#161a22';
@@ -241,9 +308,9 @@ async function gerarPrintPerfilInsta_V24({
 
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const handle = String(usuario || 'usuario').replace(/^@/, '');
-  const bioLinhas = wrapRichLines(bio, 48, 4);
+  const bioLinhas = wrapRichLines(bio, 46, 4);
 
-  let yBio = 290;
+  const yBio = 290;
   const yAfterBio = yBio + bioLinhas.length * 30;
   const yMusica = musica ? yAfterBio + 14 : yAfterBio;
   const yBtns = musica ? yMusica + 54 : yAfterBio + 14;
@@ -255,23 +322,22 @@ async function gerarPrintPerfilInsta_V24({
   const gridRows = temFotos ? Math.min(2, Math.ceil(fotosPosts.length / 3)) : 1;
   const h = yGrid + gridRows * 256 + 24;
 
-  // Render "Encontrar pessoas" cards
-  let sugSvg = '';
-  let sugDefs = '';
+  let sugSvg = '', sugDefs = '';
   if (temSug) {
     sugSvg += `<text x="28" y="${ySugTitle}" fill="${fg}" font-family="${FONT_STACK}" font-size="22" font-weight="bold">Encontrar pessoas</text>`;
     sugSvg += `<text x="${w - 28}" y="${ySugTitle}" text-anchor="end" fill="#6366f1" font-family="${FONT_STACK}" font-size="20" font-weight="bold">Ver tudo</text>`;
     for (let i = 0; i < Math.min(3, sugestoes.length); i++) {
       const s = sugestoes[i];
-      const sx = 28 + i * 246;
-      const sy = ySugTitle + 20;
-      const sAvUri = s.avatarBuf ? bufferToDataUri(s.avatarBuf) : await urlToDataUri(s.avatarUrl);
+      const sx = 28 + i * 246, sy = ySugTitle + 20;
+      const sAvBuf = s.avatarBuf || obterAvatarPersonaIA(s.sub || s.nome, s.nome);
+      const sAvUri = sAvBuf ? bufferToDataUri(sAvBuf) : await urlToDataUri(s.avatarUrl);
       const cid = `igSug${i}`;
       sugDefs += `<clipPath id="${cid}"><circle cx="${sx + 116}" cy="${sy + 76}" r="50" /></clipPath>`;
+      const sNomeRen = renderLinhaColoridaSvg({ texto: String(s.nome || 'Perfil').slice(0, 15), x: sx + 116, y: sy + 154, fontSize: 18, fill: fg, fontWeight: 'bold', anchor: 'middle' });
       sugSvg += `
         <rect x="${sx}" y="${sy}" width="232" height="244" rx="16" fill="${cardBg}" stroke="${border}" stroke-width="1.5" />
         ${avatarSvgV24(sAvUri, sx + 116, sy + 76, 50, s.nome, cid, '#27272a')}
-        <text x="${sx + 116}" y="${sy + 154}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">${escRich(String(s.nome || 'Perfil').slice(0, 16))}</text>
+        ${sNomeRen.svg}
         <text x="${sx + 116}" y="${sy + 178}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="15">${escRich(String(s.sub || 'Sugestão').slice(0, 20))}</text>
         <rect x="${sx + 18}" y="${sy + 194}" width="196" height="36" rx="10" fill="#4f46e5" />
         <text x="${sx + 116}" y="${sy + 218}" text-anchor="middle" fill="#ffffff" font-family="${FONT_STACK}" font-size="17" font-weight="bold">Seguir</text>
@@ -279,9 +345,7 @@ async function gerarPrintPerfilInsta_V24({
     }
   }
 
-  // Render 3-column post grid
-  let gridSvg = '';
-  let gridDefs = '';
+  let gridSvg = '', gridDefs = '';
   const cellW = 256;
   if (temFotos) {
     for (let i = 0; i < Math.min(6, fotosPosts.length); i++) {
@@ -305,9 +369,11 @@ async function gerarPrintPerfilInsta_V24({
     `;
   }
 
+  const headRender = renderLinhaColoridaSvg({ texto: handle, x: w / 2, y: 54, fontSize: 25, fill: fg, fontWeight: 'bold', anchor: 'middle' });
+  const nomeRender = renderLinhaColoridaSvg({ texto: nome, x: 218, y: 146, fontSize: 23, fill: fg, fontWeight: 'bold' });
   const notaSvg = nota ? `
     <rect x="34" y="88" width="176" height="58" rx="18" fill="${cardBg}" stroke="${border}" stroke-width="1.5" />
-    <text x="122" y="122" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="16">${escRich(nota.slice(0, 20))}</text>
+    ${renderLinhaColoridaSvg({ texto: nota.slice(0, 20), x: 122, y: 122, fontSize: 16, fill: fg, anchor: 'middle' }).svg}
   ` : '';
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
@@ -319,20 +385,19 @@ async function gerarPrintPerfilInsta_V24({
   </defs>
   <rect width="${w}" height="${h}" fill="${bg}" />
 
-  <!-- Top Bar -->
   <text x="34" y="56" fill="${fg}" font-family="${FONT_STACK}" font-size="32" font-weight="bold">+</text>
-  <text x="${w/2}" y="54" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="25" font-weight="bold">🔒 ${escRich(handle)}</text>
-  ${verificado ? verifiedBadgeV24(w/2 + estimateTextWidthPx(handle, 25)/2 + 24, 34, 22, 'azul') : ''}
+  ${headRender.svg}
+  ${verificado ? verifiedBadgeV24(w/2 + headRender.widthPx/2 + 10, 34, 22, 'azul') : ''}
   <text x="${w - 34}" y="56" text-anchor="end" fill="${fg}" font-family="${FONT_STACK}" font-size="28">☰</text>
 
-  <!-- Avatar & Stats -->
   ${avatarSvgV24(avUri, 106, 190, 64, nome, 'igPClip', '#27272a')}
   <circle cx="106" cy="190" r="68" fill="none" stroke="#ec4899" stroke-width="3.5" />
   <circle cx="154" cy="236" r="18" fill="#ffffff" stroke="${bg}" stroke-width="3" />
   <text x="154" y="243" text-anchor="middle" fill="#000000" font-family="${FONT_STACK}" font-size="24" font-weight="bold">+</text>
   ${notaSvg}
 
-  <text x="218" y="146" fill="${fg}" font-family="${FONT_STACK}" font-size="23" font-weight="bold">${escRich(nome)} ${pronome ? `<tspan fill="${sub}" font-weight="normal" font-size="19">${escRich(pronome)}</tspan>` : ''}</text>
+  ${nomeRender.svg}
+  ${pronome ? `<text x="${Math.min(w - 90, 218 + nomeRender.widthPx + 12)}" y="146" fill="${sub}" font-family="${FONT_STACK}" font-size="19">${escRich(pronome)}</text>` : ''}
 
   <text x="218" y="200" fill="${fg}" font-family="${FONT_STACK}" font-size="26" font-weight="bold">${escRich(String(postsCount))}</text>
   <text x="218" y="226" fill="${sub}" font-family="${FONT_STACK}" font-size="18">posts</text>
@@ -343,37 +408,32 @@ async function gerarPrintPerfilInsta_V24({
   <text x="576" y="200" fill="${fg}" font-family="${FONT_STACK}" font-size="26" font-weight="bold">${escRich(String(seguindo))}</text>
   <text x="576" y="226" fill="${sub}" font-family="${FONT_STACK}" font-size="18">seguindo</text>
 
-  <!-- Bio -->
-  ${bioLinhas.map((ln, i) => `<text x="28" y="${yBio + i * 30}" fill="${fg}" font-family="${FONT_STACK}" font-size="21">${formatRichMentionsSvg(ln)}</text>`).join('')}
+  ${bioLinhas.map((ln, i) => renderLinhaColoridaSvg({ texto: ln, x: 28, y: yBio + i * 30, fontSize: 21, fill: fg, highlightMentions: true }).svg).join('')}
 
-  <!-- Music Bar -->
   ${musica ? `<rect x="28" y="${yMusica}" width="${w - 56}" height="40" rx="12" fill="${cardBg}" />
-    <text x="46" y="${yMusica + 27}" fill="${fg}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">▷ ${escRich(musica.slice(0, 46))}</text>` : ''}
+    ${renderLinhaColoridaSvg({ texto: `▷ ${musica.slice(0, 44)}`, x: 46, y: yMusica + 27, fontSize: 19, fill: fg, fontWeight: 'bold' }).svg}` : ''}
 
-  <!-- Action Buttons -->
   <rect x="28" y="${yBtns}" width="328" height="48" rx="12" fill="${cardBg}" />
   <text x="192" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">Editar perfil</text>
   <rect x="368" y="${yBtns}" width="328" height="48" rx="12" fill="${cardBg}" />
   <text x="532" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">Compartilhar perfil</text>
   <rect x="708" y="${yBtns}" width="44" height="48" rx="12" fill="${cardBg}" />
-  <text x="730" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="20">👤+</text>
+  <text x="730" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="20">+</text>
 
-  <!-- Encontrar Pessoas -->
   ${sugSvg}
 
-  <!-- Grid Tabs -->
   <line x1="0" y1="${yGridTabs - 18}" x2="${w}" y2="${yGridTabs - 18}" stroke="${border}" />
   <text x="130" y="${yGridTabs + 8}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="24">⊞</text>
   <rect x="65" y="${yGridTabs + 18}" width="130" height="3" fill="${fg}" />
   <text x="${w/2}" y="${yGridTabs + 8}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="24">⇄</text>
-  <text x="${w - 130}" y="${yGridTabs + 8}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="24">🏷️</text>
+  <text x="${w - 130}" y="${yGridTabs + 8}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="24">◉</text>
   ${gridSvg}
 </svg>`;
   return svgToPng(svg);
 }
 
 /**
- * 3. PERFIL PRÓPRIO DO TIKTOK (Layout oficial dark centrado!)
+ * 3. PERFIL PRÓPRIO DO TIKTOK v25 (Full-Color Twemoji + Zero Overlap!)
  */
 async function gerarPrintPerfilTikTok_V24({
   nome = 'Criador',
@@ -387,6 +447,7 @@ async function gerarPrintPerfilTikTok_V24({
   avatarUrl = null,
   videos = []
 }) {
+  await prepararEmojisTexto(nome, bio);
   const w = 780;
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const handle = '@' + String(arroba || 'usuario').replace(/^@/, '');
@@ -396,8 +457,7 @@ async function gerarPrintPerfilTikTok_V24({
   const yGrid = yTabs + 24;
   const h = yGrid + 310;
 
-  let vSvg = '';
-  let vDefs = '';
+  let vSvg = '', vDefs = '';
   for (let i = 0; i < 3; i++) {
     const gx = 10 + i * 256;
     const item = videos[i];
@@ -412,6 +472,9 @@ async function gerarPrintPerfilTikTok_V24({
     }
   }
 
+  const nomeRen = renderLinhaColoridaSvg({ texto: nome, x: w/2, y: 54, fontSize: 25, fill: '#ffffff', fontWeight: 'bold', anchor: 'middle' });
+  const handleRen = renderLinhaColoridaSvg({ texto: handle, x: w/2, y: 266, fontSize: 23, fill: '#ffffff', fontWeight: 'bold', anchor: 'middle' });
+
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>
@@ -419,15 +482,14 @@ async function gerarPrintPerfilTikTok_V24({
     ${vDefs}
   </defs>
   <rect width="${w}" height="${h}" fill="#0a0a0c" />
-  <text x="${w/2}" y="54" text-anchor="middle" fill="#ffffff" font-family="${FONT_STACK}" font-size="25" font-weight="bold">${escRich(nome)}</text>
+  ${nomeRen.svg}
 
   ${avatarSvgV24(avUri, w/2, 158, 68, nome, 'ttPClip', '#27272a')}
   <circle cx="${w/2}" cy="158" r="70" fill="none" stroke="#fe2c55" stroke-width="3" />
 
-  <text x="${w/2}" y="266" text-anchor="middle" fill="#ffffff" font-family="${FONT_STACK}" font-size="23" font-weight="bold">${escRich(handle)}</text>
-  ${verificado ? verifiedBadgeV24(w/2 + estimateTextWidthPx(handle, 23)/2 + 12, 245, 22, 'azul') : ''}
+  ${handleRen.svg}
+  ${verificado ? verifiedBadgeV24(w/2 + handleRen.widthPx/2 + 10, 245, 22, 'azul') : ''}
 
-  <!-- Stats -->
   <text x="190" y="324" text-anchor="middle" fill="#ffffff" font-family="${FONT_STACK}" font-size="26" font-weight="bold">${escRich(seguindo)}</text>
   <text x="190" y="350" text-anchor="middle" fill="#a1a1aa" font-family="${FONT_STACK}" font-size="18">Seguindo</text>
 
@@ -437,13 +499,12 @@ async function gerarPrintPerfilTikTok_V24({
   <text x="${w - 190}" y="324" text-anchor="middle" fill="#ffffff" font-family="${FONT_STACK}" font-size="26" font-weight="bold">${escRich(curtidas)}</text>
   <text x="${w - 190}" y="350" text-anchor="middle" fill="#a1a1aa" font-family="${FONT_STACK}" font-size="18">Curtidas</text>
 
-  <!-- Buttons -->
   <rect x="170" y="378" width="210" height="52" rx="10" fill="#fe2c55" />
   <text x="275" y="411" text-anchor="middle" fill="#ffffff" font-family="${FONT_STACK}" font-size="20" font-weight="bold">Seguir</text>
   <rect x="394" y="378" width="210" height="52" rx="10" fill="#27272a" />
   <text x="499" y="411" text-anchor="middle" fill="#ffffff" font-family="${FONT_STACK}" font-size="20" font-weight="bold">Mensagem</text>
 
-  ${bioLinhas.map((ln, i) => `<text x="${w/2}" y="${yBio + i * 30}" text-anchor="middle" fill="#e4e4e7" font-family="${FONT_STACK}" font-size="20">${formatRichMentionsSvg(ln)}</text>`).join('')}
+  ${bioLinhas.map((ln, i) => renderLinhaColoridaSvg({ texto: ln, x: w/2, y: yBio + i * 30, fontSize: 20, fill: '#e4e4e7', anchor: 'middle', highlightMentions: true }).svg).join('')}
 
   <line x1="0" y1="${yTabs}" x2="${w}" y2="${yTabs}" stroke="#27272a" />
   <rect x="120" y="${yTabs - 3}" width="120" height="3" fill="#ffffff" />
@@ -453,12 +514,15 @@ async function gerarPrintPerfilTikTok_V24({
 }
 
 /**
- * 4. PERFIL PRÓPRIO DO WHATSAPP (Dark Mode nativo!)
+ * 4. PERFIL PRÓPRIO DO WHATSAPP v25
  */
 async function gerarPrintPerfilWhatsApp_V24({ nome = 'Contato', numero = '+55 21 99999-9999', recado = 'Disponível', avatarBuf = null, avatarUrl = null }) {
+  await prepararEmojisTexto(nome, recado, '💬📞🎥');
   const w = 740, h = 680;
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const recLinhas = wrapRichLines(recado, 42, 3);
+  const nomeRen = renderLinhaColoridaSvg({ texto: nome, x: w/2, y: 302, fontSize: fontSizeRichAuto(nome, 34, 22, 22), fill: '#e9edef', fontWeight: 'bold', anchor: 'middle' });
+
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs><clipPath id="waPClip"><circle cx="${w/2}" cy="164" r="88" /></clipPath></defs>
@@ -466,28 +530,33 @@ async function gerarPrintPerfilWhatsApp_V24({ nome = 'Contato', numero = '+55 21
   <text x="32" y="54" fill="#e9edef" font-family="${FONT_STACK}" font-size="26" font-weight="bold">←   Dados do contato</text>
   ${avatarSvgV24(avUri, w/2, 164, 88, nome, 'waPClip', '#005c4b')}
   <circle cx="${w/2}" cy="164" r="90" fill="none" stroke="#25d366" stroke-width="3" />
-  <text x="${w/2}" y="302" text-anchor="middle" fill="#e9edef" font-family="${FONT_STACK}" font-size="${fontSizeRichAuto(nome, 34, 22, 22)}" font-weight="bold">${escRich(nome)}</text>
+  ${nomeRen.svg}
   <text x="${w/2}" y="340" text-anchor="middle" fill="#8696a0" font-family="${FONT_STACK}" font-size="22">${escRich(numero)}</text>
 
-  <!-- Action buttons -->
   <rect x="64" y="376" width="186" height="82" rx="16" fill="#111b21" stroke="#233138" />
-  <text x="157" y="428" text-anchor="middle" fill="#25d366" font-family="${FONT_STACK}" font-size="21" font-weight="bold">💬 Conversar</text>
+  ${renderLinhaColoridaSvg({ texto: '💬 Conversar', x: 157, y: 428, fontSize: 20, fill: '#25d366', fontWeight: 'bold', anchor: 'middle' }).svg}
   <rect x="276" y="376" width="186" height="82" rx="16" fill="#111b21" stroke="#233138" />
-  <text x="369" y="428" text-anchor="middle" fill="#25d366" font-family="${FONT_STACK}" font-size="21" font-weight="bold">📞 Ligar</text>
+  ${renderLinhaColoridaSvg({ texto: '📞 Ligar', x: 369, y: 428, fontSize: 20, fill: '#25d366', fontWeight: 'bold', anchor: 'middle' }).svg}
   <rect x="488" y="376" width="186" height="82" rx="16" fill="#111b21" stroke="#233138" />
-  <text x="581" y="428" text-anchor="middle" fill="#25d366" font-family="${FONT_STACK}" font-size="21" font-weight="bold">🎥 Vídeo</text>
+  ${renderLinhaColoridaSvg({ texto: '🎥 Vídeo', x: 581, y: 428, fontSize: 20, fill: '#25d366', fontWeight: 'bold', anchor: 'middle' }).svg}
 
   <rect x="28" y="488" width="${w - 56}" height="156" rx="18" fill="#111b21" stroke="#233138" />
   <text x="54" y="526" fill="#8696a0" font-family="${FONT_STACK}" font-size="18">Recado</text>
-  ${recLinhas.map((ln, i) => `<text x="54" y="${564 + i * 32}" fill="#e9edef" font-family="${FONT_STACK}" font-size="23">${escRich(ln)}</text>`).join('')}
+  ${recLinhas.map((ln, i) => renderLinhaColoridaSvg({ texto: ln, x: 54, y: 564 + i * 32, fontSize: 23, fill: '#e9edef' }).svg).join('')}
 </svg>`;
   return svgToPng(svg);
 }
 
 /**
- * 5. PRINT TWEET & THREAD v24 (SEM LIMITE DE CARACTERES, @AZUL, FOTO/VÍDEO/ÁUDIO NAS RESPOSTAS, ZERO ESPAÇOS VAZIOS!)
+ * 5. PRINT TWEET & THREAD v25 (Full-Color Twemoji, Zero Overlap, Zero Clipping, Avatares nas IAs!)
  */
 async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor = null, temaClaro = false }) {
+  const todosTextos = [
+    tweet.nome, tweet.texto, repostadoPor, '💬🔁🔖',
+    ...comentarios.slice(-8).flatMap(r => [r.nome, r.texto])
+  ];
+  await prepararEmojisTexto(...todosTextos);
+
   const w = 780;
   const bg = temaClaro ? '#ffffff' : '#000000';
   const fg = temaClaro ? '#0f1419' : '#e7e9ea';
@@ -528,12 +597,13 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
   const actY = metaY + 48;
   curY = actY + 26;
 
-  // Replies (com suporte a texto sem limite + FOTO + VÍDEO + ÁUDIO!)
+  // Replies
   let repliesSvg = '';
   const visiveis = comentarios.slice(-8);
   for (let i = 0; i < visiveis.length; i++) {
     const rep = visiveis[i];
-    const rAvUri = rep.avatarBuf ? bufferToDataUri(rep.avatarBuf) : await urlToDataUri(rep.avatarUrl);
+    const rAvBuf = rep.avatarBuf || (rep.isIA ? obterAvatarPersonaIA(rep.arroba, rep.nome) : null);
+    const rAvUri = rAvBuf ? bufferToDataUri(rAvBuf) : await urlToDataUri(rep.avatarUrl);
     const rNome = String(rep.nome || 'Membro');
     const rHandle = '@' + String(rep.arroba || 'user').replace(/^@/, '');
     const rLinhas = rep.texto ? wrapRichLines(rep.texto, 38, 40) : [];
@@ -544,12 +614,16 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
     curY += 22;
     extraDefs += `<clipPath id="${cid}"><circle cx="62" cy="${curY + 24}" r="26" /></clipPath>`;
     repliesSvg += avatarSvgV24(rAvUri, 62, curY + 24, 26, rNome, cid, '#27272a');
-    repliesSvg += `<text x="104" y="${curY + 18}" fill="${fg}" font-family="${FONT_STACK}" font-size="22" font-weight="bold">${escRich(rNome)} <tspan fill="${sub}" font-weight="normal" font-size="19">${escRich(rHandle)} · ${escRich(rep.tempo || 'agora')}</tspan></text>`;
+
+    const rNomeRen = renderLinhaColoridaSvg({ texto: rNome, x: 104, y: curY + 18, fontSize: 21, fill: fg, fontWeight: 'bold' });
+    const rHandX = Math.min(w - 200, 104 + rNomeRen.widthPx + 10);
+    repliesSvg += rNomeRen.svg;
+    repliesSvg += `<text x="${rHandX}" y="${curY + 18}" fill="${sub}" font-family="${FONT_STACK}" font-size="18">${escRich(rHandle)} · ${escRich(rep.tempo || 'agora')}</text>`;
     repliesSvg += `<text x="104" y="${curY + 44}" fill="${sub}" font-family="${FONT_STACK}" font-size="17">Respondendo a <tspan fill="#1d9bf0">${escRich(rep.respondendoA || handle)}</tspan></text>`;
 
     let ry = curY + 74;
     for (const ln of rLinhas) {
-      repliesSvg += `<text x="104" y="${ry}" fill="${fg}" font-family="${FONT_STACK}" font-size="23">${formatRichMentionsSvg(ln)}</text>`;
+      repliesSvg += renderLinhaColoridaSvg({ texto: ln, x: 104, y: ry, fontSize: 23, fill: fg, highlightMentions: true }).svg;
       ry += 32;
     }
     if (rFotoUri) {
@@ -567,7 +641,9 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
   }
 
   const h = curY + 14;
-  const nomeW = Math.min(480, estimateTextWidthPx(nome, 28));
+  const nomeSize = fontSizeRichAuto(nome, 27, 22, 20);
+  const nomeRender = renderLinhaColoridaSvg({ texto: nome, x: 118, y: avCy - 6, fontSize: nomeSize, fill: fg, fontWeight: 'bold' });
+  const badgeX = Math.min(w - 110, 118 + nomeRender.widthPx + 10);
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -576,24 +652,31 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
     ${extraDefs}
   </defs>
   <rect width="${w}" height="${h}" fill="${bg}" />
-  ${repostadoPor ? `<text x="58" y="34" fill="${sub}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">🔁 ${escRich(repostadoPor)} republicou</text>` : ''}
+  ${repostadoPor ? renderLinhaColoridaSvg({ texto: `🔁 ${repostadoPor} republicou`, x: 48, y: 32, fontSize: 18, fill: sub, fontWeight: 'bold' }).svg : ''}
 
   ${avatarSvgV24(avUri, 68, avCy, 36, nome, 'twAv24', '#27272a')}
-  <text x="118" y="${avCy - 6}" fill="${fg}" font-family="${FONT_STACK}" font-size="28" font-weight="bold">${escRich(nome)}</text>
-  ${tweet.verificado !== false ? verifiedBadgeV24(126 + nomeW, avCy - 29, 24, tweet.corVerificado || 'azul') : ''}
-  <text x="118" y="${avCy + 26}" fill="${sub}" font-family="${FONT_STACK}" font-size="22">${escRich(handle)}</text>
+  ${nomeRender.svg}
+  ${tweet.verificado !== false ? verifiedBadgeV24(badgeX, avCy - 6 - nomeSize * 0.78, 24, tweet.corVerificado || 'azul') : ''}
+  <text x="118" y="${avCy + 26}" fill="${sub}" font-family="${FONT_STACK}" font-size="21">${escRich(handle)}</text>
   <text x="${w - 36}" y="${avCy + 8}" text-anchor="end" fill="${fg}" font-family="${FONT_STACK}" font-size="38" font-weight="bold">X</text>
 
-  ${textoLinhas.map((ln, idx) => `<text x="32" y="${textStartY + idx * 40}" fill="${fg}" font-family="${FONT_STACK}" font-size="30">${formatRichMentionsSvg(ln)}</text>`).join('')}
+  ${textoLinhas.map((ln, idx) => renderLinhaColoridaSvg({ texto: ln, x: 32, y: textStartY + idx * 40, fontSize: 29, fill: fg, highlightMentions: true }).svg).join('')}
   ${mediaSvg}
 
-  <text x="32" y="${metaY}" fill="${sub}" font-family="${FONT_STACK}" font-size="21">${escRich(tweet.horaData || 'Agora')}  ·  <tspan fill="${fg}" font-weight="bold">${escRich(tweet.views || '42K')}</tspan> Views${comentarios.length ? `  ·  <tspan fill="#1d9bf0" font-weight="bold">${comentarios.length} respostas</tspan>` : ''}</text>
+  <!-- Metadata compacta sem nunca cortar na borda direita! -->
+  <text x="32" y="${metaY}" fill="${sub}" font-family="${FONT_STACK}" font-size="19">${escRich(tweet.horaData || 'Agora')}  ·  <tspan fill="${fg}" font-weight="bold">${escRich(tweet.views || '42K')}</tspan> Views${comentarios.length ? `  ·  <tspan fill="#1d9bf0" font-weight="bold">${comentarios.length} resp.</tspan>` : ''}</text>
   <line x1="32" y1="${metaY + 18}" x2="${w - 32}" y2="${metaY + 18}" stroke="${border}" stroke-width="1.2" />
 
-  <text x="48" y="${actY}" fill="${sub}" font-family="${FONT_STACK}" font-size="21">💬 ${comentarios.length || tweet.comentariosCount || 0}</text>
-  <text x="220" y="${actY}" fill="${sub}" font-family="${FONT_STACK}" font-size="21">🔁 ${escRich(String(tweet.retweets || 0))}</text>
-  <text x="410" y="${actY}" fill="#f91880" font-family="${FONT_STACK}" font-size="21">♥ ${escRich(String(tweet.curtidas || '1.2K'))}</text>
-  <text x="610" y="${actY}" fill="${sub}" font-family="${FONT_STACK}" font-size="21">🔖 ${escRich(String(tweet.salvos || 18))}</text>
+  <!-- Clean Vector Icons (never blurry white glyphs!) -->
+  <g stroke="${sub}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 46 ${actY-8} C 46 ${actY-16} 64 ${actY-16} 64 ${actY-8} C 64 ${actY-1} 57 ${actY+2} 52 ${actY+2} L 45 ${actY+7} L 46 ${actY-1} Z" />
+    <path d="M 218 ${actY-10} L 234 ${actY-10} L 234 ${actY+1} M 228 ${actY-15} L 234 ${actY-10} L 228 ${actY-5} M 239 ${actY+4} L 223 ${actY+4} L 223 ${actY-7} M 229 ${actY+9} L 223 ${actY+4} L 229 ${actY-1}" />
+    <path d="M 594 ${actY-14} L 610 ${actY-14} L 610 ${actY+6} L 602 ${actY} L 594 ${actY+6} Z" />
+  </g>
+  <text x="76" y="${actY + 3}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${comentarios.length || tweet.comentariosCount || 0}</text>
+  <text x="252" y="${actY + 3}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${escRich(String(tweet.retweets || 0))}</text>
+  <text x="410" y="${actY + 3}" fill="#f91880" font-family="${FONT_STACK}" font-size="21" font-weight="bold">♥  <tspan fill="${sub}" font-weight="normal">${escRich(String(tweet.curtidas || '1.2K'))}</tspan></text>
+  <text x="622" y="${actY + 3}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${escRich(String(tweet.salvos || 18))}</text>
 
   ${repliesSvg}
 </svg>`;
@@ -601,16 +684,19 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
 }
 
 /**
- * 6. TIMELINE INTERATIVA (X / INSTAGRAM / TIKTOK — MISTURA POSTS REAIS + POSTS IA!)
+ * 6. TIMELINE INTERATIVA v25 (X, INSTAGRAM & TIKTOK — IAs COM FOTO DE PERFIL REAL + EMOJIS COLORIDOS!)
  */
 async function gerarPrintTimelineV24({ rede = 'x', posts = [], pagina = 1 }) {
+  await prepararEmojisTexto(...posts.flatMap(p => [p.nome, p.texto]));
   const w = 780;
   const ehInsta = rede === 'insta';
-  const bg = ehInsta ? '#0c0f14' : '#000000';
+  const ehTik = rede === 'tiktok';
+  const bg = ehInsta ? '#0c0f14' : (ehTik ? '#09090d' : '#000000');
   const fg = '#f8fafc';
   const sub = '#71767b';
   const border = '#27272a';
-  const titRede = ehInsta ? 'Instagram · Feed' : (rede === 'tiktok' ? 'TikTok · Para Você' : 'X · Para Você');
+  const accRede = ehInsta ? '#ec4899' : (ehTik ? '#fe2c55' : '#1d9bf0');
+  const titRede = ehInsta ? 'Instagram · Feed' : (ehTik ? 'TikTok · Para Você' : 'X · Para Você');
 
   let curY = 92;
   let itemsSvg = '';
@@ -618,7 +704,9 @@ async function gerarPrintTimelineV24({ rede = 'x', posts = [], pagina = 1 }) {
 
   for (let i = 0; i < posts.slice(0, 4).length; i++) {
     const p = posts[i];
-    const avUri = p.avatarBuf ? bufferToDataUri(p.avatarBuf) : await urlToDataUri(p.avatarUrl);
+    // TODA conta de IA recebe foto de perfil estilizada exclusiva!
+    const avBuf = p.avatarBuf || (p.isIA ? obterAvatarPersonaIA(p.arroba, p.nome) : null);
+    const avUri = avBuf ? bufferToDataUri(avBuf) : await urlToDataUri(p.avatarUrl);
     const phUri = p.fotoBuf ? bufferToDataUri(p.fotoBuf) : null;
     const linhas = wrapRichLines(p.texto || '', 40, 5);
     const cid = `tlA${i}`;
@@ -627,25 +715,30 @@ async function gerarPrintTimelineV24({ rede = 'x', posts = [], pagina = 1 }) {
     curY += 20;
     defs += `<clipPath id="${cid}"><circle cx="56" cy="${curY + 26}" r="26" /></clipPath>`;
     itemsSvg += avatarSvgV24(avUri, 56, curY + 26, 26, p.nome, cid, '#1e293b');
+    if (ehInsta) itemsSvg += `<circle cx="56" cy="${curY + 26}" r="28" fill="none" stroke="#ec4899" stroke-width="2" />`;
 
-    const badgeTag = p.isIA ? '🤖 IA' : '✦ REAL';
-    itemsSvg += `<text x="96" y="${curY + 20}" fill="${fg}" font-family="${FONT_STACK}" font-size="21" font-weight="bold">${escRich(String(p.nome || 'Usuário').slice(0, 22))} <tspan fill="${sub}" font-weight="normal" font-size="18">${escRich(p.arroba || '@user')} · ${escRich(p.tempo || 'agora')}</tspan></text>`;
+    const nomeStr = String(p.nome || 'Usuário').slice(0, 20);
+    const nRen = renderLinhaColoridaSvg({ texto: nomeStr, x: 96, y: curY + 20, fontSize: 20, fill: fg, fontWeight: 'bold' });
+    const hX = Math.min(w - 245, 96 + nRen.widthPx + 8);
+    itemsSvg += nRen.svg;
+    itemsSvg += `<text x="${hX}" y="${curY + 20}" fill="${sub}" font-family="${FONT_STACK}" font-size="17">${escRich(p.arroba || '@user')} · ${escRich(p.tempo || 'agora')}</text>`;
+
     itemsSvg += `<rect x="${w - 134}" y="${curY + 2}" width="108" height="28" rx="14" fill="${p.isIA ? '#1e1b4b' : '#064e3b'}" />
-      <text x="${w - 80}" y="${curY + 21}" text-anchor="middle" fill="${p.isIA ? '#a5b4fc' : '#6ee7b7'}" font-family="${FONT_STACK}" font-size="14" font-weight="bold">#${p.idNum} ${badgeTag}</text>`;
+      <text x="${w - 80}" y="${curY + 21}" text-anchor="middle" fill="${p.isIA ? '#a5b4fc' : '#6ee7b7'}" font-family="${FONT_STACK}" font-size="14" font-weight="bold">#${p.idNum} ${p.isIA ? 'IA' : 'REAL'}</text>`;
 
     let py = curY + 56;
     for (const ln of linhas) {
-      itemsSvg += `<text x="96" y="${py}" fill="${fg}" font-family="${FONT_STACK}" font-size="22">${formatRichMentionsSvg(ln)}</text>`;
+      itemsSvg += renderLinhaColoridaSvg({ texto: ln, x: 96, y: py, fontSize: 21, fill: fg, highlightMentions: true }).svg;
       py += 30;
     }
     if (phUri) {
       const mcid = `tlM${i}`;
       defs += `<clipPath id="${mcid}"><rect x="96" y="${py - 8}" width="${w - 126}" height="220" rx="16" /></clipPath>`;
       itemsSvg += `<image href="${phUri}" x="96" y="${py - 8}" width="${w - 126}" height="220" preserveAspectRatio="xMidYMid slice" clip-path="url(#${mcid})" />`;
-      if (p.ehVideo) itemsSvg += videoPlayOverlaySvg(96, py - 8, w - 126, 220, p.duracao || '0:18');
+      if (p.ehVideo || ehTik) itemsSvg += videoPlayOverlaySvg(96, py - 8, w - 126, 220, p.duracao || '0:18');
       py += 230;
     }
-    itemsSvg += `<text x="96" y="${py + 12}" fill="${sub}" font-family="${FONT_STACK}" font-size="18">💬 ${p.coments || 0}    🔁 ${p.rts || 0}    ♥ ${p.likes || '1.1K'}    👁️ ${p.views || '12K'}</text>`;
+    itemsSvg += `<text x="96" y="${py + 12}" fill="${sub}" font-family="${FONT_STACK}" font-size="18">Respostas: ${p.coments || 0}   ·   Reposts: ${p.rts || 0}   ·   <tspan fill="#f91880">♥</tspan> ${escRich(String(p.likes || '1.1K'))}   ·   ${escRich(String(p.views || '12K'))} views</text>`;
     curY = py + 32;
   }
 
@@ -654,16 +747,17 @@ async function gerarPrintTimelineV24({ rede = 'x', posts = [], pagina = 1 }) {
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>${defs}</defs>
   <rect width="${w}" height="${h}" fill="${bg}" />
-  <text x="32" y="54" fill="${fg}" font-family="${FONT_STACK}" font-size="28" font-weight="bold">${escRich(titRede)}</text>
-  <text x="${w - 32}" y="54" text-anchor="end" fill="#1d9bf0" font-family="${FONT_STACK}" font-size="20" font-weight="bold">Página ${pagina} · !rolartimeline</text>
+  <rect x="0" y="0" width="${w}" height="6" fill="${accRede}" />
+  <text x="32" y="56" fill="${fg}" font-family="${FONT_STACK}" font-size="28" font-weight="bold">${escRich(titRede)}</text>
+  <text x="${w - 32}" y="56" text-anchor="end" fill="${accRede}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">Pág ${pagina} · !rolartimeline</text>
   ${itemsSvg}
-  <text x="${w/2}" y="${h - 16}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="15">Interaja: !curtirpost #ID · !republicar #ID · !respondertwitter #ID msg · !seguir @arroba</text>
+  <text x="${w/2}" y="${h - 16}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="15">Interaja: !curtirpost #ID · !republicar #ID · !respondertwitter #ID msg · !rolartimeline</text>
 </svg>`;
   return svgToPng(svg);
 }
 
 /**
- * 7. DM INTERATIVA ENTRE 2 PESSOAS (Sem overlap no selo azul, altura dinâmica limpa, texto + foto/vídeo/áudio!)
+ * 7. DM INTERATIVA ENTRE 2 PESSOAS v25 (Full-Color Twemoji + Zero Badge Overlap!)
  */
 async function gerarPrintDMInterativaV24({
   nomeOutro = 'Contato',
@@ -676,14 +770,17 @@ async function gerarPrintDMInterativaV24({
   seguidores = '12K',
   mensagens = []
 }) {
+  await prepararEmojisTexto(nomeOutro, ...mensagens.slice(-8).map(m => m.texto));
   const w = 740;
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const handle = '@' + String(arrobaOutro || 'contato').replace(/^@/, '');
-  const nomeW = Math.min(340, estimateTextWidthPx(nomeOutro, 26));
+
+  const nomeCurto = String(nomeOutro || 'Contato').slice(0, 22);
+  const nomeRen = renderLinhaColoridaSvg({ texto: nomeCurto, x: 202, y: 58, fontSize: 25, fill: '#ffffff', fontWeight: 'bold' });
+  const badgeX = Math.min(w - 90, 202 + nomeRen.widthPx + 10);
 
   let yCur = 382;
-  let bubbles = '';
-  let defs = '';
+  let bubbles = '', defs = '';
   const vis = mensagens.slice(-8);
 
   for (let i = 0; i < vis.length; i++) {
@@ -695,7 +792,7 @@ async function gerarPrintDMInterativaV24({
     const boxW = fotoUri ? 380 : (m.ehAudio ? 340 : Math.min(520, Math.max(170, maxLen * 16 + 52)));
     const bx = isDir ? (w - 28 - boxW) : 28;
 
-    bubbles += `<text x="${isDir ? (w - 30) : 30}" y="${yCur}" text-anchor="${isDir ? 'end' : 'start'}" fill="#71767b" font-family="${FONT_STACK}" font-size="19">${escRich(m.autorNome ? `${m.autorNome} · ` : '')}${escRich(m.hora || 'agora')}</text>`;
+    bubbles += `<text x="${isDir ? (w - 30) : 30}" y="${yCur}" text-anchor="${isDir ? 'end' : 'start'}" fill="#71767b" font-family="${FONT_STACK}" font-size="18">${escRich(m.autorNome ? `${m.autorNome} · ` : '')}${escRich(m.hora || 'agora')}</text>`;
     yCur += 14;
 
     if (fotoUri) {
@@ -713,7 +810,7 @@ async function gerarPrintDMInterativaV24({
       const boxH = 34 + linhas.length * 34;
       bubbles += `<rect x="${bx}" y="${yCur}" width="${boxW}" height="${boxH}" rx="24" fill="${isDir ? '#1d9bf0' : '#202327'}" />`;
       linhas.forEach((ln, idx) => {
-        bubbles += `<text x="${bx + 24}" y="${yCur + 40 + idx * 34}" fill="${isDir ? '#ffffff' : '#e7e9ea'}" font-family="${FONT_STACK}" font-size="25">${escRich(ln)}</text>`;
+        bubbles += renderLinhaColoridaSvg({ texto: ln, x: bx + 24, y: yCur + 40 + idx * 34, fontSize: 24, fill: isDir ? '#ffffff' : '#e7e9ea' }).svg;
       });
       yCur += boxH + 14;
     }
@@ -736,8 +833,8 @@ async function gerarPrintDMInterativaV24({
   <path d="M 60 52 L 46 64 L 60 76" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
 
   ${avatarSvgV24(avUri, 148, 64, 36, nomeOutro, 'dmAv24', '#27272a')}
-  <text x="202" y="58" fill="#ffffff" font-family="${FONT_STACK}" font-size="26" font-weight="bold">${escRich(nomeOutro.slice(0, 20))}</text>
-  ${verificado ? verifiedBadgeV24(212 + nomeW, 36, 23, corVerificado) : ''}
+  ${nomeRen.svg}
+  ${verificado ? verifiedBadgeV24(badgeX, 37, 23, corVerificado) : ''}
   <text x="202" y="90" fill="#71767b" font-family="${FONT_STACK}" font-size="21">${escRich(handle)}</text>
 
   <text x="${w/2}" y="196" text-anchor="middle" fill="#71767b" font-family="${FONT_STACK}" font-size="24">Entrou em ${escRich(entrouEm)}</text>
@@ -750,17 +847,18 @@ async function gerarPrintDMInterativaV24({
   <circle cx="54" cy="${h - 54}" r="30" fill="#16181c" stroke="#2f3336" stroke-width="2" />
   <text x="54" y="${h - 45}" text-anchor="middle" fill="#1d9bf0" font-family="${FONT_STACK}" font-size="30" font-weight="bold">+</text>
   <rect x="102" y="${h - 84}" width="530" height="60" rx="30" fill="#16181c" stroke="#2f3336" stroke-width="2" />
-  <text x="134" y="${h - 46}" fill="#71767b" font-family="${FONT_STACK}" font-size="23">Responder com !responderdm...</text>
+  <text x="134" y="${h - 46}" fill="#71767b" font-family="${FONT_STACK}" font-size="22">Responder com !responderdm...</text>
   <circle cx="${w - 54}" cy="${h - 54}" r="30" fill="#16181c" stroke="#2f3336" stroke-width="2" />
-  <text x="${w - 54}" y="${h - 46}" text-anchor="middle" fill="#1d9bf0" font-family="${FONT_STACK}" font-size="24">🎤</text>
+  <rect x="${w - 60}" y="${h - 68}" width="12" height="18" rx="6" fill="#1d9bf0" />
 </svg>`;
   return svgToPng(svg);
 }
 
 /**
- * 8. CARD ENCONTRAR PESSOAS (DIRETÓRIO DE PERFIS CRIADOS!)
+ * 8. CARD ENCONTRAR PESSOAS v25 (Com Twemoji Colorido!)
  */
 async function gerarPrintEncontrarPessoasV24({ perfis = [] }) {
+  await prepararEmojisTexto(...perfis.map(p => p.nome));
   const w = 820;
   const lista = perfis.slice(0, 8);
   const h = Math.max(280, 126 + lista.length * 102);
@@ -772,10 +870,11 @@ async function gerarPrintEncontrarPessoasV24({ perfis = [] }) {
     const avUri = p.avatarBuf ? bufferToDataUri(p.avatarBuf) : await urlToDataUri(p.avatarUrl);
     const cid = `epAv${i}`;
     defs += `<clipPath id="${cid}"><circle cx="76" cy="${y + 42}" r="34" /></clipPath>`;
+    const nRen = renderLinhaColoridaSvg({ texto: String(p.nome || 'Usuário').slice(0, 24), x: 128, y: y + 34, fontSize: 22, fill: '#ffffff', fontWeight: 'bold' });
     rows += `
       <rect x="28" y="${y}" width="${w - 56}" height="86" rx="18" fill="#161a22" stroke="#262b36" />
       ${avatarSvgV24(avUri, 76, y + 42, 34, p.nome, cid, '#27272a')}
-      <text x="128" y="${y + 34}" fill="#ffffff" font-family="${FONT_STACK}" font-size="22" font-weight="bold">${escRich(String(p.nome || 'Usuário').slice(0, 24))}</text>
+      ${nRen.svg}
       <text x="128" y="${y + 64}" fill="#9ca3af" font-family="${FONT_STACK}" font-size="18">${escRich(p.arroba || '@user')}  •  ${escRich(String(p.seguidores || '0'))} seguidores</text>
       <rect x="${w - 178}" y="${y + 22}" width="132" height="42" rx="12" fill="#4f46e5" />
       <text x="${w - 112}" y="${y + 49}" text-anchor="middle" fill="#ffffff" font-family="${FONT_STACK}" font-size="18" font-weight="bold">Seguir</text>
@@ -786,7 +885,7 @@ async function gerarPrintEncontrarPessoasV24({ perfis = [] }) {
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>${defs}</defs>
   <rect width="${w}" height="${h}" fill="#0c0f14" />
-  <text x="32" y="54" fill="#ffffff" font-family="${FONT_STACK}" font-size="28" font-weight="bold">👥 Encontrar Pessoas</text>
+  <text x="32" y="54" fill="#ffffff" font-family="${FONT_STACK}" font-size="28" font-weight="bold">Encontrar Pessoas</text>
   <text x="32" y="84" fill="#9ca3af" font-family="${FONT_STACK}" font-size="18">Perfis criados nas redes · Use !seguir @arroba ou !verperfilinsta @membro</text>
   ${rows}
 </svg>`;
@@ -794,9 +893,10 @@ async function gerarPrintEncontrarPessoasV24({ perfis = [] }) {
 }
 
 /**
- * 9. PRINT WHATSAPP CHAT INTERATIVO (!zapchat)
+ * 9. PRINT WHATSAPP CHAT INTERATIVO v25 (Com Twemoji Colorido!)
  */
 async function gerarPrintWhatsAppChatV24({ titulo = 'Conversa', mensagens = [] }) {
+  await prepararEmojisTexto(titulo, ...mensagens.slice(-7).map(m => m.texto));
   const w = 740;
   let y = 96;
   let body = '';
@@ -808,26 +908,28 @@ async function gerarPrintWhatsAppChatV24({ titulo = 'Conversa', mensagens = [] }
     const bh = 52 + linhas.length * 30;
     const bx = isDir ? (w - 28 - bw) : 28;
     body += `<rect x="${bx}" y="${y}" width="${bw}" height="${bh}" rx="18" fill="${isDir ? '#005c4b' : '#202c33'}" />`;
-    if (!isDir) body += `<text x="${bx + 18}" y="${y + 26}" fill="#25d366" font-family="${FONT_STACK}" font-size="18" font-weight="bold">${escRich(m.autor || 'Contato')}</text>`;
+    if (!isDir) body += renderLinhaColoridaSvg({ texto: m.autor || 'Contato', x: bx + 18, y: y + 26, fontSize: 18, fill: '#25d366', fontWeight: 'bold' }).svg;
     const startT = isDir ? (y + 34) : (y + 52);
     linhas.forEach((ln, idx) => {
-      body += `<text x="${bx + 18}" y="${startT + idx * 30}" fill="#e9edef" font-family="${FONT_STACK}" font-size="22">${escRich(ln)}</text>`;
+      body += renderLinhaColoridaSvg({ texto: ln, x: bx + 18, y: startT + idx * 30, fontSize: 22, fill: '#e9edef' }).svg;
     });
     body += `<text x="${bx + bw - 14}" y="${y + bh - 10}" text-anchor="end" fill="#8696a0" font-family="${FONT_STACK}" font-size="14">${escRich(m.hora || 'agora')}${isDir ? ' ✓✓' : ''}</text>`;
     y += bh + 14;
   }
   const h = Math.max(260, y + 24);
+  const titRen = renderLinhaColoridaSvg({ texto: `←  ${titulo.slice(0, 30)}`, x: 28, y: 46, fontSize: 24, fill: '#e9edef', fontWeight: 'bold' });
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect width="${w}" height="${h}" fill="#0b141a" />
   <rect width="${w}" height="72" fill="#202c33" />
-  <text x="28" y="46" fill="#e9edef" font-family="${FONT_STACK}" font-size="25" font-weight="bold">←  ${escRich(titulo.slice(0, 30))}</text>
+  ${titRen.svg}
   ${body}
 </svg>`;
   return svgToPng(svg);
 }
 
 module.exports = {
+  obterAvatarPersonaIA,
   gerarPrintPerfilX_V24,
   gerarPrintPerfilInsta_V24,
   gerarPrintPerfilTikTok_V24,

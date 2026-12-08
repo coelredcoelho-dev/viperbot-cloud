@@ -65,7 +65,8 @@ function esc(str) {
     .replace(/'/g, '&apos;');
 }
 
-const FONT_STACK = 'DejaVu Sans, Noto Sans, Symbola, Noto Color Emoji, sans-serif';
+const { prepararEmojisTexto, renderLinhaColoridaSvg, FONT_CLEAN } = require('./emojiEngine');
+const FONT_STACK = FONT_CLEAN;
 
 /**
  * Escapa texto XML PRESERVANDO 100% dos emojis, símbolos Tumblr e fontes estilizadas
@@ -229,7 +230,8 @@ async function gerarCardLevel({
   }
   if (!dataUri) dataUri = await urlToDataUri(avatarUrl);
 
-  const nomeExib = String(custom?.nick || nome || 'Membro').trim().slice(0, 30);
+  const nomeExib = String(custom?.nick || nome || 'Membro').trim().slice(0, 32);
+  await prepararEmojisTexto(nomeExib, custom?.bio, custom?.titulo, custom?.badges, custom?.status);
   const nomeSize = fontSizeAuto(nomeExib, 38, 16, 24);
   const tituloExib = normalizarTextoSvg(custom?.titulo || titulo || 'Estrela Ressonada').slice(0, 34);
   const bioExib = String(custom?.bio || 'Personalize com !setbio, !setbanner e !musicaperfil').trim().slice(0, 68);
@@ -307,10 +309,10 @@ async function gerarCardLevel({
   ${kwagatamaBadge}
 
   <text x="318" y="76" fill="${accent}" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold">${esc(tituloExib.toUpperCase())}</text>
-  <text x="984" y="76" text-anchor="end" fill="#ffd700" font-family="${FONT_STACK}" font-size="20" font-weight="bold">${escRich(badgesExib)}</text>
+  ${renderLinhaColoridaSvg({ texto: badgesExib, x: 984, y: 76, fontSize: 20, fill: "#ffd700", fontWeight: "bold", anchor: "end" }).svg}
 
-  <text x="318" y="128" fill="#ffffff" font-family="${FONT_STACK}" font-size="${fontSizeRichAuto(nomeExib, 36, 18, 22)}" font-weight="bold">${escRich(nomeExib)}</text>
-  <text x="318" y="164" fill="#cbd5e1" font-family="${FONT_STACK}" font-size="17" font-style="italic">"${escRich(bioExib)}"</text>
+  ${renderLinhaColoridaSvg({ texto: nomeExib, x: 318, y: 128, fontSize: fontSizeRichAuto(nomeExib, 36, 18, 22), fill: "#ffffff", fontWeight: "bold" }).svg}
+  ${renderLinhaColoridaSvg({ texto: `"${bioExib}"`, x: 318, y: 164, fontSize: 17, fill: "#cbd5e1", fontStyle: "italic" }).svg}
 
   <text x="318" y="210" fill="#e2f8f0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold">RANK: #${esc(posicao)}   |   MENSAGENS: ${esc(msgs)}${extraInfo?.evolucao ? `   |   PODER NV.${esc(extraInfo.evolucao)}` : ''}</text>
   ${barSvg(318, 228, 662, 34, xp / (xpProx || 100), corBarra, `XP: ${xp} / ${xpProx}`)}

@@ -8,8 +8,21 @@ const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
 const SUPABASE_KEY = (process.env.SUPABASE_KEY || '').trim();
 const TABLE = (process.env.SUPABASE_TABLE || 'viper_store').replace(/[^a-z0-9_]/gi, '');
 
-const DB_DIR = path.join(__dirname, '..', 'database');
-const AUTH_DIR = path.join(__dirname, '..', 'auth_info');
+const ROOT_DIR = path.join(__dirname, '..');
+const DB_DIR = path.join(ROOT_DIR, 'database');
+const AUTH_DIR = path.join(ROOT_DIR, 'auth_info');
+
+// Pastas de mídias de usuários que agora vão para o backup permanente no Supabase!
+const MEDIA_BACKUP_DIRS = [
+  'assets/perfis_custom',
+  'assets/redes_perfis',
+  'assets/pets',
+  'assets/familias_fotos',
+  'assets/kwamis_custom',
+  'assets/grupos_custom',
+  'assets/chars_ai'
+];
+const MAX_MEDIA_BYTES = 480 * 1024; // Até 480KB por arquivo (avatares, banners, áudios curtos)
 
 const cloudEnabled = Boolean(SUPABASE_URL && SUPABASE_KEY);
 botState.cloudAtiva = cloudEnabled;
@@ -17,7 +30,11 @@ botState.cloudStatus = cloudEnabled ? 'Supabase Conectado (Permanente)' : 'Local
 
 const pendingTimers = new Map();
 const authHashes = new Map();
+const mediaHashes = new Map();
+const lastKnownDbSizes = new Map(); // Anti-wipe: guarda quantidade de registros conhecidos por banco!
 let syncAuthEmAndamento = false;
+let syncMediaEmAndamento = false;
+let cloudWriteProtected = false; // Trava anti-sobrescrita se falhar restauração no boot!
 
 function getHeaders(extra = {}) {
   return {
@@ -36,8 +53,17 @@ function hashStr(s) {
   return crypto.createHash('md5').update(s).digest('hex');
 }
 
+function contarEntradasObj(val) {
+  if (!val || typeof val !== 'object') return 0;
+  return Array.isArray(val) ? val.length : Object.keys(val).length;
+}
+
 async function upsertChave(key, valueObj) {
   if (!cloudEnabled) return false;
+  if (cloudWriteProtected && key.startsWith('db:')) {
+    console.log(`🛡️ [ANTI-WIPE] Escrita bloqueada em '${key}' pois a restauração inicial falhou.`);
+    return false;
+  }
   try {
     await axios.post(
       endpoint(),
@@ -59,9 +85,8 @@ async function upsertChave(key, valueObj) {
 async function upsertLote(rows) {
   if (!cloudEnabled || !rows.length) return false;
   try {
-    // Envia em blocos de 25 para não exceder limite de payload HTTP
-    for (let i = 0; i < rows.length; i += 25) {
-      const slice = rows.slice(i, i + 25);
+    for (let i = 0; i < rows.length; i += 20) {
+      const slice = rows.slice(i, i + 20);
       await axios.post(endpoint(), slice, {
         headers: getHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
         timeout: 25000
@@ -91,91 +116,168 @@ async function deletarChave(key) {
 }
 
 /**
- * Baixa TODOS os registros salvos no Supabase na inicialização
- * e recria ./database/*.json e ./auth_info/*.json antes do bot conectar!
+ * RESTAURAÇÃO BLINDADA v25 (até 5 tentativas + restaura DBs, Sessão WhatsApp E Mídias de Perfis/Pets/Kwamis!)
  */
 async function restaurarNuvemSeAtivo() {
   if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
   if (!fs.existsSync(AUTH_DIR)) fs.mkdirSync(AUTH_DIR, { recursive: true });
+  for (const rel of MEDIA_BACKUP_DIRS) {
+    const full = path.join(ROOT_DIR, rel);
+    if (!fs.existsSync(full)) fs.mkdirSync(full, { recursive: true });
+  }
 
   if (!cloudEnabled) {
     console.log('◈ [STORAGE] Modo Local ativo (SUPABASE_URL não configurado).');
-    return { restoredDb: 0, restoredAuth: 0 };
+    return { restoredDb: 0, restoredAuth: 0, restoredMedia: 0 };
   }
 
-  console.log('☁️ [CLOUD] Restaurando registros e sessão do WhatsApp do Supabase...');
+  console.log('☁️ [CLOUD v25] Restaurando bancos, mídias (avatares/banners/áudios) e sessão do Supabase...');
   let restoredDb = 0;
   let restoredAuth = 0;
-  let offset = 0;
-  const pageSize = 500;
+  let restoredMedia = 0;
 
-  try {
-    while (true) {
-      const res = await axios.get(endpoint(), {
-        params: { select: 'key,value', order: 'key.asc' },
-        headers: getHeaders({ Range: `${offset}-${offset + pageSize - 1}` }),
-        timeout: 25000
-      });
+  for (let tentativa = 1; tentativa <= 5; tentativa++) {
+    restoredDb = 0;
+    restoredAuth = 0;
+    restoredMedia = 0;
+    let offset = 0;
+    const pageSize = 300;
+    try {
+      while (true) {
+        const res = await axios.get(endpoint(), {
+          params: { select: 'key,value', order: 'key.asc' },
+          headers: getHeaders({ Range: `${offset}-${offset + pageSize - 1}` }),
+          timeout: 25000
+        });
 
-      const rows = Array.isArray(res.data) ? res.data : [];
-      if (!rows.length) break;
+        const rows = Array.isArray(res.data) ? res.data : [];
+        if (!rows.length) break;
 
-      for (const row of rows) {
-        if (!row?.key) continue;
-        if (row.key.startsWith('db:')) {
-          const nome = row.key.slice(3).replace(/[^a-z0-9_\-.]/gi, '');
-          if (!nome) continue;
-          const file = path.join(DB_DIR, `${nome}.json`);
-          fs.writeFileSync(file, JSON.stringify(row.value ?? {}, null, 2), 'utf8');
-          restoredDb += 1;
-        } else if (row.key.startsWith('auth:')) {
-          const fname = row.key.slice(5).replace(/[/\\]/g, '');
-          if (!fname) continue;
-          const file = path.join(AUTH_DIR, fname);
-          const rawStr = typeof row.value === 'string'
-            ? row.value
-            : (row.value?.raw ?? JSON.stringify(row.value));
-          fs.writeFileSync(file, rawStr, 'utf8');
-          authHashes.set(fname, hashStr(rawStr));
-          restoredAuth += 1;
+        for (const row of rows) {
+          if (!row?.key) continue;
+          if (row.key.startsWith('db:')) {
+            const nome = row.key.slice(3).replace(/[^a-z0-9_\-.]/gi, '');
+            if (!nome) continue;
+            const file = path.join(DB_DIR, `${nome}.json`);
+            const val = row.value ?? {};
+            fs.writeFileSync(file, JSON.stringify(val, null, 2), 'utf8');
+            lastKnownDbSizes.set(nome, contarEntradasObj(val));
+            restoredDb += 1;
+          } else if (row.key.startsWith('auth:')) {
+            const fname = row.key.slice(5).replace(/[/\\]/g, '');
+            if (!fname) continue;
+            const file = path.join(AUTH_DIR, fname);
+            const rawStr = typeof row.value === 'string'
+              ? row.value
+              : (row.value?.raw ?? JSON.stringify(row.value));
+            fs.writeFileSync(file, rawStr, 'utf8');
+            authHashes.set(fname, hashStr(rawStr));
+            restoredAuth += 1;
+          } else if (row.key.startsWith('media:')) {
+            const relPath = row.key.slice(6).replace(/\.\./g, '').replace(/^\/+/, '');
+            if (!relPath || !MEDIA_BACKUP_DIRS.some(d => relPath.startsWith(d + '/'))) continue;
+            const b64 = row.value?.b64;
+            if (typeof b64 === 'string' && b64.length > 10) {
+              const dest = path.join(ROOT_DIR, relPath);
+              const dirP = path.dirname(dest);
+              if (!fs.existsSync(dirP)) fs.mkdirSync(dirP, { recursive: true });
+              const buf = Buffer.from(b64, 'base64');
+              fs.writeFileSync(dest, buf);
+              mediaHashes.set(relPath, hashStr(b64));
+              restoredMedia += 1;
+            }
+          }
         }
+
+        if (rows.length < pageSize) break;
+        offset += pageSize;
       }
 
-      if (rows.length < pageSize) break;
-      offset += pageSize;
+      cloudWriteProtected = false;
+      botState.cloudTotalRegistros = restoredDb + restoredAuth + restoredMedia;
+      botState.cloudStatus = `Supabase Blindado (${restoredDb} bancos · ${restoredMedia} mídias · ${restoredAuth} chaves)`;
+      try { require('./db').invalidarCacheDB(); } catch {}
+      console.log(`✦ [CLOUD v25] Restauração concluída: ${restoredDb} banco(s), ${restoredMedia} mídia(s) e ${restoredAuth} chave(s) recuperados!`);
+      return { restoredDb, restoredAuth, restoredMedia };
+    } catch (err) {
+      const detalhe = err.response?.data?.message || err.message;
+      console.error(`⚠️ [CLOUD] Tentativa ${tentativa}/5 falhou ao restaurar:`, detalhe);
+      if (tentativa < 5) await new Promise(r => setTimeout(r, tentativa * 3000));
     }
-
-    botState.cloudTotalRegistros = restoredDb + restoredAuth;
-    botState.cloudStatus = `Supabase Ativo (${restoredDb} bancos · ${restoredAuth} chaves)`;
-    try { require('./db').invalidarCacheDB(); } catch {}
-    console.log(`✦ [CLOUD] Restauração concluída: ${restoredDb} banco(s) e ${restoredAuth} arquivo(s) de sessão recuperados!`);
-  } catch (err) {
-    const detalhe = err.response?.data?.message || err.message;
-    botState.cloudStatus = `Aviso Supabase: ${detalhe}`;
-    console.error('⚠️ [CLOUD] Falha ao restaurar do Supabase (verifique tabela viper_store e chaves):', detalhe);
   }
 
-  return { restoredDb, restoredAuth };
+  // TRAVA ANTI-WIPE: se todas as 5 tentativas falharem, bloqueia sobrescrita para NUNCA apagar dados da nuvem!
+  cloudWriteProtected = true;
+  botState.cloudStatus = '🛡️ Modo Protegido (Falha na leitura inicial — dados da nuvem protegidos!)';
+  console.error('🛡️ [ANTI-WIPE] Modo somente-leitura ativado para proteger seus dados na nuvem.');
+  return { restoredDb: 0, restoredAuth: 0, restoredMedia: 0 };
 }
 
 /**
- * Chamado automaticamente por utils/db.js toda vez que saveDB() roda.
- * Faz debounce de 1.5s para não sobrecarregar a rede e mantém tudo salvo na nuvem!
+ * Chamado por utils/db.js com proteção anti-wipe (bloqueia sobrescrita de banco grande por objeto vazio!)
  */
 function agendarSyncDB(name, data) {
-  if (!cloudEnabled) return;
+  if (!cloudEnabled || cloudWriteProtected) return;
+  const novoTam = contarEntradasObj(data);
+  const antTam = lastKnownDbSizes.get(name) || 0;
+  // Proteção anti-wipe: se o banco tinha >= 3 registros e agora ficou totalmente vazio (0), bloqueia sobrescrita acidental!
+  if (antTam >= 3 && novoTam === 0 && !/ativos|log|cache|plaquinhas/i.test(name)) {
+    console.log(`🛡️ [ANTI-WIPE] Bloqueada sobrescrita vazia do banco '${name}' (tinha ${antTam} registros).`);
+    return;
+  }
+  if (novoTam > antTam) lastKnownDbSizes.set(name, novoTam);
+
   if (pendingTimers.has(name)) clearTimeout(pendingTimers.get(name));
   const snapshot = JSON.parse(JSON.stringify(data));
   const timer = setTimeout(() => {
     pendingTimers.delete(name);
     upsertChave(`db:${name}`, snapshot).catch(() => {});
-  }, 4000);
+  }, 3500);
   pendingTimers.set(name, timer);
 }
 
 /**
- * Sincroniza apenas os arquivos novos ou alterados de ./auth_info/ para o Supabase.
+ * Sincroniza todas as fotos/avatares/banners/áudios das pastas custom para o Supabase!
  */
+async function sincronizarMidiasParaNuvem(forcarTodas = false) {
+  if (!cloudEnabled || cloudWriteProtected || syncMediaEmAndamento) return { enviadas: 0 };
+  syncMediaEmAndamento = true;
+  let enviadas = 0;
+  try {
+    const lote = [];
+    const nowIso = new Date().toISOString();
+    for (const relDir of MEDIA_BACKUP_DIRS) {
+      const absDir = path.join(ROOT_DIR, relDir);
+      if (!fs.existsSync(absDir)) continue;
+      for (const fn of fs.readdirSync(absDir)) {
+        if (!/\.(jpg|jpeg|png|webp|mp3|ogg|mp4|gif)$/i.test(fn)) continue;
+        if (fn.startsWith('tmp_') || fn.includes('_v23.mp4') || fn.includes('_float_v23.mp4')) continue;
+        const absFile = path.join(absDir, fn);
+        try {
+          const st = fs.statSync(absFile);
+          if (!st.isFile() || st.size === 0 || st.size > MAX_MEDIA_BYTES) continue;
+          const relPath = `${relDir}/${fn}`;
+          const b64 = fs.readFileSync(absFile).toString('base64');
+          const h = hashStr(b64);
+          if (!forcarTodas && mediaHashes.get(relPath) === h) continue;
+          mediaHashes.set(relPath, h);
+          lote.push({ key: `media:${relPath}`, value: { b64, size: st.size }, updated_at: nowIso });
+        } catch {}
+      }
+    }
+    if (lote.length) {
+      // Envia em blocos pequenos de 5 para não estourar limite HTTP com base64!
+      for (let i = 0; i < lote.length; i += 5) {
+        await upsertLote(lote.slice(i, i + 5));
+      }
+      enviadas = lote.length;
+    }
+  } finally {
+    syncMediaEmAndamento = false;
+  }
+  return { enviadas };
+}
+
 async function sincronizarAuthParaNuvem(forcarTodos = false) {
   if (!cloudEnabled || syncAuthEmAndamento || botState.status === 'resetando') return { enviados: 0 };
   if (!fs.existsSync(AUTH_DIR)) return { enviados: 0 };
@@ -202,7 +304,7 @@ async function sincronizarAuthParaNuvem(forcarTodos = false) {
       const ok = await upsertLote(lote);
       if (ok) {
         enviados = lote.length;
-        botState.cloudTotalRegistros = Math.max(botState.cloudTotalRegistros, authHashes.size);
+        botState.cloudTotalRegistros = Math.max(botState.cloudTotalRegistros, authHashes.size + mediaHashes.size);
       }
     }
   } finally {
@@ -211,32 +313,137 @@ async function sincronizarAuthParaNuvem(forcarTodos = false) {
   return { enviados };
 }
 
-/**
- * Faz backup completo de TODOS os arquivos de database/ e auth_info/ para a nuvem!
- */
+async function salvarSnapshotDiario() {
+  if (!cloudEnabled || cloudWriteProtected) return false;
+  try { require('./db').flushAllDBSync(); } catch {}
+  const dias = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+  const diaKey = dias[new Date().getDay()];
+  const pacote = {};
+  if (fs.existsSync(DB_DIR)) {
+    for (const f of fs.readdirSync(DB_DIR).filter(x => x.endsWith('.json'))) {
+      try { pacote[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(DB_DIR, f), 'utf8')); } catch {}
+    }
+  }
+  const ok = await upsertChave(`snapshot:${diaKey}`, { salvoEm: new Date().toISOString(), bancos: pacote });
+  if (ok) console.log(`📸 [SNAPSHOT] Backup diário congelado salvo em snapshot:${diaKey}!`);
+  return ok;
+}
+
+async function restaurarSnapshotNuvem(diaKey = '') {
+  if (!cloudEnabled) return { ok: false, erro: 'Supabase não ativo.' };
+  const dias = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+  const alvo = dias.includes(diaKey) ? diaKey : dias[(new Date().getDay() + 6) % 7]; // Padrão: ontem!
+  try {
+    const res = await axios.get(endpoint(), {
+      params: { select: 'key,value', key: `eq.snapshot:${alvo}` },
+      headers: getHeaders(),
+      timeout: 20000
+    });
+    const row = Array.isArray(res.data) ? res.data[0] : null;
+    if (!row?.value?.bancos) return { ok: false, erro: `Nenhum snapshot salvo encontrado para '${alvo}'.` };
+    let qtd = 0;
+    const rowsUpsert = [];
+    const nowIso = new Date().toISOString();
+    for (const [nome, val] of Object.entries(row.value.bancos)) {
+      fs.writeFileSync(path.join(DB_DIR, `${nome}.json`), JSON.stringify(val, null, 2), 'utf8');
+      lastKnownDbSizes.set(nome, contarEntradasObj(val));
+      rowsUpsert.push({ key: `db:${nome}`, value: val, updated_at: nowIso });
+      qtd++;
+    }
+    cloudWriteProtected = false;
+    await upsertLote(rowsUpsert);
+    try { require('./db').invalidarCacheDB(); } catch {}
+    return { ok: true, dia: alvo, bancos: qtd, salvoEm: row.value.salvoEm };
+  } catch (e) {
+    return { ok: false, erro: e.message };
+  }
+}
+
+function exportarBackupCompletoJson() {
+  try { require('./db').flushAllDBSync(); } catch {}
+  const bancos = {};
+  if (fs.existsSync(DB_DIR)) {
+    for (const f of fs.readdirSync(DB_DIR).filter(x => x.endsWith('.json'))) {
+      try { bancos[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(DB_DIR, f), 'utf8')); } catch {}
+    }
+  }
+  const midias = {};
+  for (const relDir of MEDIA_BACKUP_DIRS) {
+    const absDir = path.join(ROOT_DIR, relDir);
+    if (!fs.existsSync(absDir)) continue;
+    for (const fn of fs.readdirSync(absDir)) {
+      if (!/\.(jpg|jpeg|png|webp|mp3|ogg)$/i.test(fn)) continue;
+      const absFile = path.join(absDir, fn);
+      try {
+        const st = fs.statSync(absFile);
+        if (st.isFile() && st.size > 0 && st.size <= MAX_MEDIA_BYTES) {
+          midias[`${relDir}/${fn}`] = fs.readFileSync(absFile).toString('base64');
+        }
+      } catch {}
+    }
+  }
+  return { versao: '25.0.0', exportadoEm: new Date().toISOString(), bancos, midias };
+}
+
+async function importarBackupCompletoJson(obj) {
+  if (!obj || typeof obj !== 'object' || !obj.bancos) return { ok: false, erro: 'Arquivo JSON de backup inválido.' };
+  let nBancos = 0, nMidias = 0;
+  const rows = [];
+  const nowIso = new Date().toISOString();
+  for (const [nome, val] of Object.entries(obj.bancos)) {
+    const limpo = nome.replace(/[^a-z0-9_\-.]/gi, '');
+    if (!limpo) continue;
+    fs.writeFileSync(path.join(DB_DIR, `${limpo}.json`), JSON.stringify(val, null, 2), 'utf8');
+    lastKnownDbSizes.set(limpo, contarEntradasObj(val));
+    rows.push({ key: `db:${limpo}`, value: val, updated_at: nowIso });
+    nBancos++;
+  }
+  if (obj.midias && typeof obj.midias === 'object') {
+    for (const [relPath, b64] of Object.entries(obj.midias)) {
+      if (!MEDIA_BACKUP_DIRS.some(d => relPath.startsWith(d + '/'))) continue;
+      const dest = path.join(ROOT_DIR, relPath.replace(/\.\./g, ''));
+      const dirP = path.dirname(dest);
+      if (!fs.existsSync(dirP)) fs.mkdirSync(dirP, { recursive: true });
+      fs.writeFileSync(dest, Buffer.from(String(b64), 'base64'));
+      nMidias++;
+    }
+  }
+  cloudWriteProtected = false;
+  try { require('./db').invalidarCacheDB(); } catch {}
+  if (cloudEnabled) {
+    await upsertLote(rows);
+    await sincronizarMidiasParaNuvem(true);
+  }
+  return { ok: true, bancos: nBancos, midias: nMidias };
+}
+
 async function backupCompletoNuvem() {
   try { require('./db').flushAllDBSync(); } catch {}
   if (!cloudEnabled) return { ok: false, motivo: 'Modo local (sem SUPABASE_URL)' };
+  if (cloudWriteProtected) return { ok: false, motivo: 'Trava Anti-Wipe ativa! Reinicie o servidor para ler o Supabase primeiro.' };
 
   const rows = [];
   const nowIso = new Date().toISOString();
   if (fs.existsSync(DB_DIR)) {
     for (const f of fs.readdirSync(DB_DIR).filter(x => x.endsWith('.json'))) {
       try {
+        const nome = f.slice(0, -5);
         const val = JSON.parse(fs.readFileSync(path.join(DB_DIR, f), 'utf8'));
-        rows.push({ key: `db:${f.slice(0, -5)}`, value: val, updated_at: nowIso });
+        const tam = contarEntradasObj(val);
+        const ant = lastKnownDbSizes.get(nome) || 0;
+        if (ant >= 3 && tam === 0) continue;
+        rows.push({ key: `db:${nome}`, value: val, updated_at: nowIso });
       } catch {}
     }
   }
   await upsertLote(rows);
   const authRes = await sincronizarAuthParaNuvem(true);
-  botState.cloudTotalRegistros = rows.length + authHashes.size;
-  return { ok: true, bancos: rows.length, sessao: authRes.enviados };
+  const mediaRes = await sincronizarMidiasParaNuvem(true);
+  await salvarSnapshotDiario().catch(() => {});
+  botState.cloudTotalRegistros = rows.length + authHashes.size + mediaHashes.size;
+  return { ok: true, bancos: rows.length, midias: mediaRes.enviadas, sessao: authRes.enviados };
 }
 
-/**
- * Limpa a sessão salva na nuvem (útil se precisar desconectar e parear outro número)
- */
 async function limparSessaoNuvem() {
   authHashes.clear();
   if (!cloudEnabled) return true;
@@ -246,7 +453,7 @@ async function limparSessaoNuvem() {
       headers: getHeaders(),
       timeout: 20000
     });
-    console.log('🧹 [CLOUD] Chaves antigas de sessão (auth:*) removidas do Supabase (bancos db:* 100% preservados!).');
+    console.log('🧹 [CLOUD] Chaves antigas de sessão (auth:*) removidas do Supabase (bancos db:* e mídias media:* 100% preservados!).');
     return true;
   } catch (err) {
     console.error('⚠️ [CLOUD] Erro ao limpar sessão na nuvem:', err.response?.data?.message || err.message);
@@ -254,10 +461,6 @@ async function limparSessaoNuvem() {
   }
 }
 
-/**
- * Remove APENAS chaves de criptografia Signal corrompidas (session-* e sender-key-*)
- * no Supabase, preservando creds.json e TODOS os bancos (db:*)!
- */
 async function limparChavesBadMacNuvem() {
   for (const k of [...authHashes.keys()]) {
     if (k.startsWith('sender-key-') || k.startsWith('sender-key-memory-')) authHashes.delete(k);
@@ -276,21 +479,30 @@ async function limparChavesBadMacNuvem() {
       console.error(`⚠️ [CLOUD] Erro ao limpar ${padrao}:`, err.response?.data?.message || err.message);
     }
   }
-  if (ok) console.log('🧹 [CLOUD] Chaves de grupo (sender-key-* e sender-key-memory-*) limpas no Supabase (sessões 1:1 preservadas)!');
+  if (ok) console.log('🧹 [CLOUD] Chaves de grupo (sender-key-* e sender-key-memory-*) limpas no Supabase!');
   return ok;
 }
 
 function iniciarRotinaCloud24h() {
   if (!cloudEnabled) return;
-  // Sincroniza novas chaves de sessão a cada 30 segundos
+  // Sincroniza chaves de sessão a cada 30s
   setInterval(() => {
     sincronizarAuthParaNuvem(false).catch(() => {});
   }, 30 * 1000);
 
-  // Ping leve no banco a cada 6 horas para impedir que o plano gratuito do Supabase pause por inatividade
+  // Sincroniza novas fotos de perfil/banners/áudios/pets/chars a cada 2 minutos!
   setInterval(() => {
+    sincronizarMidiasParaNuvem(false).catch(() => {});
+  }, 2 * 60 * 1000);
+
+  // Snapshot diário + heartbeat a cada 6 horas
+  setInterval(() => {
+    salvarSnapshotDiario().catch(() => {});
     upsertChave('meta:heartbeat', { aliveAt: new Date().toISOString(), status: botState.status }).catch(() => {});
   }, 6 * 60 * 60 * 1000);
+
+  // Primeiro snapshot 5 min após ligar
+  setTimeout(() => { salvarSnapshotDiario().catch(() => {}); }, 5 * 60 * 1000);
 }
 
 module.exports = {
@@ -298,7 +510,12 @@ module.exports = {
   restaurarNuvemSeAtivo,
   agendarSyncDB,
   sincronizarAuthParaNuvem,
+  sincronizarMidiasParaNuvem,
   backupCompletoNuvem,
+  salvarSnapshotDiario,
+  restaurarSnapshotNuvem,
+  exportarBackupCompletoJson,
+  importarBackupCompletoJson,
   limparSessaoNuvem,
   limparChavesBadMacNuvem,
   iniciarRotinaCloud24h,

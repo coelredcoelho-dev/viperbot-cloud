@@ -1,4 +1,5 @@
 const { getGroupSettings } = require('./groupConfig');
+const { limparLidsEmTexto } = require('./jidResolver');
 
 const FONTES = {
   boldItalic: {
@@ -175,9 +176,10 @@ function decorarNatal(titulo, corpo, rodapeExtra = '', chatJid = null) {
   const sty = MOLDURAS[pers.moldura] || MOLDURAS.viper;
 
   const tituloLimpo = limparEmojisExcesso(titulo) || pers.nomeBot;
-  const tituloBonito = estilizarBoldItalic(tituloLimpo);
-  const kao = escolher(KAOMOJIS);
-  const corpoLimpo = limparCorpo(corpo);
+  const tituloBonito = aplicarFonte(tituloLimpo, pers.fonteTitulo || 'boldItalic');
+  const kao = pers.kaomojiFixo || escolher(KAOMOJIS);
+  const corpoLimpo = limparLidsEmTexto(limparCorpo(corpo));
+  const rodapeFinal = rodapeExtra || pers.rodapeExtra || '';
   const assinatura = aplicarFonte(pers.nomeBot.replace('· ∞', '').trim() || 'ViperBot', 'script');
 
   const linhas = [
@@ -187,7 +189,7 @@ function decorarNatal(titulo, corpo, rodapeExtra = '', chatJid = null) {
     ``,
     corpoLimpo,
     ``,
-    rodapeExtra ? `» _${rodapeExtra}_` : '',
+    rodapeFinal ? `» _${rodapeFinal}_` : '',
     sty.base,
     `  ${kao}  © ${assinatura} · ∞`
   ].filter(l => l !== '');

@@ -1,16 +1,39 @@
 const { loadDB, saveDB } = require('./db');
 
+const TEMAS_CARDS_GRUPO = {
+  viper:     ['#061822', '#0f4c5c', '#48f5c7'],
+  roxo:      ['#140724', '#3b0764', '#c084fc'],
+  rosa:      ['#2b0d1f', '#831843', '#f472b6'],
+  ouro:      ['#1a1204', '#713f12', '#facc15'],
+  oceano:    ['#061a2b', '#0c4a6e', '#38bdf8'],
+  fogo:      ['#1f0704', '#7f1d1d', '#fb923c'],
+  dark:      ['#09090b', '#18181b', '#e4e4e7'],
+  sakura:    ['#2b0d1f', '#72264f', '#ffc8dd'],
+  cyber:     ['#090d1e', '#1e1b4b', '#00f5d4'],
+  esmeralda: ['#052e16', '#065f46', '#4ade80']
+};
+
 const DEFAULTS_PERS = {
   nomeBot: 'ViperBot · ∞',
-  subtitulo: 'Tempo Ressonado · Edição de Inverno',
+  subtitulo: 'Tempo Ressonado · Edição Suprema',
   dono: 'Coelred',
   prefixo: '!',
-  moldura: 'viper', // viper | natal | coquette | dark | paris
+  moldura: 'viper',
+  temaCards: 'viper',
+  corGrupo: '',
+  fonteTitulo: 'boldItalic', // boldItalic | boldScript | script | serifBold | smallCaps
+  kaomojiFixo: '',
+  nomeCasa: '',
+  estiloTexto: 'padrao', // padrao | formal | descontraido | poetico | gamer
+  rodapeExtra: '',
+  regrasCustom: '',
   emojiPadrao: '',
   fotoMenuPath: null,
   audioMenuPath: null,
+  fotoBemVindoPath: null,
+  fotoDespedidaPath: null,
   bemvindoMsg: '୨ৎ Bem-vindo(a), {user}, ao grupo *{grupo}*! Digite *!menu* ou *!ajuda* para começar.',
-  despedidaMsg: '𓂃 ࣪˖ {user} saiu do grupo *{grupo}*. Até a próxima melodia!'
+  despedidaMsg: '𓂃 ࣪˖ {user} saiu do grupo *{grupo}*. Até a próxima!'
 };
 
 const DEFAULTS_AUTO = {
@@ -56,6 +79,7 @@ function resetGroupPers(jid) {
 module.exports = {
   DEFAULTS_PERS,
   DEFAULTS_AUTO,
+  TEMAS_CARDS_GRUPO,
   getGroupSettings,
   updateGroupSettings,
   resetGroupPers

@@ -112,7 +112,9 @@ const { handleFamiliaV23, registrarInteracaoFamilia, ALL_FAMILIA_V23_COMMANDS } 
 const { handlePokemonV23, processarSpawnPokemonMensagem, ALL_POKEMON_V23_COMMANDS } = require('./modules/pokemonV23');
 const { handleBotIAV23, comandoEstaRestritoNoGrupo, autoCardEstaAtivo, ALL_BOT_IA_V23_COMMANDS } = require('./modules/botIAV23');
 const { handleRpgIAV24, ALL_RPG_IA_V24_COMMANDS } = require('./modules/rpgIAV24');
-const { gerarCardUniversalAuto } = require('./utils/cardsV23');
+const { handleCharacterAIV25, detectarRespostaDiretaCharacterAI, ALL_CAI_V25_COMMANDS } = require('./modules/characterAIV25');
+const { registrarContatoMensagem, limparLidsEmTexto } = require('./utils/jidResolver');
+const { gerarCardUniversalAutoAsync } = require('./utils/cardsV23');
 
 // Lista limpa de comandos principais priorizados para sugestão quando o usuário digita errado
 const COMANDOS_PARA_SUGESTAO = [...new Set([
@@ -128,7 +130,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -380,8 +382,17 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
   socketProntoParaParear = true;
 
   const originalSendMessage = sock.sendMessage.bind(sock);
-  sock.sendMessage = async (...args) => {
-    const res = await originalSendMessage(...args);
+  sock.sendMessage = async (jid, content, ...restArgs) => {
+    let payload = content;
+    if (payload && typeof payload === 'object') {
+      if (typeof payload.text === 'string' && /@lid|@\d{14,17}/i.test(payload.text)) {
+        payload = { ...payload, text: limparLidsEmTexto(payload.text) };
+      }
+      if (typeof payload.caption === 'string' && /@lid|@\d{14,17}/i.test(payload.caption)) {
+        payload = { ...payload, caption: limparLidsEmTexto(payload.caption) };
+      }
+    }
+    const res = await originalSendMessage(jid, payload, ...restArgs);
     if (res?.key?.id) registrarMensagemBot(res.key.id, res.message);
     return res;
   };
@@ -522,8 +533,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v24.0 Super Rede & RPG IA conectado! (｡•̀ᴗ-)✧');
-      console.log('  › 50 Categorias · Perfis Próprios, Timelines IA, DM Interativa, RPG IA, Auto-Cards & YouTube Fix · Termux & Nuvem 24h');
+      console.log('  ✦ ViperBot v25.0 Backup Blindado, c.ai & Redes conectado! (｡•̀ᴗ-)✧');
+      console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
   });
@@ -557,6 +568,9 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       const pushName = msg.pushName || 'Visitante';
       const texto = extrairTexto(msg).trim();
       const ehGrupo = from.endsWith('@g.us');
+
+      // Aprende mapeamento lid <-> telefone <-> nome (nunca perder perfis nem mostrar @lid!)
+      try { registrarContatoMensagem(msg, sender, pushName); } catch {}
 
       // Define o contexto de chat para personalização de molduras e nomes
       setCurrentChat(from);
@@ -651,6 +665,11 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           console.error('Erro em MidiaParis v20:', e.message);
         }
 
+        // 2C-v25. Resposta direta (reply) para personagens & salas Character.AI (c.ai)!
+        try {
+          if (await detectarRespostaDiretaCharacterAI(sock, from, msg, sender, pushName, texto)) continue;
+        } catch {}
+
         // 2C-v23. Família 2.0 XP passivo + Spawn Pokémon + respondertwitter natural + Jogo da Velha (1-9) / Akinator IA!
         try { registrarInteracaoFamilia(sender); } catch {}
         try { await processarSpawnPokemonMensagem(sock, from, msg); } catch {}
@@ -712,10 +731,11 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
               const ehTextoPuro = content && typeof content.text === 'string' && !ehPlacaSimih && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 24 && content.text.length <= 1650;
               if (ehTextoPuro) {
                 try {
-                  const cardBuf = gerarCardUniversalAuto({
+                  const cardBuf = await gerarCardUniversalAutoAsync({
                     titulo: `!${cmd.toUpperCase()}`,
                     corpo: content.text,
-                    categoria: `VIPERBOT v23 · !${cmd}`
+                    categoria: `VIPERBOT · !${cmd}`,
+                    chatJid: from
                   });
                   if (cardBuf) {
                     const { text, ...rest } = content;
@@ -777,6 +797,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleAjuda,
             handlePerfilCustom,
             handleJogosV19,
+            handleCharacterAIV25,
             handleRpgIAV24,
             handleJogosV23,
             handleRedesSociaisV23,

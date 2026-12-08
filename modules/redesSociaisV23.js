@@ -2,12 +2,14 @@ const fs = require('fs');
 const path = require('path');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { loadDB, saveDB } = require('../utils/db');
+const { resolverJidUnificado, acharOuMigrarRegistro, resolverNomeLimpo, ehLidBruto } = require('../utils/jidResolver');
 const { decorarNatal, escolher } = require('../utils/natal');
 const { chamarLLMReal } = require('../utils/kwamiAI');
 const { extrairFrameVideo } = require('../utils/mediaEngine');
 const { gerarPrintInstaPost, gerarPrintInstaStory, gerarPrintTikTok } = require('../utils/socialTemplates');
 const { gerarCardNaoDeNemAgua, gerarCardUniversalAuto } = require('../utils/cardsV23');
 const {
+  obterAvatarPersonaIA,
   gerarPrintPerfilX_V24,
   gerarPrintPerfilInsta_V24,
   gerarPrintPerfilTikTok_V24,
@@ -39,7 +41,7 @@ const ALL_REDES_V23_COMMANDS = [
   'tweet', 'tuitar', 'postarx', 'postarinsta', 'postarstory', 'postartiktok', 'publicarvideo', 'postfacil',
   'respondertwitter', 'responderx', 'comentartweet', 'republicar', 'retweet', 'curtirtweet', 'curtirpost',
   // Timeline Interativa (Real + IA) para X, Instagram e TikTok!
-  'timeline', 'timelinex', 'rolartimeline', 'foru', 'timelineinsta', 'feedinsta', 'timelinetiktok', 'fyptiktok',
+  'timeline', 'timelinex', 'rolartimeline', 'rolarx', 'rolarinsta', 'rolartiktok', 'foru', 'timelineinsta', 'feedinsta', 'timelinetiktok', 'fyptiktok', 'recuperarperfil',
   // IAs comentando nos tweets como pessoas reais
   'iacomentarios', 'comentariosia',
   // Encontrar Pessoas & Seguir
@@ -59,6 +61,7 @@ const tweetsPorMsgId = new Map();     // msgId -> tweetObj
 const ultimaDmGrupo = new Map();      // from -> dmKey
 const dmsPorMsgId = new Map();        // msgId -> dmKey
 const ultimoZapGrupo = new Map();     // from -> { titulo, mensagens }
+const timelineCursorMap = new Map();  // from -> { rede: 'x', pagina: 1 }
 
 const PERSONAS_IA_COMENTARIOS = [
   { nome: 'clara ✦', arroba: '@clarinha_off', jeito: 'engraçada, jovem brasileira do Twitter, usa gírias naturais tipo "mano", "socorro", "real"' },
@@ -73,7 +76,10 @@ const CONTAS_IA_TIMELINE = [
   { nome: 'Cinema & Séries Hoje', arroba: '@CineSeriesOfc', tema: 'comentário sobre filmes, séries e estreias' },
   { nome: 'duda ✦', arroba: '@dudinha_txt', tema: 'desabafo engraçado e cotidiano do dia a dia' },
   { nome: 'rafael ⚡', arroba: '@rafa_play', tema: 'opinião divertida sobre games, música ou rotina' },
-  { nome: 'Mundo Música', arroba: '@MundoMusicaBR', tema: 'novidade ou pergunta sobre músicas e artistas' }
+  { nome: 'Mundo Música', arroba: '@MundoMusicaBR', tema: 'novidade ou pergunta sobre músicas e artistas' },
+  { nome: 'Chef em Casa', arroba: '@ChefEmCasa', tema: 'dica rápida de receita ou comida gostosa' },
+  { nome: 'Viagens pelo Mundo', arroba: '@ViagensBR', tema: 'lugar incrível para conhecer e curiosidade de viagem' },
+  { nome: 'Estética Diária', arroba: '@EsteticaDiaria', tema: 'inspiração de arte, fotografia ou estilo' }
 ];
 
 function numLimpo(j) {
@@ -117,18 +123,61 @@ async function baixarMidiaQualquer(msg) {
   return null;
 }
 
-function getPerfilRede(db, sender, pushName) {
-  if (!db[sender]) {
-    const cleanBase = String(pushName || 'usuario')
+
+/**
+ * Lê mídia SOMENTE da mensagem atual (ou da mensagem respondida APENAS se ela NÃO for um print de tweet/DM do bot!)
+ * Corrige definitivamente o bug onde responder um tweet colocava o print do tweet dentro do comentário!
+ */
+async function baixarMidiaParaRespostaTweet(msg, sock, tweetsPorMsgIdMap) {
+  const m = desembrulhar(msg.message);
+  const quotedInfo = m?.extendedTextMessage?.contextInfo;
+  const quoted = desembrulhar(quotedInfo?.quotedMessage);
+  const qId = quotedInfo?.stanzaId;
+  const botNum = numLimpo(sock?.user?.id || '');
+  const qPartNum = numLimpo(quotedInfo?.participant || '');
+  const ehQuotedDoBot = Boolean((qId && tweetsPorMsgIdMap.has(qId)) || (botNum && qPartNum && qPartNum === botNum));
+
+  // Se o usuário respondeu o próprio print do tweet do bot, SÓ lê mídia anexada na mensagem NOVA do usuário!
+  const fontes = ehQuotedDoBot ? [m].filter(Boolean) : [m, quoted].filter(Boolean);
+  for (const f of fontes) {
+    if (f.imageMessage) {
+      const stream = await downloadContentFromMessage(f.imageMessage, 'image');
+      let buf = Buffer.from([]);
+      for await (const c of stream) buf = Buffer.concat([buf, c]);
+      return { tipo: 'image', buffer: buf };
+    }
+    if (f.videoMessage) {
+      const stream = await downloadContentFromMessage(f.videoMessage, 'video');
+      let buf = Buffer.from([]);
+      for await (const c of stream) buf = Buffer.concat([buf, c]);
+      const frame = await extrairFrameVideo(buf, 'mp4');
+      const segs = Number(f.videoMessage.seconds || 15);
+      const dur = `${Math.floor(segs / 60)}:${String(segs % 60).padStart(2, '0')}`;
+      return { tipo: 'video', buffer: buf, frameBuf: frame, duracao: dur };
+    }
+    if (f.audioMessage) {
+      const segs = Number(f.audioMessage.seconds || 10);
+      const dur = `${Math.floor(segs / 60)}:${String(segs % 60).padStart(2, '0')}`;
+      return { tipo: 'audio', duracao: dur };
+    }
+  }
+  return null;
+}
+
+function getPerfilRede(db, rawSender, pushName) {
+  const { chave: sender, reg: existente } = acharOuMigrarRegistro(db, rawSender);
+  const nomeSeguro = (!ehLidBruto(pushName) && pushName && pushName !== 'Visitante') ? pushName : resolverNomeLimpo(rawSender, 'Usuário');
+  if (!existente) {
+    const cleanBase = String(nomeSeguro || 'usuario')
       .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9._]/g, '').slice(0, 16) || `user${numLimpo(sender).slice(-4)}`;
+      .replace(/[^a-z0-9._]/g, '').slice(0, 16) || `user${Math.floor(Math.random() * 8999) + 1000}`;
     db[sender] = {
       id: sender,
-      nome: pushName || 'Usuário',
-      nomeX: pushName || 'Usuário',
-      nomeInsta: pushName || 'Usuário',
-      nomeTiktok: pushName || 'Usuário',
-      nomeZap: pushName || 'Usuário',
+      nome: nomeSeguro,
+      nomeX: nomeSeguro,
+      nomeInsta: nomeSeguro,
+      nomeTiktok: nomeSeguro,
+      nomeZap: nomeSeguro,
       arrobaX: `@${cleanBase}`,
       arrobaInsta: cleanBase,
       arrobaTiktok: `@${cleanBase}`,
@@ -159,10 +208,10 @@ function getPerfilRede(db, sender, pushName) {
   }
   const p = db[sender];
   p.id = sender;
-  if (!p.nomeX) p.nomeX = p.nome || pushName || 'Usuário';
-  if (!p.nomeInsta) p.nomeInsta = p.nome || pushName || 'Usuário';
-  if (!p.nomeTiktok) p.nomeTiktok = p.nome || pushName || 'Usuário';
-  if (!p.nomeZap) p.nomeZap = p.nome || pushName || 'Usuário';
+  if (!p.nomeX || ehLidBruto(p.nomeX)) p.nomeX = nomeSeguro;
+  if (!p.nomeInsta || ehLidBruto(p.nomeInsta)) p.nomeInsta = nomeSeguro;
+  if (!p.nomeTiktok || ehLidBruto(p.nomeTiktok)) p.nomeTiktok = nomeSeguro;
+  if (!p.nomeZap || ehLidBruto(p.nomeZap)) p.nomeZap = nomeSeguro;
   if (!p.bioX) p.bioX = p.bio || 'Perfil oficial no X';
   if (!p.bioInsta) p.bioInsta = p.bio || 'Perfil oficial no Instagram';
   if (!p.bioTiktok) p.bioTiktok = p.bio || 'Criando vídeos';
@@ -194,7 +243,8 @@ function resolverMencoesParaArrobas(texto, msg, db) {
     const num = numLimpo(jid);
     if (!num) continue;
     const pAlvo = db[jid] || Object.values(db).find(x => numLimpo(x.id) === num);
-    const arrobaBonita = pAlvo?.arrobaX || `@${(pAlvo?.nome || 'usuario').replace(/\s+/g, '').slice(0, 14)}`;
+    const nomeM = pAlvo?.nomeX || pAlvo?.nome || resolverNomeLimpo(jid, 'membro');
+    const arrobaBonita = pAlvo?.arrobaX || `@${String(nomeM).replace(/[^a-zA-Z0-9À-ÿ._]/g, '').slice(0, 16) || 'membro'}`;
     out = out.replace(new RegExp(`@${num}`, 'g'), arrobaBonita.startsWith('@') ? arrobaBonita : `@${arrobaBonita}`);
   }
   return out;
@@ -613,6 +663,30 @@ async function handleRedesSociaisV23(cmd, ctx) {
     return true;
   }
 
+  if (cmd === 'recuperarperfil') {
+    const ar = (args[0] || '').toLowerCase().replace(/^@/, '');
+    if (!ar) {
+      await sock.sendMessage(from, { text: decorarNatal('Recuperar Perfil Antigo', 'Informe seu @arroba antigo para puxar seus dados para sua conta atual!\n› Exemplo: *!recuperarperfil meu_arroba*') }, { quoted: msg });
+      return true;
+    }
+    const achEntry = Object.entries(db).find(([, x]) =>
+      (x.arrobaX || '').toLowerCase().replace(/^@/, '') === ar ||
+      (x.arrobaInsta || '').toLowerCase() === ar ||
+      (x.arrobaTiktok || '').toLowerCase().replace(/^@/, '') === ar
+    );
+    if (!achEntry) {
+      await sock.sendMessage(from, { text: decorarNatal('Recuperar Perfil', `◈ Não encontrei nenhum perfil com arroba *@${ar}* salvo neste banco.`) }, { quoted: msg });
+      return true;
+    }
+    const [oldKey, oldData] = achEntry;
+    const unif = resolverJidUnificado(sender);
+    db[unif] = { ...oldData, id: unif };
+    if (oldKey !== unif) delete db[oldKey];
+    saveDB('redes_perfis_v23', db);
+    await sock.sendMessage(from, { text: decorarNatal('✦ Perfil Recuperado!', `Seu perfil *${oldData.nomeX || oldData.nome}* (${oldData.arrobaX}) foi vinculado com segurança à sua conta atual! Veja com *!verperfilx* ou *!verperfilinsta*.`) }, { quoted: msg });
+    return true;
+  }
+
   // ==================== 4. ENCONTRAR PESSOAS & SEGUIR / DEIXAR DE SEGUIR ====================
   if (cmd === 'encontrarpessoas') {
     const todos = Object.values(db).filter(x => x.id).slice(-8).reverse();
@@ -799,7 +873,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
       return true;
     }
 
-    const midiaResp = await baixarMidiaQualquer(msg);
+    const midiaResp = await baixarMidiaParaRespostaTweet(msg, sock, tweetsPorMsgId);
     if (!textoResp && !midiaResp) {
       await sock.sendMessage(from, { text: decorarNatal('Responder Tweet', 'Escreva seu comentário ou envie/responda uma *foto, vídeo ou áudio* junto com *!respondertwitter*!') }, { quoted: msg });
       return true;
@@ -855,22 +929,39 @@ async function handleRedesSociaisV23(cmd, ctx) {
     return true;
   }
 
-  // ==================== 8. TIMELINES INTERATIVAS (REAL + IA) PARA X, INSTAGRAM & TIKTOK! ====================
-  if (['timeline', 'timelinex', 'rolartimeline', 'foru', 'timelineinsta', 'feedinsta', 'timelinetiktok', 'fyptiktok'].includes(cmd)) {
-    const rede = cmd.includes('insta') ? 'insta' : (cmd.includes('tiktok') || cmd.includes('fyp') ? 'tiktok' : 'x');
-    const pagina = Math.max(1, parseInt(args[0], 10) || 1);
+  // ==================== 8. TIMELINES INTERATIVAS (REAL + IA COM FOTOS DE PERFIL + ROLAGEM CONTÍNUA!) ====================
+  if (['timeline', 'timelinex', 'rolartimeline', 'rolarx', 'rolarinsta', 'rolartiktok', 'foru', 'timelineinsta', 'feedinsta', 'timelinetiktok', 'fyptiktok'].includes(cmd)) {
+    const prevCursor = timelineCursorMap.get(from) || { rede: 'x', pagina: 0 };
+    let rede = prevCursor.rede;
+    if (cmd.includes('insta')) rede = 'insta';
+    else if (cmd.includes('tiktok') || cmd.includes('fyp')) rede = 'tiktok';
+    else if (cmd === 'timelinex' || cmd === 'rolarx' || cmd === 'foru') rede = 'x';
+
+    const ehRolar = cmd.startsWith('rolar');
+    const pagArg = parseInt(args[0], 10);
+    const pagina = !isNaN(pagArg) && pagArg >= 1
+      ? pagArg
+      : (ehRolar ? (prevCursor.rede === rede ? prevCursor.pagina + 1 : 2) : 1);
+    timelineCursorMap.set(from, { rede, pagina });
+
     const tlDb = loadDB('redes_timeline_v24', {});
-    const reais = (tlDb[from]?.[rede] || []).slice(-6).reverse().map(p => ({
+    const todosReais = (tlDb[from]?.[rede] || []).slice().reverse();
+    const offsetReais = ((pagina - 1) * 2) % Math.max(1, todosReais.length);
+    const reais = todosReais.slice(offsetReais, offsetReais + 2).map(p => ({
       ...p,
       avatarBuf: lerBufPath(p.avatarPath),
       fotoBuf: lerBufPath(p.fotoPath),
       tempo: 'recente'
     }));
 
-    const iaRaw = await gerarPostsIATimeline(rede, 2);
+    const qtdIA = Math.max(2, 4 - reais.length);
+    const iaRaw = await gerarPostsIATimeline(rede, qtdIA);
     const iaPosts = iaRaw.map((p, idx) => ({
       idNum: 100 + pagina * 10 + idx,
-      nome: p.nome, arroba: p.arroba, texto: p.texto,
+      nome: p.nome,
+      arroba: p.arroba,
+      texto: p.texto,
+      avatarBuf: obterAvatarPersonaIA(p.arroba, p.nome),
       tempo: `${Math.floor(Math.random() * 45) + 2}min`,
       coments: Math.floor(Math.random() * 80) + 4,
       rts: Math.floor(Math.random() * 140) + 5,
@@ -879,7 +970,6 @@ async function handleRedesSociaisV23(cmd, ctx) {
       isIA: true
     }));
 
-    // Intercala posts reais do grupo com posts de IA!
     const misturados = [];
     const maxLen = Math.max(reais.length, iaPosts.length);
     for (let i = 0; i < maxLen; i++) {
@@ -890,7 +980,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     const png = await gerarPrintTimelineV24({ rede, posts: misturados.slice(0, 4), pagina });
     await enviarImagemSocial(
       sock, from, msg, png,
-      decorarNatal(`📱 Timeline ${rede.toUpperCase()} · Pág ${pagina}`, `✦ Misturando posts reais do grupo + posts da IA!\n› Rolar mais: *!rolartimeline ${pagina + 1}* · Comentar: *!respondertwitter #ID <msg>*`)
+      decorarNatal(`📱 Timeline ${rede.toUpperCase()} · Página ${pagina}`, `✦ Posts reais + IAs com foto de perfil!\n› Rolar mais: *!rolartimeline* · Trocar rede: *!timelinex*, *!timelineinsta* ou *!timelinetiktok*`)
     );
     return true;
   }
@@ -985,7 +1075,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     const conv = dmDb[dmKey];
 
     if (cmd !== 'verdm') {
-      const midiaDm = await baixarMidiaQualquer(msg);
+      const midiaDm = await baixarMidiaParaRespostaTweet(msg, sock, dmsPorMsgId);
       const msgLimpa = textoArgRaw.replace(/@\d+/g, '').trim();
       if (!msgLimpa && !midiaDm) {
         await sock.sendMessage(from, { text: decorarNatal('Enviar na DM', `Digite a mensagem ou anexe foto/vídeo/áudio com *!${cmd}*!`) }, { quoted: msg });
