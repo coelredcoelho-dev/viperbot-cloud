@@ -3,6 +3,7 @@ const path = require('path');
 const { decorarNatal, paraSmallCaps, estilizarBoldItalic, aplicarFonte } = require('../utils/natal');
 const { descreverComando } = require('../utils/descriptions');
 const { getGroupSettings } = require('../utils/groupConfig');
+const { resolverArrobaOuNome, ehLidBruto } = require('../utils/jidResolver');
 const { enviarInterativo, botaoLista, botaoRapido, botaoUrl } = require('../utils/interactive');
 const { enviarAudioAleatorioMenu } = require('../utils/audioMenu');
 
@@ -486,7 +487,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `«│ ✦ 𝐁𝐨𝐭: *${nomeBotEst} · ∞*`,
     `│ ✦ 𝐃𝐨𝐧𝐨: ${donoEst}`,
     `│ ✦ 𝐔𝐬𝐮𝐚́𝐫𝐢𝐨: ${pushName}`,
-    `│ ✦ 𝐍𝐮́𝐦𝐞𝐫𝐨: ${numero}`,
+    `│ ✦ 𝐂𝐨𝐧𝐭𝐚: ${ehLidBruto(numero) ? resolverArrobaOuNome(numero + '@lid', pushName) : numero}`,
     `│ ✦ 𝐏𝐫𝐞𝐟𝐢𝐱𝐨: \`${pref}\`  │  𝐓𝐞𝐦𝐚: ${pers.moldura}`,
     `│ ✦ 𝐆𝐫𝐮𝐩𝐨: ${ehGrupo ? 'Sim ✦' : 'Não ✕'}  │  Online 🟢`,
     `╰ 𓂃 ♪ ∞ ( ｡ •̀ ᴗ - ｡ ) »`,

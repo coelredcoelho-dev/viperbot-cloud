@@ -3,7 +3,8 @@ const path = require('path');
 const axios = require('axios');
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, barraProgresso } = require('../utils/natal');
-const { gerarCardLevel, gerarCardRanking } = require('../utils/graphics');
+const { gerarCardLevel, gerarCardLevelUp, gerarCardRanking } = require('../utils/graphics');
+const { resolverNomeLimpo, resolverArrobaOuNome, resolverJidUnificado } = require('../utils/jidResolver');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
 const { apiGetJson, BASE_URL, API_KEY } = require('../utils/apiClient');
 
@@ -19,7 +20,8 @@ function getTituloLevel(lvl) {
 }
 
 function xpNecessario(level) {
-  return level * 120 + 80;
+  const lv = Math.max(1, Number(level) || 1);
+  return Math.round(520 * lv + 160 * lv * lv);
 }
 
 function normalizarJidChave(jid) {
@@ -117,9 +119,9 @@ async function registrarAtividadeMensagem(sock, from, msg, sender, pushName, tex
   let subiu = false;
   if (contarLevel) {
     const agora = Date.now();
-    if (agora - (u.ultimoXp || 0) > 4000) {
+    if (agora - (u.ultimoXp || 0) > 12000) {
       u.ultimoXp = agora;
-      u.xp = (u.xp || 0) + Math.floor(Math.random() * 15) + 12;
+      u.xp = (u.xp || 0) + Math.floor(Math.random() * 7) + 8;
       const prox = xpNecessario(u.level || 1);
       if (u.xp >= prox) {
         u.xp -= prox;
@@ -134,10 +136,24 @@ async function registrarAtividadeMensagem(sock, from, msg, sender, pushName, tex
   saveDB('level_por_grupo', dbAll);
 
   if (subiu && contarLevel) {
-    await enviarGifOuImagem(sock, from, msg, GIF_LEVELUP, decorarNatal(
-      'Level Up!',
-      `✦ Parabéns, @${chave.split('@')[0]}!\n◈ Você alcançou o *Nível ${u.level}* neste grupo\n♛ *Título:* ${getTituloLevel(u.level)}\n♪ *Mensagens Ativas:* ${u.msgs}\n\n› Use *!perfil* para gerar seu card (ou *!menuperfil* para personalizar!).`
-    ));
+    const nomeLimpo = resolverNomeLimpo(sender, u.nome || pushName);
+    let avUrl = null;
+    try { avUrl = await sock.profilePictureUrl(sender, 'image'); } catch {}
+    const proxXp = xpNecessario(u.level);
+    const cardLu = await gerarCardLevelUp({
+      nome: nomeLimpo,
+      avatarUrl: avUrl,
+      levelAntigo: Math.max(1, u.level - 1),
+      levelNovo: u.level,
+      titulo: getTituloLevel(u.level),
+      msgs: u.msgs,
+      xpProx: proxXp
+    });
+    const capLu = decorarNatal(
+      'Level Up! ★',
+      `✦ Parabéns, *${nomeLimpo}*!\n◈ Você subiu para o *Nível ${u.level}* neste grupo!\n♛ *Novo Título:* ${getTituloLevel(u.level)}\n♪ *Mensagens Ativas:* ${u.msgs}  │  *Próx. Nível:* ${proxXp} XP\n\n› Veja seu card completo em *!perfil* (ou personalize em *!menuperfil*).`
+    );
+    await sock.sendMessage(from, cardLu ? { image: cardLu, caption: capLu, mentions: [sender] } : { text: capLu, mentions: [sender] }, { quoted: msg }).catch(() => {});
   }
 }
 
@@ -191,7 +207,7 @@ async function handleLevelAndUtils(cmd, ctx) {
       image: card,
       caption: decorarNatal(
         `Perfil no Grupo · ${u.nome}`,
-        `✦ *Membro:* @${alvoJid.split('@')[0]}\n◈ *Nick:* ${customAlvo?.nick || u.nome}\n◈ *Bio:* _${customAlvo?.bio || 'Use !setbio para colocar sua bio!'}_\n◈ *Posição:* #${pos}  │  *Nível:* ${u.level} (${customAlvo?.titulo || getTituloLevel(u.level)})\n◈ *XP:* ${u.xp}/${xpNecessario(u.level)}  │  ♪ *Msgs:* ${u.msgs}` + (extraInfoAlvo?.miraculous ? `\n🐞 *Miraculous:* ${extraInfoAlvo.miraculous} · *Kwami:* ${extraInfoAlvo.kwami || '—'} (${extraInfoAlvo.vinculo ?? 50}%)${extraInfoAlvo.kwagatama ? ' · ★ Kwagatama' : ''}` : '') + (extraInfoAlvo?.golds !== undefined ? `\n🪙 *Golds:* ${extraInfoAlvo.golds}` : '') + (customAlvo?.status ? `\n✧ *Status:* ${customAlvo.status}` : '') + `\n\n› Personalize banner, foto, bio e tema em *!menuperfil*!`
+        `✦ *Membro:* ${resolverArrobaOuNome(alvoJid, u.nome || pushName)}\n◈ *Nick:* ${customAlvo?.nick || u.nome}\n◈ *Bio:* _${customAlvo?.bio || 'Use !setbio para colocar sua bio!'}_\n◈ *Posição:* #${pos}  │  *Nível:* ${u.level} (${customAlvo?.titulo || getTituloLevel(u.level)})\n◈ *XP:* ${u.xp}/${xpNecessario(u.level)}  │  ♪ *Msgs:* ${u.msgs}` + (extraInfoAlvo?.miraculous ? `\n🐞 *Miraculous:* ${extraInfoAlvo.miraculous} · *Kwami:* ${extraInfoAlvo.kwami || '—'} (${extraInfoAlvo.vinculo ?? 50}%)${extraInfoAlvo.kwagatama ? ' · ★ Kwagatama' : ''}` : '') + (extraInfoAlvo?.golds !== undefined ? `\n🪙 *Golds:* ${extraInfoAlvo.golds}` : '') + (customAlvo?.status ? `\n✧ *Status:* ${customAlvo.status}` : '') + `\n\n› Personalize banner, foto, bio e tema em *!menuperfil*!`
       ),
       mentions: [alvoJid]
     }, { quoted: msg });
@@ -335,7 +351,7 @@ async function handleLevelAndUtils(cmd, ctx) {
     await sock.sendMessage(from, {
       text: decorarNatal(
         'Última Mensagem Registrada',
-        `✦ *Membro:* @${alvoJid.split('@')[0]}\n◈ *Há quanto tempo:* ${formatarTempoAusente(diff)}\n◈ *Total de msgs neste grupo:* ${reg.msgs}\n♪ *Última mensagem:* _"${reg.ultimaMsgTexto || '[Mensagem]'}"_`
+        `✦ *Membro:* ${resolverArrobaOuNome(alvoJid, u.nome || pushName)}\n◈ *Há quanto tempo:* ${formatarTempoAusente(diff)}\n◈ *Total de msgs neste grupo:* ${reg.msgs}\n♪ *Última mensagem:* _"${reg.ultimaMsgTexto || '[Mensagem]'}"_`
       ),
       mentions: [alvoJid]
     }, { quoted: msg });

@@ -2,7 +2,7 @@ const { decorarNatal, aplicarFonte, estilizarBoldItalic, paraSmallCaps, escolher
 const { getGroupSettings } = require('../utils/groupConfig');
 
 const ALL_LISTAS_COMMANDS = [
-  'todos', 'comandos', 'todoscomandos', 'listacompleta', 'listageral', 'listatodos', 'indiceslistas', 'listas', 'lista'
+  'todos', 'comandos', 'todoscomandos', 'listacompleta', 'listageral', 'listatodos', 'indiceslistas', 'listas', 'lista', 'comandosia', 'listaiatwitter', 'iatwitter', 'comandosredes', 'comandostwitter'
 ];
 
 // Comandos repetidos/sinônimos redundantes ocultados apenas da mega-lista visual (continuam funcionando normalmente!)
@@ -41,6 +41,39 @@ async function handleListasComandosV21(cmd, ctx, CATEGORIAS) {
 
   const { pers } = getGroupSettings(from);
   const pref = pers.prefixo || '!';
+
+  // 0. COMANDO ÚNICO: TODOS OS COMANDOS DE IA + TWITTER / REDES SOCIAIS EM 1 ÚNICA MENSAGEM!
+  if (['comandosia', 'listaiatwitter', 'iatwitter', 'comandosredes', 'comandostwitter'].includes(cmd)) {
+    const catsAlvo = CATEGORIAS.filter(c =>
+      ['menucai', 'menuredes', 'menurpgia', 'menuprints', 'menuia20', 'menukwamiv22'].includes(c.cmd)
+    );
+    const extrasIA = ['bot', 'ia', 'achar', 'buscarcomando', 'comofaz', 'setia', 'statusia', 'resumir', 'akumaoc', 'whatbeatsrock', 'akinator'];
+    let total = 0;
+    const blocos = [];
+
+    const fmtLista = (arr) => {
+      const u = [...new Set(arr)];
+      total += u.length;
+      return u.map(x => `${pref}${x}`).join(' · ');
+    };
+
+    blocos.push(`╭─ ୨ৎ 🤖 *${estilizarBoldItalic('Assistente IA & Utilitários IA')}* ✧\n│ ${fmtLista(extrasIA)}\n╰ 𓂃 ࣪˖ ◈ »`);
+    for (const c of catsAlvo) {
+      blocos.push(`╭─ ୨ৎ ★ *${estilizarBoldItalic(c.nome)}* _(${c.lista.length})_ ✧\n│ ${fmtLista(c.lista)}\n╰ 𓂃 ࣪˖ ◈ »`);
+    }
+
+    const msgUnica =
+      `╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮\n` +
+      `   🤖 ✦ *${aplicarFonte('Todos os Comandos · IA & Redes', 'boldScript')}* ✦ 🐦\n` +
+      `   ༄° _${paraSmallCaps(`${total} comandos de IA, Character.AI, Twitter, Instagram, TikTok & Prints`)}_ °༄\n` +
+      `╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n` +
+      `   (｡•̀ᴗ-)✧  𓂃 ࣪˖ ִֶָ 🤖 🐦 📸 🎬 ִֶָ˖ ࣪ 𓂃\n\n` +
+      blocos.join('\n\n') +
+      `\n\n╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n  ☆*:.｡.o(≧▽≦)o.｡.:*☆  © ${aplicarFonte('ViperBot v26', 'script')} · ∞`;
+
+    await sock.sendMessage(from, { text: msgUnica }, { quoted: msg });
+    return true;
+  }
 
   // 1. !indiceslistas / !listas / !lista -> Índice numerado
   if (cmd === 'indiceslistas' || cmd === 'listas' || (cmd === 'lista' && !args[0])) {

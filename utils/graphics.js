@@ -53,7 +53,7 @@ function normalizarTextoSvg(str) {
     out += ch;
   }
   out = out.replace(/\s+/g, ' ').trim();
-  return out || 'Membro';
+  return out;
 }
 
 function esc(str) {
@@ -1162,6 +1162,67 @@ function gerarWallpaperFallback(termo = 'ViperBot Paris') {
   return svgToPng(svg);
 }
 
+
+/**
+ * CARD HD DE LEVEL UP (Substitui o GIF antigo feio por um card moderno glassmorphic com foto e Twemoji!)
+ */
+async function gerarCardLevelUp({ nome = 'Membro', avatarUrl = null, levelAntigo = 1, levelNovo = 2, titulo = 'Nota Musical', msgs = 25, xpProx = 1200 }) {
+  await prepararEmojisTexto(nome, titulo, '⭐👑🎉');
+  const w = 960, h = 420;
+  const avUri = await urlToDataUri(avatarUrl);
+  const nomeLimpo = String(nome || 'Membro').trim().slice(0, 26);
+  const nomeSize = fontSizeRichAuto(nomeLimpo, 38, 18, 24);
+  const nomeRen = renderLinhaColoridaSvg({ texto: nomeLimpo, x: 320, y: 158, fontSize: nomeSize, fill: '#ffffff', fontWeight: 'bold' });
+  const titRen = renderLinhaColoridaSvg({ texto: `👑 Título: ${titulo}`, x: 320, y: 204, fontSize: 21, fill: '#fde047', fontWeight: 'bold' });
+
+  const avPart = avUri
+    ? `<image href="${avUri}" x="56" y="88" width="212" height="212" preserveAspectRatio="xMidYMid slice" clip-path="url(#luAv)" />`
+    : `<circle cx="162" cy="194" r="106" fill="#134e4a" /><text x="162" y="224" text-anchor="middle" fill="#48f5c7" font-family="${FONT_STACK}" font-size="82" font-weight="bold">${escRich((nomeLimpo[0] || 'M').toUpperCase())}</text>`;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="luBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051320" />
+      <stop offset="50%" stop-color="#0d3b4c" />
+      <stop offset="100%" stop-color="#2e1065" />
+    </linearGradient>
+    <clipPath id="luAv"><circle cx="162" cy="194" r="106" /></clipPath>
+  </defs>
+  <rect width="${w}" height="${h}" fill="url(#luBg)" />
+  <circle cx="880" cy="70" r="130" fill="#48f5c7" fill-opacity="0.11" />
+  <circle cx="120" cy="380" r="140" fill="#a855f7" fill-opacity="0.12" />
+  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="26" fill="none" stroke="#48f5c7" stroke-width="4" />
+
+  <!-- Avatar + Crown Glow -->
+  ${avPart}
+  <circle cx="162" cy="194" r="112" fill="none" stroke="#fde047" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="14 8" />
+  <circle cx="162" cy="194" r="106" fill="none" stroke="#48f5c7" stroke-width="6" />
+
+  <rect x="86" y="284" width="152" height="44" rx="22" fill="#facc15" />
+  <text x="162" y="313" text-anchor="middle" fill="#090d16" font-family="${FONT_STACK}" font-size="22" font-weight="bold">NV. ${levelNovo} ★</text>
+
+  <!-- Right Glass Panel -->
+  <rect x="294" y="42" width="628" height="336" rx="22" fill="#000000" fill-opacity="0.44" stroke="#48f5c7" stroke-opacity="0.4" stroke-width="2" />
+  <rect x="320" y="64" width="234" height="36" rx="18" fill="#48f5c7" />
+  <text x="437" y="88" text-anchor="middle" fill="#04131c" font-family="${FONT_STACK}" font-size="18" font-weight="bold">★ SUBIU DE NÍVEL! ★</text>
+
+  <text x="896" y="89" text-anchor="end" fill="#cbd5e1" font-family="${FONT_STACK}" font-size="21" font-weight="bold">NV.${levelAntigo}  ➔  <tspan fill="#fde047">NV.${levelNovo}</tspan></text>
+
+  ${nomeRen.svg}
+  ${titRen.svg}
+
+  <rect x="320" y="232" width="576" height="68" rx="16" fill="#ffffff" fill-opacity="0.07" />
+  <text x="344" y="264" fill="#e2e8f0" font-family="${FONT_STACK}" font-size="19" font-weight="bold">Mensagens Ativas: <tspan fill="#48f5c7">${msgs}</tspan></text>
+  <text x="872" y="264" text-anchor="end" fill="#e2e8f0" font-family="${FONT_STACK}" font-size="19" font-weight="bold">Próx. Nível: <tspan fill="#c4b5fd">${xpProx} XP</tspan></text>
+  <rect x="344" y="276" width="528" height="10" rx="5" fill="#1e293b" />
+  <rect x="344" y="276" width="120" height="10" rx="5" fill="#48f5c7" />
+
+  <text x="320" y="346" fill="#94a3b8" font-family="${FONT_STACK}" font-size="16">Use !perfil para ver seu card completo ou !menuperfil para personalizar!</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
 module.exports = {
   normalizarTextoSvg,
   esc,
@@ -1176,6 +1237,7 @@ module.exports = {
   fontSizeAuto,
   TEMAS_PERFIL,
   gerarCardLevel,
+  gerarCardLevelUp,
   gerarCardRanking,
   gerarCardAnagrama,
   gerarCardDino,

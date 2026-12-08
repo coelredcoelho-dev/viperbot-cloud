@@ -14,6 +14,9 @@ function norm(s) {
 
 // Mapa de intenções naturais em português -> comandos exatos!
 const INTENCOES = [
+  { regex: /editar.*tweet|apagar.*tweet|deletar.*tweet|custom.*tweet|metrica.*tweet|personalizar.*tweet/, cmds: ['editartweet', 'apagartweet', 'customtweet', 'tweet', 'respondertwitter'], dica: 'Edite um tweet com *!editartweet novo texto*, apague com *!apagartweet* ou personalize views/likes com *!customtweet 500K | 45K | 12K*!' },
+  { regex: /brincadeira|placa|procurado|preso|cadeia|passaporte|carteirinha|trouxa|cancelado|lenda|fofoqueiro|sumido|casal|nao de nem agua/, cmds: ['naodenemagua', 'procuradovivo', 'presopolicial', 'cadeia', 'passaportevip', 'carteirinha', 'trouxacertificado', 'cancelado', 'lenda', 'fofoqueiro', 'sumido', 'casalperfeito'], dica: '12 placas/memes com foto: *!naodenemagua @*, *!procuradovivo @*, *!presopolicial @*, *!cadeia @*, *!passaportevip @*, *!carteirinha @*, *!trouxacertificado @*, *!cancelado @*, *!lenda @*, *!fofoqueiro @*, *!sumido @* e *!casalperfeito @1 @2*!' },
+  { regex: /comandos.*ia|comandos.*twitter|lista.*ia|lista.*twitter|iatwitter/, cmds: ['comandosia', 'iatwitter', 'listaiatwitter', 'todos', 'menucai', 'menuredes'], dica: 'Use *!comandosia* ou *!iatwitter* para listar TODOS os comandos de IA e Twitter/Redes em 1 única mensagem!' },
   { regex: /character|c\.ai|cai|criar.*personagem|criar.*universo|sala.*char|conversar.*personagem/, cmds: ['menucai', 'criarchar', 'selecionarchar', 'char', 'criaruniverso', 'salachar', 'salafalar', 'listachars'], dica: 'Sistema Character.AI (*!menucai*): crie personagens com *!criarchar*, converse com *!char* (ou respondendo a mensagem!) e crie salas em grupo com *!salachar criar*!' },
   { regex: /cor.*grupo|tema.*card|fonte.*bot|kaomoji.*grupo|nome.*casa|estilo.*grupo|recuperar.*perfil/, cmds: ['setcorgrupo', 'settemacards', 'setfontebot', 'setkaomoji', 'setnomecasa', 'setestilo', 'recuperarperfil', 'verpersonalizacao'], dica: 'Personalize este grupo com *!settemacards*, *!setcorgrupo*, *!setfontebot*, *!setkaomoji* e *!setnomecasa*! Recupere perfis antigos com *!recuperarperfil @arroba*.' },
   { regex: /timeline|rolar.*timeline|feed|encontrar.*pessoa|seguir|republicar|retweet|sem.*legenda|texto.*rede|dm.*interativa|responder.*dm|comentario.*ia/, cmds: ['timelinex', 'timelineinsta', 'timelinetiktok', 'rolartimeline', 'encontrarpessoas', 'seguir', 'republicar', 'dm', 'responderdm', 'textoredes', 'iacomentarios'], dica: 'Redes Sociais Pro v24: *!timelinex*, *!timelineinsta*, *!encontrarpessoas*, *!seguir*, *!dm @membro msg*, *!responderdm*, *!republicar*, *!textoredes off* e *!iacomentarios on*!' },
@@ -90,9 +93,11 @@ function buscarLocalPorPalavras(pergunta, listaTodos) {
       const descNorm = norm(descreverComando(cmd));
       let sc = scores.get(cmd) || 0;
       for (const tk of tokens) {
-        if (cmd === tk) sc += 10;
-        else if (cmd.includes(tk)) sc += 5;
-        if (descNorm.includes(tk)) sc += 3;
+        if (cmd === tk) sc += 14;
+        else if (cmd.startsWith(tk)) sc += 9;
+        else if (cmd.includes(tk)) sc += 6;
+        else if (tk.length >= 4 && cmd.includes(tk.slice(0, -1))) sc += 4;
+        if (descNorm.includes(tk)) sc += 4;
       }
       if (sc > 0) scores.set(cmd, sc);
     }

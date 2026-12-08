@@ -5,29 +5,25 @@ const { getGroupSettings, TEMAS_CARDS_GRUPO } = require('./groupConfig');
 const { limparLidsEmTexto } = require('./jidResolver');
 
 function wrapSvg(text, maxChars = 48, maxLines = 12) {
-  const clean = normalizarTextoSvg(text);
   const out = [];
-  for (const par of String(text || '').split('\n')) {
-    const pClean = normalizarTextoSvg(par);
-    if (!pClean) {
-      if (out.length && out[out.length - 1] !== '') out.push('');
-      continue;
-    }
-    const words = pClean.split(' ').filter(Boolean);
+  for (const par of String(text || '').replace(/\r/g, '').split('\n')) {
+    const pClean = par.trim();
+    if (!pClean) continue;
+    const words = pClean.split(/\s+/).filter(Boolean);
     let cur = '';
     for (const w of words) {
-      if ((cur + ' ' + w).trim().length <= maxChars) {
-        cur = (cur + ' ' + w).trim();
-      } else {
+      const cand = cur ? `${cur} ${w}` : w;
+      if ([...cand].length <= maxChars) cur = cand;
+      else {
         if (cur) out.push(cur);
-        cur = w.slice(0, maxChars);
+        cur = [...w].slice(0, maxChars).join('');
         if (out.length >= maxLines) break;
       }
     }
     if (cur && out.length < maxLines) out.push(cur);
     if (out.length >= maxLines) break;
   }
-  return out.length ? out.slice(0, maxLines) : [clean.slice(0, maxChars)];
+  return out.length ? out.slice(0, maxLines) : [''];
 }
 
 function barraV23(x, y, w, h, pct, cor = '#48f5c7', bg = '#1e293b') {
@@ -59,10 +55,22 @@ function gerarCardUniversalAuto({ titulo = 'ViperBot v25', corpo = '', categoria
   const { c1, c2, acc, catFinal } = resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria);
   const linhasRaw = limparLidsEmTexto(String(corpo || ''))
     .split('\n')
-    .map(l => l.trim())
-    .filter(l => l && !/^[╭╰╔╚╟─═★✦✧◈♪❄❖୨ৎ𓂃\s]+$/.test(l) && !/©\s*.*Viper/i.test(l));
+    .map(l => l.replace(/^[«│|]+\s*/, '').trim())
+    .filter(l => {
+      if (!l) return false;
+      if (/^[╭╰╔╚╟─═─━★✦✧◈♪❄❖୨ৎ𓂃🌸🦋⚡♛°༄♡∞\s]+$/.test(l)) return false;
+      if (/©/.test(l)) return false;
+      if (/^\([\s\S]{1,16}\)\s*$/.test(l)) return false;
+      return true;
+    });
+  // Se a 1ª linha for o título decorado repetido do decorarNatal (ex: ♪ ✦ Título ✦ ♪), extrai pro cabeçalho!
+  let titExtraido = titulo;
+  if (linhasRaw.length > 1 && /^[♪❄❖✦★♛⚡🌸🦋୨ৎ\s]*✦.*✦/.test(linhasRaw[0])) {
+    const candTit = linhasRaw.shift().replace(/[♪❄❖✦★♛⚡🌸🦋୨ৎ]/g, '').trim();
+    if (candTit.length >= 2) titExtraido = candTit;
+  }
 
-  const titFinal = limparLidsEmTexto(titulo || 'ViperBot');
+  const titFinal = limparLidsEmTexto(titExtraido || titulo || 'ViperBot');
   const corpoLimpo = linhasRaw.join('\n').replace(/[*_~`]/g, '');
   const wrapped = wrapSvg(corpoLimpo, 54, 14);
 
@@ -601,6 +609,109 @@ async function gerarCardFamiliaV23({ nomeFamilia, moradiaNome, nivel, xpPct, bon
   return svgToPng(svg);
 }
 
+
+/**
+ * GERADOR DE 11 PLACAS / CARDS MEME COM A FOTO DO MEMBRO (Estilo !naodenemagua!)
+ */
+const MEME_TEMPLATES_V26 = {
+  procuradovivo:    { topo: 'PROCURADO',       sub: 'VIVO OU SUMIDO',        rodape1: 'RECOMPENSA: 1.000.000 GOLDS', rodape2: 'PERIGOSAMENTE SUMIDO DO CHAT', corTopo: '#7c2d12', corBg: '#fef3c7', corTxt: '#451a03', corBorda: '#92400e', tipo: 'poster' },
+  presopolicial:    { topo: 'FICHA POLICIAL',  sub: 'PRESO EM FLAGRANTE',    rodape1: 'CRIME: EXAGERAR NA ZUEIRA',   rodape2: 'FIANÇA NEGADA PELOS ADMS',     corTopo: '#1e293b', corBg: '#f1f5f9', corTxt: '#0f172a', corBorda: '#0f172a', tipo: 'grades' },
+  cadeia:           { topo: 'PERIGO MÁXIMO!',  sub: 'SOLTO(A) NO GRUPO',     rodape1: 'NÃO ALIMENTE A ZUEIRA',       rodape2: 'CHAMAR A SEGURANÇA AGORA',     corTopo: '#b91c1c', corBg: '#ffffff', corTxt: '#111111', corBorda: '#dc2626', tipo: 'alerta' },
+  passaportevip:    { topo: 'PASSAPORTE VIP',  sub: 'REPÚBLICA DO CAOS',     rodape1: 'VISTO APROVADO 24H',          rodape2: 'CLASSE: LENDA OFICIAL',        corTopo: '#1e3a8a', corBg: '#0f172a', corTxt: '#f8fafc', corBorda: '#facc15', tipo: 'vip' },
+  carteirinha:      { topo: 'CARTEIRINHA',     sub: 'MEMBRO OFICIAL VIP',    rodape1: 'STATUS: 100% AUTÊNTICO',      rodape2: 'VÁLIDO EM TODOS OS GRUPOS',    corTopo: '#0f766e', corBg: '#ecfeff', corTxt: '#0f172a', corBorda: '#0d9488', tipo: 'vip' },
+  trouxacertificado:{ topo: 'CERTIFICADO',     sub: 'TROUXA OFICIAL 2026',   rodape1: 'ACREDITOU DE NOVO COM LOUVOR',rodape2: 'ASSINADO PELO CONSELHO',       corTopo: '#7e22ce', corBg: '#faf5ff', corTxt: '#3b0764', corBorda: '#a855f7', tipo: 'vip' },
+  cancelado:        { topo: 'CANCELADO(A)!!',  sub: 'NOS TRENDING TOPICS',   rodape1: 'TWITTER INTEIRO REVOLTADO',   rodape2: 'FAÇA NOTA DE ESCLARECIMENTO',  corTopo: '#dc2626', corBg: '#09090b', corTxt: '#ffffff', corBorda: '#ef4444', tipo: 'proibido' },
+  lenda:            { topo: 'RESPEITA A LENDA',sub: 'PATRIMÔNIO DO GRUPO',   rodape1: 'CARISMA NÍVEL 1000/10',       rodape2: 'ÍCONE ABSOLUTO',               corTopo: '#ca8a04', corBg: '#090d16', corTxt: '#fef08a', corBorda: '#facc15', tipo: 'vip' },
+  fofoqueiro:       { topo: 'PLANTÃO FOFOCA',  sub: 'SABE DE TUDO ANTES',    rodape1: 'ALERTA: FOFOQUEIRO(A) MOR',   rodape2: 'JÁ TEM PRINT DE TUDO',         corTopo: '#db2777', corBg: '#fdf2f8', corTxt: '#831843', corBorda: '#ec4899', tipo: 'alerta' },
+  sumido:           { topo: 'PROCURA-SE!!',    sub: 'DESAPARECIDO(A)',       rodape1: 'VISTO PELA ÚLTIMA VEZ ONTEM', rodape2: 'SE ACHAR, DEVOLVA PRO CHAT',   corTopo: '#0369a1', corBg: '#f0f9ff', corTxt: '#0c4a6e', corBorda: '#0284c7', tipo: 'poster' }
+};
+
+async function gerarCardMemeFotoV26({ tipoCmd, nomeAlvo = 'Membro', motivoExtra = '', avatarUrl = null, avatarBuf = null }) {
+  const t = MEME_TEMPLATES_V26[tipoCmd] || MEME_TEMPLATES_V26.procuradovivo;
+  await prepararEmojisTexto(nomeAlvo, motivoExtra);
+  const w = 740, h = 1020;
+  const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
+  const cx = 370, cy = 505, r = 200;
+
+  const avPart = avUri
+    ? `<image href="${avUri}" x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#mmClip)" />`
+    : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#334155" /><text x="${cx}" y="${cy + 34}" text-anchor="middle" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="92" font-weight="bold">${escRich((nomeAlvo[0] || '?').toUpperCase())}</text>`;
+
+  let overlaySvg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${t.corBorda}" stroke-width="14" />`;
+  if (t.tipo === 'grades') {
+    let bars = '';
+    for (let bx = cx - 150; bx <= cx + 150; bx += 50) {
+      bars += `<line x1="${bx}" y1="${cy - r}" x2="${bx}" y2="${cy + r}" stroke="#0f172a" stroke-width="10" stroke-opacity="0.82" />`;
+    }
+    overlaySvg = `${bars}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#0f172a" stroke-width="16" />`;
+  } else if (t.tipo === 'proibido') {
+    overlaySvg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ef4444" stroke-width="20" /><line x1="${cx - 140}" y1="${cy - 140}" x2="${cx + 140}" y2="${cy + 140}" stroke="#ef4444" stroke-width="20" stroke-linecap="round" />`;
+  }
+
+  const r1 = motivoExtra ? motivoExtra.slice(0, 34).toUpperCase() : t.rodape1;
+  const nomeRen = renderLinhaColoridaSvg({ texto: nomeAlvo.slice(0, 28), x: w / 2, y: 786, fontSize: fontSizeRichAuto(nomeAlvo, 42, 18, 26), fill: t.corTxt, fontWeight: 'bold', anchor: 'middle' });
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs><clipPath id="mmClip"><circle cx="${cx}" cy="${cy}" r="${r}" /></clipPath></defs>
+  <rect width="${w}" height="${h}" fill="${t.corBg}" />
+  <rect x="24" y="24" width="${w - 48}" height="${h - 48}" rx="34" fill="${t.corBg}" stroke="${t.corBorda}" stroke-width="10" />
+  <path d="M 29 58 Q 29 29 58 29 L ${w - 58} 29 Q ${w - 29} 29 ${w - 29} 58 L ${w - 29} 240 L 29 240 Z" fill="${t.corTopo}" />
+  <text x="${w / 2}" y="132" text-anchor="middle" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="68" font-weight="bold">${escRich(t.topo)}</text>
+  <text x="${w / 2}" y="206" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="34" font-weight="bold">${escRich(t.sub)}</text>
+
+  ${avPart}
+  ${overlaySvg}
+
+  ${nomeRen.svg}
+  <text x="${w / 2}" y="866" text-anchor="middle" fill="${t.corTopo}" font-family="${FONT_CLEAN}" font-size="31" font-weight="bold">${escRich(r1)}</text>
+  <text x="${w / 2}" y="922" text-anchor="middle" fill="${t.corTxt}" font-family="${FONT_CLEAN}" font-size="25" font-weight="bold">${escRich(t.rodape2)}</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * CARD CASAL PERFEITO (!casalperfeito @1 @2) COM AS DUAS FOTOS!
+ */
+async function gerarCardCasalPerfeito({ nome1, nome2, av1Url = null, av2Url = null, pct = 95, frase = '' }) {
+  await prepararEmojisTexto(nome1, nome2, frase, '💖✨');
+  const w = 940, h = 480;
+  const u1 = await urlToDataUri(av1Url);
+  const u2 = await urlToDataUri(av2Url);
+  const n1 = renderLinhaColoridaSvg({ texto: nome1.slice(0, 18), x: 200, y: 344, fontSize: 24, fill: '#ffffff', fontWeight: 'bold', anchor: 'middle' });
+  const n2 = renderLinhaColoridaSvg({ texto: nome2.slice(0, 18), x: w - 200, y: 344, fontSize: 24, fill: '#ffffff', fontWeight: 'bold', anchor: 'middle' });
+  const fr = renderLinhaColoridaSvg({ texto: frase.slice(0, 56), x: w / 2, y: 422, fontSize: 21, fill: '#fbcfe8', anchor: 'middle' });
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="cpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b0764" /><stop offset="100%" stop-color="#9d174d" />
+    </linearGradient>
+    <clipPath id="cp1"><circle cx="200" cy="200" r="98" /></clipPath>
+    <clipPath id="cp2"><circle cx="${w - 200}" cy="200" r="98" /></clipPath>
+  </defs>
+  <rect width="${w}" height="${h}" fill="url(#cpBg)" />
+  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="26" fill="none" stroke="#f472b6" stroke-width="5" />
+  <text x="${w / 2}" y="66" text-anchor="middle" fill="#fbcfe8" font-family="${FONT_CLEAN}" font-size="30" font-weight="bold">♥ COMPATIBILIDADE DO CASAL ♥</text>
+
+  ${u1 ? `<image href="${u1}" x="102" y="102" width="196" height="196" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp1)" />` : `<circle cx="200" cy="200" r="98" fill="#4c1d95" />`}
+  <circle cx="200" cy="200" r="98" fill="none" stroke="#f472b6" stroke-width="6" />
+
+  ${u2 ? `<image href="${u2}" x="${w - 298}" y="102" width="196" height="196" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp2)" />` : `<circle cx="${w - 200}" cy="200" r="98" fill="#831843" />`}
+  <circle cx="${w - 200}" cy="200" r="98" fill="none" stroke="#f472b6" stroke-width="6" />
+
+  <circle cx="${w / 2}" cy="200" r="64" fill="#ec4899" stroke="#fde047" stroke-width="5" />
+  <text x="${w / 2}" y="216" text-anchor="middle" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="42" font-weight="bold">${pct}%</text>
+
+  ${n1.svg}
+  ${n2.svg}
+  <rect x="48" y="384" width="${w - 96}" height="58" rx="18" fill="#000000" fill-opacity="0.4" />
+  ${fr.svg}
+</svg>`;
+  return svgToPng(svg);
+}
+
 module.exports = {
   gerarCardUniversalAuto,
   gerarCardUniversalAutoAsync,
@@ -610,6 +721,9 @@ module.exports = {
   gerarCardWhatBeatsRock,
   gerarCardPokedex,
   gerarCardNaoDeNemAgua,
+  gerarCardMemeFotoV26,
+  gerarCardCasalPerfeito,
+  MEME_TEMPLATES_V26,
   gerarPrintPerfilX,
   gerarPrintTweetThread,
   gerarCardFamiliaV23

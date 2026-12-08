@@ -7,7 +7,7 @@ const { decorarNatal, escolher } = require('../utils/natal');
 const { chamarLLMReal } = require('../utils/kwamiAI');
 const { extrairFrameVideo } = require('../utils/mediaEngine');
 const { gerarPrintInstaPost, gerarPrintInstaStory, gerarPrintTikTok } = require('../utils/socialTemplates');
-const { gerarCardNaoDeNemAgua, gerarCardUniversalAuto } = require('../utils/cardsV23');
+const { gerarCardNaoDeNemAgua, gerarCardMemeFotoV26, gerarCardCasalPerfeito, MEME_TEMPLATES_V26, gerarCardUniversalAuto } = require('../utils/cardsV23');
 const {
   obterAvatarPersonaIA,
   gerarPrintPerfilX_V24,
@@ -39,7 +39,7 @@ const ALL_REDES_V23_COMMANDS = [
   'setverificado', 'setcorverificado', 'setnotainsta', 'setmusicainsta', 'setpronomeinsta', 'settemaapp',
   // Postar (sem limite de chars, foto/vídeo/áudio), Republicar, Responder & Curtir
   'tweet', 'tuitar', 'postarx', 'postarinsta', 'postarstory', 'postartiktok', 'publicarvideo', 'postfacil',
-  'respondertwitter', 'responderx', 'comentartweet', 'republicar', 'retweet', 'curtirtweet', 'curtirpost',
+  'respondertwitter', 'responderx', 'comentartweet', 'republicar', 'retweet', 'curtirtweet', 'curtirpost', 'editartweet', 'editartw', 'apagartweet', 'deletartweet', 'customtweet', 'personalizartweet', 'metricastweet',
   // Timeline Interativa (Real + IA) para X, Instagram e TikTok!
   'timeline', 'timelinex', 'rolartimeline', 'rolarx', 'rolarinsta', 'rolartiktok', 'foru', 'timelineinsta', 'feedinsta', 'timelinetiktok', 'fyptiktok', 'recuperarperfil',
   // IAs comentando nos tweets como pessoas reais
@@ -52,7 +52,7 @@ const ALL_REDES_V23_COMMANDS = [
   // Desativar / Ativar texto embaixo das imagens geradas das redes!
   'textoredes', 'semlegenda', 'comlegenda',
   // Memes & Cards Sociais
-  'naodenemagua', 'nemagua', 'proibidowater', 'boletim', 'multasocial', 'certidaovip', 'nota10'
+  'naodenemagua', 'nemagua', 'proibidowater', 'procuradovivo', 'presopolicial', 'cadeia', 'passaportevip', 'carteirinha', 'trouxacertificado', 'cancelado', 'lenda', 'fofoqueiro', 'sumido', 'casalperfeito', 'boletim', 'multasocial', 'certidaovip', 'nota10'
 ];
 
 // Estado em RAM para acesso rápido + persistência em DB para Timeline & DMs!
@@ -64,22 +64,22 @@ const ultimoZapGrupo = new Map();     // from -> { titulo, mensagens }
 const timelineCursorMap = new Map();  // from -> { rede: 'x', pagina: 1 }
 
 const PERSONAS_IA_COMENTARIOS = [
-  { nome: 'clara ✦', arroba: '@clarinha_off', jeito: 'engraçada, jovem brasileira do Twitter, usa gírias naturais tipo "mano", "socorro", "real"' },
-  { nome: 'pedro ★', arroba: '@pedro_real01', jeito: 'sarcástico leve e bem-humorado, faz piadas inteligentes curtas' },
-  { nome: 'sofia ☆', arroba: '@sofi.vibes', jeito: 'animada, empática e expressiva com emojis' },
-  { nome: 'lucas.exe', arroba: '@lucaz_br', jeito: 'direto, opinativo de forma divertida e curiosa' },
-  { nome: 'bia ☻', arroba: '@bianca_txt', jeito: 'dramática de brincadeira estilo fã-clube do Twitter' }
+  { nome: '✧ 𝓒𝓵𝓪𝓻𝓪 (｡•̀ᴗ-)✧', arroba: '@clarinha_off', jeito: 'engraçada, jovem brasileira do Twitter, usa gírias naturais tipo "mano", "socorro", "real"' },
+  { nome: '★ 𝑷𝒆𝒅𝒓𝒐 ︴⚡',      arroba: '@pedro_real01', jeito: 'sarcástico leve e bem-humorado, faz piadas inteligentes curtas' },
+  { nome: '୨ৎ 𝒮𝑜𝒻𝒾𝒶 ⋆｡°',      arroba: '@sofi.vibes',   jeito: 'animada, empática e expressiva com emojis' },
+  { nome: '❖ 𝐋𝐮𝐜𝐚𝐬.𝐞𝐱𝐞',       arroba: '@lucaz_br',     jeito: 'direto, opinativo de forma divertida e curiosa' },
+  { nome: '♡ 𝓑𝓲𝓪 ᵕ̈',          arroba: '@bianca_txt',   jeito: 'dramática de brincadeira estilo fã-clube do Twitter' }
 ];
 
 const CONTAS_IA_TIMELINE = [
-  { nome: 'Central de Notícias BR', arroba: '@CentralNewsBR', tema: 'notícia rápida de tecnologia, cultura pop ou curiosidade mundial' },
-  { nome: 'Cinema & Séries Hoje', arroba: '@CineSeriesOfc', tema: 'comentário sobre filmes, séries e estreias' },
-  { nome: 'duda ✦', arroba: '@dudinha_txt', tema: 'desabafo engraçado e cotidiano do dia a dia' },
-  { nome: 'rafael ⚡', arroba: '@rafa_play', tema: 'opinião divertida sobre games, música ou rotina' },
-  { nome: 'Mundo Música', arroba: '@MundoMusicaBR', tema: 'novidade ou pergunta sobre músicas e artistas' },
-  { nome: 'Chef em Casa', arroba: '@ChefEmCasa', tema: 'dica rápida de receita ou comida gostosa' },
-  { nome: 'Viagens pelo Mundo', arroba: '@ViagensBR', tema: 'lugar incrível para conhecer e curiosidade de viagem' },
-  { nome: 'Estética Diária', arroba: '@EsteticaDiaria', tema: 'inspiração de arte, fotografia ou estilo' }
+  { nome: '📺 𝐂𝐞𝐧𝐭𝐫𝐚𝐥 𝐍𝐞𝐰𝐬 ✦',    arroba: '@CentralNewsBR', tema: 'notícia rápida de tecnologia, cultura pop ou curiosidade mundial' },
+  { nome: '🎬 𝑪𝒊𝒏𝒆 & 𝑺𝒆́𝒓𝒊𝒆𝒔 ★',    arroba: '@CineSeriesOfc', tema: 'comentário sobre filmes, séries e estreias' },
+  { nome: '✦ 𝒟𝓊𝒹𝒶 𓂃 ࣪˖',          arroba: '@dudinha_txt',   tema: 'desabafo engraçado e cotidiano do dia a dia' },
+  { nome: '⚡ 𝑹𝒂𝒇𝒂𝒆𝒍 (✧ω✧)',       arroba: '@rafa_play',     tema: 'opinião divertida sobre games, música ou rotina' },
+  { nome: '♪ 𝓜𝓾𝓷𝓭𝓸 𝓜𝓾́𝓼𝓲𝓬𝓪 ∞',     arroba: '@MundoMusicaBR', tema: 'novidade ou pergunta sobre músicas e artistas' },
+  { nome: '🍳 𝑪𝒉𝒆𝒇 𝒆𝒎 𝑪𝒂𝒔𝒂 ✧',     arroba: '@ChefEmCasa',    tema: 'dica rápida de receita ou comida gostosa' },
+  { nome: '✈️ 𝑽𝒊𝒂𝒈𝒆𝒏𝒔 𝑩𝑹 ⋆',       arroba: '@ViagensBR',     tema: 'lugar incrível para conhecer e curiosidade de viagem' },
+  { nome: '🌸 𝑬𝒔𝒕𝒆́𝒕𝒊𝒄𝒂 𝑫𝒊𝒂́𝒓𝒊𝒂 ୨ৎ', arroba: '@EsteticaDiaria',tema: 'inspiração de arte, fotografia ou estilo' }
 ];
 
 function numLimpo(j) {
@@ -242,10 +242,17 @@ function resolverMencoesParaArrobas(texto, msg, db) {
   for (const jid of mencoes) {
     const num = numLimpo(jid);
     if (!num) continue;
-    const pAlvo = db[jid] || Object.values(db).find(x => numLimpo(x.id) === num);
-    const nomeM = pAlvo?.nomeX || pAlvo?.nome || resolverNomeLimpo(jid, 'membro');
-    const arrobaBonita = pAlvo?.arrobaX || `@${String(nomeM).replace(/[^a-zA-Z0-9À-ÿ._]/g, '').slice(0, 16) || 'membro'}`;
-    out = out.replace(new RegExp(`@${num}`, 'g'), arrobaBonita.startsWith('@') ? arrobaBonita : `@${arrobaBonita}`);
+    const unif = resolverJidUnificado(jid);
+    const pAlvo = db[unif] || db[jid] || Object.values(db).find(x => numLimpo(x?.id) === num);
+    let arrobaLimpa = pAlvo?.arrobaX || '';
+    if (!arrobaLimpa) {
+      const nm = resolverNomeLimpo(jid, 'membro');
+      const slug = String(nm).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._]/g, '').slice(0, 16) || 'membro';
+      arrobaLimpa = '@' + slug;
+    }
+    if (!arrobaLimpa.startsWith('@')) arrobaLimpa = '@' + arrobaLimpa;
+    arrobaLimpa = arrobaLimpa.replace(/\s+/g, '');
+    out = out.replace(new RegExp(`@${num}`, 'g'), arrobaLimpa);
   }
   return out;
 }
@@ -829,6 +836,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
       decorarNatal(`Postado no X · #${regTL.idNum}`, `✦ *${org.nome}* (${org.arroba})\n› Responda com *!respondertwitter <msg>* (aceita foto, vídeo e áudio!) ou *!republicar*!`)
     );
 
+    if (sent?.key) tweetObj.sentKey = sent.key;
     ultimosTweetsGrupo.set(from, tweetObj);
     if (sent?.key?.id) {
       tweetsPorMsgId.set(sent.key.id, tweetObj);
@@ -1156,6 +1164,117 @@ async function handleRedesSociaisV23(cmd, ctx) {
     if (stZap.mensagens.length > 7) stZap.mensagens = stZap.mensagens.slice(-7);
     const png = await gerarPrintWhatsAppChatV24({ titulo: stZap.titulo, mensagens: stZap.mensagens });
     if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('💚 Conversa WhatsApp', '› Continue com *!responderzap <mensagem>*!'));
+    return true;
+  }
+
+  // ==================== 11B. EDITAR, APAGAR & PERSONALIZAR MÉTRICAS DO TWEET (v26!) ====================
+  if (['editartweet', 'editartw', 'apagartweet', 'deletartweet', 'customtweet', 'personalizartweet', 'metricastweet'].includes(cmd)) {
+    const qId = quotedInfo?.stanzaId;
+    let tweetAlvo = (qId && tweetsPorMsgId.get(qId)) || ultimosTweetsGrupo.get(from);
+
+    if (!tweetAlvo) {
+      await sock.sendMessage(from, { text: decorarNatal('Tweet Não Encontrado', '◈ Responda o print do tweet ou poste um com *!tweet* primeiro!') }, { quoted: msg });
+      return true;
+    }
+
+    if (cmd === 'apagartweet' || cmd === 'deletartweet') {
+      if (tweetAlvo.sentKey) {
+        await sock.sendMessage(from, { delete: tweetAlvo.sentKey }).catch(() => {});
+      }
+      if (qId) {
+        await sock.sendMessage(from, { delete: { remoteJid: from, id: qId, fromMe: true } }).catch(() => {});
+        tweetsPorMsgId.delete(qId);
+      }
+      if (ultimosTweetsGrupo.get(from) === tweetAlvo) ultimosTweetsGrupo.delete(from);
+      if (tweetAlvo.idNum) {
+        const tlDb = loadDB('redes_timeline_v24', {});
+        if (tlDb[from]?.x) {
+          tlDb[from].x = tlDb[from].x.filter(p => p.idNum !== tweetAlvo.idNum);
+          saveDB('redes_timeline_v24', tlDb);
+        }
+      }
+      await sock.sendMessage(from, { text: decorarNatal('🗑️ Tweet Apagado!', '✦ A publicação foi apagada do chat e removida da timeline!') }, { quoted: msg });
+      return true;
+    }
+
+    if (cmd === 'editartweet' || cmd === 'editartw') {
+      const midiaNova = await baixarMidiaParaRespostaTweet(msg, sock, tweetsPorMsgId);
+      if (!textoArg && !midiaNova) {
+        await sock.sendMessage(from, { text: decorarNatal('✏️ Editar Tweet', 'Responda seu tweet (ou mande direto pro último) com:\n*!editartweet Novo texto corrigido aqui!*\n_(Você também pode anexar uma nova foto junto!)_') }, { quoted: msg });
+        return true;
+      }
+      if (textoArg) tweetAlvo.texto = textoArg;
+      if (midiaNova?.tipo === 'image') { tweetAlvo.fotoBuf = midiaNova.buffer; tweetAlvo.ehVideo = false; }
+      else if (midiaNova?.tipo === 'video') { tweetAlvo.fotoBuf = midiaNova.frameBuf || null; tweetAlvo.ehVideo = true; tweetAlvo.duracao = midiaNova.duracao || '0:15'; }
+
+      // Atualiza na timeline também!
+      if (tweetAlvo.idNum) {
+        const tlDb = loadDB('redes_timeline_v24', {});
+        const hit = (tlDb[from]?.x || []).find(p => p.idNum === tweetAlvo.idNum);
+        if (hit && textoArg) { hit.texto = textoArg; saveDB('redes_timeline_v24', tlDb); }
+      }
+      // Apaga o print antigo com erro se possível e manda o corrigido!
+      if (tweetAlvo.sentKey) await sock.sendMessage(from, { delete: tweetAlvo.sentKey }).catch(() => {});
+
+      const png = await gerarPrintTweetThreadV24({ tweet: tweetAlvo, comentarios: tweetAlvo.comentarios || [], temaClaro: tweetAlvo.temaClaro });
+      const sent = await enviarImagemSocial(sock, from, msg, png, decorarNatal('✏️ Tweet Editado!', `✦ Publicação de *${tweetAlvo.nome}* atualizada!`));
+      if (sent?.key) { tweetAlvo.sentKey = sent.key; tweetsPorMsgId.set(sent.key.id, tweetAlvo); }
+      ultimosTweetsGrupo.set(from, tweetAlvo);
+      return true;
+    }
+
+    // !customtweet Views | Curtidas | Retweets | Salvos | Hora/Data
+    if (!textoArgRaw) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '⚙️ Personalizar Métricas do Tweet',
+          'Separe com `|` (responda um tweet ou altera o último):\n*!customtweet Views | Curtidas | Retweets | Salvos | Hora/Data*\n\n' +
+          '› *Exemplo:*\n*!customtweet 1.2M | 89K | 14K | 3.2K | 23:45 · Dec 8, 2026*'
+        )
+      }, { quoted: msg });
+      return true;
+    }
+    const [vw, lk, rt, sv, hd] = textoArgRaw.split('|').map(x => x.trim());
+    if (vw) tweetAlvo.views = vw.slice(0, 14);
+    if (lk) tweetAlvo.curtidas = lk.slice(0, 14);
+    if (rt) tweetAlvo.retweets = rt.slice(0, 14);
+    if (sv) tweetAlvo.salvos = sv.slice(0, 14);
+    if (hd) tweetAlvo.horaData = hd.slice(0, 32);
+
+    const png = await gerarPrintTweetThreadV24({ tweet: tweetAlvo, comentarios: tweetAlvo.comentarios || [], temaClaro: tweetAlvo.temaClaro });
+    const sent = await enviarImagemSocial(sock, from, msg, png, decorarNatal('⚙️ Tweet Personalizado!', '✦ Métricas atualizadas com sucesso!'));
+    if (sent?.key) { tweetAlvo.sentKey = sent.key; tweetsPorMsgId.set(sent.key.id, tweetAlvo); }
+    return true;
+  }
+
+  // ==================== 11C. 11 NOVAS BRINCADEIRAS DE PLACA / CARD COM FOTO (ESTILO !naodenemagua!) ====================
+  if (MEME_TEMPLATES_V26[cmd]) {
+    const midia = await baixarMidiaQualquer(msg);
+    const fotoAnex = midia?.tipo === 'image' ? midia.buffer : null;
+    const alvoJid = mentioned || sender;
+    const motivoArg = textoArgRaw.replace(/@\d+/g, '').trim();
+    const alvoNome = resolverNomeLimpo(alvoJid, alvoJid === sender ? pushName : 'Membro');
+    let avUrl = null;
+    if (!fotoAnex) { try { avUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {} }
+    const png = await gerarCardMemeFotoV26({ tipoCmd: cmd, nomeAlvo: alvoNome, motivoExtra: motivoArg, avatarBuf: fotoAnex, avatarUrl: avUrl });
+    const cap = decorarNatal(`🎭 ${MEME_TEMPLATES_V26[cmd].topo}`, `✦ Gerado para *${alvoNome}*!${motivoArg ? `\n◈ _${motivoArg}_` : ''}`);
+    await enviarImagemSocial(sock, from, msg, png, cap, mentioned ? [mentioned] : undefined);
+    return true;
+  }
+
+  if (cmd === 'casalperfeito') {
+    const mencoes = m?.extendedTextMessage?.contextInfo?.mentionedJid || [];
+    const j1 = mencoes[0] || sender;
+    const j2 = mencoes[1] || (mencoes[0] ? sender : (quotedInfo?.participant || sender));
+    const n1 = resolverNomeLimpo(j1, pushName);
+    const n2 = resolverNomeLimpo(j2, 'Crush');
+    let av1 = null, av2 = null;
+    try { av1 = await sock.profilePictureUrl(j1, 'image'); } catch {}
+    try { av2 = await sock.profilePictureUrl(j2, 'image'); } catch {}
+    const pct = Math.floor(Math.random() * 46) + 55;
+    const frase = pct >= 90 ? 'Alma gêmea confirmada! Já podem marcar o casamento! 💍' : pct >= 75 ? 'Química absurda — casal nota 10! 💖' : 'Tem futuro demais se chamarem na DM! 👀';
+    const png = await gerarCardCasalPerfeito({ nome1: n1, nome2: n2, av1Url: av1, av2Url: av2, pct, frase });
+    await enviarImagemSocial(sock, from, msg, png, decorarNatal('💖 Casal Perfeito', `*${n1}* + *${n2}* = *${pct}%*\n${frase}`), [j1, j2]);
     return true;
   }
 

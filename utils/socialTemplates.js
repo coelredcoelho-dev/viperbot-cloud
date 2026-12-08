@@ -1,4 +1,6 @@
-const { esc, normalizarTextoSvg, svgToPng, bufferToDataUri, urlToDataUri, fontSizeAuto } = require('./graphics');
+const { esc, escRich, normalizarTextoSvg, svgToPng, bufferToDataUri, urlToDataUri, fontSizeAuto } = require('./graphics');
+const { getImageDimensions } = require('./imageDims');
+const { prepararEmojisTexto, renderLinhaColoridaSvg, FONT_CLEAN } = require('./emojiEngine');
 
 function wrapLines(text, maxChars = 36, maxLines = 5) {
   const clean = normalizarTextoSvg(text);
@@ -238,42 +240,72 @@ async function gerarPrintTweetX({
  * 3. PRINT REALISTA: POST DO INSTAGRAM MODO CLARO (Idêntico ao modelo anexado 3!)
  */
 async function gerarPrintInstaPost({
-  usuario = 'theofficialchloebourgeois',
+  usuario = 'perfil.oficial',
   local = '',
-  legenda = 'Just reminding everyone of when Queen Bee saved the day. (AGAIN!)',
-  curtidas = '130,210',
+  legenda = 'Momento especial ✨',
+  curtidas = '14,820',
   avatarBuf = null,
   avatarUrl = null,
   fotoBuf = null,
   verificado = false
 }) {
+  await prepararEmojisTexto(usuario, local, legenda);
   const w = 780;
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const fotoUri = fotoBuf ? bufferToDataUri(fotoBuf) : null;
 
-  const userLimpo = normalizarTextoSvg(usuario).replace(/^@/, '').replace(/\s+/g, '').slice(0, 28) || 'perfil.oficial';
-  const localLimpo = local ? normalizarTextoSvg(local).slice(0, 34) : '';
-  const capLinhas = wrapLines(`${userLimpo}  ${legenda}`, 44, 4);
+  const userLimpo = String(usuario || 'perfil.oficial').replace(/^@/, '').trim().slice(0, 30) || 'perfil.oficial';
+  const localLimpo = local ? String(local).trim().slice(0, 38) : '';
+
+  // Quebra legenda sem cortar emojis!
+  const capLinhas = [];
+  const words = `${userLimpo}  ${legenda || ''}`.trim().split(/\s+/);
+  let cur = '';
+  for (const wd of words) {
+    const cand = cur ? `${cur} ${wd}` : wd;
+    if ([...cand].length <= 42) cur = cand;
+    else { if (cur) capLinhas.push(cur); cur = wd; }
+    if (capLinhas.length >= 10) break;
+  }
+  if (cur && capLinhas.length < 10) capLinhas.push(cur);
+
+  // AJUSTE AUTOMÁTICO PARA INSTAGRAM SEM RECORTAR NEM ACHATAR!
+  // Padrão Instagram: de 1.91:1 (paisagem, ~408px) até 4:5 (retrato, ~975px)
+  const dims = fotoBuf ? getImageDimensions(fotoBuf) : null;
+  let photoH = 740;
+  let fitMode = 'xMidYMid meet';
+  if (dims && dims.width > 0 && dims.height > 0) {
+    const ratio = dims.height / dims.width; // >1 retrato, <1 paisagem
+    const clampedRatio = Math.max(1 / 1.91, Math.min(1.25, ratio));
+    photoH = Math.round(w * clampedRatio);
+    // Se a foto já está dentro dos limites naturais do Instagram, preenche exato sem nenhuma barra; se for ultra-alta/larga, ajusta inteira sem cortar!
+    fitMode = (ratio >= 1 / 1.95 && ratio <= 1.28) ? 'xMidYMid slice' : 'xMidYMid meet';
+  }
 
   const photoY = 92;
-  const photoH = 740;
   const barY = photoY + photoH + 46;
   const likesY = barY + 52;
   const capY = likesY + 38;
-  const h = capY + capLinhas.length * 34 + 28;
+  const h = capY + Math.max(1, capLinhas.length) * 34 + 28;
 
   const photoPart = fotoUri
-    ? `<image href="${fotoUri}" x="0" y="${photoY}" width="${w}" height="${photoH}" preserveAspectRatio="xMidYMid slice" />`
+    ? `<rect x="0" y="${photoY}" width="${w}" height="${photoH}" fill="#0f0f12" />
+       <image href="${fotoUri}" x="0" y="${photoY}" width="${w}" height="${photoH}" preserveAspectRatio="${fitMode}" />`
     : `<rect x="0" y="${photoY}" width="${w}" height="${photoH}" fill="#18181b" />
-       <text x="${w/2}" y="${photoY + photoH/2}" text-anchor="middle" fill="#a1a1aa" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold">VIPERBOT · INSTAGRAM POST</text>`;
+       <text x="${w/2}" y="${photoY + photoH/2}" text-anchor="middle" fill="#a1a1aa" font-family="${FONT_CLEAN}" font-size="30" font-weight="bold">INSTAGRAM POST</text>`;
 
   const capSvg = capLinhas.map((ln, idx) => {
     if (idx === 0) {
       const rest = ln.slice(userLimpo.length).trim();
-      return `<text x="28" y="${capY}" fill="#111111" font-family="DejaVu Sans, sans-serif" font-size="25"><tspan font-weight="bold">${esc(userLimpo)}</tspan>  ${esc(rest)}</text>`;
+      const uRen = renderLinhaColoridaSvg({ texto: userLimpo, x: 28, y: capY, fontSize: 24, fill: '#111111', fontWeight: 'bold' });
+      const rRen = rest ? renderLinhaColoridaSvg({ texto: rest, x: 28 + uRen.widthPx + 10, y: capY, fontSize: 24, fill: '#111111', highlightMentions: true }) : { svg: '' };
+      return `${uRen.svg}${rRen.svg}`;
     }
-    return `<text x="28" y="${capY + idx * 34}" fill="#111111" font-family="DejaVu Sans, sans-serif" font-size="25">${esc(ln)}</text>`;
+    return renderLinhaColoridaSvg({ texto: ln, x: 28, y: capY + idx * 34, fontSize: 24, fill: '#111111', highlightMentions: true }).svg;
   }).join('\n');
+
+  const headerUserRen = renderLinhaColoridaSvg({ texto: userLimpo, x: 94, y: localLimpo ? 42 : 54, fontSize: 24, fill: '#111111', fontWeight: 'bold' });
+  const headerLocRen = localLimpo ? renderLinhaColoridaSvg({ texto: localLimpo, x: 94, y: 68, fontSize: 18, fill: '#52525b' }) : { svg: '' };
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -282,33 +314,24 @@ async function gerarPrintInstaPost({
   </defs>
   <rect width="${w}" height="${h}" fill="#ffffff" />
 
-  <!-- Header -->
   ${avatarCircleSvg(avUri, 52, 46, 26, userLimpo, 'igAvClip', '#e5e7eb')}
-  <text x="94" y="${localLimpo ? 42 : 54}" fill="#111111" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="bold">${esc(userLimpo)}</text>
-  ${localLimpo ? `<text x="94" y="68" fill="#52525b" font-family="DejaVu Sans, sans-serif" font-size="19">${esc(localLimpo)}</text>` : ''}
-  <!-- 3 dots -->
+  ${headerUserRen.svg}
+  ${headerLocRen.svg}
   <circle cx="${w - 36}" cy="34" r="3.5" fill="#111111" />
   <circle cx="${w - 36}" cy="46" r="3.5" fill="#111111" />
   <circle cx="${w - 36}" cy="58" r="3.5" fill="#111111" />
 
-  <!-- Photo -->
   ${photoPart}
 
-  <!-- Action Icons -->
   <g stroke="#111111" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Heart -->
     <path d="M 48 ${barY+8} C 48 ${barY+8} 28 ${barY-4} 28 ${barY-16} C 28 ${barY-25} 39 ${barY-28} 48 ${barY-18} C 57 ${barY-28} 68 ${barY-25} 68 ${barY-16} C 68 ${barY-4} 48 ${barY+8} 48 ${barY+8} Z" />
-    <!-- Comment -->
     <circle cx="114" cy="${barY-9}" r="18" />
     <path d="M 103 ${barY+6} L 96 ${barY+11} L 100 ${barY+1}" fill="#ffffff" />
-    <!-- Paper Plane -->
     <polygon points="158,${barY-24} 196,${barY-24} 174,${barY+8} 170,${barY-8}" />
-    <!-- Bookmark -->
     <path d="M ${w - 58} ${barY-24} L ${w - 28} ${barY-24} L ${w - 28} ${barY+10} L ${w - 43} ${barY-2} L ${w - 58} ${barY+10} Z" />
   </g>
 
-  <!-- Likes & Caption -->
-  <text x="28" y="${likesY}" fill="#111111" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="bold">${esc(curtidas)} likes</text>
+  <text x="28" y="${likesY}" fill="#111111" font-family="${FONT_CLEAN}" font-size="24" font-weight="bold">${escRich(curtidas)} likes</text>
   ${capSvg}
 </svg>`;
   return svgToPng(svg);

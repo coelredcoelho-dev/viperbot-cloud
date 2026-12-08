@@ -1,3 +1,4 @@
+const { getImageDimensions } = require('./imageDims');
 const fs = require('fs');
 const path = require('path');
 const {
@@ -578,10 +579,15 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
   let mediaSvg = '';
   let extraDefs = '';
   if (fotoUri) {
-    const mediaH = 400;
-    extraDefs += `<clipPath id="twM24"><rect x="32" y="${curY}" width="${w - 64}" height="${mediaH}" rx="20" /></clipPath>`;
+    const mediaW = w - 64;
+    const dimsMain = tweet.fotoBuf ? getImageDimensions(tweet.fotoBuf) : null;
+    const mediaH = (dimsMain && dimsMain.width > 0 && dimsMain.height > 0)
+      ? Math.max(190, Math.min(820, Math.round(mediaW * (dimsMain.height / dimsMain.width))))
+      : 420;
+    extraDefs += `<clipPath id="twM24"><rect x="32" y="${curY}" width="${mediaW}" height="${mediaH}" rx="20" /></clipPath>`;
     mediaSvg = `
-      <image href="${fotoUri}" x="32" y="${curY}" width="${w - 64}" height="${mediaH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#twM24)" />
+      <rect x="32" y="${curY}" width="${mediaW}" height="${mediaH}" rx="20" fill="#09090b" />
+      <image href="${fotoUri}" x="32" y="${curY}" width="${mediaW}" height="${mediaH}" preserveAspectRatio="xMidYMid meet" clip-path="url(#twM24)" />
       <rect x="32" y="${curY}" width="${w - 64}" height="${mediaH}" rx="20" fill="none" stroke="${border}" stroke-width="1.5" />
       ${tweet.ehVideo ? videoPlayOverlaySvg(32, curY, w - 64, mediaH, tweet.duracao || '0:15') : ''}
     `;
@@ -628,9 +634,13 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
     }
     if (rFotoUri) {
       const mcid = `rpM24_${i}`;
-      const rh = 250;
-      extraDefs += `<clipPath id="${mcid}"><rect x="104" y="${ry - 10}" width="${w - 138}" height="${rh}" rx="16" /></clipPath>`;
-      repliesSvg += `<image href="${rFotoUri}" x="104" y="${ry - 10}" width="${w - 138}" height="${rh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${mcid})" />`;
+      const rw = w - 138;
+      const rDims = rep.fotoBuf ? getImageDimensions(rep.fotoBuf) : null;
+      const rh = (rDims && rDims.width > 0 && rDims.height > 0)
+        ? Math.max(160, Math.min(540, Math.round(rw * (rDims.height / rDims.width))))
+        : 280;
+      extraDefs += `<clipPath id="${mcid}"><rect x="104" y="${ry - 10}" width="${rw}" height="${rh}" rx="16" /></clipPath>`;
+      repliesSvg += `<rect x="104" y="${ry - 10}" width="${rw}" height="${rh}" rx="16" fill="#09090b" /><image href="${rFotoUri}" x="104" y="${ry - 10}" width="${rw}" height="${rh}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${mcid})" />`;
       if (rep.ehVideo) repliesSvg += videoPlayOverlaySvg(104, ry - 10, w - 138, rh, rep.duracao || '0:10');
       ry += rh + 12;
     } else if (rep.ehAudio) {
@@ -733,10 +743,15 @@ async function gerarPrintTimelineV24({ rede = 'x', posts = [], pagina = 1 }) {
     }
     if (phUri) {
       const mcid = `tlM${i}`;
-      defs += `<clipPath id="${mcid}"><rect x="96" y="${py - 8}" width="${w - 126}" height="220" rx="16" /></clipPath>`;
-      itemsSvg += `<image href="${phUri}" x="96" y="${py - 8}" width="${w - 126}" height="220" preserveAspectRatio="xMidYMid slice" clip-path="url(#${mcid})" />`;
-      if (p.ehVideo || ehTik) itemsSvg += videoPlayOverlaySvg(96, py - 8, w - 126, 220, p.duracao || '0:18');
-      py += 230;
+      const twW = w - 126;
+      const tDims = p.fotoBuf ? getImageDimensions(p.fotoBuf) : null;
+      const twH = (tDims && tDims.width > 0 && tDims.height > 0)
+        ? Math.max(180, Math.min(440, Math.round(twW * (tDims.height / tDims.width))))
+        : 260;
+      defs += `<clipPath id="${mcid}"><rect x="96" y="${py - 8}" width="${twW}" height="${twH}" rx="16" /></clipPath>`;
+      itemsSvg += `<rect x="96" y="${py - 8}" width="${twW}" height="${twH}" rx="16" fill="#09090b" /><image href="${phUri}" x="96" y="${py - 8}" width="${twW}" height="${twH}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${mcid})" />`;
+      if (p.ehVideo || ehTik) itemsSvg += videoPlayOverlaySvg(96, py - 8, twW, twH, p.duracao || '0:18');
+      py += twH + 14;
     }
     itemsSvg += `<text x="96" y="${py + 12}" fill="${sub}" font-family="${FONT_STACK}" font-size="18">Respostas: ${p.coments || 0}   ·   Reposts: ${p.rts || 0}   ·   <tspan fill="#f91880">♥</tspan> ${escRich(String(p.likes || '1.1K'))}   ·   ${escRich(String(p.views || '12K'))} views</text>`;
     curY = py + 32;

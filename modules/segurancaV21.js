@@ -1,5 +1,6 @@
 const axios = require('axios');
 const { loadDB, saveDB } = require('../utils/db');
+const { resolverArrobaOuNome, resolverNomeLimpo } = require('../utils/jidResolver');
 const { decorarNatal, aplicarFonte, estilizarBoldItalic } = require('../utils/natal');
 const { verificarAdmin, getGroupMetadataCached, invalidarMetaGrupo } = require('./personalizar');
 const { lerApiConfigVivo } = require('../utils/kwamiAI');
@@ -1171,7 +1172,7 @@ async function handleSegurancaV21(cmd, ctx) {
     if (!Array.isArray(dbL[from])) dbL[from] = [];
     const numAlvo = mentioned ? numLimpo(mentioned) : numLimpo(args[0] || '');
     if (!numAlvo) {
-      const lista = dbL[from].map(n => `• +${n}`).join('\n') || 'Vazia.';
+      const lista = dbL[from].map(n => `• ${resolverArrobaOuNome(n + '@lid', 'Membro')}`).join('\n') || 'Vazia.';
       await sock.sendMessage(from, { text: decorarNatal(ehBl ? 'Lista Negra (Auto-Ban)' : 'Lista Branca (VIP Imune)', `${lista}\n\n› Marque alguém ou digite o número com *!${cmd} @pessoa*!`) }, { quoted: msg });
       return true;
     }
@@ -1181,7 +1182,8 @@ async function handleSegurancaV21(cmd, ctx) {
       dbL[from].push(numAlvo);
     }
     saveDB(dbNome, dbL);
-    await sock.sendMessage(from, { text: decorarNatal('Lista Atualizada!', `✦ Número *+${numAlvo}* ${cmd.startsWith('un') ? 'removido da' : 'adicionado à'} *${ehBl ? 'Lista Negra' : 'Lista Branca'}*!`) }, { quoted: msg });
+    const nomeAlvoSeg = mentioned ? resolverArrobaOuNome(mentioned, 'Membro') : resolverArrobaOuNome(numAlvo + '@lid', 'Membro');
+    await sock.sendMessage(from, { text: decorarNatal('Lista Atualizada!', `✦ *${nomeAlvoSeg}* foi ${cmd.startsWith('un') ? 'removido(a) da' : 'adicionado(a) à'} *${ehBl ? 'Lista Negra' : 'Lista Branca'}*!`), mentions: mentioned ? [mentioned] : undefined }, { quoted: msg });
     return true;
   }
 

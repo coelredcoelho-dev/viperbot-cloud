@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "25.0.0",
-  "description": "ViperBot v25.0 - Backup Blindado (Midias + Snapshots + Export/Import), Zero @lid, Character.AI (c.ai) c/ Memoria & Salas, Twemoji Colorido, Timelines X/Insta/TikTok c/ Fotos IA, Fix Reply Tweet & Personalizacao por Grupo",
+  "version": "26.0.0",
+  "description": "ViperBot v26.0 - Imagens Sem Corte (X/Insta), Editar/Apagar/Custom Tweet, Character.AI 27+ Chars Anti-Repeticao, Level Up Card HD + Curva Lenta, 12 Placas Meme c/ Foto, !comandosia Unico, IAs Esteticas & Zero LID",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

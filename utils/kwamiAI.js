@@ -113,28 +113,37 @@ async function chamarLLMReal(systemPrompt, historicoMsgs, userMessage) {
     }
   }
 
-  // 3. Endpoints gratuitos sem chave (Pollinations OpenAI-compatible)
+  // 3. Endpoints gratuitos sem chave (com filtro estrito anti-lixo / anti-erro!)
+  const ehRespostaValida = (t) => {
+    if (!t || typeof t !== 'string') return false;
+    const s = t.trim();
+    if (s.length < 6) return false;
+    if (/^\s*</.test(s)) return false; // HTML error page
+    if (/api key|unauthorized|rate limit|pollinations|bad gateway|502|503|cloudflare|error:|sorry, i cannot|as an ai/i.test(s.slice(0, 120))) return false;
+    return true;
+  };
+
   const freeEndpoints = [
     { url: 'https://text.pollinations.ai/openai', model: 'openai' },
+    { url: 'https://text.pollinations.ai/openai', model: 'openai-fast' },
     { url: 'https://text.pollinations.ai/openai', model: 'mistral' }
   ];
   for (const ep of freeEndpoints) {
     try {
       const { data } = await axios.post(ep.url, {
         model: ep.model,
+        seed: Math.floor(Math.random() * 999999),
         messages: [
           { role: 'system', content: systemPrompt },
-          ...historicoMsgs.slice(-4),
+          ...historicoMsgs.slice(-6),
           { role: 'user', content: userMessage }
         ]
       }, {
-        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/13.0' },
-        timeout: 10000
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/26.0' },
+        timeout: 11000
       });
       const txt = data?.choices?.[0]?.message?.content?.trim();
-      if (txt && txt.length > 5 && !/api key|unauthorized|rate limit|error/i.test(txt.slice(0, 80))) {
-        return txt;
-      }
+      if (ehRespostaValida(txt)) return txt;
     } catch {}
   }
 
