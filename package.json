@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "26.0.0",
-  "description": "ViperBot v26.0 - Imagens Sem Corte (X/Insta), Editar/Apagar/Custom Tweet, Character.AI 27+ Chars Anti-Repeticao, Level Up Card HD + Curva Lenta, 12 Placas Meme c/ Foto, !comandosia Unico, IAs Esteticas & Zero LID",
+  "version": "27.0.0",
+  "description": "ViperBot v27.0 - Perfis Unicos por Grupo, 2 Contas no X, Dislike, 2 Fotos, Video-Tweet GIF Animado, Smart Parser Insta/TikTok, !menudono Exclusivo, !packfig, +25 Golds Trabalho/Social & Fix YouTube/Play",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

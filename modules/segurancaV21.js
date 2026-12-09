@@ -520,7 +520,7 @@ async function processarSegurancaEntrada(sock, from, msg, sender, pushName, text
       return { bloquear: true };
     }
 
-    if ((cfg.antiFotoFlood || cfg.antiStickerFlood) && st.medias.length >= 8) {
+    if ((cfg.antiFotoFlood || cfg.antiStickerFlood) && st.medias.length >= 15) {
       await acionarPunicaoInvasor(sock, from, sender, msg.key, `Flood massivo de mídias (${st.medias.length} itens em 12s)`, {
         banir: cfg.autoBanFlood,
         trancarGrupo: false,

@@ -19,7 +19,10 @@ const ALL_GOLDS_COMMANDS = [
   'roubar', 'bolsa', 'missoesgolds', 'resgatarmissao', 'abrirgoldsbox',
   'rankdinheiro', 'rankingdinheiro', 'topricos', 'lojacivilizacao', 'catalogogolds',
   'adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro',
-  'minerar', 'pescar', 'fazenda'
+  'minerar', 'pescar', 'fazenda',
+  'freelance', 'entregarifood', 'uber', 'streamer', 'venderarte', 'showacustico', 'horasextras', 'trabalharextra',
+  'cafecomamigos', 'encontro', 'balada', 'viagemluxo', 'doargolds', 'emprestimo', 'pagardivida', 'pagaraluguel',
+  'loteria', 'raspadinha', 'cassinogolds', 'apostarcorrida', 'investiracoes', 'abrirfranquia', 'contratarfunc', 'promoverempresa', 'vidacivilizacao'
 ];
 
 function fmt(n) {
@@ -114,7 +117,10 @@ async function handleGolds(cmd, ctx) {
 
   // ==================== CONTROLE EXCLUSIVO DO NÚMERO DO BOT (!adddinheiro / !removerdinheiro / !setdinheiro) ====================
   if (['adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro',
-  'minerar', 'pescar', 'fazenda'].includes(cmd)) {
+  'minerar', 'pescar', 'fazenda',
+  'freelance', 'entregarifood', 'uber', 'streamer', 'venderarte', 'showacustico', 'horasextras', 'trabalharextra',
+  'cafecomamigos', 'encontro', 'balada', 'viagemluxo', 'doargolds', 'emprestimo', 'pagardivida', 'pagaraluguel',
+  'loteria', 'raspadinha', 'cassinogolds', 'apostarcorrida', 'investiracoes', 'abrirfranquia', 'contratarfunc', 'promoverempresa', 'vidacivilizacao'].includes(cmd)) {
     if (!ehSomenteNumeroDoBot(sock, msg, sender)) {
       await sock.sendMessage(from, {
         text: decorarNatal('🔒 Acesso Exclusivo · Número do Bot', '◈ Apenas o *próprio número do bot* pode adicionar, remover ou definir dinheiro na civilização!')
@@ -184,8 +190,152 @@ async function handleGolds(cmd, ctx) {
     return true;
   }
 
+  // ==================== +25 NOVOS COMANDOS GOLDS: TRABALHO, NEGÓCIOS & VIDA SOCIAL (v27!) ====================
+  const trabalhosExtras = {
+    freelance:     { tit: '💻 Freelance Criativo',    min: 220, max: 540, desc: 'entregou um site e design sob encomenda com nota 5 estrelas' },
+    entregarifood: { tit: '🛵 Entregas Expressas',    min: 150, max: 380, desc: 'fez 8 entregas rápidas pela cidade e ainda ganhou gorjeta' },
+    uber:          { tit: '🚗 Corridas Executivas',   min: 180, max: 450, desc: 'completou corridas VIP pela avenida principal' },
+    streamer:      { tit: '🎮 Live de Streaming',     min: 200, max: 620, desc: 'bateu recorde de audiência na live recebendo superchats' },
+    venderarte:    { tit: '🎨 Venda de Ilustrações',  min: 190, max: 520, desc: 'vendeu uma arte digital exclusiva para um colecionador' },
+    showacustico:  { tit: '🎸 Show Acústico ao Vivo', min: 260, max: 680, desc: 'lotou a praça tocando guitarra e vendeu ingressos VIP' },
+    horasextras:   { tit: '⏰ Horas Extras',          min: 240, max: 500, desc: 'ficou além do expediente e recebeu bônus dobrado' },
+    trabalharextra:{ tit: '💼 Turno Especial',        min: 210, max: 490, desc: 'aceitou um projeto urgente de última hora' }
+  };
+  if (trabalhosExtras[cmd]) {
+    const t = trabalhosExtras[cmd];
+    const ganho = Math.floor(Math.random() * (t.max - t.min)) + t.min;
+    u.carteira = (u.carteira || 0) + ganho;
+    u.energia = Math.max(5, (u.energia || 90) - 10);
+    u.fama = (u.fama || 10) + 4;
+    logExtrato(u, `+${ganho} G (${t.tit})`);
+    saveDB('golds_vida', db);
+    await sock.sendMessage(from, {
+      text: decorarNatal(t.tit, `✦ *${pushName}* ${t.desc} e faturou *+${fmt(ganho)}*!\n💰 *Saldo atualizado:* ${fmt(u.carteira + u.banco)} │ ⚡ *Energia:* ${u.energia}% │ ★ *Fama:* ${u.fama}`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  const vidaSocialExtras = {
+    cafecomamigos: { tit: '☕ Café com Amigos',     custo: 60,  feliz: 18, soc: 20, fama: 3,  txt: 'tomou café gelado e botou todas as novidades em dia!' },
+    encontro:      { tit: '💐 Encontro Especial',   custo: 180, feliz: 30, soc: 25, fama: 8,  txt: 'teve um encontro inesquecível num restaurante iluminado!' },
+    balada:        { tit: '🪩 Noite na Balada VIP', custo: 250, feliz: 28, soc: 30, fama: 15, txt: 'curtiu a pista VIP até tarde e fez novas amizades!' },
+    viagemluxo:    { tit: '✈️ Viagem de Luxo',      custo: 900, feliz: 45, soc: 20, fama: 35, txt: 'fez uma escapada de primeira classe tirando fotos incríveis!' }
+  };
+  if (vidaSocialExtras[cmd]) {
+    const vs = vidaSocialExtras[cmd];
+    if (!pagar(u, vs.custo)) {
+      await sock.sendMessage(from, { text: decorarNatal(vs.tit, `◈ Custa *${fmt(vs.custo)}*. Seu saldo atual: *${fmt(u.carteira + u.banco)}*.`) }, { quoted: msg });
+      return true;
+    }
+    u.felicidade = Math.min(100, (u.felicidade || 80) + vs.feliz);
+    u.social = Math.min(100, (u.social || 50) + vs.soc);
+    u.fama = (u.fama || 10) + vs.fama;
+    logExtrato(u, `-${vs.custo} G (${vs.tit})`);
+    saveDB('golds_vida', db);
+    await sock.sendMessage(from, {
+      text: decorarNatal(vs.tit, `✦ *${pushName}* ${vs.txt}\n❤️ Felicidade: ${u.felicidade}% │ 👥 Social: ${u.social}% │ ★ Fama: ${u.fama}\n💰 *Saldo restante atualizado:* ${fmt(u.carteira + u.banco)}`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'loteria' || cmd === 'raspadinha' || cmd === 'cassinogolds' || cmd === 'apostarcorrida') {
+    const custo = cmd === 'loteria' ? 150 : (cmd === 'raspadinha' ? 80 : 200);
+    if (!pagar(u, custo)) {
+      await sock.sendMessage(from, { text: decorarNatal('Golds Insuficientes', `◈ A entrada custa *${fmt(custo)}*. Saldo: *${fmt(u.carteira + u.banco)}*.`) }, { quoted: msg });
+      return true;
+    }
+    const r = Math.random();
+    let premio = 0;
+    if (r < 0.08) premio = custo * 8;
+    else if (r < 0.30) premio = custo * 3;
+    else if (r < 0.55) premio = Math.round(custo * 1.5);
+    if (premio > 0) u.carteira += premio;
+    logExtrato(u, premio > 0 ? `+${premio - custo} G (${cmd})` : `-${custo} G (${cmd})`);
+    saveDB('golds_vida', db);
+    await sock.sendMessage(from, {
+      text: decorarNatal(`🎰 ${cmd.toUpperCase()}`, premio > 0 ? `🎉 *VOCÊ GANHOU ${fmt(premio)}!!*\n💰 Saldo atualizado: *${fmt(u.carteira + u.banco)}*` : `💨 Não foi dessa vez (-${fmt(custo)})!\n💰 Saldo restante: *${fmt(u.carteira + u.banco)}*`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'emprestimo' || cmd === 'pagardivida' || cmd === 'pagaraluguel' || cmd === 'doargolds' || cmd === 'investiracoes' || cmd === 'abrirfranquia' || cmd === 'contratarfunc' || cmd === 'promoverempresa' || cmd === 'vidacivilizacao') {
+    if (cmd === 'vidacivilizacao') {
+      const txt =
+        `🏙️ *NOVOS COMANDOS DE TRABALHO & VIDA SOCIAL:*\n` +
+        `💼 *Trabalhos:* !freelance · !entregarifood · !uber · !streamer · !venderarte · !showacustico · !horasextras · !minerar · !pescar · !fazenda\n` +
+        `🎉 *Vida Social:* !cafecomamigos · !encontro · !balada · !viagemluxo · !doargolds\n` +
+        `🏦 *Finanças & Empresas:* !emprestimo · !pagardivida · !investiracoes · !abrirfranquia · !contratarfunc · !promoverempresa\n` +
+        `🎰 *Sorte:* !loteria · !raspadinha · !cassinogolds · !apostarcorrida`;
+      await sock.sendMessage(from, { text: decorarNatal('🏙️ Civilização Golds v27', txt) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'emprestimo') {
+      const val = Math.min(5000, Math.max(200, parseInt(args[0], 10) || 1000));
+      u.banco = (u.banco || 0) + val;
+      u.divida = (u.divida || 0) + Math.round(val * 1.15);
+      logExtrato(u, `+${val} G (Empréstimo)`);
+      saveDB('golds_vida', db);
+      await sock.sendMessage(from, { text: decorarNatal('🏦 Empréstimo Aprovado', `✦ *+${fmt(val)}* depositados no banco!\n◈ Dívida total: *${fmt(u.divida)}* (quite com *!pagardivida*)`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'pagardivida') {
+      const div = u.divida || 0;
+      if (div <= 0) { await sock.sendMessage(from, { text: decorarNatal('Sem Dívidas', '✦ Seu nome está 100% limpo no banco!') }, { quoted: msg }); return true; }
+      if (!pagar(u, div)) { await sock.sendMessage(from, { text: decorarNatal('Saldo Insuficiente', `◈ Sua dívida é *${fmt(div)}* e você tem *${fmt(u.carteira + u.banco)}*.`) }, { quoted: msg }); return true; }
+      u.divida = 0; u.fama += 10; saveDB('golds_vida', db);
+      await sock.sendMessage(from, { text: decorarNatal('✅ Dívida Quitada!', `✦ Você quitou *${fmt(div)}*! Saldo restante: *${fmt(u.carteira + u.banco)}*`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'investiracoes') {
+      const val = Math.max(100, parseInt(args[0], 10) || 500);
+      if (!pagar(u, val)) { await sock.sendMessage(from, { text: decorarNatal('Ações', `◈ Você não tem *${fmt(val)}* disponíveis.`) }, { quoted: msg }); return true; }
+      const variacao = (Math.random() * 0.65) - 0.18; // -18% a +47%
+      const retorno = Math.max(0, Math.round(val * (1 + variacao)));
+      u.investido = (u.investido || 0) + retorno;
+      saveDB('golds_vida', db);
+      await sock.sendMessage(from, { text: decorarNatal('📈 Bolsa de Valores', `✦ Investiu *${fmt(val)}* → valorizou para *${fmt(retorno)}* (${variacao >= 0 ? '+' : ''}${Math.round(variacao*100)}%)!\n◈ Total investido: *${fmt(u.investido)}*`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'doargolds') {
+      const val = Math.max(50, parseInt(args[0], 10) || 200);
+      if (!pagar(u, val)) { await sock.sendMessage(from, { text: decorarNatal('Doação', `◈ Saldo insuficiente para doar *${fmt(val)}*.`) }, { quoted: msg }); return true; }
+      u.felicidade = 100; u.fama += 18; saveDB('golds_vida', db);
+      await sock.sendMessage(from, { text: decorarNatal('💖 Doação Solidária!', `✦ *${pushName}* doou *${fmt(val)}* para a cidade e ganhou *+18 Fama* e *100% Felicidade*!`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'pagaraluguel') {
+      const alug = 250;
+      if (!pagar(u, alug)) { await sock.sendMessage(from, { text: decorarNatal('Aluguel', `◈ Precisa de *${fmt(alug)}* para pagar o aluguel.`) }, { quoted: msg }); return true; }
+      u.felicidade = Math.min(100, u.felicidade + 10); saveDB('golds_vida', db);
+      await sock.sendMessage(from, { text: decorarNatal('🏠 Aluguel Pago!', `✦ Aluguel de *${fmt(alug)}* quitado! Saldo restante: *${fmt(u.carteira + u.banco)}*`) }, { quoted: msg });
+      return true;
+    }
+    // Empresas: abrirfranquia, contratarfunc, promoverempresa
+    if (!u.empresas?.length) {
+      await sock.sendMessage(from, { text: decorarNatal('Empresas', '◈ Abra sua primeira empresa primeiro com *!empresa padaria* ou *!empresagravadora*!') }, { quoted: msg });
+      return true;
+    }
+    const emp = u.empresas[u.empresas.length - 1];
+    const custoEmp = cmd === 'abrirfranquia' ? 3500 : (cmd === 'promoverempresa' ? 1800 : 900);
+    if (!pagar(u, custoEmp)) {
+      await sock.sendMessage(from, { text: decorarNatal('Gestão de Empresa', `◈ Custa *${fmt(custoEmp)}*. Saldo atual: *${fmt(u.carteira + u.banco)}*.`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'contratarfunc') { emp.funcionarios = (emp.funcionarios || 2) + 2; emp.lucro += 250; }
+    else if (cmd === 'promoverempresa') { emp.nivel = (emp.nivel || 1) + 1; emp.lucro += 600; u.fama += 15; }
+    else { emp.nivel = (emp.nivel || 1) + 2; emp.lucro += 1350; u.fama += 30; }
+    saveDB('golds_vida', db);
+    await sock.sendMessage(from, {
+      text: decorarNatal(`🏢 ${emp.nome} Expandida!`, `✦ Upgrade aplicado por *${fmt(custoEmp)}*!\n◈ Nível: *${emp.nivel}* │ Funcionários: *${emp.funcionarios}* │ Novo Lucro: *${fmt(emp.lucro)}*/coleta!\n💰 Saldo restante: *${fmt(u.carteira + u.banco)}*`)
+    }, { quoted: msg });
+    return true;
+  }
+
   // ==================== MINERAÇÃO, PESCA & FAZENDA (ECONOMIA ATÔMICA v23!) ====================
-  if (['minerar', 'pescar', 'fazenda'].includes(cmd)) {
+  if (['minerar', 'pescar', 'fazenda',
+  'freelance', 'entregarifood', 'uber', 'streamer', 'venderarte', 'showacustico', 'horasextras', 'trabalharextra',
+  'cafecomamigos', 'encontro', 'balada', 'viagemluxo', 'doargolds', 'emprestimo', 'pagardivida', 'pagaraluguel',
+  'loteria', 'raspadinha', 'cassinogolds', 'apostarcorrida', 'investiracoes', 'abrirfranquia', 'contratarfunc', 'promoverempresa', 'vidacivilizacao'].includes(cmd)) {
     const mapas = {
       minerar: { tit: '⛏️ Mineração em Paris', min: 140, max: 420, achados: ['Cristal Turquesa', 'Pepita de Ouro', 'Minério de Prata', 'Rubi Bruto'] },
       pescar:  { tit: '🎣 Pesca no Rio Sena',  min: 110, max: 360, achados: ['Salmão Dourado', 'Baú Submerso', 'Carpa Brilhante', 'Relíquia Antiga'] },

@@ -7,7 +7,8 @@ const {
   buscarYouTubeRapido,
   baixarMidiaRapido,
   buscarImagemWebReal,
-  buscarTikTokSearch
+  buscarTikTokSearch,
+  buscarPackFigurinhas
 } = require('../utils/mediaEngine');
 const { gerarCardPlayMusica } = require('../utils/cardsV23');
 const { apiGetJson, apiGetBuffer } = require('../utils/apiClient');
@@ -24,7 +25,7 @@ const DOWNLOAD_COMMANDS = [
   'dailymotion', 'twitchclip', 'baixarvideostatus',
   // Figurinhas (512x512 esticada + vídeo c/ som!) & Conversores (20)
   'sticker', 's', 'fig', 'figurinha', 'stickergif', 'sgif', 'f', 'st',
-  'stickerpack', 'roubarfig', 'toimg', 'paraimg', 'tomp3', 'paramp3', 'tomp4', 'paramp4',
+  'stickerpack', 'packfig', 'buscarfigurinhas', 'stickersearch', 'packfigurinhas', 'roubarfig', 'toimg', 'paraimg', 'tomp3', 'paramp3', 'tomp4', 'paramp4',
   'baixarstatus', 'extrairaudio', 'comprimirvideo', 'convertergif',
   // GIFs, Wallpapers & Letras (35)
   'gif', 'gifnatal', 'gifmiraculous', 'gifluka', 'gifladybug', 'gifcatnoir', 'gifpet', 'giffutebol',
@@ -108,6 +109,32 @@ async function handleDownloads(cmd, ctx) {
 
 
   // ==================== 0. NOVAS FUNÇÕES DO MENU DOWNLOAD ====================
+  if (['packfig', 'buscarfigurinhas', 'stickersearch', 'packfigurinhas'].includes(cmd)) {
+    if (!query) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('🎨 Pesquisar Pack de Figurinhas', 'Digite o tema do pack que deseja baixar!\n› Exemplo: *!packfig gato fofo* ou *!packfig miraculous* ou *!packfig anime*')
+      }, { quoted: msg });
+      return true;
+    }
+    await sock.sendMessage(from, {
+      text: decorarNatal('🎨 Buscando Pack de Figurinhas...', `◈ Procurando e montando 5 figurinhas para *"${query}"*...`)
+    }, { quoted: msg });
+    try {
+      const packs = await buscarPackFigurinhas(query, 5, { packname: `ViperBot · ${query.slice(0, 14)}`, author: pushName || 'ViperBot' });
+      if (!packs.length) {
+        await sock.sendMessage(from, { text: decorarNatal('Pack de Figurinhas', `✕ Não encontrei figurinhas prontas para *"${query}"*. Tente outro termo!`) }, { quoted: msg });
+        return true;
+      }
+      for (const webp of packs) {
+        await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+        await new Promise(r => setTimeout(r, 350));
+      }
+    } catch (err) {
+      await sock.sendMessage(from, { text: decorarNatal('Erro Pack Figurinhas', `✕ ${err.message}`) }, { quoted: msg });
+    }
+    return true;
+  }
+
   if (['tiktoksearch', 'tiktokserch', 'ttsearch', 'buscartiktok'].includes(cmd)) {
     if (!query) {
       await sock.sendMessage(from, { text: decorarNatal('🎬 TikTok Search', 'Digite o que quer buscar no TikTok!\n› Exemplo: *!tiktoksearch Messi edit* ou *!tiktoksearch Luka Couffaine*') }, { quoted: msg });

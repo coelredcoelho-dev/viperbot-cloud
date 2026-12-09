@@ -186,8 +186,9 @@ async function handleLevelAndUtils(cmd, ctx) {
     let avatarUrl = null;
     try { avatarUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
 
-    const perfisCustom = loadDB('perfil_custom', {});
-    const customAlvo = perfisCustom[normalizarJidChave(alvoJid)] || perfisCustom[alvoJid] || null;
+    const perfisCustomAll = loadDB('perfil_custom_por_grupo_v27', {});
+    const perfisCustom = perfisCustomAll[from] || {};
+    const customAlvo = perfisCustom[resolverJidUnificado(alvoJid)] || perfisCustom[normalizarJidChave(alvoJid)] || perfisCustom[alvoJid] || null;
     const { coletarExtraInfoPerfil } = require('./perfilCustom');
     const extraInfoAlvo = coletarExtraInfoPerfil(alvoJid, from);
     const card = await gerarCardLevel({

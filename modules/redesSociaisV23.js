@@ -5,7 +5,8 @@ const { loadDB, saveDB } = require('../utils/db');
 const { resolverJidUnificado, acharOuMigrarRegistro, resolverNomeLimpo, ehLidBruto } = require('../utils/jidResolver');
 const { decorarNatal, escolher } = require('../utils/natal');
 const { chamarLLMReal } = require('../utils/kwamiAI');
-const { extrairFrameVideo } = require('../utils/mediaEngine');
+const { extrairFrameVideo, compilarTweetVideoGif } = require('../utils/mediaEngine');
+const { parseCamposPostInteligente } = require('../utils/smartPostParser');
 const { gerarPrintInstaPost, gerarPrintInstaStory, gerarPrintTikTok } = require('../utils/socialTemplates');
 const { gerarCardNaoDeNemAgua, gerarCardMemeFotoV26, gerarCardCasalPerfeito, MEME_TEMPLATES_V26, gerarCardUniversalAuto } = require('../utils/cardsV23');
 const {
@@ -29,7 +30,7 @@ if (!fs.existsSync(REDES_POSTS_DIR)) fs.mkdirSync(REDES_POSTS_DIR, { recursive: 
 
 const ALL_REDES_V23_COMMANDS = [
   // Perfis individuais por rede (X, Instagram, TikTok, WhatsApp)
-  'criarperfilx', 'criarperfiltr', 'criarperfiltwitter', 'criarperfilinsta', 'criarperfiltiktok', 'criarperfilzap',
+  'criarperfilx', 'criarperfiltr', 'criarperfiltwitter', 'criarperfilinsta', 'criarperfiltiktok', 'criarperfilzap', 'criarconta2', 'trocarconta', 'conta1', 'conta2', 'minhascontas', 'apagarconta2',
   'verperfilx', 'verperfilinsta', 'verperfiltiktok', 'verperfilzap', 'meuperfilrede',
   // Personalização completa das redes (suporta emojis & caracteres Tumblr!)
   'setavatarrede', 'setbannerx', 'setbiorede', 'setbiox', 'setbioinsta', 'setbiotiktok', 'setbiozap',
@@ -39,7 +40,7 @@ const ALL_REDES_V23_COMMANDS = [
   'setverificado', 'setcorverificado', 'setnotainsta', 'setmusicainsta', 'setpronomeinsta', 'settemaapp',
   // Postar (sem limite de chars, foto/vídeo/áudio), Republicar, Responder & Curtir
   'tweet', 'tuitar', 'postarx', 'postarinsta', 'postarstory', 'postartiktok', 'publicarvideo', 'postfacil',
-  'respondertwitter', 'responderx', 'comentartweet', 'republicar', 'retweet', 'curtirtweet', 'curtirpost', 'editartweet', 'editartw', 'apagartweet', 'deletartweet', 'customtweet', 'personalizartweet', 'metricastweet',
+  'respondertwitter', 'responderx', 'comentartweet', 'republicar', 'retweet', 'curtirtweet', 'curtirpost', 'dislike', 'descurtir', 'disliketweet', 'dislikepost', 'addfoto2', 'addimagem', 'editartweet', 'editartw', 'editarresposta', 'apagartweet', 'deletartweet', 'customtweet', 'personalizartweet', 'metricastweet',
   // Timeline Interativa (Real + IA) para X, Instagram e TikTok!
   'timeline', 'timelinex', 'rolartimeline', 'rolarx', 'rolarinsta', 'rolartiktok', 'foru', 'timelineinsta', 'feedinsta', 'timelinetiktok', 'fyptiktok', 'recuperarperfil',
   // IAs comentando nos tweets como pessoas reais
@@ -164,61 +165,135 @@ async function baixarMidiaParaRespostaTweet(msg, sock, tweetsPorMsgIdMap) {
   return null;
 }
 
-function getPerfilRede(db, rawSender, pushName) {
+
+async function baixarAteDuasFotos(msg, sock, botMsgMap = null) {
+  const m = desembrulhar(msg.message);
+  const qInfo = m?.extendedTextMessage?.contextInfo;
+  const q = desembrulhar(qInfo?.quotedMessage);
+  const qId = qInfo?.stanzaId;
+  const botNum = numLimpo(sock?.user?.id || '');
+  const qPartNum = numLimpo(qInfo?.participant || '');
+  const ehQuotedBot = Boolean((qId && botMsgMap && botMsgMap.has(qId)) || (botNum && qPartNum && qPartNum === botNum));
+
+  const fontes = ehQuotedBot ? [m].filter(Boolean) : [m, q].filter(Boolean);
+  const fotos = [];
+  let video = null;
+  let audio = null;
+
+  for (const f of fontes) {
+    if (f.imageMessage) {
+      const stream = await downloadContentFromMessage(f.imageMessage, 'image');
+      let b = Buffer.from([]);
+      for await (const c of stream) b = Buffer.concat([b, c]);
+      if (b.length > 200) fotos.push(b);
+    } else if (f.videoMessage && !video) {
+      const stream = await downloadContentFromMessage(f.videoMessage, 'video');
+      let b = Buffer.from([]);
+      for await (const c of stream) b = Buffer.concat([b, c]);
+      const frame = await extrairFrameVideo(b, 'mp4');
+      const segs = Number(f.videoMessage.seconds || 10);
+      const dur = `${Math.floor(segs / 60)}:${String(segs % 60).padStart(2, '0')}`;
+      video = { buffer: b, frameBuf: frame, duracao: dur, segundos: segs };
+    } else if (f.audioMessage && !audio) {
+      const segs = Number(f.audioMessage.seconds || 10);
+      const dur = `${Math.floor(segs / 60)}:${String(segs % 60).padStart(2, '0')}`;
+      audio = { duracao: dur };
+    }
+  }
+  return { fotos, video, audio };
+}
+
+function criarEsqueletoConta(sender, nomeSeguro, slotNum = 1) {
+  const cleanBase = String(nomeSeguro || 'usuario')
+    .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9._]/g, '').slice(0, 15) || `user${Math.floor(Math.random() * 8999) + 1000}`;
+  const suf = slotNum === 2 ? '2' : '';
+  return {
+    id: sender,
+    slot: slotNum,
+    nome: nomeSeguro,
+    nomeX: nomeSeguro,
+    nomeInsta: nomeSeguro,
+    nomeTiktok: nomeSeguro,
+    nomeZap: nomeSeguro,
+    arrobaX: `@${cleanBase}${suf}`,
+    arrobaInsta: `${cleanBase}${suf}`,
+    arrobaTiktok: `@${cleanBase}${suf}`,
+    bio: 'Perfil oficial',
+    bioX: 'Perfil oficial no X',
+    bioInsta: 'Perfil oficial no Instagram',
+    bioTiktok: 'Criando vídeos incríveis',
+    bioZap: 'Disponível',
+    notaInsta: '',
+    musicaInsta: '',
+    pronomeInsta: '',
+    localX: '',
+    linkX: '',
+    nasceu: '',
+    entrou: 'dezembro 2026',
+    seguindo: String(Math.floor(Math.random() * 120) + 20),
+    seguidores: String(Math.floor(Math.random() * 400) + 50),
+    seguidoresIds: [],
+    seguindoIds: [],
+    verificado: true,
+    corVerificado: 'azul',
+    temaClaro: false,
+    avatarPath: null,
+    bannerPath: null,
+    ultimoPost: null,
+    criadoManualmente: false
+  };
+}
+
+function getGrupoPerfisDB(from) {
+  const allDb = loadDB('redes_perfis_por_grupo_v27', {});
+  const gKey = from || 'global';
+  if (!allDb[gKey]) allDb[gKey] = {};
+  return { allDb, gKey, db: allDb[gKey] };
+}
+
+function salvarGrupoPerfisDB(allDb) {
+  saveDB('redes_perfis_por_grupo_v27', allDb);
+}
+
+/**
+ * Retorna a CONTA ATIVA (1 ou 2) do usuário EXCLUSIVAMENTE para o grupo atual!
+ */
+function getPerfilRede(db, rawSender, pushName, forcarSlot = null) {
   const { chave: sender, reg: existente } = acharOuMigrarRegistro(db, rawSender);
   const nomeSeguro = (!ehLidBruto(pushName) && pushName && pushName !== 'Visitante') ? pushName : resolverNomeLimpo(rawSender, 'Usuário');
+
   if (!existente) {
-    const cleanBase = String(nomeSeguro || 'usuario')
-      .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9._]/g, '').slice(0, 16) || `user${Math.floor(Math.random() * 8999) + 1000}`;
-    db[sender] = {
-      id: sender,
-      nome: nomeSeguro,
-      nomeX: nomeSeguro,
-      nomeInsta: nomeSeguro,
-      nomeTiktok: nomeSeguro,
-      nomeZap: nomeSeguro,
-      arrobaX: `@${cleanBase}`,
-      arrobaInsta: cleanBase,
-      arrobaTiktok: `@${cleanBase}`,
-      bio: 'Perfil oficial',
-      bioX: 'Perfil oficial no X',
-      bioInsta: 'Perfil oficial no Instagram',
-      bioTiktok: 'Criando vídeos incríveis',
-      bioZap: 'Disponível',
-      notaInsta: '',
-      musicaInsta: '',
-      pronomeInsta: '',
-      localX: '',
-      linkX: '',
-      nasceu: '',
-      entrou: 'dezembro 2026',
-      seguindo: String(Math.floor(Math.random() * 120) + 20),
-      seguidores: String(Math.floor(Math.random() * 400) + 50),
-      seguidoresIds: [],
-      seguindoIds: [],
-      verificado: true,
-      corVerificado: 'azul',
-      temaClaro: false,
-      avatarPath: null,
-      bannerPath: null,
-      ultimoPost: null,
-      criadoManualmente: false
-    };
+    db[sender] = criarEsqueletoConta(sender, nomeSeguro, 1);
   }
-  const p = db[sender];
-  p.id = sender;
-  if (!p.nomeX || ehLidBruto(p.nomeX)) p.nomeX = nomeSeguro;
-  if (!p.nomeInsta || ehLidBruto(p.nomeInsta)) p.nomeInsta = nomeSeguro;
-  if (!p.nomeTiktok || ehLidBruto(p.nomeTiktok)) p.nomeTiktok = nomeSeguro;
-  if (!p.nomeZap || ehLidBruto(p.nomeZap)) p.nomeZap = nomeSeguro;
-  if (!p.bioX) p.bioX = p.bio || 'Perfil oficial no X';
-  if (!p.bioInsta) p.bioInsta = p.bio || 'Perfil oficial no Instagram';
-  if (!p.bioTiktok) p.bioTiktok = p.bio || 'Criando vídeos';
-  if (!p.bioZap) p.bioZap = 'Disponível';
-  if (!Array.isArray(p.seguidoresIds)) p.seguidoresIds = [];
-  if (!Array.isArray(p.seguindoIds)) p.seguindoIds = [];
-  return p;
+  const raiz = db[sender];
+  raiz.id = sender;
+  if (!raiz.contaAtiva) raiz.contaAtiva = 1;
+  if (!raiz.contas) raiz.contas = {};
+
+  const slot = forcarSlot || raiz.contaAtiva || 1;
+  if (slot === 2 && raiz.contas[2]) {
+    const c2 = raiz.contas[2];
+    c2.id = sender;
+    c2.slot = 2;
+    if (!Array.isArray(c2.seguidoresIds)) c2.seguidoresIds = [];
+    if (!Array.isArray(c2.seguindoIds)) c2.seguindoIds = [];
+    return c2;
+  }
+
+  // Slot 1 = própria raiz (100% compatível com perfis antigos!)
+  raiz.slot = 1;
+  if (!raiz.nomeX || ehLidBruto(raiz.nomeX)) raiz.nomeX = nomeSeguro;
+  if (!raiz.nomeInsta || ehLidBruto(raiz.nomeInsta)) raiz.nomeInsta = nomeSeguro;
+  if (!raiz.nomeTiktok || ehLidBruto(raiz.nomeTiktok)) raiz.nomeTiktok = nomeSeguro;
+  if (!raiz.nomeZap || ehLidBruto(raiz.nomeZap)) raiz.nomeZap = nomeSeguro;
+  if (!raiz.bioX) raiz.bioX = raiz.bio || 'Perfil oficial no X';
+  if (!raiz.bioInsta) raiz.bioInsta = raiz.bio || 'Perfil oficial no Instagram';
+  if (!raiz.bioTiktok) raiz.bioTiktok = raiz.bio || 'Criando vídeos';
+  if (!raiz.bioZap) raiz.bioZap = 'Disponível';
+  if (!Array.isArray(raiz.seguidoresIds)) raiz.seguidoresIds = [];
+  if (!Array.isArray(raiz.seguindoIds)) raiz.seguindoIds = [];
+  return raiz;
 }
 
 function textoLegendaRedesAtivo(from) {
@@ -394,10 +469,10 @@ async function handleRedesSociaisV23(cmd, ctx) {
   if (!ALL_REDES_V23_COMMANDS.includes(cmd)) return false;
 
   const textoArgRaw = args.join(' ').trim();
-  const db = loadDB('redes_perfis_v23', {});
+  const { allDb, gKey, db } = getGrupoPerfisDB(from);
   const perf = getPerfilRede(db, sender, pushName);
   const textoArg = resolverMencoesParaArrobas(textoArgRaw, msg, db);
-  const safeId = sender.replace(/[^a-zA-Z0-9]/g, '_');
+  const safeId = `${from.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 18)}_${sender.replace(/[^a-zA-Z0-9]/g, '_')}_c${perf.slot || 1}`;
   const m = desembrulhar(msg.message);
   const quotedInfo = m?.extendedTextMessage?.contextInfo;
   const mentioned = quotedInfo?.mentionedJid?.[0] || quotedInfo?.participant || null;
@@ -443,6 +518,89 @@ async function handleRedesSociaisV23(cmd, ctx) {
       )
     }, { quoted: msg });
     return true;
+  }
+
+  // ==================== 0B. SISTEMA DE 2 CONTAS POR GRUPO (!criarconta2 / !trocarconta / !conta1 / !conta2) ====================
+  if (['criarconta2', 'trocarconta', 'conta1', 'conta2', 'minhascontas', 'apagarconta2'].includes(cmd)) {
+    const { chave: unifK } = acharOuMigrarRegistro(db, sender);
+    const raiz = db[unifK];
+
+    if (cmd === 'minhascontas') {
+      const c1 = raiz;
+      const c2 = raiz.contas?.[2] || null;
+      const txt =
+        `👤 *Conta 1 ${(raiz.contaAtiva || 1) === 1 ? '(ATIVA ✓)' : ''}:*\n   *${c1.nomeX}* (${c1.arrobaX}) · Insta: @${c1.arrobaInsta}\n\n` +
+        (c2
+          ? `👤 *Conta 2 ${raiz.contaAtiva === 2 ? '(ATIVA ✓)' : ''}:*\n   *${c2.nomeX}* (${c2.arrobaX}) · Insta: @${c2.arrobaInsta}\n\n› Alterne quando quiser com *!trocarconta*, *!conta1* ou *!conta2*!`
+          : `◈ Você ainda não criou sua 2ª conta neste grupo!\n› Crie com: *!criarconta2 Nome | @arroba | Bio*`);
+      await sock.sendMessage(from, { text: decorarNatal('👥 Minhas Contas Neste Grupo', txt) }, { quoted: msg });
+      return true;
+    }
+
+    if (cmd === 'apagarconta2') {
+      if (!raiz.contas?.[2]) {
+        await sock.sendMessage(from, { text: decorarNatal('Conta 2', '◈ Você não tem uma 2ª conta neste grupo!') }, { quoted: msg });
+        return true;
+      }
+      delete raiz.contas[2];
+      raiz.contaAtiva = 1;
+      salvarGrupoPerfisDB(allDb);
+      await sock.sendMessage(from, { text: decorarNatal('Conta 2 Apagada', '✦ Sua 2ª conta foi removida e você voltou automaticamente para a *Conta 1*!') }, { quoted: msg });
+      return true;
+    }
+
+    if (cmd === 'trocarconta' || cmd === 'conta1' || cmd === 'conta2') {
+      const alvoSlot = cmd === 'conta1' ? 1 : (cmd === 'conta2' ? 2 : ((raiz.contaAtiva || 1) === 1 ? 2 : 1));
+      if (alvoSlot === 2 && !raiz.contas?.[2]) {
+        await sock.sendMessage(from, { text: decorarNatal('Conta 2 Não Criada', '◈ Crie sua 2ª conta neste grupo primeiro com:\n*!criarconta2 Nome | @arroba | Bio*') }, { quoted: msg });
+        return true;
+      }
+      raiz.contaAtiva = alvoSlot;
+      salvarGrupoPerfisDB(allDb);
+      const ativa = getPerfilRede(db, sender, pushName, alvoSlot);
+      await sock.sendMessage(from, {
+        text: decorarNatal(`🔄 Trocado para Conta ${alvoSlot}!`, `✦ Agora você está usando *${ativa.nomeX}* (${ativa.arrobaX}) neste grupo!\n› Veja com *!verperfilx* ou volte com *!trocarconta*.`)
+      }, { quoted: msg });
+      return true;
+    }
+
+    // !criarconta2 Nome | @arroba | Bio (aceita foto respondida!)
+    if (!textoArgRaw) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('✨ Criar 2ª Conta no Twitter/Redes', 'Crie sua 2ª conta exclusiva neste grupo:\n› *!criarconta2 Nome | @arroba | Bio*\n_(Responda uma foto junto para já definir o avatar da Conta 2!)_')
+      }, { quoted: msg });
+      return true;
+    }
+    let n = '', ar = '', bio = '';
+    if (textoArgRaw.includes('|')) {
+      [n, ar, bio] = textoArgRaw.split('|').map(x => x.trim());
+    } else {
+      const mAr = textoArgRaw.match(/@([^\s|]+)/);
+      ar = mAr ? mAr[1] : '';
+      const resto = textoArgRaw.replace(/@[^\s|]+/, '').trim().split(/\s+/);
+      n = resto.slice(0, 2).join(' ');
+      bio = resto.slice(2).join(' ');
+    }
+    const c2 = criarEsqueletoConta(unifK, n || `${pushName} 2`, 2);
+    if (n) { c2.nome = n.slice(0, 40); c2.nomeX = c2.nome; c2.nomeInsta = c2.nome; c2.nomeTiktok = c2.nome; }
+    if (ar) {
+      const cl = ar.replace(/^@/, '').slice(0, 28);
+      c2.arrobaX = '@' + cl; c2.arrobaInsta = cl; c2.arrobaTiktok = '@' + cl;
+    }
+    if (bio) { c2.bio = bio.slice(0, 160); c2.bioX = c2.bio; c2.bioInsta = c2.bio; c2.bioTiktok = c2.bio; }
+    c2.criadoManualmente = true;
+
+    const midiaC2 = await baixarMidiaQualquer(msg);
+    if (midiaC2?.tipo === 'image') {
+      const dest = path.join(REDES_DIR, `av_${gKey.replace(/[^a-zA-Z0-9]/g, '_').slice(0,18)}_${unifK.replace(/[^a-zA-Z0-9]/g, '_')}_c2.jpg`);
+      fs.writeFileSync(dest, midiaC2.buffer);
+      c2.avatarPath = dest;
+    }
+    if (!raiz.contas) raiz.contas = {};
+    raiz.contas[2] = c2;
+    raiz.contaAtiva = 2;
+    salvarGrupoPerfisDB(allDb);
+    return await handleRedesSociaisV23('verperfilx', { ...ctx, args: [] });
   }
 
   // ==================== 1. CRIAR PERFIL INDIVIDUAL POR REDE (X, INSTAGRAM, TIKTOK, WHATSAPP) ====================
@@ -499,7 +657,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
       if (n) perf.nomeZap = n.slice(0, 40);
       if (bio || ar) perf.bioZap = (bio || ar).slice(0, 140);
     }
-    saveDB('redes_perfis_v23', db);
+    salvarGrupoPerfisDB(allDb);
 
     // Exibe o perfil PRÓPRIO da rede escolhida!
     const verCmd = { x: 'verperfilx', insta: 'verperfilinsta', tiktok: 'verperfiltiktok', zap: 'verperfilzap' }[rede];
@@ -596,7 +754,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     fs.writeFileSync(dest, midia.buffer);
     if (cmd === 'setbannerx') perf.bannerPath = dest;
     else perf.avatarPath = dest;
-    saveDB('redes_perfis_v23', db);
+    salvarGrupoPerfisDB(allDb);
     await sock.sendMessage(from, { text: decorarNatal('Imagem Salva! ✨', `✦ ${cmd === 'setbannerx' ? 'Banner do X' : 'Avatar das Redes'} atualizado!`) }, { quoted: msg });
     return true;
   }
@@ -630,7 +788,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     if (cmd === 'setbiorede') { perf.bioInsta = perf[campo]; perf.bioTiktok = perf[campo]; }
     if (cmd === 'setnomex') perf.nome = perf[campo];
     perf.criadoManualmente = true;
-    saveDB('redes_perfis_v23', db);
+    salvarGrupoPerfisDB(allDb);
     await sock.sendMessage(from, { text: decorarNatal(`${rotulo} Atualizado!`, `✦ Novo valor: *${perf[campo]}*`) }, { quoted: msg });
     return true;
   }
@@ -641,7 +799,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     if (cmd === 'setarrobax') perf.arrobaX = '@' + ar;
     else if (cmd === 'setarrobainsta') perf.arrobaInsta = ar;
     else perf.arrobaTiktok = '@' + ar;
-    saveDB('redes_perfis_v23', db);
+    salvarGrupoPerfisDB(allDb);
     await sock.sendMessage(from, { text: decorarNatal('@Arroba Salvo!', `✦ Atualizado para *@${ar}*!`) }, { quoted: msg });
     return true;
   }
@@ -649,7 +807,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
   if (cmd === 'setverificado') {
     const a = (args[0] || '').toLowerCase();
     perf.verificado = a === 'off' ? false : (a === 'on' ? true : !perf.verificado);
-    saveDB('redes_perfis_v23', db);
+    salvarGrupoPerfisDB(allDb);
     await sock.sendMessage(from, { text: decorarNatal('Selo de Verificado', `✦ Selo verificado agora está: *${perf.verificado ? 'ATIVADO ✓' : 'DESATIVADO'}*`) }, { quoted: msg });
     return true;
   }
@@ -657,7 +815,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
   if (cmd === 'setcorverificado') {
     const c = (args[0] || 'azul').toLowerCase();
     perf.corVerificado = ['azul', 'ouro', 'gold', 'cinza', 'gray'].includes(c) ? c : 'azul';
-    saveDB('redes_perfis_v23', db);
+    salvarGrupoPerfisDB(allDb);
     await sock.sendMessage(from, { text: decorarNatal('Cor do Verificado', `✦ Cor definida para *${perf.corVerificado}* (opções: azul, ouro, cinza)!`) }, { quoted: msg });
     return true;
   }
@@ -665,7 +823,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
   if (cmd === 'settemaapp') {
     const a = (args[0] || '').toLowerCase();
     perf.temaClaro = a === 'claro' ? true : (a === 'escuro' ? false : !perf.temaClaro);
-    saveDB('redes_perfis_v23', db);
+    salvarGrupoPerfisDB(allDb);
     await sock.sendMessage(from, { text: decorarNatal('Tema das Redes', `✦ Tema dos seus prints alterado para *${perf.temaClaro ? 'Modo Claro ☀️' : 'Modo Escuro 🌙'}*!`) }, { quoted: msg });
     return true;
   }
@@ -676,7 +834,8 @@ async function handleRedesSociaisV23(cmd, ctx) {
       await sock.sendMessage(from, { text: decorarNatal('Recuperar Perfil Antigo', 'Informe seu @arroba antigo para puxar seus dados para sua conta atual!\n› Exemplo: *!recuperarperfil meu_arroba*') }, { quoted: msg });
       return true;
     }
-    const achEntry = Object.entries(db).find(([, x]) =>
+    const legacyDb = loadDB('redes_perfis_v23', {});
+    const achEntry = [...Object.entries(db), ...Object.entries(legacyDb)].find(([, x]) =>
       (x.arrobaX || '').toLowerCase().replace(/^@/, '') === ar ||
       (x.arrobaInsta || '').toLowerCase() === ar ||
       (x.arrobaTiktok || '').toLowerCase().replace(/^@/, '') === ar
@@ -689,7 +848,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     const unif = resolverJidUnificado(sender);
     db[unif] = { ...oldData, id: unif };
     if (oldKey !== unif) delete db[oldKey];
-    saveDB('redes_perfis_v23', db);
+    salvarGrupoPerfisDB(allDb);
     await sock.sendMessage(from, { text: decorarNatal('✦ Perfil Recuperado!', `Seu perfil *${oldData.nomeX || oldData.nome}* (${oldData.arrobaX}) foi vinculado com segurança à sua conta atual! Veja com *!verperfilx* ou *!verperfilinsta*.`) }, { quoted: msg });
     return true;
   }
@@ -747,14 +906,14 @@ async function handleRedesSociaisV23(cmd, ctx) {
         perf.seguindoIds.push(alvoPerf.id);
         perf.seguindo = ajustarCont(perf.seguindo, 1);
       }
-      saveDB('redes_perfis_v23', db);
+      salvarGrupoPerfisDB(allDb);
       await sock.sendMessage(from, { text: decorarNatal('✦ Seguindo!', `Você começou a seguir *${alvoPerf.nomeX}* (${alvoPerf.arrobaX})!\n◈ Seguidores dele(a): *${alvoPerf.seguidores}*`) }, { quoted: msg });
     } else {
       alvoPerf.seguidoresIds = alvoPerf.seguidoresIds.filter(x => x !== sender);
       alvoPerf.seguidores = ajustarCont(alvoPerf.seguidores, -1);
       perf.seguindoIds = perf.seguindoIds.filter(x => x !== alvoPerf.id);
       perf.seguindo = ajustarCont(perf.seguindo, -1);
-      saveDB('redes_perfis_v23', db);
+      salvarGrupoPerfisDB(allDb);
       await sock.sendMessage(from, { text: decorarNatal('Deixou de Seguir', `Você deixou de seguir *${alvoPerf.nomeX}* (${alvoPerf.arrobaX}).`) }, { quoted: msg });
     }
     return true;
@@ -768,12 +927,18 @@ async function handleRedesSociaisV23(cmd, ctx) {
     return true;
   }
 
-  // ==================== 5. POSTAR NO X/TWITTER (SEM LIMITE DE CARACTERES, @AZUL, FOTO/VÍDEO/ÁUDIO + IA COMENTÁRIOS!) ====================
+  // ==================== 5. POSTAR NO X/TWITTER (2 FOTOS + VÍDEO VIRA GIF ANIMADO + SEM LIMITE + DISLIKE!) ====================
   if (['tweet', 'tuitar', 'postarx', 'postfacil', 'publicarvideo'].includes(cmd)) {
-    const midia = await baixarMidiaQualquer(msg);
-    if (!textoArg && !midia) {
+    const midias = await baixarAteDuasFotos(msg, sock, tweetsPorMsgId);
+    const temMidia = midias.fotos.length > 0 || Boolean(midias.video) || Boolean(midias.audio);
+    if (!textoArg && !temMidia) {
       await sock.sendMessage(from, {
-        text: decorarNatal('Postar no X / Twitter', 'Escreva seu tweet de qualquer tamanho (aceita emojis, símbolos Tumblr, @menções azuis, foto, vídeo ou áudio anexado)!\n› Exemplo: *!tweet Hoje o dia foi incrível @amigo #musica*')
+        text: decorarNatal(
+          'Postar no X / Twitter',
+          'Escreva seu tweet de qualquer tamanho (aceita emojis, Tumblr, @menções azuis, *1 ou 2 fotos*, *vídeo que vira GIF animado* ou *áudio*)!\n' +
+          '› *2 fotos:* responda a 1ª foto enviando a 2ª com `!tweet texto` (ou use `!addfoto2` depois!).\n' +
+          '› *Vídeo → GIF:* envie ou responda um vídeo com `!tweet texto`!'
+        )
       }, { quoted: msg });
       return true;
     }
@@ -783,40 +948,43 @@ async function handleRedesSociaisV23(cmd, ctx) {
     const horaData = `${agora.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })} · ${agora.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
     const views = `${Math.floor(Math.random() * 140) + 12}K`;
 
-    let fotoBuf = null, fotoPath = null, ehVideo = false, ehAudio = false, duracao = '';
-    if (midia?.tipo === 'image') {
-      fotoBuf = midia.buffer;
+    let fotoBuf = null, fotoBuf2 = null, fotoPath = null, ehVideo = false, videoBufRaw = null, ehAudio = false, duracao = '';
+    if (midias.fotos.length) {
+      fotoBuf = midias.fotos[0];
       fotoPath = path.join(REDES_POSTS_DIR, `tw_${Date.now()}.jpg`);
       fs.writeFileSync(fotoPath, fotoBuf);
-    } else if (midia?.tipo === 'video') {
-      fotoBuf = midia.frameBuf || null;
+      if (midias.fotos[1]) fotoBuf2 = midias.fotos[1];
+    } else if (midias.video) {
+      fotoBuf = midias.video.frameBuf || null;
+      videoBufRaw = midias.video.buffer;
       ehVideo = true;
-      duracao = midia.duracao || '0:15';
+      duracao = midias.video.duracao || '0:08';
       if (fotoBuf) { fotoPath = path.join(REDES_POSTS_DIR, `twv_${Date.now()}.jpg`); fs.writeFileSync(fotoPath, fotoBuf); }
-    } else if (midia?.tipo === 'audio') {
+    } else if (midias.audio) {
       ehAudio = true;
-      duracao = midia.duracao || '0:12';
+      duracao = midias.audio.duracao || '0:12';
     }
 
     perf.ultimoPost = org.texto;
-    saveDB('redes_perfis_v23', db);
+    salvarGrupoPerfisDB(allDb);
 
     const avBuf = lerBufPath(perf.avatarPath);
+    const unifAutor = resolverJidUnificado(sender);
     const tweetObj = {
-      autorJid: sender,
+      autorJid: unifAutor,
       nome: org.nome, arroba: org.arroba, texto: org.texto,
       avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl,
-      fotoBuf, fotoPath, ehVideo, ehAudio, duracao,
+      fotoBuf, fotoBuf2, fotoPath, ehVideo, ehAudio, duracao,
       verificado: perf.verificado, corVerificado: perf.corVerificado,
       temaClaro: perf.temaClaro,
       horaData, views,
       retweets: Math.floor(Math.random() * 320) + 12,
       curtidas: org.curtidas || `${Math.floor(Math.random() * 18) + 1}K`,
+      dislikes: 0,
       salvos: Math.floor(Math.random() * 80) + 8,
       comentarios: []
     };
 
-    // Se IA Comentários estiver ligada neste grupo, já gera 2 comentários espontâneos realistas!
     if (iaComentariosAtivo(from)) {
       const comsIA = await gerarComentariosIAParaTweet(tweetObj, 2);
       tweetObj.comentarios.push(...comsIA);
@@ -825,16 +993,36 @@ async function handleRedesSociaisV23(cmd, ctx) {
     const regTL = salvarPostNaTimeline(from, 'x', { ...tweetObj, avatarPath: perf.avatarPath });
     tweetObj.idNum = regTL.idNum;
 
-    const png = await gerarPrintTweetThreadV24({
-      tweet: tweetObj,
-      comentarios: tweetObj.comentarios,
-      temaClaro: perf.temaClaro
-    });
+    const legendaCap = decorarNatal(`Postado no X · #${regTL.idNum}`, `✦ *${org.nome}* (${org.arroba})\n› *!respondertwitter* · *!addfoto2* · *!dislike* · *!editartweet*`);
+    let sent = null;
 
-    const sent = await enviarImagemSocial(
-      sock, from, msg, png,
-      decorarNatal(`Postado no X · #${regTL.idNum}`, `✦ *${org.nome}* (${org.arroba})\n› Responda com *!respondertwitter <msg>* (aceita foto, vídeo e áudio!) ou *!republicar*!`)
-    );
+    // SE FOR VÍDEO -> COMPILA COMO GIF ANIMADO REAL TOCANDO DENTRO DO PRINT DO TWITTER!
+    if (ehVideo && videoBufRaw) {
+      try {
+        const ovRes = await gerarPrintTweetThreadV24({
+          tweet: tweetObj, comentarios: tweetObj.comentarios, temaClaro: perf.temaClaro, paraVideoOverlay: true
+        });
+        if (ovRes?.pngBuf && ovRes?.videoBox) {
+          const gifMp4 = await compilarTweetVideoGif(ovRes.pngBuf, videoBufRaw, {
+            ...ovRes.videoBox, totalW: ovRes.totalW, totalH: ovRes.totalH, maxDur: 8
+          });
+          if (gifMp4) {
+            const payloadVid = { video: gifMp4, gifPlayback: true };
+            if (textoLegendaRedesAtivo(from)) payloadVid.caption = legendaCap;
+            sent = await sock.sendMessage(from, payloadVid, { quoted: msg });
+          }
+        }
+      } catch (e) {
+        console.log('[TWEET GIF FALLBACK]', e.message);
+      }
+    }
+
+    if (!sent) {
+      const png = await gerarPrintTweetThreadV24({
+        tweet: tweetObj, comentarios: tweetObj.comentarios, temaClaro: perf.temaClaro
+      });
+      sent = await enviarImagemSocial(sock, from, msg, png, legendaCap);
+    }
 
     if (sent?.key) tweetObj.sentKey = sent.key;
     ultimosTweetsGrupo.set(from, tweetObj);
@@ -842,6 +1030,31 @@ async function handleRedesSociaisV23(cmd, ctx) {
       tweetsPorMsgId.set(sent.key.id, tweetObj);
       if (tweetsPorMsgId.size > 150) tweetsPorMsgId.delete(tweetsPorMsgId.keys().next().value);
     }
+    return true;
+  }
+
+  // ==================== 5B. ADICIONAR 2ª FOTO LADO A LADO NO TWEET (!addfoto2 / !addimagem) ====================
+  if (cmd === 'addfoto2' || cmd === 'addimagem') {
+    const qId = quotedInfo?.stanzaId;
+    const tweetAlvo = (qId && tweetsPorMsgId.get(qId)) || ultimosTweetsGrupo.get(from);
+    if (!tweetAlvo) {
+      await sock.sendMessage(from, { text: decorarNatal('Adicionar 2ª Foto', '◈ Poste um tweet com foto primeiro usando *!tweet*!') }, { quoted: msg });
+      return true;
+    }
+    const midia2 = await baixarMidiaParaRespostaTweet(msg, sock, tweetsPorMsgId);
+    if (!midia2 || midia2.tipo !== 'image') {
+      await sock.sendMessage(from, { text: decorarNatal('Adicionar 2ª Foto', 'Envie a 2ª imagem com a legenda *!addfoto2* (respondendo seu tweet)!') }, { quoted: msg });
+      return true;
+    }
+    if (!tweetAlvo.fotoBuf) tweetAlvo.fotoBuf = midia2.buffer;
+    else tweetAlvo.fotoBuf2 = midia2.buffer;
+    tweetAlvo.ehVideo = false;
+    if (tweetAlvo.sentKey) await sock.sendMessage(from, { delete: tweetAlvo.sentKey }).catch(() => {});
+
+    const png = await gerarPrintTweetThreadV24({ tweet: tweetAlvo, comentarios: tweetAlvo.comentarios || [], temaClaro: tweetAlvo.temaClaro });
+    const sent = await enviarImagemSocial(sock, from, msg, png, decorarNatal('🖼️ 2ª Foto Adicionada!', '✦ Agora seu tweet exibe as duas imagens lado a lado!'));
+    if (sent?.key) { tweetAlvo.sentKey = sent.key; tweetsPorMsgId.set(sent.key.id, tweetAlvo); }
+    ultimosTweetsGrupo.set(from, tweetAlvo);
     return true;
   }
 
@@ -894,6 +1107,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     else if (midiaResp?.tipo === 'audio') { ehAudio = true; duracao = midiaResp.duracao || '0:09'; }
 
     tweetAlvo.comentarios.push({
+      autorJid: resolverJidUnificado(sender),
       nome: perf.nomeX,
       arroba: perf.arrobaX,
       texto: textoResp,
@@ -908,6 +1122,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
       sock, from, msg, png,
       decorarNatal('💬 Nova Resposta no Tweet!', `✦ *${perf.nomeX}* (${perf.arrobaX}) respondeu ao post de *${tweetAlvo.nome}*!`)
     );
+    if (sent?.key) tweetAlvo.sentKey = sent.key;
     ultimosTweetsGrupo.set(from, tweetAlvo);
     if (sent?.key?.id) tweetsPorMsgId.set(sent.key.id, tweetAlvo);
     return true;
@@ -928,6 +1143,20 @@ async function handleRedesSociaisV23(cmd, ctx) {
     });
     const sent = await enviarImagemSocial(sock, from, msg, png, decorarNatal('🔁 Republicado!', `✦ *${perf.nomeX}* republicou o post de *${tweetAlvo.nome}*!`));
     if (sent?.key?.id) tweetsPorMsgId.set(sent.key.id, tweetAlvo);
+    return true;
+  }
+
+  if (['dislike', 'descurtir', 'disliketweet', 'dislikepost'].includes(cmd)) {
+    const qId = quotedInfo?.stanzaId;
+    const tweetAlvo = (qId && tweetsPorMsgId.get(qId)) || ultimosTweetsGrupo.get(from);
+    if (!tweetAlvo) {
+      await sock.sendMessage(from, { text: decorarNatal('👎 Dislike', '◈ Nenhum tweet recente para dar dislike!') }, { quoted: msg });
+      return true;
+    }
+    tweetAlvo.dislikes = (Number(tweetAlvo.dislikes) || 0) + 1;
+    const png = await gerarPrintTweetThreadV24({ tweet: tweetAlvo, comentarios: tweetAlvo.comentarios || [], temaClaro: tweetAlvo.temaClaro });
+    const sent = await enviarImagemSocial(sock, from, msg, png, decorarNatal('👎 Dislike Registrado!', `*${perf.nomeX}* deu dislike no post de *${tweetAlvo.nome}* (${tweetAlvo.dislikes} dislikes)!`));
+    if (sent?.key) { tweetAlvo.sentKey = sent.key; tweetsPorMsgId.set(sent.key.id, tweetAlvo); }
     return true;
   }
 
@@ -993,51 +1222,74 @@ async function handleRedesSociaisV23(cmd, ctx) {
     return true;
   }
 
-  // ==================== 9. POSTAR INSTAGRAM / STORY / TIKTOK (COM PERFIL PRÓPRIO + SUPORTE A VÍDEO!) ====================
+  // ==================== 9. POSTAR INSTAGRAM / STORY / TIKTOK INTELIGENTE (ACEITA RÓTULOS, QUEBRAS DE LINHA, HASHTAGS & 2 FOTOS!) ====================
   if (cmd === 'postarinsta') {
-    const midia = await baixarMidiaQualquer(msg);
-    const org = await organizarPostLivreComIA('insta', textoArg || 'Momento especial ✨', perf);
+    const midias = await baixarAteDuasFotos(msg, sock, tweetsPorMsgId);
+    const parsed = await parseCamposPostInteligente('instagram', textoArg, {
+      usuario: perf.arrobaInsta,
+      local: perf.localX || '',
+      curtidas: `${Math.floor(Math.random() * 65) + 4},${Math.floor(Math.random() * 899) + 100}`
+    });
     const avBuf = lerBufPath(perf.avatarPath);
-    const fotoBuf = midia?.tipo === 'video' ? midia.frameBuf : (midia?.tipo === 'image' ? midia.buffer : null);
+    const fotoBuf = midias.fotos[0] || (midias.video ? midias.video.frameBuf : null);
+    const fotoBuf2 = midias.fotos[1] || null;
     let fotoPath = null;
     if (fotoBuf) { fotoPath = path.join(REDES_POSTS_DIR, `ig_${Date.now()}.jpg`); fs.writeFileSync(fotoPath, fotoBuf); }
-    salvarPostNaTimeline(from, 'insta', { autorJid: sender, nome: perf.nomeInsta, arroba: `@${perf.arrobaInsta}`, texto: org.texto, fotoPath, avatarPath: perf.avatarPath, ehVideo: midia?.tipo === 'video', duracao: midia?.duracao || '' });
+    salvarPostNaTimeline(from, 'insta', {
+      autorJid: resolverJidUnificado(sender), nome: perf.nomeInsta, arroba: `@${parsed.usuario}`,
+      texto: parsed.legenda || 'Momento especial ✨', fotoPath, avatarPath: perf.avatarPath,
+      ehVideo: Boolean(midias.video), duracao: midias.video?.duracao || ''
+    });
 
     const png = await gerarPrintInstaPost({
-      usuario: perf.arrobaInsta, local: org.local || perf.localX || '',
-      legenda: org.texto, curtidas: org.curtidas || '14,820',
-      avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl, fotoBuf
+      usuario: parsed.usuario,
+      local: parsed.local,
+      legenda: parsed.legenda || 'Momento especial ✨',
+      curtidas: parsed.curtidas || '14,820',
+      avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl,
+      fotoBuf, fotoBuf2
     });
-    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('📸 Postado no Instagram!', `✦ Por *@${perf.arrobaInsta}*`));
+    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('📸 Postado no Instagram!', `✦ Por *@${parsed.usuario}*`));
     return true;
   }
 
   if (cmd === 'postarstory') {
-    const midia = await baixarMidiaQualquer(msg);
-    const fotoBuf = midia?.tipo === 'video' ? midia.frameBuf : (midia?.tipo === 'image' ? midia.buffer : null);
+    const midias = await baixarAteDuasFotos(msg, sock, tweetsPorMsgId);
+    const parsed = await parseCamposPostInteligente('story', textoArg, { usuario: perf.arrobaInsta, local: perf.localX || '' });
+    const fotoBuf = midias.fotos[0] || (midias.video ? midias.video.frameBuf : null);
     const avBuf = lerBufPath(perf.avatarPath);
     const png = await gerarPrintInstaStory({
-      usuario: perf.arrobaInsta, local: perf.localX || '',
-      legenda: textoArg || '', tempo: 'agora',
+      usuario: parsed.usuario, local: parsed.local,
+      legenda: parsed.legenda || '', tempo: 'agora',
       avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl, fotoBuf
     });
-    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('🎞️ Novo Story!', `✦ Story de *@${perf.arrobaInsta}*`));
+    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('🎞️ Novo Story!', `✦ Story de *@${parsed.usuario}*`));
     return true;
   }
 
   if (cmd === 'postartiktok') {
-    const midia = await baixarMidiaQualquer(msg);
-    const fotoBuf = midia?.tipo === 'video' ? midia.frameBuf : (midia?.tipo === 'image' ? midia.buffer : null);
+    const midias = await baixarAteDuasFotos(msg, sock, tweetsPorMsgId);
+    const parsed = await parseCamposPostInteligente('tiktok', textoArg, {
+      usuario: perf.arrobaTiktok,
+      musica: `Som original - ${perf.nomeTiktok}`
+    });
+    const fotoBuf = midias.fotos[0] || (midias.video ? midias.video.frameBuf : null);
     let fotoPath = null;
     if (fotoBuf) { fotoPath = path.join(REDES_POSTS_DIR, `tt_${Date.now()}.jpg`); fs.writeFileSync(fotoPath, fotoBuf); }
-    salvarPostNaTimeline(from, 'tiktok', { autorJid: sender, nome: perf.nomeTiktok, arroba: perf.arrobaTiktok, texto: textoArg || 'Novo vídeo! #fyp', fotoPath, avatarPath: perf.avatarPath, ehVideo: true, duracao: midia?.duracao || '0:15' });
+    const arrobaTT = '@' + parsed.usuario.replace(/^@/, '');
+    salvarPostNaTimeline(from, 'tiktok', {
+      autorJid: resolverJidUnificado(sender), nome: perf.nomeTiktok, arroba: arrobaTT,
+      texto: parsed.legenda || 'Novo vídeo! #fyp', fotoPath, avatarPath: perf.avatarPath,
+      ehVideo: true, duracao: midias.video?.duracao || '0:15'
+    });
     const avBuf = lerBufPath(perf.avatarPath);
     const png = await gerarPrintTikTok({
-      arroba: perf.arrobaTiktok, legenda: textoArg || 'Novo vídeo! #fyp',
-      musica: `Som original - ${perf.nomeTiktok}`,
+      arroba: arrobaTT,
+      legenda: parsed.legenda || 'Novo vídeo! #fyp',
+      musica: parsed.musica || `Som original - ${perf.nomeTiktok}`,
       avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl, fotoBuf
     });
-    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('🎬 Postado no TikTok!', `✦ Por *${perf.arrobaTiktok}*`));
+    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('🎬 Postado no TikTok!', `✦ Por *${arrobaTT}*`));
     return true;
   }
 
@@ -1168,7 +1420,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
   }
 
   // ==================== 11B. EDITAR, APAGAR & PERSONALIZAR MÉTRICAS DO TWEET (v26!) ====================
-  if (['editartweet', 'editartw', 'apagartweet', 'deletartweet', 'customtweet', 'personalizartweet', 'metricastweet'].includes(cmd)) {
+  if (['editartweet', 'editartw', 'editarresposta', 'apagartweet', 'deletartweet', 'customtweet', 'personalizartweet', 'metricastweet'].includes(cmd)) {
     const qId = quotedInfo?.stanzaId;
     let tweetAlvo = (qId && tweetsPorMsgId.get(qId)) || ultimosTweetsGrupo.get(from);
 
@@ -1197,27 +1449,70 @@ async function handleRedesSociaisV23(cmd, ctx) {
       return true;
     }
 
-    if (cmd === 'editartweet' || cmd === 'editartw') {
+    if (cmd === 'editartweet' || cmd === 'editartw' || cmd === 'editarresposta') {
       const midiaNova = await baixarMidiaParaRespostaTweet(msg, sock, tweetsPorMsgId);
       if (!textoArg && !midiaNova) {
-        await sock.sendMessage(from, { text: decorarNatal('✏️ Editar Tweet', 'Responda seu tweet (ou mande direto pro último) com:\n*!editartweet Novo texto corrigido aqui!*\n_(Você também pode anexar uma nova foto junto!)_') }, { quoted: msg });
+        await sock.sendMessage(from, {
+          text: decorarNatal('✏️ Editar Sua Mensagem/Resposta', 'Responda o tweet com:\n*!editartweet Novo texto corrigido!*\n› Edita *apenas a sua própria resposta* na thread (ou seu próprio tweet se o tweet for seu!).\n› Para forçar editar o tweet original sendo o autor: *!editartweet original <texto>*')
+        }, { quoted: msg });
         return true;
       }
-      if (textoArg) tweetAlvo.texto = textoArg;
+
+      const unifSender = resolverJidUnificado(sender);
+      const ehAutorOriginal = tweetAlvo.autorJid && (tweetAlvo.autorJid === unifSender || numLimpo(tweetAlvo.autorJid) === numLimpo(sender));
+      // Procura a ÚLTIMA resposta DENTRO DA THREAD que pertence a ESTA pessoa!
+      const coms = tweetAlvo.comentarios || [];
+      let idxMinhaResp = -1;
+      for (let i = coms.length - 1; i >= 0; i--) {
+        const c = coms[i];
+        if (
+          (c.autorJid && (c.autorJid === unifSender || numLimpo(c.autorJid) === numLimpo(sender))) ||
+          (!c.autorJid && c.arroba && c.arroba.toLowerCase() === (perf.arrobaX || '').toLowerCase())
+        ) {
+          idxMinhaResp = i;
+          break;
+        }
+      }
+
+      const querForcarOriginal = /^original\s+/i.test(textoArg);
+      const textoCorrigido = querForcarOriginal ? textoArg.replace(/^original\s+/i, '').trim() : textoArg;
+
+      // Prioridade: se a pessoa comentou na thread (e não forçou "original"), edita A RESPOSTA DELA!
+      if (idxMinhaResp >= 0 && (!querForcarOriginal || !ehAutorOriginal)) {
+        const alvoResp = coms[idxMinhaResp];
+        if (textoCorrigido) alvoResp.texto = textoCorrigido;
+        if (midiaNova?.tipo === 'image') { alvoResp.fotoBuf = midiaNova.buffer; alvoResp.ehVideo = false; }
+        else if (midiaNova?.tipo === 'video') { alvoResp.fotoBuf = midiaNova.frameBuf || null; alvoResp.ehVideo = true; alvoResp.duracao = midiaNova.duracao || '0:10'; }
+        if (tweetAlvo.sentKey) await sock.sendMessage(from, { delete: tweetAlvo.sentKey }).catch(() => {});
+
+        const png = await gerarPrintTweetThreadV24({ tweet: tweetAlvo, comentarios: coms, temaClaro: tweetAlvo.temaClaro });
+        const sent = await enviarImagemSocial(sock, from, msg, png, decorarNatal('✏️ Sua Resposta Foi Editada!', `✦ Comentário de *${perf.nomeX}* atualizado sem alterar o tweet original!`));
+        if (sent?.key) { tweetAlvo.sentKey = sent.key; tweetsPorMsgId.set(sent.key.id, tweetAlvo); }
+        ultimosTweetsGrupo.set(from, tweetAlvo);
+        return true;
+      }
+
+      // Se NÃO tem resposta na thread, só pode editar o tweet original se FOR o autor dele!
+      if (!ehAutorOriginal) {
+        await sock.sendMessage(from, {
+          text: decorarNatal('🔒 Permissão Negada', '◈ Você só pode editar o *seu próprio tweet* ou o *seu próprio comentário* nesta thread!')
+        }, { quoted: msg });
+        return true;
+      }
+
+      if (textoCorrigido) tweetAlvo.texto = textoCorrigido;
       if (midiaNova?.tipo === 'image') { tweetAlvo.fotoBuf = midiaNova.buffer; tweetAlvo.ehVideo = false; }
       else if (midiaNova?.tipo === 'video') { tweetAlvo.fotoBuf = midiaNova.frameBuf || null; tweetAlvo.ehVideo = true; tweetAlvo.duracao = midiaNova.duracao || '0:15'; }
 
-      // Atualiza na timeline também!
       if (tweetAlvo.idNum) {
         const tlDb = loadDB('redes_timeline_v24', {});
         const hit = (tlDb[from]?.x || []).find(p => p.idNum === tweetAlvo.idNum);
-        if (hit && textoArg) { hit.texto = textoArg; saveDB('redes_timeline_v24', tlDb); }
+        if (hit && textoCorrigido) { hit.texto = textoCorrigido; saveDB('redes_timeline_v24', tlDb); }
       }
-      // Apaga o print antigo com erro se possível e manda o corrigido!
       if (tweetAlvo.sentKey) await sock.sendMessage(from, { delete: tweetAlvo.sentKey }).catch(() => {});
 
-      const png = await gerarPrintTweetThreadV24({ tweet: tweetAlvo, comentarios: tweetAlvo.comentarios || [], temaClaro: tweetAlvo.temaClaro });
-      const sent = await enviarImagemSocial(sock, from, msg, png, decorarNatal('✏️ Tweet Editado!', `✦ Publicação de *${tweetAlvo.nome}* atualizada!`));
+      const png = await gerarPrintTweetThreadV24({ tweet: tweetAlvo, comentarios: coms, temaClaro: tweetAlvo.temaClaro });
+      const sent = await enviarImagemSocial(sock, from, msg, png, decorarNatal('✏️ Seu Tweet Foi Editado!', `✦ Publicação de *${tweetAlvo.nome}* atualizada!`));
       if (sent?.key) { tweetAlvo.sentKey = sent.key; tweetsPorMsgId.set(sent.key.id, tweetAlvo); }
       ultimosTweetsGrupo.set(from, tweetAlvo);
       return true;

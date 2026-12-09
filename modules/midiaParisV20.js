@@ -2,6 +2,7 @@ const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, montarPlacaSimih, escolher, aplicarFonte, estilizarBoldItalic } = require('../utils/natal');
 const { chamarLLMReal, gerarImagemIA } = require('../utils/kwamiAI');
+const { parseCamposPostInteligente } = require('../utils/smartPostParser');
 const {
   gerarPrintDMX,
   gerarPrintTweetX,
@@ -272,69 +273,100 @@ async function handleMidiaParisV20(cmd, ctx) {
     return true;
   }
 
-  // ==================== 3. PRINT POST DO INSTAGRAM MODO CLARO (IGUAL IMAGEM 3!) ====================
+  // ==================== 3. PRINT POST DO INSTAGRAM INTELIGENTE (ACEITA RÓTULOS, QUEBRAS DE LINHA, HASHTAGS & 2 FOTOS!) ====================
   if (['printinsta', 'postinsta', 'instapost'].includes(cmd)) {
-    const fotoPost = await baixarFotoAnexada(msg);
-    if (!textoArg && !fotoPost) {
+    const mUnw = desembrulhar(msg.message);
+    const qUnw = desembrulhar(mUnw?.extendedTextMessage?.contextInfo?.quotedMessage);
+    let foto1 = null, foto2 = null;
+    for (const f of [mUnw, qUnw].filter(Boolean)) {
+      if (f.imageMessage) {
+        const stream = await downloadContentFromMessage(f.imageMessage, 'image');
+        let b = Buffer.from([]);
+        for await (const c of stream) b = Buffer.concat([b, c]);
+        if (!foto1) foto1 = b;
+        else if (!foto2) foto2 = b;
+      }
+    }
+    if (!textoArg && !foto1) {
       await sock.sendMessage(from, {
         text: decorarNatal(
-          'Print Post do Instagram',
-          'Envie ou *responda uma foto* com:\n*!printinsta usuario | legenda | local (opcional) | curtidas (opcional)*\n\n' +
-          '› *Exemplo:*\n*!printinsta theofficialchloebourgeois | Queen Bee salvou o dia de novo! | Paris, França | 130,210*'
+          '📸 Print Post do Instagram (Inteligente)',
+          'Envie ou responda 1 ou 2 fotos com qualquer formato (com rótulos ou solto!):\n' +
+          '› *!postinsta @cerise.bianca | localização: Paris | Legenda: Estudando os roteiros! | Hashtags: #Paris #Livros*'
         )
       }, { quoted: msg });
       return true;
     }
-    const partes = textoArg.split('|').map(x => x.trim());
-    const usuario = partes[0] || pushName.toLowerCase().replace(/\s+/g, '');
-    const legenda = partes[1] || 'Mais um dia inesquecível em Paris!';
-    const local = partes[2] || '';
-    const curtidas = partes[3] || `${Math.floor(Math.random() * 150) + 10},${Math.floor(Math.random() * 899) + 100}`;
+
+    const parsed = await parseCamposPostInteligente('instagram', textoArg, {
+      usuario: pushName.toLowerCase().replace(/\s+/g, ''),
+      curtidas: `${Math.floor(Math.random() * 150) + 10},${Math.floor(Math.random() * 899) + 100}`
+    });
 
     const png = await gerarPrintInstaPost({
-      usuario, legenda, local, curtidas,
+      usuario: parsed.usuario,
+      legenda: parsed.legenda || 'Momento especial ✨',
+      local: parsed.local,
+      curtidas: parsed.curtidas || `${Math.floor(Math.random() * 150) + 10},${Math.floor(Math.random() * 899) + 100}`,
       avatarUrl,
-      fotoBuf: fotoPost
+      fotoBuf: foto1,
+      fotoBuf2: foto2
     });
     if (png) {
-      await sock.sendMessage(from, { image: png, caption: decorarNatal('Print Instagram Pronto!', `📸 Post de *@${usuario.replace(/^@/, '')}*`) }, { quoted: msg });
+      const semLeg = Boolean(loadDB('redes_cfg_v24', {})[from]?.semLegenda);
+      const payload = { image: png };
+      if (!semLeg) payload.caption = decorarNatal('Print Instagram Pronto!', `📸 Post de *@${parsed.usuario}*`);
+      await sock.sendMessage(from, payload, { quoted: msg });
     }
     return true;
   }
 
-  // ==================== 4. PRINT STORY DO INSTAGRAM ====================
+  // ==================== 4. PRINT STORY DO INSTAGRAM INTELIGENTE ====================
   if (['printstory', 'storyinsta', 'instastory'].includes(cmd)) {
     const fotoStory = await baixarFotoAnexada(msg);
     if (!textoArg && !fotoStory) {
       await sock.sendMessage(from, {
-        text: decorarNatal('Print Story do Instagram', 'Envie ou *responda uma foto* com:\n*!printstory usuario | legenda | local*\n› Ex: *!printstory luka.couffaine | Ensaio no Barco Liberty! | Rio Sena, Paris*')
+        text: decorarNatal('🎞️ Print Story do Instagram', 'Envie ou responda uma foto com:\n› *!printstory @usuario | local: Paris | legenda: Noite incrível!*')
       }, { quoted: msg });
       return true;
     }
-    const partes = textoArg.split('|').map(x => x.trim());
+    const parsed = await parseCamposPostInteligente('story', textoArg, { usuario: pushName });
     const png = await gerarPrintInstaStory({
-      usuario: partes[0] || pushName,
-      legenda: partes[1] || '',
-      local: partes[2] || 'Paris, França',
+      usuario: parsed.usuario,
+      legenda: parsed.legenda,
+      local: parsed.local || '',
       tempo: `${Math.floor(Math.random() * 5) + 1}h`,
       avatarUrl,
       fotoBuf: fotoStory
     });
-    if (png) await sock.sendMessage(from, { image: png, caption: decorarNatal('Print Story Pronto!', '🎞️ Story estilizado gerado!') }, { quoted: msg });
+    if (png) {
+      const semLeg = Boolean(loadDB('redes_cfg_v24', {})[from]?.semLegenda);
+      const payload = { image: png };
+      if (!semLeg) payload.caption = decorarNatal('Print Story Pronto!', `🎞️ Story de *@${parsed.usuario}*`);
+      await sock.sendMessage(from, payload, { quoted: msg });
+    }
     return true;
   }
 
   // ==================== 5. TIKTOK / TVi / LADYBLOG / SPOTIFY / WHATSAPP PRINTS ====================
   if (['printtiktok', 'tiktokprint'].includes(cmd)) {
     const foto = await baixarFotoAnexada(msg);
-    const partes = textoArg.split('|').map(x => x.trim());
+    const parsed = await parseCamposPostInteligente('tiktok', textoArg, {
+      usuario: pushName.toLowerCase().replace(/\s+/g, ''),
+      musica: `Som original - ${pushName}`
+    });
     const png = await gerarPrintTikTok({
-      arroba: partes[0] || '@' + pushName.toLowerCase().replace(/\s+/g, ''),
-      legenda: partes[1] || 'Tendência nova do Grupo! #paris #miraculous',
-      musica: partes[2] || `Som original - ${pushName}`,
+      arroba: '@' + parsed.usuario.replace(/^@/, ''),
+      legenda: parsed.legenda || 'Tendência nova! #fyp',
+      musica: parsed.musica || `Som original - ${parsed.usuario}`,
       avatarUrl, fotoBuf: foto
     });
-    if (png) await sock.sendMessage(from, { image: png, caption: decorarNatal('Print TikTok Pronto!', '🎬 Captura realista do TikTok gerada!') }, { quoted: msg });
+    if (png) {
+      const semLeg = Boolean(loadDB('redes_cfg_v24', {})[from]?.semLegenda);
+      const payload = { image: png };
+      if (!semLeg) payload.caption = decorarNatal('Print TikTok Pronto!', `🎬 Post de *@${parsed.usuario}*`);
+      await sock.sendMessage(from, payload, { quoted: msg });
+    }
     return true;
   }
 

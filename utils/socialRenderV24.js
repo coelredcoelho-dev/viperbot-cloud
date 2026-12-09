@@ -551,9 +551,26 @@ async function gerarPrintPerfilWhatsApp_V24({ nome = 'Contato', numero = '+55 21
 /**
  * 5. PRINT TWEET & THREAD v25 (Full-Color Twemoji, Zero Overlap, Zero Clipping, Avatares nas IAs!)
  */
-async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor = null, temaClaro = false }) {
+function calcularCaixaImagemProporcional(buf, maxW, maxH, defaultH = 400) {
+  const dims = buf ? getImageDimensions(buf) : null;
+  if (!dims || !dims.width || !dims.height) return { drawW: maxW, drawH: defaultH };
+  const ratio = dims.width / dims.height;
+  let drawW = maxW;
+  let drawH = Math.round(drawW / ratio);
+  if (drawH > maxH) {
+    drawH = maxH;
+    drawW = Math.round(drawH * ratio);
+  }
+  if (drawW > maxW) {
+    drawW = maxW;
+    drawH = Math.round(drawW / ratio);
+  }
+  return { drawW: Math.max(180, drawW), drawH: Math.max(150, drawH) };
+}
+
+async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor = null, temaClaro = false, paraVideoOverlay = false }) {
   const todosTextos = [
-    tweet.nome, tweet.texto, repostadoPor, '💬🔁🔖',
+    tweet.nome, tweet.texto, repostadoPor, '💬🔁🔖👎',
     ...comentarios.slice(-8).flatMap(r => [r.nome, r.texto])
   ];
   await prepararEmojisTexto(...todosTextos);
@@ -566,6 +583,7 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
 
   const avUri = tweet.avatarBuf ? bufferToDataUri(tweet.avatarBuf) : await urlToDataUri(tweet.avatarUrl);
   const fotoUri = tweet.fotoBuf ? bufferToDataUri(tweet.fotoBuf) : null;
+  const fotoUri2 = tweet.fotoBuf2 ? bufferToDataUri(tweet.fotoBuf2) : null;
   const nome = String(tweet.nome || 'Usuário');
   const handle = '@' + String(tweet.arroba || 'usuario').replace(/^@/, '');
   const textoLinhas = wrapRichLines(tweet.texto || '', 36, 90);
@@ -578,20 +596,45 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
   let curY = textEndY + 8;
   let mediaSvg = '';
   let extraDefs = '';
-  if (fotoUri) {
-    const mediaW = w - 64;
-    const dimsMain = tweet.fotoBuf ? getImageDimensions(tweet.fotoBuf) : null;
-    const mediaH = (dimsMain && dimsMain.width > 0 && dimsMain.height > 0)
-      ? Math.max(190, Math.min(820, Math.round(mediaW * (dimsMain.height / dimsMain.width))))
-      : 420;
-    extraDefs += `<clipPath id="twM24"><rect x="32" y="${curY}" width="${mediaW}" height="${mediaH}" rx="20" /></clipPath>`;
+  let videoBox = null;
+
+  if (paraVideoOverlay && tweet.ehVideo) {
+    // Cria janela transparente exata onde o FFmpeg vai encaixar o vídeo rodando em loop (GIF animado)!
+    const { drawW, drawH } = calcularCaixaImagemProporcional(tweet.fotoBuf, w - 64, 580, 420);
+    const vx = 32;
+    const vy = curY;
+    videoBox = { x: vx, y: vy, w: drawW, h: drawH };
+    extraDefs += `
+      <mask id="vidCutoutMask">
+        <rect width="${w}" height="4000" fill="#ffffff" />
+        <rect x="${vx}" y="${vy}" width="${drawW}" height="${drawH}" rx="20" fill="#000000" />
+      </mask>`;
+    mediaSvg = `<rect x="${vx}" y="${vy}" width="${drawW}" height="${drawH}" rx="20" fill="none" stroke="${border}" stroke-width="2" />`;
+    curY += drawH + 22;
+  } else if (fotoUri && fotoUri2) {
+    // 2 IMAGENS LADO A LADO (Grid oficial do X/Twitter sem cortes estranhos!)
+    const totalW = w - 64;
+    const halfW = Math.floor((totalW - 6) / 2);
+    const mediaH = 380;
+    extraDefs += `
+      <clipPath id="twM24A"><rect x="32" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" /></clipPath>
+      <clipPath id="twM24B"><rect x="${32 + halfW + 6}" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" /></clipPath>`;
     mediaSvg = `
-      <rect x="32" y="${curY}" width="${mediaW}" height="${mediaH}" rx="20" fill="#09090b" />
-      <image href="${fotoUri}" x="32" y="${curY}" width="${mediaW}" height="${mediaH}" preserveAspectRatio="xMidYMid meet" clip-path="url(#twM24)" />
-      <rect x="32" y="${curY}" width="${w - 64}" height="${mediaH}" rx="20" fill="none" stroke="${border}" stroke-width="1.5" />
-      ${tweet.ehVideo ? videoPlayOverlaySvg(32, curY, w - 64, mediaH, tweet.duracao || '0:15') : ''}
-    `;
+      <image href="${fotoUri}" x="32" y="${curY}" width="${halfW}" height="${mediaH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#twM24A)" />
+      <rect x="32" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" fill="none" stroke="${border}" stroke-width="1.5" />
+      <image href="${fotoUri2}" x="${32 + halfW + 6}" y="${curY}" width="${halfW}" height="${mediaH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#twM24B)" />
+      <rect x="${32 + halfW + 6}" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" fill="none" stroke="${border}" stroke-width="1.5" />`;
     curY += mediaH + 22;
+  } else if (fotoUri) {
+    // 1 IMAGEM: caixa ajustada EXATAMENTE na proporção real (ZERO barras pretas, ZERO recorte, ZERO achatamento!)
+    const { drawW, drawH } = calcularCaixaImagemProporcional(tweet.fotoBuf, w - 64, 720, 420);
+    extraDefs += `<clipPath id="twM24"><rect x="32" y="${curY}" width="${drawW}" height="${drawH}" rx="20" /></clipPath>`;
+    mediaSvg = `
+      <image href="${fotoUri}" x="32" y="${curY}" width="${drawW}" height="${drawH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#twM24)" />
+      <rect x="32" y="${curY}" width="${drawW}" height="${drawH}" rx="20" fill="none" stroke="${border}" stroke-width="1.5" />
+      ${tweet.ehVideo ? videoPlayOverlaySvg(32, curY, drawW, drawH, tweet.duracao || '0:15') : ''}
+    `;
+    curY += drawH + 22;
   } else if (tweet.ehAudio) {
     mediaSvg = audioBubbleSvg(32, curY, w - 64, tweet.duracao || '0:14', '#1d9bf0');
     curY += 76;
@@ -603,7 +646,7 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
   const actY = metaY + 48;
   curY = actY + 26;
 
-  // Replies
+  // Replies (com suporte a 1 ou 2 fotos proporcionais SEM barras pretas!)
   let repliesSvg = '';
   const visiveis = comentarios.slice(-8);
   for (let i = 0; i < visiveis.length; i++) {
@@ -614,6 +657,7 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
     const rHandle = '@' + String(rep.arroba || 'user').replace(/^@/, '');
     const rLinhas = rep.texto ? wrapRichLines(rep.texto, 38, 40) : [];
     const rFotoUri = rep.fotoBuf ? bufferToDataUri(rep.fotoBuf) : null;
+    const rFotoUri2 = rep.fotoBuf2 ? bufferToDataUri(rep.fotoBuf2) : null;
     const cid = `rpA24_${i}`;
 
     repliesSvg += `<line x1="26" y1="${curY}" x2="${w - 26}" y2="${curY}" stroke="${border}" stroke-width="1.2" />`;
@@ -622,7 +666,7 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
     repliesSvg += avatarSvgV24(rAvUri, 62, curY + 24, 26, rNome, cid, '#27272a');
 
     const rNomeRen = renderLinhaColoridaSvg({ texto: rNome, x: 104, y: curY + 18, fontSize: 21, fill: fg, fontWeight: 'bold' });
-    const rHandX = Math.min(w - 200, 104 + rNomeRen.widthPx + 10);
+    const rHandX = Math.min(w - 210, 104 + rNomeRen.widthPx + 8);
     repliesSvg += rNomeRen.svg;
     repliesSvg += `<text x="${rHandX}" y="${curY + 18}" fill="${sub}" font-family="${FONT_STACK}" font-size="18">${escRich(rHandle)} · ${escRich(rep.tempo || 'agora')}</text>`;
     repliesSvg += `<text x="104" y="${curY + 44}" fill="${sub}" font-family="${FONT_STACK}" font-size="17">Respondendo a <tspan fill="#1d9bf0">${escRich(rep.respondendoA || handle)}</tspan></text>`;
@@ -632,16 +676,24 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
       repliesSvg += renderLinhaColoridaSvg({ texto: ln, x: 104, y: ry, fontSize: 23, fill: fg, highlightMentions: true }).svg;
       ry += 32;
     }
-    if (rFotoUri) {
-      const mcid = `rpM24_${i}`;
+    if (rFotoUri && rFotoUri2) {
       const rw = w - 138;
-      const rDims = rep.fotoBuf ? getImageDimensions(rep.fotoBuf) : null;
-      const rh = (rDims && rDims.width > 0 && rDims.height > 0)
-        ? Math.max(160, Math.min(540, Math.round(rw * (rDims.height / rDims.width))))
-        : 280;
+      const hw = Math.floor((rw - 6) / 2);
+      const rh = 280;
+      extraDefs += `
+        <clipPath id="rpMA_${i}"><rect x="104" y="${ry - 10}" width="${hw}" height="${rh}" rx="14" /></clipPath>
+        <clipPath id="rpMB_${i}"><rect x="${104 + hw + 6}" y="${ry - 10}" width="${hw}" height="${rh}" rx="14" /></clipPath>`;
+      repliesSvg += `
+        <image href="${rFotoUri}" x="104" y="${ry - 10}" width="${hw}" height="${rh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#rpMA_${i})" />
+        <image href="${rFotoUri2}" x="${104 + hw + 6}" y="${ry - 10}" width="${hw}" height="${rh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#rpMB_${i})" />`;
+      ry += rh + 12;
+    } else if (rFotoUri) {
+      const mcid = `rpM24_${i}`;
+      const { drawW: rw, drawH: rh } = calcularCaixaImagemProporcional(rep.fotoBuf, w - 138, 520, 280);
       extraDefs += `<clipPath id="${mcid}"><rect x="104" y="${ry - 10}" width="${rw}" height="${rh}" rx="16" /></clipPath>`;
-      repliesSvg += `<rect x="104" y="${ry - 10}" width="${rw}" height="${rh}" rx="16" fill="#09090b" /><image href="${rFotoUri}" x="104" y="${ry - 10}" width="${rw}" height="${rh}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${mcid})" />`;
-      if (rep.ehVideo) repliesSvg += videoPlayOverlaySvg(104, ry - 10, w - 138, rh, rep.duracao || '0:10');
+      repliesSvg += `<image href="${rFotoUri}" x="104" y="${ry - 10}" width="${rw}" height="${rh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${mcid})" />`;
+      repliesSvg += `<rect x="104" y="${ry - 10}" width="${rw}" height="${rh}" rx="16" fill="none" stroke="${border}" stroke-width="1.2" />`;
+      if (rep.ehVideo) repliesSvg += videoPlayOverlaySvg(104, ry - 10, rw, rh, rep.duracao || '0:10');
       ry += rh + 12;
     } else if (rep.ehAudio) {
       repliesSvg += audioBubbleSvg(104, ry - 10, w - 160, rep.duracao || '0:09', '#1d9bf0');
@@ -653,7 +705,13 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
   const h = curY + 14;
   const nomeSize = fontSizeRichAuto(nome, 27, 22, 20);
   const nomeRender = renderLinhaColoridaSvg({ texto: nome, x: 118, y: avCy - 6, fontSize: nomeSize, fill: fg, fontWeight: 'bold' });
-  const badgeX = Math.min(w - 110, 118 + nomeRender.widthPx + 10);
+  const badgeX = Math.min(w - 110, 118 + nomeRender.widthPx + 8);
+  const dislikesVal = Number(tweet.dislikes || 0);
+  const dislikeRen = renderLinhaColoridaSvg({ texto: `👎 ${dislikesVal}`, x: 528, y: actY + 3, fontSize: 19, fill: dislikesVal > 0 ? '#f87171' : sub });
+
+  const bgRect = paraVideoOverlay
+    ? `<rect width="${w}" height="${h}" fill="${bg}" mask="url(#vidCutoutMask)" />`
+    : `<rect width="${w}" height="${h}" fill="${bg}" />`;
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -661,7 +719,7 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
     <clipPath id="twAv24"><circle cx="68" cy="${avCy}" r="36" /></clipPath>
     ${extraDefs}
   </defs>
-  <rect width="${w}" height="${h}" fill="${bg}" />
+  ${bgRect}
   ${repostadoPor ? renderLinhaColoridaSvg({ texto: `🔁 ${repostadoPor} republicou`, x: 48, y: 32, fontSize: 18, fill: sub, fontWeight: 'bold' }).svg : ''}
 
   ${avatarSvgV24(avUri, 68, avCy, 36, nome, 'twAv24', '#27272a')}
@@ -673,24 +731,27 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
   ${textoLinhas.map((ln, idx) => renderLinhaColoridaSvg({ texto: ln, x: 32, y: textStartY + idx * 40, fontSize: 29, fill: fg, highlightMentions: true }).svg).join('')}
   ${mediaSvg}
 
-  <!-- Metadata compacta sem nunca cortar na borda direita! -->
   <text x="32" y="${metaY}" fill="${sub}" font-family="${FONT_STACK}" font-size="19">${escRich(tweet.horaData || 'Agora')}  ·  <tspan fill="${fg}" font-weight="bold">${escRich(tweet.views || '42K')}</tspan> Views${comentarios.length ? `  ·  <tspan fill="#1d9bf0" font-weight="bold">${comentarios.length} resp.</tspan>` : ''}</text>
   <line x1="32" y1="${metaY + 18}" x2="${w - 32}" y2="${metaY + 18}" stroke="${border}" stroke-width="1.2" />
 
-  <!-- Clean Vector Icons (never blurry white glyphs!) -->
   <g stroke="${sub}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path d="M 46 ${actY-8} C 46 ${actY-16} 64 ${actY-16} 64 ${actY-8} C 64 ${actY-1} 57 ${actY+2} 52 ${actY+2} L 45 ${actY+7} L 46 ${actY-1} Z" />
-    <path d="M 218 ${actY-10} L 234 ${actY-10} L 234 ${actY+1} M 228 ${actY-15} L 234 ${actY-10} L 228 ${actY-5} M 239 ${actY+4} L 223 ${actY+4} L 223 ${actY-7} M 229 ${actY+9} L 223 ${actY+4} L 229 ${actY-1}" />
-    <path d="M 594 ${actY-14} L 610 ${actY-14} L 610 ${actY+6} L 602 ${actY} L 594 ${actY+6} Z" />
+    <path d="M 188 ${actY-10} L 204 ${actY-10} L 204 ${actY+1} M 198 ${actY-15} L 204 ${actY-10} L 198 ${actY-5} M 209 ${actY+4} L 193 ${actY+4} L 193 ${actY-7} M 199 ${actY+9} L 193 ${actY+4} L 199 ${actY-1}" />
+    <path d="M 656 ${actY-14} L 672 ${actY-14} L 672 ${actY+6} L 664 ${actY} L 656 ${actY+6} Z" />
   </g>
-  <text x="76" y="${actY + 3}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${comentarios.length || tweet.comentariosCount || 0}</text>
-  <text x="252" y="${actY + 3}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${escRich(String(tweet.retweets || 0))}</text>
-  <text x="410" y="${actY + 3}" fill="#f91880" font-family="${FONT_STACK}" font-size="21" font-weight="bold">♥  <tspan fill="${sub}" font-weight="normal">${escRich(String(tweet.curtidas || '1.2K'))}</tspan></text>
-  <text x="622" y="${actY + 3}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${escRich(String(tweet.salvos || 18))}</text>
+  <text x="74" y="${actY + 3}" fill="${sub}" font-family="${FONT_STACK}" font-size="19">${comentarios.length || tweet.comentariosCount || 0}</text>
+  <text x="220" y="${actY + 3}" fill="${sub}" font-family="${FONT_STACK}" font-size="19">${escRich(String(tweet.retweets || 0))}</text>
+  <text x="352" y="${actY + 3}" fill="#f91880" font-family="${FONT_STACK}" font-size="20" font-weight="bold">♥  <tspan fill="${sub}" font-weight="normal">${escRich(String(tweet.curtidas || '1.2K'))}</tspan></text>
+  ${dislikeRen.svg}
+  <text x="682" y="${actY + 3}" fill="${sub}" font-family="${FONT_STACK}" font-size="19">${escRich(String(tweet.salvos || 18))}</text>
 
   ${repliesSvg}
 </svg>`;
-  return svgToPng(svg);
+  const pngBuf = svgToPng(svg);
+  if (paraVideoOverlay) {
+    return { pngBuf, videoBox, totalW: w, totalH: h };
+  }
+  return pngBuf;
 }
 
 /**

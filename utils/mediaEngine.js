@@ -711,21 +711,62 @@ async function baixarViaInvidious(videoId, tipo = 'mp3', meta = {}) {
   return null;
 }
 
+async function baixarViaLoaderTo(urlAlvo, tipo = 'mp4', meta = {}) {
+  try {
+    const fmt = tipo === 'mp3' ? 'mp3' : '480';
+    const { data: init } = await axios.get(`https://p.oceansaver.in/ajax/download.php`, {
+      params: { copyright: 0, format: fmt, url: urlAlvo, api: 'dfcb6d76f2f6a9894gjkege8a4ab232222' },
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+      timeout: 12000
+    });
+    const jobId = init?.id;
+    if (!jobId) return null;
+    for (let i = 0; i < 12; i++) {
+      await new Promise(r => setTimeout(r, 1800));
+      const { data: st } = await axios.get(`https://p.oceansaver.in/ajax/progress.php`, {
+        params: { id: jobId },
+        headers: { 'User-Agent': 'Mozilla/5.0' },
+        timeout: 9000
+      });
+      if (st?.download_url && /^https?:\/\//i.test(st.download_url)) {
+        const r = await axios.get(st.download_url, { responseType: 'arraybuffer', timeout: 35000 });
+        const buf = Buffer.from(r.data);
+        if (buf.length > 8000 && buf.length < 46 * 1024 * 1024) {
+          return {
+            buffer: buf,
+            mimetype: tipo === 'mp3' ? 'audio/mpeg' : 'video/mp4',
+            titulo: init?.title || meta.titulo || 'YouTube',
+            autor: meta.autor || 'YouTube',
+            duracao: meta.duracao || '',
+            thumbnail: init?.info?.image || meta.thumbnail || '',
+            url: urlAlvo
+          };
+        }
+        return null;
+      }
+      if (st?.success === 1 && !st?.download_url) return null;
+    }
+  } catch {}
+  return null;
+}
+
 async function baixarViaApiPublicaYT(urlAlvo, tipo = 'mp4', meta = {}) {
-  // 1. VKRDownloader / Public YT relay
+  // 1. OceanSaver / Loader.to (funciona muito bem em IPs de nuvem como Render!)
+  const viaLoader = await baixarViaLoaderTo(urlAlvo, tipo, meta);
+  if (viaLoader) return viaLoader;
+
+  // 2. Relays públicos rápidos
   const endpoints = [
-    `https://vkrdownloader.vercel.app/server?vkr=${encodeURIComponent(urlAlvo)}`,
+    `https://api.siputzx.my.id/api/d/yt${tipo === 'mp3' ? 'mp3' : 'mp4'}?url=${encodeURIComponent(urlAlvo)}`,
     `https://api.vreden.my.id/api/yt${tipo === 'mp3' ? 'mp3' : 'mp4'}?url=${encodeURIComponent(urlAlvo)}`,
-    `https://api.agatz.xyz/api/yt${tipo === 'mp3' ? 'mp3' : 'mp4'}?url=${encodeURIComponent(urlAlvo)}`
+    `https://api.agatz.xyz/api/yt${tipo === 'mp3' ? 'mp3' : 'mp4'}?url=${encodeURIComponent(urlAlvo)}`,
+    `https://vkrdownloader.vercel.app/server?vkr=${encodeURIComponent(urlAlvo)}`
   ];
   for (const ep of endpoints) {
     try {
-      const { data } = await axios.get(ep, { headers: { 'User-Agent': 'ViperBot/24.0' }, timeout: 12000 });
-      let dlUrl = null;
-      if (data?.result?.download?.url) dlUrl = data.result.download.url;
-      else if (data?.data?.downloadUrl) dlUrl = data.data.downloadUrl;
-      else if (data?.data?.url) dlUrl = data.data.url;
-      else if (Array.isArray(data?.data?.downloads)) {
+      const { data } = await axios.get(ep, { headers: { 'User-Agent': 'ViperBot/27.0' }, timeout: 12000 });
+      let dlUrl = data?.data?.dl || data?.data?.downloadUrl || data?.data?.url || data?.result?.download?.url || data?.result?.url || null;
+      if (!dlUrl && Array.isArray(data?.data?.downloads)) {
         const hit = data.data.downloads.find(d => d.url && (tipo === 'mp3' ? /mp3|m4a|audio/i.test(d.format_id || d.ext || '') : /mp4|360|480|720/i.test(d.format_id || d.ext || '')));
         if (hit) dlUrl = hit.url;
       }
@@ -736,9 +777,10 @@ async function baixarViaApiPublicaYT(urlAlvo, tipo = 'mp4', meta = {}) {
         return {
           buffer: buf,
           mimetype: tipo === 'mp3' ? 'audio/mpeg' : 'video/mp4',
-          titulo: data?.result?.metadata?.title || data?.data?.title || meta.titulo || 'Mídia YouTube',
+          titulo: data?.data?.title || data?.result?.metadata?.title || meta.titulo || 'Mídia YouTube',
           autor: data?.result?.metadata?.author?.name || meta.autor || 'YouTube',
           duracao: meta.duracao || '',
+          thumbnail: meta.thumbnail || '',
           url: urlAlvo
         };
       }
@@ -850,7 +892,9 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
   const outTemplate = path.join(TEMP_DIR, `${stamp}.%(ext)s`);
   const cookiesPath = prepararArquivoCookiesYT();
 
+  const temNode = comandoExiste('node');
   const baseFlags = [
+    ...(temNode ? ['--js-runtimes', 'node'] : []),
     '--no-playlist',
     '--no-warnings',
     '--no-check-certificates',
@@ -1127,6 +1171,88 @@ async function editarVideoRapido(buffer, modo, { ext = 'mp4', inicio = 0, duraca
   }
 }
 
+
+/**
+ * COMPILA UM TWEET COM VÍDEO TOCANDO EM LOOP COMO GIF ANIMADO REAL (MP4 gifPlayback)!
+ * Coloca o vídeo redimensionado exatamente dentro da área transparente do print do X/Twitter!
+ */
+async function compilarTweetVideoGif(overlayPngBuf, videoBuf, { x, y, w, h, totalW, totalH, maxDur = 8 }) {
+  if (!overlayPngBuf || !videoBuf || !comandoExiste('ffmpeg')) return null;
+  const stamp = `twgif_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const ovPath = path.join(TEMP_DIR, `${stamp}_ov.png`);
+  const vidPath = path.join(TEMP_DIR, `${stamp}_in.mp4`);
+  const outPath = path.join(TEMP_DIR, `${stamp}_out.mp4`);
+  fs.writeFileSync(ovPath, overlayPngBuf);
+  fs.writeFileSync(vidPath, videoBuf);
+
+  // Garante dimensões pares para yuv420p/libx264
+  const outW = totalW % 2 === 0 ? totalW : totalW - 1;
+  const outH = totalH % 2 === 0 ? totalH : totalH - 1;
+  const vw = Math.max(64, w % 2 === 0 ? w : w - 1);
+  const vh = Math.max(64, h % 2 === 0 ? h : h - 1);
+  const dur = Math.max(2, Math.min(10, Number(maxDur) || 8));
+
+  try {
+    const filter = `[1:v]scale=${vw}:${vh}:force_original_aspect_ratio=decrease,pad=${vw}:${vh}:(ow-iw)/2:(oh-ih)/2:color=black,fps=15[vid];[0:v]scale=${outW}:${outH},format=rgba[ov];color=c=black:s=${outW}x${outH}:r=15:d=${dur}[bg];[bg][vid]overlay=${x}:${y}:shortest=1[tmp];[tmp][ov]overlay=0:0:shortest=1,format=yuv420p[out]`;
+    await rodarBinarioSeguro('ffmpeg', [
+      '-nostdin', '-y', '-threads', '0',
+      '-loop', '1', '-t', String(dur), '-i', ovPath,
+      '-t', String(dur), '-i', vidPath,
+      '-filter_complex', filter,
+      '-map', '[out]', '-an',
+      '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '25',
+      '-profile:v', 'baseline', '-level', '3.0',
+      '-movflags', '+faststart',
+      outPath
+    ], 50000);
+    if (fs.existsSync(outPath) && fs.statSync(outPath).size > 2000) {
+      return fs.readFileSync(outPath);
+    }
+  } catch (e) {
+    console.log('[TWEET VIDEO GIF AVISO]', e.message);
+  } finally {
+    limparArquivo(ovPath);
+    limparArquivo(vidPath);
+    limparArquivo(outPath);
+  }
+  return null;
+}
+
+/**
+ * PESQUISA UM PACK DE FIGURINHAS REAL NA WEB (Bing/Pinterest Stickers -> converte 4-5 em WebP prontos!)
+ */
+async function buscarPackFigurinhas(termo, qtd = 5, { packname = 'ViperBot Pack', author = 'ViperBot' } = {}) {
+  const q = String(termo || '').trim();
+  if (!q) return [];
+  const urls = [];
+  try {
+    const { data: html } = await axios.get(`https://www.bing.com/images/search?q=${encodeURIComponent(q + ' sticker figurinha whatsapp png')}&form=HDRSC2&first=1`, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'Accept-Language': 'pt-BR,pt;q=0.9' },
+      timeout: 9000
+    });
+    const reMurl = /murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g;
+    let m;
+    while ((m = reMurl.exec(html)) !== null) {
+      const u = m[1].replace(/\\u002f/gi, '/');
+      if (!/bing\.com|microsoft\.com|gstatic\.com/i.test(u)) urls.push(u);
+      if (urls.length >= 16) break;
+    }
+  } catch {}
+
+  const stickers = [];
+  for (const u of urls) {
+    if (stickers.length >= qtd) break;
+    try {
+      const hit = await baixarBufferImagemUrl(u, 7000);
+      if (!hit?.buffer) continue;
+      const ext = hit.mimetype.includes('png') ? 'png' : 'jpg';
+      const webp = await criarStickerRapido(hit.buffer, { ext, animado: false, packname: `${packname} · ${q.slice(0, 16)}`, author });
+      if (webp && webp.length > 500) stickers.push(webp);
+    } catch {}
+  }
+  return stickers;
+}
+
 module.exports = {
   comandoExiste,
   rodarBinarioSeguro,
@@ -1142,6 +1268,8 @@ module.exports = {
   buscarTikTokSearch,
   baixarMidiaRapido,
   extrairFrameVideo,
+  compilarTweetVideoGif,
+  buscarPackFigurinhas,
   converterVideoParaGif,
   editarVideoRapido,
   AUDIO_FILTERS,

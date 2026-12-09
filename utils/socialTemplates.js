@@ -247,61 +247,81 @@ async function gerarPrintInstaPost({
   avatarBuf = null,
   avatarUrl = null,
   fotoBuf = null,
+  fotoBuf2 = null,
   verificado = false
 }) {
   await prepararEmojisTexto(usuario, local, legenda);
   const w = 780;
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const fotoUri = fotoBuf ? bufferToDataUri(fotoBuf) : null;
+  const fotoUri2 = fotoBuf2 ? bufferToDataUri(fotoBuf2) : null;
 
-  const userLimpo = String(usuario || 'perfil.oficial').replace(/^@/, '').trim().slice(0, 30) || 'perfil.oficial';
-  const localLimpo = local ? String(local).trim().slice(0, 38) : '';
+  const userLimpo = String(usuario || 'perfil.oficial').replace(/^@/, '').trim().slice(0, 32) || 'perfil.oficial';
+  const localLimpo = local ? String(local).trim().slice(0, 40) : '';
 
-  // Quebra legenda sem cortar emojis!
+  // Quebra legenda preservando quebras de linha (\n) para hashtags ficarem bonitas abaixo!
   const capLinhas = [];
-  const words = `${userLimpo}  ${legenda || ''}`.trim().split(/\s+/);
-  let cur = '';
-  for (const wd of words) {
-    const cand = cur ? `${cur} ${wd}` : wd;
-    if ([...cand].length <= 42) cur = cand;
-    else { if (cur) capLinhas.push(cur); cur = wd; }
-    if (capLinhas.length >= 10) break;
-  }
-  if (cur && capLinhas.length < 10) capLinhas.push(cur);
-
-  // AJUSTE AUTOMÁTICO PARA INSTAGRAM SEM RECORTAR NEM ACHATAR!
-  // Padrão Instagram: de 1.91:1 (paisagem, ~408px) até 4:5 (retrato, ~975px)
-  const dims = fotoBuf ? getImageDimensions(fotoBuf) : null;
-  let photoH = 740;
-  let fitMode = 'xMidYMid meet';
-  if (dims && dims.width > 0 && dims.height > 0) {
-    const ratio = dims.height / dims.width; // >1 retrato, <1 paisagem
-    const clampedRatio = Math.max(1 / 1.91, Math.min(1.25, ratio));
-    photoH = Math.round(w * clampedRatio);
-    // Se a foto já está dentro dos limites naturais do Instagram, preenche exato sem nenhuma barra; se for ultra-alta/larga, ajusta inteira sem cortar!
-    fitMode = (ratio >= 1 / 1.95 && ratio <= 1.28) ? 'xMidYMid slice' : 'xMidYMid meet';
+  const rawCap = `${userLimpo}  ${String(legenda || '').trim()}`;
+  for (const para of rawCap.replace(/\r/g, '').split('\n')) {
+    const tr = para.trim();
+    if (!tr) continue;
+    const words = tr.split(/\s+/);
+    let cur = '';
+    for (const wd of words) {
+      const cand = cur ? `${cur} ${wd}` : wd;
+      if ([...cand].length <= 42) cur = cand;
+      else { if (cur) capLinhas.push(cur); cur = wd; }
+      if (capLinhas.length >= 16) break;
+    }
+    if (cur && capLinhas.length < 16) capLinhas.push(cur);
+    if (capLinhas.length >= 16) break;
   }
 
+  // AJUSTE REAL DE FORMATO PARA INSTAGRAM (sem achatar e sem barras pretas feias!)
   const photoY = 92;
+  let photoH = 740;
+  let photoPart = '';
+  let photoDefs = '';
+
+  if (fotoUri && fotoUri2) {
+    // 2 fotos lado a lado estilo carrossel/split limpo (proporção 4:5 total = 780x560)
+    photoH = 540;
+    const halfW = 387;
+    photoDefs = `
+      <clipPath id="igP1"><rect x="0" y="${photoY}" width="${halfW}" height="${photoH}" /></clipPath>
+      <clipPath id="igP2"><rect x="${halfW + 6}" y="${photoY}" width="${halfW}" height="${photoH}" /></clipPath>`;
+    photoPart = `
+      <rect x="0" y="${photoY}" width="${w}" height="${photoH}" fill="#ffffff" />
+      <image href="${fotoUri}" x="0" y="${photoY}" width="${halfW}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#igP1)" />
+      <image href="${fotoUri2}" x="${halfW + 6}" y="${photoY}" width="${halfW}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#igP2)" />`;
+  } else if (fotoUri) {
+    const dims = fotoBuf ? getImageDimensions(fotoBuf) : null;
+    if (dims && dims.width > 0 && dims.height > 0) {
+      // Calcula altura EXATA proporcional à largura 780px (limites generosos de 360px até 1020px — SEM CORTAR NEM ACHATAR!)
+      const ratio = dims.height / dims.width;
+      photoH = Math.max(360, Math.min(1020, Math.round(w * ratio)));
+    }
+    photoDefs = `<clipPath id="igP1"><rect x="0" y="${photoY}" width="${w}" height="${photoH}" /></clipPath>`;
+    photoPart = `<image href="${fotoUri}" x="0" y="${photoY}" width="${w}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#igP1)" />`;
+  } else {
+    photoH = 520;
+    photoPart = `<rect x="0" y="${photoY}" width="${w}" height="${photoH}" fill="#18181b" />
+       <text x="${w/2}" y="${photoY + photoH/2}" text-anchor="middle" fill="#a1a1aa" font-family="${FONT_CLEAN}" font-size="30" font-weight="bold">INSTAGRAM POST</text>`;
+  }
+
   const barY = photoY + photoH + 46;
   const likesY = barY + 52;
   const capY = likesY + 38;
   const h = capY + Math.max(1, capLinhas.length) * 34 + 28;
 
-  const photoPart = fotoUri
-    ? `<rect x="0" y="${photoY}" width="${w}" height="${photoH}" fill="#0f0f12" />
-       <image href="${fotoUri}" x="0" y="${photoY}" width="${w}" height="${photoH}" preserveAspectRatio="${fitMode}" />`
-    : `<rect x="0" y="${photoY}" width="${w}" height="${photoH}" fill="#18181b" />
-       <text x="${w/2}" y="${photoY + photoH/2}" text-anchor="middle" fill="#a1a1aa" font-family="${FONT_CLEAN}" font-size="30" font-weight="bold">INSTAGRAM POST</text>`;
-
   const capSvg = capLinhas.map((ln, idx) => {
     if (idx === 0) {
       const rest = ln.slice(userLimpo.length).trim();
       const uRen = renderLinhaColoridaSvg({ texto: userLimpo, x: 28, y: capY, fontSize: 24, fill: '#111111', fontWeight: 'bold' });
-      const rRen = rest ? renderLinhaColoridaSvg({ texto: rest, x: 28 + uRen.widthPx + 10, y: capY, fontSize: 24, fill: '#111111', highlightMentions: true }) : { svg: '' };
+      const rRen = rest ? renderLinhaColoridaSvg({ texto: rest, x: 28 + uRen.widthPx + 10, y: capY, fontSize: 24, fill: '#111111', highlightMentions: true, mentionColor: '#00376b' }) : { svg: '' };
       return `${uRen.svg}${rRen.svg}`;
     }
-    return renderLinhaColoridaSvg({ texto: ln, x: 28, y: capY + idx * 34, fontSize: 24, fill: '#111111', highlightMentions: true }).svg;
+    return renderLinhaColoridaSvg({ texto: ln, x: 28, y: capY + idx * 34, fontSize: 24, fill: '#111111', highlightMentions: true, mentionColor: '#00376b' }).svg;
   }).join('\n');
 
   const headerUserRen = renderLinhaColoridaSvg({ texto: userLimpo, x: 94, y: localLimpo ? 42 : 54, fontSize: 24, fill: '#111111', fontWeight: 'bold' });
@@ -311,6 +331,7 @@ async function gerarPrintInstaPost({
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>
     <clipPath id="igAvClip"><circle cx="52" cy="46" r="26" /></clipPath>
+    ${photoDefs}
   </defs>
   <rect width="${w}" height="${h}" fill="#ffffff" />
 

@@ -40,6 +40,7 @@ const { ALL_POKEMON_V23_COMMANDS } = require('./pokemonV23');
 const { ALL_BOT_IA_V23_COMMANDS } = require('./botIAV23');
 const { ALL_RPG_IA_V24_COMMANDS } = require('./rpgIAV24');
 const { ALL_CAI_V25_COMMANDS } = require('./characterAIV25');
+const { ALL_DONO_V27_COMMANDS } = require('./donoV27');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 const MENUS_GIFS_DIR = path.join(__dirname, '..', 'assets', 'menus_gifs');

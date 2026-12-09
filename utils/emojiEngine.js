@@ -91,20 +91,33 @@ function escXml(str) {
     .replace(/'/g, '&apos;');
 }
 
+const ZERO_WIDTH_RE = /[\p{Mn}\p{Me}\p{Cf}\u034F\u115F\u1160\u17B4\u17B5\u200B-\u200F\u202A-\u202E\u2060-\u206F\u3164\uFE00-\uFE0F\uFEFF]/u;
+
 function medirLarguraTextoPuro(str, fontSize, isBold = false) {
-  const fatorBold = isBold ? 1.09 : 1.0;
+  const fatorBold = isBold ? 1.06 : 1.0;
   let w = 0;
   for (const ch of String(str || '')) {
+    if (ZERO_WIDTH_RE.test(ch)) continue;
     const cp = ch.codePointAt(0);
-    if (cp === 0xFE0F || cp === 0x200D || (cp >= 0x0300 && cp <= 0x036F)) continue;
-    if (ch === ' ') w += fontSize * 0.34;
-    else if ('ilI1|!.,;:\'`´'.includes(ch)) w += fontSize * 0.33;
-    else if ('frtj()[]{}'.includes(ch)) w += fontSize * 0.42;
-    else if ('MW@#%&QGDO'.includes(ch)) w += fontSize * 0.86;
-    else if ('mw'.includes(ch)) w += fontSize * 0.82;
-    else if (cp >= 0x41 && cp <= 0x5A) w += fontSize * 0.72; // Maiúsculas
-    else if (cp > 0x024F) w += fontSize * 0.76; // Símbolos Tumblr / Unicode especiais
-    else w += fontSize * 0.61;
+    // Para letras estilizadas (Math Bold/Script/Italic U+1D400..U+1D7FF), mede pela letra base NFKD!
+    let baseCh = ch;
+    if (cp >= 0x1D400 && cp <= 0x1D7FF) {
+      try {
+        const n = ch.normalize('NFKD');
+        if (n && n.length) baseCh = n[0];
+      } catch {}
+    }
+    const bcp = baseCh.codePointAt(0);
+    if (baseCh === ' ') w += fontSize * 0.30;
+    else if ('ilI1|!.,;:\'`´˙·'.includes(baseCh)) w += fontSize * 0.30;
+    else if ('frtj()[]{}°'.includes(baseCh)) w += fontSize * 0.38;
+    else if ('MW@#%&QGDO'.includes(baseCh)) w += fontSize * 0.80;
+    else if ('mw'.includes(baseCh)) w += fontSize * 0.78;
+    else if (bcp >= 0x41 && bcp <= 0x5A) w += fontSize * 0.67;
+    else if (bcp >= 0x61 && bcp <= 0x7A) w += fontSize * 0.56;
+    else if (bcp >= 0x30 && bcp <= 0x39) w += fontSize * 0.58;
+    else if (cp > 0x024F) w += fontSize * 0.58; // Enfeites Tumblr / símbolos compactos
+    else w += fontSize * 0.56;
   }
   return w * fatorBold;
 }
@@ -119,7 +132,7 @@ function medirLarguraTotalComEmojis(texto, fontSize, isBold = false) {
     if (m.index > lastIdx) {
       total += medirLarguraTextoPuro(s.slice(lastIdx, m.index), fontSize, isBold);
     }
-    total += fontSize * 1.14;
+    total += fontSize * 1.04;
     lastIdx = m.index + m[0].length;
   }
   if (lastIdx < s.length) {
@@ -193,7 +206,7 @@ function renderLinhaColoridaSvg({
     } else {
       out += `<text x="${curX.toFixed(1)}" y="${y}" fill="${fill}" font-family="${FONT_CLEAN}" font-size="${fontSize}">${escXml(em)}</text>`;
     }
-    curX += fontSize * 1.14;
+    curX += fontSize * 1.04;
     lastIdx = m.index + em.length;
   }
   if (lastIdx < s.length) {

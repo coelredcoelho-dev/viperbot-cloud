@@ -103,7 +103,8 @@ async function renderizarCardPerfil(sock, from, alvoJid, pushName) {
   const u = g[k] || g[alvoJid] || { id: k, nome: pushName, msgs: 1, xp: 10, level: 1 };
   const pos = Math.max(1, ordenados.findIndex(x => normJid(x.id) === k) + 1);
 
-  const pDb = loadDB('perfil_custom', {});
+  const allPdb = loadDB('perfil_custom_por_grupo_v27', {});
+  const pDb = allPdb[from] || {};
   const { reg: custom } = acharOuMigrarRegistro(pDb, alvoJid);
   const extraInfo = coletarExtraInfoPerfil(alvoJid, from);
   let avatarUrl = null;
@@ -129,9 +130,11 @@ async function handlePerfilCustom(cmd, ctx) {
   if (!ALL_PERFIL_CUSTOM_COMMANDS.includes(cmd)) return false;
 
   const textoArg = args.join(' ').trim();
-  const db = loadDB('perfil_custom', {});
+  const allPdb = loadDB('perfil_custom_por_grupo_v27', {});
+  if (!allPdb[from]) allPdb[from] = {};
+  const db = allPdb[from];
   const { k, p } = getPerfilUsuario(db, sender);
-  const safeId = k.replace(/[^a-zA-Z0-9]/g, '_');
+  const safeId = `${from.replace(/[^a-zA-Z0-9]/g, '_').slice(0,18)}_${k.replace(/[^a-zA-Z0-9]/g, '_')}`;
 
   if (cmd === 'ajudaperfil') {
     await sock.sendMessage(from, {
@@ -206,7 +209,7 @@ async function handlePerfilCustom(cmd, ctx) {
     const dest = path.join(PERFIL_MEDIA_DIR, `banner_${safeId}.jpg`);
     fs.writeFileSync(dest, buf);
     p.bannerPath = dest;
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     const { card } = await renderizarCardPerfil(sock, from, sender, pushName);
     await sock.sendMessage(from, card ? { image: card, caption: decorarNatal('Banner Aplicado!', '✦ Seu novo banner já está ativo no *!perfil*!') } : { text: decorarNatal('Banner Aplicado!', '✦ Banner salvo! Use *!perfil* para ver.') }, { quoted: msg });
     return true;
@@ -214,7 +217,7 @@ async function handlePerfilCustom(cmd, ctx) {
 
   if (cmd === 'removerbanner') {
     p.bannerPath = null;
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('Banner Removido', '◈ Seu perfil voltou ao fundo gradiente do tema escolhido!') }, { quoted: msg });
     return true;
   }
@@ -226,7 +229,7 @@ async function handlePerfilCustom(cmd, ctx) {
       return true;
     }
     p.opacidadeBanner = val / 100;
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('Opacidade Salva!', `✦ Escurecimento do banner ajustado para *${val}%*! Veja com *!perfil*.`) }, { quoted: msg });
     return true;
   }
@@ -237,7 +240,7 @@ async function handlePerfilCustom(cmd, ctx) {
       try { fs.unlinkSync(p.musicaAudioPath); } catch {}
     }
     p.musicaAudioPath = null;
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('Música do Perfil Removida', '◈ A música e o áudio do seu *!perfil* foram removidos!') }, { quoted: msg });
     return true;
   }
@@ -276,7 +279,7 @@ async function handlePerfilCustom(cmd, ctx) {
     if (audioBuf && audioBuf.length > 1000) {
       fs.writeFileSync(destAud, audioBuf);
       p.musicaAudioPath = destAud;
-      saveDB('perfil_custom', db);
+      saveDB('perfil_custom_por_grupo_v27', allPdb);
       await sock.sendMessage(from, { text: decorarNatal('🎵 Áudio do Perfil Salvo!', `✦ *Música:* ${tituloMus}\n◈ Agora toda vez que alguém usar *!perfil*, o áudio será enviado junto com seu card VIP!`) }, { quoted: msg });
       return true;
     }
@@ -289,7 +292,7 @@ async function handlePerfilCustom(cmd, ctx) {
         fs.writeFileSync(destAud, dl.buffer);
         p.musica = (dl.titulo || tituloMus).slice(0, 42);
         p.musicaAudioPath = destAud;
-        saveDB('perfil_custom', db);
+        saveDB('perfil_custom_por_grupo_v27', allPdb);
         await sock.sendMessage(from, {
           text: decorarNatal('🎵 Música do Perfil Salva!', `✦ *Faixa:* ${p.musica}\n◈ Áudio salvo! Sempre que abrirem seu *!perfil*, essa música será enviada junto!`)
         }, { quoted: msg });
@@ -299,7 +302,7 @@ async function handlePerfilCustom(cmd, ctx) {
     } catch {}
 
     // Se a API falhar, salva pelo menos o nome no card!
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('🎵 Música Salva no Card', `✦ Nome *"${tituloMus}"* salvo no card do *!perfil*! (Dica: você também pode responder qualquer áudio com *!musicaperfil ${tituloMus}* para anexar o som.)`) }, { quoted: msg });
     return true;
   }
@@ -313,7 +316,7 @@ async function handlePerfilCustom(cmd, ctx) {
     const dest = path.join(PERFIL_MEDIA_DIR, `avatar_${safeId}.jpg`);
     fs.writeFileSync(dest, buf);
     p.avatarPath = dest;
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     const { card } = await renderizarCardPerfil(sock, from, sender, pushName);
     await sock.sendMessage(from, card ? { image: card, caption: decorarNatal('Avatar Atualizado!', '✦ Foto personalizada aplicada no seu *!perfil*!') } : { text: decorarNatal('Avatar Atualizado!', '✦ Avatar salvo!') }, { quoted: msg });
     return true;
@@ -321,7 +324,7 @@ async function handlePerfilCustom(cmd, ctx) {
 
   if (cmd === 'removeravatar') {
     p.avatarPath = null;
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('Avatar Removido', '◈ Seu card voltou a usar sua foto do WhatsApp!') }, { quoted: msg });
     return true;
   }
@@ -334,7 +337,7 @@ async function handlePerfilCustom(cmd, ctx) {
     }
     p.tema = t;
     p.cor = '';
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('Tema Aplicado!', `✦ Tema do perfil alterado para *${t}*! Veja com *!perfil*.`) }, { quoted: msg });
     return true;
   }
@@ -348,7 +351,7 @@ async function handlePerfilCustom(cmd, ctx) {
     }
     if (cmd === 'setcorbarra') p.corBarra = corFinal;
     else p.cor = corFinal;
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('Cor Salva!', `✦ Cor aplicada: *${corFinal}*! Veja no *!perfil*.`) }, { quoted: msg });
     return true;
   }
@@ -360,7 +363,7 @@ async function handlePerfilCustom(cmd, ctx) {
       return true;
     }
     p.moldura = mEst;
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('Moldura Atualizada!', `✦ Moldura *${mEst}* aplicada ao seu avatar!`) }, { quoted: msg });
     return true;
   }
@@ -378,14 +381,14 @@ async function handlePerfilCustom(cmd, ctx) {
       return true;
     }
     p.tema = alvoP.tema; p.cor = alvoP.cor; p.corBarra = alvoP.corBarra || ''; p.moldura = alvoP.moldura;
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('Layout Copiado!', `✦ Tema (*${p.tema}*), cor e moldura (*${p.moldura}*) aplicados ao seu perfil!`) }, { quoted: msg });
     return true;
   }
 
   if (cmd === 'resetperfil') {
     delete db[k];
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     await sock.sendMessage(from, { text: decorarNatal('Perfil Resetado', '◈ Suas personalizações voltaram ao padrão ViperBot!') }, { quoted: msg });
     return true;
   }
@@ -416,7 +419,7 @@ async function handlePerfilCustom(cmd, ctx) {
       return true;
     }
     p[campo] = textoArg.slice(0, maxLen);
-    saveDB('perfil_custom', db);
+    saveDB('perfil_custom_por_grupo_v27', allPdb);
     if (cmd === 'setaniversario') {
       const mNiv = textoArg.match(/^(\d{1,2})\/(\d{1,2})/);
       if (mNiv) {
