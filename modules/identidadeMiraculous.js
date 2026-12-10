@@ -10,6 +10,8 @@ const { enviarGifOuImagem } = require('../utils/gifHelper');
 const { gerarDialogoKwamiIA } = require('../utils/kwamiAI');
 const { KWAMIS_DIR, KWAMIS_CUSTOM_DIR, limparMidiaCustomKwami, buscarMidiaKwami, enviarComMidiaKwami } = require('../utils/kwamiMedia');
 const { comandoExiste, rodarBinarioSeguro } = require('../utils/mediaEngine');
+const { verificarAdmin } = require('./personalizar');
+const msgIdParaKwami = new Map();
 
 const TRANS_DIR = path.join(__dirname, '..', 'assets', 'transformacoes');
 if (!fs.existsSync(TRANS_DIR)) fs.mkdirSync(TRANS_DIR, { recursive: true });
@@ -556,14 +558,32 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
     }
   }
 
-  // 2. OS KWAMIS SÓ RESPONDEM SE A PESSOA QUE FALOU FOR PORTADORA DELE NESTE GRUPO!
+  // 2. RESPOSTA DIRETA (REPLY) À MENSAGEM DO KWAMI OU CHAMADA PELO NOME DO KWAMI!
+  const mUnw = desembrulhar(msg.message);
+  const qId = mUnw?.extendedTextMessage?.contextInfo?.stanzaId;
+  const replyInfo = qId ? msgIdParaKwami.get(qId) : null;
+
+  if (replyInfo && (!ident?.kwamiId || replyInfo.kwamiId === ident.kwamiId)) {
+    const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, replyInfo.kwamiId, from);
+    const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
+    if (sent?.key?.id) {
+      msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender });
+      if (msgIdParaKwami.size > 300) msgIdParaKwami.delete(msgIdParaKwami.keys().next().value);
+    }
+    return true;
+  }
+
   if (ident && ident.kwamiId) {
     const meuKw = KWAMI_BY_ID.get(ident.kwamiId);
     const palavras = textoNorm.split(/[^a-z0-9]+/).filter(Boolean);
     const nomesKw = meuKw ? [norm(meuKw.nome), norm(meuKw.id), 'kwami'] : ['kwami'];
     if (meuKw && nomesKw.some(n => palavras.includes(n))) {
       const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, meuKw.id, from);
-      await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
+      const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
+      if (sent?.key?.id) {
+        msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender });
+        if (msgIdParaKwami.size > 300) msgIdParaKwami.delete(msgIdParaKwami.keys().next().value);
+      }
       return true;
     }
   }
@@ -572,21 +592,12 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
 }
 
 async function enviarFalaKwamiAuto(sock, from, msg, sender, pushName) {
-  const { placa, kw } = montarFalaKwamiDoUsuario(sender, pushName, '', null, from);
-  await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
+  const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, 'Oi, apareci pra conversar um pouquinho!', null, from);
+  const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
+  if (sent?.key?.id) msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender });
 }
 
-async function verificarAdmin(sock, from, sender, msg) {
-  if (!from.endsWith('@g.us')) return true;
-  if (msg.key?.fromMe) return true;
-  try {
-    const meta = await sock.groupMetadata(from);
-    const admins = (meta?.participants || []).filter(p => p.admin === 'admin' || p.admin === 'superadmin').map(p => p.id);
-    return admins.includes(sender);
-  } catch {
-    return false;
-  }
-}
+// verificarAdmin importado de personalizar.js (@lid + @s.whatsapp.net)
 
 function desembrulhar(raw) {
   let m = raw;
@@ -1116,12 +1127,11 @@ async function handleIdentidade(cmd, ctx) {
       await sock.sendMessage(from, { text: decorarNatal('Sem Kwami Vinculado', '◈ Você ainda não é portador(a) de um Miraculous!\n› Escolha o seu com *!escolhermiraculous cobra* (ou peça a um ADM: *!registrarmiraculous @você <miraculous>*) para desbloquear seu Kwami!') }, { quoted: msg });
       return true;
     }
-    if (cmd === 'kwamidialogo' && !textoArg) {
-      const { placa, kw } = montarFalaKwamiDoUsuario(sender, pushName, '', null, from);
-      await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
-    } else {
-      const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, textoArg, null, from);
-      await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
+    const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, textoArg || `Oi ${minhaIdent.kwamiNome || 'kwami'}!`, null, from);
+    const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
+    if (sent?.key?.id) {
+      msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender });
+      if (msgIdParaKwami.size > 300) msgIdParaKwami.delete(msgIdParaKwami.keys().next().value);
     }
     return true;
   }

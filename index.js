@@ -502,7 +502,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     if (connection === 'close') {
       botState.conectado = false;
       const statusCode = lastDisconnect?.error?.output?.statusCode;
-      const foiDeslogado = statusCode === DisconnectReason.loggedOut || statusCode === 401;
+      const foiDeslogado = statusCode === DisconnectReason.loggedOut || statusCode === 401 || statusCode === 405;
 
       if (foiDeslogado) {
         console.log('◈ Conexão fechada (401). Sessão revogada/encerrada — limpando chaves antigas automaticamente para liberar novo pareamento!');
@@ -536,7 +536,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v28.0 Intergalactic/Viperion, Segurança Total ADM & Redes Pro conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v28.1 Kwami IA Corrigida, Intergalactic/Viperion & Segurança Pro conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
