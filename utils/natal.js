@@ -40,82 +40,32 @@ const ACENTOS_BASE = {
 };
 
 const KAOMOJIS = [
+  '( •̀ - •́ )✧',
+  '( ˘͈ ᵕ ˘͈ )',
+  '(¬‿¬ )',
+  '٩(ˊᗜˋ*)و',
   '(｡•̀ᴗ-)✧',
   '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
-  '(˶˃ ᵕ ˂˶)',
   '♪(´ε｀ )',
   '(✧ω✧)',
-  '(๑•̀ㅂ•́)و✧',
-  '( ˘ ³˘)♡',
-  '(っ˘ω˘ς )',
-  '(｡･ω･｡)ﾉ♡',
-  '☆*:.｡.o(≧▽≦)o.｡.:*☆'
+  '( ｰ̀εｰ́ )'
 ];
 
+// Molduras limpas & elegantes inspiradas na ficha estética Mendoza / Intergalactic & Viperion!
 const MOLDURAS = {
-  viper: {
-    topo: '╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮',
-    meio: '╰───────── ◈ ─────────╯',
-    base: '╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯',
-    marca: '♪'
-  },
-  natal: {
-    topo: '╭─ ❄ 𓂃 ࣪˖ ✦ ━━ ❄ ━━ ✦ ˖ ࣪ 𓂃 ❄ ─╮',
-    meio: '╰───────── ❄ ─────────╯',
-    base: '╰─ 𓂃 ࣪˖ ❄ ━━ ✦ ━━ ❄ ˖ ࣪ 𓂃 ─╯',
-    marca: '❄'
-  },
-  coquette: {
-    topo: '╭─ ୨ৎ ⋆｡°✩ ━━ ♡ ━━ ✩°｡⋆ ୨ৎ ─╮',
-    meio: '╰───────── ୨ৎ ─────────╯',
-    base: '╰─ 𓂃 ࣪˖ ♡ ━━ ୨ৎ ━━ ♡ ˖ ࣪ 𓂃 ─╯',
-    marca: '୨ৎ'
-  },
-  dark: {
-    topo: '╭━━ ❖ ━━ ✧ ━━ ❖ ━━╮',
-    meio: '╰━━━━━━ ❖ ━━━━━━╯',
-    base: '╰━━ ❖ ━━ ∞ ━━ ❖ ━━╯',
-    marca: '❖'
-  },
-  paris: {
-    topo: '╭─ ༄° ✦ ━━ ♪ ━━ ✦ °༄ ─╮',
-    meio: '╰───────── ✦ ─────────╯',
-    base: '╰─ ༄° ♪ ━━ ∞ ━━ ♪ °༄ ─╯',
-    marca: '✦'
-  },
-  chrysalis: {
-    topo: '╭─ 🦋 𓂃 ࣪˖ ❖ ━━ ✧ ━━ ❖ ˖ ࣪ 𓂃 🦋 ─╮',
-    meio: '╰───────── 🦋 ─────────╯',
-    base: '╰─ 𓂃 ࣪˖ ❖ ━━ 🦋 ━━ ❖ ˖ ࣪ 𓂃 ─╯',
-    marca: '🦋'
-  },
-  sakura: {
-    topo: '╭─ 🌸 ⋆｡°✩ ━━ ୨ৎ ━━ ✩°｡⋆ 🌸 ─╮',
-    meio: '╰───────── 🌸 ─────────╯',
-    base: '╰─ 𓂃 ࣪˖ 🌸 ━━ ♡ ━━ 🌸 ˖ ࣪ 𓂃 ─╯',
-    marca: '🌸'
-  },
-  cyber: {
-    topo: '╔═══ ⚡ ◈ ━━ ∞ ━━ ◈ ⚡ ═══╗',
-    meio: '╟───────── ⚡ ─────────╢',
-    base: '╚═══ ⚡ ✦ ━━ ∞ ━━ ✦ ⚡ ═══╝',
-    marca: '⚡'
-  },
-  realeza: {
-    topo: '╭─ ♛ 𓂃 ࣪˖ ★ ━━ ✦ ━━ ★ ˖ ࣪ 𓂃 ♛ ─╮',
-    meio: '╰───────── ♛ ─────────╯',
-    base: '╰─ 𓂃 ࣪˖ ★ ━━ ♛ ━━ ★ ˖ ࣪ 𓂃 ─╯',
-    marca: '♛'
-  },
-  estrela: {
-    topo: '╭─ ★ ⋆｡° ✦ ━━ ✧ ━━ ✦ °｡⋆ ★ ─╮',
-    meio: '╰───────── ★ ─────────╯',
-    base: '╰─ ⋆｡° ✧ ━━ ★ ━━ ✧ °｡⋆ ─╯',
-    marca: '★'
-  }
+  viper:         { cab: '╭─ ꫂ᷼ 🐍 ࡙', fim: '╰ 𓂃 ࣪˖ 🎶', icone: '∞',  marca: '♪' },
+  intergalactic: { cab: '╭─ ꫂ᷼ ♱ᩙ ࡙', fim: '╰ 𓂃 ࣪˖ 🌌', icone: '🌌', marca: '✦' },
+  coquette:      { cab: '╭─ ୨ৎ ⋆｡° ࡙', fim: '╰ 𓂃 ࣪˖ ♡',  icone: '୨ৎ', marca: '♡' },
+  dark:          { cab: '╭─ ꫂ᷼ ♱ᩙ ࡙', fim: '╰ 𓂃 ࣪˖ 🥀', icone: '🩸', marca: '❖' },
+  paris:         { cab: '╭─ ༄° ✦ ࡙',  fim: '╰ 𓂃 ☾ ♪',   icone: '🗼', marca: '✦' },
+  chrysalis:     { cab: '╭─ ꫂ᷼ 🦋 ࡙', fim: '╰ 𓂃 ࣪˖ ❖',  icone: '🦋', marca: '🦋' },
+  sakura:        { cab: '╭─ ୨ৎ 🌸 ࡙', fim: '╰ 𓂃 ࣪˖ 🌸', icone: '🌸', marca: '🌸' },
+  cyber:         { cab: '╭─ ⚡ ◈ ࡙',  fim: '╰ 𓂃 ࣪˖ ⚡', icone: '⚡', marca: '⚡' },
+  realeza:       { cab: '╭─ ꫂ᷼ ♛ ࡙',  fim: '╰ 𓂃 ࣪˖ ★',  icone: '♔',  marca: '♛' },
+  estrela:       { cab: '╭─ ★ ⋆｡° ࡙', fim: '╰ 𓂃 ☾ ★',   icone: '⭐', marca: '★' },
+  natal:         { cab: '╭─ ❄ ✦ ࡙',   fim: '╰ 𓂃 ࣪˖ ❄',  icone: '❄',  marca: '❄' }
 };
 
-// Contexto temporario do chat atual (atualizado a cada comando em index.js para personalizar moldura/nome!)
 let _chatAtual = null;
 function setCurrentChat(jid) { _chatAtual = jid || null; }
 
@@ -154,58 +104,60 @@ function limparEmojisExcesso(str) {
 function limparCorpo(corpo) {
   return String(corpo || '')
     .replace(/🎄\s*/g, '✦ ')
-    .replace(/❄️?\s*/g, '❄ ')
-    .replace(/✨\s*/g, '✧ ')
     .replace(/🎅\s*/g, '◈ ')
-    .replace(/🔥\s*/g, '» ')
-    .replace(/📊\s*/g, '◈ ')
-    .replace(/📌\s*/g, '› ')
+    .replace(/📊\s*/g, '▸ ')
+    .replace(/📌\s*/g, '▸ ')
     .replace(/💡\s*/g, '✧ ')
-    .replace(/🎉\s*/g, '⋆ ')
-    .replace(/⭐\s*/g, '★ ')
-    .replace(/🌟\s*/g, '✦ ')
-    .replace(/🏆\s*/g, '♛ ')
-    .replace(/💬\s*/g, '♪ ')
     .replace(/📖\s*/g, '◈ ')
     .replace(/📜\s*/g, '◈ ');
 }
 
+/**
+ * FORMATADOR LIMPO & ESTÉTICO v28 (Estilo Ficha Mendoza / Intergalactic com citações `>` limpas!)
+ */
 function decorarNatal(titulo, corpo, rodapeExtra = '', chatJid = null) {
   const jid = chatJid || _chatAtual;
-  const pers = jid ? getGroupSettings(jid).pers : { nomeBot: 'ViperBot · ∞', moldura: 'viper' };
-  const sty = MOLDURAS[pers.moldura] || MOLDURAS.viper;
+  const pers = jid ? getGroupSettings(jid).pers : { nomeBot: 'ViperBot · ∞', moldura: 'viper', temaPrincipal: 'viperion' };
+  const moldKey = pers.moldura || (pers.temaPrincipal === 'intergalactic' ? 'intergalactic' : 'viper');
+  const sty = MOLDURAS[moldKey] || MOLDURAS.viper;
 
   const tituloLimpo = limparEmojisExcesso(titulo) || pers.nomeBot;
-  const tituloBonito = aplicarFonte(tituloLimpo, pers.fonteTitulo || 'boldItalic');
+  const fonteUsar = pers.fonteTitulo || 'boldScript';
+  const tituloBonito = aplicarFonte(tituloLimpo, fonteUsar);
   const kao = pers.kaomojiFixo || escolher(KAOMOJIS);
   const corpoLimpo = limparLidsEmTexto(limparCorpo(corpo));
   const rodapeFinal = rodapeExtra || pers.rodapeExtra || '';
-  const assinatura = aplicarFonte(pers.nomeBot.replace('· ∞', '').trim() || 'ViperBot', 'script');
+  const nomeBase = pers.nomeBot.replace(/[·∞✦]/g, '').trim() || (pers.temaPrincipal === 'intergalactic' ? 'Intergalactic' : 'ViperBot');
+  const assinatura = aplicarFonte(nomeBase, 'script');
+
+  // Formata cada linha do corpo com `> ` limpo (sem poluir se já começar com `>` ou moldura!)
+  const corpoFormatado = corpoLimpo
+    .split('\n')
+    .map(ln => {
+      const t = ln.trim();
+      if (!t) return '>';
+      if (t.startsWith('>') || t.startsWith('╭') || t.startsWith('╰') || t.startsWith('│') || t.startsWith('«')) return ln;
+      return `> ${ln}`;
+    })
+    .join('\n');
 
   const linhas = [
-    sty.topo,
-    `  ${sty.marca} ✦ ${tituloBonito} ✦ ${sty.marca}`,
-    sty.meio,
-    ``,
-    corpoLimpo,
-    ``,
-    rodapeFinal ? `» _${rodapeFinal}_` : '',
-    sty.base,
-    `  ${kao}  © ${assinatura} · ∞`
-  ].filter(l => l !== '');
+    `${sty.cab} ${tituloBonito} ${sty.icone}`,
+    corpoFormatado,
+    rodapeFinal ? `> _${rodapeFinal}_` : '',
+    `${sty.fim} ${kao} »`,
+    `　　⏤͟͟͞͞༺ ${sty.marca} ${assinatura} ${sty.marca} ༻`
+  ].filter(Boolean);
 
   return linhas.join('\n');
 }
 
-/**
- * PLACA DE FALA SIMIH LUXUOSA & SUPER DECORADA (Kwamis, Transformações, Luka & Poderes Especiais)
- */
 function montarPlacaSimih({
   cabecalho,
   subtitulo = '',
   citacao = '',
   simbolosLinha = '🎸 🎶 🐍 🌊',
-  ornamento = '୨ৎ',
+  ornamento = '୨୧',
   iconeAcao = '✦',
   iconeFala = '💬',
   iconePos = '✧',
@@ -218,29 +170,28 @@ function montarPlacaSimih({
 }) {
   const linhas = [
     `${ornamento} 𓂃 ࣪˖ ִֶָ ✦ ${cabecalho} ✦ ִֶָ˖ ࣪ 𓂃 ${ornamento}`,
-    subtitulo ? `      ༄° _${paraSmallCaps(subtitulo)}_ °༄` : '',
+    subtitulo ? `　　ꐎꐎ ☾ ︵͡⌒ ﹗ ${paraSmallCaps(subtitulo)} ⋆｡˚` : '',
     ``,
-    citacao ? `«♪ “${estilizarBoldItalic(citacao)}” ♪»` : '',
-    `   𓂃 ࣪˖ ִֶָ ${simbolosLinha} ִֶָ˖ ࣪ 𓂃`,
+    citacao ? `> «★ “${estilizarBoldItalic(citacao)}” »` : '',
+    `　　𓂃 ࣪˖ ִֶָ ${simbolosLinha} ִֶָ˖ ࣪ 𓂃`,
     ``,
-    `╭─ ${ornamento} ${iconeAcao} ${estilizarBoldItalic('Ação')} ✧`,
-    `«│ *${acao}.*`,
+    `╭─ ꫂ᷼ ${iconeAcao} ࡙ ${aplicarFonte('Acao', 'boldScript')} ✧`,
+    `> *${acao}.*`,
     `╰ 𓂃 ࣪˖ ◈ »`,
     ``,
-    `╭─ ${ornamento} ${iconeFala} ${estilizarBoldItalic('Fala')} ♪`,
-    `│ “ ${fala} ”`,
+    `╭─ ꫂ᷼ ${iconeFala} ࡙ ${aplicarFonte('Fala', 'boldScript')} ♪`,
+    `> “ ${fala} ”`,
     `╰ 𓂃 ࣪˖ ◈`,
     ``,
-    `╭─ ${ornamento} ${iconePos} ${estilizarBoldItalic('Ação Pós-Fala')} ⋆`,
-    `«│ *${posFala}.*`,
+    `╭─ ꫂ᷼ ${iconePos} ࡙ ${aplicarFonte('Pos-Fala', 'boldScript')} ⋆`,
+    `> *${posFala}.*`,
     `╰ 𓂃 ࣪˖ ◈ »`,
     ``,
-    `╭─ ${ornamento} ${iconePens} ${estilizarBoldItalic('Pensamento')} ༄`,
-    `«│ _${pensamento}._`,
+    `╭─ ꫂ᷼ ${iconePens} ࡙ ${aplicarFonte('Pensamento', 'boldScript')} ༄`,
+    `> _${pensamento}._`,
     `╰ 𓂃 ࣪˖ ◈ »`,
     ``,
-    `   𓂃 ࣪˖ ִֶָ ${simbolosLinha} ִֶָ˖ ࣪ 𓂃`,
-    rodape ? `      ✧ _${rodape}_ ✧` : ''
+    rodape ? `　　⏤͟͟͞͞༺ ${rodape} ༻` : ''
   ].filter(l => l !== null && l !== undefined);
 
   return linhas.join('\n').replace(/\n{3,}/g, '\n\n').trim();

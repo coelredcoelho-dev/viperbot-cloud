@@ -29,6 +29,7 @@ const { ALL_MIDIA_PARIS_COMMANDS } = require('./midiaParisV20');
 const { ALL_IA_V20_COMMANDS } = require('./iaComandosV20');
 const { ALL_EXTRAS_V20_COMMANDS } = require('./extrasV20');
 const { ALL_SEGURANCA_V21_COMMANDS } = require('./segurancaV21');
+const { ALL_SEGURANCA_V28_COMMANDS } = require('./segurancaV28');
 const { ALL_LISTAS_COMMANDS } = require('./listasComandosV21');
 const { ALL_COMEMORACOES_V22_COMMANDS } = require('./comemoracoesV22');
 const { ALL_KWAMI_V22_COMMANDS } = require('./kwamiV22');
@@ -43,6 +44,7 @@ const { ALL_CAI_V25_COMMANDS } = require('./characterAIV25');
 const { ALL_DONO_V27_COMMANDS } = require('./donoV27');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
+const MENU_MEDIA_INTERGALACTIC = path.join(__dirname, '..', 'assets', 'menu_intergalactic.jpg');
 const MENUS_GIFS_DIR = path.join(__dirname, '..', 'assets', 'menus_gifs');
 let idxMenuGif = 0;
 function escolherMenuGifRotativo() {
@@ -135,7 +137,7 @@ const CATEGORIAS = [
     cmd: 'menuseguranca',
     nome: 'Segurança Suprema & Blindagem ADM (+165 Comandos)',
     sub: 'Anti-Flood Vídeos/Msgs, Anti-18+ IA, Auditoria ADMs, Advertências, Lockdown, Apagar Chat & Listas',
-    lista: [...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS]
+    lista: [...new Set([...ALL_SEGURANCA_V28_COMMANDS, ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS])]
   },
   // === 4 NOVAS CATEGORIAS v20 · SUPER ATUALIZAÇÃO ===
   {
@@ -472,34 +474,57 @@ const CATEGORIAS = [
 const CAT_MAP = new Map(CATEGORIAS.map(c => [c.cmd, c]));
 
 function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
-  const nomeBotEst = aplicarFonte(pers.nomeBot.replace('· ∞', '').trim() || 'ViperBot', 'boldScript');
+  const ehInter = pers.temaPrincipal === 'intergalactic';
+  const nomeBase = pers.nomeBot.replace(/[·∞✦]/g, '').trim() || (ehInter ? 'Intergalactic' : 'ViperBot');
+  const nomeBotEst = aplicarFonte(nomeBase, 'boldScript');
   const donoEst = estilizarBoldItalic(pers.dono || 'Coelred');
-  const subEst = paraSmallCaps(pers.subtitulo || 'Tempo Ressonado · Edição de Inverno');
+  const subEst = paraSmallCaps(pers.subtitulo || (ehInter ? 'Ilha das Estrelas · Ferias na Intergalactic' : 'Tempo Ressonado · Luka Couffaine'));
   const pref = pers.prefixo || '!';
+  const contaExib = ehLidBruto(numero) ? resolverArrobaOuNome(numero + '@lid', pushName) : numero;
+
+  if (ehInter) {
+    return [
+      `୨୧ 𓂃 ࣪˖ ִֶָ 🌌 𓆩⭐𓆪 *${nomeBotEst}* ✨ ִֶָ˖ ࣪ 𓂃 ୨୧`,
+      `　　ꐎꐎ ☾ ︵͡⌒ ﹗ ${subEst} ⋆｡˚`,
+      ``,
+      `> «★ “𝓐final, são apenas férias em uma ilha, certo?” 🌌»`,
+      ``,
+      `╭─ ꫂ᷼ ♱ᩙ ࡙ 𝓟𝒶𝒾𝓃ℯℓ · *${estilizarBoldItalic('Intergalactic')}* 🌌`,
+      `> ▸ *Bot:* \`${nomeBase}\`  │  *Dono:* ${donoEst}`,
+      `> ▸ *Viajante:* ${pushName}`,
+      `> ▸ *Conta:* \`${contaExib}\`  │  *Prefixo:* \`${pref}\``,
+      `> ▸ *Tema:* \`Intergalactic\`  │  *Grupo:* ${ehGrupo ? 'Sim ✦' : 'Privado'}`,
+      `╰ 𓂃 ࣪˖ ✧ ( •̀ - •́ )✧ »`,
+      ``,
+      `╭─ ꫂ᷼ ♱ᩙ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 🔭`,
+      `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
+      `> ✦ Lore & Ficha: *${pref}intergalactic* · *${pref}templateficha* · *${pref}gruposilha*`,
+      `> ✦ Trocar tema: *${pref}mudartema viperion*  │  Ajuda IA: *${pref}bot <dúvida>*`,
+      `╰ 𓂃 ☾ 🌌 ( ˘͈ ᵕ ˘͈ ) »`,
+      ``,
+      `　　͝ ⏝ ‿ ︶ ✦ 𓆩 🌌 𓆪 ✦ ︶ ‿ ⏝ ͝`
+    ].join('\n');
+  }
 
   return [
-    `𓂃 ࣪˖ ִֶָ 🐍 𓆩◈𓆪 *${nomeBotEst} · ∞* 𓆩◈𓆪 🎸 ִֶָ˖ ࣪ 𓂃`,
-    `　　𓂃 ∘˚˳° ♪ ${subEst} ♫ °˳˚∘ 𓂃`,
+    `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 𓆩◈𓆪 *${nomeBotEst} · ∞* 🎸 ִֶָ˖ ࣪ 𓂃 ୨୧`,
+    `　　ꐎꐎ ☾ ︵͡⌒ ﹗ ${subEst} ⋆｡˚`,
     ``,
-    `«♪ “𝓝ꫀ𝗆 ɑ 𝐦ɑ𝐫𝐞́ ᴍᴀɪs 𝖋𝖔𝖗𝖙𝖊 ɑ𝗉ɑ𝗀ɑ 𝗎𝗆ɑ 𝐒ꫀ𝗀𝗎𝗇𝖽ɑ 𝓒𝗁ɑ𝗇𝖼ꫀ.” ♫»`,
-    `　　°‧ ⋆｡ ⊹ ₊ ✦ ∞ ✦ ₊ ⊹ ｡⋆ ‧°`,
+    `> «♪ “𝓝em a maré mais forte apaga uma Segunda Chance.” 🎶»`,
     ``,
-    `╭─ ୨ৎ ◈ 𝓟ɑ𝗂𝗇ꫀℓ · *${estilizarBoldItalic('Luka Couffaine')}* 𓂃 🎶`,
-    `«│ ✦ 𝐁𝐨𝐭: *${nomeBotEst} · ∞*`,
-    `│ ✦ 𝐃𝐨𝐧𝐨: ${donoEst}`,
-    `│ ✦ 𝐔𝐬𝐮𝐚́𝐫𝐢𝐨: ${pushName}`,
-    `│ ✦ 𝐂𝐨𝐧𝐭𝐚: ${ehLidBruto(numero) ? resolverArrobaOuNome(numero + '@lid', pushName) : numero}`,
-    `│ ✦ 𝐏𝐫𝐞𝐟𝐢𝐱𝐨: \`${pref}\`  │  𝐓𝐞𝐦𝐚: ${pers.moldura}`,
-    `│ ✦ 𝐆𝐫𝐮𝐩𝐨: ${ehGrupo ? 'Sim ✦' : 'Não ✕'}  │  Online 🟢`,
-    `╰ 𓂃 ♪ ∞ ( ｡ •̀ ᴗ - ｡ ) »`,
+    `╭─ ꫂ᷼ 🐍 ࡙ 𝓟𝒶𝒾𝓃ℯℓ · *${estilizarBoldItalic('Luka Couffaine')}* 🎸`,
+    `> ▸ *Bot:* \`${nomeBase}\`  │  *Dono:* ${donoEst}`,
+    `> ▸ *Usuário:* ${pushName}`,
+    `> ▸ *Conta:* \`${contaExib}\`  │  *Prefixo:* \`${pref}\``,
+    `> ▸ *Tema:* \`Viperion\`  │  *Grupo:* ${ehGrupo ? 'Sim ✦' : 'Privado'}`,
+    `╰ 𓂃 ࣪˖ 🎶 (｡•̀ᴗ-)✧ »`,
     ``,
-    `╭─ ୨ৎ ✧ *${estilizarBoldItalic('Abrir Categorias do Menu')}* ✧ ୨ৎ`,
-    `«│ 📂 *Toque no botão "CATEGORIAS" abaixo* para abrir`,
-    `│ com todas as *${CATEGORIAS.length} categorias* organizadas!`,
-    `│ 𓂃 ࣪˖ _Ou digite *${pref}ia <dúvida>* / *${pref}ajuda*._`,
-    `╰ 𓂃 ∘˚˳° 🐍 (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ »`,
+    `╭─ ꫂ᷼ ✧ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 📂`,
+    `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
+    `> ✦ Trocar tema: *${pref}mudartema intergalactic*  │  Ajuda IA: *${pref}bot <dúvida>*`,
+    `╰ 𓂃 ࣪˖ ✧ (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ »`,
     ``,
-    `　` + '`◁◁  ❚❚  ▷▷  ──●──── 𝐒ꫀ𝖼𝗈𝗇𝖽 𝓒𝗁ɑ𝗇𝖼ꫀ`'
+    `　　͝ ⏝ ‿ ︶ ✦ 𓆩 ∞ 𓆪 ✦ ︶ ‿ ⏝ ͝`
   ].join('\n');
 }
 
@@ -522,7 +547,7 @@ async function handleMenus(cmd, ctx) {
   const ehGrupo = from.endsWith('@g.us');
   const { pers } = getGroupSettings(from);
   const pref = pers.prefixo || '!';
-  const mediaMenu = (pers.fotoMenuPath && fs.existsSync(pers.fotoMenuPath)) ? pers.fotoMenuPath : escolherMenuGifRotativo();
+  const mediaMenu = (pers.fotoMenuPath && fs.existsSync(pers.fotoMenuPath)) ? pers.fotoMenuPath : (pers.temaPrincipal === 'intergalactic' && fs.existsSync(MENU_MEDIA_INTERGALACTIC) ? MENU_MEDIA_INTERGALACTIC : escolherMenuGifRotativo());
 
   if (cmd === 'menu' || cmd === 'menuprincipal') {
     const bodyText = construirCorpoPrincipal({ pushName, numero, ehGrupo, pers });

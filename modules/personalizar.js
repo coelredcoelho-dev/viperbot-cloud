@@ -20,6 +20,7 @@ const ALL_PERSONALIZAR_COMMANDS = [
   'setfotomenugrupo', 'setaudiomenugrupo', 'setmoldura', 'vermolduras', 'setemoji',
   'setbemvindo', 'setdespedida', 'setrodape', 'setassinatura',
   // Novos comandos v25 de personalização avançada por grupo!
+  'mudartema', 'temaintergalactic', 'temaviperion', 'audiopablo', 'audioviperion', 'intergalactic', 'templateficha', 'gruposilha', 'starsearch',
   'setcorgrupo', 'settemacards', 'vertemascards', 'setfontebot', 'setkaomoji',
   'setnomecasa', 'setestilo', 'setfotobemvindo', 'setfotodespedida', 'setregrasgrupo',
   'verpersonalizacao', 'resetpersonalizacao'
@@ -115,6 +116,57 @@ async function handlePersonalizar(cmd, ctx) {
     return true;
   }
 
+  // ==================== TEMA DUAL (!mudartema intergalactic / viperion) & COMANDOS INTERGALACTIC ====================
+  if (cmd === 'intergalactic') {
+    const txt =
+      `╭─────── ⋆｡°✩°｡⋆ ───────╮\n` +
+      `　_✧ 𝑩𝑬𝑴-𝑽𝑰𝑵𝑫𝑶𝑺 𝑨̀ 𝑰𝑵𝑻𝑬𝑹𝑮𝑨𝑳𝑨𝑪𝑻𝑰𝑪! ✧_\n` +
+      `╰─────── ⋆｡°✩°｡⋆ ───────╯\n\n` +
+      `> ● _*Vocês foram convidados para uma viagem muito especial...*_\n>\n` +
+      `> Crianças, jovens e adultos receberam um convite para passar as férias em uma ilha chamada *\`Intergalactic\`*.\n` +
+      `> Dizem que as estrelas são incrivelmente bonitas por lá, que o céu parece diferente de qualquer outro lugar e que é o destino perfeito para acampar, fazer amizades e descobrir coisas.\n>\n` +
+      `> ● _*Organização da Estadia:*_\n` +
+      `> ✦ \`4 grupos\`  ·  ✦ \`4 integrantes por grupo\`\n>\n` +
+      `> _*\`Afinal, são apenas férias em uma ilha, certo?\`*_ 🌌✨`;
+    const imgInter = path.join(__dirname, '..', 'assets', 'menu_intergalactic.jpg');
+    if (fs.existsSync(imgInter)) {
+      await sock.sendMessage(from, { image: fs.readFileSync(imgInter), caption: txt }, { quoted: msg });
+    } else {
+      await sock.sendMessage(from, { text: txt }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'templateficha') {
+    const tpl =
+      `୨୧ 𓂃 ࣪˖ ִֶָ 🌌 𓆩✦𓆪 𝓢𝒆𝒖 𝓝𝒐𝒎𝒆 𝑨𝒒𝒖𝒊 ✨ ִֶָ˖ ࣪ 𓂃 ୨୧\n` +
+      `　　ꐎꐎ ☾ ︵͡⌒ ﹗ 𝒔𝒖𝒃𝒕𝒊́𝒕𝒖𝒍𝒐 𝒆𝒔𝒕𝒆́𝒕𝒊𝒄𝒐 ⋆｡˚\n\n` +
+      `> «★ “Sua frase marcante do personagem aqui.” »\n\n` +
+      `╭─ ꫂ᷼ ♱ᩙ ࡙ 𝓘𝒅𝒆𝒏𝒕𝒊𝒇𝒊𝒄𝒂𝒄̧𝒂̃𝒐 ♔\n` +
+      `> *Nome:* \`Seu Nome\`\n` +
+      `> *Apelidos:* \n` +
+      `> *Idade:* \`[ ]\`\n` +
+      `> *Pronomes:* \n` +
+      `> *Constelação / Grupo:* \`Grupo X\`\n` +
+      `╰ 𓂃 ࣪˖ 𓍯 ( •̀ - •́ )✧ »\n\n` +
+      `╭─ ꫂ᷼ ♱ᩙ ࡙ 𝓟𝒆𝒓𝒔𝒐𝒏𝒂𝒍𝒊𝒅𝒂𝒅𝒆 & 𝓗𝒊𝒔𝒕𝒐́𝒓𝒊𝒂 🌙\n` +
+      `> *Descreva aqui como seu personagem age e por que recebeu o convite para a Intergalactic...*\n` +
+      `> ▸ \`Qualidades:\` \n` +
+      `> ▸ \`Defeitos:\` \n` +
+      `╰ 𓂃 ࣪˖ 🌌 ( ˘͈ ᵕ ˘͈ ) »\n\n` +
+      `　　͝ ⏝ ‿ ︶ ✦ 𓆩 🌌 𓆪 ✦ ︶ ‿ ⏝ ͝`;
+    await sock.sendMessage(from, { text: tpl }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'gruposilha' || cmd === 'starsearch') {
+    const corpo = cmd === 'starsearch'
+      ? `▸ *Equipe Star Search* — registros de anomalias celestes, missões da ilha e enigmas das constelações.\n▸ Use *!enigmas*, *!cesar*, *!morse* e *!resumir* para acompanhar a investigação do grupo!`
+      : `▸ *Estrutura Oficial da Ilha Intergalactic:*\n✦ \`4 grupos\` com \`4 integrantes\` por constelação.\n▸ Cada grupo constrói sua base, protege seus mascotes e investiga os segredos das estrelas!\n▸ Pegue o modelo de ficha em *!templateficha*.`;
+    await sock.sendMessage(from, { text: decorarNatal(cmd === 'starsearch' ? 'Star Search · Arquivos' : 'Grupos da Intergalactic', corpo) }, { quoted: msg });
+    return true;
+  }
+
   if (cmd === 'verpersonalizacao') {
     const { pers } = getGroupSettings(from);
     await sock.sendMessage(from, {
@@ -139,6 +191,71 @@ async function handlePersonalizar(cmd, ctx) {
   if (!ehAdmin) {
     await sock.sendMessage(from, {
       text: decorarNatal('Acesso Restrito · ADMs', '◈ Apenas *administradores do grupo* podem personalizar o bot por aqui!')
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (['mudartema', 'temaintergalactic', 'temaviperion'].includes(cmd)) {
+    const arg = (args[0] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const querInter = cmd === 'temaintergalactic' || /^inter/.test(arg) || arg === 'ilha' || arg === 'minecraft';
+    const querViper = cmd === 'temaviperion' || /^viper/.test(arg) || arg === 'luka' || arg === 'miraculous';
+
+    if (!querInter && !querViper) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          'Trocar Tema do Bot Neste Grupo',
+          `Escolha um dos 2 temas completos:\n` +
+          `▸ *!mudartema intergalactic* — Tema Ilha Intergalactic (céu estrelado, ficha estética, áudio Pablo & cards galáxia)\n` +
+          `▸ *!mudartema viperion* — Tema Luka Couffaine / Viperion (GIF guitarra, tempo ressonado & cards turquesa)`
+        )
+      }, { quoted: msg });
+      return true;
+    }
+
+    if (querInter) {
+      updateGroupSettings(from, 'pers', {
+        temaPrincipal: 'intergalactic',
+        nomeBot: 'Intergalactic · ✦',
+        subtitulo: 'Ilha das Estrelas · Férias na Intergalactic',
+        moldura: 'intergalactic',
+        temaCards: 'intergalactic',
+        corGrupo: '#c084fc',
+        fonteTitulo: 'boldScript',
+        audioPreset: 'pablo',
+        fotoMenuPath: null
+      });
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          'Tema Intergalactic Ativado!',
+          `✦ Este grupo agora está com o tema oficial *Intergalactic*!\n▸ *Capa do Menu:* Ilha Estrelada\n▸ *Áudio do Menu:* Música da Pablo\n▸ *Estética:* Ficha limpa com moldura das constelações\n› Volte quando quiser com *!mudartema viperion* ou teste *!menu*!`
+        )
+      }, { quoted: msg });
+    } else {
+      updateGroupSettings(from, 'pers', {
+        temaPrincipal: 'viperion',
+        nomeBot: 'ViperBot · ∞',
+        subtitulo: 'Tempo Ressonado · Luka Couffaine',
+        moldura: 'viper',
+        temaCards: 'viper',
+        corGrupo: '#48f5c7',
+        fonteTitulo: 'boldScript',
+        fotoMenuPath: null
+      });
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          'Tema Viperion Ativado!',
+          `✦ Este grupo voltou ao tema oficial *Viperion · Luka Couffaine*!\n▸ *Capa do Menu:* GIF animado do Luka\n▸ *Estética:* Moldura limpa Tempo Ressonado\n› Troque quando quiser com *!mudartema intergalactic* ou teste *!menu*!`
+        )
+      }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'audiopablo' || cmd === 'audioviperion') {
+    const preset = cmd === 'audiopablo' ? 'pablo' : 'viperion';
+    updateGroupSettings(from, 'pers', { audioPreset: preset, audioMenuPath: null });
+    await sock.sendMessage(from, {
+      text: decorarNatal('Áudio do Menu Atualizado!', `✦ Áudio do *!menu* neste grupo definido para: *${preset === 'pablo' ? 'Música da Pablo ♪' : 'Viperion Transformação 🐍'}*!`)
     }, { quoted: msg });
     return true;
   }
@@ -296,10 +413,42 @@ async function handlePersonalizar(cmd, ctx) {
       await sock.sendMessage(from, { text: decorarNatal('Foto/GIF do Menu', 'Responda uma *foto* ou *vídeo/GIF curto* com *!setfotomenugrupo*!') }, { quoted: msg });
       return true;
     }
-    const dest = path.join(CUSTOM_MEDIA_DIR, `menu_${safeJid}.${midia.ext}`);
+    // Limpa capas e caches antigos deste grupo para aplicar a nova IMEDIATAMENTE sem conflito!
+    for (const fn of fs.readdirSync(CUSTOM_MEDIA_DIR)) {
+      if (fn.startsWith(`menu_${safeJid}`)) { try { fs.unlinkSync(path.join(CUSTOM_MEDIA_DIR, fn)); } catch {} }
+    }
+    const stamp = Date.now();
+    let dest = path.join(CUSTOM_MEDIA_DIR, `menu_${safeJid}_${stamp}.${midia.ext}`);
     fs.writeFileSync(dest, midia.buffer);
+
+    // Normaliza imagem para JPEG limpo ou vídeo para MP4 baseline yuv420p (evita "Não foi possível abrir a imagem"!)
+    if (midia.tipo === 'image' && comandoExiste('ffmpeg')) {
+      const cleanJpg = path.join(CUSTOM_MEDIA_DIR, `menu_${safeJid}_${stamp}_ok.jpg`);
+      try {
+        await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', dest, '-vframes', '1', '-vf', 'scale=min(1080\\,iw):-2', '-q:v', '3', '-pix_fmt', 'yuvj420p', cleanJpg], 15000);
+        if (fs.existsSync(cleanJpg) && fs.statSync(cleanJpg).size > 500) {
+          try { fs.unlinkSync(dest); } catch {}
+          dest = cleanJpg;
+        }
+      } catch {}
+    } else if (midia.tipo === 'video' && comandoExiste('ffmpeg')) {
+      const cleanMp4 = path.join(CUSTOM_MEDIA_DIR, `menu_${safeJid}_${stamp}_ok.mp4`);
+      try {
+        await rodarBinarioSeguro('ffmpeg', [
+          '-nostdin', '-y', '-i', dest, '-an', '-t', '10',
+          '-movflags', '+faststart', '-pix_fmt', 'yuv420p', '-profile:v', 'baseline',
+          '-vf', 'fps=18,scale=min(540\\,iw):-2,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+          '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', cleanMp4
+        ], 25000);
+        if (fs.existsSync(cleanMp4) && fs.statSync(cleanMp4).size > 1500) {
+          try { fs.unlinkSync(dest); } catch {}
+          dest = cleanMp4;
+        }
+      } catch {}
+    }
+
     updateGroupSettings(from, 'pers', { fotoMenuPath: dest });
-    await sock.sendMessage(from, { text: decorarNatal('Capa do Menu Atualizada!', '✦ A nova capa do *!menu* foi salva exclusivamente para este grupo!') }, { quoted: msg });
+    await sock.sendMessage(from, { text: decorarNatal('Capa do Menu Atualizada!', '✦ A nova capa do *!menu* foi salva, convertida e já está ativa neste grupo!') }, { quoted: msg });
     return true;
   }
 
@@ -309,19 +458,32 @@ async function handlePersonalizar(cmd, ctx) {
       await sock.sendMessage(from, { text: decorarNatal('Áudio do Menu', 'Responda um *áudio*, *nota de voz* ou *vídeo* com *!setaudiomenugrupo*!') }, { quoted: msg });
       return true;
     }
-    let dest = path.join(CUSTOM_MEDIA_DIR, `audio_${safeJid}.mp3`);
-    if (midia.tipo === 'video' && comandoExiste('ffmpeg')) {
-      const tmpIn = path.join(CUSTOM_MEDIA_DIR, `tmp_${safeJid}.mp4`);
-      fs.writeFileSync(tmpIn, midia.buffer);
-      try { await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', tmpIn, '-vn', '-b:a', '128k', dest], 25000); }
-      finally { try { fs.unlinkSync(tmpIn); } catch {} }
-    } else {
-      dest = path.join(CUSTOM_MEDIA_DIR, `audio_${safeJid}.${midia.ext}`);
-      fs.writeFileSync(dest, midia.buffer);
+    for (const fn of fs.readdirSync(CUSTOM_MEDIA_DIR)) {
+      if (fn.startsWith(`audio_${safeJid}`)) { try { fs.unlinkSync(path.join(CUSTOM_MEDIA_DIR, fn)); } catch {} }
     }
-    try { if (fs.existsSync(dest + '.cache.ogg')) fs.unlinkSync(dest + '.cache.ogg'); } catch {}
+    const stamp = Date.now();
+    const tmpIn = path.join(CUSTOM_MEDIA_DIR, `tmp_aud_${safeJid}_${stamp}.${midia.ext}`);
+    let dest = path.join(CUSTOM_MEDIA_DIR, `audio_${safeJid}_${stamp}.mp3`);
+    fs.writeFileSync(tmpIn, midia.buffer);
+    try {
+      if (comandoExiste('ffmpeg')) {
+        await rodarBinarioSeguro('ffmpeg', [
+          '-nostdin', '-y', '-i', tmpIn, '-vn', '-map_metadata', '-1',
+          '-ar', '44100', '-ac', '2', '-b:a', '128k', '-c:a', 'libmp3lame', dest
+        ], 35000);
+        if (!fs.existsSync(dest) || fs.statSync(dest).size < 1000) {
+          dest = path.join(CUSTOM_MEDIA_DIR, `audio_${safeJid}_${stamp}.${midia.ext}`);
+          fs.copyFileSync(tmpIn, dest);
+        }
+      } else {
+        dest = path.join(CUSTOM_MEDIA_DIR, `audio_${safeJid}_${stamp}.${midia.ext}`);
+        fs.copyFileSync(tmpIn, dest);
+      }
+    } finally {
+      try { fs.unlinkSync(tmpIn); } catch {}
+    }
     updateGroupSettings(from, 'pers', { audioMenuPath: dest });
-    await sock.sendMessage(from, { text: decorarNatal('Áudio do Menu Salvo!', '✦ O novo áudio do *!menu* para este grupo já está ativo!') }, { quoted: msg });
+    await sock.sendMessage(from, { text: decorarNatal('Áudio do Menu Salvo!', '✦ O novo áudio do *!menu* foi convertido para MP3 compatível e já está tocando neste grupo!') }, { quoted: msg });
     return true;
   }
 

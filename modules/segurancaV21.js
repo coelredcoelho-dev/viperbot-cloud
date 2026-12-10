@@ -4,6 +4,7 @@ const { resolverArrobaOuNome, resolverNomeLimpo } = require('../utils/jidResolve
 const { decorarNatal, aplicarFonte, estilizarBoldItalic } = require('../utils/natal');
 const { verificarAdmin, getGroupMetadataCached, invalidarMetaGrupo } = require('./personalizar');
 const { lerApiConfigVivo } = require('../utils/kwamiAI');
+const { getCfgV28, setCfgV28, extrairMultiplosNumeros, getBlacklistGlobalEModulo } = require('./segurancaV28');
 const segData = require('../data/seguranca_v21.json');
 
 const TOGGLE_MAP = new Map(segData.toggles.map(([cmd, titulo, campo, desc]) => [cmd, { titulo, campo, desc }]));
@@ -704,7 +705,16 @@ async function handleSegurancaV21(cmd, ctx) {
   const quotedInfo = m?.extendedTextMessage?.contextInfo;
   const mentioned = quotedInfo?.mentionedJid?.[0] || quotedInfo?.participant || null;
 
-  // 1. GUIAS / AVISOS PÚBLICOS OU ADM
+  // 🔒 REGRA ABSOLUTA v28: NENHUM comando de segurança pode ser usado por membros comuns!
+  const ehAdminTop = await verificarAdmin(sock, from, sender, msg);
+  if (!ehAdminTop) {
+    await sock.sendMessage(from, {
+      text: decorarNatal('🔒 Acesso Negado · Somente ADMs', '◈ Nenhum comando de segurança fica disponível para membros comuns.')
+    }, { quoted: msg });
+    return true;
+  }
+
+  // 1. GUIAS / AVISOS ADM
   if (GUIDE_MAP.has(cmd)) {
     const g = GUIDE_MAP.get(cmd);
     await sock.sendMessage(from, { text: decorarNatal(`🛡️ ${g.titulo}`, g.texto) }, { quoted: msg });
@@ -802,20 +812,65 @@ async function handleSegurancaV21(cmd, ctx) {
   }
 
   if (['lockdown', 'panico', 'emergencia'].includes(cmd)) {
+    // Se for !lockdown @membro -> restringe temporariamente APENAS aquele membro!
+    if (cmd === 'lockdown' && mentioned) {
+      const alvoN = numLimpo(mentioned);
+      const { cfg: cfg28 } = getCfgV28(from);
+      const lista = Array.isArray(cfg28.lockdownMembros) ? [...cfg28.lockdownMembros] : [];
+      if (!lista.includes(alvoN)) lista.push(alvoN);
+      setCfgV28(from, { lockdownMembros: lista });
+      registrarAuditoria(from, 'seguranca', `🔒 Lockdown individual em ${resolverArrobaOuNome(mentioned, 'Membro')} por ${pushName}`);
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '🔒 Lockdown Individual Ativado!',
+          `▸ *Membro restringido:* *${resolverArrobaOuNome(mentioned, 'Membro')}*\n` +
+          `▸ Todas as mensagens enviadas por essa conta neste grupo serão apagadas automaticamente até um ADM liberar.\n` +
+          `› Para liberar: *!unlockdown @membro*`
+        ),
+        mentions: [mentioned]
+      }, { quoted: msg });
+      return true;
+    }
+
+    const { cfg: cfg28 } = getCfgV28(from);
+    const protos = cmd === 'emergencia' && Array.isArray(cfg28.protocoloEmergencia) && cfg28.protocoloEmergencia.length
+      ? cfg28.protocoloEmergencia
+      : ['trancar', 'revogarlink', 'aprovacao', 'bloquearentrada', 'alertaradms'];
+
     const passos = [];
+    let admMentions = [];
     if (ehGrupo) {
-      try { await sock.groupSettingUpdate(from, 'announcement'); passos.push('🔒 Grupo TRANCADO (apenas ADMs podem enviar mensagens)'); } catch { passos.push('⚠️ Bot precisa ser ADM para trancar o grupo!'); }
-      try { await sock.groupRevokeInvite(from); passos.push('🔗 Link de convite antigo REVOGADO imediatamente'); } catch {}
-      try { await sock.groupJoinApprovalMode(from, 'on'); passos.push('🛡️ Aprovação de novos membros ATIVADA'); } catch {}
+      if (protos.includes('trancar')) {
+        try { await sock.groupSettingUpdate(from, 'announcement'); passos.push('🔒 Grupo TRANCADO (apenas ADMs falam)'); } catch { passos.push('⚠️ Bot precisa ser ADM para trancar!'); }
+      }
+      if (protos.includes('revogarlink')) {
+        try { await sock.groupRevokeInvite(from); passos.push('🔗 Link de convite antigo REVOGADO'); } catch {}
+      }
+      if (protos.includes('aprovacao')) {
+        try { await sock.groupJoinApprovalMode(from, 'on'); passos.push('🛡️ Aprovação de novos membros ATIVADA'); } catch {}
+      }
+      if (protos.includes('bloquearentrada')) {
+        setCfgV28(from, { bloquearEntrada: true });
+        passos.push('🚫 Novas entradas BLOQUEADAS temporariamente');
+      }
       try { await sock.groupSettingUpdate(from, 'locked'); passos.push('🔐 Edição do grupo restrita a ADMs'); } catch {}
+      if (protos.includes('alertaradms')) {
+        try {
+          const meta = await getGroupMetadataCached(sock, from);
+          admMentions = (meta?.participants || []).filter(p => p.admin).map(p => p.id);
+        } catch {}
+      }
     }
     setSegCfg(from, { antiVideoFlood: true, antiTrava: true, anti18: true, quarentenaNovato: true, modoParanoid: true });
-    registrarAuditoria(from, 'seguranca', `🚨 LOCKDOWN ativado por @${numLimpo(sender)}`);
+    registrarAuditoria(from, 'seguranca', `🚨 ${cmd.toUpperCase()} ativado por ${pushName}`);
     await sock.sendMessage(from, {
       text: decorarNatal(
-        '🚨 LOCKDOWN DE EMERGÊNCIA ATIVADO!',
-        `${passos.join('\n')}\n\n› Use *!apagardemembro @invasor* ou *!limparchat* para limpar o estrago.\n› Quando estiver tudo seguro, reabra com *!destrancar*!`
-      )
+        cmd === 'emergencia' ? '🚨 PROTOCOLO DE EMERGÊNCIA ATIVADO!' : '🚨 LOCKDOWN DO GRUPO ATIVADO!',
+        `${passos.join('\n')}\n` +
+        (admMentions.length ? `\n🛡️ *ADMs:* ${admMentions.map(a => `@${numLimpo(a)}`).join(' ')}\n` : '') +
+        `\n› Personalize protocolos: *!setemergencia* · Reabrir: *!destrancar* & *!bloquearentrada off*`
+      ),
+      mentions: admMentions
     }, { quoted: msg });
     return true;
   }
@@ -1170,20 +1225,49 @@ async function handleSegurancaV21(cmd, ctx) {
     const dbNome = ehBl ? 'seguranca_blacklist_v21' : 'seguranca_whitelist_v21';
     const dbL = loadDB(dbNome, {});
     if (!Array.isArray(dbL[from])) dbL[from] = [];
-    const numAlvo = mentioned ? numLimpo(mentioned) : numLimpo(args[0] || '');
-    if (!numAlvo) {
-      const lista = dbL[from].map(n => `• ${resolverArrobaOuNome(n + '@lid', 'Membro')}`).join('\n') || 'Vazia.';
-      await sock.sendMessage(from, { text: decorarNatal(ehBl ? 'Lista Negra (Auto-Ban)' : 'Lista Branca (VIP Imune)', `${lista}\n\n› Marque alguém ou digite o número com *!${cmd} @pessoa*!`) }, { quoted: msg });
+
+    const numsLote = mentioned ? [numLimpo(mentioned)] : extrairMultiplosNumeros(textoArg);
+    if (!numsLote.length) {
+      if (ehBl) {
+        const { todos } = getBlacklistGlobalEModulo(from);
+        const arr = [...todos];
+        const lista = arr.map((n, i) => `${i + 1}. \`+${n}\``).join('\n') || 'Vazia.';
+        await sock.sendMessage(from, { text: decorarNatal(`🚫 Black List (${arr.length})`, `${lista}\n\n› Adicione 1 ou vários números de uma vez:\n*!blacklist +55 21 99999-9999 +55 11 98888-8888*`) }, { quoted: msg });
+      } else {
+        const lista = dbL[from].map(n => `• ${resolverArrobaOuNome(n + '@lid', 'Membro')}`).join('\n') || 'Vazia.';
+        await sock.sendMessage(from, { text: decorarNatal('Lista Branca (VIP Imune)', `${lista}\n\n› Use *!whitelist @pessoa*!`) }, { quoted: msg });
+      }
       return true;
     }
+
+    const { gDb } = getBlacklistGlobalEModulo(from);
     if (cmd.startsWith('un')) {
-      dbL[from] = dbL[from].filter(x => x !== numAlvo);
-    } else if (!dbL[from].includes(numAlvo)) {
-      dbL[from].push(numAlvo);
+      dbL[from] = dbL[from].filter(x => !numsLote.includes(numLimpo(x)));
+      if (ehBl) {
+        gDb.numeros = gDb.numeros.filter(x => !numsLote.includes(numLimpo(x)));
+        saveDB('seguranca_blacklist_global_v28', gDb);
+      }
+    } else {
+      for (const n of numsLote) {
+        if (!dbL[from].includes(n)) dbL[from].push(n);
+        if (ehBl && !gDb.numeros.includes(n)) gDb.numeros.push(n);
+      }
+      if (ehBl) saveDB('seguranca_blacklist_global_v28', gDb);
     }
     saveDB(dbNome, dbL);
-    const nomeAlvoSeg = mentioned ? resolverArrobaOuNome(mentioned, 'Membro') : resolverArrobaOuNome(numAlvo + '@lid', 'Membro');
-    await sock.sendMessage(from, { text: decorarNatal('Lista Atualizada!', `✦ *${nomeAlvoSeg}* foi ${cmd.startsWith('un') ? 'removido(a) da' : 'adicionado(a) à'} *${ehBl ? 'Lista Negra' : 'Lista Branca'}*!`), mentions: mentioned ? [mentioned] : undefined }, { quoted: msg });
+
+    const resumo = numsLote.length === 1
+      ? `*${mentioned ? resolverArrobaOuNome(mentioned, 'Membro') : `+${numsLote[0]}`}*`
+      : `*${numsLote.length} números*`;
+
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        'Lista Atualizada!',
+        `✦ ${resumo} ${cmd.startsWith('un') ? 'removido(s) da' : 'adicionado(s) à'} *${ehBl ? 'Black List (Global + Grupo)' : 'Lista Branca'}*!\n` +
+        (ehBl ? `› Consulte tudo em *!blackrevisar* ou cheque com *!blackcheck <número>*.` : '')
+      ),
+      mentions: mentioned ? [mentioned] : undefined
+    }, { quoted: msg });
     return true;
   }
 

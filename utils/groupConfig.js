@@ -1,30 +1,33 @@
 const { loadDB, saveDB } = require('./db');
 
 const TEMAS_CARDS_GRUPO = {
-  viper:     ['#061822', '#0f4c5c', '#48f5c7'],
-  roxo:      ['#140724', '#3b0764', '#c084fc'],
-  rosa:      ['#2b0d1f', '#831843', '#f472b6'],
-  ouro:      ['#1a1204', '#713f12', '#facc15'],
-  oceano:    ['#061a2b', '#0c4a6e', '#38bdf8'],
-  fogo:      ['#1f0704', '#7f1d1d', '#fb923c'],
-  dark:      ['#09090b', '#18181b', '#e4e4e7'],
-  sakura:    ['#2b0d1f', '#72264f', '#ffc8dd'],
-  cyber:     ['#090d1e', '#1e1b4b', '#00f5d4'],
-  esmeralda: ['#052e16', '#065f46', '#4ade80']
+  viper:         ['#061822', '#0f4c5c', '#48f5c7'],
+  intergalactic: ['#070714', '#1e1338', '#c084fc'],
+  roxo:          ['#140724', '#3b0764', '#c084fc'],
+  rosa:          ['#2b0d1f', '#831843', '#f472b6'],
+  ouro:          ['#1a1204', '#713f12', '#facc15'],
+  oceano:        ['#061a2b', '#0c4a6e', '#38bdf8'],
+  fogo:          ['#1f0704', '#7f1d1d', '#fb923c'],
+  dark:          ['#09090b', '#18181b', '#e4e4e7'],
+  sakura:        ['#2b0d1f', '#72264f', '#ffc8dd'],
+  cyber:         ['#090d1e', '#1e1b4b', '#00f5d4'],
+  esmeralda:     ['#052e16', '#065f46', '#4ade80']
 };
 
 const DEFAULTS_PERS = {
+  temaPrincipal: 'viperion', // 'viperion' | 'intergalactic'
+  audioPreset: 'pablo',      // 'pablo' | 'viperion'
   nomeBot: 'ViperBot · ∞',
   subtitulo: 'Tempo Ressonado · Edição Suprema',
   dono: 'Coelred',
   prefixo: '!',
-  moldura: 'viper',
+  moldura: 'viper',          // viper | intergalactic | natal | coquette | dark | paris | chrysalis | sakura | cyber | realeza | estrela
   temaCards: 'viper',
   corGrupo: '',
-  fonteTitulo: 'boldItalic', // boldItalic | boldScript | script | serifBold | smallCaps
+  fonteTitulo: 'boldScript', // boldScript | boldItalic | script | serifBold | smallCaps
   kaomojiFixo: '',
   nomeCasa: '',
-  estiloTexto: 'padrao', // padrao | formal | descontraido | poetico | gamer
+  estiloTexto: 'padrao',
   rodapeExtra: '',
   regrasCustom: '',
   emojiPadrao: '',

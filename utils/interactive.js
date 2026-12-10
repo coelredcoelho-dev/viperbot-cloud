@@ -1,46 +1,84 @@
 const fs = require('fs');
+const path = require('path');
 const { generateWAMessageFromContent, proto, prepareWAMessageMedia } = require('@whiskeysockets/baileys');
 const { enviarGifOuImagem } = require('./gifHelper');
 const { comandoExiste, rodarBinarioSeguro } = require('./mediaEngine');
 
 /**
- * Envia mensagem interativa REAL com botoes clicaveis (Lista single_select, Quick Reply, URL)
- * com cabecalho opcional de video/GIF do Luka (menu.mp4) ou imagem!
+ * Normaliza imagem custom para JPEG padrão compatível 100% com WhatsApp (evita "Não foi possível abrir a imagem")!
  */
-async function enviarInterativo(sock, from, msg, { mediaPath = null, tituloHeader = '', bodyText, footerText = '© ViperBot · Tempo Ressonado', buttons = [] }) {
+async function garantirJpegCompat(imgPath) {
+  if (!imgPath || !fs.existsSync(imgPath)) return null;
+  const outJpg = imgPath.replace(/\.(png|webp|jpeg|jpg)$/i, '_compat.jpg');
+  if (fs.existsSync(outJpg) && fs.statSync(outJpg).size > 500) return outJpg;
+  if (comandoExiste('ffmpeg')) {
+    try {
+      await rodarBinarioSeguro('ffmpeg', [
+        '-nostdin', '-y', '-i', imgPath,
+        '-vframes', '1', '-vf', 'scale=min(1080\\,iw):-2',
+        '-q:v', '3', '-pix_fmt', 'yuvj420p',
+        outJpg
+      ], 15000);
+      if (fs.existsSync(outJpg) && fs.statSync(outJpg).size > 500) return outJpg;
+    } catch {}
+  }
+  return imgPath;
+}
+
+/**
+ * Envia mensagem interativa REAL com botoes clicaveis (Lista single_select, Quick Reply, URL)
+ * CORRIGIDO v28: separa corretamente .jpg/.png/.webp (imageMessage) de .gif/.mp4 (videoMessage)!
+ */
+async function enviarInterativo(sock, from, msg, { mediaPath = null, tituloHeader = '', bodyText, footerText = '© ViperBot · ∞', buttons = [] }) {
   try {
     let headerObj = {
       title: tituloHeader || '',
       hasMediaAttachment: false
     };
 
-    if (mediaPath) {
-      const mp4Path = mediaPath.replace(/\.gif$/i, '.mp4');
-      if (mediaPath.toLowerCase().endsWith('.gif') && fs.existsSync(mediaPath) && !fs.existsSync(mp4Path) && comandoExiste('ffmpeg')) {
-        try {
-          await rodarBinarioSeguro('ffmpeg', [
-            '-nostdin', '-y', '-i', mediaPath, '-an', '-movflags', '+faststart', '-pix_fmt', 'yuv420p',
-            '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', mp4Path
-          ], 25000);
-        } catch {}
-      }
+    if (mediaPath && fs.existsSync(mediaPath)) {
+      const ext = path.extname(mediaPath).toLowerCase();
+      const ehGif = ext === '.gif';
+      const ehVideo = ext === '.mp4' || ext === '.mov' || ext === '.mkv';
+      const ehImagem = ext === '.jpg' || ext === '.jpeg' || ext === '.png' || ext === '.webp';
+
       try {
-        if (fs.existsSync(mp4Path)) {
-          const uploaded = await prepareWAMessageMedia(
-            { video: fs.readFileSync(mp4Path), gifPlayback: true },
-            { upload: sock.waUploadToServer }
-          );
-          if (uploaded?.videoMessage) {
-            uploaded.videoMessage.gifPlayback = true;
-            headerObj = {
-              title: tituloHeader || '',
-              hasMediaAttachment: true,
-              videoMessage: uploaded.videoMessage
-            };
+        if (ehGif || ehVideo) {
+          let videoPathFinal = mediaPath;
+          if (ehGif) {
+            const mp4Path = mediaPath.replace(/\.gif$/i, '_v28.mp4');
+            if (!fs.existsSync(mp4Path) && comandoExiste('ffmpeg')) {
+              try {
+                await rodarBinarioSeguro('ffmpeg', [
+                  '-nostdin', '-y', '-i', mediaPath, '-an', '-movflags', '+faststart',
+                  '-pix_fmt', 'yuv420p', '-profile:v', 'baseline', '-level', '3.0',
+                  '-vf', 'fps=18,scale=min(540\\,iw):-2:flags=lanczos,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+                  '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', mp4Path
+                ], 30000);
+              } catch {}
+            }
+            if (fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 1500) {
+              videoPathFinal = mp4Path;
+            }
           }
-        } else if (fs.existsSync(mediaPath)) {
+          if (videoPathFinal.endsWith('.mp4') && fs.existsSync(videoPathFinal)) {
+            const uploaded = await prepareWAMessageMedia(
+              { video: fs.readFileSync(videoPathFinal), gifPlayback: true, mimetype: 'video/mp4' },
+              { upload: sock.waUploadToServer }
+            );
+            if (uploaded?.videoMessage) {
+              uploaded.videoMessage.gifPlayback = true;
+              headerObj = {
+                title: tituloHeader || '',
+                hasMediaAttachment: true,
+                videoMessage: uploaded.videoMessage
+              };
+            }
+          }
+        } else if (ehImagem) {
+          const jpgPronto = await garantirJpegCompat(mediaPath);
           const uploaded = await prepareWAMessageMedia(
-            { image: fs.readFileSync(mediaPath) },
+            { image: fs.readFileSync(jpgPronto), mimetype: 'image/jpeg' },
             { upload: sock.waUploadToServer }
           );
           if (uploaded?.imageMessage) {
@@ -111,7 +149,7 @@ async function enviarInterativo(sock, from, msg, { mediaPath = null, tituloHeade
     }
   } catch (err) {
     console.log('[FALLBACK INTERATIVO]', err.message);
-    if (mediaPath) {
+    if (mediaPath && fs.existsSync(mediaPath)) {
       await enviarGifOuImagem(sock, from, msg, mediaPath, `${bodyText}\n\n${footerText}`);
     } else {
       await sock.sendMessage(from, { text: `${bodyText}\n\n${footerText}` }, { quoted: msg });
@@ -151,4 +189,4 @@ function botaoUrl(textoVisivel, url) {
   };
 }
 
-module.exports = { enviarInterativo, botaoLista, botaoRapido, botaoUrl };
+module.exports = { enviarInterativo, botaoLista, botaoRapido, botaoUrl, garantirJpegCompat };

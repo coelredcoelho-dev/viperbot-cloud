@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "27.0.0",
-  "description": "ViperBot v27.0 - Perfis Unicos por Grupo, 2 Contas no X, Dislike, 2 Fotos, Video-Tweet GIF Animado, Smart Parser Insta/TikTok, !menudono Exclusivo, !packfig, +25 Golds Trabalho/Social & Fix YouTube/Play",
+  "version": "28.0.0",
+  "description": "ViperBot v28.0 - Tema Dual Intergalactic/Viperion, Layout Limpo Ficha, Musica Pablo + Fix Foto/Audio Menu, Verificado Alinhado, Seguranca 100% ADM (Black List Lote + Simbolos + Anti-Raid + Recepcao) & Redes Pro IA",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

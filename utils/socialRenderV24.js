@@ -204,7 +204,7 @@ async function gerarPrintPerfilX_V24({
 
   const nomeSize = fontSizeRichAuto(nome, 33, 21, 21);
   const nomeRender = renderLinhaColoridaSvg({ texto: nome, x: 32, y: 356, fontSize: nomeSize, fill: fg, fontWeight: 'bold' });
-  const badgeX = Math.min(w - 64, 32 + nomeRender.widthPx + 12);
+  const badgeX = Math.min(w - 64, 32 + nomeRender.widthPx + 20);
 
   const yHandle = 392;
   const yBio = yHandle + 42;
@@ -705,7 +705,7 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
   const h = curY + 14;
   const nomeSize = fontSizeRichAuto(nome, 27, 22, 20);
   const nomeRender = renderLinhaColoridaSvg({ texto: nome, x: 118, y: avCy - 6, fontSize: nomeSize, fill: fg, fontWeight: 'bold' });
-  const badgeX = Math.min(w - 110, 118 + nomeRender.widthPx + 8);
+  const badgeX = Math.min(w - 110, 118 + nomeRender.widthPx + 18);
   const dislikesVal = Number(tweet.dislikes || 0);
   const dislikeRen = renderLinhaColoridaSvg({ texto: `👎 ${dislikesVal}`, x: 528, y: actY + 3, fontSize: 19, fill: dislikesVal > 0 ? '#f87171' : sub });
 
@@ -1004,6 +1004,199 @@ async function gerarPrintWhatsAppChatV24({ titulo = 'Conversa', mensagens = [] }
   return svgToPng(svg);
 }
 
+
+/**
+ * 10. PRINT ENQUETE DO X / TWITTER (!enquetex Pergunta | Op1 | Op2 | Op3)
+ */
+async function gerarPrintEnqueteX_V28({ nome, arroba, pergunta, opcoes = [], avatarBuf = null, avatarUrl = null, verificado = true, corVerificado = 'azul', temaClaro = false }) {
+  await prepararEmojisTexto(nome, pergunta, ...opcoes);
+  const w = 780;
+  const bg = temaClaro ? '#ffffff' : '#000000';
+  const fg = temaClaro ? '#0f1419' : '#e7e9ea';
+  const sub = temaClaro ? '#536471' : '#71767b';
+  const border = temaClaro ? '#eff3f4' : '#2f3336';
+  const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
+  const handle = '@' + String(arroba || 'user').replace(/^@/, '');
+  const qLinhas = wrapRichLines(pergunta, 36, 5);
+  const nomeRen = renderLinhaColoridaSvg({ texto: nome, x: 118, y: 60, fontSize: 26, fill: fg, fontWeight: 'bold' });
+  const badgeX = Math.min(w - 110, 118 + nomeRen.widthPx + 18);
+
+  const optsClean = opcoes.slice(0, 4);
+  // Gera porcentagens somando 100%
+  const pesos = optsClean.map(() => Math.floor(Math.random() * 50) + 12);
+  const soma = pesos.reduce((a, b) => a + b, 0) || 1;
+  const pcts = pesos.map((p, idx) => idx === pesos.length - 1 ? 0 : Math.round((p / soma) * 100));
+  pcts[pcts.length - 1] = Math.max(0, 100 - pcts.slice(0, -1).reduce((a, b) => a + b, 0));
+  const maxPct = Math.max(...pcts);
+
+  let yCur = 148 + qLinhas.length * 38 + 16;
+  let barsSvg = '';
+  for (let i = 0; i < optsClean.length; i++) {
+    const pct = pcts[i];
+    const ehWin = pct === maxPct;
+    const fillW = Math.max(14, Math.round(((w - 64) * pct) / 100));
+    barsSvg += `<rect x="32" y="${yCur}" width="${w - 64}" height="56" rx="12" fill="${temaClaro ? '#f1f5f9' : '#16181c'}" stroke="${border}" />`;
+    barsSvg += `<rect x="32" y="${yCur}" width="${fillW}" height="56" rx="12" fill="${ehWin ? '#1d9bf0' : '#334155'}" fill-opacity="${ehWin ? '0.45' : '0.35'}" />`;
+    barsSvg += renderLinhaColoridaSvg({ texto: optsClean[i].slice(0, 34), x: 52, y: yCur + 36, fontSize: 22, fill: fg, fontWeight: ehWin ? 'bold' : 'normal' }).svg;
+    barsSvg += `<text x="${w - 50}" y="${yCur + 36}" text-anchor="end" fill="${fg}" font-family="${FONT_STACK}" font-size="22" font-weight="bold">${pct}%</text>`;
+    yCur += 68;
+  }
+  const votos = (Math.floor(Math.random() * 2400) + 180).toLocaleString('pt-BR');
+  const h = yCur + 64;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs><clipPath id="eqAv"><circle cx="68" cy="66" r="36" /></clipPath></defs>
+  <rect width="${w}" height="${h}" fill="${bg}" />
+  ${avatarSvgV24(avUri, 68, 66, 36, nome, 'eqAv', '#27272a')}
+  ${nomeRen.svg}
+  ${verificado ? verifiedBadgeV24(badgeX, 38, 24, corVerificado) : ''}
+  <text x="118" y="92" fill="${sub}" font-family="${FONT_STACK}" font-size="21">${escRich(handle)}</text>
+  <text x="${w - 36}" y="74" text-anchor="end" fill="${fg}" font-family="${FONT_STACK}" font-size="38" font-weight="bold">X</text>
+  ${qLinhas.map((ln, idx) => renderLinhaColoridaSvg({ texto: ln, x: 32, y: 148 + idx * 38, fontSize: 28, fill: fg, highlightMentions: true }).svg).join('')}
+  ${barsSvg}
+  <text x="32" y="${yCur + 28}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${votos} votos  ·  Enquete ativa · X</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 11. PRINT QUOTE TWEET / CITAR TWEET (!citartweet / !quote)
+ */
+async function gerarPrintQuoteTweetV28({ autor, textoComentario, citado, temaClaro = false }) {
+  await prepararEmojisTexto(autor.nome, textoComentario, citado.nome, citado.texto);
+  const w = 780;
+  const bg = temaClaro ? '#ffffff' : '#000000';
+  const fg = temaClaro ? '#0f1419' : '#e7e9ea';
+  const sub = temaClaro ? '#536471' : '#71767b';
+  const border = temaClaro ? '#d1d5db' : '#2f3336';
+
+  const av1 = autor.avatarBuf ? bufferToDataUri(autor.avatarBuf) : await urlToDataUri(autor.avatarUrl);
+  const av2 = citado.avatarBuf ? bufferToDataUri(citado.avatarBuf) : await urlToDataUri(citado.avatarUrl);
+  const cLinhas = wrapRichLines(textoComentario, 36, 20);
+  const qLinhas = wrapRichLines(citado.texto || '', 38, 8);
+
+  const n1Ren = renderLinhaColoridaSvg({ texto: autor.nome, x: 118, y: 60, fontSize: 26, fill: fg, fontWeight: 'bold' });
+  const b1X = Math.min(w - 110, 118 + n1Ren.widthPx + 18);
+
+  const yQuoteBox = 148 + cLinhas.length * 38 + 14;
+  const qBoxH = 84 + qLinhas.length * 32 + 18;
+  const n2Ren = renderLinhaColoridaSvg({ texto: citado.nome, x: 102, y: yQuoteBox + 42, fontSize: 21, fill: fg, fontWeight: 'bold' });
+  const yMeta = yQuoteBox + qBoxH + 42;
+  const h = yMeta + 46;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <clipPath id="qtA1"><circle cx="68" cy="66" r="36" /></clipPath>
+    <clipPath id="qtA2"><circle cx="72" cy="${yQuoteBox + 38}" r="20" /></clipPath>
+  </defs>
+  <rect width="${w}" height="${h}" fill="${bg}" />
+  ${avatarSvgV24(av1, 68, 66, 36, autor.nome, 'qtA1', '#27272a')}
+  ${n1Ren.svg}
+  ${autor.verificado !== false ? verifiedBadgeV24(b1X, 38, 24, autor.corVerificado || 'azul') : ''}
+  <text x="118" y="92" fill="${sub}" font-family="${FONT_STACK}" font-size="21">${escRich(autor.arroba)}</text>
+  <text x="${w - 36}" y="74" text-anchor="end" fill="${fg}" font-family="${FONT_STACK}" font-size="38" font-weight="bold">X</text>
+
+  ${cLinhas.map((ln, idx) => renderLinhaColoridaSvg({ texto: ln, x: 32, y: 148 + idx * 38, fontSize: 28, fill: fg, highlightMentions: true }).svg).join('')}
+
+  <!-- Quoted Tweet Card -->
+  <rect x="32" y="${yQuoteBox}" width="${w - 64}" height="${qBoxH}" rx="20" fill="${temaClaro ? '#f8fafc' : '#0a0a0c'}" stroke="${border}" stroke-width="1.8" />
+  ${avatarSvgV24(av2, 72, yQuoteBox + 38, 20, citado.nome, 'qtA2', '#27272a')}
+  ${n2Ren.svg}
+  <text x="${Math.min(w - 180, 102 + n2Ren.widthPx + 10)}" y="${yQuoteBox + 42}" fill="${sub}" font-family="${FONT_STACK}" font-size="18">${escRich(citado.arroba)}</text>
+  ${qLinhas.map((ln, idx) => renderLinhaColoridaSvg({ texto: ln, x: 52, y: yQuoteBox + 84 + idx * 32, fontSize: 22, fill: fg, highlightMentions: true }).svg).join('')}
+
+  <text x="32" y="${yMeta}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">Agora  ·  <tspan fill="${fg}" font-weight="bold">${Math.floor(Math.random()*90)+10}K</tspan> Visualizações</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 12. PRINT TRENDING TOPICS DO X (!tendenciasx)
+ */
+async function gerarPrintTendenciasX_V28({ itens = [] }) {
+  await prepararEmojisTexto(...itens.map(x => `${x.cat} ${x.tag}`));
+  const w = 760;
+  const h = 128 + itens.slice(0, 6).length * 102 + 24;
+  let rows = '';
+  for (let i = 0; i < Math.min(6, itens.length); i++) {
+    const it = itens[i];
+    const y = 112 + i * 100;
+    rows += `<line x1="28" y1="${y - 14}" x2="${w - 28}" y2="${y - 14}" stroke="#2f3336" stroke-width="1" />`;
+    rows += `<text x="32" y="${y + 12}" fill="#71767b" font-family="${FONT_STACK}" font-size="18">${i + 1} · ${escRich(it.cat || 'Assuntos do Momento')}</text>`;
+    rows += renderLinhaColoridaSvg({ texto: it.tag || '#Trending', x: 32, y: y + 48, fontSize: 25, fill: '#ffffff', fontWeight: 'bold', highlightMentions: true }).svg;
+    rows += `<text x="32" y="${y + 76}" fill="#71767b" font-family="${FONT_STACK}" font-size="18">${escRich(it.posts || '42,8 mil posts')}</text>`;
+  }
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <rect width="${w}" height="${h}" fill="#000000" />
+  <text x="32" y="58" fill="#ffffff" font-family="${FONT_STACK}" font-size="30" font-weight="bold">O que está acontecendo</text>
+  <text x="${w - 32}" y="58" text-anchor="end" fill="#1d9bf0" font-family="${FONT_STACK}" font-size="24" font-weight="bold">X</text>
+  ${rows}
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 13. PRINT CHAT ANÔNIMO DENTRO DE POST DO X (!chataleatorio — Estilo 205127.jpg!)
+ */
+async function gerarPrintChatAnonimoX_V28({ autor, legenda = 'gente isso não existe KKKKK', falas = [] }) {
+  await prepararEmojisTexto(autor.nome, legenda, ...falas);
+  const w = 780;
+  const avUri = autor.avatarBuf ? bufferToDataUri(autor.avatarBuf) : await urlToDataUri(autor.avatarUrl);
+  const legLinhas = wrapRichLines(legenda, 38, 3);
+  const nRen = renderLinhaColoridaSvg({ texto: autor.nome, x: 118, y: 122, fontSize: 25, fill: '#ffffff', fontWeight: 'bold' });
+
+  const boxY = 194 + legLinhas.length * 36;
+  let by = boxY + 62;
+  let chatBubbles = '';
+  for (let i = 0; i < Math.min(8, falas.length); i++) {
+    const f = falas[i];
+    const isDir = i % 2 === 0;
+    const fl = wrapRichLines(f, 30, 3);
+    const maxL = Math.max(...fl.map(l => [...l].length), 5);
+    const bw = Math.min(460, Math.max(120, maxL * 15 + 42));
+    const bh = 28 + fl.length * 30;
+    const bx = isDir ? (w - 58 - bw) : 58;
+    chatBubbles += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="16" fill="${isDir ? '#facc55' : '#ffffff'}" stroke="${isDir ? '#78350f' : '#e5e7eb'}" stroke-width="1.8" />`;
+    fl.forEach((ln, li) => {
+      chatBubbles += renderLinhaColoridaSvg({ texto: ln, x: bx + 18, y: by + 32 + li * 30, fontSize: 21, fill: '#18181b', fontWeight: isDir ? 'bold' : 'normal' }).svg;
+    });
+    by += bh + 12;
+  }
+  const boxH = Math.max(220, (by - boxY) + 18);
+  const yMeta = boxY + boxH + 46;
+  const h = yMeta + 110;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs><clipPath id="caAv"><circle cx="68" cy="128" r="34" /></clipPath></defs>
+  <rect width="${w}" height="${h}" fill="#000000" />
+  <text x="32" y="54" fill="#ffffff" font-family="${FONT_STACK}" font-size="28" font-weight="bold">←   Post</text>
+  <text x="${w - 36}" y="54" text-anchor="end" fill="#ffffff" font-family="${FONT_STACK}" font-size="30" font-weight="bold">X</text>
+
+  ${avatarSvgV24(avUri, 68, 128, 34, autor.nome, 'caAv', '#27272a')}
+  ${nRen.svg}
+  <text x="118" y="154" fill="#71767b" font-family="${FONT_STACK}" font-size="21">${escRich(autor.arroba)}</text>
+  <rect x="${w - 166}" y="104" width="128" height="44" rx="22" fill="#ffffff" />
+  <text x="${w - 102}" y="133" text-anchor="middle" fill="#000000" font-family="${FONT_STACK}" font-size="20" font-weight="bold">Seguir</text>
+
+  ${legLinhas.map((ln, i) => renderLinhaColoridaSvg({ texto: ln, x: 32, y: 192 + i * 36, fontSize: 26, fill: '#e7e9ea', highlightMentions: true }).svg).join('')}
+
+  <!-- Beige Omegle/Stranger Chat Card -->
+  <rect x="32" y="${boxY}" width="${w - 64}" height="${boxH}" rx="22" fill="#fefce8" />
+  <text x="${w/2}" y="${boxY + 38}" text-anchor="middle" fill="#3f3f46" font-family="${FONT_STACK}" font-size="20" font-weight="bold">Connected to a stranger in Brazil! Say hi!</text>
+  ${chatBubbles}
+
+  <text x="32" y="${yMeta}" fill="#71767b" font-family="${FONT_STACK}" font-size="21">Agora · <tspan fill="#ffffff" font-weight="bold">322K</tspan> Visualizações</text>
+  <line x1="32" y1="${yMeta + 18}" x2="${w - 32}" y2="${yMeta + 18}" stroke="#2f3336" />
+  <text x="48" y="${yMeta + 56}" fill="#71767b" font-family="${FONT_STACK}" font-size="20">💬 104     🔁 299     <tspan fill="#f91880">♥</tspan> 14K     🔖 778</text>
+  <text x="32" y="${h - 18}" fill="#71767b" font-family="${FONT_STACK}" font-size="20">Postar sua resposta...</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
 module.exports = {
   obterAvatarPersonaIA,
   gerarPrintPerfilX_V24,
@@ -1015,5 +1208,9 @@ module.exports = {
   gerarPrintDMInterativaV24,
   gerarPrintEncontrarPessoasV24,
   gerarPrintWhatsAppChatV24,
+  gerarPrintEnqueteX_V28,
+  gerarPrintTendenciasX_V28,
+  gerarPrintChatAnonimoX_V28,
+  gerarPrintQuoteTweetV28,
   lerBufPath
 };

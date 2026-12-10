@@ -114,6 +114,7 @@ const { handleBotIAV23, comandoEstaRestritoNoGrupo, autoCardEstaAtivo, ALL_BOT_I
 const { handleRpgIAV24, ALL_RPG_IA_V24_COMMANDS } = require('./modules/rpgIAV24');
 const { handleCharacterAIV25, detectarRespostaDiretaCharacterAI, ALL_CAI_V25_COMMANDS } = require('./modules/characterAIV25');
 const { handleDonoV27, ALL_DONO_V27_COMMANDS } = require('./modules/donoV27');
+const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
 const { registrarContatoMensagem, limparLidsEmTexto } = require('./utils/jidResolver');
 const { gerarCardUniversalAutoAsync } = require('./utils/cardsV23');
 
@@ -131,7 +132,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -474,6 +475,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
   sock.ev.on('group-participants.update', async (update) => {
     try {
       await registrarParticipantsUpdateAuditoria(sock, update);
+      await processarEntradaSaidaV28(sock, update);
     } catch (e) {
       console.error('Erro auditoria participants:', e.message);
     }
@@ -534,7 +536,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v27.0 Multi-Contas, Video-Tweet GIF, Smart Insta/TikTok & MenuDono conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v28.0 Intergalactic/Viperion, Segurança Total ADM & Redes Pro conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -586,6 +588,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       try {
         const resSeg = await processarSegurancaEntrada(sock, from, msg, sender, pushName, texto, prefixoGrupo);
         if (resSeg?.bloquear) continue;
+        const resSeg28 = await processarSegurancaMensagemV28(sock, from, msg, sender, pushName, texto);
+        if (resSeg28?.bloquear) continue;
       } catch (e) {
         console.error('Erro no escudo v21:', e.message);
       }
@@ -767,6 +771,10 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         if (!executado && (ALL_LISTAS_COMMANDS.includes(cmd) || /^lista\d+$/i.test(cmd))) {
           await sock.sendMessage(from, { react: { text: '📜', key: msg.key } }).catch(() => {});
           executado = await handleListasComandosV21(cmd, ctx, CATEGORIAS);
+        }
+        if (!executado && ALL_SEGURANCA_V28_COMMANDS.includes(cmd)) {
+          await sock.sendMessage(from, { react: { text: '🛡️', key: msg.key } }).catch(() => {});
+          executado = await handleSegurancaV28(cmd, ctx);
         }
         if (!executado && ALL_SEGURANCA_V21_COMMANDS.includes(cmd)) {
           await sock.sendMessage(from, { react: { text: '🛡️', key: msg.key } }).catch(() => {});

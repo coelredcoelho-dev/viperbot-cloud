@@ -20,6 +20,10 @@ const {
   gerarPrintDMInterativaV24,
   gerarPrintEncontrarPessoasV24,
   gerarPrintWhatsAppChatV24,
+  gerarPrintEnqueteX_V28,
+  gerarPrintTendenciasX_V28,
+  gerarPrintChatAnonimoX_V28,
+  gerarPrintQuoteTweetV28,
   lerBufPath
 } = require('../utils/socialRenderV24');
 
@@ -40,7 +44,7 @@ const ALL_REDES_V23_COMMANDS = [
   'setverificado', 'setcorverificado', 'setnotainsta', 'setmusicainsta', 'setpronomeinsta', 'settemaapp',
   // Postar (sem limite de chars, foto/vídeo/áudio), Republicar, Responder & Curtir
   'tweet', 'tuitar', 'postarx', 'postarinsta', 'postarstory', 'postartiktok', 'publicarvideo', 'postfacil',
-  'respondertwitter', 'responderx', 'comentartweet', 'republicar', 'retweet', 'curtirtweet', 'curtirpost', 'dislike', 'descurtir', 'disliketweet', 'dislikepost', 'addfoto2', 'addimagem', 'editartweet', 'editartw', 'editarresposta', 'apagartweet', 'deletartweet', 'customtweet', 'personalizartweet', 'metricastweet',
+  'respondertwitter', 'responderx', 'comentartweet', 'republicar', 'retweet', 'curtirtweet', 'curtirpost', 'tweetia', 'citartweet', 'quote', 'enquetex', 'tendenciasx', 'chataleatorio', 'omegleprint', 'dislike', 'descurtir', 'disliketweet', 'dislikepost', 'addfoto2', 'addimagem', 'editartweet', 'editartw', 'editarresposta', 'apagartweet', 'deletartweet', 'customtweet', 'personalizartweet', 'metricastweet',
   // Timeline Interativa (Real + IA) para X, Instagram e TikTok!
   'timeline', 'timelinex', 'rolartimeline', 'rolarx', 'rolarinsta', 'rolartiktok', 'foru', 'timelineinsta', 'feedinsta', 'timelinetiktok', 'fyptiktok', 'recuperarperfil',
   // IAs comentando nos tweets como pessoas reais
@@ -1157,6 +1161,89 @@ async function handleRedesSociaisV23(cmd, ctx) {
     const png = await gerarPrintTweetThreadV24({ tweet: tweetAlvo, comentarios: tweetAlvo.comentarios || [], temaClaro: tweetAlvo.temaClaro });
     const sent = await enviarImagemSocial(sock, from, msg, png, decorarNatal('👎 Dislike Registrado!', `*${perf.nomeX}* deu dislike no post de *${tweetAlvo.nome}* (${tweetAlvo.dislikes} dislikes)!`));
     if (sent?.key) { tweetAlvo.sentKey = sent.key; tweetsPorMsgId.set(sent.key.id, tweetAlvo); }
+    return true;
+  }
+
+  // ==================== 7B. NOVAS FUNÇÕES INTELIGENTES DO TWITTER/X (v28!) ====================
+  if (cmd === 'tweetia') {
+    const tema = textoArg || 'algo engraçado ou interessante sobre o dia de hoje';
+    const sys = `Escreva 1 tweet super natural, criativo e envolvente em português do Brasil (máximo 200 caracteres, pode usar 1-2 hashtags) sobre: "${tema}". Retorne APENAS o texto do tweet sem aspas.`;
+    const textoGerado = await chamarLLMReal(sys, [], tema) || `Pensando aqui sobre ${tema}... alguém mais concorda ou só eu? ✨`;
+    return await handleRedesSociaisV23('tweet', { ...ctx, args: textoGerado.trim().split(/\s+/) });
+  }
+
+  if (cmd === 'citartweet' || cmd === 'quote') {
+    const qId = quotedInfo?.stanzaId;
+    const citado = (qId && tweetsPorMsgId.get(qId)) || ultimosTweetsGrupo.get(from);
+    if (!citado) {
+      await sock.sendMessage(from, { text: decorarNatal('Citar Tweet', '◈ Poste ou responda um tweet primeiro com *!citartweet seu comentário*!') }, { quoted: msg });
+      return true;
+    }
+    if (!textoArg) {
+      await sock.sendMessage(from, { text: decorarNatal('Citar Tweet', 'Escreva seu comentário! Ex: *!citartweet kkkk eu não acredito nisso*') }, { quoted: msg });
+      return true;
+    }
+    const avBuf = lerBufPath(perf.avatarPath);
+    const png = await gerarPrintQuoteTweetV28({
+      autor: { nome: perf.nomeX, arroba: perf.arrobaX, avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl, verificado: perf.verificado, corVerificado: perf.corVerificado },
+      textoComentario: textoArg,
+      citado,
+      temaClaro: perf.temaClaro
+    });
+    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('🔁 Quote Tweet!', `✦ *${perf.nomeX}* citou o post de *${citado.nome}*!`));
+    return true;
+  }
+
+  if (cmd === 'enquetex') {
+    const partes = textoArg.split('|').map(x => x.trim()).filter(Boolean);
+    if (partes.length < 3) {
+      await sock.sendMessage(from, { text: decorarNatal('📊 Enquete no X', 'Separe pergunta e opções com `|`:\n› *!enquetex Melhor tema do bot? | Intergalactic | Viperion | Os dois*') }, { quoted: msg });
+      return true;
+    }
+    const [pergunta, ...opcoes] = partes;
+    const avBuf = lerBufPath(perf.avatarPath);
+    const png = await gerarPrintEnqueteX_V28({
+      nome: perf.nomeX, arroba: perf.arrobaX, pergunta, opcoes,
+      avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl,
+      verificado: perf.verificado, corVerificado: perf.corVerificado, temaClaro: perf.temaClaro
+    });
+    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('📊 Enquete Publicada no X!', `✦ Enquete de *${perf.nomeX}*`));
+    return true;
+  }
+
+  if (cmd === 'tendenciasx') {
+    const tema = textoArg || 'Brasil, cultura pop, música, games e memes';
+    const sys = `Crie 5 Trending Topics realistas do X/Twitter em português do Brasil sobre: "${tema}". Retorne APENAS JSON array:\n[{"cat":"Entretenimento · Assunto do Momento","tag":"#HashtagOuAssunto","posts":"84,2 mil posts"}]`;
+    let itens = null;
+    const raw = await chamarLLMReal(sys, [], tema);
+    if (raw) { try { const m = raw.match(/\[[\s\S]*\]/); if (m) itens = JSON.parse(m[0]); } catch {} }
+    if (!Array.isArray(itens) || !itens.length) {
+      itens = [
+        { cat: 'Música · Assunto do Momento', tag: '#PlaylistDaNoite', posts: '68,4 mil posts' },
+        { cat: 'Games · Tendência', tag: 'Intergalactic', posts: '51,9 mil posts' },
+        { cat: 'Entretenimento', tag: '#SextouNoChat', posts: '44,1 mil posts' },
+        { cat: 'Cultura Pop', tag: 'Novas Séries 2026', posts: '31,7 mil posts' },
+        { cat: 'Tecnologia', tag: 'Inteligência Artificial', posts: '29,3 mil posts' }
+      ];
+    }
+    const png = await gerarPrintTendenciasX_V28({ itens });
+    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('🔥 Assuntos do Momento · X', '✦ Trending Topics atualizados!'));
+    return true;
+  }
+
+  if (cmd === 'chataleatorio' || cmd === 'omegleprint') {
+    const partes = textoArg.split('|').map(x => x.trim()).filter(Boolean);
+    if (partes.length < 3) {
+      await sock.sendMessage(from, { text: decorarNatal('💬 Chat Aleatório no X', 'Separe legenda e falas alternadas com `|`:\n› *!chataleatorio gente isso não existe KKKKK | VOCÊ TEM TWITTER? | MDS IA PERGUNTAR AGORA | CONEXÃO | A NÃO*') }, { quoted: msg });
+      return true;
+    }
+    const [legenda, ...falas] = partes;
+    const avBuf = lerBufPath(perf.avatarPath);
+    const png = await gerarPrintChatAnonimoX_V28({
+      autor: { nome: perf.nomeX, arroba: perf.arrobaX, avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl },
+      legenda, falas
+    });
+    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('💬 Print Chat Aleatório no X!', `✦ Postado por *${perf.nomeX}*`));
     return true;
   }
 

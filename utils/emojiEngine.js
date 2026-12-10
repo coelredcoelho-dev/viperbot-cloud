@@ -94,30 +94,46 @@ function escXml(str) {
 const ZERO_WIDTH_RE = /[\p{Mn}\p{Me}\p{Cf}\u034F\u115F\u1160\u17B4\u17B5\u200B-\u200F\u202A-\u202E\u2060-\u206F\u3164\uFE00-\uFE0F\uFEFF]/u;
 
 function medirLarguraTextoPuro(str, fontSize, isBold = false) {
-  const fatorBold = isBold ? 1.06 : 1.0;
+  const fatorBold = isBold ? 1.07 : 1.0;
   let w = 0;
   for (const ch of String(str || '')) {
     if (ZERO_WIDTH_RE.test(ch)) continue;
     const cp = ch.codePointAt(0);
-    // Para letras estilizadas (Math Bold/Script/Italic U+1D400..U+1D7FF), mede pela letra base NFKD!
-    let baseCh = ch;
-    if (cp >= 0x1D400 && cp <= 0x1D7FF) {
-      try {
-        const n = ch.normalize('NFKD');
-        if (n && n.length) baseCh = n[0];
-      } catch {}
+
+    // 1. Letras estilizadas (Mathematical Script/Bold/Fraktur/Double-Struck U+1D400..U+1D7FF e Letterlike U+2100..U+214F como ℴ, ℊ, ℋ, ℳ)
+    //    No librsvg/DejaVu/Noto, fontes cursivas e script são ~25-40% MAIS LARGAS que Latin comum!
+    if ((cp >= 0x1D400 && cp <= 0x1D7FF) || (cp >= 0x2100 && cp <= 0x214F)) {
+      let baseCh = ch;
+      try { const n = ch.normalize('NFKD'); if (n && n.length) baseCh = n[0]; } catch {}
+      const bcp = baseCh.codePointAt(0);
+      if (bcp >= 0x41 && bcp <= 0x5A) w += fontSize * 0.96; // Maiúsculas cursivas (𝓐, 𝒜) são bem largas!
+      else if ('ilI1'.includes(baseCh)) w += fontSize * 0.48;
+      else if ('mwMW'.includes(baseCh)) w += fontSize * 0.98;
+      else w += fontSize * 0.72;
+      continue;
     }
-    const bcp = baseCh.codePointAt(0);
-    if (baseCh === ' ') w += fontSize * 0.30;
-    else if ('ilI1|!.,;:\'`´˙·'.includes(baseCh)) w += fontSize * 0.30;
-    else if ('frtj()[]{}°'.includes(baseCh)) w += fontSize * 0.38;
-    else if ('MW@#%&QGDO'.includes(baseCh)) w += fontSize * 0.80;
-    else if ('mw'.includes(baseCh)) w += fontSize * 0.78;
-    else if (bcp >= 0x41 && bcp <= 0x5A) w += fontSize * 0.67;
-    else if (bcp >= 0x61 && bcp <= 0x7A) w += fontSize * 0.56;
-    else if (bcp >= 0x30 && bcp <= 0x39) w += fontSize * 0.58;
-    else if (cp > 0x024F) w += fontSize * 0.58; // Enfeites Tumblr / símbolos compactos
-    else w += fontSize * 0.56;
+
+    // 2. Hiragana, Katakana, CJK e símbolos asiáticos (ex: あ, の, ツ) ocupam largura cheia (1.0 em)!
+    if ((cp >= 0x3000 && cp <= 0x9FFF) || (cp >= 0xFF00 && cp <= 0xFFEF)) {
+      w += fontSize * 1.02;
+      continue;
+    }
+
+    // 3. Outros blocos Unicode estilizados/Tumblr (Cherokee, Georgiano, Símbolos diversos)
+    if (cp > 0x024F) {
+      w += fontSize * 0.78;
+      continue;
+    }
+
+    if (ch === ' ') w += fontSize * 0.34;
+    else if ('ilI1|!.,;:\'`´˙·'.includes(ch)) w += fontSize * 0.33;
+    else if ('frtj()[]{}°'.includes(ch)) w += fontSize * 0.44;
+    else if ('MW@#%&QGDO'.includes(ch)) w += fontSize * 0.86;
+    else if ('mw'.includes(ch)) w += fontSize * 0.84;
+    else if (cp >= 0x41 && cp <= 0x5A) w += fontSize * 0.72;
+    else if (cp >= 0x61 && cp <= 0x7A) w += fontSize * 0.60;
+    else if (cp >= 0x30 && cp <= 0x39) w += fontSize * 0.62;
+    else w += fontSize * 0.62;
   }
   return w * fatorBold;
 }
