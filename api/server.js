@@ -107,7 +107,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v28.1 · Kwami IA Fix & Intergalactic 24h</h1>
+  <h1>🐍 ViperBot v29 · Escudo Anti-Ban & Anti-Spam 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -151,6 +151,16 @@ function htmlPainel() {
   </div>
 
   <div class="card">
+    <h3>🛡️ Escudo Anti-Ban &amp; Anti-Spam (Proteção da Conta)</h3>
+    <p class="muted" id="txtAntiBan">Carregando proteção anti-spam...</p>
+    <button class="sec" onclick="mudarAntiBan('extremo')" style="border-color:#22c55e;color:#86efac;">🛡️ Ativar Modo EXTREMO (Ideal Pós-Restrição · 10 msgs/min)</button>
+    <button class="sec" onclick="mudarAntiBan('seguro')" style="border-color:#38bdf8;color:#7dd3fc;">✅ Ativar Modo SEGURO (Padrão · 18 msgs/min)</button>
+    <button class="sec" onclick="pausarGlobal(60)" style="border-color:#f59e0b;color:#fde68a;">⏸️ Pausar Todos os Envios (60 min · Resfriamento)</button>
+    <button class="sec" onclick="pausarGlobal(0)" style="border-color:#a78bfa;color:#ddd6fe;">▶️ Retomar Envios do Bot Agora</button>
+    <p id="msgAntiBan" class="muted"></p>
+  </div>
+
+  <div class="card">
     <h3>⏰ Monitor 24h (UptimeRobot)</h3>
     <p class="muted">Use o link <code>${'https://SEU-LINK-AQUI/health'}</code> no UptimeRobot a cada 5 minutos para manter o plano gratuito sempre acordado.</p>
   </div>
@@ -164,6 +174,36 @@ function salvarSenhaLocal() {
   const el = document.getElementById('inpSenha');
   if (el) try { el.value = sessionStorage.getItem('viper_painel_senha') || ''; } catch {}
 })();
+
+async function mudarAntiBan(modo) {
+  const msg = document.getElementById('msgAntiBan');
+  const senha = (document.getElementById('inpSenha') || {}).value || '';
+  msg.textContent = 'Aplicando modo ' + modo + '...';
+  try {
+    const r = await fetch('/cloud/antiban', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senha, modo })
+    });
+    const d = await r.json();
+    msg.textContent = d.ok ? ('Pronto! Modo ' + modo.toUpperCase() + ' ativado!') : ('Aviso: ' + (d.erro || 'Falha'));
+    atualizar();
+  } catch (e) { msg.textContent = 'Erro: ' + e.message; }
+}
+
+async function pausarGlobal(mins) {
+  const msg = document.getElementById('msgAntiBan');
+  const senha = (document.getElementById('inpSenha') || {}).value || '';
+  msg.textContent = mins > 0 ? ('Pausando envios por ' + mins + ' min...') : 'Retomando envios...';
+  try {
+    const r = await fetch('/cloud/pausar-global', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senha, minutos: mins })
+    });
+    const d = await r.json();
+    msg.textContent = d.ok ? d.mensagem : ('Aviso: ' + (d.erro || 'Falha'));
+    atualizar();
+  } catch (e) { msg.textContent = 'Erro: ' + e.message; }
+}
 
 async function reconectarSocket() {
   const msg = document.getElementById('msgBackup');
@@ -214,6 +254,14 @@ async function atualizar() {
       '<br><b>Mensagens recebidas:</b> ' + (d.totalMensagensRecebidas || 0) + ' &nbsp;|&nbsp; <b>Comandos:</b> ' + (d.totalComandosExecutados || 0) +
       '<br><b>Última msg recebida:</b> ' + (d.ultimaMensagemEm ? new Date(d.ultimaMensagemEm).toLocaleString('pt-BR') : 'Nenhuma ainda') +
       (d.errosDecrypt ? '<br><span style="color:#fde68a;"><b>⚠️ Erros decrypt (CIPHERTEXT):</b> ' + d.errosDecrypt + '</span>' : '');
+    if (d.antiBan) {
+      const ab = d.antiBan;
+      document.getElementById('txtAntiBan').innerHTML =
+        '<b>Modo:</b> ' + ab.modo.toUpperCase() + ' &nbsp;|&nbsp; <b>Risco:</b> ' + ab.risco +
+        '<br><b>Ritmo atual:</b> ' + ab.msgsMin + ' / ' + ab.limiteMin + ' msgs por minuto (Fila: ' + ab.filaAtual + ')' +
+        '<br><b>Comandos bloqueados por flood:</b> ' + (ab.totalCmdsBloqueados || 0) +
+        (ab.pausado ? '<br><span style="color:#fde68a;"><b>⏸️ PAUSADO por mais ' + ab.pausadoMinRestantes + ' min</b></span>' : '');
+    }
   } catch (e) {}
 }
 
@@ -355,7 +403,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v28.1 Cloud',
+      bot: 'ViperBot v29 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
@@ -377,6 +425,7 @@ async function handleRequest(req, res) {
       totalMensagensRecebidas: botState.totalMensagensRecebidas,
       totalComandosExecutados: botState.totalComandosExecutados,
       errosDecrypt: botState.errosDecrypt,
+      antiBan: typeof botState.getAntiBanResumoFn === 'function' ? botState.getAntiBanResumoFn() : null,
       uptimeSegundos: Math.floor(process.uptime())
     });
   }
@@ -435,6 +484,25 @@ async function handleRequest(req, res) {
   if (rota === '/cloud/backup' && req.method === 'POST') {
     const resBkp = await backupCompletoNuvem();
     return enviarJson(res, 200, resBkp);
+  }
+
+  if (rota === '/cloud/antiban' && req.method === 'POST') {
+    const body = await lerJsonBody(req);
+    if (process.env.PAINEL_SENHA && body.senha !== process.env.PAINEL_SENHA) {
+      return enviarJson(res, 403, { ok: false, erro: 'Digite sua PAINEL_SENHA no campo acima primeiro.' });
+    }
+    if (typeof botState.setModoAntiBanFn === 'function') botState.setModoAntiBanFn(body.modo || 'seguro');
+    return enviarJson(res, 200, { ok: true, modo: body.modo || 'seguro' });
+  }
+
+  if (rota === '/cloud/pausar-global' && req.method === 'POST') {
+    const body = await lerJsonBody(req);
+    if (process.env.PAINEL_SENHA && body.senha !== process.env.PAINEL_SENHA) {
+      return enviarJson(res, 403, { ok: false, erro: 'Digite sua PAINEL_SENHA no campo acima primeiro.' });
+    }
+    const mins = Math.max(0, Math.min(1440, parseInt(body.minutos, 10) || 0));
+    if (typeof botState.setPausaGlobalFn === 'function') botState.setPausaGlobalFn(mins);
+    return enviarJson(res, 200, { ok: true, mensagem: mins > 0 ? `Bot pausado por ${mins} min para resfriamento!` : 'Envios retomados com segurança!' });
   }
 
   if (rota === '/cloud/reconectar' && req.method === 'POST') {

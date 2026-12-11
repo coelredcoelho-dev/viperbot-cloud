@@ -625,11 +625,14 @@ async function handleMenus(cmd, ctx) {
 
     setTimeout(async () => {
       try {
-        await enviarAudioAleatorioMenu(sock, from, msg);
+        const { permitirDisparoAutomatico } = require('../utils/antiBanShield');
+        if (permitirDisparoAutomatico(from)) {
+          await enviarAudioAleatorioMenu(sock, from, msg);
+        }
       } catch (e) {
         console.error('[AUDIO MENU FALHA]', e.message);
       }
-    }, 600);
+    }, 2200);
 
     return true;
   }

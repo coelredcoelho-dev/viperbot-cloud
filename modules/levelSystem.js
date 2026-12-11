@@ -136,6 +136,7 @@ async function registrarAtividadeMensagem(sock, from, msg, sender, pushName, tex
   saveDB('level_por_grupo', dbAll);
 
   if (subiu && contarLevel) {
+    try { if (!require('../utils/antiBanShield').permitirDisparoAutomatico(from)) return; } catch {}
     const nomeLimpo = resolverNomeLimpo(sender, u.nome || pushName);
     let avUrl = null;
     try { avUrl = await sock.profilePictureUrl(sender, 'image'); } catch {}

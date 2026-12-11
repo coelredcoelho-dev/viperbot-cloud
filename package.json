@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "28.1.0",
-  "description": "ViperBot v28.0 - Tema Dual Intergalactic/Viperion, Layout Limpo Ficha, Musica Pablo + Fix Foto/Audio Menu, Verificado Alinhado, Seguranca 100% ADM (Black List Lote + Simbolos + Anti-Raid + Recepcao) & Redes Pro IA",
+  "version": "29.0.0",
+  "description": "ViperBot v29.0 - Escudo Anti-Ban & Anti-Spam WhatsApp, Fila Humanizada de Envios, Anti-Flood Universal de Comandos, Modo Extremo Pos-Restricao & Fix Regex",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

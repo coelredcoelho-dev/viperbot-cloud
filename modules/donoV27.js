@@ -83,6 +83,8 @@ async function handleDonoV27(cmd, ctx) {
       `╰ 𓂃 ࣪˖ ◈ »\n\n` +
       `╭─ ୨ৎ ⚙️ *${estilizarBoldItalic('Sistema & Controle Total')}* ✧\n` +
       `│ ✦ *!backupagora* — Força backup completo (Bancos + Mídias + Snapshot)\n` +
+      `│ ✦ *!modoantiban <seguro/extremo/normal/status>* — Escudo Anti-Ban WhatsApp\n` +
+      `│ ✦ *!pausarbotglobal [min]* / *!retomarbotglobal* — Pausa/retoma o bot todo\n` +
       `│ ✦ *!statussistema* — RAM, Uptime, Mensagens, Erros Decrypt & Nuvem\n` +
       `│ ✦ *!broadcastgrupos <aviso>* — Envia comunicado em todos os grupos\n` +
       `│ ✦ *!setstatusbio <texto>* — Altera o Recado (Bio) do WhatsApp do bot\n` +
@@ -256,7 +258,7 @@ async function handleDonoV27(cmd, ctx) {
         try {
           await sock.sendMessage(gid, { text: decorarNatal('📢 Comunicado Oficial', textoArg) });
           env++;
-          await new Promise(r => setTimeout(r, 900));
+          await new Promise(r => setTimeout(r, 6500 + Math.floor(Math.random() * 2500)));
         } catch {}
       }
       await sock.sendMessage(from, { text: decorarNatal('Broadcast Concluído!', `✦ Comunicado enviado para *${env}/${ids.length}* grupo(s)!`) }, { quoted: msg });

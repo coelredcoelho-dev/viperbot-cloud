@@ -120,14 +120,14 @@ async function handleDownloads(cmd, ctx) {
       text: decorarNatal('🎨 Buscando Pack de Figurinhas...', `◈ Procurando e montando 5 figurinhas para *"${query}"*...`)
     }, { quoted: msg });
     try {
-      const packs = await buscarPackFigurinhas(query, 5, { packname: `ViperBot · ${query.slice(0, 14)}`, author: pushName || 'ViperBot' });
+      const packs = await buscarPackFigurinhas(query, 4, { packname: `ViperBot · ${query.slice(0, 14)}`, author: pushName || 'ViperBot' });
       if (!packs.length) {
         await sock.sendMessage(from, { text: decorarNatal('Pack de Figurinhas', `✕ Não encontrei figurinhas prontas para *"${query}"*. Tente outro termo!`) }, { quoted: msg });
         return true;
       }
       for (const webp of packs) {
         await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
-        await new Promise(r => setTimeout(r, 350));
+        await new Promise(r => setTimeout(r, 1800));
       }
     } catch (err) {
       await sock.sendMessage(from, { text: decorarNatal('Erro Pack Figurinhas', `✕ ${err.message}`) }, { quoted: msg });

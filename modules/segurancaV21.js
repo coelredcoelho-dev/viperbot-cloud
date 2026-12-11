@@ -344,13 +344,15 @@ async function checarNSFWComGeminiSeConfigurado(jpegThumbBuf) {
 }
 
 async function apagarMensagensLoteSeguro(sock, from, keys = []) {
+  // Limita a 20 exclusões humanizadas por rajada (evita alerta de spam/automação no WhatsApp do bot!)
+  const loteSeguro = keys.slice(-20);
   let apagadas = 0;
-  for (const k of keys) {
+  for (const k of loteSeguro) {
     if (!k?.id) continue;
     try {
       await sock.sendMessage(from, { delete: k });
       apagadas++;
-      if (apagadas % 8 === 0) await new Promise(r => setTimeout(r, 250));
+      await new Promise(r => setTimeout(r, 700 + Math.floor(Math.random() * 300)));
     } catch {}
   }
   return apagadas;

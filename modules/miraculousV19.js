@@ -173,7 +173,7 @@ async function processarEventosV19(sock, from, msg, sender, pushName, texto) {
     const cooldownOk = agora - (kdb[sender].ultimoEspontaneo || 0) > 10 * 60 * 1000;
     const kw = KWAMI_BY_ID.get(ident.kwamiId);
 
-    if (kw && cooldownOk && (kdb[sender].fome <= 35 || kCount >= 18)) {
+    if (kw && cooldownOk && (kdb[sender].fome <= 35 || kCount >= 18) && require('../utils/antiBanShield').permitirDisparoAutomatico(from)) {
       contadorKwamiEspontaneo.set(`${from}_${sender}`, 0);
       kdb[sender].ultimoEspontaneo = agora;
       saveDB('kwamis_users', kdb);
@@ -207,7 +207,7 @@ async function processarEventosV19(sock, from, msg, sender, pushName, texto) {
   if (evDb[from]?.ativo) {
     const n = (contadorEventosGrupo.get(from) || 0) + 1;
     contadorEventosGrupo.set(from, n);
-    if (n >= 22) {
+    if (n >= 22 && require('../utils/antiBanShield').permitirDisparoAutomatico(from)) {
       contadorEventosGrupo.set(from, 0);
       const ev = escolher(EVENTOS_ALEATORIOS_POOL);
       await sock.sendMessage(from, {

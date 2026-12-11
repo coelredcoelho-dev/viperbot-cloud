@@ -116,6 +116,16 @@ const { handleCharacterAIV25, detectarRespostaDiretaCharacterAI, ALL_CAI_V25_COM
 const { handleDonoV27, ALL_DONO_V27_COMMANDS } = require('./modules/donoV27');
 const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
 const { registrarContatoMensagem, limparLidsEmTexto } = require('./utils/jidResolver');
+const {
+  ALL_ANTIBAN_V29_COMMANDS,
+  getResumoAntiBan,
+  setAntiBanCfg,
+  permitirDisparoAutomatico,
+  podeResponderComandoInvalido,
+  avaliarAntiFloodComandoUniversal,
+  enfileirarEnvioSeguro,
+  handleAntiBanV29
+} = require('./utils/antiBanShield');
 const { gerarCardUniversalAutoAsync } = require('./utils/cardsV23');
 
 // Lista limpa de comandos principais priorizados para sugestão quando o usuário digita errado
@@ -132,7 +142,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -331,6 +341,9 @@ setInterval(() => {
 botState.reconectarFn = () => reconectarSocketLimpo('Reconexão solicitada pelo Painel Web');
 botState.resetarSessaoFn = () => resetarSessaoEReconectar('Reset solicitado pelo Painel Web');
 botState.limparBadMacFn = () => limparBadMacEReconectar();
+botState.getAntiBanResumoFn = () => getResumoAntiBan();
+botState.setModoAntiBanFn = (modo) => setAntiBanCfg({ modo, overrides: {} });
+botState.setPausaGlobalFn = (mins) => setAntiBanCfg({ pausadoGlobalAte: mins > 0 ? (Date.now() + mins * 60 * 1000) : 0 });
 
 async function aguardarSocketAberto(timeoutMs = 12000) {
   const inicio = Date.now();
@@ -387,24 +400,28 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
   sock.sendMessage = async (jid, content, ...restArgs) => {
     let payload = content;
     if (payload && typeof payload === 'object') {
-      if (typeof payload.text === 'string' && /@lid|@\d{14,17}/i.test(payload.text)) {
+      if (typeof payload.text === 'string' && /@lid|[@+]\d{12,18}\b/i.test(payload.text)) {
         payload = { ...payload, text: limparLidsEmTexto(payload.text) };
       }
-      if (typeof payload.caption === 'string' && /@lid|@\d{14,17}/i.test(payload.caption)) {
+      if (typeof payload.caption === 'string' && /@lid|[@+]\d{12,18}\b/i.test(payload.caption)) {
         payload = { ...payload, caption: limparLidsEmTexto(payload.caption) };
       }
     }
-    const res = await originalSendMessage(jid, payload, ...restArgs);
-    if (res?.key?.id) registrarMensagemBot(res.key.id, res.message);
-    return res;
+    return enfileirarEnvioSeguro(sock, jid, payload, async () => {
+      const res = await originalSendMessage(jid, payload, ...restArgs);
+      if (res?.key?.id) registrarMensagemBot(res.key.id, res.message);
+      return res;
+    });
   };
 
   const originalRelayMessage = sock.relayMessage.bind(sock);
   sock.relayMessage = async (jid, message, opts = {}) => {
-    if (opts?.messageId) registrarMensagemBot(opts.messageId, message);
-    const id = await originalRelayMessage(jid, message, opts);
-    if (id) registrarMensagemBot(id, message);
-    return id;
+    return enfileirarEnvioSeguro(sock, jid, { text: 'interactive' }, async () => {
+      if (opts?.messageId) registrarMensagemBot(opts.messageId, message);
+      const id = await originalRelayMessage(jid, message, opts);
+      if (id) registrarMensagemBot(id, message);
+      return id;
+    });
   };
 
   const ehAmbienteNuvem = !process.stdin.isTTY || Boolean(process.env.RENDER || process.env.KOYEB || process.env.RAILWAY_ENVIRONMENT || process.env.CLOUD === '1');
@@ -536,7 +553,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v28.1 Kwami IA Corrigida, Intergalactic/Viperion & Segurança Pro conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v29.0 Escudo Anti-Ban, Fila Humanizada & Anti-Flood Universal conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -627,7 +644,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       // Detecta prefixo configurado no grupo (ou '!' como fallback seguro)
       const usouPrefixoGrupo = texto.startsWith(prefixoGrupo);
       const usouExclamacao = prefixoGrupo !== '!' && texto.startsWith('!');
-      const usouBarraKwami = /^\/(opinar|reclamar|surpreender|preferencias|preferências|humor|humorkwami)/i.test(texto);
+      const usouBarraKwami = /^\/(opinar|reclamar|surpreender|preferencias|preferências|humor|humorkwami)\b/i.test(texto);
       const ehComando = usouPrefixoGrupo || usouExclamacao || usouBarraKwami;
 
       if (!ehComando) {
@@ -663,9 +680,9 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           console.error('Erro em eventos v19:', e.message);
         }
 
-        // 2C-v20. Portal Automático de Notícias/Tweets de Paris (quando !noticiasparis on no grupo!)
+        // 2C-v20. Portal Automático de Notícias/Tweets de Paris (respeita Escudo Anti-Ban!)
         try {
-          await processarMidiaParisAuto(sock, from, msg, texto);
+          if (permitirDisparoAutomatico(from)) await processarMidiaParisAuto(sock, from, msg, texto);
         } catch (e) {
           console.error('Erro em MidiaParis v20:', e.message);
         }
@@ -677,7 +694,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
 
         // 2C-v23. Família 2.0 XP passivo + Spawn Pokémon + respondertwitter natural + Jogo da Velha (1-9) / Akinator IA!
         try { registrarInteracaoFamilia(sender); } catch {}
-        try { await processarSpawnPokemonMensagem(sock, from, msg); } catch {}
+        try { if (permitirDisparoAutomatico(from)) await processarSpawnPokemonMensagem(sock, from, msg); } catch {}
         try {
           if (await detectarResponderTwitterNatural(sock, from, msg, sender, pushName, texto)) continue;
         } catch {}
@@ -697,9 +714,9 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           if (consumido) continue;
         } catch {}
 
-        // 4. Processa os Automáticos do grupo (Auto-Figurinha, Auto-Reação, Auto-Resposta, Auto-Akuma, Auto-Golds, Auto-Kwami, Auto-AntiFlood, Auto-AntiLink)
+        // 4. Processa os Automáticos do grupo (respeita Escudo Anti-Ban!)
         try {
-          await processarAutomaticosMensagem(sock, from, msg, sender, pushName, texto, enviarFalaKwamiAuto);
+          if (permitirDisparoAutomatico(from)) await processarAutomaticosMensagem(sock, from, msg, sender, pushName, texto, enviarFalaKwamiAuto);
         } catch {}
         continue;
       }
@@ -715,6 +732,19 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       if (!/^[a-z0-9à-ÿ_-]+$/i.test(cmd)) continue;
 
       const args = partes;
+
+      // 🛡️ ESCUDO UNIVERSAL ANTI-BAN & ANTI-FLOOD DE COMANDOS (Protege a conta contra restrição de spam!)
+      try {
+        const resAntiBan = await avaliarAntiFloodComandoUniversal(sock, from, msg, sender, cmd, ehGrupo);
+        if (!resAntiBan.permitir) {
+          if (resAntiBan.avisoUnico) {
+            await sock.sendMessage(from, { text: resAntiBan.avisoUnico }, { quoted: msg }).catch(() => {});
+          }
+          continue;
+        }
+      } catch (e) {
+        console.error('Erro no Escudo Anti-Ban:', e.message);
+      }
 
       // 🔒 Checa se ADMs restringiram este comando ou categoria neste grupo!
       const motivoRestr = comandoEstaRestritoNoGrupo(from, cmd, CATEGORIAS);
@@ -771,6 +801,9 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         if (!executado && (ALL_LISTAS_COMMANDS.includes(cmd) || /^lista\d+$/i.test(cmd))) {
           await sock.sendMessage(from, { react: { text: '📜', key: msg.key } }).catch(() => {});
           executado = await handleListasComandosV21(cmd, ctx, CATEGORIAS);
+        }
+        if (!executado && ALL_ANTIBAN_V29_COMMANDS.includes(cmd)) {
+          executado = await handleAntiBanV29(cmd, ctx);
         }
         if (!executado && ALL_SEGURANCA_V28_COMMANDS.includes(cmd)) {
           await sock.sendMessage(from, { react: { text: '🛡️', key: msg.key } }).catch(() => {});
@@ -870,8 +903,9 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           }
         }
 
-        // 3. COMANDO NÃO EXISTE -> REAGE COM ❓ E SUGERE COMANDOS PARECIDOS COM BOTÕES CLICÁVEIS!
+        // 3. COMANDO NÃO EXISTE -> Com proteção anti-spam (máx 1 aviso a cada 45s por usuário)!
         if (!executado) {
+          if (!podeResponderComandoInvalido(from, sender)) continue;
           await sock.sendMessage(from, { react: { text: '❓', key: msg.key } }).catch(() => {});
           const parecidas = sugerirComandosParecidos(cmd, COMANDOS_PARA_SUGESTAO, 4);
 
