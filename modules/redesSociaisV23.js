@@ -1032,7 +1032,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     ultimosTweetsGrupo.set(from, tweetObj);
     if (sent?.key?.id) {
       tweetsPorMsgId.set(sent.key.id, tweetObj);
-      if (tweetsPorMsgId.size > 150) tweetsPorMsgId.delete(tweetsPorMsgId.keys().next().value);
+      if (tweetsPorMsgId.size > 25) tweetsPorMsgId.delete(tweetsPorMsgId.keys().next().value);
     }
     return true;
   }

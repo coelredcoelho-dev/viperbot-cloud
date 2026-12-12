@@ -42,6 +42,8 @@ const { ALL_BOT_IA_V23_COMMANDS } = require('./botIAV23');
 const { ALL_RPG_IA_V24_COMMANDS } = require('./rpgIAV24');
 const { ALL_CAI_V25_COMMANDS } = require('./characterAIV25');
 const { ALL_DONO_V27_COMMANDS } = require('./donoV27');
+const { LISTA_MENU_PLAQUINHAS } = require('./plaquinhasV30');
+const { ALL_BRINCADEIRAS_V30_COMMANDS } = require('./brincadeirasV30');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 const MENU_MEDIA_INTERGALACTIC = path.join(__dirname, '..', 'assets', 'menu_intergalactic.jpg');
@@ -62,7 +64,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -74,6 +76,19 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVAS CATEGORIAS v30 · PLAQUINHAS & +110 BRINCADEIRAS INTERATIVAS ===
+  {
+    cmd: 'menuplaquinhas',
+    nome: 'Plaquinhas & Placas Meme c/ Foto (35+ Modelos)',
+    sub: 'Estilo !naodenemagua, !placacustom, !naoalimente, !caloteiro, !procuradovivo & muito mais!',
+    lista: LISTA_MENU_PLAQUINHAS
+  },
+  {
+    cmd: 'menubrincadeiras',
+    nome: 'Brincadeiras & Interativos v30 (+110 Comandos)',
+    sub: 'Ações c/ @membro, 30 Medidores, Julgamento, Leilão, Duelos, Roleta, Verdade & Desafios!',
+    lista: ALL_BRINCADEIRAS_V30_COMMANDS
+  },
   // === NOVA CATEGORIA v25 · CHARACTER.AI (c.ai) COM MEMÓRIA & SALAS EM GRUPO ===
   {
     cmd: 'menucai',

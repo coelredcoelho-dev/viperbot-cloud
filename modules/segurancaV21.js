@@ -24,7 +24,7 @@ const CORE_SEG_COMMANDS = [
   'apagarmensagem', 'apagarrepetidas', 'apagarduplicadas', 'limparchat', 'apagartudo', 'varrerchat', 'apagardemembro',
   // Blacklist / Whitelist / Castigo 5m / Anti-PV / Limites
   'blacklist', 'unblacklist', 'whitelist', 'unwhitelist',
-  'mutarbot', 'desmutarbot', 'denunciarpv', 'avisoantipv',
+  'mutarbot', 'desmutarbot', 'desbloquear', 'liberar', 'denunciarpv', 'avisoantipv',
   'setcooldownapi', 'setlimitecmd', 'setanti18nivel', 'pausarcomandos'
 ];
 
@@ -304,7 +304,7 @@ function registrarMensagemCacheChat(from, msg, sender, texto) {
     mediaSig: sig.mediaSig,
     ts: Date.now()
   });
-  if (arr.length > 1500) arr.splice(0, arr.length - 1500);
+  if (arr.length > 450) arr.splice(0, arr.length - 450);
 }
 
 // ==================== DETECTOR ANTI-18+ INTELIGENTE (ZERO FALSOS POSITIVOS!) ====================
@@ -1273,16 +1273,23 @@ async function handleSegurancaV21(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'mutarbot' || cmd === 'desmutarbot') {
+  if (['mutarbot', 'desmutarbot', 'desbloquear', 'liberar'].includes(cmd)) {
     if (!mentioned) {
       await sock.sendMessage(from, { text: decorarNatal('Ignorar/Liberar Usuário no Bot', `Marque alguém! Ex: *!${cmd} @membro 5*`) }, { quoted: msg });
       return true;
     }
     const kD = `${from}:${numLimpo(mentioned)}`;
-    if (cmd === 'desmutarbot') {
+    if (cmd === 'desmutarbot' || cmd === 'desbloquear' || cmd === 'liberar') {
       userIgnoredUntil.delete(kD);
       raiderDropSet.delete(kD);
-      await sock.sendMessage(from, { text: decorarNatal('Usuário Liberado!', `✦ O bot voltou a ler comandos de @${numLimpo(mentioned)}!`), mentions: [mentioned] }, { quoted: msg });
+      try { require('../utils/antiBanShield').liberarUsuarioAntiBan(from, mentioned); } catch {}
+      try {
+        const { cfg: c28 } = getCfgV28(from);
+        if (Array.isArray(c28.lockdownMembros)) {
+          setCfgV28(from, { lockdownMembros: c28.lockdownMembros.filter(x => x !== numLimpo(mentioned)) });
+        }
+      } catch {}
+      await sock.sendMessage(from, { text: decorarNatal('✅ Usuário 100% Liberado!', `✦ Todos os bloqueios, castigos, cooldowns e lockdown de *${resolverArrobaOuNome(mentioned, 'Membro')}* foram removidos neste grupo!`), mentions: [mentioned] }, { quoted: msg });
     } else {
       const mins = Math.max(1, Math.min(120, parseInt(args[1], 10) || 5));
       userIgnoredUntil.set(kD, { ate: Date.now() + mins * 60 * 1000, motivo: `Silenciado por ADM ${pushName}`, avisado: true });
@@ -1371,6 +1378,7 @@ async function handleSegurancaV21(cmd, ctx) {
     if (ac === 'clear_mutes') {
       for (const k of [...userIgnoredUntil.keys()]) if (k.startsWith(`${from}:`)) userIgnoredUntil.delete(k);
       for (const k of [...raiderDropSet.keys()]) if (k.startsWith(`${from}:`)) raiderDropSet.delete(k);
+      try { require('../utils/antiBanShield').liberarUsuarioAntiBan(from, ''); } catch {}
       await sock.sendMessage(from, { text: decorarNatal('Castigos Limpos', '✦ Todos os usuários em castigo de 5min foram liberados!') }, { quoted: msg });
       return true;
     }

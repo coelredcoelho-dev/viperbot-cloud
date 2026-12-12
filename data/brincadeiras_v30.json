@@ -1,0 +1,729 @@
+{
+  "acoes": [
+    [
+      "tapao",
+      "Tapão Cômico",
+      "{user} deu um tapão de desenho animado em {alvo} que fez estrelinhas girarem em volta da cabeça!"
+    ],
+    [
+      "empurrar",
+      "Empurrão Brincalhão",
+      "{user} deu um empurrãozinho de zueira em {alvo} direto pro sofá!"
+    ],
+    [
+      "cutucar",
+      "Cutucada Insistente",
+      "{user} ficou cutucando o ombro de {alvo} sem parar até conseguir atenção!"
+    ],
+    [
+      "morder",
+      "Mordidinha",
+      "{user} deu uma mordidinha inesperada no braço de {alvo} e saiu correndo rindo!"
+    ],
+    [
+      "cosquinha",
+      "Ataque de Cócegas",
+      "{user} lançou um ataque implacável de cócegas em {alvo} — rendição imediata!"
+    ],
+    [
+      "sequestrar",
+      "Sequestro pro Rolê",
+      "{user} colocou {alvo} no ombro e sequestrou direto pra ir tomar sorvete!"
+    ],
+    [
+      "jogarconfete2",
+      "Canhão de Glitter",
+      "{user} disparou um canhão de glitter brilhante em {alvo} — vai demorar 3 meses pra sair!"
+    ],
+    [
+      "almofadada",
+      "Guerra de Travesseiro",
+      "{user} acertou uma travesseirada épica em {alvo} levantando pena pra todo lado!"
+    ],
+    [
+      "baterpalma",
+      "Palmas Irônicas",
+      "{user} bateu palmas bem devagarinho pra proeza lendária de {alvo}! 👏"
+    ],
+    [
+      "reverencia",
+      "Reverência Real",
+      "{user} fez uma reverência solene digna da realeza diante de {alvo}! 👑"
+    ],
+    [
+      "carregar",
+      "Carregar no Colo",
+      "{user} pegou {alvo} no colo estilo cena de filme enquanto a trilha sonora tocava!"
+    ],
+    [
+      "chutarbola",
+      "Bola na Cara",
+      "{user} chutou a bola com força demais e acertou em cheio em {alvo}! ⚽"
+    ],
+    [
+      "darbolo",
+      "Fatia de Bolo",
+      "{user} entregou uma fatia gigante de bolo de chocolate quentinho para {alvo}! 🍰"
+    ],
+    [
+      "darcafe",
+      "Café Urgente",
+      "{user} preparou um balde de café forte pra ressuscitar {alvo} hoje! ☕"
+    ],
+    [
+      "darflores",
+      "Buquê Especial",
+      "{user} entregou um buquê lindo de flores brilhantes para {alvo}! 💐"
+    ],
+    [
+      "darchocolate",
+      "Caixa de Bombom",
+      "{user} deu uma caixa inteira de chocolates importados para {alvo}! 🍫"
+    ],
+    [
+      "daragua",
+      "Hidrate-se!",
+      "{user} obrigou {alvo} a beber um copão de água gelada agora mesmo! 💧"
+    ],
+    [
+      "cobrir",
+      "Cobertor Quentinho",
+      "{user} enrolou {alvo} num cobertor fofinho tipo sushi pra descansar! 🛌"
+    ],
+    [
+      "acordar",
+      "Despertador Humano",
+      "{user} bateu duas tampas de panela perto do ouvido de {alvo}: ACORDAAA!! ⏰"
+    ],
+    [
+      "esconder",
+      "Esconderijo Secreto",
+      "{user} puxou {alvo} pro esconderijo secreto fugindo das responsabilidades!"
+    ],
+    [
+      "hipnotizar",
+      "Hipnose Mágica",
+      "{user} balançou um relógio brilhante hipnotizando {alvo} para pagar o lanche da galera! 🌀"
+    ],
+    [
+      "jogarneve",
+      "Bola de Neve",
+      "{user} acertou uma bola de neve geladinha bem no meio da testa de {alvo}! ❄️"
+    ],
+    [
+      "jogarpipoca",
+      "Chuva de Pipoca",
+      "{user} jogou pipoca em {alvo} enquanto assistia o drama do chat ao vivo! 🍿"
+    ],
+    [
+      "darcarona",
+      "Carona VIP",
+      "{user} buscou {alvo} de conversível tocando música no volume máximo! 🚗"
+    ],
+    [
+      "tirarfoto",
+      "Paparazzi!",
+      "{user} tirou uma foto surpresa de {alvo} no ângulo mais aleatório possível! 📸"
+    ],
+    [
+      "emprestarfone",
+      "Dividir o Fone",
+      "{user} colocou um lado do fone no ouvido de {alvo} pra ouvirem a música favorita juntos! 🎧"
+    ],
+    [
+      "puxarorelha",
+      "Puxão de Orelha",
+      "{user} deu um puxão de orelha de brincadeira em {alvo} por sumir do grupo!"
+    ],
+    [
+      "roubarlanche",
+      "Assalto à Geladeira",
+      "{user} passou correndo e roubou a última batata frita do prato de {alvo}! 🍟"
+    ],
+    [
+      "darmedalha",
+      "Medalha de Honra",
+      "{user} colocou uma medalha de ouro brilhante no pescoço de {alvo}! 🏅"
+    ],
+    [
+      "daroscar",
+      "Entrega do Oscar",
+      "{user} entregou o Oscar de Melhor Personagem do Ano para {alvo}! 🏆"
+    ],
+    [
+      "jogarbalao",
+      "Balão d'Água",
+      "{user} arremessou um balão d'água certeiro que estourou em {alvo}! 💦"
+    ],
+    [
+      "convidardanca",
+      "Convite pra Dança",
+      "{user} estendeu a mão chamando {alvo} pro centro da pista de dança! 🪩"
+    ],
+    [
+      "segurarvela",
+      "Segurando Vela",
+      "{user} acendeu uma vela gigante de 2 metros do lado de {alvo}! 🕯️"
+    ],
+    [
+      "batercontinencia",
+      "Continência",
+      "{user} bateu continência respeitosa para o(a) comandante {alvo}! 🫡"
+    ],
+    [
+      "darbencao",
+      "Bênção da Sorte",
+      "{user} lançou uma chuva de sorte +999 em cima de {alvo} pro resto da semana! ✨"
+    ]
+  ],
+  "medidores": [
+    [
+      "medidordrama",
+      "Medidor de Drama",
+      "drama nível novela das 9"
+    ],
+    [
+      "medidorfofoca",
+      "Medidor de Fofoca",
+      "radar de fofoca atualizado em tempo real"
+    ],
+    [
+      "medidorciumes",
+      "Medidor de Ciúmes",
+      "ciúmes disfarçado de 'tô de boa'"
+    ],
+    [
+      "medidorsono",
+      "Medidor de Sono",
+      "vontade de dormir 14 horas seguidas"
+    ],
+    [
+      "medidorgastador",
+      "Medidor de Gastador",
+      "chance de zerar o PIX hoje"
+    ],
+    [
+      "medidoratraso",
+      "Medidor de Atraso",
+      "probabilidade de dizer 'tô saindo' ainda de pijama"
+    ],
+    [
+      "medidorpaciencia",
+      "Medidor de Paciência",
+      "estoque restante de paciência hoje"
+    ],
+    [
+      "medidoriludido",
+      "Medidor de Iludido",
+      "chance de cair na mesma conversa de novo"
+    ],
+    [
+      "medidorvicio",
+      "Medidor de Vício no Celular",
+      "tempo grudado na tela sem piscar"
+    ],
+    [
+      "medidorcoragem",
+      "Medidor de Coragem",
+      "coragem pra mandar mensagem pro crush"
+    ],
+    [
+      "medidorzueira",
+      "Medidor de Zueira",
+      "nível de caos criativo no grupo"
+    ],
+    [
+      "medidorcalma",
+      "Medidor de Calma Zen",
+      "serenidade interior diante do caos"
+    ],
+    [
+      "medidorcharme",
+      "Medidor de Charme",
+      "poder de conquista involuntário"
+    ],
+    [
+      "medidorinteligencia",
+      "Medidor de Gênio",
+      "QI estratégico em modo turbo"
+    ],
+    [
+      "medidorprotagonista",
+      "Medidor de Protagonista",
+      "aura de personagem principal da temporada"
+    ],
+    [
+      "medidorvilao",
+      "Medidor de Vilão Secreto",
+      "chance de ter um plano secreto de dominação"
+    ],
+    [
+      "medidorsumico",
+      "Medidor de Sumiço",
+      "probabilidade de desaparecer do chat por 3 dias"
+    ],
+    [
+      "medidorchato",
+      "Medidor de Implicância",
+      "vontade de implicar só pra rir"
+    ],
+    [
+      "medidorfome2",
+      "Medidor de Larica",
+      "vontade urgente de comer besteira agora"
+    ],
+    [
+      "medidorcafe",
+      "Medidor de Cafeína",
+      "dependência de café ou energético"
+    ],
+    [
+      "medidorromantico",
+      "Medidor de Romantismo",
+      "nível de filme de comédia romântica"
+    ],
+    [
+      "medidornerd",
+      "Medidor Nerd/Geek",
+      "conhecimento enciclopédico de séries e games"
+    ],
+    [
+      "medidorartista",
+      "Medidor de Artista",
+      "talento estético e criatividade pura"
+    ],
+    [
+      "medidormusical",
+      "Medidor Musical",
+      "ouvido absoluto pra escolher a playlist"
+    ],
+    [
+      "medidorheroi2",
+      "Medidor de Heroísmo",
+      "disposição pra salvar o grupo do tédio"
+    ],
+    [
+      "medidorsorte2",
+      "Medidor de Sorte Pura",
+      "alinhamento cósmico favorável hoje"
+    ],
+    [
+      "medidordancarina",
+      "Medidor de Dança",
+      "gingado pronto pra pista de dança"
+    ],
+    [
+      "medidorchef",
+      "Medidor MasterChef",
+      "habilidade de cozinhar sem queimar água"
+    ],
+    [
+      "medidorfiel",
+      "Medidor de Lealdade",
+      "fidelidade inabalável aos amigos"
+    ],
+    [
+      "medidorestilo2",
+      "Medidor de Drip/Estilo",
+      "elegância digna de capa de revista"
+    ]
+  ],
+  "dinamicas": [
+    [
+      "julgamento",
+      "⚖️ Tribunal do Grupo",
+      [
+        "Veredito: CULPADO(A) por excesso de carisma! Pena: pagar um elogio no chat!",
+        "Veredito: INOCENTE por falta de provas (mas o juiz tá de olho 👀)!",
+        "Veredito: CULPADO(A) de sumir sem avisar! Pena: mandar 1 figurinha engraçada agora!"
+      ]
+    ],
+    [
+      "leilao",
+      "🔨 Leilão Maluco",
+      [
+        "Lance inicial de 500 Golds! Quem dá mais pelo talento raro de {alvo}?!",
+        "VENDIDO por 12.500 Golds + 1 caixa de brigadeiro! Item raríssimo: {alvo}!"
+      ]
+    ],
+    [
+      "quemseria",
+      "🎭 Quem do Grupo Seria...",
+      [
+        "Quem do grupo seria o primeiro a rir numa situação séria?",
+        "Quem do grupo sobreviveria mais tempo num apocalipse zumbi?",
+        "Quem do grupo ficaria rico primeiro vendendo memes?",
+        "Quem do grupo esqueceria o próprio aniversário?",
+        "Quem do grupo viraria famoso no TikTok por acidente?",
+        "Quem do grupo manda 'tô chegando' ainda de toalha?"
+      ]
+    ],
+    [
+      "eu_nunca",
+      "🙊 Eu Nunca...",
+      [
+        "Eu nunca fingi que não vi uma mensagem pra responder só horas depois!",
+        "Eu nunca ri sozinho lembrando de um meme antigo no meio da aula!",
+        "Eu nunca disse 'só mais 5 minutos' e fiquei 2 horas acordado!",
+        "Eu nunca escrevi um textão inteiro e apaguei tudo antes de enviar!"
+      ]
+    ],
+    [
+      "eujá",
+      "🙋 Eu Já...",
+      [
+        "Eu já mandei mensagem no grupo errado e apaguei em 0.2 segundos!",
+        "Eu já fiquei horas escolhendo foto de perfil pra mudar no dia seguinte!",
+        "Eu já cantei música em inglês inventando metade da letra!"
+      ]
+    ],
+    [
+      "fatosobre",
+      "📜 Fato Aleatório Sobre Você",
+      [
+        "Fato científico confirmado: {alvo} tem 99% de chance de estar precisando beber água agora!",
+        "Arquivo secreto revela: {alvo} é a pessoa mais imprevisível deste grupo!",
+        "Estudo recente provou que {alvo} melhora o humor do chat só de aparecer!"
+      ]
+    ],
+    [
+      "nota100",
+      "💯 Nota do Dia",
+      [
+        "Nota de hoje para {alvo}: 98/100 — perdeu 2 pontos só por não dividir o lanche!",
+        "Nota de hoje para {alvo}: 100/100 — desempenho impecável!"
+      ]
+    ],
+    [
+      "previsaofuturo",
+      "🔮 Previsão Maluca",
+      [
+        "Daqui a 3 dias, {alvo} vai receber uma notícia tão boa que vai dar pulinhos!",
+        "Em breve {alvo} vai encontrar dinheiro esquecido num bolso antigo!",
+        "O universo avisa: {alvo} vai rir tanto hoje que vai doer a barriga!"
+      ]
+    ],
+    [
+      "superpoderaleatorio",
+      "⚡ Superpoder Inútil/Épico",
+      [
+        "Poder sorteado para {alvo}: Invisibilidade (mas só quando ninguém tá olhando)!",
+        "Poder sorteado para {alvo}: Teletransporte direto pra geladeira mais próxima!",
+        "Poder sorteado para {alvo}: Ler mentes (mas só quando a pessoa tá pensando em comida)!",
+        "Poder sorteado para {alvo}: Parar o tempo por 10 segundos toda vez que derrubar o celular!"
+      ]
+    ],
+    [
+      "profissaofutura",
+      "💼 Profissão Secreta",
+      [
+        "Profissão futura de {alvo}: Provador Oficial de Pizza e Sorvete VIP!",
+        "Profissão futura de {alvo}: Diretor(a) de Cinema premiado em Paris!",
+        "Profissão futura de {alvo}: CEO de uma rede gigante de jogos e tecnologia!"
+      ]
+    ],
+    [
+      "animalinterior",
+      "🐾 Animal Interior",
+      [
+        "O animal interior de {alvo} é um Gato Preto elegante — dorme 16h e domina a casa!",
+        "O animal interior de {alvo} é uma Raposa esperta — sempre com um plano na manga!",
+        "O animal interior de {alvo} é um Pato malandro — calmo por fora, caos por dentro!",
+        "O animal interior de {alvo} é um Lobo solitário super leal à alcateia!"
+      ]
+    ],
+    [
+      "personagemfilme",
+      "🎬 Papel no Filme",
+      [
+        "Se o grupo fosse um filme, {alvo} seria o(a) Estrategista Misterioso que salva o final!",
+        "Se o grupo fosse um filme, {alvo} seria o(a) Protagonista que tropeça e resolve tudo no improviso!",
+        "Se o grupo fosse um filme, {alvo} seria o(a) Alívio Cômico que rouba todas as cenas!"
+      ]
+    ],
+    [
+      "apelidoaleatorio",
+      "🏷️ Novo Apelido Oficial",
+      [
+        "A partir de hoje, o apelido oficial de {alvo} é: *Capitão Caos*!",
+        "A partir de hoje, o apelido oficial de {alvo} é: *Lenda do Wi-Fi*!",
+        "A partir de hoje, o apelido oficial de {alvo} é: *Estrela da Madrugada*!",
+        "A partir de hoje, o apelido oficial de {alvo} é: *Mestre dos Memes*!"
+      ]
+    ],
+    [
+      "desafiorapidov30",
+      "🔥 Desafio Relâmpago",
+      [
+        "Desafio pra {alvo}: mande a 3ª figurinha dos seus recentes sem contexto!",
+        "Desafio pra {alvo}: escreva uma frase usando só emojis pro grupo adivinhar!",
+        "Desafio pra {alvo}: mande o nome da última música que você ouviu!",
+        "Desafio pra {alvo}: faça um elogio dramático estilo novela para quem falou antes!"
+      ]
+    ],
+    [
+      "verdade2",
+      "🎯 Verdade Sincera",
+      [
+        "Pergunta pra {alvo}: qual foi a maior vergonha engraçada que você já passou?",
+        "Pergunta pra {alvo}: qual mania estranha você tem que quase ninguém sabe?",
+        "Pergunta pra {alvo}: qual seria a primeira coisa que você compraria se ganhasse na loteria?"
+      ]
+    ],
+    [
+      "consequencia",
+      "🎲 Consequência Divertida",
+      [
+        "Consequência para {alvo}: terminar as próximas 3 mensagens com 'miau'!",
+        "Consequência para {alvo}: mandar uma mensagem super formal falando como um rei medieval!",
+        "Consequência para {alvo}: mandar 'eu sou a lenda' em letras maiúsculas!"
+      ]
+    ],
+    [
+      "roletarussa",
+      "🔫 Roleta de Água",
+      [
+        "*CLICK!* Ufa, {alvo} escapou seco dessa rodada!",
+        "*SPLASH!!* O jato de água gelada acertou {alvo} em cheio!! 💦"
+      ]
+    ],
+    [
+      "caixamisteriosa",
+      "🎁 Caixa Misteriosa",
+      [
+        "{alvo} abriu a caixa e achou: um vale-abraço infinito + 1 pato de borracha lendário! 🦆",
+        "{alvo} abriu a caixa e saiu um confete gigante na cara! 🎊",
+        "{alvo} abriu a caixa e achou a coroa secreta de destaque do dia! 👑"
+      ]
+    ],
+    [
+      "biscoitodasorte",
+      "🥠 Biscoito da Sorte",
+      [
+        "“Grandes amizades começam com uma risada inesperada.”",
+        "“A oportunidade que você espera está mais perto do que imagina.”",
+        "“Nunca subestime o poder de uma boa música na hora certa.”",
+        "“Quem arrisca com coragem sempre volta com história boa.”"
+      ]
+    ],
+    [
+      "horoscopozueira",
+      "✨ Horóscopo da Zueira",
+      [
+        "Os astros dizem que hoje {alvo} vai prometer dormir cedo e falhar miseravelmente!",
+        "Alinhamento astral favorável: hoje {alvo} tem 100% de razão em qualquer discussão!",
+        "Mercúrio retrógrado avisa: cuidado pra {alvo} não rir na hora errada hoje!"
+      ]
+    ],
+    [
+      "conselhoduvidoso",
+      "🤡 Conselho Duvidoso",
+      [
+        "Conselho do dia: se o problema não tem solução, tira um cochilo que pelo menos você descansa!",
+        "Conselho do dia: na dúvida entre duas comidas, peça as duas!",
+        "Conselho do dia: nunca discuta com fome — coma primeiro, vença depois!"
+      ]
+    ],
+    [
+      "elogioexagerado",
+      "🌟 Elogio Nível Realeza",
+      [
+        "Atenção todos: {alvo} entrou na sala e o nível de elegância subiu 4000% imediatamente!",
+        "Cientistas estudam até hoje como {alvo} consegue ser tão incrível sem fazer esforço!"
+      ]
+    ],
+    [
+      "criticafofa",
+      "🎀 Crítica Carinhosa",
+      [
+        "Único defeito de {alvo}: ser legal demais e fazer falta quando some do grupo!"
+      ]
+    ],
+    [
+      "notadonomes",
+      "📝 Nota do Nick",
+      [
+        "Análise estética concluída: o nick de {alvo} recebeu nota *10/10* em originalidade!"
+      ]
+    ],
+    [
+      "duelodeolhar",
+      "👀 Duelo de Olhar",
+      [
+        "{user} encarou {alvo} sem piscar por 42 segundos... e {alvo} caiu na gargalhada primeiro!"
+      ]
+    ],
+    [
+      "guerradededos",
+      "👍 Guerra de Polegares",
+      [
+        "1, 2, 3, 4, eu declaro guerra de polegares! {user} e {alvo} empataram numa batalha lendária!"
+      ]
+    ],
+    [
+      "corrida",
+      "🏎️ Corrida Maluca",
+      [
+        "🚦 LARGADA! {user} disparou na curva final e cruzou a linha de chegada a milímetros de {alvo}!"
+      ]
+    ],
+    [
+      "quedadebraco",
+      "💪 Queda de Braço",
+      [
+        "{user} e {alvo} travaram a mesa inteira — vitória decidida no último segundo por pura força de vontade!"
+      ]
+    ],
+    [
+      "duelodanca",
+      "🕺 Batalha de Dança",
+      [
+        "O som estorou! {user} mandou um passinho impossível e {alvo} respondeu com um giro cinematográfico — empate épico!"
+      ]
+    ],
+    [
+      "duelorima",
+      "🎤 Batalha de Rima",
+      [
+        "{user} soltou a rima no beat e a plateia foi à loucura — agora é sua vez de responder, {alvo}!"
+      ]
+    ],
+    [
+      "duelocanto",
+      "🎶 Karaokê do Grupo",
+      [
+        "{user} e {alvo} subiram no palco virtual cantando o refrão no volume máximo — 10/10 dos jurados!"
+      ]
+    ],
+    [
+      "sortearcor",
+      "🎨 Cor da Sua Aura Hoje",
+      [
+        "Azul Turquesa Neon — criatividade e calma!",
+        "Roxo Galáxia — mistério e estilo!",
+        "Dourado Solar — liderança e alegria!",
+        "Rosa Sakura — leveza e carinho!"
+      ]
+    ],
+    [
+      "sortearcomida",
+      "🍔 O Que Comer Hoje?",
+      [
+        "Pizza metade calabresa metade quatro queijos! 🍕",
+        "Hambúrguer artesanal com batata frita crocante! 🍔",
+        "Açaí caprichado com tudo que tem direito! 🍨",
+        "Macarrão cremoso com bastante queijo! 🍝",
+        "Brigadeiro de panela com filme bom! 🍫"
+      ]
+    ],
+    [
+      "sortearhumor",
+      "🎭 Humor Aleatório",
+      [
+        "Modo Caótico Criativo ⚡",
+        "Modo Paz & Música 🎧",
+        "Modo Fofoca Atenta 👀",
+        "Modo Soneca Cósmica 🌙",
+        "Modo Protagonista 100% ★"
+      ]
+    ],
+    [
+      "fofocafake",
+      "👀 Fofoca Inventada (Zueira)",
+      [
+        "PLANTÃO: Flagraram {alvo} tentando conversar com um gato de rua às 3 da manhã!",
+        "BOMBA: Fontes dizem que {alvo} come pizza começando pela borda!",
+        "URGENTE: {alvo} foi visto(a) ensaiando discurso de premiação na frente do espelho!"
+      ]
+    ],
+    [
+      "manchetefake",
+      "🗞️ Manchete do Dia",
+      [
+        "JORNAL DA CIDADE: '{alvo} quebra recorde mundial de carisma e movimenta a internet!'",
+        "EXTRA! '{alvo} lidera expedição secreta em busca do melhor lanche da região!'"
+      ]
+    ],
+    [
+      "ticketvip",
+      "🎟️ Ingresso VIP Sorteado",
+      [
+        "Ingresso VIP nº 001 entregue para {alvo}: acesso liberado pra área de estrelas e comida grátis!"
+      ]
+    ],
+    [
+      "trofeugrupo",
+      "🏆 Troféu do Grupo",
+      [
+        "Troféu entregue para {alvo}: *Melhor Presença e Melhores Comentários da Semana*!"
+      ]
+    ],
+    [
+      "diplomazueira",
+      "🎓 Diploma Oficial",
+      [
+        "Diploma conferido a {alvo} com honras em *Pós-Graduação em Zueira Avançada*!"
+      ]
+    ],
+    [
+      "cartinhaanonima",
+      "💌 Cartinha Anônima",
+      [
+        "Alguém deixou uma cartinha dobrada pra {alvo}: _“Você faz esse grupo ser muito mais divertido do que imagina ✨”_"
+      ]
+    ],
+    [
+      "desejododia",
+      "🌠 Estrela Cadente",
+      [
+        "Uma estrela cadente passou agora! Faça um pedido em silêncio, {alvo} — a sorte tá 100% ao seu favor!"
+      ]
+    ],
+    [
+      "climasala",
+      "🌡️ Termômetro do Chat",
+      [
+        "Temperatura do chat agora: *89°C — Animado e pronto pra render boas risadas!* 🔥",
+        "Temperatura do chat: *22°C — Clima gostoso e aconchegante pra bater papo!* ✨"
+      ]
+    ],
+    [
+      "misteriosala",
+      "🔎 Mistério Relâmpago",
+      [
+        "Mistério do dia: quem foi que comeu o último pedaço de bolo da geladeira do grupo? Principal suspeito: {alvo}! 👀"
+      ]
+    ],
+    [
+      "sobrevivencia",
+      "🏝️ Ilha Deserta",
+      [
+        "Se {alvo} caísse numa ilha deserta, sobreviveria construindo uma casa na árvore em 2 horas e virando amigo dos pássaros!"
+      ]
+    ],
+    [
+      "viagemtempo",
+      "⏳ Máquina do Tempo",
+      [
+        "{alvo} girou a máquina do tempo e foi parar em Paris no ano 3026 — carros voadores e wi-fi de 1000 TB!"
+      ]
+    ],
+    [
+      "nivelbateria",
+      "🔋 Bateria Social",
+      [
+        "Bateria social de {alvo} agora: *82%* — pronta pra conversar, rir e agitar!",
+        "Bateria social de {alvo} agora: *19%* — precisa de música calma e lanche pra recarregar!"
+      ]
+    ],
+    [
+      "sortearmeme",
+      "😂 Frase Meme do Dia",
+      [
+        "“Se der errado a gente finge que era o plano desde o início.”",
+        "“Eu não procrastino, eu deixo a adrenalina da última hora liberar minha criatividade.”",
+        "“A paz acaba exatamente quando alguém manda ‘preciso te contar um negócio’ e some.”"
+      ]
+    ]
+  ]
+}

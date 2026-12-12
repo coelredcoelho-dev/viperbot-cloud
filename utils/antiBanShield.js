@@ -14,10 +14,10 @@ const PERFIS_ANTIBAN = {
     maxMsgsGrupo15s: 5,
     minDelayMs: 1100,
     maxDelayMs: 2100,
-    cooldownUsuarioSegs: 4,
-    cooldownAdmSegs: 2.5,
-    maxCmdsUsuarioMin: 4,
-    maxCmdsGrupoMin: 10,
+    cooldownUsuarioSegs: 2.5,
+    cooldownAdmSegs: 1.5,
+    maxCmdsUsuarioMin: 6,
+    maxCmdsGrupoMin: 16,
     bloquearAutoDisparos: false,
     simularDigitando: true,
     pularReacoesEmCarga: true
@@ -55,6 +55,7 @@ const enviosGlobaisTs = [];              // timestamps de envios reais nos últi
 const enviosPorGrupoTs = new Map();      // groupJid -> timestamps nos últimos 15s
 const filaEnvios = [];                   // fila FIFO serializada
 let processandoFila = false;
+let inicioTarefaAtualTs = 0;
 let ultimoEnvioTs = 0;
 let bloqueioGlobalAte = 0;               // resfriamento automático se estourar limite global!
 
@@ -223,7 +224,7 @@ async function avaliarAntiFloodComandoUniversal(sock, from, msg, sender, cmd, eh
   const prev = ultimoCmdUser.get(uKey);
   if (prev && !ehDonoBot) {
     const diffMs = agora - prev.ts;
-    if (prev.cmd === cmd && diffMs < 15000) {
+    if (prev.cmd === cmd && diffMs < 6000) {
       statsAntiBan.totalCmdsBloqueados += 1;
       return { permitir: false, silencioso: true };
     }
@@ -289,42 +290,98 @@ async function avaliarAntiFloodComandoUniversal(sock, from, msg, sender, cmd, eh
  * FILA GLOBAL HUMANIZADA DE ENVIOS (Anti-Spam / Anti-Restrição WhatsApp)
  * Garante ritmo natural com jitter aleatório, limite por minuto, limite por grupo e presença "digitando..."!
  */
+function comTimeout(promise, ms, label = 'timeout') {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(label)), ms);
+    Promise.resolve(promise).then(
+      val => { clearTimeout(t); resolve(val); },
+      err => { clearTimeout(t); reject(err); }
+    );
+  });
+}
+
+function resetarFilaAoReconectar() {
+  bloqueioGlobalAte = 0;
+  if (filaEnvios.length > 6) {
+    while (filaEnvios.length > 6) {
+      const descartada = filaEnvios.shift();
+      try { descartada?.resolve(null); } catch {}
+    }
+  }
+  if (processandoFila && inicioTarefaAtualTs && Date.now() - inicioTarefaAtualTs > 20000) {
+    processandoFila = false;
+    inicioTarefaAtualTs = 0;
+  }
+}
+
+function liberarUsuarioAntiBan(from, jidOrNum = '') {
+  const num = limparNumero(jidOrNum);
+  if (!num) {
+    for (const k of [...userSilenciadoCmdAte.keys()]) if (k.startsWith(`${from}:`)) userSilenciadoCmdAte.delete(k);
+    for (const k of [...ultimoCmdUser.keys()]) if (k.startsWith(`${from}:`)) ultimoCmdUser.delete(k);
+    for (const k of [...cmdsUserMin.keys()]) if (k.startsWith(`${from}:`)) cmdsUserMin.delete(k);
+    grupoCooldownCmdAte.delete(from);
+    cmdsGrupoMin.delete(from);
+    bloqueioGlobalAte = 0;
+    return;
+  }
+  const uKey = `${from}:${num}`;
+  userSilenciadoCmdAte.delete(uKey);
+  ultimoCmdUser.delete(uKey);
+  cmdsUserMin.delete(uKey);
+  avisoInvalidoCd.delete(uKey);
+}
+
+// Watchdog anti-travamento da fila: se uma tarefa travar >30s por queda de rede, destrava a fila sozinho!
+setInterval(() => {
+  if (processandoFila && inicioTarefaAtualTs && Date.now() - inicioTarefaAtualTs > 30000) {
+    console.log('⚠️ [WATCHDOG FILA] Fila de envios travada >30s detectada — destravando automaticamente!');
+    processandoFila = false;
+    inicioTarefaAtualTs = 0;
+  }
+}, 15000);
+
 async function drenarFilaEnvios(sockRef) {
-  if (processandoFila) return;
+  if (processandoFila) {
+    // Se travou há mais de 30s, força destrave imediato!
+    if (inicioTarefaAtualTs && Date.now() - inicioTarefaAtualTs > 30000) {
+      processandoFila = false;
+    } else {
+      return;
+    }
+  }
   processandoFila = true;
 
   try {
     while (filaEnvios.length > 0) {
       const tarefa = filaEnvios.shift();
+      inicioTarefaAtualTs = Date.now();
       const { cfg } = getAntiBanCfg();
       const agora = Date.now();
       limparJanelaGlobal(agora);
 
-      // Se atingiu o teto global de msgs/min, faz resfriamento suave antes de continuar!
       if (enviosGlobaisTs.length >= cfg.maxMsgsPorMinGlobal) {
         const maisAntiga = enviosGlobaisTs[0] || agora;
-        const esperaMs = Math.max(2500, Math.min(18000, 61000 - (agora - maisAntiga)));
+        const esperaMs = Math.max(2000, Math.min(12000, 61000 - (agora - maisAntiga)));
         console.log(`🛡️ [ANTI-BAN] Teto de ${cfg.maxMsgsPorMinGlobal} msgs/min atingido. Resfriando ${Math.round(esperaMs / 1000)}s...`);
         await sleep(esperaMs);
       }
 
-      // Verifica teto de 15s por grupo
       if (tarefa.jid && tarefa.jid.endsWith('@g.us') && !tarefa.ehDelete) {
         let gArr = enviosPorGrupoTs.get(tarefa.jid) || [];
         const now2 = Date.now();
         gArr = gArr.filter(t => now2 - t <= 15000);
         if (gArr.length >= cfg.maxMsgsGrupo15s) {
-          await sleep(randEntre(2800, 4200));
+          await sleep(randEntre(2200, 3400));
         }
         gArr.push(Date.now());
         enviosPorGrupoTs.set(tarefa.jid, gArr);
       }
 
-      // Espaçamento mínimo humanizado entre envios consecutivos!
       const delayAlvo = tarefa.ehDelete
         ? randEntre(650, 950)
         : tarefa.ehMidiaPesada
-          ? randEntre(Math.max(1400, cfg.minDelayMs), Math.max(2600, cfg.maxDelayMs))
+          ? randEntre(Math.max(1200, cfg.minDelayMs), Math.max(2200, cfg.maxDelayMs))
           : randEntre(cfg.minDelayMs, cfg.maxDelayMs);
 
       const passado = Date.now() - ultimoEnvioTs;
@@ -332,17 +389,17 @@ async function drenarFilaEnvios(sockRef) {
         await sleep(delayAlvo - passado);
       }
 
-      // Simula "digitando..." rapidamente antes de enviar texto/imagem normal (comportamento humano!)
+      // Simula "digitando..." com timeout de 3s para NUNCA travar a fila!
       if (cfg.simularDigitando && !tarefa.ehDelete && !tarefa.ehReacao && tarefa.jid && sockRef?.sendPresenceUpdate) {
         try {
-          await sockRef.sendPresenceUpdate('composing', tarefa.jid);
-          await sleep(randEntre(380, 750));
-          await sockRef.sendPresenceUpdate('paused', tarefa.jid);
+          await comTimeout(sockRef.sendPresenceUpdate('composing', tarefa.jid), 2500, 'presence_timeout');
+          await sleep(randEntre(320, 620));
+          await comTimeout(sockRef.sendPresenceUpdate('paused', tarefa.jid), 2000, 'presence_timeout');
         } catch {}
       }
 
       try {
-        const res = await tarefa.execFn();
+        const res = await comTimeout(tarefa.execFn(), 22000, 'send_timeout');
         ultimoEnvioTs = Date.now();
         if (!tarefa.ehReacao) {
           enviosGlobaisTs.push(ultimoEnvioTs);
@@ -350,11 +407,13 @@ async function drenarFilaEnvios(sockRef) {
         }
         tarefa.resolve(res);
       } catch (err) {
+        ultimoEnvioTs = Date.now();
         tarefa.reject(err);
       }
     }
   } finally {
     processandoFila = false;
+    inicioTarefaAtualTs = 0;
   }
 }
 
@@ -480,5 +539,7 @@ module.exports = {
   podeResponderComandoInvalido,
   avaliarAntiFloodComandoUniversal,
   enfileirarEnvioSeguro,
-  handleAntiBanV29
+  handleAntiBanV29,
+  resetarFilaAoReconectar,
+  liberarUsuarioAntiBan
 };

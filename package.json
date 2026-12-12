@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "29.0.0",
-  "description": "ViperBot v29.0 - Escudo Anti-Ban & Anti-Spam WhatsApp, Fila Humanizada de Envios, Anti-Flood Universal de Comandos, Modo Extremo Pos-Restricao & Fix Regex",
+  "version": "30.0.0",
+  "description": "ViperBot v30.0 - Fila Anti-Travamento, Zero Ignorados (!desbloquear), Categoria !menuplaquinhas (35+ Placas c/ Foto + !placacustom), +110 Brincadeiras Interativas (!menubrincadeiras) & Kwami IA Corrigida Sem Eco",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
