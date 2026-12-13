@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "30.0.0",
-  "description": "ViperBot v30.0 - Fila Anti-Travamento, Zero Ignorados (!desbloquear), Categoria !menuplaquinhas (35+ Placas c/ Foto + !placacustom), +110 Brincadeiras Interativas (!menubrincadeiras) & Kwami IA Corrigida Sem Eco",
+  "version": "31.0.0",
+  "description": "ViperBot v31.0 - Blacklist Auto-Ban Imediato, Fix !play Completo / !youtube / !buscarimagem / !toimg WebP Animado, Fix !wbr Rigoroso, Instagram Dark Real + Repost Story + Aba Comentarios, Verificado em 10 Posts, !falazap / !conversazap / !comentariott + Figurinhas",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

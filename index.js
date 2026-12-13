@@ -557,7 +557,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v30.0 Plaquinhas, +110 Brincadeiras, Kwami Fix & Fila Anti-Travamento conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v31.0 Instagram Dark, Plaquinhas Zap/TikTok, Blacklist Auto-Ban & Downloads HD conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -761,13 +761,13 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       }
 
       // 🎨 UNIVERSAL AUTO-CARD ENGINE v23: transforma respostas de texto puro de comandos em Cards Gráficos HD automaticamente!
-      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'comandosia', 'listaiatwitter', 'iatwitter', 'comandosredes', 'comandostwitter', 'menudono', 'paineldono', 'donoajuda', 'menu', 'menutodos', 'resumir', 'resumirrpg'].includes(cmd) && !/^lista\d+$/i.test(cmd);
+      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'comandosia', 'listaiatwitter', 'iatwitter', 'comandosredes', 'comandostwitter', 'menudono', 'paineldono', 'donoajuda', 'comousarredes', 'ajudaredes', 'guiaredes', 'menu', 'menutodos', 'resumir', 'resumirrpg'].includes(cmd) && !/^lista\d+$/i.test(cmd);
       const sockParaCmd = !usarAutoCard ? sock : new Proxy(sock, {
         get(target, prop) {
           if (prop === 'sendMessage') {
             return async (jid, content, opts) => {
               const ehPlacaSimih = content && typeof content.text === 'string' && (content.text.includes('𝑨𝒄̧𝒂̃𝒐') || content.text.includes('Ação Pós-Fala') || content.text.includes('Página '));
-              const ehTextoPuro = content && typeof content.text === 'string' && !ehPlacaSimih && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 24 && content.text.length <= 1650;
+              const ehTextoPuro = content && typeof content.text === 'string' && !ehPlacaSimih && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 16 && content.text.length <= 1650;
               if (ehTextoPuro) {
                 try {
                   const cardBuf = await gerarCardUniversalAutoAsync({

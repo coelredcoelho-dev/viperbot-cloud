@@ -206,9 +206,9 @@ async function gerarPrintPerfilX_V24({
   const nomeRender = renderLinhaColoridaSvg({ texto: nome, x: 32, y: 356, fontSize: nomeSize, fill: fg, fontWeight: 'bold' });
   const badgeX = Math.min(w - 64, 32 + nomeRender.widthPx + 20);
 
-  const yHandle = 392;
-  const yBio = yHandle + 42;
-  let y = yBio + bioLinhas.length * 32 + 12;
+  const yHandle = 386;
+  const yBio = yHandle + 36;
+  let y = yBio + bioLinhas.length * 30 + 6;
 
   const metaLinhas = [];
   if (local) metaLinhas.push(`📍 ${local}`);
@@ -219,9 +219,9 @@ async function gerarPrintPerfilX_V24({
   const yMetaStart = y + 6;
   y = yMetaStart + metaLinhas.length * 32 + 12;
   const yStats = y + 6;
-  const yBtns = yStats + 26;
-  const yTabs = yBtns + 88;
-  let yEnd = yTabs + 24;
+  const yBtns = yStats + 20;
+  const yTabs = yBtns + 78;
+  let yEnd = yTabs + 18;
 
   let postSvg = '';
   if (postLinhas.length) {
@@ -286,9 +286,12 @@ async function gerarPrintPerfilInsta_V24({
   usuario = 'usuario.oficial',
   nome = 'Usuário',
   pronome = '',
+  categoria = 'Criador de conteúdo digital',
   bio = 'Perfil oficial no Instagram',
+  link = '',
   nota = '',
   musica = '',
+  destaques = ['Destaques', 'Edits', 'Favoritos', 'Momentos'],
   postsCount = 0,
   seguidores = '120',
   seguindo = '80',
@@ -299,59 +302,66 @@ async function gerarPrintPerfilInsta_V24({
   sugestoes = [],
   fotosPosts = []
 }) {
-  await prepararEmojisTexto(nome, bio, nota, musica, '🔒👤🏷️', ...sugestoes.map(s => s.nome));
+  await prepararEmojisTexto(nome, categoria, bio, link, nota, musica, ...(destaques || []));
   const w = 780;
-  const bg = temaClaro ? '#ffffff' : '#0c0f14';
-  const cardBg = temaClaro ? '#f4f4f5' : '#161a22';
+  const bg = temaClaro ? '#ffffff' : '#0b0e13';
+  const cardBg = temaClaro ? '#f4f4f5' : '#21262e';
   const fg = temaClaro ? '#111111' : '#f8fafc';
   const sub = temaClaro ? '#52525b' : '#9ca3af';
   const border = temaClaro ? '#e4e4e7' : '#262b36';
 
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const handle = String(usuario || 'usuario').replace(/^@/, '');
-  const bioLinhas = wrapRichLines(bio, 46, 4);
+  const bioLinhas = wrapRichLines(bio, 48, 5);
 
-  const yBio = 290;
-  const yAfterBio = yBio + bioLinhas.length * 30;
-  const yMusica = musica ? yAfterBio + 14 : yAfterBio;
-  const yBtns = musica ? yMusica + 54 : yAfterBio + 14;
-  const ySugTitle = yBtns + 92;
-  const temSug = sugestoes.length > 0;
-  const yGridTabs = temSug ? ySugTitle + 286 : yBtns + 78;
-  const yGrid = yGridTabs + 34;
+  let yCur = 276;
+  const catSvg = categoria ? `<text x="28" y="${yCur}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${escRich(categoria.slice(0, 38))}</text>` : '';
+  if (categoria) yCur += 30;
+
+  const bioSvg = bioLinhas.map((ln, i) =>
+    renderLinhaColoridaSvg({ texto: ln, x: 28, y: yCur + i * 30, fontSize: 21, fill: fg, highlightMentions: true, mentionColor: '#93c5fd' }).svg
+  ).join('');
+  yCur += bioLinhas.length * 30 + 6;
+
+  const linkSvg = link ? `<text x="28" y="${yCur + 14}" fill="#93c5fd" font-family="${FONT_STACK}" font-size="20" font-weight="bold">🔗 ${escRich(link.slice(0, 44))}</text>` : '';
+  if (link) yCur += 32;
+
+  const musSvg = musica ? `
+    <rect x="28" y="${yCur + 4}" width="${w - 56}" height="38" rx="10" fill="${cardBg}" />
+    ${renderLinhaColoridaSvg({ texto: `♪ ${musica.slice(0, 44)}`, x: 46, y: yCur + 30, fontSize: 18, fill: fg, fontWeight: 'bold' }).svg}
+  ` : '';
+  if (musica) yCur += 48;
+
+  const yBtns = yCur + 12;
+  const yDest = yBtns + 74;
+
+  // Destaques (Highlights) circles — Fiel ao print 95!
+  const destList = (Array.isArray(destaques) && destaques.length ? destaques : ['Destaques', 'Edits', 'Favoritos', 'Momentos']).slice(0, 4);
+  const destCores = ['#f472b6', '#a855f7', '#38bdf8', '#fb923c'];
+  const destIcons = ['★', '✦', '♡', '♪'];
+  let destSvg = '';
+  for (let i = 0; i < destList.length; i++) {
+    const cx = 92 + i * 192;
+    const cy = yDest + 52;
+    destSvg += `
+      <circle cx="${cx}" cy="${cy}" r="50" fill="none" stroke="${border}" stroke-width="3" />
+      <circle cx="${cx}" cy="${cy}" r="43" fill="${destCores[i % destCores.length]}" fill-opacity="0.24" />
+      <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${destCores[i % destCores.length]}" font-family="${FONT_STACK}" font-size="34" font-weight="bold">${destIcons[i % destIcons.length]}</text>
+      <text x="${cx}" y="${cy + 74}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="18">${escRich(String(destList[i]).slice(0, 14))}</text>`;
+  }
+
+  const yTabs = yDest + 158;
+  const yGrid = yTabs + 26;
   const temFotos = fotosPosts.length > 0;
   const gridRows = temFotos ? Math.min(2, Math.ceil(fotosPosts.length / 3)) : 1;
-  const h = yGrid + gridRows * 256 + 24;
-
-  let sugSvg = '', sugDefs = '';
-  if (temSug) {
-    sugSvg += `<text x="28" y="${ySugTitle}" fill="${fg}" font-family="${FONT_STACK}" font-size="22" font-weight="bold">Encontrar pessoas</text>`;
-    sugSvg += `<text x="${w - 28}" y="${ySugTitle}" text-anchor="end" fill="#6366f1" font-family="${FONT_STACK}" font-size="20" font-weight="bold">Ver tudo</text>`;
-    for (let i = 0; i < Math.min(3, sugestoes.length); i++) {
-      const s = sugestoes[i];
-      const sx = 28 + i * 246, sy = ySugTitle + 20;
-      const sAvBuf = s.avatarBuf || obterAvatarPersonaIA(s.sub || s.nome, s.nome);
-      const sAvUri = sAvBuf ? bufferToDataUri(sAvBuf) : await urlToDataUri(s.avatarUrl);
-      const cid = `igSug${i}`;
-      sugDefs += `<clipPath id="${cid}"><circle cx="${sx + 116}" cy="${sy + 76}" r="50" /></clipPath>`;
-      const sNomeRen = renderLinhaColoridaSvg({ texto: String(s.nome || 'Perfil').slice(0, 15), x: sx + 116, y: sy + 154, fontSize: 18, fill: fg, fontWeight: 'bold', anchor: 'middle' });
-      sugSvg += `
-        <rect x="${sx}" y="${sy}" width="232" height="244" rx="16" fill="${cardBg}" stroke="${border}" stroke-width="1.5" />
-        ${avatarSvgV24(sAvUri, sx + 116, sy + 76, 50, s.nome, cid, '#27272a')}
-        ${sNomeRen.svg}
-        <text x="${sx + 116}" y="${sy + 178}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="15">${escRich(String(s.sub || 'Sugestão').slice(0, 20))}</text>
-        <rect x="${sx + 18}" y="${sy + 194}" width="196" height="36" rx="10" fill="#4f46e5" />
-        <text x="${sx + 116}" y="${sy + 218}" text-anchor="middle" fill="#ffffff" font-family="${FONT_STACK}" font-size="17" font-weight="bold">Seguir</text>
-      `;
-    }
-  }
+  const h = yGrid + gridRows * 258 + 18;
 
   let gridSvg = '', gridDefs = '';
   const cellW = 256;
   if (temFotos) {
     for (let i = 0; i < Math.min(6, fotosPosts.length); i++) {
       const row = Math.floor(i / 3), col = i % 3;
-      const gx = 4 + col * 258, gy = yGrid + row * 258;
+      const gx = 3 + col * 259, gy = yGrid + row * 259;
       const pUri = fotosPosts[i].fotoBuf ? bufferToDataUri(fotosPosts[i].fotoBuf) : null;
       const cid = `igG${i}`;
       if (pUri) {
@@ -364,70 +374,79 @@ async function gerarPrintPerfilInsta_V24({
     }
   } else {
     gridSvg = `
-      <rect x="28" y="${yGrid + 24}" width="${w - 56}" height="180" rx="18" fill="${cardBg}" stroke="${border}" />
+      <rect x="28" y="${yGrid + 24}" width="${w - 56}" height="186" rx="18" fill="${cardBg}" stroke="${border}" />
       <text x="${w/2}" y="${yGrid + 106}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="23" font-weight="bold">Ainda sem publicações</text>
-      <text x="${w/2}" y="${yGrid + 144}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="18">Use !postarinsta para preencher seu feed!</text>
+      <text x="${w/2}" y="${yGrid + 144}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="18">Use !postarinsta para montar seu feed! (10 posts = Verificado ✓)</text>
     `;
   }
 
-  const headRender = renderLinhaColoridaSvg({ texto: handle, x: w / 2, y: 54, fontSize: 25, fill: fg, fontWeight: 'bold', anchor: 'middle' });
-  const nomeRender = renderLinhaColoridaSvg({ texto: nome, x: 218, y: 146, fontSize: 23, fill: fg, fontWeight: 'bold' });
+  const headRen = renderLinhaColoridaSvg({ texto: handle, x: 88, y: 54, fontSize: 27, fill: fg, fontWeight: 'bold' });
+  const nomeRen = renderLinhaColoridaSvg({ texto: nome, x: 220, y: 138, fontSize: 24, fill: fg, fontWeight: 'bold' });
   const notaSvg = nota ? `
-    <rect x="34" y="88" width="176" height="58" rx="18" fill="${cardBg}" stroke="${border}" stroke-width="1.5" />
-    ${renderLinhaColoridaSvg({ texto: nota.slice(0, 20), x: 122, y: 122, fontSize: 16, fill: fg, anchor: 'middle' }).svg}
+    <rect x="26" y="84" width="174" height="52" rx="18" fill="${cardBg}" stroke="${border}" stroke-width="1.5" />
+    ${renderLinhaColoridaSvg({ texto: nota.slice(0, 18), x: 113, y: 116, fontSize: 16, fill: fg, anchor: 'middle' }).svg}
   ` : '';
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>
-    <clipPath id="igPClip"><circle cx="106" cy="190" r="64" /></clipPath>
-    ${sugDefs}
+    <clipPath id="igPClip"><circle cx="106" cy="176" r="64" /></clipPath>
+    <linearGradient id="igRing" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#facc15" /><stop offset="50%" stop-color="#ec4899" /><stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
     ${gridDefs}
   </defs>
   <rect width="${w}" height="${h}" fill="${bg}" />
 
-  <text x="34" y="56" fill="${fg}" font-family="${FONT_STACK}" font-size="32" font-weight="bold">+</text>
-  ${headRender.svg}
-  ${verificado ? verifiedBadgeV24(w/2 + headRender.widthPx/2 + 10, 34, 22, 'azul') : ''}
-  <text x="${w - 34}" y="56" text-anchor="end" fill="${fg}" font-family="${FONT_STACK}" font-size="28">☰</text>
+  <!-- Authentic Top Bar (← username + 🔔 ⋮) -->
+  <path d="M 52 44 L 32 44 M 42 34 L 32 44 L 42 54" fill="none" stroke="${fg}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  ${headRen.svg}
+  ${verificado ? verifiedBadgeV24(88 + headRen.widthPx + 10, 34, 22, 'azul') : ''}
+  <circle cx="${w - 30}" cy="34" r="3" fill="${fg}" />
+  <circle cx="${w - 30}" cy="44" r="3" fill="${fg}" />
+  <circle cx="${w - 30}" cy="54" r="3" fill="${fg}" />
 
-  ${avatarSvgV24(avUri, 106, 190, 64, nome, 'igPClip', '#27272a')}
-  <circle cx="106" cy="190" r="68" fill="none" stroke="#ec4899" stroke-width="3.5" />
-  <circle cx="154" cy="236" r="18" fill="#ffffff" stroke="${bg}" stroke-width="3" />
-  <text x="154" y="243" text-anchor="middle" fill="#000000" font-family="${FONT_STACK}" font-size="24" font-weight="bold">+</text>
+  <!-- Avatar + Story Ring + Stats -->
+  ${avatarSvgV24(avUri, 106, 176, 64, nome, 'igPClip', '#27272a')}
+  <circle cx="106" cy="176" r="68" fill="none" stroke="url(#igRing)" stroke-width="4" />
   ${notaSvg}
 
-  ${nomeRender.svg}
-  ${pronome ? `<text x="${Math.min(w - 90, 218 + nomeRender.widthPx + 12)}" y="146" fill="${sub}" font-family="${FONT_STACK}" font-size="19">${escRich(pronome)}</text>` : ''}
+  ${nomeRen.svg}
+  ${pronome ? `<text x="${Math.min(w - 90, 220 + nomeRen.widthPx + 10)}" y="138" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${escRich(pronome)}</text>` : ''}
 
-  <text x="218" y="200" fill="${fg}" font-family="${FONT_STACK}" font-size="26" font-weight="bold">${escRich(String(postsCount))}</text>
-  <text x="218" y="226" fill="${sub}" font-family="${FONT_STACK}" font-size="18">posts</text>
+  <text x="220" y="192" fill="${fg}" font-family="${FONT_STACK}" font-size="25" font-weight="bold">${escRich(String(postsCount))}</text>
+  <text x="220" y="218" fill="${sub}" font-family="${FONT_STACK}" font-size="18">posts</text>
 
-  <text x="378" y="200" fill="${fg}" font-family="${FONT_STACK}" font-size="26" font-weight="bold">${escRich(String(seguidores))}</text>
-  <text x="378" y="226" fill="${sub}" font-family="${FONT_STACK}" font-size="18">seguidores</text>
+  <text x="380" y="192" fill="${fg}" font-family="${FONT_STACK}" font-size="25" font-weight="bold">${escRich(String(seguidores))}</text>
+  <text x="380" y="218" fill="${sub}" font-family="${FONT_STACK}" font-size="18">seguidores</text>
 
-  <text x="576" y="200" fill="${fg}" font-family="${FONT_STACK}" font-size="26" font-weight="bold">${escRich(String(seguindo))}</text>
-  <text x="576" y="226" fill="${sub}" font-family="${FONT_STACK}" font-size="18">seguindo</text>
+  <text x="576" y="192" fill="${fg}" font-family="${FONT_STACK}" font-size="25" font-weight="bold">${escRich(String(seguindo))}</text>
+  <text x="576" y="218" fill="${sub}" font-family="${FONT_STACK}" font-size="18">seguindo</text>
 
-  ${bioLinhas.map((ln, i) => renderLinhaColoridaSvg({ texto: ln, x: 28, y: yBio + i * 30, fontSize: 21, fill: fg, highlightMentions: true }).svg).join('')}
+  <!-- Category + Bio + Link + Music -->
+  ${catSvg}
+  ${bioSvg}
+  ${linkSvg}
+  ${musSvg}
 
-  ${musica ? `<rect x="28" y="${yMusica}" width="${w - 56}" height="40" rx="12" fill="${cardBg}" />
-    ${renderLinhaColoridaSvg({ texto: `▷ ${musica.slice(0, 44)}`, x: 46, y: yMusica + 27, fontSize: 19, fill: fg, fontWeight: 'bold' }).svg}` : ''}
+  <!-- Buttons Row -->
+  <rect x="28" y="${yBtns}" width="322" height="48" rx="12" fill="${cardBg}" />
+  <text x="189" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">Editar perfil</text>
+  <rect x="362" y="${yBtns}" width="322" height="48" rx="12" fill="${cardBg}" />
+  <text x="523" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">Compartilhar</text>
+  <rect x="696" y="${yBtns}" width="56" height="48" rx="12" fill="${cardBg}" />
+  <text x="724" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="22">+</text>
 
-  <rect x="28" y="${yBtns}" width="328" height="48" rx="12" fill="${cardBg}" />
-  <text x="192" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">Editar perfil</text>
-  <rect x="368" y="${yBtns}" width="328" height="48" rx="12" fill="${cardBg}" />
-  <text x="532" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="19" font-weight="bold">Compartilhar perfil</text>
-  <rect x="708" y="${yBtns}" width="44" height="48" rx="12" fill="${cardBg}" />
-  <text x="730" y="${yBtns + 31}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="20">+</text>
+  <!-- Destaques (Highlights) -->
+  ${destSvg}
 
-  ${sugSvg}
-
-  <line x1="0" y1="${yGridTabs - 18}" x2="${w}" y2="${yGridTabs - 18}" stroke="${border}" />
-  <text x="130" y="${yGridTabs + 8}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="24">⊞</text>
-  <rect x="65" y="${yGridTabs + 18}" width="130" height="3" fill="${fg}" />
-  <text x="${w/2}" y="${yGridTabs + 8}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="24">⇄</text>
-  <text x="${w - 130}" y="${yGridTabs + 8}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="24">◉</text>
+  <!-- 4 Official Tabs (Grid, Reels, Reposts, Tagged) -->
+  <line x1="0" y1="${yTabs - 22}" x2="${w}" y2="${yTabs - 22}" stroke="${border}" />
+  <text x="98" y="${yTabs + 6}" text-anchor="middle" fill="${fg}" font-family="${FONT_STACK}" font-size="26">⊞</text>
+  <rect x="36" y="${yTabs + 18}" width="124" height="3.5" fill="${fg}" />
+  <text x="292" y="${yTabs + 6}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="24">▷</text>
+  <text x="488" y="${yTabs + 6}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="25">⇄</text>
+  <text x="682" y="${yTabs + 6}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="24">◉</text>
   ${gridSvg}
 </svg>`;
   return svgToPng(svg);
@@ -590,8 +609,8 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
 
   const topOffset = repostadoPor ? 42 : 0;
   const avCy = 66 + topOffset;
-  const textStartY = 148 + topOffset;
-  const textEndY = textStartY + textoLinhas.length * 40;
+  const textStartY = 132 + topOffset;
+  const textEndY = textStartY + (textoLinhas.length - 1) * 38 + 14;
 
   let curY = textEndY + 8;
   let mediaSvg = '';
@@ -642,9 +661,9 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
     curY += 12;
   }
 
-  const metaY = curY + 18;
-  const actY = metaY + 48;
-  curY = actY + 26;
+  const metaY = curY + 14;
+  const actY = metaY + 44;
+  curY = actY + 18;
 
   // Replies (com suporte a 1 ou 2 fotos proporcionais SEM barras pretas!)
   let repliesSvg = '';
@@ -702,7 +721,7 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
     curY = ry + 10;
   }
 
-  const h = curY + 14;
+  const h = curY + 8;
   const nomeSize = fontSizeRichAuto(nome, 27, 22, 20);
   const nomeRender = renderLinhaColoridaSvg({ texto: nome, x: 118, y: avCy - 6, fontSize: nomeSize, fill: fg, fontWeight: 'bold' });
   const badgeX = Math.min(w - 110, 118 + nomeRender.widthPx + 18);

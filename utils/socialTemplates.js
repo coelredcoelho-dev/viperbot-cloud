@@ -242,118 +242,183 @@ async function gerarPrintTweetX({
 async function gerarPrintInstaPost({
   usuario = 'perfil.oficial',
   local = '',
-  legenda = 'Momento especial ✨',
-  curtidas = '14,820',
+  musica = '',
+  legenda = '',
+  curtidas = '142',
+  comentariosCount = 0,
+  curtidoPor = '',
+  dataPost = '',
+  repostadoPor = '',
   avatarBuf = null,
   avatarUrl = null,
   fotoBuf = null,
   fotoBuf2 = null,
-  verificado = false
+  verificado = false,
+  temaClaro = false
 }) {
-  await prepararEmojisTexto(usuario, local, legenda);
+  await prepararEmojisTexto(usuario, local, musica, legenda, curtidoPor, repostadoPor);
   const w = 780;
+  const bg = temaClaro ? '#ffffff' : '#000000';
+  const fg = temaClaro ? '#111111' : '#f8fafc';
+  const sub = temaClaro ? '#6b7280' : '#a1a1aa';
+  const border = temaClaro ? '#e5e7eb' : '#1f1f23';
+  const mentionCor = temaClaro ? '#00376b' : '#93c5fd';
+
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const fotoUri = fotoBuf ? bufferToDataUri(fotoBuf) : null;
   const fotoUri2 = fotoBuf2 ? bufferToDataUri(fotoBuf2) : null;
 
-  const userLimpo = String(usuario || 'perfil.oficial').replace(/^@/, '').trim().slice(0, 32) || 'perfil.oficial';
-  const localLimpo = local ? String(local).trim().slice(0, 40) : '';
+  const userLimpo = String(usuario || 'perfil.oficial').replace(/^@/, '').trim().slice(0, 30) || 'perfil.oficial';
+  const subtitulo = musica
+    ? `♪ ${String(musica).trim().slice(0, 42)}`
+    : (local ? String(local).trim().slice(0, 42) : '');
+  const dataFinal = dataPost || new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
 
-  // Quebra legenda preservando quebras de linha (\n) para hashtags ficarem bonitas abaixo!
-  const capLinhas = [];
-  const rawCap = `${userLimpo}  ${String(legenda || '').trim()}`;
-  for (const para of rawCap.replace(/\r/g, '').split('\n')) {
-    const tr = para.trim();
-    if (!tr) continue;
-    const words = tr.split(/\s+/);
-    let cur = '';
-    for (const wd of words) {
-      const cand = cur ? `${cur} ${wd}` : wd;
-      if ([...cand].length <= 42) cur = cand;
-      else { if (cur) capLinhas.push(cur); cur = wd; }
-      if (capLinhas.length >= 16) break;
-    }
-    if (cur && capLinhas.length < 16) capLinhas.push(cur);
-    if (capLinhas.length >= 16) break;
-  }
+  // Top bar (`←  Posts` como no app real do Instagram!)
+  const topBarH = 74;
+  const headerH = 82;
+  const photoY = topBarH + headerH;
 
-  // AJUSTE REAL DE FORMATO PARA INSTAGRAM (sem achatar e sem barras pretas feias!)
-  const photoY = 92;
-  let photoH = 740;
+  let photoH = 760;
   let photoPart = '';
   let photoDefs = '';
+  let ehCarrossel = false;
 
   if (fotoUri && fotoUri2) {
-    // 2 fotos lado a lado estilo carrossel/split limpo (proporção 4:5 total = 780x560)
-    photoH = 540;
+    ehCarrossel = true;
+    photoH = 560;
     const halfW = 387;
     photoDefs = `
       <clipPath id="igP1"><rect x="0" y="${photoY}" width="${halfW}" height="${photoH}" /></clipPath>
       <clipPath id="igP2"><rect x="${halfW + 6}" y="${photoY}" width="${halfW}" height="${photoH}" /></clipPath>`;
     photoPart = `
-      <rect x="0" y="${photoY}" width="${w}" height="${photoH}" fill="#ffffff" />
+      <rect x="0" y="${photoY}" width="${w}" height="${photoH}" fill="#111113" />
       <image href="${fotoUri}" x="0" y="${photoY}" width="${halfW}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#igP1)" />
-      <image href="${fotoUri2}" x="${halfW + 6}" y="${photoY}" width="${halfW}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#igP2)" />`;
+      <image href="${fotoUri2}" x="${halfW + 6}" y="${photoY}" width="${halfW}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#igP2)" />
+      <rect x="${w - 86}" y="${photoY + 18}" width="64" height="34" rx="17" fill="#000000" fill-opacity="0.72" />
+      <text x="${w - 54}" y="${photoY + 41}" text-anchor="middle" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="18" font-weight="bold">1/2</text>`;
   } else if (fotoUri) {
     const dims = fotoBuf ? getImageDimensions(fotoBuf) : null;
     if (dims && dims.width > 0 && dims.height > 0) {
-      // Calcula altura EXATA proporcional à largura 780px (limites generosos de 360px até 1020px — SEM CORTAR NEM ACHATAR!)
       const ratio = dims.height / dims.width;
-      photoH = Math.max(360, Math.min(1020, Math.round(w * ratio)));
+      photoH = Math.max(420, Math.min(980, Math.round(w * ratio)));
     }
     photoDefs = `<clipPath id="igP1"><rect x="0" y="${photoY}" width="${w}" height="${photoH}" /></clipPath>`;
     photoPart = `<image href="${fotoUri}" x="0" y="${photoY}" width="${w}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#igP1)" />`;
   } else {
-    photoH = 520;
+    photoH = 540;
     photoPart = `<rect x="0" y="${photoY}" width="${w}" height="${photoH}" fill="#18181b" />
-       <text x="${w/2}" y="${photoY + photoH/2}" text-anchor="middle" fill="#a1a1aa" font-family="${FONT_CLEAN}" font-size="30" font-weight="bold">INSTAGRAM POST</text>`;
+       <text x="${w/2}" y="${photoY + photoH/2}" text-anchor="middle" fill="#71717a" font-family="${FONT_CLEAN}" font-size="28" font-weight="bold">INSTAGRAM · POST</text>`;
   }
 
-  const barY = photoY + photoH + 46;
-  const likesY = barY + 52;
-  const capY = likesY + 38;
-  const h = capY + Math.max(1, capLinhas.length) * 34 + 28;
+  // Ícone de áudio no canto inferior direito da foto quando tiver música!
+  const audioPillSvg = musica ? `
+    <circle cx="${w - 38}" cy="${photoY + photoH - 36}" r="22" fill="#000000" fill-opacity="0.68" />
+    <path d="M ${w - 46} ${photoY + photoH - 40} L ${w - 40} ${photoY + photoH - 40} L ${w - 34} ${photoY + photoH - 46} L ${w - 34} ${photoY + photoH - 26} L ${w - 40} ${photoY + photoH - 32} L ${w - 46} ${photoY + photoH - 32} Z" fill="#ffffff" />
+  ` : '';
+
+  const dotsY = ehCarrossel ? photoY + photoH + 22 : photoY + photoH;
+  const dotsSvg = ehCarrossel ? `
+    <circle cx="${w/2 - 12}" cy="${dotsY}" r="5" fill="#3b82f6" />
+    <circle cx="${w/2 + 6}" cy="${dotsY}" r="4.5" fill="#52525b" />
+  ` : '';
+
+  const barY = dotsY + 44;
+  const likedY = barY + 52;
+
+  // Quebra legenda preservando quebras de linha!
+  const capLinhas = [];
+  const legStr = String(legenda || '').trim();
+  if (legStr) {
+    const rawCap = `${userLimpo}  ${legStr}`;
+    for (const para of rawCap.replace(/\r/g, '').split('\n')) {
+      const tr = para.trim();
+      if (!tr) continue;
+      const words = tr.split(/\s+/);
+      let cur = '';
+      for (const wd of words) {
+        const cand = cur ? `${cur} ${wd}` : wd;
+        if ([...cand].length <= 44) cur = cand;
+        else { if (cur) capLinhas.push(cur); cur = wd; }
+        if (capLinhas.length >= 14) break;
+      }
+      if (cur && capLinhas.length < 14) capLinhas.push(cur);
+      if (capLinhas.length >= 14) break;
+    }
+  }
+
+  const capY = likedY + 38;
+  const dateY = capY + (capLinhas.length ? capLinhas.length * 32 + 12 : 4);
+  const h = dateY + 34;
+
+  const uRen = renderLinhaColoridaSvg({ texto: userLimpo, x: 92, y: topBarH + (subtitulo ? 34 : 46), fontSize: 23, fill: fg, fontWeight: 'bold' });
+  const badgeSvg = verificado ? `
+    <g transform="translate(${(92 + uRen.widthPx + 10).toFixed(1)}, ${topBarH + (subtitulo ? 14 : 26)})">
+      <circle cx="11" cy="11" r="11" fill="#1d9bf0" />
+      <path d="M 6 11.5 L 9.5 15 L 16 7.5" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>` : '';
+  const subRen = subtitulo ? renderLinhaColoridaSvg({ texto: subtitulo, x: 92, y: topBarH + 62, fontSize: 18, fill: sub }) : { svg: '' };
 
   const capSvg = capLinhas.map((ln, idx) => {
     if (idx === 0) {
       const rest = ln.slice(userLimpo.length).trim();
-      const uRen = renderLinhaColoridaSvg({ texto: userLimpo, x: 28, y: capY, fontSize: 24, fill: '#111111', fontWeight: 'bold' });
-      const rRen = rest ? renderLinhaColoridaSvg({ texto: rest, x: 28 + uRen.widthPx + 10, y: capY, fontSize: 24, fill: '#111111', highlightMentions: true, mentionColor: '#00376b' }) : { svg: '' };
-      return `${uRen.svg}${rRen.svg}`;
+      const un = renderLinhaColoridaSvg({ texto: userLimpo, x: 26, y: capY, fontSize: 22, fill: fg, fontWeight: 'bold' });
+      const rs = rest ? renderLinhaColoridaSvg({ texto: rest, x: 26 + un.widthPx + 10, y: capY, fontSize: 22, fill: fg, highlightMentions: true, mentionColor: mentionCor }) : { svg: '' };
+      return `${un.svg}${rs.svg}`;
     }
-    return renderLinhaColoridaSvg({ texto: ln, x: 28, y: capY + idx * 34, fontSize: 24, fill: '#111111', highlightMentions: true, mentionColor: '#00376b' }).svg;
+    return renderLinhaColoridaSvg({ texto: ln, x: 26, y: capY + idx * 32, fontSize: 22, fill: fg, highlightMentions: true, mentionColor: mentionCor }).svg;
   }).join('\n');
 
-  const headerUserRen = renderLinhaColoridaSvg({ texto: userLimpo, x: 94, y: localLimpo ? 42 : 54, fontSize: 24, fill: '#111111', fontWeight: 'bold' });
-  const headerLocRen = localLimpo ? renderLinhaColoridaSvg({ texto: localLimpo, x: 94, y: 68, fontSize: 18, fill: '#52525b' }) : { svg: '' };
+  const curtPorFinal = curtidoPor || 'amigos';
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>
-    <clipPath id="igAvClip"><circle cx="52" cy="46" r="26" /></clipPath>
+    <clipPath id="igAvClip"><circle cx="48" cy="${topBarH + 41}" r="24" /></clipPath>
     ${photoDefs}
   </defs>
-  <rect width="${w}" height="${h}" fill="#ffffff" />
+  <rect width="${w}" height="${h}" fill="${bg}" />
 
-  ${avatarCircleSvg(avUri, 52, 46, 26, userLimpo, 'igAvClip', '#e5e7eb')}
-  ${headerUserRen.svg}
-  ${headerLocRen.svg}
-  <circle cx="${w - 36}" cy="34" r="3.5" fill="#111111" />
-  <circle cx="${w - 36}" cy="46" r="3.5" fill="#111111" />
-  <circle cx="${w - 36}" cy="58" r="3.5" fill="#111111" />
+  <!-- Top Navigation Bar (← Posts) -->
+  <path d="M 48 37 L 28 37 M 38 27 L 28 37 L 38 47" fill="none" stroke="${fg}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="86" y="47" fill="${fg}" font-family="${FONT_CLEAN}" font-size="28" font-weight="bold">${repostadoPor ? `Repost · @${escRich(repostadoPor.replace(/^@/, '').slice(0, 18))}` : 'Posts'}</text>
+  <line x1="0" y1="${topBarH}" x2="${w}" y2="${topBarH}" stroke="${border}" stroke-width="1" />
 
+  <!-- Post Author Header -->
+  ${avatarCircleSvg(avUri, 48, topBarH + 41, 24, userLimpo, 'igAvClip', '#27272a')}
+  ${uRen.svg}
+  ${badgeSvg}
+  ${subRen.svg}
+  <circle cx="${w - 32}" cy="${topBarH + 31}" r="2.8" fill="${fg}" />
+  <circle cx="${w - 32}" cy="${topBarH + 41}" r="2.8" fill="${fg}" />
+  <circle cx="${w - 32}" cy="${topBarH + 51}" r="2.8" fill="${fg}" />
+
+  <!-- Full-Width Photo -->
   ${photoPart}
+  ${audioPillSvg}
+  ${dotsSvg}
 
-  <g stroke="#111111" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 48 ${barY+8} C 48 ${barY+8} 28 ${barY-4} 28 ${barY-16} C 28 ${barY-25} 39 ${barY-28} 48 ${barY-18} C 57 ${barY-28} 68 ${barY-25} 68 ${barY-16} C 68 ${barY-4} 48 ${barY+8} 48 ${barY+8} Z" />
-    <circle cx="114" cy="${barY-9}" r="18" />
-    <path d="M 103 ${barY+6} L 96 ${barY+11} L 100 ${barY+1}" fill="#ffffff" />
-    <polygon points="158,${barY-24} 196,${barY-24} 174,${barY+8} 170,${barY-8}" />
-    <path d="M ${w - 58} ${barY-24} L ${w - 28} ${barY-24} L ${w - 28} ${barY+10} L ${w - 43} ${barY-2} L ${w - 58} ${barY+10} Z" />
+  <!-- Action Icons Bar (Dark Instagram Style: Red Heart + Count, Comment + Count, Share, Bookmark) -->
+  <path d="M 44 ${barY+6} C 44 ${barY+6} 24 ${barY-6} 24 ${barY-17} C 24 ${barY-25} 34 ${barY-29} 44 ${barY-19} C 54 ${barY-29} 64 ${barY-25} 64 ${barY-17} C 64 ${barY-6} 44 ${barY+6} 44 ${barY+6} Z" fill="#ff3040" />
+  <text x="74" y="${barY - 2}" fill="${fg}" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">${escRich(String(curtidas))}</text>
+
+  <g stroke="${fg}" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="168" cy="${barY - 11}" r="16" />
+    <path d="M 157 ${barY + 3} L 151 ${barY + 8} L 155 ${barY - 2}" fill="${bg}" />
+    <polygon points="244,${barY - 25} 280,${barY - 25} 259,${barY + 5} 255,${barY - 10}" />
+    <path d="M ${w - 54} ${barY - 25} L ${w - 26} ${barY - 25} L ${w - 26} ${barY + 7} L ${w - 40} ${barY - 5} L ${w - 54} ${barY + 7} Z" />
   </g>
+  ${comentariosCount > 0 ? `<text x="194" y="${barY - 2}" fill="${fg}" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">${comentariosCount}</text>` : ''}
 
-  <text x="28" y="${likesY}" fill="#111111" font-family="${FONT_CLEAN}" font-size="24" font-weight="bold">${escRich(curtidas)} likes</text>
+  <!-- Curtido por ... -->
+  <circle cx="36" cy="${likedY - 8}" r="11" fill="#ec4899" stroke="${bg}" stroke-width="2" />
+  <circle cx="52" cy="${likedY - 8}" r="11" fill="#6366f1" stroke="${bg}" stroke-width="2" />
+  <circle cx="68" cy="${likedY - 8}" r="11" fill="#14b8a6" stroke="${bg}" stroke-width="2" />
+  <text x="90" y="${likedY - 1}" fill="${fg}" font-family="${FONT_CLEAN}" font-size="20">Curtido por <tspan font-weight="bold">${escRich(curtPorFinal.slice(0, 22))}</tspan> e <tspan font-weight="bold">outras pessoas</tspan></text>
+
+  <!-- Caption & Date -->
   ${capSvg}
+  <text x="26" y="${dateY}" fill="${sub}" font-family="${FONT_CLEAN}" font-size="18">${escRich(dataFinal)}</text>
 </svg>`;
   return svgToPng(svg);
 }
@@ -362,76 +427,261 @@ async function gerarPrintInstaPost({
  * 4. PRINT REALISTA: STORY DO INSTAGRAM (9:16 com foto, local, legenda e barra!)
  */
 async function gerarPrintInstaStory({
-  usuario = 'luka.couffaine',
-  local = 'Barco Liberty, Paris',
-  legenda = 'A melodia da noite em Paris',
-  tempo = '2h',
+  usuario = 'usuario.oficial',
+  local = '',
+  musica = '',
+  legenda = '',
+  tempo = '1 h',
+  verificado = false,
   avatarBuf = null,
   avatarUrl = null,
   fotoBuf = null
 }) {
+  await prepararEmojisTexto(usuario, local, musica, legenda);
   const w = 720, h = 1280;
   const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
   const fotoUri = fotoBuf ? bufferToDataUri(fotoBuf) : null;
-  const userLimpo = normalizarTextoSvg(usuario).replace(/^@/, '').slice(0, 24);
-  const localLimpo = local ? normalizarTextoSvg(local).slice(0, 28) : '';
-  const legLinhas = legenda ? wrapLines(legenda, 28, 3) : [];
+  const userLimpo = String(usuario || 'usuario').replace(/^@/, '').trim().slice(0, 28);
+  const subStory = musica ? `♪ ${musica.slice(0, 36)}` : (local ? `📍 ${local.slice(0, 32)}` : '');
+
+  const legLinhas = [];
+  if (legenda) {
+    const words = String(legenda).trim().split(/\s+/);
+    let cur = '';
+    for (const wd of words) {
+      const cand = cur ? `${cur} ${wd}` : wd;
+      if ([...cand].length <= 20) cur = cand;
+      else { if (cur) legLinhas.push(cur); cur = wd; }
+      if (legLinhas.length >= 6) break;
+    }
+    if (cur && legLinhas.length < 6) legLinhas.push(cur);
+  }
+
+  const uRen = renderLinhaColoridaSvg({ texto: userLimpo, x: 102, y: 74, fontSize: 25, fill: '#ffffff', fontWeight: 'bold' });
+  const xTempo = 102 + uRen.widthPx + (verificado ? 42 : 14);
+  const badgeSvg = verificado ? `
+    <g transform="translate(${(102 + uRen.widthPx + 10).toFixed(1)}, 53)">
+      <circle cx="11" cy="11" r="11" fill="#1d9bf0" />
+      <path d="M 6 11.5 L 9.5 15 L 16 7.5" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>` : '';
 
   const bgPart = fotoUri
-    ? `<image href="${fotoUri}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" />
-       <rect width="${w}" height="180" fill="url(#topShade)" />
-       <rect y="${h - 240}" width="${w}" height="240" fill="url(#botShade)" />`
-    : `<rect width="${w}" height="${h}" fill="url(#storyGrad)" />`;
+    ? `<image href="${fotoUri}" x="0" y="0" width="${w}" height="${h - 118}" preserveAspectRatio="xMidYMid slice" clip-path="url(#stFrame)" />
+       <rect x="0" y="0" width="${w}" height="210" fill="url(#stTopSh)" />`
+    : `<rect x="0" y="0" width="${w}" height="${h - 118}" rx="20" fill="url(#stGrad)" />`;
 
-  const capBoxY = h - 320;
-  const capBoxH = legLinhas.length ? (36 + legLinhas.length * 40) : 0;
-  const capSvg = legLinhas.length ? `
-    <rect x="64" y="${capBoxY}" width="${w - 128}" height="${capBoxH}" rx="20" fill="#000000" fill-opacity="0.62" />
-    ${legLinhas.map((ln, idx) => `<text x="${w/2}" y="${capBoxY + 46 + idx * 40}" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold">${esc(ln)}</text>`).join('')}
-  ` : '';
-
-  const locSvg = localLimpo ? `
-    <rect x="${w/2 - 190}" y="185" width="380" height="54" rx="14" fill="#ffffff" fill-opacity="0.92" />
-    <text x="${w/2}" y="220" text-anchor="middle" fill="#1d4ed8" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold">★ ${esc(localLimpo.toUpperCase())}</text>
-  ` : '';
+  const overlayTxtSvg = legLinhas.length ? legLinhas.map((ln, idx) =>
+    renderLinhaColoridaSvg({
+      texto: ln,
+      x: 44,
+      y: 230 + idx * 62,
+      fontSize: 50,
+      fill: '#ffffff',
+      fontWeight: 'bold'
+    }).svg
+  ).join('\n') : '';
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>
-    <linearGradient id="storyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="50%" stop-color="#312e81" />
-      <stop offset="100%" stop-color="#0f766e" />
+    <linearGradient id="stGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" /><stop offset="50%" stop-color="#312e81" /><stop offset="100%" stop-color="#0f172a" />
     </linearGradient>
-    <linearGradient id="topShade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    <linearGradient id="stTopSh" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.65" /><stop offset="100%" stop-color="#000000" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="botShade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.78" />
-    </linearGradient>
-    <clipPath id="stAvClip"><circle cx="58" cy="96" r="28" /></clipPath>
+    <clipPath id="stFrame"><rect x="0" y="0" width="${w}" height="${h - 118}" rx="18" /></clipPath>
+    <clipPath id="stAv"><circle cx="56" cy="76" r="28" /></clipPath>
+    <filter id="stTxtSh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
   </defs>
+  <rect width="${w}" height="${h}" fill="#000000" />
   ${bgPart}
 
-  <!-- Progress bars -->
-  <rect x="20" y="28" width="330" height="5" rx="3" fill="#ffffff" />
-  <rect x="364" y="28" width="336" height="5" rx="3" fill="#ffffff" fill-opacity="0.4" />
+  <!-- Progress Bar -->
+  <rect x="16" y="18" width="${w - 32}" height="4" rx="2" fill="#ffffff" fill-opacity="0.35" />
+  <rect x="16" y="18" width="${Math.round((w - 32) * 0.65)}" height="4" rx="2" fill="#ffffff" />
 
-  <!-- User header -->
-  ${avatarCircleSvg(avUri, 58, 96, 28, userLimpo, 'stAvClip', '#334155')}
-  <text x="102" y="94" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold">${esc(userLimpo)}  <tspan fill="#cbd5e1" font-weight="normal">${esc(tempo)}</tspan></text>
-  ${localLimpo ? `<text x="102" y="122" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="18">${esc(localLimpo)}</text>` : ''}
+  <!-- Top Header -->
+  ${avatarCircleSvg(avUri, 56, 76, 28, userLimpo, 'stAv', '#27272a')}
+  ${uRen.svg}
+  ${badgeSvg}
+  <text x="${xTempo.toFixed(1)}" y="74" fill="#d4d4d8" font-family="${FONT_CLEAN}" font-size="22">${escRich(tempo)}</text>
+  ${subStory ? renderLinhaColoridaSvg({ texto: subStory, x: 102, y: 104, fontSize: 19, fill: '#f4f4f5' }).svg : ''}
+  <circle cx="${w - 34}" cy="64" r="3" fill="#ffffff" />
+  <circle cx="${w - 34}" cy="76" r="3" fill="#ffffff" />
+  <circle cx="${w - 34}" cy="88" r="3" fill="#ffffff" />
 
-  ${locSvg}
-  ${capSvg}
+  <!-- Bold Story Text Overlay (No ugly black box!) -->
+  <g filter="url(#stTxtSh)">${overlayTxtSvg}</g>
 
-  <!-- Bottom Send Message bar -->
-  <rect x="24" y="${h - 104}" width="530" height="68" rx="34" fill="#000000" fill-opacity="0.4" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2" />
-  <text x="56" y="${h - 62}" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="24">Send message...</text>
-  <path d="M 594 ${h - 54} C 594 ${h - 54} 576 ${h - 65} 576 ${h - 76} C 576 ${h - 84} 585 ${h - 86} 594 ${h - 78} C 603 ${h - 86} 612 ${h - 84} 612 ${h - 76} C 612 ${h - 65} 594 ${h - 54} 594 ${h - 54} Z" fill="none" stroke="#ffffff" stroke-width="3" />
-  <polygon points="642,${h - 84} 686,${h - 84} 662,${h - 52} 656,${h - 68}" fill="none" stroke="#ffffff" stroke-width="3" />
+  <!-- Authentic Bottom Bar ([Enviar mensagem] + ♡ 💬 ✈) -->
+  <rect x="20" y="${h - 94}" width="470" height="66" rx="33" fill="none" stroke="#52525b" stroke-width="2.2" />
+  <text x="50" y="${h - 53}" fill="#f4f4f5" font-family="${FONT_CLEAN}" font-size="23">Enviar mensagem</text>
+  <g stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 544 ${h - 46} C 544 ${h - 46} 524 ${h - 58} 524 ${h - 69} C 524 ${h - 77} 534 ${h - 81} 544 ${h - 71} C 554 ${h - 81} 564 ${h - 77} 564 ${h - 69} C 564 ${h - 58} 544 ${h - 46} 544 ${h - 46} Z" />
+    <circle cx="612" cy="${h - 62}" r="17" />
+    <path d="M 601 ${h - 48} L 595 ${h - 43} L 599 ${h - 53}" fill="#000000" />
+    <polygon points="658,${h - 77} 696,${h - 77} 674,${h - 45} 670,${h - 61}" />
+  </g>
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * REPOST DE STORY DO INSTAGRAM (Fiel ao print 101: Fundo gradiente suave, card central flutuante c/ cantos arredondados e sombra + @autor_original embaixo!)
+ */
+async function gerarPrintInstaStoryRepost({
+  usuarioRepost = 'usuario',
+  autorOriginal = '@autor',
+  legenda = '',
+  tempo = 'agora',
+  verificado = false,
+  avatarBuf = null,
+  avatarUrl = null,
+  fotoBuf = null
+}) {
+  await prepararEmojisTexto(usuarioRepost, autorOriginal, legenda);
+  const w = 720, h = 1280;
+  const avUri = avatarBuf ? bufferToDataUri(avatarBuf) : await urlToDataUri(avatarUrl);
+  const fotoUri = fotoBuf ? bufferToDataUri(fotoBuf) : null;
+  const userLimpo = String(usuarioRepost || 'usuario').replace(/^@/, '').trim().slice(0, 26);
+  const handleOrig = '@' + String(autorOriginal || 'autor').replace(/^@/, '').trim().slice(0, 28);
+
+  const cardW = 616;
+  const dims = fotoBuf ? getImageDimensions(fotoBuf) : null;
+  const cardH = (dims && dims.width && dims.height)
+    ? Math.max(460, Math.min(780, Math.round(cardW * (dims.height / dims.width))))
+    : 680;
+  const cardX = Math.round((w - cardW) / 2);
+  const cardY = Math.round((h - 118 - cardH) / 2) + 12;
+
+  const uRen = renderLinhaColoridaSvg({ texto: userLimpo, x: 102, y: 76, fontSize: 25, fill: '#ffffff', fontWeight: 'bold' });
+  const xTempo = 102 + uRen.widthPx + 14;
+
+  const cardInner = fotoUri
+    ? `<image href="${fotoUri}" x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#rpCardClip)" />`
+    : `<rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="22" fill="#18181b" />
+       ${renderLinhaColoridaSvg({ texto: (legenda || 'Post repostado ✨').slice(0, 32), x: w / 2, y: cardY + cardH / 2, fontSize: 30, fill: '#ffffff', fontWeight: 'bold', anchor: 'middle' }).svg}`;
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="rpBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8b8d93" />
+      <stop offset="50%" stop-color="#52545a" />
+      <stop offset="100%" stop-color="#36383d" />
+    </linearGradient>
+    <clipPath id="rpFrame"><rect x="0" y="0" width="${w}" height="${h - 118}" rx="18" /></clipPath>
+    <clipPath id="rpAv"><circle cx="56" cy="70" r="27" /></clipPath>
+    <clipPath id="rpCardClip"><rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="22" /></clipPath>
+    <filter id="rpSh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+  <rect width="${w}" height="${h}" fill="#000000" />
+  <rect x="0" y="0" width="${w}" height="${h - 118}" rx="18" fill="url(#rpBg)" />
+
+  <!-- Top Progress & Author -->
+  <rect x="16" y="16" width="${w - 32}" height="4" rx="2" fill="#ffffff" fill-opacity="0.88" />
+  ${avatarCircleSvg(avUri, 56, 70, 27, userLimpo, 'rpAv', '#27272a')}
+  ${uRen.svg}
+  <text x="${xTempo.toFixed(1)}" y="76" fill="#e4e4e7" font-family="${FONT_CLEAN}" font-size="22">${escRich(tempo)}</text>
+  <circle cx="${w - 34}" cy="60" r="3" fill="#ffffff" />
+  <circle cx="${w - 34}" cy="72" r="3" fill="#ffffff" />
+  <circle cx="${w - 34}" cy="84" r="3" fill="#ffffff" />
+
+  <!-- Floating Reposted Card with Shadow -->
+  <rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="22" fill="#18181b" filter="url(#rpSh)" />
+  ${cardInner}
+
+  <!-- @autor_original underneath card -->
+  <text x="${cardX + 10}" y="${cardY + cardH + 46}" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="25" font-weight="bold">${escRich(handleOrig)}</text>
+  ${legenda ? renderLinhaColoridaSvg({ texto: legenda.slice(0, 40), x: cardX + 10, y: cardY + cardH + 82, fontSize: 21, fill: '#f4f4f5' }).svg : ''}
+
+  <!-- Bottom Bar (♡ 💬) -->
+  <g stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 596 ${h - 46} C 596 ${h - 46} 576 ${h - 58} 576 ${h - 69} C 576 ${h - 77} 586 ${h - 81} 596 ${h - 71} C 606 ${h - 81} 616 ${h - 77} 616 ${h - 69} C 616 ${h - 58} 596 ${h - 46} 596 ${h - 46} Z" />
+    <circle cx="668" cy="${h - 62}" r="18" />
+    <path d="M 656 ${h - 47} L 650 ${h - 42} L 654 ${h - 52}" fill="#000000" />
+  </g>
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * ABA DE COMENTÁRIOS DO INSTAGRAM (Modal Dark Mode realista com avatares, verificado, curtidas e barra inferior!)
+ */
+async function gerarPrintComentariosInsta_V31({ autorPost = 'usuario', comentarios = [] }) {
+  const vis = comentarios.slice(-8);
+  await prepararEmojisTexto(autorPost, ...vis.flatMap(c => [c.usuario, c.texto]));
+  const w = 780;
+  let curY = 128;
+  let defs = '';
+  let rows = '';
+
+  if (!vis.length) {
+    rows = `<text x="${w / 2}" y="220" text-anchor="middle" fill="#a1a1aa" font-family="${FONT_CLEAN}" font-size="23">Nenhum comentário ainda — use !comentarinsta &lt;msg&gt;!</text>`;
+    curY = 290;
+  } else {
+    for (let i = 0; i < vis.length; i++) {
+      const c = vis[i];
+      const avUri = c.avatarBuf ? bufferToDataUri(c.avatarBuf) : await urlToDataUri(c.avatarUrl);
+      const uLimpo = String(c.usuario || 'user').replace(/^@/, '').slice(0, 24);
+      const cid = `icAv_${i}`;
+      defs += `<clipPath id="${cid}"><circle cx="56" cy="${curY + 24}" r="24" /></clipPath>`;
+
+      const uRen = renderLinhaColoridaSvg({ texto: uLimpo, x: 98, y: curY + 18, fontSize: 20, fill: '#f8fafc', fontWeight: 'bold' });
+      const bX = 98 + uRen.widthPx + 8;
+      const bSvg = c.verificado ? `
+        <g transform="translate(${bX.toFixed(1)}, ${curY + 2})">
+          <circle cx="9" cy="9" r="9" fill="#1d9bf0" />
+          <path d="M 5 9.2 L 7.8 12 L 13.2 6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>` : '';
+
+      const linhas = [];
+      const words = String(c.texto || '').trim().split(/\s+/);
+      let cur = '';
+      for (const wd of words) {
+        const cand = cur ? `${cur} ${wd}` : wd;
+        if ([...cand].length <= 42) cur = cand;
+        else { if (cur) linhas.push(cur); cur = wd; }
+        if (linhas.length >= 4) break;
+      }
+      if (cur && linhas.length < 4) linhas.push(cur);
+
+      rows += avatarCircleSvg(avUri, 56, curY + 24, 24, uLimpo, cid, '#27272a');
+      rows += uRen.svg + bSvg;
+      rows += `<text x="${(bX + (c.verificado ? 26 : 4)).toFixed(1)}" y="${curY + 18}" fill="#71717a" font-family="${FONT_CLEAN}" font-size="18">${escRich(c.tempo || 'agora')}</text>`;
+
+      let ty = curY + 48;
+      for (const ln of linhas) {
+        rows += renderLinhaColoridaSvg({ texto: ln, x: 98, y: ty, fontSize: 21, fill: '#e4e4e7', highlightMentions: true, mentionColor: '#93c5fd' }).svg;
+        ty += 29;
+      }
+      rows += `<text x="98" y="${ty + 6}" fill="#71717a" font-family="${FONT_CLEAN}" font-size="17" font-weight="bold">Responder</text>`;
+      rows += `<text x="${w - 42}" y="${curY + 36}" text-anchor="middle" fill="#a1a1aa" font-family="${FONT_CLEAN}" font-size="22">♡</text>`;
+      rows += `<text x="${w - 42}" y="${curY + 58}" text-anchor="middle" fill="#71717a" font-family="${FONT_CLEAN}" font-size="15">${c.likes || Math.floor(Math.random() * 25) + 1}</text>`;
+      curY = ty + 34;
+    }
+  }
+
+  const h = curY + 96;
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>${defs}</defs>
+  <rect width="${w}" height="${h}" fill="#000000" />
+  <rect x="0" y="10" width="${w}" height="${h - 10}" rx="28" fill="#18191d" />
+  <rect x="${w/2 - 32}" y="26" width="64" height="6" rx="3" fill="#52525b" />
+  <text x="${w/2}" y="76" text-anchor="middle" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="24" font-weight="bold">Comentários</text>
+  <line x1="0" y1="98" x2="${w}" y2="98" stroke="#27272a" stroke-width="1.5" />
+
+  ${rows}
+
+  <line x1="0" y1="${h - 82}" x2="${w}" y2="${h - 82}" stroke="#27272a" stroke-width="1.5" />
+  <rect x="28" y="${h - 66}" width="${w - 56}" height="50" rx="25" fill="#27272a" />
+  <text x="54" y="${h - 34}" fill="#a1a1aa" font-family="${FONT_CLEAN}" font-size="20">Adicione um comentário para @${escRich(autorPost.replace(/^@/, '').slice(0, 20))} com !comentarinsta...</text>
 </svg>`;
   return svgToPng(svg);
 }
@@ -668,6 +918,8 @@ module.exports = {
   gerarPrintTweetX,
   gerarPrintInstaPost,
   gerarPrintInstaStory,
+  gerarPrintInstaStoryRepost,
+  gerarPrintComentariosInsta_V31,
   gerarPrintTikTok,
   gerarPrintPortalParis,
   gerarPrintSpotify,

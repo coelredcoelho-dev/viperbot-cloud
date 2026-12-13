@@ -7,6 +7,7 @@ const {
   buscarYouTubeRapido,
   baixarMidiaRapido,
   buscarImagemWebReal,
+  buscarGifWebReal,
   buscarTikTokSearch,
   buscarPackFigurinhas
 } = require('../utils/mediaEngine');
@@ -320,6 +321,13 @@ async function handleDownloads(cmd, ctx) {
         return true;
       }
     } catch {}
+    try {
+      const gWeb = await buscarGifWebReal(termo);
+      if (gWeb?.buffer) {
+        await sock.sendMessage(from, { video: gWeb.buffer, gifPlayback: true, caption: decorarNatal(`GIF · ${termo}`, `✦ Entregue animado! _(${gWeb.fonte})_`) }, { quoted: msg });
+        return true;
+      }
+    } catch {}
     await sock.sendMessage(from, { text: decorarNatal('GIF', `Nenhum GIF encontrado para *"${termo}"*.`) }, { quoted: msg });
     return true;
   }
@@ -400,7 +408,7 @@ async function handleDownloads(cmd, ctx) {
       const dl = await baixarMidiaRapido(buscaFinal, ehAudio ? 'mp3' : 'mp4');
       if (ehAudio) {
         try {
-          const thumb = dl.url && dl.url.includes('watch?v=') ? `https://i.ytimg.com/vi/${dl.url.split('v=')[1].slice(0, 11)}/hqdefault.jpg` : null;
+          const thumb = dl.thumbnail || (dl.url && dl.url.includes('watch?v=') ? `https://i.ytimg.com/vi/${dl.url.split('v=')[1].slice(0, 11)}/hqdefault.jpg` : null);
           const cardPlay = await gerarCardPlayMusica({
             titulo: dl.titulo || buscaFinal,
             canal: dl.autor || 'ViperBot Music',

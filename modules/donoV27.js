@@ -135,6 +135,7 @@ async function handleDonoV27(cmd, ctx) {
 
     if (cmd === 'darverificado' || cmd === 'tirarverificado') {
       alvoConta.verificado = cmd === 'darverificado';
+      alvoConta.verificadoManualDono = cmd === 'darverificado';
       const corArg = args.find(a => /^(azul|ouro|gold|cinza|gray)$/i.test(a));
       if (corArg) alvoConta.corVerificado = corArg.toLowerCase();
       saveDB('redes_perfis_por_grupo_v27', allDb);

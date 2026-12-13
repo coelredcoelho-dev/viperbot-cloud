@@ -1,7 +1,7 @@
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal } = require('../utils/natal');
 const { verificarAdmin, getGroupMetadataCached } = require('./personalizar');
-const { resolverArrobaOuNome, resolverNomeLimpo, limparNumero } = require('../utils/jidResolver');
+const { resolverArrobaOuNome, resolverNomeLimpo, resolverJidUnificado, limparNumero } = require('../utils/jidResolver');
 
 // Lista inicial de 16 números da Black List global informados pelos ADMs
 const BLACKLIST_GLOBAL_INICIAL = [
@@ -154,23 +154,37 @@ async function processarEntradaSaidaV28(sock, update) {
   const admIds = await getAdminsDoGrupo(sock, from);
   const agora = Date.now();
 
-  // 1. Checa Black List Global + Grupo (!blackalerta!)
+  // 1. BLACK LIST AUTO-BAN IMEDIATO AO ENTRAR (Global + Grupo — checa JID cru e JID unificado!)
   for (const p of participants) {
     const pNum = limparNumero(p);
-    if (blackSet.has(pNum)) {
-      if (cfg.blackAlerta) {
-        const nomeP = resolverArrobaOuNome(p, pNum);
-        await sock.sendMessage(from, {
-          text: decorarNatal(
-            '🚨 ALERTA BLACK LIST!',
-            `⚠️ O número/conta *${nomeP}* consta na *BLACK LIST* e acabou de entrar no grupo!\n` +
-            `🛡️ *ADMs alertados:* ${admIds.map(a => `@${limparNumero(a)}`).join(' ') || 'Equipe ADM'}\n` +
-            `› Ação automática: tentando remoção imediata!`
-          ),
-          mentions: [...new Set([p, ...admIds])]
-        }).catch(() => {});
+    const pUnifNum = limparNumero(resolverJidUnificado(p));
+    if (blackSet.has(pNum) || (pUnifNum && blackSet.has(pUnifNum))) {
+      let banido = false;
+      try {
+        await sock.groupParticipantsUpdate(from, [p], 'remove');
+        banido = true;
+      } catch {
+        // Retry rápido após 600ms caso o WhatsApp ainda esteja propagando a entrada
+        await new Promise(r => setTimeout(r, 600));
+        try {
+          await sock.groupParticipantsUpdate(from, [p], 'remove');
+          banido = true;
+        } catch {}
       }
-      await sock.groupParticipantsUpdate(from, [p], 'remove').catch(() => {});
+
+      const nomeP = resolverArrobaOuNome(p, pUnifNum ? `+${pUnifNum}` : `+${pNum}`);
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '🚫 BANIMENTO AUTOMÁTICO · BLACK LIST',
+          `⚠️ *Conta detectada:* *${nomeP}*\n` +
+          `📋 *Motivo:* Consta na *BLACK LIST* oficial dos administradores.\n` +
+          (banido
+            ? `🔨 *Ação:* *BANIDO IMEDIATAMENTE* ao entrar no grupo!\n`
+            : `⚠️ *Ação:* Não consegui remover automaticamente _(verifique se o bot é ADM deste grupo!)_\n`) +
+          `🛡️ *ADMs notificados:* ${admIds.map(a => `@${limparNumero(a)}`).join(' ') || 'Equipe ADM'}`
+        ),
+        mentions: [...new Set([p, ...admIds])]
+      }).catch(() => {});
       continue;
     }
 
@@ -225,6 +239,29 @@ async function processarSegurancaMensagemV28(sock, from, msg, sender, pushName, 
   const agora = Date.now();
   const sNum = limparNumero(sender);
   const m = msg.message?.ephemeralMessage?.message || msg.message || {};
+
+  // 0. BLACK LIST IMEDIATA EM MENSAGEM (se um usuário da Black List entrou enquanto o bot estava offline!)
+  const { todos: blackSetMsg } = getBlacklistGlobalEModulo(from);
+  const sUnifNum = limparNumero(resolverJidUnificado(sender));
+  if (blackSetMsg.has(sNum) || (sUnifNum && blackSetMsg.has(sUnifNum))) {
+    await sock.sendMessage(from, { delete: msg.key }).catch(() => {});
+    let bMsg = false;
+    try { await sock.groupParticipantsUpdate(from, [sender], 'remove'); bMsg = true; } catch {}
+    const cdB = `bl_msg:${from}:${sNum}`;
+    if (agora - (alertaCd.get(cdB) || 0) > 20000) {
+      alertaCd.set(cdB, agora);
+      const admIds = await getAdminsDoGrupo(sock, from);
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '🚫 BANIMENTO AUTOMÁTICO · BLACK LIST',
+          `⚠️ *${resolverArrobaOuNome(sender, 'Membro')}* consta na *BLACK LIST* oficial!\n` +
+          (bMsg ? `🔨 *Ação:* Mensagem apagada e *BANIDO IMEDIATAMENTE* do grupo.` : `⚠️ *Ação:* Mensagem apagada _(dê ADM ao bot para banir automaticamente)_.`)
+        ),
+        mentions: [...new Set([sender, ...admIds])]
+      }).catch(() => {});
+    }
+    return { bloquear: true };
+  }
 
   // 1. LOCKDOWN INDIVIDUAL (!lockdown @membro)
   if (Array.isArray(cfg.lockdownMembros) && cfg.lockdownMembros.includes(sNum)) {

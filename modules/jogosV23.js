@@ -61,43 +61,110 @@ function premiarGolds(userId, valor) {
   }
 }
 
-async function julgarWhatBeatsRockIA(itemAtual, itemNovo) {
-  const sys =
-    `Você é o juiz criativo e inteligente do jogo "What Beats Rock?" (O que vence pedra?) em português do Brasil.\n` +
-    `O item atual no ringue é: "${itemAtual}". O jogador propôs: "${itemNovo}".\n` +
-    `Decida com lógica, criatividade e senso de humor se "${itemNovo}" REALMENTE vence "${itemAtual}".\n` +
-    `Se fizer sentido físico, lógico, cultural ou criativo (ex: Papel vence Pedra, Água vence Fogo, Vulcão vence Papel, Buraco Negro vence Planeta, Cataclismo vence Escudo), responda venceu=true. Se for sem sentido ou mais fraco, responda venceu=false.\n` +
-    `Retorne APENAS JSON puro válido:\n` +
-    `{"venceu":true,"motivo":"explicação curta, espirituosa e divertida em 1 frase (máx 110 chars)"}`;
+function normalizarWbr(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, '').trim();
+}
 
-  const raw = await chamarLLMReal(sys, [], `"${itemNovo}" vence "${itemAtual}"?`);
+function julgarWhatBeatsRockLocal(itemAtual, itemNovo) {
+  const a = normalizarWbr(itemAtual);
+  const n = normalizarWbr(itemNovo);
+
+  if (!n || n.length < 2) return { venceu: false, motivo: 'Isso nem chega a ser uma resposta válida!' };
+  if (a === n || a.includes(n) || n.includes(a)) {
+    return { venceu: false, motivo: `${itemNovo} é igual ou parecido demais com ${itemAtual} — empate não conta!` };
+  }
+  // Bloqueia palavras sem sentido / teclado batido (ex: "asdfg", "kkkkk", "aaaa")
+  if (/^(.)\1{2,}$/.test(n) || /^[bcdfghjklmnpqrstvwxyz]{5,}$/.test(n) || /^(oi|ola|sim|nao|nada|coisa|algo|kkk+|haha+|teste)$/.test(n)) {
+    return { venceu: false, motivo: `"${itemNovo}" não consegue derrotar ${itemAtual} de jeito nenhum!` };
+  }
+
+  // Regras diretas de fraqueza (contra-ataques específicos que REALMENTE vencem)
+  const countersEspecificos = [
+    [/pedra|rocha|muro|parede/, /papel|agua|mar|oceano|lava|vulcao|dinamite|bomba|martelo|marreta|picareta|britadeira|laser|terremoto|meteoro|cataclismo|acido|broca|trator/],
+    [/papel|livro|caderno|folha|carta/, /tesoura|fogo|isqueiro|fosforo|agua|chuva|triturador|lava|acido|faca|espada|lamin|vento|furacao|traca|cupim/],
+    [/tesoura|faca|espada|metal|ferro|aco|escudo|armadura|carro|robo/, /fogo|lava|vulcao|fornalha|ima|magnet|ferrugem|agua|acido|raio|eletricidade|martelo|marreta|pedra|bomba|laser|emp|pulso/],
+    [/fogo|chama|isqueiro|fosforo|incendio/, /agua|extintor|chuva|gelo|neve|areia|tsunami|oceano|mar|bombeiro|vacuo|espaco|vento forte|tufao|tempestade/],
+    [/agua|chuva|rio|mar|oceano|tsunami|gelo/, /sol|calor|fogo|lava|vulcao|esponja|seca|deserto|eletricidade|raio|caldeira|frio extremo|congel|gelo|sal|represa|barrag/],
+    [/sol|estrela|planeta|terra|mundo|lua|meteoro|asteroide/, /buraco negro|supernova|galaxia|universo|big bang|eclipse|tempo|entropia|antimateria|deus|galactus|thanos/],
+    [/buraco negro|supernova|universo|galaxia/, /radiacao hawking|big crunch|entropia|tempo|multiverso|criador|deus|nada|vazio absoluto|reset|antimateria/],
+    [/dinamite|bomba|explosiv|missil|arma|canhao/, /agua|desarm|escudo|bunker|chumbo|emp|esquadrao antibomba|campo de forca|absorcao|buraco negro/],
+    [/vampiro|dracula|monstro|zumbi|fantasma/, /alho|sol|luz|estaca|prata|agua benta|cruz|caca fantasma|exorcista|fogo|espingarda|cura|vacina/],
+    [/computador|celular|robo|ia|internet|wifi|sistema/, /agua|martelo|virus|hacker|emp|apagao|falta de luz|tomada|curto circuito|ima|fogo/],
+    [/virus|doenca|bacteria|veneno/, /vacina|antibiotico|antidoto|remedio|medico|alcool|agua sanitaria|sistema imunologico|fogo|cura/],
+    [/madeira|arvore|floresta|casa|porta/, /fogo|machado|motosserra|cupim|castor|raio|lava|furacao|terremoto|trator|bomba/],
+    [/eletricidade|raio|trovao/, /borracha|para raio|terra|isolante|madeira seca|plastico|vidro|ceramica/],
+    [/tempo|relogio/, /buraco negro|eternidade|fim do universo|pausa|quebrar|martelo|sem bateria|pilha/],
+    [/humano|pessoa|guerreiro|soldado|heroi/, /arma|espada|leao|urso|tubarao|dragao|veneno|doenca|raio|fogo|meteoro|bomba|tempo|velhice|sono/],
+    [/gato|cachorro|animal|lobo|urso|leao|dinossauro|dragao/, /meteoro|cacador|jaula|arma|fogo|veneno|agua|elefante|baleia|tubarao|canhao|bomba|laser/]
+  ];
+
+  for (const [rxAlvo, rxVencedor] of countersEspecificos) {
+    if (rxAlvo.test(a) && rxVencedor.test(n)) {
+      return { venceu: true, motivo: `${itemNovo} supera e derrota ${itemAtual} com lógica certeira!` };
+    }
+  }
+
+  // Escala de poder (tiers 1..6) para avaliar confrontos gerais com coerência!
+  const getTier = (txt) => {
+    if (/\b(multiverso|big bang|entropia|criador|onipotente|universo|tempo|buraco negro|antimateria)\b/.test(txt)) return 6;
+    if (/\b(galaxia|supernova|sol|estrela|planeta|meteoro|asteroide|apocalipse|cataclismo|deus|tita)\b/.test(txt)) return 5;
+    if (/\b(bomba nuclear|bomba atomica|vulcao|tsunami|terremoto|furacao|tornado|lava|oceano|dragao|godzilla|raio|relampago)\b/.test(txt)) return 4;
+    if (/\b(bomba|dinamite|missil|tanque|canhao|laser|fogo|acido|motosserra|trator|tubarao|elefante|urso|leao|dinossauro|t rex|espada|arma|fuzil|martelo|marreta|machado|picareta|robo)\b/.test(txt)) return 3;
+    if (/\b(agua|gelo|pedra|rocha|ferro|metal|aco|escudo|tesoura|faca|carro|humano|cachorro|lobo|cobra|arvore|madeira|vento|chuva|veneno|virus)\b/.test(txt)) return 2;
+    if (/\b(papel|folha|formiga|mosquito|pulga|poeira|grao|areia|algodao|pena|bolha|flor|grama|lapis|borracha|pano|meia|colher|palito|copo|chinelo|banana|maca|pao|queijo)\b/.test(txt)) return 1;
+    return 0; // Desconhecido / fraco / abstrato sem vantagem clara
+  };
+
+  const tA = getTier(a);
+  const tN = getTier(n);
+
+  if (tN >= 1 && tA >= 1) {
+    if (tN > tA) return { venceu: true, motivo: `${itemNovo} está em outro patamar de força e esmaga ${itemAtual}!` };
+    if (tN < tA) return { venceu: false, motivo: `${itemNovo} é fraco demais para vencer ${itemAtual}!` };
+    // Mesmo tier sem counter específico -> geralmente perde (precisa de vantagem real!)
+    return { venceu: false, motivo: `${itemNovo} até tentou, mas não tem vantagem suficiente contra ${itemAtual}!` };
+  }
+
+  // Se o jogador inventou algo fraco/aleatório contra algo conhecido de tier >= 2 -> PERDE!
+  if (tA >= 2 && tN === 0) {
+    return { venceu: false, motivo: `${itemNovo} não tem poder lógico para derrotar ${itemAtual}!` };
+  }
+
+  // Default conservador (não deixa ganhar com qualquer palavra aleatória!)
+  return { venceu: false, motivo: `${itemAtual} resistiu facilmente a "${itemNovo}"!` };
+}
+
+async function julgarWhatBeatsRockIA(itemAtual, itemNovo) {
+  const a = normalizarWbr(itemAtual);
+  const n = normalizarWbr(itemNovo);
+  if (!n || n.length < 2 || a === n || /^(.)\1{2,}$/.test(n)) {
+    return julgarWhatBeatsRockLocal(itemAtual, itemNovo);
+  }
+
+  const sys =
+    `Você é um juiz RIGOROSO, LÓGICO e divertido do jogo "What Beats Rock?" (O que vence Pedra?) em português do Brasil.\n` +
+    `Item no ringue: "${itemAtual}". Tentativa do jogador: "${itemNovo}".\n` +
+    `REGRAS ESTRITAS:\n` +
+    `1) SÓ responda venceu=true se "${itemNovo}" tiver uma vantagem física, lógica, química, cultural ou de escala REAL sobre "${itemAtual}" (ex: Papel vence Pedra, Água vence Fogo, Picareta vence Pedra, Buraco Negro vence Sol).\n` +
+    `2) Se "${itemNovo}" for mais fraco, sem sentido, aleatório, igual ou não conseguir destruir/superar "${itemAtual}" (ex: "banana" contra "vulcão", "chinelo" contra "buraco negro", "vento" contra "pedra"), responda OBRIGATORIAMENTE venceu=false!\n` +
+    `3) Não seja bonzinho — julgue de verdade como o jogo original What Beats Rock!\n` +
+    `Retorne APENAS JSON puro válido:\n` +
+    `{"venceu":false,"motivo":"explicação curta e espirituosa em 1 frase (máx 110 chars)"}`;
+
+  const raw = await chamarLLMReal(sys, [], `"${itemNovo}" consegue realmente derrotar "${itemAtual}"?`);
   if (raw) {
     try {
       const m = raw.match(/\{[\s\S]*\}/);
       if (m) {
         const p = JSON.parse(m[0]);
-        if (typeof p.venceu === 'boolean' && p.motivo) return p;
+        if (typeof p.venceu === 'boolean' && typeof p.motivo === 'string' && p.motivo.trim().length > 4) {
+          return { venceu: p.venceu, motivo: p.motivo.trim().slice(0, 125) };
+        }
       }
     } catch {}
   }
 
-  // Fallback inteligente local caso API esteja ocupada
-  const a = itemAtual.toLowerCase(), n = itemNovo.toLowerCase();
-  if (a === n) return { venceu: false, motivo: `${itemNovo} não pode vencer a si mesmo!` };
-  const obvios = [
-    ['pedra', /papel|agua|lava|vulcao|dinamite|bomba|martelo|picareta|laser|cataclismo|terremoto|meteoro/],
-    ['papel', /tesoura|fogo|agua|chuva|triturador|lava|vento|acido|isqueiro/],
-    ['fogo', /agua|extintor|chuva|gelo|areia|tsunami|oceano|vacuo/],
-    ['agua', /sol|calor|esponja|eletricidade|raio|gelo|seca|caldeira/]
-  ];
-  for (const [k, rx] of obvios) {
-    if (a.includes(k) && rx.test(n)) return { venceu: true, motivo: `${itemNovo} domina ${itemAtual} facilmente!` };
-  }
-  const win = Math.random() < 0.72;
-  return {
-    venceu: win,
-    motivo: win ? `${itemNovo} encontrou um jeito genial de derrotar ${itemAtual}!` : `${itemAtual} resistiu firme ao ataque de ${itemNovo}!`
-  };
+  return julgarWhatBeatsRockLocal(itemAtual, itemNovo);
 }
 
 async function proximaJogadaAkinatorIA(sessao) {

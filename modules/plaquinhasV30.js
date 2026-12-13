@@ -4,6 +4,8 @@ const { resolverNomeLimpo } = require('../utils/jidResolver');
 const { gerarCardNaoDeNemAgua, gerarCardMemeFotoV26, gerarCardCasalPerfeito } = require('../utils/cardsV23');
 const { svgToPng, bufferToDataUri, urlToDataUri, escRich, fontSizeRichAuto } = require('../utils/graphics');
 const { prepararEmojisTexto, renderLinhaColoridaSvg, FONT_CLEAN } = require('../utils/emojiEngine');
+const { criarStickerRapido } = require('../utils/mediaEngine');
+const { gerarFalaWhatsAppV31, gerarConversaWhatsAppV31, gerarComentarioTikTokV31 } = require('../utils/quoteStickersV31');
 
 // +22 NOVAS PLACAS DE AVISO COM FOTO NO ESTILO EXATO DO !NAODENEMAGUA!
 const PLACAS_V30 = {
@@ -32,13 +34,13 @@ const PLACAS_V30 = {
 };
 
 const ALL_PLAQUINHAS_V30_COMMANDS = [
-  'placacustom', 'criarplaca',
+  'placacustom', 'criarplaca', 'falazap', 'quotezap', 'figzap', 'conversazap', 'figconversazap', 'comentariott', 'ttcomentario', 'figtiktok',
   ...Object.keys(PLACAS_V30)
 ];
 
 // Lista completa exibida na categoria !menuplaquinhas (incluindo !naodenemagua + todas as placas de redesSociaisV23!)
 const LISTA_MENU_PLAQUINHAS = [
-  'naodenemagua', 'placacustom', 'procuradovivo', 'presopolicial', 'cadeia',
+  'naodenemagua', 'placacustom', 'falazap', 'figzap', 'conversazap', 'figconversazap', 'comentariott', 'figtiktok', 'procuradovivo', 'presopolicial', 'cadeia',
   'passaportevip', 'carteirinha', 'trouxacertificado', 'cancelado', 'lenda',
   'fofoqueiro', 'sumido', 'casalperfeito',
   ...Object.keys(PLACAS_V30)
@@ -123,6 +125,168 @@ async function handlePlaquinhasV30(cmd, ctx) {
   let avUrl = null;
   if (!fotoAnex) {
     try { avUrl = await sock.profilePictureUrl(alvoJid, 'image'); } catch {}
+  }
+
+  // ==================== 0. NOVAS PLAQUINHAS / FIGURINHAS v31 (FALA ZAP, CONVERSA ZAP & COMENTÁRIO TIKTOK ISMEIOW!) ====================
+  if (['falazap', 'quotezap', 'figzap'].includes(cmd)) {
+    const ehFig = cmd === 'figzap';
+    const qMsg = desembrulhar(qInfo?.quotedMessage);
+    const qTexto = qMsg?.conversation || qMsg?.extendedTextMessage?.text || qMsg?.imageMessage?.caption || '';
+    const qAutorJid = qInfo?.participant || mentioned || sender;
+    const textoLimpo = textoArgRaw.replace(/@\d+/g, '').trim();
+
+    let nomeFinal = resolverNomeLimpo(qAutorJid, qAutorJid === sender ? pushName : 'Membro');
+    let tagFinal = '';
+    let msgFinal = textoLimpo || qTexto;
+
+    if (textoLimpo.includes('|')) {
+      const ps = textoLimpo.split('|').map(x => x.trim());
+      if (ps.length >= 3) { nomeFinal = ps[0]; tagFinal = ps[1]; msgFinal = ps.slice(2).join(' | '); }
+      else { nomeFinal = ps[0]; msgFinal = ps[1]; }
+    }
+
+    if (!msgFinal) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          ehFig ? '💬 Figurinha de Fala WhatsApp' : '💬 Print de Fala WhatsApp',
+          `Responda a mensagem de alguém com *!${cmd}* (pega foto, nome e texto automaticamente!)\n` +
+          `› Ou personalize: *!${cmd} Nome | Tag opcional | Texto da fala*`
+        )
+      }, { quoted: msg });
+      return true;
+    }
+
+    let avUrlQ = null;
+    try { avUrlQ = await sock.profilePictureUrl(qAutorJid, 'image'); } catch {}
+    const png = await gerarFalaWhatsAppV31({
+      nome: nomeFinal, tag: tagFinal, texto: msgFinal,
+      avatarBuf: fotoAnex, avatarUrl: fotoAnex ? null : avUrlQ,
+      fundoTransparente: ehFig
+    });
+    if (png) {
+      if (ehFig) {
+        const webp = await criarStickerRapido(png, { ext: 'png', animado: false, packname: 'ViperBot · Falas', author: nomeFinal.slice(0, 22) });
+        await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+      } else {
+        await sock.sendMessage(from, { image: png, caption: decorarNatal('💬 Fala do WhatsApp', `✦ Gerado para *${nomeFinal}*! _(Dica: use !figzap para receber como figurinha!)_`) }, { quoted: msg });
+      }
+    }
+    return true;
+  }
+
+  if (['conversazap', 'figconversazap'].includes(cmd)) {
+    const ehFig = cmd === 'figconversazap';
+    if (!textoArgRaw) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '💬 Print/Figurinha de Conversa WhatsApp',
+          'Separe cada fala com `|` (até 5 falas — use `>` para fazer resposta citada dentro da bolha!):\n' +
+          '› *Exemplo simples:*\n*!conversazap Karla: Fala enzo | Allan: Nós deixamos*\n' +
+          '› *Com resposta citada:*\n*!conversazap Karla: Fala enzo | Allan: Nós deixamos | Enzinho > Karla: Ta campo oque => Mano todos são sem cultura*\n' +
+          '_(Use !figconversazap para receber direto como figurinha!)_'
+        )
+      }, { quoted: msg });
+      return true;
+    }
+    const blocos = textoArgRaw.split('|').map(x => x.trim()).filter(Boolean).slice(0, 5);
+    const msgsParsed = [];
+    for (const b of blocos) {
+      // Formato com reply: "Autor > CitadoNome: texto citado => resposta"
+      const mRep = b.match(/^([^:>]+?)>\s*([^:]+?):\s*([^=]+?)=>\s*([\s\S]+)$/);
+      if (mRep) {
+        msgsParsed.push({
+          nome: mRep[1].trim(),
+          citado: { nome: mRep[2].trim(), texto: mRep[3].trim() },
+          texto: mRep[4].trim()
+        });
+        continue;
+      }
+      const mSimp = b.match(/^([^:]{1,36}):\s*([\s\S]+)$/);
+      if (mSimp) {
+        msgsParsed.push({ nome: mSimp[1].trim(), texto: mSimp[2].trim() });
+      } else {
+        msgsParsed.push({ nome: pushName || 'Membro', texto: b });
+      }
+    }
+    // Puxa foto do autor na 1ª fala se disponível
+    if (msgsParsed[0] && avUrl) msgsParsed[0].avatarUrl = avUrl;
+    const png = await gerarConversaWhatsAppV31({ mensagens: msgsParsed, fundoTransparente: ehFig });
+    if (png) {
+      if (ehFig) {
+        const webp = await criarStickerRapido(png, { ext: 'png', animado: false, packname: 'ViperBot · Chat', author: pushName || 'ViperBot' });
+        await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+      } else {
+        await sock.sendMessage(from, { image: png, caption: decorarNatal('💬 Conversa WhatsApp Gerada!', '✦ Use *!figconversazap* para transformar em figurinha!') }, { quoted: msg });
+      }
+    }
+    return true;
+  }
+
+  if (['comentariott', 'ttcomentario', 'figtiktok'].includes(cmd)) {
+    const ehFig = cmd === 'figtiktok';
+    const qMsg = desembrulhar(qInfo?.quotedMessage);
+    const qTexto = qMsg?.conversation || qMsg?.extendedTextMessage?.text || '';
+    const qAutorJid = qInfo?.participant || null;
+
+    let autor1 = '', texto1 = '', temResposta = false, autor2 = '', texto2 = '';
+    let av1Url = null, av2Url = null;
+
+    if (textoArgRaw.includes('|')) {
+      const ps = textoArgRaw.split('|').map(x => x.trim()).filter(Boolean);
+      const parsePar = (s, fbNome) => {
+        const mP = s.match(/^([^:]{1,28}):\s*([\s\S]+)$/);
+        return mP ? [mP[1].trim(), mP[2].trim()] : [fbNome, s.trim()];
+      };
+      [autor1, texto1] = parsePar(ps[0], pushName || 'usuario');
+      if (ps[1]) {
+        temResposta = true;
+        [autor2, texto2] = parsePar(ps[1], pushName || 'Criador');
+      }
+      try { av1Url = await sock.profilePictureUrl(mentioned || sender, 'image'); } catch {}
+      try { av2Url = await sock.profilePictureUrl(sender, 'image'); } catch {}
+    } else if (qTexto && qAutorJid) {
+      // MODO FÁCIL: respondeu a msg de alguém -> essa pessoa faz o comentário de cima e VOCÊ responde como Criador verificado!
+      autor1 = resolverNomeLimpo(qAutorJid, 'usuario');
+      texto1 = qTexto;
+      try { av1Url = await sock.profilePictureUrl(qAutorJid, 'image'); } catch {}
+      if (textoArgRaw) {
+        temResposta = true;
+        autor2 = resolverNomeLimpo(sender, pushName);
+        texto2 = textoArgRaw;
+        try { av2Url = await sock.profilePictureUrl(sender, 'image'); } catch {}
+      }
+    } else if (textoArgRaw) {
+      autor1 = resolverNomeLimpo(sender, pushName);
+      texto1 = textoArgRaw;
+      try { av1Url = await sock.profilePictureUrl(sender, 'image'); } catch {}
+    } else {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '🎵 Comentário do TikTok (Estilo Criador)',
+          `Duas formas super fáceis:\n` +
+          `1️⃣ *Responda a mensagem de alguém* com *!${cmd} sua resposta de criador!*\n` +
+          `2️⃣ *Manual:* *!${cmd} leoz: manda um beijo pro kian 🥰 | Ismeiow: Bj kian!*\n` +
+          `_(Use !figtiktok para receber direto como figurinha!)_`
+        )
+      }, { quoted: msg });
+      return true;
+    }
+
+    const png = await gerarComentarioTikTokV31({
+      autor1, texto1, av1Url, av1Buf: fotoAnex,
+      temResposta, autor2, texto2, av2Url,
+      likes1: `${Math.floor(Math.random() * 19) + 1},${Math.floor(Math.random() * 9)} mil`,
+      likes2: `${Math.floor(Math.random() * 6000) + 200}`
+    });
+    if (png) {
+      if (ehFig) {
+        const webp = await criarStickerRapido(png, { ext: 'png', animado: false, packname: 'ViperBot · TikTok', author: autor2 || autor1 });
+        await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+      } else {
+        await sock.sendMessage(from, { image: png, caption: decorarNatal('🎵 Comentário TikTok Pronto!', '✦ Dica: use *!figtiktok* para receber como figurinha!') }, { quoted: msg });
+      }
+    }
+    return true;
   }
 
   // ==================== PLACA PERSONALIZADA LIVRE (!placacustom TOPO | SUB | RODAPÉ @membro) ====================

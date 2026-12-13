@@ -346,7 +346,6 @@ async function aplicarEfeitoImagem(buffer, efeito, ext = 'jpg') {
 }
 
 async function converterMidiaRapido(buffer, acao, ext = 'bin') {
-  if (!comandoExiste('ffmpeg')) throw new Error('ffmpeg não instalado.');
   const stamp = `cv_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
   const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
   fs.writeFileSync(inPath, buffer);
@@ -358,7 +357,7 @@ async function converterMidiaRapido(buffer, acao, ext = 'bin') {
     args = ['-nostdin', '-y', '-i', inPath, '-vframes', '1', outPath];
   } else if (acao === 'tomp3') {
     outPath = path.join(TEMP_DIR, `${stamp}_out.mp3`);
-    args = ['-nostdin', '-y', '-i', inPath, '-vn', '-b:a', '128k', outPath];
+    args = ['-nostdin', '-y', '-i', inPath, '-vn', '-ar', '44100', '-ac', '2', '-b:a', '128k', outPath];
   } else if (acao === 'tomp4') {
     outPath = path.join(TEMP_DIR, `${stamp}_out.mp4`);
     args = ['-nostdin', '-y', '-i', inPath, '-movflags', 'faststart', '-pix_fmt', 'yuv420p', '-preset', 'ultrafast', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', outPath];
@@ -368,8 +367,65 @@ async function converterMidiaRapido(buffer, acao, ext = 'bin') {
   }
 
   try {
-    await rodarBinarioSeguro('ffmpeg', args, 35000);
-    return fs.readFileSync(outPath);
+    // 1. Tenta FFmpeg direto
+    if (comandoExiste('ffmpeg')) {
+      try {
+        await rodarBinarioSeguro('ffmpeg', args, 35000);
+        if (fs.existsSync(outPath) && fs.statSync(outPath).size > 200) {
+          return fs.readFileSync(outPath);
+        }
+      } catch (ffErr) {
+        // Se for WebP animado (ANIM/ANMF não suportado pelo FFmpeg), usa Pillow / webpmux!
+        if (acao === 'toimg' && (ext === 'webp' || /ANIM|ANMF|webp|Invalid data/i.test(ffErr.message || ''))) {
+          // Fallback 1: Python Pillow (decodifica WebP estático e animado perfeitamente!)
+          if (comandoExiste('python3')) {
+            try {
+              const pyCode = `import sys; from PIL import Image; im = Image.open(sys.argv[1]); im.seek(0); im.convert('RGBA').save(sys.argv[2], 'PNG')`;
+              await rodarBinarioSeguro('python3', ['-c', pyCode, inPath, outPath], 15000);
+              if (fs.existsSync(outPath) && fs.statSync(outPath).size > 200) {
+                return fs.readFileSync(outPath);
+              }
+            } catch {}
+          }
+          // Fallback 2: webpmux + dwebp (extrai frame 1 do WebP animado!)
+          if (comandoExiste('webpmux') && comandoExiste('dwebp')) {
+            const frame1 = path.join(TEMP_DIR, `${stamp}_f1.webp`);
+            try {
+              await rodarBinarioSeguro('webpmux', ['-get', 'frame', '1', inPath, '-o', frame1], 10000);
+              await rodarBinarioSeguro('dwebp', [frame1, '-o', outPath], 10000);
+              limparArquivo(frame1);
+              if (fs.existsSync(outPath) && fs.statSync(outPath).size > 200) {
+                return fs.readFileSync(outPath);
+              }
+            } catch { limparArquivo(frame1); }
+          }
+          // Fallback 3: dwebp direto
+          if (comandoExiste('dwebp')) {
+            try {
+              await rodarBinarioSeguro('dwebp', [inPath, '-o', outPath], 10000);
+              if (fs.existsSync(outPath) && fs.statSync(outPath).size > 200) {
+                return fs.readFileSync(outPath);
+              }
+            } catch {}
+          }
+        }
+        // Se for WebP animado -> MP4 (!tomp4 / !convertergif), extrai GIF via Pillow e converte pra MP4!
+        if (acao === 'tomp4' && ext === 'webp' && comandoExiste('python3')) {
+          const tmpGif = path.join(TEMP_DIR, `${stamp}_anim.gif`);
+          try {
+            const pyGif = `import sys; from PIL import Image; im = Image.open(sys.argv[1]); frames=[]; dur=im.info.get('duration',80)\ntry:\n while True: frames.append(im.convert('RGBA').copy()); im.seek(im.tell()+1)\nexcept EOFError: pass\nframes[0].save(sys.argv[2], save_all=True, append_images=frames[1:], duration=dur, loop=0)`;
+            await rodarBinarioSeguro('python3', ['-c', pyGif, inPath, tmpGif], 20000);
+            if (fs.existsSync(tmpGif)) {
+              await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', tmpGif, '-movflags', 'faststart', '-pix_fmt', 'yuv420p', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', outPath], 25000);
+              limparArquivo(tmpGif);
+              if (fs.existsSync(outPath) && fs.statSync(outPath).size > 500) return fs.readFileSync(outPath);
+            }
+          } catch { limparArquivo(tmpGif); }
+        }
+        throw ffErr;
+      }
+    }
+    throw new Error('Conversor indisponível neste servidor.');
   } finally {
     limparArquivo(inPath);
     limparArquivo(outPath);
@@ -483,84 +539,151 @@ async function buscarImagemWebReal(termo, { modoPinterest = false } = {}) {
   const q = String(termo || '').trim();
   if (!q) return null;
   const qBusca = modoPinterest ? `${q} aesthetic pinterest` : q;
+  const ehMiraculous = /\b(miraculous|ladybug|cat noir|chat noir|luka|viperion|marinette|adrien|alya|nino|chloe|kagami|felix|lila|cerise|chrysalis|aglae|sublime|kwami|tikki|plagg|sass|trixx|wayzz|nooroo|duusu|fluff|hawkmoth|monarch)\b/i.test(q);
 
-  // 1. Miraculous Fandom Wiki (pega personagens da 6ª temporada como Aglae, Sublime, Cerise, Luka, Kagami!)
-  try {
-    const { data: fw } = await axios.get('https://miraculousladybug.fandom.com/api.php', {
-      params: {
-        action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 4,
-        prop: 'pageimages', pithumbsize: 1000, format: 'json'
-      },
-      headers: { 'User-Agent': 'ViperBot/22.0' },
-      timeout: 6500
-    });
-    const pages = Object.values(fw?.query?.pages || {});
-    for (const p of pages) {
-      const thumb = p?.thumbnail?.source;
-      if (thumb) {
-        const cleanUrl = thumb.replace(/\/revision\/latest\/scale-to-width-down\/\d+/, '/revision/latest');
-        const hit = await baixarBufferImagemUrl(cleanUrl) || await baixarBufferImagemUrl(thumb);
-        if (hit) return { ...hit, fonte: 'Miraculous Wiki' };
+  // 1. Miraculous Fandom Wiki (SOMENTE quando a busca for relacionada a Miraculous!)
+  if (ehMiraculous) {
+    try {
+      const { data: fw } = await axios.get('https://miraculousladybug.fandom.com/api.php', {
+        params: {
+          action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 4,
+          prop: 'pageimages', pithumbsize: 1000, format: 'json'
+        },
+        headers: { 'User-Agent': 'ViperBot/31.0' },
+        timeout: 6500
+      });
+      const pages = Object.values(fw?.query?.pages || {});
+      for (const p of pages) {
+        const thumb = p?.thumbnail?.source;
+        if (thumb) {
+          const cleanUrl = thumb.replace(/\/revision\/latest\/scale-to-width-down\/\d+/, '/revision/latest');
+          const hit = await baixarBufferImagemUrl(cleanUrl) || await baixarBufferImagemUrl(thumb);
+          if (hit) return { ...hit, fonte: 'Miraculous Wiki' };
+        }
       }
-    }
-  } catch {}
+    } catch {}
+  }
 
-  // 2. Bing Images Search (retorna fotos reais para QUALQUER termo: "Aglae", "gato", "Luka", "anime", etc.!)
+  // 2. Bing Images Search (duplo regex: murl&quot; e murl": + fallback thumbnail turl)
   try {
     const { data: html } = await axios.get(`https://www.bing.com/images/search?q=${encodeURIComponent(qBusca)}&form=HDRSC2&first=1`, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
         'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8'
       },
       timeout: 9000
     });
     const urls = [];
-    const reMurl = /murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g;
-    let m;
-    while ((m = reMurl.exec(html)) !== null) {
-      const u = m[1].replace(/\\u002f/gi, '/');
-      if (!/bing\.com|microsoft\.com|gstatic\.com/i.test(u)) urls.push(u);
-      if (urls.length >= 12) break;
+    for (const rx of [/murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g, /"murl":"(https?:\/\/[^"]+?)"/g, /turl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g]) {
+      let m;
+      while ((m = rx.exec(html)) !== null) {
+        const u = m[1].replace(/\\u002f/gi, '/').replace(/\\\//g, '/');
+        if (!/bing\.com\/rp|microsoft\.com|gstatic\.com/i.test(u) && !urls.includes(u)) urls.push(u);
+        if (urls.length >= 14) break;
+      }
     }
     if (urls.length) {
       const cand = urls.slice(0, 8).sort(() => Math.random() - 0.5);
-      for (const u of cand.slice(0, 4)) {
-        const hit = await baixarBufferImagemUrl(u, 8000);
+      for (const u of cand.slice(0, 5)) {
+        const hit = await baixarBufferImagemUrl(u, 7500);
         if (hit) return { ...hit, fonte: modoPinterest ? 'Pinterest / Web' : 'Web HD' };
       }
     }
   } catch {}
 
-  // 3. Wallhaven (excelente para wallpapers e estética)
+  // 3. DuckDuckGo Image Search API (super confiável em nuvem!)
+  try {
+    const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
+    const rTok = await axios.get(`https://duckduckgo.com/?q=${encodeURIComponent(qBusca)}&iax=images&ia=images`, {
+      headers: { 'User-Agent': ua }, timeout: 7500
+    });
+    const vqdMatch = String(rTok.data || '').match(/vqd=["']?([0-9-]+)["']?/);
+    if (vqdMatch) {
+      const { data: ddg } = await axios.get('https://duckduckgo.com/i.js', {
+        params: { l: 'br-pt', o: 'json', q: qBusca, vqd: vqdMatch[1], f: ',,,', p: '1' },
+        headers: { 'User-Agent': ua, Referer: 'https://duckduckgo.com/' },
+        timeout: 8000
+      });
+      const resList = (ddg?.results || []).slice(0, 8).sort(() => Math.random() - 0.5);
+      for (const item of resList.slice(0, 4)) {
+        const hit = await baixarBufferImagemUrl(item.image, 7000) || await baixarBufferImagemUrl(item.thumbnail, 6000);
+        if (hit) return { ...hit, fonte: 'DuckDuckGo HD' };
+      }
+    }
+  } catch {}
+
+  // 4. Wallhaven (wallpapers e estética)
   try {
     const { data: wh } = await axios.get(`https://wallhaven.cc/api/v1/search?q=${encodeURIComponent(q)}&purity=100&sorting=relevance&page=1`, {
-      headers: { 'User-Agent': 'ViperBot/22.0' }, timeout: 7500
+      headers: { 'User-Agent': 'ViperBot/31.0' }, timeout: 7500
     });
     const list = (wh?.data || []).filter(x => x.path || x.thumbs?.large);
     if (list.length) {
-      const pick = list[Math.floor(Math.random() * Math.min(list.length, 6))];
-      const hit = await baixarBufferImagemUrl(pick.path || pick.thumbs.large, 9000);
+      const pick = list[Math.floor(Math.random() * Math.min(6, list.length))];
+      const hit = await baixarBufferImagemUrl(pick.path || pick.thumbs.large, 8000);
       if (hit) return { ...hit, fonte: 'Wallhaven HD' };
     }
   } catch {}
 
-  // 4. Wikimedia Commons
+  // 5. Wikimedia Commons API (fotos reais de qualquer tema geral!)
   try {
-    const { data } = await axios.get('https://commons.wikimedia.org/w/api.php', {
+    const { data: wm } = await axios.get('https://commons.wikimedia.org/w/api.php', {
       params: {
-        action: 'query', generator: 'search', gsrnamespace: 6, gsrsearch: q, gsrlimit: 6,
-        prop: 'imageinfo', iiprop: 'url|mime', iiurlwidth: 1080, format: 'json'
+        action: 'query', generator: 'search', gsrsearch: `${q} filetype:bitmap`,
+        gsrnamespace: 6, gsrlimit: 5, prop: 'imageinfo', iiprop: 'url', iiurlwidth: 1000, format: 'json'
       },
-      headers: { 'User-Agent': 'ViperBot/22.0' },
-      timeout: 8000
+      headers: { 'User-Agent': 'ViperBot/31.0 (https://github.com)' },
+      timeout: 7500
     });
-    const imgs = Object.values(data?.query?.pages || {}).map(p => p.imageinfo?.[0]).filter(i => i && /^image\/(jpeg|png|webp)/.test(i.mime || ''));
-    for (const img of imgs.slice(0, 3)) {
-      const hit = await baixarBufferImagemUrl(img.thumburl || img.url, 8000);
-      if (hit) return { ...hit, fonte: 'Wikimedia HD' };
+    const pages = Object.values(wm?.query?.pages || {});
+    for (const p of pages) {
+      const u = p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url;
+      if (u) {
+        const hit = await baixarBufferImagemUrl(u, 8000);
+        if (hit) return { ...hit, fonte: 'Wikimedia HD' };
+      }
     }
   } catch {}
 
+  // 6. Wikipedia PT/EN fallback
+  for (const lang of ['pt', 'en']) {
+    try {
+      const { data: wk } = await axios.get(`https://${lang}.wikipedia.org/w/api.php`, {
+        params: {
+          action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 3,
+          prop: 'pageimages', pithumbsize: 1000, format: 'json'
+        },
+        headers: { 'User-Agent': 'ViperBot/31.0' },
+        timeout: 6500
+      });
+      for (const p of Object.values(wk?.query?.pages || {})) {
+        if (p?.thumbnail?.source) {
+          const hit = await baixarBufferImagemUrl(p.thumbnail.source, 7000);
+          if (hit) return { ...hit, fonte: `Wikipedia (${lang.toUpperCase()})` };
+        }
+      }
+    } catch {}
+  }
+
+  return null;
+}
+
+async function buscarGifWebReal(termo) {
+  const q = String(termo || 'happy').trim();
+  // 1. Tenor público (chave demo comunitária)
+  try {
+    const { data } = await axios.get(`https://g.tenor.com/v1/search?q=${encodeURIComponent(q)}&key=LIVDSRZULELA&limit=8`, { timeout: 8000 });
+    const res = data?.results || [];
+    if (res.length) {
+      const pick = res[Math.floor(Math.random() * res.length)];
+      const mp4Url = pick?.media?.[0]?.mp4?.url || pick?.media?.[0]?.tinymp4?.url;
+      if (mp4Url) {
+        const r = await axios.get(mp4Url, { responseType: 'arraybuffer', timeout: 12000 });
+        const buf = Buffer.from(r.data);
+        if (buf.length > 2000) return { buffer: buf, fonte: 'Tenor GIF' };
+      }
+    }
+  } catch {}
   return null;
 }
 
@@ -789,19 +912,107 @@ async function baixarViaApiPublicaYT(urlAlvo, tipo = 'mp4', meta = {}) {
   return null;
 }
 
+async function baixarViaAudiusCompleto(query) {
+  const q = String(query || '').trim();
+  if (!q) return null;
+  const hosts = [
+    'https://discoveryprovider.audius.co',
+    'https://discoveryprovider2.audius.co',
+    'https://audius-discovery-1.cultur3stake.com'
+  ];
+  for (const h of hosts) {
+    try {
+      const { data } = await axios.get(`${h}/v1/tracks/search`, {
+        params: { query: q, app_name: 'ViperBot' },
+        timeout: 8000
+      });
+      const track = (data?.data || []).find(t => t.id && (t.duration || 0) >= 40);
+      if (!track) continue;
+      const streamUrl = `${h}/v1/tracks/${encodeURIComponent(track.id)}/stream?app_name=ViperBot`;
+      const r = await axios.get(streamUrl, { responseType: 'arraybuffer', timeout: 30000, maxRedirects: 5 });
+      const buf = Buffer.from(r.data);
+      if (buf.length > 35000 && buf.length < 44 * 1024 * 1024) {
+        const d = Number(track.duration || 0);
+        return {
+          buffer: buf,
+          mimetype: 'audio/mpeg',
+          titulo: track.title || q,
+          autor: track.user?.name || 'Audius',
+          duracao: d ? `${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}` : 'Completa',
+          thumbnail: track.artwork?.['480x480'] || track.artwork?.['150x150'] || '',
+          url: `https://audius.co${track.permalink || ''}`
+        };
+      }
+    } catch {}
+  }
+  return null;
+}
+
+async function baixarViaJioSaavnCompleto(query) {
+  const q = String(query || '').trim();
+  if (!q) return null;
+  const apis = [
+    `https://saavn.dev/api/search/songs?query=${encodeURIComponent(q)}&limit=4`,
+    `https://saavn.sumit.co/api/search/songs?query=${encodeURIComponent(q)}&limit=4`
+  ];
+  for (const url of apis) {
+    try {
+      const { data: sv } = await axios.get(url, { timeout: 8500 });
+      const song = (sv?.data?.results || []).find(s => Array.isArray(s.downloadUrl) && s.downloadUrl.length);
+      if (!song) continue;
+      const dlArr = song.downloadUrl;
+      const best = dlArr[dlArr.length - 1]?.url || dlArr[0]?.url;
+      if (!best) continue;
+      const r = await axios.get(best, { responseType: 'arraybuffer', timeout: 25000 });
+      let buf = Buffer.from(r.data);
+      if (buf.length > 25000 && buf.length < 44 * 1024 * 1024) {
+        let mime = 'audio/mp4';
+        if (comandoExiste('ffmpeg')) {
+          try { buf = await converterMidiaRapido(buf, 'tomp3', 'm4a'); mime = 'audio/mpeg'; } catch {}
+        }
+        return {
+          buffer: buf,
+          mimetype: mime,
+          titulo: song.name || q,
+          autor: song.artists?.primary?.[0]?.name || 'Música HD',
+          duracao: song.duration ? `${Math.floor(song.duration / 60)}:${String(song.duration % 60).padStart(2, '0')}` : 'Completa',
+          thumbnail: song.image?.[song.image.length - 1]?.url || '',
+          url: song.url || ''
+        };
+      }
+    } catch {}
+  }
+  return null;
+}
+
 async function baixarAudioFallbackOnline(videoId, meta = {}, queryTexto = '') {
+  // 1. YouTube Completo via Piped & Invidious
   const viaPiped = await baixarViaPiped(videoId, 'mp3', meta);
   if (viaPiped) return viaPiped;
 
   const viaInv = await baixarViaInvidious(videoId, 'mp3', meta);
   if (viaInv) return viaInv;
 
-  // Fallback garantido Deezer API (retorna áudio MP3 real para buscas de música!)
-  const qMus = String(queryTexto || meta.titulo || '').trim();
-  if (qMus) {
+  // 2. Músicas COMPLETAS (JioSaavn + Audius — tenta busca exata e busca simplificada para SEMPRE achar!)
+  const qRaw = String(queryTexto || meta.titulo || '').trim();
+  const qSimples = qRaw.replace(/\(.*?\)|\[.*?\]|oficial|official|clipe|video|lyrics|letra|hd|4k/gi, '').replace(/\s+/g, ' ').trim();
+  const termos = [...new Set([qRaw, qSimples, qSimples.split(' ').slice(0, 3).join(' ')].filter(t => t && t.length >= 2))];
+
+  for (const t of termos) {
+    const sv = await baixarViaJioSaavnCompleto(t);
+    if (sv) return sv;
+  }
+
+  for (const t of termos) {
+    const au = await baixarViaAudiusCompleto(t);
+    if (au) return au;
+  }
+
+  // 3. Último recurso (somente se TODAS as fontes de música completa falharem): Deezer
+  for (const t of termos) {
     try {
-      const { data } = await axios.get(`https://api.deezer.com/search?q=${encodeURIComponent(qMus)}&limit=3`, { timeout: 8000 });
-      const hit = (data?.data || []).find(t => t.preview);
+      const { data } = await axios.get(`https://api.deezer.com/search?q=${encodeURIComponent(t)}&limit=3`, { timeout: 8000 });
+      const hit = (data?.data || []).find(tr => tr.preview);
       if (hit?.preview) {
         const r = await axios.get(hit.preview, { responseType: 'arraybuffer', timeout: 15000 });
         const buf = Buffer.from(r.data);
@@ -809,7 +1020,7 @@ async function baixarAudioFallbackOnline(videoId, meta = {}, queryTexto = '') {
           return {
             buffer: buf,
             mimetype: 'audio/mpeg',
-            titulo: `${hit.title}`,
+            titulo: `${hit.title} (Prévia 30s)`,
             autor: hit.artist?.name || 'Deezer',
             duracao: '0:30',
             thumbnail: hit.album?.cover_big || hit.album?.cover_medium || '',
@@ -876,8 +1087,8 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
     }
   }
 
-  // Em servidores nuvem (Render), tenta APIs públicas rápidas primeiro para links YouTube (evita timeout de bot-check!)
-  if (ehLink && meta.id && (process.env.RENDER || process.env.CLOUD === '1')) {
+  // Em servidores nuvem (Render), tenta APIs públicas rápidas primeiro quando temos videoId do YouTube!
+  if (meta.id && (process.env.RENDER || process.env.CLOUD === '1')) {
     if (tipo === 'mp4') {
       const fastVid = await baixarViaCobalt(urlAlvo, 'mp4', meta) || await baixarViaApiPublicaYT(urlAlvo, 'mp4', meta);
       if (fastVid) return fastVid;
@@ -1263,6 +1474,7 @@ module.exports = {
   converterMidiaRapido,
   buscarYouTubeRapido,
   buscarImagemWebReal,
+  buscarGifWebReal,
   baixarBufferImagemUrl,
   baixarTikTokRapido,
   buscarTikTokSearch,

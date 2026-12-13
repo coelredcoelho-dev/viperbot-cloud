@@ -80,7 +80,7 @@ const CATEGORIAS = [
   {
     cmd: 'menuplaquinhas',
     nome: 'Plaquinhas & Placas Meme c/ Foto (35+ Modelos)',
-    sub: 'Estilo !naodenemagua, !placacustom, !naoalimente, !caloteiro, !procuradovivo & muito mais!',
+    sub: 'Falas/Conversas WhatsApp (!falazap !figzap !conversazap), Comentário TikTok (!comentariott !figtiktok) & +35 Placas!',
     lista: LISTA_MENU_PLAQUINHAS
   },
   {

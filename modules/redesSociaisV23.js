@@ -7,7 +7,7 @@ const { decorarNatal, escolher } = require('../utils/natal');
 const { chamarLLMReal } = require('../utils/kwamiAI');
 const { extrairFrameVideo, compilarTweetVideoGif } = require('../utils/mediaEngine');
 const { parseCamposPostInteligente } = require('../utils/smartPostParser');
-const { gerarPrintInstaPost, gerarPrintInstaStory, gerarPrintTikTok } = require('../utils/socialTemplates');
+const { gerarPrintInstaPost, gerarPrintInstaStory, gerarPrintInstaStoryRepost, gerarPrintComentariosInsta_V31, gerarPrintTikTok } = require('../utils/socialTemplates');
 const { gerarCardNaoDeNemAgua, gerarCardMemeFotoV26, gerarCardCasalPerfeito, MEME_TEMPLATES_V26, gerarCardUniversalAuto } = require('../utils/cardsV23');
 const {
   obterAvatarPersonaIA,
@@ -41,9 +41,9 @@ const ALL_REDES_V23_COMMANDS = [
   'setnomex', 'setnomeinsta', 'setnometiktok', 'setnomezap',
   'setarrobax', 'setarrobainsta', 'setarrobatiktok',
   'setnascimentox', 'setlocalx', 'setlinkx', 'setseguidores', 'setseguindo',
-  'setverificado', 'setcorverificado', 'setnotainsta', 'setmusicainsta', 'setpronomeinsta', 'settemaapp',
+  'setverificado', 'setcorverificado', 'setnotainsta', 'setmusicainsta', 'setpronomeinsta', 'setcategoria', 'setdestaques', 'settemaapp',
   // Postar (sem limite de chars, foto/vídeo/áudio), Republicar, Responder & Curtir
-  'tweet', 'tuitar', 'postarx', 'postarinsta', 'postarstory', 'postartiktok', 'publicarvideo', 'postfacil',
+  'tweet', 'tuitar', 'postarx', 'postarinsta', 'postarstory', 'repostarstory', 'repostarinsta', 'comentarinsta', 'comentariosinsta', 'vercomentarios', 'abacomentarios', 'comousarredes', 'ajudaredes', 'guiaredes', 'postartiktok', 'publicarvideo', 'postfacil',
   'respondertwitter', 'responderx', 'comentartweet', 'republicar', 'retweet', 'curtirtweet', 'curtirpost', 'tweetia', 'citartweet', 'quote', 'enquetex', 'tendenciasx', 'chataleatorio', 'omegleprint', 'dislike', 'descurtir', 'disliketweet', 'dislikepost', 'addfoto2', 'addimagem', 'editartweet', 'editartw', 'editarresposta', 'apagartweet', 'deletartweet', 'customtweet', 'personalizartweet', 'metricastweet',
   // Timeline Interativa (Real + IA) para X, Instagram e TikTok!
   'timeline', 'timelinex', 'rolartimeline', 'rolarx', 'rolarinsta', 'rolartiktok', 'foru', 'timelineinsta', 'feedinsta', 'timelinetiktok', 'fyptiktok', 'recuperarperfil',
@@ -62,6 +62,7 @@ const ALL_REDES_V23_COMMANDS = [
 
 // Estado em RAM para acesso rápido + persistência em DB para Timeline & DMs!
 const ultimosTweetsGrupo = new Map(); // from -> tweetObj
+const ultimoInstaGrupo = new Map();   // from -> instaPostObj
 const tweetsPorMsgId = new Map();     // msgId -> tweetObj
 const ultimaDmGrupo = new Map();      // from -> dmKey
 const dmsPorMsgId = new Map();        // msgId -> dmKey
@@ -239,7 +240,11 @@ function criarEsqueletoConta(sender, nomeSeguro, slotNum = 1) {
     seguidores: String(Math.floor(Math.random() * 400) + 50),
     seguidoresIds: [],
     seguindoIds: [],
-    verificado: true,
+    verificado: false,
+    verificadoManualDono: false,
+    postsCount: 0,
+    categoriaInsta: 'Criador de conteúdo digital',
+    destaquesInsta: ['Destaques', 'Edits', 'Favoritos', 'Momentos'],
     corVerificado: 'azul',
     temaClaro: false,
     avatarPath: null,
@@ -282,6 +287,8 @@ function getPerfilRede(db, rawSender, pushName, forcarSlot = null) {
     c2.slot = 2;
     if (!Array.isArray(c2.seguidoresIds)) c2.seguidoresIds = [];
     if (!Array.isArray(c2.seguindoIds)) c2.seguindoIds = [];
+    if (typeof c2.postsCount !== 'number') c2.postsCount = 0;
+    if (!c2.verificadoManualDono && c2.postsCount < 10) c2.verificado = false;
     return c2;
   }
 
@@ -297,7 +304,32 @@ function getPerfilRede(db, rawSender, pushName, forcarSlot = null) {
   if (!raiz.bioZap) raiz.bioZap = 'Disponível';
   if (!Array.isArray(raiz.seguidoresIds)) raiz.seguidoresIds = [];
   if (!Array.isArray(raiz.seguindoIds)) raiz.seguindoIds = [];
+  if (typeof raiz.postsCount !== 'number') raiz.postsCount = 0;
+  if (!raiz.verificadoManualDono && raiz.postsCount < 10) raiz.verificado = false;
   return raiz;
+}
+
+
+/**
+ * REGRA v31: Em TODAS as redes sociais (X, Instagram, TikTok), o selo verificado
+ * só é conquistado automaticamente quando a pessoa atinge 10 posts (ou concedido pelo dono)!
+ */
+function registrarPostEVerificar(perf, allDb) {
+  perf.postsCount = (Number(perf.postsCount) || 0) + 1;
+  let desbloqueouAgora = false;
+  if (!perf.verificado && perf.postsCount >= 10) {
+    perf.verificado = true;
+    desbloqueouAgora = true;
+  }
+  salvarGrupoPerfisDB(allDb);
+  return {
+    postsCount: perf.postsCount,
+    verificado: Boolean(perf.verificado),
+    desbloqueouAgora,
+    avisoVerificado: desbloqueouAgora
+      ? `\n🎉 *PARABÉNS!! Você bateu 10 posts e DESBLOQUEOU O SELO VERIFICADO ✓ em todas as redes!*`
+      : (!perf.verificado ? `\n✦ Progresso Verificado: *${perf.postsCount}/10 posts*` : '')
+  };
 }
 
 function textoLegendaRedesAtivo(from) {
@@ -696,10 +728,13 @@ async function handleRedesSociaisV23(cmd, ctx) {
         usuario: alvoPerf.arrobaInsta,
         nome: alvoPerf.nomeInsta,
         pronome: alvoPerf.pronomeInsta,
+        categoria: alvoPerf.categoriaInsta || 'Criador de conteúdo digital',
         bio: alvoPerf.bioInsta,
+        link: alvoPerf.linkX || '',
+        destaques: alvoPerf.destaquesInsta || ['Destaques', 'Edits', 'Favoritos', 'Momentos'],
         nota: alvoPerf.notaInsta,
         musica: alvoPerf.musicaInsta,
-        postsCount: postsDoUser.length,
+        postsCount: Math.max(postsDoUser.length, Number(alvoPerf.postsCount || 0)),
         seguidores: alvoPerf.seguidores,
         seguindo: alvoPerf.seguindo,
         verificado: alvoPerf.verificado,
@@ -780,7 +815,8 @@ async function handleRedesSociaisV23(cmd, ctx) {
     setseguindo:     ['seguindo', 14, 'Número de Seguindo'],
     setnotainsta:    ['notaInsta', 26, 'Nota do Instagram'],
     setmusicainsta:  ['musicaInsta', 48, 'Música do Instagram'],
-    setpronomeinsta: ['pronomeInsta', 18, 'Pronomes no Instagram']
+    setpronomeinsta: ['pronomeInsta', 18, 'Pronomes no Instagram'],
+    setcategoria:    ['categoriaInsta', 38, 'Categoria no Instagram']
   };
   if (settersRede[cmd]) {
     const [campo, maxL, rotulo] = settersRede[cmd];
@@ -808,7 +844,31 @@ async function handleRedesSociaisV23(cmd, ctx) {
     return true;
   }
 
+  if (cmd === 'setdestaques') {
+    const itens = textoArgRaw.split('|').map(x => x.trim()).filter(Boolean).slice(0, 4);
+    if (!itens.length) {
+      await sock.sendMessage(from, { text: decorarNatal('Destaques do Instagram', 'Separe até 4 nomes de destaques com `|`!\n› Ex: *!setdestaques Edits | Viagens | Amigos | Música*') }, { quoted: msg });
+      return true;
+    }
+    perf.destaquesInsta = itens;
+    salvarGrupoPerfisDB(allDb);
+    await sock.sendMessage(from, { text: decorarNatal('✨ Destaques Salvos!', `✦ Destaques do seu Instagram: *${itens.join(' · ')}*`) }, { quoted: msg });
+    return true;
+  }
+
   if (cmd === 'setverificado') {
+    const qtdPosts = Number(perf.postsCount || 0);
+    if (!perf.verificadoManualDono && qtdPosts < 10) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '🔒 Selo Verificado · Meta de 10 Posts',
+          `◈ Para conquistar o *Selo Verificado ✓* nas redes sociais, você precisa atingir *10 posts*!\n` +
+          `▸ *Seu progresso atual:* *${qtdPosts} / 10 posts*\n` +
+          `› Poste com *!tweet*, *!postarinsta*, *!postarstory* ou *!postartiktok* para desbloquear automaticamente!`
+        )
+      }, { quoted: msg });
+      return true;
+    }
     const a = (args[0] || '').toLowerCase();
     perf.verificado = a === 'off' ? false : (a === 'on' ? true : !perf.verificado);
     salvarGrupoPerfisDB(allDb);
@@ -970,7 +1030,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     }
 
     perf.ultimoPost = org.texto;
-    salvarGrupoPerfisDB(allDb);
+    const verInfoTw = registrarPostEVerificar(perf, allDb);
 
     const avBuf = lerBufPath(perf.avatarPath);
     const unifAutor = resolverJidUnificado(sender);
@@ -997,7 +1057,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
     const regTL = salvarPostNaTimeline(from, 'x', { ...tweetObj, avatarPath: perf.avatarPath });
     tweetObj.idNum = regTL.idNum;
 
-    const legendaCap = decorarNatal(`Postado no X · #${regTL.idNum}`, `✦ *${org.nome}* (${org.arroba})\n› *!respondertwitter* · *!addfoto2* · *!dislike* · *!editartweet*`);
+    const legendaCap = decorarNatal(`Postado no X · #${regTL.idNum}`, `✦ *${org.nome}* (${org.arroba})${verInfoTw.avisoVerificado}\n› *!respondertwitter* · *!addfoto2* · *!dislike* · *!editartweet*`);
     let sent = null;
 
     // SE FOR VÍDEO -> COMPILA COMO GIF ANIMADO REAL TOCANDO DENTRO DO PRINT DO TWITTER!
@@ -1309,48 +1369,188 @@ async function handleRedesSociaisV23(cmd, ctx) {
     return true;
   }
 
-  // ==================== 9. POSTAR INSTAGRAM / STORY / TIKTOK INTELIGENTE (ACEITA RÓTULOS, QUEBRAS DE LINHA, HASHTAGS & 2 FOTOS!) ====================
+  // ==================== 9. INSTAGRAM DARK MODE PRO, REPOST DE STORY, ABA DE COMENTÁRIOS & GUIA FÁCIL (v31!) ====================
+  if (['comousarredes', 'ajudaredes', 'guiaredes'].includes(cmd)) {
+    const guia =
+      `📱 *GUIA FÁCIL DAS REDES SOCIAIS (X · INSTAGRAM · TIKTOK)*\n\n` +
+      `1️⃣ *Crie seu perfil primeiro:*\n` +
+      `▸ X/Twitter: *!criarperfilx SeuNome | @arroba | Sua bio*\n` +
+      `▸ Instagram: *!criarperfilinsta SeuNome | @arroba | Sua bio*\n` +
+      `▸ TikTok: *!criarperfiltiktok SeuNome | @arroba | Sua bio*\n` +
+      `_(Envie ou responda uma foto junto para já colocar sua foto de perfil!)_\n\n` +
+      `2️⃣ *Como postar:*\n` +
+      `▸ X/Twitter: *!tweet sua mensagem* _(aceita 1 ou 2 fotos, vídeo que vira GIF, áudio e @menções azuis!)_\n` +
+      `▸ Instagram Post: envie uma foto com *!postarinsta sua legenda* _(ou use rótulos: \`local: Paris | musica: Legião Urbana | legenda: texto\`)_\n` +
+      `▸ Instagram Story: envie uma foto com *!postarstory texto opcional*\n` +
+      `▸ TikTok: envie foto/vídeo com *!postartiktok legenda*\n\n` +
+      `3️⃣ *Interagir, Repostar & Abrir Comentários:*\n` +
+      `▸ Comentar no X: responda o tweet com *!respondertwitter sua resposta*\n` +
+      `▸ Comentar no Insta: *!comentarinsta seu comentário* · Abrir aba: *!comentariosinsta*\n` +
+      `▸ Repostar Story (estilo card flutuante!): *!repostarstory* _(responda uma foto/post ou reposta o último!)_\n` +
+      `▸ Repostar Post Insta: *!repostarinsta* · Repostar Tweet: *!republicar*\n` +
+      `▸ Ver Feed/Timeline: *!timelinex*, *!timelineinsta*, *!timelinetiktok* e *!rolartimeline*\n\n` +
+      `4️⃣ *Como ganhar o Selo Verificado ✓:*\n` +
+      `▸ Poste *10 vezes* nas redes do grupo e o *Selo Verificado ✓* desbloqueia automaticamente em todas as suas redes!\n` +
+      `▸ Personalize mais: *!setbannerx*, *!setdestaques*, *!setcategoria*, *!setmusicainsta*, *!setnotainsta*, *!criarconta2*`;
+    await sock.sendMessage(from, { text: decorarNatal('📱 Como Usar as Redes Sociais', guia) }, { quoted: msg });
+    return true;
+  }
+
   if (cmd === 'postarinsta') {
     const midias = await baixarAteDuasFotos(msg, sock, tweetsPorMsgId);
     const parsed = await parseCamposPostInteligente('instagram', textoArg, {
       usuario: perf.arrobaInsta,
-      local: perf.localX || '',
-      curtidas: `${Math.floor(Math.random() * 65) + 4},${Math.floor(Math.random() * 899) + 100}`
+      local: '',
+      musica: perf.musicaInsta || '',
+      curtidas: String(Math.floor(Math.random() * 850) + 24)
     });
+    const verInfo = registrarPostEVerificar(perf, allDb);
     const avBuf = lerBufPath(perf.avatarPath);
     const fotoBuf = midias.fotos[0] || (midias.video ? midias.video.frameBuf : null);
     const fotoBuf2 = midias.fotos[1] || null;
     let fotoPath = null;
     if (fotoBuf) { fotoPath = path.join(REDES_POSTS_DIR, `ig_${Date.now()}.jpg`); fs.writeFileSync(fotoPath, fotoBuf); }
+
     salvarPostNaTimeline(from, 'insta', {
       autorJid: resolverJidUnificado(sender), nome: perf.nomeInsta, arroba: `@${parsed.usuario}`,
-      texto: parsed.legenda || 'Momento especial ✨', fotoPath, avatarPath: perf.avatarPath,
+      texto: parsed.legenda || '', fotoPath, avatarPath: perf.avatarPath,
       ehVideo: Boolean(midias.video), duracao: midias.video?.duracao || ''
     });
 
-    const png = await gerarPrintInstaPost({
+    const igPostObj = {
+      autorJid: resolverJidUnificado(sender),
       usuario: parsed.usuario,
       local: parsed.local,
-      legenda: parsed.legenda || 'Momento especial ✨',
-      curtidas: parsed.curtidas || '14,820',
-      avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl,
-      fotoBuf, fotoBuf2
+      musica: parsed.musica,
+      legenda: parsed.legenda || '',
+      curtidas: parsed.curtidas || '142',
+      verificado: perf.verificado,
+      temaClaro: perf.temaClaro,
+      avatarBuf: avBuf,
+      avatarUrl: avBuf ? null : waAvatarUrl,
+      fotoBuf, fotoBuf2,
+      comentarios: []
+    };
+    ultimoInstaGrupo.set(from, igPostObj);
+
+    const png = await gerarPrintInstaPost({
+      ...igPostObj,
+      comentariosCount: 0,
+      curtidoPor: 'amigos'
     });
-    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('📸 Postado no Instagram!', `✦ Por *@${parsed.usuario}*`));
+    if (png) {
+      await enviarImagemSocial(
+        sock, from, msg, png,
+        decorarNatal('📸 Postado no Instagram!', `✦ Por *@${parsed.usuario}*${verInfo.avisoVerificado}\n› Comentar: *!comentarinsta <msg>* · Ver aba: *!comentariosinsta* · Repostar nos Stories: *!repostarstory*`)
+      );
+    }
+    return true;
+  }
+
+  if (cmd === 'comentarinsta' || cmd === 'comentariosinsta' || cmd === 'vercomentarios' || cmd === 'abacomentarios') {
+    const igAlvo = ultimoInstaGrupo.get(from);
+    if (!igAlvo) {
+      await sock.sendMessage(from, { text: decorarNatal('💬 Comentários do Instagram', '◈ Poste algo no Instagram primeiro com *!postarinsta*!') }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'comentarinsta') {
+      if (!textoArg) {
+        await sock.sendMessage(from, { text: decorarNatal('💬 Comentar no Instagram', 'Escreva seu comentário!\n› Ex: *!comentarinsta Amei essa foto!! 😍*') }, { quoted: msg });
+        return true;
+      }
+      const avBuf = lerBufPath(perf.avatarPath);
+      igAlvo.comentarios.push({
+        usuario: perf.arrobaInsta || perf.nomeInsta,
+        texto: textoArg,
+        verificado: Boolean(perf.verificado),
+        avatarBuf: avBuf,
+        avatarUrl: avBuf ? null : waAvatarUrl,
+        tempo: 'agora',
+        likes: Math.floor(Math.random() * 18) + 1
+      });
+    }
+    const png = await gerarPrintComentariosInsta_V31({
+      autorPost: igAlvo.usuario,
+      comentarios: igAlvo.comentarios
+    });
+    if (png) {
+      await enviarImagemSocial(
+        sock, from, msg, png,
+        decorarNatal(`💬 Comentários · @${igAlvo.usuario}`, `✦ ${igAlvo.comentarios.length} comentário(s) · Comente com *!comentarinsta <mensagem>*!`)
+      );
+    }
+    return true;
+  }
+
+  if (cmd === 'repostarinsta') {
+    const igAlvo = ultimoInstaGrupo.get(from);
+    if (!igAlvo) {
+      await sock.sendMessage(from, { text: decorarNatal('🔁 Repostar no Instagram', '◈ Nenhum post recente do Instagram para repostar!') }, { quoted: msg });
+      return true;
+    }
+    const verInfo = registrarPostEVerificar(perf, allDb);
+    const png = await gerarPrintInstaPost({
+      ...igAlvo,
+      repostadoPor: perf.arrobaInsta,
+      comentariosCount: igAlvo.comentarios?.length || 0,
+      curtidoPor: perf.arrobaInsta
+    });
+    if (png) {
+      await enviarImagemSocial(
+        sock, from, msg, png,
+        decorarNatal('🔁 Post Repostado no Instagram!', `✦ *@${perf.arrobaInsta}* repostou a publicação de *@${igAlvo.usuario}*!${verInfo.avisoVerificado}`)
+      );
+    }
     return true;
   }
 
   if (cmd === 'postarstory') {
     const midias = await baixarAteDuasFotos(msg, sock, tweetsPorMsgId);
-    const parsed = await parseCamposPostInteligente('story', textoArg, { usuario: perf.arrobaInsta, local: perf.localX || '' });
+    const parsed = await parseCamposPostInteligente('story', textoArg, { usuario: perf.arrobaInsta, local: '', musica: perf.musicaInsta || '' });
+    const verInfo = registrarPostEVerificar(perf, allDb);
     const fotoBuf = midias.fotos[0] || (midias.video ? midias.video.frameBuf : null);
     const avBuf = lerBufPath(perf.avatarPath);
     const png = await gerarPrintInstaStory({
-      usuario: parsed.usuario, local: parsed.local,
-      legenda: parsed.legenda || '', tempo: 'agora',
+      usuario: parsed.usuario, local: parsed.local, musica: parsed.musica,
+      legenda: parsed.legenda || '', tempo: 'agora', verificado: perf.verificado,
       avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl, fotoBuf
     });
-    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('🎞️ Novo Story!', `✦ Story de *@${parsed.usuario}*`));
+    if (png) {
+      await enviarImagemSocial(
+        sock, from, msg, png,
+        decorarNatal('🎞️ Novo Story!', `✦ Story de *@${parsed.usuario}*${verInfo.avisoVerificado}\n› Reposte este Story com *!repostarstory*!`)
+      );
+    }
+    return true;
+  }
+
+  if (cmd === 'repostarstory') {
+    const midias = await baixarAteDuasFotos(msg, sock, tweetsPorMsgId);
+    const igUlt = ultimoInstaGrupo.get(from);
+    const twUlt = ultimosTweetsGrupo.get(from);
+    const verInfo = registrarPostEVerificar(perf, allDb);
+
+    const fotoCard = midias.fotos[0] || igUlt?.fotoBuf || twUlt?.fotoBuf || null;
+    const autorOrig = textoArgRaw.match(/@[a-zA-Z0-9._À-ÿ-]+/)?.[0] || (igUlt ? `@${igUlt.usuario}` : (twUlt?.arroba || `@${perf.arrobaInsta}`));
+    const legLimpa = textoArg.replace(/@[a-zA-Z0-9._À-ÿ-]+/, '').trim();
+    const avBuf = lerBufPath(perf.avatarPath);
+
+    const png = await gerarPrintInstaStoryRepost({
+      usuarioRepost: perf.arrobaInsta,
+      autorOriginal: autorOrig,
+      legenda: legLimpa,
+      tempo: 'agora',
+      verificado: perf.verificado,
+      avatarBuf: avBuf,
+      avatarUrl: avBuf ? null : waAvatarUrl,
+      fotoBuf: fotoCard
+    });
+    if (png) {
+      await enviarImagemSocial(
+        sock, from, msg, png,
+        decorarNatal('🔁 Story Repostado!', `✦ *@${perf.arrobaInsta}* repostou nos Stories o post de *${autorOrig}*!${verInfo.avisoVerificado}`)
+      );
+    }
     return true;
   }
 
@@ -1360,6 +1560,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
       usuario: perf.arrobaTiktok,
       musica: `Som original - ${perf.nomeTiktok}`
     });
+    const verInfo = registrarPostEVerificar(perf, allDb);
     const fotoBuf = midias.fotos[0] || (midias.video ? midias.video.frameBuf : null);
     let fotoPath = null;
     if (fotoBuf) { fotoPath = path.join(REDES_POSTS_DIR, `tt_${Date.now()}.jpg`); fs.writeFileSync(fotoPath, fotoBuf); }
@@ -1376,7 +1577,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
       musica: parsed.musica || `Som original - ${perf.nomeTiktok}`,
       avatarBuf: avBuf, avatarUrl: avBuf ? null : waAvatarUrl, fotoBuf
     });
-    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('🎬 Postado no TikTok!', `✦ Por *${arrobaTT}*`));
+    if (png) await enviarImagemSocial(sock, from, msg, png, decorarNatal('🎬 Postado no TikTok!', `✦ Por *${arrobaTT}*${verInfo.avisoVerificado}`));
     return true;
   }
 
