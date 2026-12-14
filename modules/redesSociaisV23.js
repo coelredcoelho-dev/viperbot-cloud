@@ -63,6 +63,7 @@ const ALL_REDES_V23_COMMANDS = [
 // Estado em RAM para acesso rápido + persistência em DB para Timeline & DMs!
 const ultimosTweetsGrupo = new Map(); // from -> tweetObj
 const ultimoInstaGrupo = new Map();   // from -> instaPostObj
+const instaPorMsgId = new Map();      // msgId -> instaPostObj
 const tweetsPorMsgId = new Map();     // msgId -> tweetObj
 const ultimaDmGrupo = new Map();      // from -> dmKey
 const dmsPorMsgId = new Map();        // msgId -> dmKey
@@ -507,7 +508,7 @@ async function handleRedesSociaisV23(cmd, ctx) {
   const textoArgRaw = args.join(' ').trim();
   const { allDb, gKey, db } = getGrupoPerfisDB(from);
   const perf = getPerfilRede(db, sender, pushName);
-  const textoArg = resolverMencoesParaArrobas(textoArgRaw, msg, db);
+  const textoArg = resolverMencoesParaArrobas(textoArgRaw, msg, db).replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
   const safeId = `${from.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 18)}_${sender.replace(/[^a-zA-Z0-9]/g, '_')}_c${perf.slot || 1}`;
   const m = desembrulhar(msg.message);
   const quotedInfo = m?.extendedTextMessage?.contextInfo;
@@ -1439,16 +1440,21 @@ async function handleRedesSociaisV23(cmd, ctx) {
       curtidoPor: 'amigos'
     });
     if (png) {
-      await enviarImagemSocial(
+      const sentIg = await enviarImagemSocial(
         sock, from, msg, png,
         decorarNatal('📸 Postado no Instagram!', `✦ Por *@${parsed.usuario}*${verInfo.avisoVerificado}\n› Comentar: *!comentarinsta <msg>* · Ver aba: *!comentariosinsta* · Repostar nos Stories: *!repostarstory*`)
       );
+      if (sentIg?.key?.id) {
+        instaPorMsgId.set(sentIg.key.id, igPostObj);
+        if (instaPorMsgId.size > 30) instaPorMsgId.delete(instaPorMsgId.keys().next().value);
+      }
     }
     return true;
   }
 
   if (cmd === 'comentarinsta' || cmd === 'comentariosinsta' || cmd === 'vercomentarios' || cmd === 'abacomentarios') {
-    const igAlvo = ultimoInstaGrupo.get(from);
+    const qIdIg = quotedInfo?.stanzaId;
+    const igAlvo = (qIdIg && instaPorMsgId.get(qIdIg)) || ultimoInstaGrupo.get(from);
     if (!igAlvo) {
       await sock.sendMessage(from, { text: decorarNatal('💬 Comentários do Instagram', '◈ Poste algo no Instagram primeiro com *!postarinsta*!') }, { quoted: msg });
       return true;
@@ -1483,7 +1489,8 @@ async function handleRedesSociaisV23(cmd, ctx) {
   }
 
   if (cmd === 'repostarinsta') {
-    const igAlvo = ultimoInstaGrupo.get(from);
+    const qIdIg = quotedInfo?.stanzaId;
+    const igAlvo = (qIdIg && instaPorMsgId.get(qIdIg)) || ultimoInstaGrupo.get(from);
     if (!igAlvo) {
       await sock.sendMessage(from, { text: decorarNatal('🔁 Repostar no Instagram', '◈ Nenhum post recente do Instagram para repostar!') }, { quoted: msg });
       return true;
@@ -1526,7 +1533,8 @@ async function handleRedesSociaisV23(cmd, ctx) {
 
   if (cmd === 'repostarstory') {
     const midias = await baixarAteDuasFotos(msg, sock, tweetsPorMsgId);
-    const igUlt = ultimoInstaGrupo.get(from);
+    const qIdSt = quotedInfo?.stanzaId;
+    const igUlt = (qIdSt && instaPorMsgId.get(qIdSt)) || ultimoInstaGrupo.get(from);
     const twUlt = ultimosTweetsGrupo.get(from);
     const verInfo = registrarPostEVerificar(perf, allDb);
 

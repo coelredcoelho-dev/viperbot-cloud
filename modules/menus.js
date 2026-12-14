@@ -49,6 +49,7 @@ const { ALL_PREFEITURA_VIDA_V32_COMMANDS } = require('./prefeituraVidaV32');
 const { ALL_WARN_ADMIN_V33_COMMANDS } = require('./warnAdminV33');
 const { ALL_GOLDS4_V33_COMMANDS } = require('./golds4V33');
 const { ALL_SOCIAL_EFEITOS_V33_COMMANDS } = require('./socialEfeitosV33');
+const { ALL_EFEITOS_V34_COMMANDS } = require('./efeitosV34');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 const MENU_MEDIA_INTERGALACTIC = path.join(__dirname, '..', 'assets', 'menu_intergalactic.jpg');
@@ -98,7 +99,7 @@ const CATEGORIAS = [
     cmd: 'menufig',
     nome: 'Figurinhas, Packs, BratGIF & Efeitos Visuais',
     sub: '!s, !sa (c/ áudio), !sr, !sf, !qc, !brat, !bratgif, !attp, !petpet, !gun, !emojimix & efeitos visuais!',
-    lista: ['s','fig','sticker','sa','sr','sf','qc','qc2','ly','brat','attp','bratgif','bratgifverde','bratgifblack','bratgifred','bratgifamarelo','bratgifciano','petpet','gun','emojimix','toimg','togif','pesquisafig','packfig','falazap','figzap','conversazap','figconversazap','comentariott','figtiktok','glitchgif','rotacao3d','textopulsar','ondasanim','fogogif','vhs','derreter','arquivos','espelho','nao_olhe','falha','entidade','apagar','comunista','conquista','impostor','cerebro']
+    lista: ['s','fig','sticker','sa','sr','sf','qc','qc2','ly','brat','attp','bratgif','bratgifverde','bratgifblack','bratgifred','bratgifamarelo','bratgifciano','petpet','gun','emojimix','toimg','togif','pesquisafig','packfig','falazap','figzap','conversazap','figconversazap','comentariott','figtiktok','glitchgif','rotacao3d','textopulsar','ondasanim','fogogif','vhs','derreter','arquivos','espelho','nao_olhe','falha','entidade','apagar','comunista','conquista','impostor','cerebro', ...ALL_EFEITOS_V34_COMMANDS]
   },
   {
     cmd: 'menuia',
@@ -110,7 +111,7 @@ const CATEGORIAS = [
     cmd: 'menudownloads',
     nome: 'Downloads Turbo · Músicas & Vídeos',
     sub: '!play (música completa!), !video, !youtube, !tiktok, !tikmp3, !insta, !igmp3, !pinterest, !twitter & !robloxstalk',
-    lista: ['play','video','youtube','ytbusca','tiktok','tikmp3','tiktoksearch','insta','igmp3','pinterest','pin','pinvideo','twitter','facebook','baixar','buscarimagem','tomp3','videorapido','videolento','videocontrario','robloxstalk','webzip']
+    lista: ['play','video','youtube','ytbusca','tiktok','tikmp3','tiktoksearch','insta','igmp3','pinterest','pin','pinvideo','twitter','facebook','baixar','buscarimagem','tomp3','videorapido','videolento','videocontrario','robloxstalk','robloxperfil','webzip','nightcore','slowed','videoboomerang','videopretoebranco','videoneon']
   },
   {
     cmd: 'menupet',

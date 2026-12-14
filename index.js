@@ -115,6 +115,9 @@ const { handlePrefeituraVidaV32, ALL_PREFEITURA_VIDA_V32_COMMANDS } = require('.
 const { handleWarnAdminV33, processarAfkMensagemV33, ALL_WARN_ADMIN_V33_COMMANDS } = require('./modules/warnAdminV33');
 const { handleGolds4V33, ALL_GOLDS4_V33_COMMANDS } = require('./modules/golds4V33');
 const { handleSocialEfeitosV33, ALL_SOCIAL_EFEITOS_V33_COMMANDS } = require('./modules/socialEfeitosV33');
+const { handleEfeitosV34, ALL_EFEITOS_V34_COMMANDS } = require('./modules/efeitosV34');
+const { resolverNomeLimpo: resolverNomeCardV34 } = require('./utils/jidResolver');
+const avatarCardCache = new Map(); // jid -> { url, ts }
 const { handleBotIAV23, comandoEstaRestritoNoGrupo, autoCardEstaAtivo, ALL_BOT_IA_V23_COMMANDS } = require('./modules/botIAV23');
 const { handleRpgIAV24, ALL_RPG_IA_V24_COMMANDS } = require('./modules/rpgIAV24');
 const { handleCharacterAIV25, detectarRespostaDiretaCharacterAI, ALL_CAI_V25_COMMANDS } = require('./modules/characterAIV25');
@@ -150,7 +153,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -562,7 +565,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v33.0 MEGA PARIDADE — Warn 3=1, Play/IA Turbo, Cards Neon & +200 Comandos conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v34.0 Cards Temáticos c/ Foto, RobloxStalk Pro, Banner Play & +24 Efeitos conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -784,11 +787,32 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
               const ehTextoPuro = content && typeof content.text === 'string' && !ehPlacaSimih && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 16 && content.text.length <= 1650;
               if (ehTextoPuro) {
                 try {
+                  const qInfoCard = msg.message?.ephemeralMessage?.message?.extendedTextMessage?.contextInfo
+                    || msg.message?.extendedTextMessage?.contextInfo;
+                  const alvoCardJid = qInfoCard?.mentionedJid?.[0] || qInfoCard?.participant || sender;
+                  const nomeCardAlvo = resolverNomeCardV34(alvoCardJid, alvoCardJid === sender ? pushName : 'Membro');
+                  let avCardUrl = null;
+                  const hitAv = avatarCardCache.get(alvoCardJid);
+                  if (hitAv && Date.now() - hitAv.ts < 5 * 60 * 1000) {
+                    avCardUrl = hitAv.url;
+                  } else {
+                    try {
+                      avCardUrl = await Promise.race([
+                        target.profilePictureUrl(alvoCardJid, 'image'),
+                        new Promise(r => setTimeout(() => r(null), 1600))
+                      ]);
+                    } catch { avCardUrl = null; }
+                    avatarCardCache.set(alvoCardJid, { url: avCardUrl, ts: Date.now() });
+                    if (avatarCardCache.size > 200) avatarCardCache.delete(avatarCardCache.keys().next().value);
+                  }
                   const cardBuf = await gerarCardUniversalAutoAsync({
+                    cmd,
                     titulo: `!${cmd.toUpperCase()}`,
                     corpo: content.text,
                     categoria: `VIPERBOT · !${cmd}`,
-                    chatJid: from
+                    chatJid: from,
+                    avatarUrl: avCardUrl,
+                    nomeUsuario: nomeCardAlvo
                   });
                   if (cardBuf) {
                     const { text, ...rest } = content;
@@ -860,6 +884,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleJogosV19,
             handleWarnAdminV33,
             handleGolds4V33,
+            handleEfeitosV34,
             handleSocialEfeitosV33,
             handleJogosV32,
             handlePrefeituraVidaV32,

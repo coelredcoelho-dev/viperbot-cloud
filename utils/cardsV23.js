@@ -36,63 +36,195 @@ function barraV23(x, y, w, h, pct, cor = '#48f5c7', bg = '#1e293b') {
 /**
  * 1. MOTOR UNIVERSAL DE CARDS (Transforma automaticamente qualquer comando de texto em Card Gráfico HD!)
  */
-function resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria) {
+/**
+ * DETECTOR INTELIGENTE DE TEMA POR COMANDO (12 estilos visuais exclusivos — NUNCA mais cards simples!)
+ */
+function detectarTemaDoComando(cmdRaw = '', titulo = '') {
+  const c = String(cmdRaw || titulo || '').toLowerCase().replace(/^!/, '').trim();
+
+  // 1. Moderação, Warn, Advertência, Segurança & Blacklist
+  if (/^(warn|remwarn|verwarns|listawarns|adv|advoff|remadv|advertir|ban|unban|mute|unmute|desmutar|lockdown|unlockdown|black|unblack|raid|anti|emergencia|bloquearentrada|liberardominio|bloqueardominio|soadm|fechar|abrir|proibir|figban|figadv|figdel|minhaspunicoes|desbloquear|liberar)/.test(c)) {
+    return { c1: '#1d0509', c2: '#3b0912', acc: '#f43f5e', acc2: '#facc15', selo: 'MODERAÇÃO & ESCUDO', icone: '🛡️', ring: '#fb7185' };
+  }
+  // 2. Economia, Golds, Banco, Bolsa, Cassino, Loja & Carreira
+  if (/^(dep|sacar|pix|carteira|banco|golds|trabalhar|diario|bolsa|commodities|logistica|sociedade|organizacao|financiamento|loja|comprar|vender|inventario|reliquia|tigrinho|bicho|foguetinho|rifa|loteria|raspadinha|carreira|rg|criarrg|consultarcpf|patrimonio|score|freelance|uber|streamer|showacustico|emprestimo|pagardivida|investir|abatedouro|mercado|futebol|assinar|campeonatos|turfe|crime|roubar|hackear|assalto|golpe|contrabando|presos|subornar|x1)/.test(c)) {
+    return { c1: '#141004', c2: '#2e2206', acc: '#facc15', acc2: '#4ade80', selo: 'ECONOMIA & GOLDS VIP', icone: '🪙', ring: '#fde047' };
+  }
+  // 3. Prefeitura, Eleições & Gestão Pública
+  if (/^(prefeitura|criareleicao|candidatar|votar|encerrareleicao|caixa|doarcaixa|construir|nomear|demitir|perdoar|soltar|bloquear|inflacao|deflacao|pedagio|feriado|estadositio|festapublica|multar|imposto|beneficio|lei|anunciar|sabotar|milicia|desviar|impeachment|votarimp|decreto)/.test(c)) {
+    return { c1: '#07122b', c2: '#172554', acc: '#38bdf8', acc2: '#facc15', selo: 'GESTÃO MUNICIPAL', icone: '🏛️', ring: '#60a5fa' };
+  }
+  // 4. Pokémon & Pets
+  if (/^(poke|capturar|pegar|treinar|rtreino|evoluir|pocaoxp|santuario|abandonarpokemon|duelopokemon|doarpokemon|buffs|pet|regpet|delpet|verpet|alimentar|banhar|brincar|dormir|remedio|academia|mutarpet|fossil|torneiopet)/.test(c)) {
+    return { c1: '#0a0924', c2: '#1e1b4b', acc: '#22d3ee', acc2: '#facc15', selo: 'ARENA & COMPANHEIROS', icone: '⚡', ring: '#38bdf8' };
+  }
+  // 5. Miraculous, Kwamis & Intergalactic
+  if (/^(kwami|miraculous|kwagatama|akuma|amok|lucky|renunciar|intergalactic|starsearch|gruposilha|mudartema|tema)/.test(c)) {
+    return { c1: '#071c24', c2: '#1a1038', acc: '#48f5c7', acc2: '#c084fc', selo: 'UNIVERSO & KWAMIS', icone: '✨', ring: '#48f5c7' };
+  }
+  // 6. Relacionamento, Tinder, Interações & Brincadeiras
+  if (/^(namorar|casar|xavecar|luademel|terminar|divorciar|nossoamor|rankcasal|flores|doces|cartinha|presente|metadinha|relacao|compat|filhote|tinder|rgtinder|meutinder|curtir|socar|abracar|beijar|tapa|tapao|morder|cosquinha|medidor|julgamento|leilao|quemseria|roletarussa|biscoito|horoscopo|fofoca|duelo|desafio|verdade|sn|vab|chance|sorte)/.test(c)) {
+    return { c1: '#1c0517', c2: '#3b072e', acc: '#ff2e93', acc2: '#facc15', selo: 'SOCIAL & DIVERSÃO', icone: '💖', ring: '#f472b6' };
+  }
+  // 7. Inteligência Artificial, GPT, Character.AI & RPG IA
+  if (/^(ia|bot|gpt|diniz|grok|gemini|corretor|historia|traduzir|resumir|cai|char|criarchar|salachar|rpgia|rpgacao|tribunal|juiz|debater|sobreviveria|achar|buscarcomando)/.test(c)) {
+    return { c1: '#0f0724', c2: '#2e1065', acc: '#c084fc', acc2: '#38bdf8', selo: 'INTELIGÊNCIA ARTIFICIAL', icone: '🤖', ring: '#c084fc' };
+  }
+  // 8. Downloads, Música, Mídia, Voz & Figurinhas
+  if (/^(play|yt|youtube|tiktok|tikmp3|insta|igmp3|pin|twitter|facebook|baixar|video|audio|esquilo|monstro|gigante|robo|demonio|8d|eco|estourado|rapido|lento|reverso|nightcore|slowed|sticker|fig|s|sa|sr|sf|brat|attp|packfig|toimg|tomp3|tomp4|pixelart|desenho|cyberpunk|vaporwave|termico|polaroid|wasted|jail|triggered)/.test(c)) {
+    return { c1: '#190316', c2: '#2f072a', acc: '#ec4899', acc2: '#38bdf8', selo: 'ESTÚDIO DE MÍDIA', icone: '🎧', ring: '#f472b6' };
+  }
+  // 9. Fazenda & Natureza
+  if (/^(fazenda|plantar|regar|colher|topfazenda|delfazenda)/.test(c)) {
+    return { c1: '#051f14', c2: '#0b3b24', acc: '#4ade80', acc2: '#facc15', selo: 'FAZENDA & COLHEITA', icone: '🌱', ring: '#4ade80' };
+  }
+  // 10. Redes Sociais, Perfil & Level
+  if (/^(tweet|seguir|deixardeseguir|setnome|setbio|setarroba|setbanner|setavatar|setdestaques|setcategoria|setverificado|timeline|dm|perfil|level|rank|top|afk)/.test(c)) {
+    return { c1: '#061224', c2: '#0f2942', acc: '#38bdf8', acc2: '#48f5c7', selo: 'REDES & PERFIL', icone: '🌐', ring: '#38bdf8' };
+  }
+  return { c1: '#081121', c2: '#132542', acc: '#48f5c7', acc2: '#a855f7', selo: 'VIPERBOT PRO', icone: '✦', ring: '#48f5c7' };
+}
+
+function resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria, cmdName = '') {
+  const temaCmd = detectarTemaDoComando(cmdName, categoria);
+  let catFinal = temaCmd.selo;
   if (chatJid) {
     try {
       const { pers } = getGroupSettings(chatJid);
-      const tArr = TEMAS_CARDS_GRUPO[pers.temaCards] || TEMAS_CARDS_GRUPO.viper;
-      const c1 = cor1 || tArr[0];
-      const c2 = cor2 || tArr[1];
-      const acc = pers.corGrupo || accent || tArr[2];
-      const catFinal = pers.nomeCasa ? `${pers.nomeCasa} · ${categoria}` : categoria;
-      return { c1, c2, acc, catFinal };
+      if (pers.nomeCasa) catFinal = `${pers.nomeCasa} · ${temaCmd.selo}`;
     } catch {}
   }
-  return { c1: cor1 || '#061522', c2: cor2 || '#0f3d4c', acc: accent || '#48f5c7', catFinal: categoria };
+  return {
+    c1: cor1 || temaCmd.c1,
+    c2: cor2 || temaCmd.c2,
+    acc: accent || temaCmd.acc,
+    acc2: temaCmd.acc2,
+    ring: temaCmd.ring,
+    icone: temaCmd.icone,
+    catFinal
+  };
 }
 
-function gerarCardUniversalAuto({ titulo = 'ViperBot v25', corpo = '', categoria = 'VIPERBOT', cor1 = '', cor2 = '', accent = '', chatJid = null }) {
-  const { c1, c2, acc, catFinal } = resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria);
+/**
+ * GERADOR UNIVERSAL DE CARDS TEMÁTICOS PREMIUM v34!
+ * Inclui: Foto de perfil circular c/ anel neon duplo, moldura chanfrada cyberpunk,
+ * ícone/tema exclusivo por categoria, linhas estruturadas em blocos escuros e barra de progresso automática!
+ */
+function gerarCardUniversalAuto({
+  cmd = '',
+  titulo = 'ViperBot v34',
+  corpo = '',
+  categoria = 'VIPERBOT',
+  cor1 = '',
+  cor2 = '',
+  accent = '',
+  chatJid = null,
+  avatarUri = null,
+  nomeUsuario = ''
+}) {
+  const { c1, c2, acc, acc2, ring, icone, catFinal } = resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria, cmd || titulo);
+
   const linhasRaw = limparLidsEmTexto(String(corpo || ''))
     .split('\n')
     .map(l => l.replace(/^(?:[>«│|]+|ꐎꐎ\s*☾\s*︵͡⌒\s*﹗|ꫂ᷼\s*♱ᩙ\s*࡙)\s*/, '').trim())
     .filter(l => {
       if (!l) return false;
       if (/^[╭╰╔╚╟─═─━★✦✧◈♪❄❖୨ৎ𓂃🌸🦋⚡♛°༄♡∞⏤͟͟͞͞༺༻ꫂ᷼♱ᩙ࡙\s]+$/.test(l)) return false;
-      if (/^⏤͟͟͞͞༺/.test(l)) return false;
-      if (/^╭─|^୨୧\s*𓂃|^͝\s*⏝/.test(l)) return false;
-      if (/^_?(?:ViperBot|Intergalactic|Bot\s)/i.test(l) && l.length <= 26) return false;
+      if (/^⏤͟͟͞͞༺|^╭─|^୨୧\s*𓂃|^͝\s*⏝/.test(l)) return false;
+      if (/^_?(?:ViperBot|Intergalactic|Bot\s)/i.test(l) && l.length <= 28) return false;
       if (/©/.test(l)) return false;
       if (/^\([\s\S]{1,16}\)\s*$/.test(l)) return false;
       return true;
     });
-  // Se a 1ª linha for o título decorado repetido do decorarNatal (ex: ♪ ✦ Título ✦ ♪), extrai pro cabeçalho!
+
+  // Extrai o título bonito da 1ª linha (evita duplicação como `!WARN` + `✦ Warn Registrado`!)
   let titExtraido = titulo;
-  if (linhasRaw.length > 1 && /^[♪❄❖✦★♛⚡🌸🦋୨ৎ\s]*✦.*✦/.test(linhasRaw[0])) {
-    const candTit = linhasRaw.shift().replace(/[♪❄❖✦★♛⚡🌸🦋୨ৎ]/g, '').trim();
-    if (candTit.length >= 2) titExtraido = candTit;
+  if (linhasRaw.length > 1) {
+    const l0 = linhasRaw[0].replace(/[*_~`]/g, '').trim();
+    if (l0.length >= 3 && l0.length <= 44 && !l0.includes(':')) {
+      titExtraido = l0.replace(/^[✦✧★◈♪❄❖⚡⚠️🛡️🎉👑🔥💬]+\s*/, '').trim() || titulo;
+      linhasRaw.shift();
+    }
   }
 
-  const titFinal = limparLidsEmTexto(titExtraido || titulo || 'ViperBot');
+  const titFinal = limparLidsEmTexto(titExtraido || titulo || 'ViperBot').replace(/[*_~`]/g, '').trim();
   const corpoLimpo = linhasRaw.join('\n').replace(/[*_~`]/g, '');
-  const wrapped = wrapSvg(corpoLimpo, 54, 14);
 
-  const w = 980;
-  const h = Math.max(370, Math.min(820, 205 + wrapped.length * 36));
-  const titSize = fontSizeRichAuto(titFinal, 30, 30, 20);
-  const titRen = renderLinhaColoridaSvg({ texto: titFinal, x: 58, y: 98, fontSize: titSize, fill: '#ffffff', fontWeight: 'bold' });
+  // Detecta automaticamente fração (ex: "1 / 3", "8/10") ou porcentagem (ex: "85%") para desenhar barra visual!
+  let progressInfo = null;
+  const mFrac = corpoLimpo.match(/\b(\d{1,3})\s*\/\s*(\d{1,3})\b/);
+  const mPct = corpoLimpo.match(/\b(\d{1,3})%/);
+  if (mFrac) {
+    const num = Number(mFrac[1]), den = Number(mFrac[2]);
+    if (den > 0 && den <= 100 && num <= den) {
+      progressInfo = { pct: Math.round((num / den) * 100), label: `${num} / ${den}` };
+    }
+  } else if (mPct) {
+    const pct = Number(mPct[1]);
+    if (pct >= 0 && pct <= 100) progressInfo = { pct, label: `${pct}%` };
+  }
 
+  const wrapped = wrapSvg(corpoLimpo, 48, 12);
+  const w = 1020;
+  const hasBar = Boolean(progressInfo);
+  const bodyBlockH = Math.max(176, wrapped.length * 36 + (hasBar ? 68 : 26));
+  const h = Math.max(390, Math.min(860, 178 + bodyBlockH + 46));
+
+  // Avatar circular à esquerda com anel duplo neon!
+  const avCx = 122, avCy = 152, avR = 68;
+  const initChar = escRich(([...String(nomeUsuario || titFinal || 'V')][0] || 'V').toUpperCase());
+  const avSvg = avatarUri
+    ? `<image href="${avatarUri}" x="${avCx - avR}" y="${avCy - avR}" width="${avR * 2}" height="${avR * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#uAvClip)" />`
+    : `<circle cx="${avCx}" cy="${avCy}" r="${avR}" fill="${c2}" />
+       <text x="${avCx}" y="${avCy + 26}" text-anchor="middle" fill="${acc}" font-family="${FONT_CLEAN}" font-size="60" font-weight="bold">${initChar}</text>`;
+
+  const cmdBadgeTxt = cmd ? `!${String(cmd).toUpperCase().slice(0, 18)}` : 'VIPERBOT';
+  const titSize = fontSizeRichAuto(titFinal, 34, 24, 22);
+  const titRen = renderLinhaColoridaSvg({ texto: titFinal.slice(0, 34), x: 234, y: 118, fontSize: titSize, fill: '#ffffff', fontWeight: 'bold' });
+  const userTagRen = nomeUsuario
+    ? renderLinhaColoridaSvg({ texto: nomeUsuario.slice(0, 16), x: avCx, y: avCy + avR + 30, fontSize: 16, fill: '#e2e8f0', fontWeight: 'bold', anchor: 'middle' })
+    : { svg: '' };
+
+  // Render linhas estruturadas: linhas `Chave: Valor` recebem destaque com label colorido!
+  const startBodyY = 186;
   const textoSvg = wrapped.map((ln, i) => {
-    const isBullet = /^[•›◈✦★⚡🎯🧬🐾🏠💰🎮]/.test(ln);
+    const y = startBodyY + i * 36;
+    const cleanLn = ln.replace(/^[▸•›◈✦★➤]\s*/, '').trim();
+    const mKv = cleanLn.match(/^([^:]{2,24}):\s+(.+)$/);
+    if (mKv) {
+      const kRen = renderLinhaColoridaSvg({ texto: `▸ ${mKv[1]}:`, x: 254, y, fontSize: 19, fill: acc, fontWeight: 'bold' });
+      const vX = Math.min(540, 254 + kRen.widthPx + 8);
+      const vRen = renderLinhaColoridaSvg({ texto: mKv[2].slice(0, 44), x: vX, y, fontSize: 19, fill: '#f8fafc', fontWeight: 'bold' });
+      return `<rect x="242" y="${y - 22}" width="724" height="30" rx="8" fill="#ffffff" fill-opacity="0.045" />${kRen.svg}${vRen.svg}`;
+    }
+    const isDest = i === 0 || /^[⚠️🚨🎉🏆✅❌✨]/.test(cleanLn);
     return renderLinhaColoridaSvg({
-      texto: ln,
-      x: 58,
-      y: 162 + i * 36,
-      fontSize: 20,
-      fill: isBullet ? '#f8fafc' : '#cbd5e1',
-      fontWeight: isBullet ? 'bold' : 'normal'
+      texto: cleanLn,
+      x: 254,
+      y,
+      fontSize: isDest ? 21 : 19,
+      fill: isDest ? '#ffffff' : '#cbd5e1',
+      fontWeight: isDest ? 'bold' : 'normal'
     }).svg;
   }).join('\n');
+
+  // Barra de progresso neon automática (quando há X/Y ou %)!
+  let barSvg = '';
+  if (hasBar) {
+    const by = startBodyY + wrapped.length * 36 + 10;
+    const bw = 706;
+    const fw = Math.max(16, Math.round((bw * progressInfo.pct) / 100));
+    barSvg = `
+      <text x="254" y="${by}" fill="${acc2}" font-family="${FONT_CLEAN}" font-size="14" font-weight="bold">PROGRESSO / MEDIDOR</text>
+      <text x="960" y="${by}" text-anchor="end" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="15" font-weight="bold">${escRich(progressInfo.label)}</text>
+      <rect x="254" y="${by + 10}" width="${bw}" height="16" rx="8" fill="#090d16" stroke="#ffffff" stroke-opacity="0.14" />
+      <rect x="254" y="${by + 10}" width="${fw}" height="16" rx="8" fill="url(#uBarGrad)" />`;
+  }
+
+  // Decorative cyberpunk corner hashes
+  const hashes = Array.from({ length: 5 }, (_, i) =>
+    `<line x1="${820 + i * 11}" y1="36" x2="${826 + i * 11}" y2="48" stroke="${acc}" stroke-opacity="0.6" stroke-width="2" />`
+  ).join('');
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -101,24 +233,59 @@ function gerarCardUniversalAuto({ titulo = 'ViperBot v25', corpo = '', categoria
       <stop offset="0%" stop-color="${c1}" />
       <stop offset="100%" stop-color="${c2}" />
     </linearGradient>
+    <linearGradient id="uBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${acc}" /><stop offset="100%" stop-color="${acc2}" />
+    </linearGradient>
+    <pattern id="uGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1" />
+    </pattern>
+    <clipPath id="uAvClip"><circle cx="${avCx}" cy="${avCy}" r="${avR}" /></clipPath>
   </defs>
+
   <rect width="${w}" height="${h}" fill="url(#uBg)" />
-  <circle cx="${w - 80}" cy="70" r="130" fill="${acc}" fill-opacity="0.09" />
-  <circle cx="90" cy="${h - 40}" r="140" fill="${acc}" fill-opacity="0.07" />
-  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="24" fill="none" stroke="${acc}" stroke-width="4" />
-  <rect x="34" y="34" width="${w - 68}" height="80" rx="18" fill="#000000" fill-opacity="0.46" stroke="${acc}" stroke-opacity="0.5" />
-  <text x="58" y="64" fill="${acc}" font-family="${FONT_CLEAN}" font-size="14" font-weight="bold">★ ${escRich(catFinal.toUpperCase().slice(0, 44))}</text>
+  <rect width="${w}" height="${h}" fill="url(#uGrid)" />
+  <circle cx="${w - 80}" cy="70" r="150" fill="${acc}" fill-opacity="0.13" />
+  <circle cx="110" cy="${h - 40}" r="140" fill="${acc2}" fill-opacity="0.11" />
+
+  <!-- Outer Chamfered Cyberpunk Neon Border -->
+  <polygon points="44,16 976,16 1004,44 1004,${h - 44} 976,${h - 16} 44,${h - 16} 16,${h - 44} 16,44" fill="#050811" fill-opacity="0.58" stroke="${acc}" stroke-width="4" />
+  <polygon points="52,26 968,26 992,50 992,${h - 50} 968,${h - 26} 52,${h - 26} 28,${h - 50} 28,50" fill="none" stroke="${acc}" stroke-opacity="0.28" stroke-width="1.4" />
+  ${hashes}
+
+  <!-- Left Identity Column (Profile Photo + User Pill + Command Badge) -->
+  <rect x="44" y="48" width="156" height="${h - 96}" rx="20" fill="#000000" fill-opacity="0.42" stroke="${acc}" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle cx="${avCx}" cy="${avCy}" r="${avR + 7}" fill="none" stroke="${acc2}" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="10 6" />
+  ${avSvg}
+  <circle cx="${avCx}" cy="${avCy}" r="${avR}" fill="none" stroke="${ring}" stroke-width="4.5" />
+  ${userTagRen.svg}
+
+  <rect x="58" y="${h - 96}" width="128" height="32" rx="16" fill="${acc}" />
+  <text x="${avCx}" y="${h - 75}" text-anchor="middle" fill="#090d16" font-family="${FONT_CLEAN}" font-size="14" font-weight="bold">${escRich(cmdBadgeTxt.slice(0, 14))}</text>
+
+  <!-- Right Header -->
+  <rect x="220" y="48" width="760" height="86" rx="18" fill="#000000" fill-opacity="0.48" stroke="${acc}" stroke-opacity="0.45" stroke-width="1.6" />
+  <text x="236" y="76" fill="${acc}" font-family="${FONT_CLEAN}" font-size="15" font-weight="bold">${escRich(icone)} ${escRich(catFinal.toUpperCase().slice(0, 42))}</text>
   ${titRen.svg}
-  <rect x="34" y="128" width="${w - 68}" height="${h - 182}" rx="18" fill="#000000" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.1" />
+
+  <!-- Right Body Box -->
+  <rect x="220" y="148" width="760" height="${bodyBlockH}" rx="18" fill="#000000" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.12" />
   ${textoSvg}
-  <text x="${w - 42}" y="${h - 24}" text-anchor="end" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="14">VIPERBOT v33</text>
+  ${barSvg}
+
+  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v34 · CARD EXCLUSIVO</text>
 </svg>`;
   return svgToPng(svg);
 }
 
 async function gerarCardUniversalAutoAsync(opts) {
-  await prepararEmojisTexto(opts.titulo, opts.corpo);
-  return gerarCardUniversalAuto(opts);
+  await prepararEmojisTexto(opts.titulo, opts.corpo, opts.nomeUsuario);
+  let avatarUri = null;
+  if (opts.avatarBuf) {
+    avatarUri = bufferToDataUri(opts.avatarBuf);
+  } else if (opts.avatarUrl) {
+    avatarUri = await urlToDataUri(opts.avatarUrl);
+  }
+  return gerarCardUniversalAuto({ ...opts, avatarUri });
 }
 
 /**

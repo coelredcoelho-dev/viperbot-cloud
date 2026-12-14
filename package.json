@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "33.0.0",
-  "description": "ViperBot v33.0 - Warn (3=1 Adv) Offline/Sem Marcar, Anti-Flood Sem Ban (5min Pausa), !play & IA Turbo Paralelo, Cards Neon Cyberpunk (Play & Scanners), Fix !falazap/!conversazap Dark Mode, Layout Ficha Limpo & 100% Paridade dos Menus",
+  "version": "34.0.0",
+  "description": "ViperBot v34.0 - Cards Tematicos Cyberpunk c/ Foto de Perfil para Todos os Comandos, RobloxStalk Pro (Skin 3D, Badges, Mapas, Grupos & Data), Banner Pink Neon no !play/!youtube, Fix Redes Sociais & +24 Novos Efeitos de Midia e Figurinhas",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

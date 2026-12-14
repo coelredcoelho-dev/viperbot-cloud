@@ -6,6 +6,7 @@ const { verificarAdmin } = require('./personalizar');
 const { resolverJidUnificado, resolverNomeLimpo } = require('../utils/jidResolver');
 const { chamarLLMReal, gerarImagemIA } = require('../utils/kwamiAI');
 const { gerarCardScannerNeonV33 } = require('../utils/cardsV33');
+const { buscarPerfilRobloxCompleto, gerarCardRobloxStalkV34 } = require('../utils/robloxStalkV34');
 const { gerarCardShippoV32 } = require('../utils/cardsV32');
 const { gerarCardPet, svgToPng, escRich } = require('../utils/graphics');
 const { enviarFigurinhaComSomReal } = require('../utils/soundSticker');
@@ -27,7 +28,7 @@ const ALL_SOCIAL_EFEITOS_V33_COMMANDS = [
   'nao_olhe', 'não_olhe', 'falha', 'entidade', 'apagar', 'comunista', 'conquista', 'impostor', 'cerebro',
   // Modificador de Voz & Vídeo + Downloads Extras
   'esquilo', 'monstro', 'gigante', 'demonio', '8d', 'eco', 'estourado', 'rapido', 'lento', 'reverso', 'tip',
-  'videorapido', 'videolento', 'videocontrario', 'igmp3', 'pin', 'baixar', 'webzip', 'robloxstalk',
+  'videorapido', 'videolento', 'videocontrario', 'igmp3', 'pin', 'baixar', 'webzip', 'robloxstalk', 'robloxperfil',
   // Atalhos de IA & GPT Configurável
   'diniz', 'gpt', 'gptprompt', 'gpt55', 'gpt54', 'gpt51', 'gpt5', 'gpt4o', 'grok41', 'gemini3pro', 'gemini31pro', 'gemini31flashlite',
   'corretor', 'historia', 'transcrever', 'animagine', 'flux2', 'realismo',
@@ -248,14 +249,34 @@ async function handleSocialEfeitosV33(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'robloxstalk') {
-    if (!textoArg) { await sock.sendMessage(from, { text: decorarNatal('🎮 Roblox Stalk', 'Digite o username do Roblox! Ex: *!robloxstalk builderman*') }, { quoted: msg }); return true; }
+  if (cmd === 'robloxstalk' || cmd === 'robloxperfil') {
+    if (!textoArg) {
+      await sock.sendMessage(from, { text: decorarNatal('🎮 Roblox Stalker Pro', 'Digite o @ do jogador no Roblox!\n› Ex: *!robloxstalk caioseedorf29*') }, { quoted: msg });
+      return true;
+    }
     try {
-      const { data } = await axios.post('https://users.roblox.com/v1/usernames/users', { usernames: [textoArg.trim()], excludeBannedUsers: false }, { timeout: 8000 });
-      const uR = data?.data?.[0];
-      if (!uR) throw new Error('Usuário não encontrado no Roblox.');
-      await sock.sendMessage(from, { text: decorarNatal(`🎮 Roblox · ${uR.displayName}`, `👤 *Usuário:* \`@${uR.name}\`\n🆔 *ID:* \`${uR.id}\`\n🔗 https://www.roblox.com/users/${uR.id}/profile`) }, { quoted: msg });
-    } catch (e) { await sock.sendMessage(from, { text: decorarNatal('Roblox', `✕ ${e.message}`) }, { quoted: msg }); }
+      const dados = await buscarPerfilRobloxCompleto(textoArg.split(/\s+/)[0]);
+      const card = await gerarCardRobloxStalkV34(dados);
+      const badgesResumo = dados.topBadges.length
+        ? dados.topBadges.slice(0, 4).map(b => `• ${b.nome}`).join('\n')
+        : '• Nenhuma badge pública';
+      const mapasResumo = dados.topMapas.length
+        ? dados.topMapas.map(m => `• ${m.nome} (${m.visitas.toLocaleString('pt-BR')} visitas)`).join('\n')
+        : '• Nenhum mapa público';
+
+      const cap = decorarNatal(
+        `🎮 Roblox · ${dados.displayName}`,
+        `👤 *Usuário:* \`@${dados.username}\`${dados.verificado ? ' ✓' : ''}  │  🆔 *ID:* \`${dados.id}\`\n` +
+        `🟢 *Status:* ${dados.statusOnline}  │  📅 *Criada em:* ${dados.criadaEm} _(${dados.tempoConta})_\n` +
+        `👥 *Amigos:* ${dados.amigos}  │  ⭐ *Seguidores:* ${dados.seguidores}  │  ➡️ *Seguindo:* ${dados.seguindo}\n` +
+        `🛡️ *Grupos:* ${dados.gruposCount}  │  🏅 *Badges:* ${dados.badgesCount}  │  🗺️ *Mapas:* ${dados.mapasCount}\n` +
+        (dados.bio ? `📝 *Bio:* _${dados.bio}_\n` : '') +
+        `\n🏅 *Badges Recentes:*\n${badgesResumo}\n\n🗺️ *Mapas Criados:*\n${mapasResumo}\n\n🔗 ${dados.profileUrl}\n_ℹ️ Nota: o Roblox não expõe horas totais jogadas publicamente pela API; exibimos tempo de conta, badges e visitas reais._`
+      );
+      await sock.sendMessage(from, card ? { image: card, caption: cap } : { text: cap }, { quoted: msg });
+    } catch (e) {
+      await sock.sendMessage(from, { text: decorarNatal('🎮 Roblox Stalker', `✕ ${e.message}`) }, { quoted: msg });
+    }
     return true;
   }
 
