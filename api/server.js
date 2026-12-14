@@ -107,7 +107,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v31 · Insta Dark, Plaquinhas Zap/TT & Downloads HD 24h</h1>
+  <h1>🐍 ViperBot v33 · Warn 3=1, Play/IA Turbo & Cards Neon 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -403,7 +403,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v31 Cloud',
+      bot: 'ViperBot v33 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

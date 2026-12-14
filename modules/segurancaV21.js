@@ -62,7 +62,7 @@ const DEFAULT_SEG_CFG = {
   antiCmdDuplo: true,
   cooldownApiAtivo: true,
   cooldownApiSegs: 120, // 2 minutos!
-  limiteCmdMinuto: 5,   // > 5 comandos em 1 min = BAN!
+  limiteCmdMinuto: 10,  // > 10 cmds/min = 5 min sem bot (NUNCA bane!)
   isentarAdm: true,
   antiLinkGrupos: false,
   antiLinkGeral: false,
@@ -643,25 +643,16 @@ async function processarSegurancaEntrada(sock, from, msg, sender, pushName, text
     tempos = tempos.filter(t => agora - t < 60 * 1000);
     userCmdBurst.set(keyDrop, tempos);
 
-    const limite = Number(cfg.limiteCmdMinuto) || 5;
+    const limite = Math.max(8, Number(cfg.limiteCmdMinuto) || 10);
     if (tempos.length > limite) {
       userCmdBurst.delete(keyDrop);
       userIgnoredUntil.set(keyDrop, { ate: agora + 5 * 60 * 1000, motivo: `Excedeu ${limite} comandos em 1 minuto`, avisado: true });
-      let baniu = false;
-      if (ehGrupo) {
-        try {
-          await sock.groupParticipantsUpdate(from, [sender], 'remove');
-          baniu = true;
-        } catch {}
-      }
-      registrarAuditoria(from, 'seguranca', `@${sNum} ultrapassou ${limite} comandos/min (${baniu ? 'BANIDO automaticamente' : 'ignorado por 5 min'})`);
+      registrarAuditoria(from, 'seguranca', `${resolverArrobaOuNome(sender, sNum)} pausado 5 min no bot por excesso de comandos`);
       await sock.sendMessage(from, {
         text: decorarNatal(
-          '🚫 Flood de Comandos Detectado!',
-          `⚠️ @${sNum} enviou *mais de ${limite} comandos em menos de 1 minuto*!\n` +
-          (baniu
-            ? `🔨 *Punição aplicada:* Removido(a) automaticamente do grupo e bloqueado no bot por 5 minutos.`
-            : `⏳ *Punição aplicada:* Bot ignorando suas mensagens por *5 minutos*! _(Dê ADM ao bot para banimento automático.)_`)
+          '⏳ Pausa Rápida de 5 Minutos',
+          `Você enviou muitos comandos seguidos (mais de *${limite}/min*).\n` +
+          `▸ Seus comandos no bot ficam pausados por *5 minutos* para evitar spam — ninguém é banido do grupo por isso!`
         ),
         mentions: [sender]
       }, { quoted: msg }).catch(() => {});

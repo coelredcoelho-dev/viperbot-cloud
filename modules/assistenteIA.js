@@ -14,6 +14,12 @@ function norm(s) {
 
 // Mapa de intenções naturais em português -> comandos exatos!
 const INTENCOES = [
+  { regex: /posta.*insta|postar.*insta|fazer.*post.*insta|story.*insta|repostar.*story/, cmds: ['postarinsta', 'postarstory', 'repostarstory', 'repostarinsta', 'verperfilinsta', 'criarperfilinsta', 'comousarredes'], dica: 'Sim! Para postar no Instagram use *!postarinsta <legenda>* (enviando ou respondendo uma foto), *!postarstory* para Stories, *!repostarstory* para repostar e *!comentarinsta* / *!comentariosinsta* para comentários!' },
+  { regex: /prefeitura|eleicao|prefeito|votar|candidatar|impeachment|caixa.*municipal|construir.*obra|inflacao/, cmds: ['prefeitura', 'criareleicao', 'candidatar', 'votar', 'encerrareleicao', 'caixa', 'construir', 'nomear', 'lei', 'menuprefeitura'], dica: 'Sistema completo de Prefeitura (*!prefeitura*): abra eleições com *!criareleicao*, candidate-se com *!candidatar*, vote com *!votar*, construa obras com *!construir* e veja tudo em *!menuprefeitura*!' },
+  { regex: /carreira|emprego|agencia.*emprego|profissao|rg|criar.*rg|magnatas|top.*rico/, cmds: ['carreira', 'trabalhar', 'rg', 'criarrg', 'topmagnatas', 'perfil'], dica: 'Escolha sua profissão entre 15 áreas usando *!carreira <área>* (ex: *!carreira TI*) — ela aparece automaticamente no seu *!perfil*! Emita seu documento com *!criarrg* e veja os mais ricos em *!topmagnatas*!' },
+  { regex: /quiz|anagrama|tribunal|juiz|debater|sobreviveria|dino|dupla|shippo/, cmds: ['quiz', 'rankquiz', 'anagrama', 'pular', 'tribunal', 'debater', 'sobreviveria', 'juiz', 'dino', 'dupla', 'shippo', 'menuquiz'], dica: 'Novos jogos em *!menuquiz*: *!quiz* (responda A-E no chat!), *!anagrama* (card neon!), jogos com Juiz IA (*!tribunal @*, *!debater*, *!sobreviveria*, *!juiz*), *!dino* e *!dupla* / *!shippo*!' },
+  { regex: /pokemon|carteira.*pokemon|quem.*esse.*pokemon|quiz.*pokemon|mercado.*pokemon|santuario|pokeshop|treinar.*pokemon/, cmds: ['carteirapokemon', 'procurarpokemon', 'capturar', 'meuspokemons', 'quizpokemon', 'pokeshop', 'treinar', 'mercadopokemon', 'duelopokemon', 'santuario'], dica: 'Sistema Pokémon completo: veja sua carteira em *!carteirapokemon*, jogue *!quizpokemon* (silhueta!), capture com *!procurarpokemon* + *!capturar*, treine com *!treinar* e negocie em *!mercadopokemon*!' },
+  { regex: /fazenda|plantar|colher|tigrinho|bicho|foguetinho|rifa|tinder|assalto|roubar|hackear|crime|brat|sticker.*redondo|tikmp3/, cmds: ['fazendav32', 'plantar', 'regar', 'colher', 'tigrinho', 'bicho', 'foguetinho', 'crime', 'roubar', 'rgtinder', 'tinder', 'brat', 'sr', 'tikmp3'], dica: 'Vida & Extras: Fazenda (*!plantar*, *!regar*, *!colher*), Cassino (*!tigrinho*, *!bicho*, *!foguetinho*), Crime (*!crime*, *!roubar*, *!assaltobanco*), Tinder (*!rgtinder*, *!tinder*), *!brat*, *!sr* e *!tikmp3*!' },
   { regex: /fala.*zap|fig.*zap|conversa.*zap|comentario.*tiktok|ismeiow|figtiktok|comentariott/, cmds: ['falazap', 'figzap', 'conversazap', 'figconversazap', 'comentariott', 'figtiktok', 'menuplaquinhas'], dica: 'Crie prints/figurinhas realistas: *!falazap* / *!figzap* (responda alguém!), *!conversazap* / *!figconversazap* (com reply citado!) e *!comentariott* / *!figtiktok* (estilo Criador TikTok)!' },
   { regex: /repostar.*story|repostar.*insta|comentar.*insta|aba.*comentario|como.*usar.*rede|guia.*rede|verificado.*10|destaques/, cmds: ['repostarstory', 'repostarinsta', 'comentarinsta', 'comentariosinsta', 'comousarredes', 'setdestaques', 'setcategoria'], dica: 'Instagram Dark Pro: *!postarinsta*, *!comentarinsta*, *!comentariosinsta*, *!repostarstory*, *!repostarinsta*, *!setdestaques* e guia completo em *!comousarredes* (Verificado desbloqueia com 10 posts)!' },
   { regex: /plaquinha|placa.*custom|nao.*alimente|caloteiro|perigoso|dorminhoco|famoso|milionario|desaparecido|iludido|sempaciencia/, cmds: ['menuplaquinhas', 'naodenemagua', 'placacustom', 'naoalimente', 'caloteiro', 'procuradovivo', 'presopolicial', 'cancelado', 'lenda'], dica: 'Abra *!menuplaquinhas* para ver todas as 35+ placas com foto (ou crie a sua livre com *!placacustom TOPO | Sub | Rodapé @membro*)!' },
@@ -288,16 +294,25 @@ async function handleAssistenteIA(cmd, ctx, listaTodos) {
  * DETECÇÃO AUTOMÁTICA DE PERGUNTAS NATURAIS NO CHAT (SEM PRECISAR DE '!'):
  * Ex: "qual comando uso pra baixar video do tiktok?", "que comando faz figurinha?"
  */
+const naturalIaCooldown = new Map();
+
 async function detectarPerguntaComandoNatural(sock, from, msg, texto, listaTodos) {
-  if (!texto || texto.length < 10 || texto.length > 180) return false;
+  if (!texto || texto.length < 9 || texto.length > 200) return false;
   const q = norm(texto);
-  const parecePergunta = /^(qual|que|como|onde|tem)\s+(e\s+o\s+|um\s+)?comando\b/.test(q)
-    || /\bqual\s+(e\s+o\s+)?comando\b/.test(q)
-    || /\bque\s+comando\s+(uso|usar|pra|para|faz|serve|mando)\b/.test(q)
-    || /\btem\s+(algum\s+)?comando\s+(de|pra|para)\b/.test(q)
-    || /\bcomo\s+(faco|faz|fazer|usa|usar)\s+(pra|para)\s+.+(bot|figurinha|sticker|tiktok|youtube|gif|status no grupo|kwami|miraculous)\b/.test(q);
+
+  const parecePergunta =
+    /\b(tem|existe|ha|qual|que)\s+(um\s+|algum\s+|o\s+)?comando(s)?\b/.test(q) ||
+    /\bcomando\s+(que|pra|para|de)\s+[a-z0-9]{2,}/.test(q) ||
+    /\b(o\s+bot|esse\s+bot|bot)\s+(tem|faz|consegue|posta|baixa|gera|cria)\b/.test(q) ||
+    /\bcomo\s+(faco|faz|fazer|usa|usar|manda|mandar|posta|postar|cria|criar|baixa|baixar)\s+(no|na|um|uma|pra|para|o|a)?\s*(bot|insta|instagram|twitter|x|tiktok|figurinha|sticker|video|musica|pokemon|pet|prefeitura|quiz|anagrama|kwami|miraculous|perfil|plaquinha|placa|tinder|fazenda|carreira|emprego)\b/.test(q);
 
   if (!parecePergunta) return false;
+
+  // Cooldown leve de 8s por grupo para não atrapalhar conversas
+  const agora = Date.now();
+  if (agora - (naturalIaCooldown.get(from) || 0) < 8000) return false;
+  naturalIaCooldown.set(from, agora);
+
   return await responderAssistenteIA(sock, from, msg, texto, listaTodos);
 }
 

@@ -34,7 +34,7 @@ const PLACAS_V30 = {
 };
 
 const ALL_PLAQUINHAS_V30_COMMANDS = [
-  'placacustom', 'criarplaca', 'falazap', 'quotezap', 'figzap', 'conversazap', 'figconversazap', 'comentariott', 'ttcomentario', 'figtiktok',
+  'placacustom', 'criarplaca', 'falazap', 'quotezap', 'figzap', 'qc', 'qc2', 'conversazap', 'figconversazap', 'comentariott', 'ttcomentario', 'figtiktok',
   ...Object.keys(PLACAS_V30)
 ];
 
@@ -128,8 +128,8 @@ async function handlePlaquinhasV30(cmd, ctx) {
   }
 
   // ==================== 0. NOVAS PLAQUINHAS / FIGURINHAS v31 (FALA ZAP, CONVERSA ZAP & COMENTÁRIO TIKTOK ISMEIOW!) ====================
-  if (['falazap', 'quotezap', 'figzap'].includes(cmd)) {
-    const ehFig = cmd === 'figzap';
+  if (['falazap', 'quotezap', 'figzap', 'qc', 'qc2'].includes(cmd)) {
+    const ehFig = ['figzap', 'qc', 'qc2'].includes(cmd);
     const qMsg = desembrulhar(qInfo?.quotedMessage);
     const qTexto = qMsg?.conversation || qMsg?.extendedTextMessage?.text || qMsg?.imageMessage?.caption || '';
     const qAutorJid = qInfo?.participant || mentioned || sender;
@@ -192,7 +192,7 @@ async function handlePlaquinhasV30(cmd, ctx) {
     const msgsParsed = [];
     for (const b of blocos) {
       // Formato com reply: "Autor > CitadoNome: texto citado => resposta"
-      const mRep = b.match(/^([^:>]+?)>\s*([^:]+?):\s*([^=]+?)=>\s*([\s\S]+)$/);
+      const mRep = b.match(/^([^:>\]]+?)(?:>|\]|->)\s*([^:]+?):\s*([^=]+?)(?:=>|->)\s*([\s\S]+)$/);
       if (mRep) {
         msgsParsed.push({
           nome: mRep[1].trim(),

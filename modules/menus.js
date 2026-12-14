@@ -44,6 +44,11 @@ const { ALL_CAI_V25_COMMANDS } = require('./characterAIV25');
 const { ALL_DONO_V27_COMMANDS } = require('./donoV27');
 const { LISTA_MENU_PLAQUINHAS } = require('./plaquinhasV30');
 const { ALL_BRINCADEIRAS_V30_COMMANDS } = require('./brincadeirasV30');
+const { ALL_JOGOS_V32_COMMANDS } = require('./jogosJuizQuizV32');
+const { ALL_PREFEITURA_VIDA_V32_COMMANDS } = require('./prefeituraVidaV32');
+const { ALL_WARN_ADMIN_V33_COMMANDS } = require('./warnAdminV33');
+const { ALL_GOLDS4_V33_COMMANDS } = require('./golds4V33');
+const { ALL_SOCIAL_EFEITOS_V33_COMMANDS } = require('./socialEfeitosV33');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
 const MENU_MEDIA_INTERGALACTIC = path.join(__dirname, '..', 'assets', 'menu_intergalactic.jpg');
@@ -64,7 +69,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -76,6 +81,98 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === MENUS RÁPIDOS & COMPLETOS v33 (SEM PAGINAÇÃO — TUDO EM 1 MENSAGEM!) ===
+  {
+    cmd: 'menuadm',
+    nome: 'Painel Admin, Warn (3=1 Adv) & Moderação',
+    sub: '!warn, !advoff, !ban, !mute, !ativacoes, !soadm, !liberardominio, !setads, !proibirfig & !figban',
+    lista: ALL_WARN_ADMIN_V33_COMMANDS.filter(c => !['serpremium','reducao','rename','boxvip','setnickcor','nickgradiente','setwm','canais','partidas','mundial','copadomundo','corridas','aviao','votoban','bug','lastfm','configfm','info'].includes(c))
+  },
+  {
+    cmd: 'menugold',
+    nome: 'Golds 4.0 · Banco, Bolsa, Loja & Futebol',
+    sub: '!dep, !vida, !bolsa, !commodities, !loja, !inventario, !x1, !futebol, !reliquias & !carreira',
+    lista: [...ALL_GOLDS4_V33_COMMANDS, 'carreira', 'rg', 'criarrg', 'topmagnatas', 'tigrinho', 'bicho', 'foguetinho']
+  },
+  {
+    cmd: 'menufig',
+    nome: 'Figurinhas, Packs, BratGIF & Efeitos Visuais',
+    sub: '!s, !sa (c/ áudio), !sr, !sf, !qc, !brat, !bratgif, !attp, !petpet, !gun, !emojimix & efeitos visuais!',
+    lista: ['s','fig','sticker','sa','sr','sf','qc','qc2','ly','brat','attp','bratgif','bratgifverde','bratgifblack','bratgifred','bratgifamarelo','bratgifciano','petpet','gun','emojimix','toimg','togif','pesquisafig','packfig','falazap','figzap','conversazap','figconversazap','comentariott','figtiktok','glitchgif','rotacao3d','textopulsar','ondasanim','fogogif','vhs','derreter','arquivos','espelho','nao_olhe','falha','entidade','apagar','comunista','conquista','impostor','cerebro']
+  },
+  {
+    cmd: 'menuia',
+    nome: 'Inteligência Artificial & Geradores de Imagem',
+    sub: '!diniz, !gpt, !gptprompt, !gpt5, !grok41, !gemini3pro, !corretor, !historia, !traduzir, !animagine, !flux2 & !realismo',
+    lista: ['diniz','gpt','gptprompt','gpt55','gpt54','gpt51','gpt5','gpt4o','grok41','gemini3pro','gemini31pro','gemini31flashlite','resumir','corretor','historia','traduzir','transcrever','rf','animagine','flux2','realismo','letra']
+  },
+  {
+    cmd: 'menudownloads',
+    nome: 'Downloads Turbo · Músicas & Vídeos',
+    sub: '!play (música completa!), !video, !youtube, !tiktok, !tikmp3, !insta, !igmp3, !pinterest, !twitter & !robloxstalk',
+    lista: ['play','video','youtube','ytbusca','tiktok','tikmp3','tiktoksearch','insta','igmp3','pinterest','pin','pinvideo','twitter','facebook','baixar','buscarimagem','tomp3','videorapido','videolento','videocontrario','robloxstalk','webzip']
+  },
+  {
+    cmd: 'menupet',
+    nome: 'Pet Virtual Neon · Cuidados, Arena & Loja',
+    sub: '!pet, !regpet, !alimentarpet, !banharpet, !brincarpet, !dormir, !treinarpet, !duelopet & !namorarpet',
+    lista: ['pet','regpet','delpet','verpet','historicopet','oponentes','duelopet','fotopet','nomepet','sexopet','alimentarpet','banharpet','brincarpet','passearpet','dormir','banheiropet','remediopet','treinarpet','explorarpet','lojapet','convitetutor','doarpet','minigamepet','jogarpet','loteriapet','namorarpet','acasalarpet','divorciarpet','academiapet','visitar','conquistaspet','mutarpet','fossilpet','torneiopet']
+  },
+  {
+    cmd: 'menuinteracoes',
+    nome: 'Interações & Scanners Neon Cyberpunk',
+    sub: '!bonito, !gay, !feio, !gostoso, !corno, !socar, !abracar, !beijar, !tapa, !morder, !acariciar & !lamber',
+    lista: ['bonito','gay','feio','gostoso','gostosa','corno','gado','bebado','vesgo','socar','facada','chutar','empurrar','atirar','executar','matar','sentar','acariciar','rolar','tapa','lamber','abracar','beijar','comer','morder','dancar']
+  },
+  {
+    cmd: 'brincadeiras',
+    nome: 'Jogos Clássicos & Brincadeiras Rápidas',
+    sub: '!ppt, !dino, !quiz, !anagrama, !cobrinha, !chess, !forca, !chance, !sn, !vab, !dupla, !shippo & !roletarussa',
+    lista: ['ppt','dino','quiz','anagrama','cobrinha','chess','mindfuck','forca','adivinhar','memoria','duelo','desafio','verdadeoudesafio','perguntados','chance','sorte','quem','pergunta','sn','vab','top5','morte','dupla','shippo','roletarussa','ttt','rank']
+  },
+  {
+    cmd: 'menurelacionamento',
+    nome: 'Relacionamento, Casamento & Mimos',
+    sub: '!namorar, !casar, !xavecar, !luademel, !relacao, !compat, !filhote, !metadinha, !flores & !rankcasal',
+    lista: ['namorar','casar','xavecar','luademel','terminar','divorciar','ignorar','darmole','nossoamor','rankcasal','rankcasalglobal','flores','doces','cartinha','presente','metadinha','relacao','compat','filhote']
+  },
+  {
+    cmd: 'menutinder',
+    nome: 'Tinder do Grupo',
+    sub: '!rgtinder, !meutinder, !tinder, !curtir, !curtirtinder, !curtidas, !ranktinder & !sairtinder',
+    lista: ['rgtinder','meutinder','tinder','curtir','curtirtinder','curtidas','configtinder','ranktinder','sairtinder']
+  },
+  {
+    cmd: 'menumodificador',
+    nome: 'Modificador de Voz & Áudio',
+    sub: '!esquilo, !monstro, !gigante, !robo, !demonio, !8d, !eco, !estourado, !rapido, !lento, !reverso & !tip',
+    lista: ['esquilo','monstro','gigante','robo','demonio','8d','eco','estourado','rapido','lento','reverso','tip']
+  },
+  {
+    cmd: 'menupremium',
+    nome: 'VIP Premium & Personalização',
+    sub: '!serpremium, !boxvip, !reducao, !rename, !setbanner, !setnick, !setnickcor, !nickgradiente & !setwm',
+    lista: ['serpremium','reducao','rename','boxvip','setbanner','setnick','setnickcor','nickgradiente','setwm']
+  },
+  {
+    cmd: 'utilitarios',
+    nome: 'Utilitários & Informações',
+    sub: '!perfil, !ping, !info, !clima, !canais, !novidades, !partidas, !copadomundo, !corridas, !votoban & !lastfm',
+    lista: ['perfil','ping','info','clima','canais','novidades','partidas','mundial','copadomundo','corridas','aviao','votoban','bug','sugestao','lastfm','configfm']
+  },
+  // === NOVAS CATEGORIAS v32 · QUIZ, JUIZ IA, PREFEITURA, CARREIRAS & VIDA ===
+  {
+    cmd: 'menuquiz',
+    nome: 'Quiz A-E, Anagrama HD, Juiz IA & Dino',
+    sub: '!quiz, !anagrama, !tribunal, !debater, !sobreviveria, !juiz, !dino & !dupla/!shippo!',
+    lista: ALL_JOGOS_V32_COMMANDS
+  },
+  {
+    cmd: 'menuprefeitura',
+    nome: 'Prefeitura, Empregos, Fazenda, Cassino & Tinder',
+    sub: '!prefeitura, !carreira (15 áreas), !rg, !topmagnatas, !plantar, !tigrinho, !crime & !tinder!',
+    lista: ALL_PREFEITURA_VIDA_V32_COMMANDS
+  },
   // === NOVAS CATEGORIAS v30 · PLAQUINHAS & +110 BRINCADEIRAS INTERATIVAS ===
   {
     cmd: 'menuplaquinhas',
@@ -569,7 +666,7 @@ async function handleMenus(cmd, ctx) {
 
     const secoesLista = [
       {
-        title: '🌟 ɴᴏᴠɪᴅᴀᴅᴇs ᴠ19 · ᴘᴇʀғɪʟ, ᴊᴏɢᴏs & ʏᴀɴɢ ʜᴏᴜsᴇ',
+        title: '🌟 ᴅᴇsᴛᴀǫᴜᴇs ᴠ32 · ǫᴜɪᴢ, ᴘʀᴇғᴇɪᴛᴜʀᴀ, ᴘʟᴀǫᴜɪɴʜᴀs & ʀᴇᴅᴇs',
         rows: CATEGORIAS.slice(0, 5).map(c => ({
           header: `✦ ${c.lista.length} cmds`,
           title: `◈ ${c.nome}`,
@@ -669,25 +766,35 @@ async function handleMenus(cmd, ctx) {
 
   if (CAT_MAP.has(cmd)) {
     const cat = CAT_MAP.get(cmd);
-    const pag = parseInt(args[0], 10) || 1;
-    const { p, totalPags, linhas } = paginarComandosComDescricao(cat.lista, pag, 18, pref);
+    const unicos = [...new Set(cat.lista)];
+    const nomeEst = aplicarFonte(cat.nome, 'boldScript');
+    const subEst = paraSmallCaps(cat.sub || 'todos os comandos desta categoria');
 
-    const textoSubmenu = decorarNatal(
-      cat.nome,
-      `» _${cat.sub}_\n\n╭─◈ ༄° Página ${p}/${totalPags} °༄◈─╮\n${linhas}\n╰─◈ ༄° ${cat.lista.length} cmds °༄◈─╯`,
-      'Escolha a opção abaixo para mudar de página ou voltar ao menu!'
-    );
+    // TODOS os comandos da categoria em 1 ÚNICA MENSAGEM limpa, organizada e sem botão de virar página!
+    let corpoCmds = '';
+    if (unicos.length <= 42) {
+      corpoCmds = unicos.map(c => `┃ ✦ *${pref}${c}* — _${descreverComando(c)}_`).join('\n');
+    } else {
+      const linhas = [];
+      for (let i = 0; i < unicos.length; i += 2) {
+        const c1 = unicos[i];
+        const c2 = unicos[i + 1];
+        linhas.push(c2 ? `┃ ✦ *${pref}${c1}*  ·  *${pref}${c2}*` : `┃ ✦ *${pref}${c1}*`);
+      }
+      corpoCmds = linhas.join('\n');
+    }
 
-    const botoesNav = [];
-    if (p < totalPags) botoesNav.push(botaoRapido(`» Página ${p + 1}/${totalPags}`, `${pref}${cmd} ${p + 1}`));
-    if (p > 1) botoesNav.push(botaoRapido(`« Página ${p - 1}`, `${pref}${cmd} ${p - 1}`));
-    botoesNav.push(botaoRapido('◈ Voltar ao Menu', `${pref}menu`));
+    const msgCompleta =
+      `╔═════ ∘◦ ✦ ◦∘ ═════╗\n` +
+      `   *${nomeEst}*\n` +
+      `╚═════ ∘◦ ✦ ◦∘ ═════╝\n` +
+      `_${subEst}_ · *(${unicos.length} comandos)*\n\n` +
+      `┏━────╯⌬╰────━┓\n` +
+      `${corpoCmds}\n` +
+      `┗━────╮⌬╭────━┛\n\n` +
+      `> 💡 _Precisa achar algo rápido? Pergunte direto no chat (ex: "tem comando que posta no insta?") ou use *${pref}menu*!_`;
 
-    await enviarInterativo(sock, from, msg, {
-      bodyText: textoSubmenu,
-      footerText: `© ${pers.nomeBot} · ${paraSmallCaps(cat.nome)}`,
-      buttons: botoesNav
-    });
+    await sock.sendMessage(from, { text: msgCompleta }, { quoted: msg });
     return true;
   }
 

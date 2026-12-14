@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "31.0.0",
-  "description": "ViperBot v31.0 - Blacklist Auto-Ban Imediato, Fix !play Completo / !youtube / !buscarimagem / !toimg WebP Animado, Fix !wbr Rigoroso, Instagram Dark Real + Repost Story + Aba Comentarios, Verificado em 10 Posts, !falazap / !conversazap / !comentariott + Figurinhas",
+  "version": "33.0.0",
+  "description": "ViperBot v33.0 - Warn (3=1 Adv) Offline/Sem Marcar, Anti-Flood Sem Ban (5min Pausa), !play & IA Turbo Paralelo, Cards Neon Cyberpunk (Play & Scanners), Fix !falazap/!conversazap Dark Mode, Layout Ficha Limpo & 100% Paridade dos Menus",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

@@ -42,28 +42,25 @@ const ACENTOS_BASE = {
 const KAOMOJIS = [
   '( •̀ - •́ )✧',
   '( ˘͈ ᵕ ˘͈ )',
-  '(¬‿¬ )',
-  '٩(ˊᗜˋ*)و',
   '(｡•̀ᴗ-)✧',
-  '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
-  '♪(´ε｀ )',
+  '٩(ˊᗜˋ*)و',
   '(✧ω✧)',
-  '( ｰ̀εｰ́ )'
+  '♪(´ε｀ )'
 ];
 
-// Molduras limpas & elegantes inspiradas na ficha estética Mendoza / Intergalactic & Viperion!
+// Molduras LIMPAS, LEGÍVEIS E ESTÉTICAS (baseadas exatamente na ficha favorita do usuário!)
 const MOLDURAS = {
-  viper:         { cab: '╭─ ꫂ᷼ 🐍 ࡙', fim: '╰ 𓂃 ࣪˖ 🎶', icone: '∞',  marca: '♪' },
-  intergalactic: { cab: '╭─ ꫂ᷼ ♱ᩙ ࡙', fim: '╰ 𓂃 ࣪˖ 🌌', icone: '🌌', marca: '✦' },
-  coquette:      { cab: '╭─ ୨ৎ ⋆｡° ࡙', fim: '╰ 𓂃 ࣪˖ ♡',  icone: '୨ৎ', marca: '♡' },
-  dark:          { cab: '╭─ ꫂ᷼ ♱ᩙ ࡙', fim: '╰ 𓂃 ࣪˖ 🥀', icone: '🩸', marca: '❖' },
-  paris:         { cab: '╭─ ༄° ✦ ࡙',  fim: '╰ 𓂃 ☾ ♪',   icone: '🗼', marca: '✦' },
-  chrysalis:     { cab: '╭─ ꫂ᷼ 🦋 ࡙', fim: '╰ 𓂃 ࣪˖ ❖',  icone: '🦋', marca: '🦋' },
-  sakura:        { cab: '╭─ ୨ৎ 🌸 ࡙', fim: '╰ 𓂃 ࣪˖ 🌸', icone: '🌸', marca: '🌸' },
-  cyber:         { cab: '╭─ ⚡ ◈ ࡙',  fim: '╰ 𓂃 ࣪˖ ⚡', icone: '⚡', marca: '⚡' },
-  realeza:       { cab: '╭─ ꫂ᷼ ♛ ࡙',  fim: '╰ 𓂃 ࣪˖ ★',  icone: '♔',  marca: '♛' },
-  estrela:       { cab: '╭─ ★ ⋆｡° ࡙', fim: '╰ 𓂃 ☾ ★',   icone: '⭐', marca: '★' },
-  natal:         { cab: '╭─ ❄ ✦ ࡙',   fim: '╰ 𓂃 ࣪˖ ❄',  icone: '❄',  marca: '❄' }
+  viper:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🐍 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ✦', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🐍' },
+  intergalactic: { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🌌 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ✧', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🌌' },
+  coquette:      { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🎀 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ♡', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🎀' },
+  dark:          { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🥀 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🕯️', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🥀' },
+  paris:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ✨ 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🗼', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '✨' },
+  chrysalis:     { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🦋 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🦋', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🦋' },
+  sakura:        { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🌸 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🌸', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🌸' },
+  cyber:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ⚡ 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ⚡', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '⚡' },
+  realeza:       { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 👑 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 👑', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '👑' },
+  estrela:       { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ⭐ 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ⭐', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '⭐' },
+  natal:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ❄️ 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ❄️', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '❄️' }
 };
 
 let _chatAtual = null;
@@ -73,8 +70,8 @@ function escolher(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function aplicarFonte(texto, nomeFonte = 'boldItalic') {
-  const mapa = FONTES[nomeFonte] || FONTES.boldItalic;
+function aplicarFonte(texto, nomeFonte = 'serifBold') {
+  const mapa = FONTES[nomeFonte] || FONTES.serifBold;
   return String(texto || '').split('').map(ch => {
     if (mapa[ch]) return mapa[ch];
     const base = ACENTOS_BASE[ch];
@@ -91,65 +88,49 @@ function paraSmallCaps(texto) {
 }
 
 function estilizarBoldItalic(texto) {
-  return aplicarFonte(texto, 'boldItalic');
+  return aplicarFonte(texto, 'serifBold');
 }
 
 function limparEmojisExcesso(str) {
-  return String(str || '')
-    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function limparCorpo(corpo) {
-  return String(corpo || '')
-    .replace(/🎄\s*/g, '✦ ')
-    .replace(/🎅\s*/g, '◈ ')
-    .replace(/📊\s*/g, '▸ ')
-    .replace(/📌\s*/g, '▸ ')
-    .replace(/💡\s*/g, '✧ ')
-    .replace(/📖\s*/g, '◈ ')
-    .replace(/📜\s*/g, '◈ ');
+  return String(str || '').replace(/\s+/g, ' ').trim();
 }
 
 /**
- * FORMATADOR LIMPO & ESTÉTICO v28 (Estilo Ficha Mendoza / Intergalactic com citações `>` limpas!)
+ * FORMATADOR LIMPO, BONITO E 100% LEGÍVEL v33 (Estilo Ficha Estética do Usuário!)
+ * Texto sempre limpo em fonte normal/negrito legível + enfeites delicados que nunca quebram no Android!
  */
 function decorarNatal(titulo, corpo, rodapeExtra = '', chatJid = null) {
   const jid = chatJid || _chatAtual;
-  const pers = jid ? getGroupSettings(jid).pers : { nomeBot: 'ViperBot · ∞', moldura: 'viper', temaPrincipal: 'viperion' };
+  const pers = jid ? getGroupSettings(jid).pers : { nomeBot: 'ViperBot', moldura: 'viper', temaPrincipal: 'viperion' };
   const moldKey = pers.moldura || (pers.temaPrincipal === 'intergalactic' ? 'intergalactic' : 'viper');
   const sty = MOLDURAS[moldKey] || MOLDURAS.viper;
 
   const tituloLimpo = limparEmojisExcesso(titulo) || pers.nomeBot;
-  const fonteUsar = pers.fonteTitulo || 'boldScript';
-  const tituloBonito = aplicarFonte(tituloLimpo, fonteUsar);
-  const kao = pers.kaomojiFixo || escolher(KAOMOJIS);
-  const corpoLimpo = limparLidsEmTexto(limparCorpo(corpo));
+  const corpoLimpo = limparLidsEmTexto(String(corpo || '').trim());
   const rodapeFinal = rodapeExtra || pers.rodapeExtra || '';
-  const nomeBase = pers.nomeBot.replace(/[·∞✦]/g, '').trim() || (pers.temaPrincipal === 'intergalactic' ? 'Intergalactic' : 'ViperBot');
-  const assinatura = aplicarFonte(nomeBase, 'script');
+  const nomeBotLimpo = pers.nomeBot.replace(/[·∞✦]/g, '').trim() || 'ViperBot';
 
-  // Formata cada linha do corpo com `> ` limpo (sem poluir se já começar com `>` ou moldura!)
-  const corpoFormatado = corpoLimpo
-    .split('\n')
-    .map(ln => {
-      const t = ln.trim();
-      if (!t) return '>';
-      if (t.startsWith('>') || t.startsWith('╭') || t.startsWith('╰') || t.startsWith('│') || t.startsWith('«')) return ln;
-      return `> ${ln}`;
-    })
-    .join('\n');
+  // Formata corpo de forma limpa e legível (sem excesso de símbolos em cada linha!)
+  const linhasCorpo = corpoLimpo.split('\n');
+  const formatadas = linhasCorpo.map((ln, idx) => {
+    const t = ln.trim();
+    if (!t) return '';
+    if (idx === 0 && !/^[╭╰┃┏┗╔╚▸✦◈•>]/.test(t)) return `${sty.bullet} ${t}`;
+    return t;
+  }).join('\n');
 
-  const linhas = [
-    `${sty.cab} ${tituloBonito} ${sty.icone}`,
-    corpoFormatado,
-    rodapeFinal ? `> _${rodapeFinal}_` : '',
-    `${sty.fim} ${kao} »`,
-    `　　⏤͟͟͞͞༺ ${sty.marca} ${assinatura} ${sty.marca} ༻`
-  ].filter(Boolean);
+  const partes = [
+    sty.topo,
+    '',
+    `${sty.cab} *${tituloLimpo}*`,
+    formatadas,
+    rodapeFinal ? `\n_${rodapeFinal}_` : '',
+    '',
+    sty.div,
+    `_${nomeBotLimpo}_ ${sty.marca}`
+  ].filter(x => x !== null && x !== undefined);
 
-  return linhas.join('\n');
+  return partes.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 function montarPlacaSimih({
@@ -169,29 +150,24 @@ function montarPlacaSimih({
   rodape = ''
 }) {
   const linhas = [
-    `${ornamento} 𓂃 ࣪˖ ִֶָ ✦ ${cabecalho} ✦ ִֶָ˖ ࣪ 𓂃 ${ornamento}`,
-    subtitulo ? `　　ꐎꐎ ☾ ︵͡⌒ ﹗ ${paraSmallCaps(subtitulo)} ⋆｡˚` : '',
-    ``,
-    citacao ? `> «★ “${estilizarBoldItalic(citacao)}” »` : '',
-    `　　𓂃 ࣪˖ ִֶָ ${simbolosLinha} ִֶָ˖ ࣪ 𓂃`,
-    ``,
-    `╭─ ꫂ᷼ ${iconeAcao} ࡙ ${aplicarFonte('Acao', 'boldScript')} ✧`,
+    `${ornamento} 𓂃 ࣪˖ ִֶָ ✦ *${cabecalho}* ✦ ִֶָ˖ ࣪ 𓂃 ${ornamento}`,
+    subtitulo ? `ꐎꐎ ☾ ︵͡⌒ ﹗ _${subtitulo}_` : '',
+    citacao ? `> “${citacao}”` : '',
+    '',
+    `ꫂ᷼ ♱ᩙ ࡙ ${iconeAcao} *Ação*`,
     `> *${acao}.*`,
-    `╰ 𓂃 ࣪˖ ◈ »`,
-    ``,
-    `╭─ ꫂ᷼ ${iconeFala} ࡙ ${aplicarFonte('Fala', 'boldScript')} ♪`,
+    '',
+    `ꫂ᷼ ♱ᩙ ࡙ ${iconeFala} *Fala*`,
     `> “ ${fala} ”`,
-    `╰ 𓂃 ࣪˖ ◈`,
-    ``,
-    `╭─ ꫂ᷼ ${iconePos} ࡙ ${aplicarFonte('Pos-Fala', 'boldScript')} ⋆`,
+    '',
+    `ꫂ᷼ ♱ᩙ ࡙ ${iconePos} *Pós-Fala*`,
     `> *${posFala}.*`,
-    `╰ 𓂃 ࣪˖ ◈ »`,
-    ``,
-    `╭─ ꫂ᷼ ${iconePens} ࡙ ${aplicarFonte('Pensamento', 'boldScript')} ༄`,
+    '',
+    `ꫂ᷼ ♱ᩙ ࡙ ${iconePens} *Pensamento*`,
     `> _${pensamento}._`,
-    `╰ 𓂃 ࣪˖ ◈ »`,
-    ``,
-    rodape ? `　　⏤͟͟͞͞༺ ${rodape} ༻` : ''
+    '',
+    `͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝`,
+    rodape ? `_${rodape}_` : ''
   ].filter(l => l !== null && l !== undefined);
 
   return linhas.join('\n').replace(/\n{3,}/g, '\n\n').trim();

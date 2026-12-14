@@ -135,7 +135,7 @@ async function extrairAudioOpusParaFigurinha(videoBuf, ext = 'mp4', maxDur = 30)
       '-map', '0:a:0', '-vn',
       '-t', String(durLim),
       '-af', afFilter,
-      '-c:a', 'libopus', '-ar', '48000', '-ac', '1', '-b:a', '64k',
+      '-c:a', 'libopus', '-ar', '48000', '-ac', '2', '-b:a', '96k', '-vbr', 'on', '-application', 'audio',
       '-avoid_negative_ts', 'make_zero',
       outOgg
     ], 45000);

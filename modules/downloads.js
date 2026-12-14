@@ -17,7 +17,7 @@ const { apiGetJson, apiGetBuffer } = require('../utils/apiClient');
 const DOWNLOAD_COMMANDS = [
   // Áudio & Música (22)
   'play', 'playmp3', 'ytmp3', 'musica', 'baixarmusica', 'audio', 'tocar', 'som',
-  'tiktokmp3', 'spotify', 'deezer', 'soundcloud', 'podcast', 'phonk', 'lofi',
+  'tiktokmp3', 'tikmp3', 'spotify', 'deezer', 'soundcloud', 'podcast', 'phonk', 'lofi',
   'rockdl', 'popdl', 'rapdl', 'trapdl', 'acusticodl', 'remixdl', 'instrumental',
   // Vídeo & YouTube & Redes Sociais (30)
   'youtube', 'ytbusca', 'ytlista', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'ytshorts', 'ytcapa', 'ytplaylist', 'ytlive',
@@ -26,7 +26,7 @@ const DOWNLOAD_COMMANDS = [
   'dailymotion', 'twitchclip', 'baixarvideostatus',
   // Figurinhas (512x512 esticada + vídeo c/ som!) & Conversores (20)
   'sticker', 's', 'fig', 'figurinha', 'stickergif', 'sgif', 'f', 'st',
-  'stickerpack', 'packfig', 'buscarfigurinhas', 'stickersearch', 'packfigurinhas', 'roubarfig', 'toimg', 'paraimg', 'tomp3', 'paramp3', 'tomp4', 'paramp4',
+  'stickerpack', 'sr', 'stickerredondo', 'brat', 'packfig', 'buscarfigurinhas', 'stickersearch', 'packfigurinhas', 'roubarfig', 'toimg', 'paraimg', 'tomp3', 'paramp3', 'tomp4', 'paramp4',
   'baixarstatus', 'extrairaudio', 'comprimirvideo', 'convertergif',
   // GIFs, Wallpapers & Letras (35)
   'gif', 'gifnatal', 'gifmiraculous', 'gifluka', 'gifladybug', 'gifcatnoir', 'gifpet', 'giffutebol',
@@ -40,7 +40,7 @@ const DOWNLOAD_COMMANDS = [
 
 const AUDIO_CMDS = new Set([
   'play', 'playmp3', 'ytmp3', 'musica', 'baixarmusica', 'audio', 'tocar', 'som',
-  'tiktokmp3', 'spotify', 'deezer', 'soundcloud', 'podcast', 'phonk', 'lofi',
+  'tiktokmp3', 'tikmp3', 'spotify', 'deezer', 'soundcloud', 'podcast', 'phonk', 'lofi',
   'rockdl', 'popdl', 'rapdl', 'trapdl', 'acusticodl', 'remixdl', 'instrumental'
 ]);
 
@@ -110,6 +110,48 @@ async function handleDownloads(cmd, ctx) {
 
 
   // ==================== 0. NOVAS FUNÇÕES DO MENU DOWNLOAD ====================
+  if (cmd === 'brat') {
+    if (!query) {
+      await sock.sendMessage(from, { text: decorarNatal('🟩 Figurinha Brat', 'Digite o texto! Ex: *!brat viperbot no topo*') }, { quoted: msg });
+      return true;
+    }
+    const words = query.trim().split(/\s+/);
+    const linhas = [];
+    let cur = '';
+    for (const w of words) {
+      const c = cur ? `${cur} ${w}` : w;
+      if (c.length <= 14) cur = c;
+      else { if (cur) linhas.push(cur); cur = w.slice(0, 14); }
+      if (linhas.length >= 5) break;
+    }
+    if (cur && linhas.length < 5) linhas.push(cur);
+    const fsSz = linhas.length <= 2 ? 78 : (linhas.length <= 3 ? 62 : 50);
+    const yStart = Math.round(256 - ((linhas.length - 1) * (fsSz + 8)) / 2 + fsSz * 0.32);
+    const svgB = `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#8ace00" />${linhas.map((l, i) => `<text x="256" y="${yStart + i * (fsSz + 8)}" text-anchor="middle" fill="#000000" font-family="DejaVu Sans, sans-serif" font-size="${fsSz}" font-weight="bold">${escRich(l.toLowerCase())}</text>`).join('')}</svg>`;
+    const pngB = svgToPng(svgB);
+    if (pngB) {
+      const webp = await criarStickerRapido(pngB, { ext: 'png', animado: false, packname: 'brat · ViperBot', author: pushName || 'ViperBot' });
+      await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'sr' || cmd === 'stickerredondo') {
+    const midia = await baixarMidiaDaMensagem(msg);
+    if (!midia || midia.tipo !== 'image') {
+      await sock.sendMessage(from, { text: decorarNatal('⭕ Sticker Redondo', 'Envie ou responda uma foto com *!sr*!') }, { quoted: msg });
+      return true;
+    }
+    const b64 = `data:image/jpeg;base64,${midia.buffer.toString('base64')}`;
+    const svgR = `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><clipPath id="srC"><circle cx="256" cy="256" r="246" /></clipPath></defs><image href="${b64}" x="10" y="10" width="492" height="492" preserveAspectRatio="xMidYMid slice" clip-path="url(#srC)" /><circle cx="256" cy="256" r="246" fill="none" stroke="#ffffff" stroke-width="8" /></svg>`;
+    const pngR = svgToPng(svgR);
+    if (pngR) {
+      const webp = await criarStickerRapido(pngR, { ext: 'png', animado: false, packname: 'ViperBot · Round', author: pushName || 'ViperBot' });
+      await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+    }
+    return true;
+  }
+
   if (['packfig', 'buscarfigurinhas', 'stickersearch', 'packfigurinhas'].includes(cmd)) {
     if (!query) {
       await sock.sendMessage(from, {
@@ -234,7 +276,21 @@ async function handleDownloads(cmd, ctx) {
         await sock.sendMessage(from, { video: curto, caption: decorarNatal('Vídeo Curto (25s)', `✦ *${dl.titulo || 'Vídeo'}*`) }, { quoted: msg });
       }
     } catch (err) {
-      await sock.sendMessage(from, { text: decorarNatal('Aviso no Download', `✕ ${err.message}`) }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal(
+          'Não foi possível baixar agora',
+          `✕ *Não foi possível concluir o download de* _"${buscaFinal.slice(0, 60)}"_ *neste momento.*
+
+` +
+          `▸ *Motivo técnico:* ${err.message}
+` +
+          `▸ *Como resolver rápido:*
+` +
+          `  • Se enviou um link, tente buscar pelo *nome da música* (ex: *!play ${buscaFinal.slice(0, 24)}*)
+` +
+          `  • Para vídeos do TikTok, tente *!tiktoksearch <tema>*
+` +
+          `  • Aguarde alguns segundos e tente novamente!`
+        ) }, { quoted: msg });
     }
     return true;
   }
@@ -409,8 +465,11 @@ async function handleDownloads(cmd, ctx) {
       if (ehAudio) {
         try {
           const thumb = dl.thumbnail || (dl.url && dl.url.includes('watch?v=') ? `https://i.ytimg.com/vi/${dl.url.split('v=')[1].slice(0, 11)}/hqdefault.jpg` : null);
-          const cardPlay = await gerarCardPlayMusica({
-            titulo: dl.titulo || buscaFinal,
+          const ehTikAud = cmd === 'tikmp3' || cmd === 'tiktokmp3' || /tiktok\.com/i.test(buscaFinal);
+          const cardPlay = ehTikAud
+            ? await gerarCardTikTokAudioV32({ titulo: decodificarEntidadesHtml(dl.titulo || buscaFinal), autor: dl.autor || 'TikTok', thumbUrl: thumb })
+            : await gerarCardPlayNeonV33({
+            titulo: decodificarEntidadesHtml(dl.titulo || buscaFinal),
             canal: dl.autor || 'ViperBot Music',
             duracao: dl.duracao || 'HD',
             thumbnailUrl: thumb,

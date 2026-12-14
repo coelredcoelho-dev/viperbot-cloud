@@ -1,6 +1,7 @@
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, escolher, barraProgresso } = require('../utils/natal');
 const { gerarCardPet } = require('../utils/graphics');
+const { gerarCardArenaPetVsV32 } = require('../utils/cardsV32');
 const { gerarCardUniversalAuto } = require('../utils/cardsV23');
 const petsDbData = require('../data/pets_db.json');
 

@@ -55,12 +55,13 @@ function gerarCardUniversalAuto({ titulo = 'ViperBot v25', corpo = '', categoria
   const { c1, c2, acc, catFinal } = resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria);
   const linhasRaw = limparLidsEmTexto(String(corpo || ''))
     .split('\n')
-    .map(l => l.replace(/^[>«│|]+\s*/, '').trim())
+    .map(l => l.replace(/^(?:[>«│|]+|ꐎꐎ\s*☾\s*︵͡⌒\s*﹗|ꫂ᷼\s*♱ᩙ\s*࡙)\s*/, '').trim())
     .filter(l => {
       if (!l) return false;
       if (/^[╭╰╔╚╟─═─━★✦✧◈♪❄❖୨ৎ𓂃🌸🦋⚡♛°༄♡∞⏤͟͟͞͞༺༻ꫂ᷼♱ᩙ࡙\s]+$/.test(l)) return false;
       if (/^⏤͟͟͞͞༺/.test(l)) return false;
-      if (/^╭─/.test(l)) return false;
+      if (/^╭─|^୨୧\s*𓂃|^͝\s*⏝/.test(l)) return false;
+      if (/^_?(?:ViperBot|Intergalactic|Bot\s)/i.test(l) && l.length <= 26) return false;
       if (/©/.test(l)) return false;
       if (/^\([\s\S]{1,16}\)\s*$/.test(l)) return false;
       return true;
@@ -110,7 +111,7 @@ function gerarCardUniversalAuto({ titulo = 'ViperBot v25', corpo = '', categoria
   ${titRen.svg}
   <rect x="34" y="128" width="${w - 68}" height="${h - 182}" rx="18" fill="#000000" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.1" />
   ${textoSvg}
-  <text x="${w - 42}" y="${h - 24}" text-anchor="end" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="14">VIPERBOT v31</text>
+  <text x="${w - 42}" y="${h - 24}" text-anchor="end" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="14">VIPERBOT v33</text>
 </svg>`;
   return svgToPng(svg);
 }

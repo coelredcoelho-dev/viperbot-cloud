@@ -109,7 +109,12 @@ const { handleJogosV23, verificarRespostaJogosV23, ALL_JOGOS_V23_COMMANDS } = re
 const { handleRedesSociaisV23, detectarResponderTwitterNatural, ALL_REDES_V23_COMMANDS } = require('./modules/redesSociaisV23');
 const { handlePetsV23, ALL_PETS_V23_COMMANDS } = require('./modules/petsV23');
 const { handleFamiliaV23, registrarInteracaoFamilia, ALL_FAMILIA_V23_COMMANDS } = require('./modules/familiaV23');
-const { handlePokemonV23, processarSpawnPokemonMensagem, ALL_POKEMON_V23_COMMANDS } = require('./modules/pokemonV23');
+const { handlePokemonV23, processarSpawnPokemonMensagem, detectarRespostaQuizPokemon, ALL_POKEMON_V23_COMMANDS } = require('./modules/pokemonV23');
+const { handleJogosV32, detectarRespostaJogosV32, ALL_JOGOS_V32_COMMANDS } = require('./modules/jogosJuizQuizV32');
+const { handlePrefeituraVidaV32, ALL_PREFEITURA_VIDA_V32_COMMANDS } = require('./modules/prefeituraVidaV32');
+const { handleWarnAdminV33, processarAfkMensagemV33, ALL_WARN_ADMIN_V33_COMMANDS } = require('./modules/warnAdminV33');
+const { handleGolds4V33, ALL_GOLDS4_V33_COMMANDS } = require('./modules/golds4V33');
+const { handleSocialEfeitosV33, ALL_SOCIAL_EFEITOS_V33_COMMANDS } = require('./modules/socialEfeitosV33');
 const { handleBotIAV23, comandoEstaRestritoNoGrupo, autoCardEstaAtivo, ALL_BOT_IA_V23_COMMANDS } = require('./modules/botIAV23');
 const { handleRpgIAV24, ALL_RPG_IA_V24_COMMANDS } = require('./modules/rpgIAV24');
 const { handleCharacterAIV25, detectarRespostaDiretaCharacterAI, ALL_CAI_V25_COMMANDS } = require('./modules/characterAIV25');
@@ -145,7 +150,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -557,7 +562,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v31.0 Instagram Dark, Plaquinhas Zap/TikTok, Blacklist Auto-Ban & Downloads HD conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v33.0 MEGA PARIDADE — Warn 3=1, Play/IA Turbo, Cards Neon & +200 Comandos conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -652,6 +657,15 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       const ehComando = usouPrefixoGrupo || usouExclamacao || usouBarraKwami;
 
       if (!ehComando) {
+        // 0A. Sistema AFK (avisa quando marcam alguém AFK ou quando volta!)
+        try { await processarAfkMensagemV33(sock, from, msg, sender, pushName, texto); } catch {}
+
+        // 0. Respostas diretas no chat para Quiz (A-E), Anagrama HD & Quiz Pokémon Silhueta!
+        try {
+          if (await detectarRespostaJogosV32(sock, from, msg, sender, pushName, texto)) continue;
+          if (await detectarRespostaQuizPokemon(sock, from, msg, sender, pushName, texto)) continue;
+        } catch {}
+
         // 1. Verifica gatilhos naturais de Transformação (em qualquer texto!) e Chamada Direta ao Kwami ("kwami" ou nome do Kwami)
         try {
           const acionouKwami = await detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, pushName, texto);
@@ -761,7 +775,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       }
 
       // 🎨 UNIVERSAL AUTO-CARD ENGINE v23: transforma respostas de texto puro de comandos em Cards Gráficos HD automaticamente!
-      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'comandosia', 'listaiatwitter', 'iatwitter', 'comandosredes', 'comandostwitter', 'menudono', 'paineldono', 'donoajuda', 'comousarredes', 'ajudaredes', 'guiaredes', 'menu', 'menutodos', 'resumir', 'resumirrpg'].includes(cmd) && !/^lista\d+$/i.test(cmd);
+      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'comandosia', 'listaiatwitter', 'iatwitter', 'comandosredes', 'comandostwitter', 'menudono', 'paineldono', 'donoajuda', 'comousarredes', 'ajudaredes', 'guiaredes', 'quiz', 'prefeitura', 'carteirapokemon', 'pokemon', 'menupokemon', 'meuspokemons', 'carreira', 'topmagnatas', 'magnatas', 'brincadeiras', 'utilitarios', 'msg', 'menu', 'menutodos', 'resumir', 'resumirrpg'].includes(cmd) && !/^lista\d+$/i.test(cmd) && !/^menu/i.test(cmd);
       const sockParaCmd = !usarAutoCard ? sock : new Proxy(sock, {
         get(target, prop) {
           if (prop === 'sendMessage') {
@@ -844,6 +858,11 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleAjuda,
             handlePerfilCustom,
             handleJogosV19,
+            handleWarnAdminV33,
+            handleGolds4V33,
+            handleSocialEfeitosV33,
+            handleJogosV32,
+            handlePrefeituraVidaV32,
             handlePlaquinhasV30,
             handleBrincadeirasV30,
             handleCharacterAIV25,

@@ -252,31 +252,35 @@ async function chamarLLMReal(systemPrompt, historicoMsgs, userMessage) {
     }
   }
 
-  // 3. Endpoints gratuitos sem chave (POST OpenAI-compat + fallback GET direto)
+  // 3. Endpoints gratuitos sem chave em CORRIDA PARALELA (Promise.any -> 3x mais rápido!)
   const freeEndpoints = [
-    { url: 'https://text.pollinations.ai/openai', model: 'openai' },
     { url: 'https://text.pollinations.ai/openai', model: 'openai-fast' },
+    { url: 'https://text.pollinations.ai/openai', model: 'openai' },
     { url: 'https://text.pollinations.ai/openai', model: 'mistral' }
   ];
-  for (const ep of freeEndpoints) {
-    try {
-      const { data } = await axios.post(ep.url, {
+  try {
+    const reqs = freeEndpoints.map(ep =>
+      axios.post(ep.url, {
         model: ep.model,
         seed: Math.floor(Math.random() * 999999),
-        temperature: 0.9,
+        temperature: 0.85,
         messages: [
           { role: 'system', content: systemPrompt },
           ...historicoMsgs.slice(-6),
           { role: 'user', content: userMessage }
         ]
       }, {
-        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/30.0' },
-        timeout: 9500
-      });
-      const txt = data?.choices?.[0]?.message?.content?.trim();
-      if (respostaLLMSaudavel(txt)) return txt;
-    } catch {}
-  }
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/33.0' },
+        timeout: 7000
+      }).then(({ data }) => {
+        const txt = data?.choices?.[0]?.message?.content?.trim();
+        if (respostaLLMSaudavel(txt)) return txt;
+        throw new Error('invalida');
+      })
+    );
+    const vencedor = await Promise.any(reqs);
+    if (vencedor) return vencedor;
+  } catch {}
 
   return null;
 }

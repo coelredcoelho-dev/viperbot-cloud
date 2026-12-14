@@ -169,6 +169,46 @@ const ALL_LEVEL_UTIL_COMMANDS = [
   'uptime', 'prefixo', 'versao', 'suporte', 'convite'
 ];
 
+function montarResumoVidaPerfil(alvoJid, from) {
+  const unif = resolverJidUnificado(alvoJid);
+  const partes = [];
+  try {
+    const cDb = loadDB('carreiras_v32', {});
+    const c = cDb[unif] || cDb[alvoJid];
+    if (c?.area) partes.push(`💼 ${c.area}`);
+  } catch {}
+  try {
+    const pDb = loadDB('pets_db', {});
+    const pet = pDb[unif] || pDb[alvoJid];
+    if (pet?.nome) partes.push(`🐾 ${String(pet.nome).slice(0, 14)} (Nv.${pet.nivel || 1})`);
+  } catch {}
+  try {
+    const pkDb = loadDB('pokemon_treinadores_v23', {});
+    const tr = pkDb[unif] || pkDb[alvoJid];
+    if (tr?.pokemons?.length) {
+      const top = [...tr.pokemons].sort((a, b) => (b.nivel || 1) - (a.nivel || 1))[0];
+      partes.push(`⚡ ${top.nome} (Nv.${top.nivel || 1})`);
+    }
+  } catch {}
+  try {
+    const gDb = loadDB('golds_vida', {});
+    const gd = gDb[unif] || gDb[alvoJid];
+    if (gd) partes.push(`🪙 ${((gd.carteira || 0) + (gd.banco || 0)).toLocaleString('pt-BR')} G`);
+  } catch {}
+  try {
+    const prefDb = loadDB('prefeitura_v32', {});
+    const g = prefDb[from];
+    if (g?.gabinete) {
+      for (const [cargo, info] of Object.entries(g.gabinete)) {
+        if (info?.jid && (info.jid === unif || info.jid === alvoJid)) {
+          partes.push(`🏛️ ${cargo}`);
+        }
+      }
+    }
+  } catch {}
+  return partes.join('  •  ').slice(0, 86);
+}
+
 async function handleLevelAndUtils(cmd, ctx) {
   const { sock, from, msg, sender, pushName, args } = ctx;
   if (!ALL_LEVEL_UTIL_COMMANDS.includes(cmd)) return false;

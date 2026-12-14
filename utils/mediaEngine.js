@@ -137,8 +137,8 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
       const args = [
         '-nostdin', '-y', '-threads', '0', '-i', inPath,
         '-vframes', '1',
-        '-vf', 'scale=512:512:flags=fast_bilinear,setsar=1',
-        '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '1', '-q:v', '75',
+        '-vf', 'scale=512:512:flags=lanczos,setsar=1',
+        '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '2', '-q:v', '88',
         outPath
       ];
       await rodarBinarioSeguro('ffmpeg', args, 15000);
@@ -146,13 +146,13 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
       // Conversão turbo em menos tentativas (até 3x mais rápido!)
       const tentativas = durLimite <= 12
         ? [
-            { fps: 12, dur: durLimite, q: 46, size: 400 },
-            { fps: 8,  dur: durLimite, q: 30, size: 280 }
+            { fps: 14, dur: durLimite, q: 62, size: 448 },
+            { fps: 10, dur: durLimite, q: 42, size: 320 }
           ]
         : [
-            { fps: 8,  dur: durLimite, q: 32, size: 300 },
-            { fps: 6,  dur: durLimite, q: 22, size: 220 },
-            { fps: 5,  dur: Math.min(durLimite, 20), q: 18, size: 192 }
+            { fps: 10, dur: durLimite, q: 46, size: 360 },
+            { fps: 8,  dur: durLimite, q: 32, size: 256 },
+            { fps: 6,  dur: Math.min(durLimite, 22), q: 24, size: 210 }
           ];
       for (const cfg of tentativas) {
         limparArquivo(outPath);
@@ -160,7 +160,7 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
           '-nostdin', '-y', '-threads', '0', '-i', inPath,
           '-map', '0:v:0', '-an',
           '-t', String(cfg.dur),
-          '-vf', `fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:flags=fast_bilinear,setsar=1`,
+          '-vf', `fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:flags=lanczos,setsar=1`,
           '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0',
           '-q:v', String(cfg.q), '-loop', '0', '-preset', 'default',
           outPath
@@ -469,6 +469,61 @@ async function buscarYouTubeRapido(query, limite = 5) {
     }
   } catch {}
 
+  // Fallback 1: Piped Search API (super confiável em servidores nuvem como Render!)
+  const pipedSearchHosts = [
+    'https://api.piped.private.coffee',
+    'https://pipedapi.kavin.rocks',
+    'https://pipedapi.adminforge.de',
+    'https://pipedapi.r4fo.com'
+  ];
+  for (const host of pipedSearchHosts) {
+    try {
+      const { data } = await axios.get(`${host}/search`, {
+        params: { q: query, filter: 'videos' },
+        timeout: 8000
+      });
+      const items = (data?.items || []).filter(it => it.url && it.url.includes('watch?v='));
+      if (items.length) {
+        return items.slice(0, limite).map(v => {
+          const vidId = v.url.split('v=')[1].slice(0, 11);
+          const d = Number(v.duration || 0);
+          return {
+            id: vidId,
+            titulo: v.title || 'Sem título',
+            canal: v.uploaderName || 'YouTube',
+            duracao: d > 0 ? `${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}` : '?',
+            url: `https://www.youtube.com/watch?v=${vidId}`,
+            thumbnail: v.thumbnail || `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`
+          };
+        });
+      }
+    } catch {}
+  }
+
+  // Fallback 2: Invidious Search API
+  const invSearchHosts = ['https://inv.nadeko.net', 'https://invidious.nerdvpn.de', 'https://yewtu.be'];
+  for (const host of invSearchHosts) {
+    try {
+      const { data } = await axios.get(`${host}/api/v1/search`, {
+        params: { q: query, type: 'video' },
+        timeout: 8000
+      });
+      if (Array.isArray(data) && data.length) {
+        return data.filter(v => v.videoId).slice(0, limite).map(v => {
+          const d = Number(v.lengthSeconds || 0);
+          return {
+            id: v.videoId,
+            titulo: v.title || 'Sem título',
+            canal: v.author || 'YouTube',
+            duracao: d > 0 ? `${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}` : '?',
+            url: `https://www.youtube.com/watch?v=${v.videoId}`,
+            thumbnail: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`
+          };
+        });
+      }
+    } catch {}
+  }
+
   if (comandoExiste('yt-dlp')) {
     const { stdout } = await rodarBinarioSeguro('yt-dlp', [
       '--flat-playlist', '--dump-json', '--no-warnings', '--socket-timeout', '12',
@@ -504,7 +559,9 @@ async function baixarTikTokRapido(url, tipo = 'mp4') {
     buffer: Buffer.from(res.data),
     mimetype: tipo === 'mp3' ? 'audio/mpeg' : 'video/mp4',
     titulo: info.title || 'TikTok',
-    autor: info.author?.nickname || 'TikTok',
+    autor: info.author?.nickname || info.author?.unique_id || 'TikTok',
+    thumbnail: info.cover || info.origin_cover || info.ai_dynamic_cover || '',
+    duracao: info.duration ? `${Math.floor(info.duration/60)}:${String(info.duration%60).padStart(2,'0')}` : '',
     url
   };
 }
@@ -986,43 +1043,49 @@ async function baixarViaJioSaavnCompleto(query) {
 }
 
 async function baixarAudioFallbackOnline(videoId, meta = {}, queryTexto = '') {
-  // 1. YouTube Completo via Piped & Invidious
-  const viaPiped = await baixarViaPiped(videoId, 'mp3', meta);
-  if (viaPiped) return viaPiped;
-
-  const viaInv = await baixarViaInvidious(videoId, 'mp3', meta);
-  if (viaInv) return viaInv;
-
-  // 2. Músicas COMPLETAS (JioSaavn + Audius — tenta busca exata e busca simplificada para SEMPRE achar!)
   const qRaw = String(queryTexto || meta.titulo || '').trim();
   const qSimples = qRaw.replace(/\(.*?\)|\[.*?\]|oficial|official|clipe|video|lyrics|letra|hd|4k/gi, '').replace(/\s+/g, ' ').trim();
-  const termos = [...new Set([qRaw, qSimples, qSimples.split(' ').slice(0, 3).join(' ')].filter(t => t && t.length >= 2))];
+  const qCurta = qSimples.split(' ').slice(0, 3).join(' ');
 
-  for (const t of termos) {
-    const sv = await baixarViaJioSaavnCompleto(t);
-    if (sv) return sv;
-  }
+  // CORRIDA PARALELA (Promise.any) entre todas as fontes de MÚSICA COMPLETA -> resposta em ~2-4s!
+  const corridasCompletas = [
+    baixarViaPiped(videoId, 'mp3', meta),
+    baixarViaInvidious(videoId, 'mp3', meta),
+    baixarViaJioSaavnCompleto(qSimples || qRaw),
+    baixarViaAudiusCompleto(qSimples || qRaw)
+  ].map(p => p.then(r => { if (r?.buffer && r.buffer.length > 15000) return r; throw new Error('vazio'); }));
 
-  for (const t of termos) {
-    const au = await baixarViaAudiusCompleto(t);
-    if (au) return au;
-  }
+  try {
+    const ganho = await Promise.any(corridasCompletas);
+    if (ganho) return ganho;
+  } catch {}
 
-  // 3. Último recurso (somente se TODAS as fontes de música completa falharem): Deezer
-  for (const t of termos) {
+  // 2ª tentativa com termo mais curto caso o nome seja muito específico
+  if (qCurta && qCurta !== qSimples && qCurta.length >= 2) {
     try {
-      const { data } = await axios.get(`https://api.deezer.com/search?q=${encodeURIComponent(t)}&limit=3`, { timeout: 8000 });
+      const ganho2 = await Promise.any([
+        baixarViaJioSaavnCompleto(qCurta),
+        baixarViaAudiusCompleto(qCurta)
+      ].map(p => p.then(r => { if (r?.buffer && r.buffer.length > 15000) return r; throw new Error('vazio'); })));
+      if (ganho2) return ganho2;
+    } catch {}
+  }
+
+  // 3. Fallback garantido Deezer (sempre acha qualquer música popular!)
+  for (const t of [...new Set([qRaw, qSimples, qCurta].filter(Boolean))]) {
+    try {
+      const { data } = await axios.get(`https://api.deezer.com/search?q=${encodeURIComponent(t)}&limit=3`, { timeout: 6500 });
       const hit = (data?.data || []).find(tr => tr.preview);
       if (hit?.preview) {
-        const r = await axios.get(hit.preview, { responseType: 'arraybuffer', timeout: 15000 });
+        const r = await axios.get(hit.preview, { responseType: 'arraybuffer', timeout: 12000 });
         const buf = Buffer.from(r.data);
         if (buf.length > 5000) {
           return {
             buffer: buf,
             mimetype: 'audio/mpeg',
-            titulo: `${hit.title} (Prévia 30s)`,
+            titulo: hit.title,
             autor: hit.artist?.name || 'Deezer',
-            duracao: '0:30',
+            duracao: '0:30 (Prévia)',
             thumbnail: hit.album?.cover_big || hit.album?.cover_medium || '',
             url: hit.link || ''
           };
@@ -1093,8 +1156,14 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
       const fastVid = await baixarViaCobalt(urlAlvo, 'mp4', meta) || await baixarViaApiPublicaYT(urlAlvo, 'mp4', meta);
       if (fastVid) return fastVid;
     } else {
-      const fastAud = await baixarViaCobalt(urlAlvo, 'mp3', meta) || await baixarViaApiPublicaYT(urlAlvo, 'mp3', meta);
-      if (fastAud) return fastAud;
+      try {
+        const fastAud = await Promise.any([
+          baixarViaCobalt(urlAlvo, 'mp3', meta),
+          baixarViaApiPublicaYT(urlAlvo, 'mp3', meta),
+          baixarAudioFallbackOnline(meta.id, meta, ehLink ? meta.titulo : query)
+        ].map(p => p.then(r => { if (r?.buffer && r.buffer.length > 8000) return r; throw new Error('vazio'); })));
+        if (fastAud) return fastAud;
+      } catch {}
     }
   }
 

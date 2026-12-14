@@ -460,6 +460,7 @@ async function gerarCardDino({ score, distObstaculo, dinoPulando, vidas, velocid
  * 5. CARD DO PET (SUPORTA FOTO ESCOLHIDA PELO USUÁRIO!)
  */
 async function gerarCardPet(pet) {
+  try { return await require('./cardsV32').gerarCardPetNeonV32(pet); } catch {}
   const w = 1020, h = 520;
   const px = 46, py = 74, size = 270;
   let fotoUri = null;
