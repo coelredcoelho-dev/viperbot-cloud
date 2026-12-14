@@ -116,6 +116,7 @@ const { handleWarnAdminV33, processarAfkMensagemV33, ALL_WARN_ADMIN_V33_COMMANDS
 const { handleGolds4V33, ALL_GOLDS4_V33_COMMANDS } = require('./modules/golds4V33');
 const { handleSocialEfeitosV33, ALL_SOCIAL_EFEITOS_V33_COMMANDS } = require('./modules/socialEfeitosV33');
 const { handleEfeitosV34, ALL_EFEITOS_V34_COMMANDS } = require('./modules/efeitosV34');
+const { handleExtrasV35, ALL_EXTRAS_V35_COMMANDS } = require('./modules/extrasV35');
 const { resolverNomeLimpo: resolverNomeCardV34 } = require('./utils/jidResolver');
 const avatarCardCache = new Map(); // jid -> { url, ts }
 const { handleBotIAV23, comandoEstaRestritoNoGrupo, autoCardEstaAtivo, ALL_BOT_IA_V23_COMMANDS } = require('./modules/botIAV23');
@@ -137,7 +138,7 @@ const {
   handleAntiBanV29,
   resetarFilaAoReconectar
 } = require('./utils/antiBanShield');
-const { gerarCardUniversalAutoAsync } = require('./utils/cardsV23');
+const { gerarCardUniversalAutoAsync, gerarCardBannerMenuV35 } = require('./utils/cardsV23');
 
 // Lista limpa de comandos principais priorizados para sugestão quando o usuário digita errado
 const COMANDOS_PARA_SUGESTAO = [...new Set([
@@ -153,7 +154,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -565,7 +566,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v34.0 Cards Temáticos c/ Foto, RobloxStalk Pro, Banner Play & +24 Efeitos conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v35.0 Cards em Tudo, IA Explicativa, RPG Aleatório & Zero Bugs conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -778,13 +779,29 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       }
 
       // 🎨 UNIVERSAL AUTO-CARD ENGINE v23: transforma respostas de texto puro de comandos em Cards Gráficos HD automaticamente!
-      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'comandosia', 'listaiatwitter', 'iatwitter', 'comandosredes', 'comandostwitter', 'menudono', 'paineldono', 'donoajuda', 'comousarredes', 'ajudaredes', 'guiaredes', 'quiz', 'prefeitura', 'carteirapokemon', 'pokemon', 'menupokemon', 'meuspokemons', 'carreira', 'topmagnatas', 'magnatas', 'brincadeiras', 'utilitarios', 'msg', 'menu', 'menutodos', 'resumir', 'resumirrpg'].includes(cmd) && !/^lista\d+$/i.test(cmd) && !/^menu/i.test(cmd);
+      const CMDS_BANNER_PANEL = ['quiz', 'prefeitura', 'carteirapokemon', 'pokemon', 'menupokemon', 'meuspokemons', 'carreira', 'topmagnatas', 'magnatas', 'comousarredes', 'ajudaredes', 'guiaredes', 'menudono', 'comandosia', 'iatwitter', 'listaiatwitter'];
+      const ehPainelBanner = autoCardEstaAtivo(from) && CMDS_BANNER_PANEL.includes(cmd);
+      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'brincadeiras', 'utilitarios', 'msg', 'menu', 'menutodos', 'resumir', 'resumirrpg'].includes(cmd) && !/^lista\d+$/i.test(cmd) && !/^menu/i.test(cmd);
       const sockParaCmd = !usarAutoCard ? sock : new Proxy(sock, {
         get(target, prop) {
           if (prop === 'sendMessage') {
             return async (jid, content, opts) => {
               const ehPlacaSimih = content && typeof content.text === 'string' && (content.text.includes('𝑨𝒄̧𝒂̃𝒐') || content.text.includes('Ação Pós-Fala') || content.text.includes('Página '));
               const ehTextoPuro = content && typeof content.text === 'string' && !ehPlacaSimih && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 16 && content.text.length <= 1650;
+              if (ehPainelBanner && content && typeof content.text === 'string' && !content.image && !content.video && !content.audio && content.text.length <= 3800) {
+                try {
+                  const bCard = await gerarCardBannerMenuV35({
+                    cmd,
+                    titulo: `!${cmd.toUpperCase()}`,
+                    subtitulo: require('./utils/descriptions').descreverComando(cmd),
+                    chatJid: from
+                  });
+                  if (bCard) {
+                    const { text, ...rest } = content;
+                    return await target.sendMessage(jid, { ...rest, image: bCard, caption: text }, opts);
+                  }
+                } catch {}
+              }
               if (ehTextoPuro) {
                 try {
                   const qInfoCard = msg.message?.ephemeralMessage?.message?.extendedTextMessage?.contextInfo
@@ -884,6 +901,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleJogosV19,
             handleWarnAdminV33,
             handleGolds4V33,
+            handleExtrasV35,
             handleEfeitosV34,
             handleSocialEfeitosV33,
             handleJogosV32,

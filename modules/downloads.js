@@ -445,63 +445,94 @@ async function handleDownloads(cmd, ctx) {
     return true;
   }
 
-  // ==================== 7. DOWNLOADS DE ÁUDIO & VÍDEO (!youtube, !ytbusca, !play, !tiktok, etc.) ====================
+  // ==================== 7. DOWNLOADS DE ÁUDIO & VÍDEO (!play, !youtube, !ytbusca, !tiktok...) ====================
   if (AUDIO_CMDS.has(cmd) || VIDEO_CMDS.has(cmd)) {
     const estilosAuto = { phonk: 'phonk music', lofi: 'lofi hip hop winter', rockdl: 'rock music', popdl: 'pop hits', rapdl: 'rap music', trapdl: 'trap music', acusticodl: 'acoustic guitar chill', remixdl: 'remix music', instrumental: 'instrumental guitar' };
     const buscaFinal = query || estilosAuto[cmd] || '';
     if (!buscaFinal) {
-      const ex = cmd === 'youtube' ? '*!youtube https://youtu.be/...*' : cmd === 'ytbusca' ? '*!ytbusca Luka Couffaine edit*' : `*!${cmd} nome ou link*`;
+      const ex = cmd === 'youtube' ? '*!youtube https://youtu.be/...*' : cmd === 'ytbusca' ? '*!ytbusca música edit*' : `*!${cmd} nome ou link*`;
       await sock.sendMessage(from, { text: decorarNatal(`Download · !${cmd}`, `Envie o link ou nome após o comando!\n› Exemplo: ${ex}`) }, { quoted: msg });
       return true;
     }
 
     const ehAudio = AUDIO_CMDS.has(cmd);
-    await sock.sendMessage(from, {
-      text: decorarNatal('Baixando Mídia', `◈ Buscando ${ehAudio ? 'áudio' : 'vídeo'}: _${buscaFinal}_\n» _Aguarde alguns segundos..._`)
-    }, { quoted: msg });
+    // Reação instantânea sem travar com texto extra de espera (deixa o !play muito mais rápido!)
+    await sock.sendMessage(from, { react: { text: ehAudio ? '🎧' : '🎬', key: msg.key } }).catch(() => {});
 
     try {
       const dl = await baixarMidiaRapido(buscaFinal, ehAudio ? 'mp3' : 'mp4');
+      const tituloLimpo = decodificarEntidadesHtml(dl.titulo || buscaFinal);
+      const autorLimpo = decodificarEntidadesHtml(dl.autor || (ehAudio ? 'Música HD' : 'YouTube'));
+      const thumb = dl.thumbnail || (dl.url && dl.url.includes('watch?v=') ? `https://i.ytimg.com/vi/${dl.url.split('v=')[1].slice(0, 11)}/hqdefault.jpg` : null);
+      const ehTik = cmd === 'tikmp3' || cmd === 'tiktokmp3' || /tiktok\.com/i.test(buscaFinal);
+
       if (ehAudio) {
+        // GARANTE envio do Banner Pink Neon (estilo 210995) ou Card TikTok junto com o áudio!
+        let cardPlay = null;
         try {
-          const thumb = dl.thumbnail || (dl.url && dl.url.includes('watch?v=') ? `https://i.ytimg.com/vi/${dl.url.split('v=')[1].slice(0, 11)}/hqdefault.jpg` : null);
-          const ehTikAud = cmd === 'tikmp3' || cmd === 'tiktokmp3' || /tiktok\.com/i.test(buscaFinal);
-          const cardPlay = ehTikAud
-            ? await gerarCardTikTokAudioV32({ titulo: decodificarEntidadesHtml(dl.titulo || buscaFinal), autor: dl.autor || 'TikTok', thumbUrl: thumb })
+          cardPlay = ehTik
+            ? await gerarCardTikTokAudioV32({ titulo: tituloLimpo, autor: autorLimpo, thumbUrl: thumb })
             : await gerarCardPlayNeonV33({
-            titulo: decodificarEntidadesHtml(dl.titulo || buscaFinal),
-            canal: dl.autor || 'ViperBot Music',
-            duracao: dl.duracao || 'HD',
-            thumbnailUrl: thumb,
-            plataforma: 'VIPER PLAYER HD'
-          });
-          if (cardPlay) {
-            await sock.sendMessage(from, {
-              image: cardPlay,
-              caption: decorarNatal('♪ Tocando Agora!', `🎵 *${dl.titulo || buscaFinal}*\n◈ *Artista/Canal:* ${dl.autor || 'YouTube/Deezer'}${dl.duracao ? ` │ *Duração:* ${dl.duracao}` : ''}`)
-            }, { quoted: msg });
-          }
-        } catch {}
+                titulo: tituloLimpo,
+                canal: autorLimpo,
+                duracao: dl.duracao || 'Completa',
+                thumbnailUrl: thumb,
+                plataforma: /youtu/i.test(dl.url || '') ? 'YOUTUBE' : 'MÚSICA HD'
+              });
+        } catch (cardErr) {
+          console.log('[CARD PLAY AVISO]', cardErr.message);
+          try {
+            cardPlay = await gerarCardPlayNeonV33({ titulo: tituloLimpo, canal: autorLimpo, duracao: dl.duracao || 'HD', thumbnailUrl: null, plataforma: 'YOUTUBE' });
+          } catch {}
+        }
+
+        if (cardPlay) {
+          await sock.sendMessage(from, {
+            image: cardPlay,
+            caption: decorarNatal('♪ Tocando Agora!', `🎵 *${tituloLimpo}*\n👤 *Artista/Canal:* ${autorLimpo}${dl.duracao ? `  │  ⏱️ *Duração:* ${dl.duracao}` : ''}${dl.url ? `\n🔗 ${dl.url}` : ''}`)
+          }, { quoted: msg });
+        }
+
+        // Envia o áudio completo!
         await sock.sendMessage(from, {
           audio: dl.buffer,
-          mimetype: dl.mimetype,
+          mimetype: dl.mimetype || 'audio/mpeg',
           ptt: false
         }, { quoted: msg });
       } else {
+        // Banner Pink Neon para downloads de vídeo também!
+        try {
+          const cardVid = await gerarCardPlayNeonV33({
+            titulo: tituloLimpo,
+            canal: autorLimpo,
+            duracao: dl.duracao || 'HD',
+            thumbnailUrl: thumb,
+            plataforma: ehTik ? 'TIKTOK' : 'YOUTUBE'
+          });
+          if (cardVid) {
+            await sock.sendMessage(from, {
+              image: cardVid,
+              caption: decorarNatal('🎬 Vídeo Pronto!', `✦ *${tituloLimpo}*\n👤 *Canal:* ${autorLimpo}${dl.duracao ? `  │  ⏱️ *Duração:* ${dl.duracao}` : ''}`)
+            }, { quoted: msg });
+          }
+        } catch {}
+
         await sock.sendMessage(from, {
           video: dl.buffer,
-          caption: decorarNatal(
-            cmd === 'ytbusca' ? 'Vídeo Encontrado no YouTube' : 'Download Concluído',
-            `✦ *${dl.titulo || 'Vídeo'}*` +
-            (dl.autor ? `\n◈ *Canal:* ${dl.autor}` : '') +
-            (dl.duracao ? ` │ *Duração:* ${dl.duracao}` : '') +
-            (dl.url ? `\n› ${dl.url}` : '')
-          )
+          caption: `🎬 *${tituloLimpo}*${dl.url ? `\n🔗 ${dl.url}` : ''}`
         }, { quoted: msg });
       }
     } catch (err) {
       await sock.sendMessage(from, {
-        text: decorarNatal('Aviso no Download', `✕ ${err.message}\n\n◈ *Se o YouTube mudou o formato hoje, atualize no Termux:*\n\`pip install -U yt-dlp\``)
+        text: decorarNatal(
+          'Não foi possível baixar agora',
+          `✕ *Não foi possível concluir o download de* _"${buscaFinal.slice(0, 60)}"_ *neste momento.*\n\n` +
+          `▸ *Motivo técnico:* ${err.message}\n` +
+          `▸ *Como resolver rápido:*\n` +
+          `  • Se enviou um link, tente buscar pelo *nome da música* (ex: *!play ${buscaFinal.slice(0, 24)}*)\n` +
+          `  • Para vídeos do TikTok, tente *!tiktoksearch <tema>*\n` +
+          `  • Aguarde alguns segundos e tente novamente!`
+        )
       }, { quoted: msg });
     }
     return true;

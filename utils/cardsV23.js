@@ -172,7 +172,8 @@ function gerarCardUniversalAuto({
 
   // Avatar circular à esquerda com anel duplo neon!
   const avCx = 122, avCy = 152, avR = 68;
-  const initChar = escRich(([...String(nomeUsuario || titFinal || 'V')][0] || 'V').toUpperCase());
+  const alphaMatch = String(nomeUsuario || titFinal || 'V').match(/[A-Za-zÀ-ÿ0-9]/);
+  const initChar = escRich((alphaMatch ? alphaMatch[0] : 'V').toUpperCase());
   const avSvg = avatarUri
     ? `<image href="${avatarUri}" x="${avCx - avR}" y="${avCy - avR}" width="${avR * 2}" height="${avR * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#uAvClip)" />`
     : `<circle cx="${avCx}" cy="${avCy}" r="${avR}" fill="${c2}" />
@@ -264,7 +265,7 @@ function gerarCardUniversalAuto({
 
   <!-- Right Header -->
   <rect x="220" y="48" width="760" height="86" rx="18" fill="#000000" fill-opacity="0.48" stroke="${acc}" stroke-opacity="0.45" stroke-width="1.6" />
-  <text x="236" y="76" fill="${acc}" font-family="${FONT_CLEAN}" font-size="15" font-weight="bold">${escRich(icone)} ${escRich(catFinal.toUpperCase().slice(0, 42))}</text>
+  ${renderLinhaColoridaSvg({ texto: `${icone} ${catFinal.toUpperCase().slice(0, 40)}`, x: 236, y: 76, fontSize: 15, fill: acc, fontWeight: "bold" }).svg}
   ${titRen.svg}
 
   <!-- Right Body Box -->
@@ -272,7 +273,7 @@ function gerarCardUniversalAuto({
   ${textoSvg}
   ${barSvg}
 
-  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v34 · CARD EXCLUSIVO</text>
+  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v35 · CARD EXCLUSIVO</text>
 </svg>`;
   return svgToPng(svg);
 }
@@ -882,9 +883,75 @@ async function gerarCardCasalPerfeito({ nome1, nome2, av1Url = null, av2Url = nu
   return svgToPng(svg);
 }
 
+
+/**
+ * BANNER CARD DEDICADO PARA TODOS OS MENUS & PAINÉIS ESTRUTURADOS (v35!)
+ * Dá um visual cyberpunk neon único para cada categoria (!menuadm, !menugold, !menufig, !quiz, !prefeitura, !carteirapokemon, etc.)!
+ */
+async function gerarCardBannerMenuV35({ cmd = 'menu', titulo = 'Menu ViperBot', subtitulo = '', totalCmds = 0, chatJid = null }) {
+  const { c1, c2, acc, acc2, icone, catFinal } = resolverCoresCardGrupo(chatJid, '', '', '', titulo, cmd);
+  const titLimpo = limparLidsEmTexto(String(titulo || 'Menu').replace(/[*_~`]/g, '')).trim().slice(0, 36);
+  const subLimpo = limparLidsEmTexto(String(subtitulo || 'Todos os comandos com explicação abaixo!').replace(/[*_~`]/g, '')).trim().slice(0, 62);
+  await prepararEmojisTexto(titLimpo, subLimpo, icone);
+
+  const w = 1020, h = 290;
+  const hashes = Array.from({ length: 6 }, (_, i) =>
+    `<line x1="${820 + i * 11}" y1="36" x2="${826 + i * 11}" y2="48" stroke="${acc}" stroke-opacity="0.65" stroke-width="2" />`
+  ).join('');
+
+  const titRen = renderLinhaColoridaSvg({ texto: titLimpo, x: 162, y: 140, fontSize: fontSizeRichAuto(titLimpo, 38, 24, 24), fill: '#ffffff', fontWeight: 'bold' });
+  const subRen = renderLinhaColoridaSvg({ texto: subLimpo, x: 162, y: 184, fontSize: 19, fill: '#cbd5e1' });
+  const iconRen = renderLinhaColoridaSvg({ texto: icone || '✦', x: 94, y: 160, fontSize: 52, fill: acc, anchor: 'middle' });
+  const seloRen = renderLinhaColoridaSvg({ texto: `${catFinal.toUpperCase().slice(0, 38)}`, x: 162, y: 86, fontSize: 16, fill: acc, fontWeight: 'bold' });
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="mbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${c1}" /><stop offset="100%" stop-color="${c2}" />
+    </linearGradient>
+    <linearGradient id="mbLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${acc}" /><stop offset="100%" stop-color="${acc2}" />
+    </linearGradient>
+    <pattern id="mbGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="${w}" height="${h}" fill="url(#mbBg)" />
+  <rect width="${w}" height="${h}" fill="url(#mbGrid)" />
+  <circle cx="920" cy="60" r="140" fill="${acc}" fill-opacity="0.16" />
+  <circle cx="90" cy="240" r="120" fill="${acc2}" fill-opacity="0.14" />
+
+  <polygon points="44,16 976,16 1004,44 1004,${h - 44} 976,${h - 16} 44,${h - 16} 16,${h - 44} 16,44" fill="#050811" fill-opacity="0.62" stroke="${acc}" stroke-width="4" />
+  <polygon points="52,26 968,26 992,50 992,${h - 50} 968,${h - 26} 52,${h - 26} 28,${h - 50} 28,50" fill="none" stroke="${acc}" stroke-opacity="0.3" stroke-width="1.4" />
+  ${hashes}
+
+  <!-- Left Glowing Icon Orb -->
+  <circle cx="94" cy="145" r="46" fill="#000000" fill-opacity="0.55" stroke="${acc}" stroke-width="3.5" />
+  ${iconRen.svg}
+
+  ${seloRen.svg}
+  ${titRen.svg}
+  ${subRen.svg}
+
+  <!-- Bottom Info Pills -->
+  <rect x="162" y="212" width="180" height="34" rx="17" fill="${acc}" />
+  <text x="252" y="234" text-anchor="middle" fill="#090d16" font-family="${FONT_CLEAN}" font-size="15" font-weight="bold">!${escRich(String(cmd).toUpperCase().slice(0, 16))}</text>
+
+  ${totalCmds > 0 ? `<rect x="356" y="212" width="196" height="34" rx="17" fill="#000000" fill-opacity="0.55" stroke="${acc2}" stroke-width="1.6" />
+  <text x="454" y="234" text-anchor="middle" fill="#f8fafc" font-family="${FONT_CLEAN}" font-size="15" font-weight="bold">✦ ${totalCmds} COMANDOS</text>` : ''}
+
+  <rect x="162" y="256" width="800" height="4" rx="2" fill="url(#mbLine)" />
+  <text x="962" y="242" text-anchor="end" fill="${acc}" font-family="${FONT_CLEAN}" font-size="14" font-weight="bold">VIPERBOT v35 · GUIA VISUAL</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
 module.exports = {
   gerarCardUniversalAuto,
   gerarCardUniversalAutoAsync,
+  gerarCardBannerMenuV35,
   gerarCardPlayMusica,
   gerarCardJogoDaVelha,
   gerarCardPPT,

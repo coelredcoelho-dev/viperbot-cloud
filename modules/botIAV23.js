@@ -99,39 +99,56 @@ async function handleBotIAV23(cmd, ctx, { CATEGORIAS = [], TODOS_COMANDOS = [] }
       return true;
     }
 
-    // Procura menções diretas a comandos ou palavras-chave no catálogo completo (inclusive comandos novos da v23!)
+    // Procura menções diretas a comandos ou perguntas "o que o comando X faz" / "para que serve X"
     const low = textoArg.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const tokens = low.split(/[^a-z0-9]+/).filter(w => w.length >= 3);
-    const achados = [];
+    const tokens = low.split(/[^a-z0-9]+/).filter(w => w.length >= 2);
+    const achadosExatos = [];
+    const achadosParciais = [];
+
     for (const c of TODOS_COMANDOS) {
       const cNorm = c.toLowerCase();
-      if (low.includes(`!${cNorm}`) || low.includes(`/${cNorm}`) || tokens.some(t => cNorm === t || (t.length >= 4 && cNorm.includes(t)))) {
-        achados.push(c);
+      if (low.includes(`!${cNorm}`) || low.includes(`/${cNorm}`) || tokens.includes(cNorm)) {
+        if (!achadosExatos.includes(c)) achadosExatos.push(c);
+      } else if (tokens.some(t => t.length >= 4 && (cNorm.includes(t) || descreverComando(c).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(t)))) {
+        if (!achadosParciais.includes(c)) achadosParciais.push(c);
       }
-      if (achados.length >= 10) break;
     }
+
+    const achados = [...achadosExatos, ...achadosParciais].slice(0, 8);
+    const perguntaExplicacao = /\b(o que|oq|pra que|para que|como funciona|como usa|como usar|explica|serve|faz)\b/.test(low);
 
     const contextosCodigo = achados.slice(0, 3).map(c => extrairContextoDoCodigoParaCmd(c)).filter(Boolean).join('\n---\n').slice(0, 2600);
     const resumoCats = CATEGORIAS.map(c => `!${c.cmd}: ${c.nome}`).join(' | ').slice(0, 1400);
     const listaAchadosTxt = achados.map(c => `!${c} — ${descreverComando(c)}`).join('\n');
 
     const sys =
-      `Você é a IA oficial do ViperBot v23 (bot de WhatsApp temático de Luka Couffaine do Grupo). Nunca se chame de "Diniz" nem "Nana", seu nome é apenas *ViperBot* (ou *bot*).\n` +
-      `Você tem acesso em tempo real aos arquivos reais do bot. Se o usuário perguntar sobre comandos, funções, pets, família, pokémon, redes sociais, perfil, segurança ou downloads do bot, explique de forma SUPER clara, amigável e prática usando os comandos exatos encontrados!\n` +
-      `Se o usuário fizer uma pergunta aleatória sobre qualquer tema da vida/escola/jogos/curiosidades, responda normalmente com inteligência e simpatia em português do Brasil.\n` +
-      (listaAchadosTxt ? `\nCOMANDOS ENCONTRADOS RELACIONADOS:\n${listaAchadosTxt}\n` : '') +
-      (contextosCodigo ? `\nCONTEXTO REAL DOS ARQUIVOS DO BOT:\n${contextosCodigo}\n` : '') +
-      `\nCATEGORIAS ATUAIS DO BOT: ${resumoCats}`;
+      `Você é a IA oficial do ViperBot v35 no WhatsApp. Nunca se chame de "Diniz" nem "Nana", seu nome é ViperBot.\n` +
+      `Quando o usuário perguntar o que um comando faz ou como usá-lo, EXPLIQUE DE FORMA CLARA, DIRETA E PRÁTICA o que o comando faz, quem pode usar (ex: ADMs ou todos) e dê 1 exemplo real de uso!\n` +
+      `Comandos relevantes encontrados no catálogo REAL:\n${listaAchadosTxt || 'Nenhum específico'}\n` +
+      `Categorias disponíveis: ${resumoCats}\n` +
+      (contextosCodigo ? `Trecho real do código:\n${contextosCodigo}\n` : '') +
+      `Responda em português do Brasil natural, direto e bem organizado (máximo 800 caracteres).`;
 
-    const respIA = await chamarLLMReal(sys, [], textoArg);
-    const respostaFinal = respIA || (
-      achados.length
-        ? `Encontrei estes comandos relacionados ao que você perguntou:\n${listaAchadosTxt}\n\n› Digite qualquer um deles para testar ou abra *!menu*!`
-        : `◈ Entendi sua pergunta sobre "${textoArg}"! A API gratuita de IA oscilou nesse segundo — tente de novo em instantes ou use *!buscarcomando <palavra>*!`
-    );
+    let respostaFinal = await chamarLLMReal(sys, [], textoArg);
 
-    const card = gerarCardUniversalAuto({ titulo: '🤖 Resposta do Bot IA', corpo: respostaFinal, categoria: 'IA /BOT · AUTO-AJUDA & CONVERSA', cor1: '#061822', cor2: '#172554', accent: '#38bdf8' });
-    await sock.sendMessage(from, card ? { image: card, caption: decorarNatal('🤖 Assistente /bot', respostaFinal) } : { text: decorarNatal('🤖 Assistente /bot', respostaFinal) }, { quoted: msg });
+    // Fallback local INTELIGENTE: se o usuário perguntou especificamente sobre 1 comando (ex: "!bot o que o comando adminsdono faz"),
+    // explica EXATAMENTE o que esse comando faz em vez de jogar uma lista genérica!
+    if (!respostaFinal) {
+      if (achadosExatos.length && perguntaExplicacao) {
+        const detalhes = achadosExatos.slice(0, 4).map(c =>
+          `✦ *!${c}*\n▸ *O que faz:* ${descreverComando(c)}\n▸ *Como usar:* envie \`!${c}\` no chat (se precisar de alvo/texto, o bot mostra o exemplo certinho!).`
+        ).join('\n\n');
+        respostaFinal = detalhes;
+      } else if (achados.length) {
+        respostaFinal = `Encontrei estes comandos explicados para o que você pediu:\n\n${achados.slice(0, 6).map(c => `✦ *!${c}* — ${descreverComando(c)}`).join('\n')}`;
+      } else {
+        respostaFinal = `Posso explicar qualquer comando do bot! Tente perguntar assim: *!bot o que faz !warn* ou abra *!menu* para ver todas as categorias com explicações.`;
+      }
+    }
+
+    await sock.sendMessage(from, {
+      text: decorarNatal('Assistente IA · /bot', respostaFinal)
+    }, { quoted: msg });
     return true;
   }
 

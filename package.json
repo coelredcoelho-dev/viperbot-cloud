@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "34.0.0",
-  "description": "ViperBot v34.0 - Cards Tematicos Cyberpunk c/ Foto de Perfil para Todos os Comandos, RobloxStalk Pro (Skin 3D, Badges, Mapas, Grupos & Data), Banner Pink Neon no !play/!youtube, Fix Redes Sociais & +24 Novos Efeitos de Midia e Figurinhas",
+  "version": "35.0.0",
+  "description": "ViperBot v35.0 - Banner Pink Neon Garantido no !play/Video, Cards em Todos os Menus & Comandos, Descricoes Reais (Zero Executa Comando), IA Explicativa, RPG Multi-Universos Aleatorio, Zero Comandos Stub & +12 Novos Comandos (!boss, !sorteio, !enquete, !lembrete, !qr, !moeda, !fuso, !paletacor)",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

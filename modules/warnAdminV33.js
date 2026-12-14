@@ -485,44 +485,239 @@ async function handleWarnAdminV33(cmd, ctx) {
     return true;
   }
 
-  // Demais comandos administrativos / aliases de controle do painel!
+  // ==================== 2C. CONFIGURAÇÕES REAIS DO PAINEL ADM (ZERO RESPOSTAS GENÉRICAS!) ====================
   const cfgAdm = loadDB('painel_adm_v33', {});
-  if (!cfgAdm[from]) cfgAdm[from] = { soadm: false, sistemgold: true, antigolpeplus: true, limitecaractere: 4000, figbv: false, mods: [] };
+  if (!cfgAdm[from]) {
+    cfgAdm[from] = {
+      soadm: false, sistemgold: true, antigolpeplus: true, limitecaractere: 4000,
+      figbv: false, multiprefixo: false, prefixosExtras: [], notag: false, notag2: false,
+      donosAdm: [], mods: {}, modNivelPadrao: 1,
+      autoAbrir: '', autoFechar: '', rankAdm: {}
+    };
+  }
+  const cG = cfgAdm[from];
+  if (!Array.isArray(cG.donosAdm)) cG.donosAdm = [];
+  if (!cG.mods || Array.isArray(cG.mods)) cG.mods = {};
+  if (!Array.isArray(cG.prefixosExtras)) cG.prefixosExtras = [];
+  if (!cG.rankAdm) cG.rankAdm = {};
 
-  if (cmd === 'soadm') { cfgAdm[from].soadm = !cfgAdm[from].soadm; saveDB('painel_adm_v33', cfgAdm); await sock.sendMessage(from, { text: decorarNatal('🔒 Modo Só ADMs', `✦ Agora está *${cfgAdm[from].soadm ? 'ATIVADO' : 'DESATIVADO'}*!`) }, { quoted: msg }); return true; }
-  if (cmd === 'sistemgold') { cfgAdm[from].sistemgold = !cfgAdm[from].sistemgold; saveDB('painel_adm_v33', cfgAdm); await sock.sendMessage(from, { text: decorarNatal('🪙 Sistema Golds', `✦ Economia Golds neste grupo: *${cfgAdm[from].sistemgold ? 'ATIVA' : 'PAUSADA'}*!`) }, { quoted: msg }); return true; }
-  if (cmd === 'antigolpeplus') { cfgAdm[from].antigolpeplus = args[0] === '0' ? false : !cfgAdm[from].antigolpeplus; saveDB('painel_adm_v33', cfgAdm); await sock.sendMessage(from, { text: decorarNatal('🛡️ Anti-Golpe 2.0', `✦ Monitoramento: *${cfgAdm[from].antigolpeplus ? 'ATIVO ✓' : 'DESLIGADO'}*`) }, { quoted: msg }); return true; }
-  if (cmd === 'limitecaractere') { const n = Math.max(200, parseInt(args[0], 10) || 4000); cfgAdm[from].limitecaractere = n; saveDB('painel_adm_v33', cfgAdm); await sock.sendMessage(from, { text: decorarNatal('🔠 Limite de Caracteres', `✦ Limite máximo por mensagem: *${n} caracteres*.`) }, { quoted: msg }); return true; }
-  if (cmd === 'resetprefix') { updateGroupSettings(from, 'pers', { prefixo: '!' }); await sock.sendMessage(from, { text: decorarNatal('⌨️ Prefixo Resetado', '✦ Prefixo voltou para `!` neste grupo!') }, { quoted: msg }); return true; }
-  if (cmd === 'figbv') { cfgAdm[from].figbv = args[0] !== '0'; saveDB('painel_adm_v33', cfgAdm); await sock.sendMessage(from, { text: decorarNatal('🖼️ Boas-Vindas em Figurinha', `✦ Status: *${cfgAdm[from].figbv ? 'ATIVADO' : 'DESATIVADO'}*`) }, { quoted: msg }); return true; }
+  // Contabiliza ação administrativa no ranking real de ADMs!
+  cG.rankAdm[unif] = { nome, acoes: (cG.rankAdm[unif]?.acoes || 0) + 1 };
+
+  if (cmd === 'soadm') {
+    cG.soadm = !cG.soadm; saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal('🔒 Modo Só ADMs', `✦ Modo Só ADMs agora está *${cG.soadm ? 'ATIVADO' : 'DESATIVADO'}*!\n▸ Quando ligado, apenas administradores podem executar comandos neste grupo.`) }, { quoted: msg });
+    return true;
+  }
+  if (cmd === 'sistemgold') {
+    cG.sistemgold = !cG.sistemgold; saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal('🪙 Sistema Golds', `✦ Economia Golds neste grupo: *${cG.sistemgold ? 'ATIVA ✓' : 'PAUSADA ✕'}*!`) }, { quoted: msg });
+    return true;
+  }
+  if (cmd === 'antigolpeplus') {
+    cG.antigolpeplus = args[0] === '0' ? false : (args[0] === '1' ? true : !cG.antigolpeplus);
+    saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal('🛡️ Anti-Golpe 2.0', `✦ Monitoramento avançado: *${cG.antigolpeplus ? 'ATIVO ✓' : 'DESLIGADO ✕'}*`) }, { quoted: msg });
+    return true;
+  }
+  if (cmd === 'limitecaractere') {
+    const n = Math.max(200, Math.min(20000, parseInt(args[0], 10) || 4000));
+    cG.limitecaractere = n; saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal('🔠 Limite de Caracteres', `✦ Limite máximo por mensagem configurado para *${n} caracteres*.`) }, { quoted: msg });
+    return true;
+  }
+  if (cmd === 'resetprefix') {
+    updateGroupSettings(from, 'pers', { prefixo: '!' });
+    cG.prefixosExtras = []; saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal('⌨️ Prefixo Resetado', '✦ Prefixo restaurado para `!` neste grupo!') }, { quoted: msg });
+    return true;
+  }
+  if (cmd === 'multiprefixo') {
+    cG.multiprefixo = !cG.multiprefixo; saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal('➕ Multiprefixo', `✦ Multiprefixo (!, /, .) agora está *${cG.multiprefixo ? 'ATIVADO ✓' : 'DESATIVADO ✕'}*!\n▸ Prefixos extras ativos: ${cG.prefixosExtras.join(' ') || 'Nenhum (!addprefix)'}`) }, { quoted: msg });
+    return true;
+  }
+  if (cmd === 'addprefix') {
+    const pf = (args[0] || '').trim().slice(0, 2);
+    if (!pf) { await sock.sendMessage(from, { text: decorarNatal('➕ Adicionar Prefixo', `Prefixos extras atuais: \`${cG.prefixosExtras.join(' ') || 'Nenhum'}\`\n› Use: *!addprefix .* ou *!addprefix $*`) }, { quoted: msg }); return true; }
+    if (!cG.prefixosExtras.includes(pf)) cG.prefixosExtras.push(pf);
+    cG.multiprefixo = true; saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal('➕ Prefixo Adicionado!', `✦ Prefixo \`${pf}\` adicionado! Ativos: \`! ${cG.prefixosExtras.join(' ')}\``) }, { quoted: msg });
+    return true;
+  }
+  if (cmd === 'figbv') {
+    cG.figbv = args[0] === '0' ? false : (args[0] === '1' ? true : !cG.figbv);
+    saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal('🖼️ Boas-Vindas em Figurinha', `✦ Boas-vindas via figurinha: *${cG.figbv ? 'ATIVADO ✓' : 'DESATIVADO ✕'}*`) }, { quoted: msg });
+    return true;
+  }
+  if (cmd === 'notag' || cmd === 'notag2') {
+    cG[cmd] = !cG[cmd]; saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal(`🚫 Proteção ${cmd.toUpperCase()}`, `✦ Bloqueio contra menções em massa (${cmd}): *${cG[cmd] ? 'ATIVADO ✓' : 'DESATIVADO ✕'}*!`) }, { quoted: msg });
+    return true;
+  }
+
+  // ==================== GESTÃO REAL DE DONOS-ADM & MODERADORES (!donoadm, !remdono, !adminsdono, !modperms, !mods) ====================
+  if (cmd === 'donoadm' || cmd === 'remdono' || cmd === 'adminsdono') {
+    if (cmd === 'adminsdono') {
+      const lista = cG.donosAdm.length
+        ? cG.donosAdm.map((d, i) => `${i + 1}. 👑 *${d.nome}*`).join('\n')
+        : 'Nenhum Super-ADM extra cadastrado ainda.\n› Adicione com *!donoadm @membro*!';
+      await sock.sendMessage(from, { text: decorarNatal(`👑 Super-ADMs / Donos do Grupo (${cG.donosAdm.length})`, `${lista}\n\n› Adicionar: *!donoadm @*  │  Remover: *!remdono @*`) }, { quoted: msg });
+      return true;
+    }
+    if (!mentioned) {
+      await sock.sendMessage(from, { text: decorarNatal(`👑 !${cmd}`, `Marque o administrador!\n› Ex: *!${cmd} @membro*`) }, { quoted: msg });
+      return true;
+    }
+    const alvoK = resolverJidUnificado(mentioned);
+    const alvoN = resolverNomeLimpo(mentioned, 'ADM');
+    if (cmd === 'donoadm') {
+      if (!cG.donosAdm.some(d => d.jid === alvoK)) cG.donosAdm.push({ jid: alvoK, nome: alvoN });
+      saveDB('painel_adm_v33', cfgAdm);
+      await sock.sendMessage(from, { text: decorarNatal('👑 Super-ADM Adicionado!', `✦ *${alvoN}* foi registrado(a) como *Dono/Super-ADM* deste grupo!\n› Ver todos: *!adminsdono*`), mentions: [mentioned] }, { quoted: msg });
+    } else {
+      cG.donosAdm = cG.donosAdm.filter(d => d.jid !== alvoK);
+      saveDB('painel_adm_v33', cfgAdm);
+      await sock.sendMessage(from, { text: decorarNatal('👑 Super-ADM Removido', `◈ *${alvoN}* foi removido(a) da lista de Super-ADMs.`), mentions: [mentioned] }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'modperms' || cmd === 'mods') {
+    const NIVEIS_DESC = {
+      1: 'Nível 1 (Básico: Warn, Mute e Apagar msgs)',
+      2: 'Nível 2 (Avançado: Warn, Adv, Fechar/Abrir e Ads)',
+      3: 'Nível 3 (Total: Todas as ferramentas de moderação)'
+    };
+    if (cmd === 'mods') {
+      const entries = Object.values(cG.mods || {});
+      const lista = entries.length
+        ? entries.map((md, i) => `${i + 1}. 👮 *${md.nome}* — *${NIVEIS_DESC[md.nivel] || 'Nível 1'}*`).join('\n')
+        : 'Nenhum moderador cadastrado ainda.\n› Cadastre e defina nível com *!modperms @membro 2*!';
+      await sock.sendMessage(from, { text: decorarNatal(`🛡️ Moderadores do Grupo (${entries.length})`, `${lista}\n\n▸ Nível padrão atual: *${NIVEIS_DESC[cG.modNivelPadrao || 1]}*`) }, { quoted: msg });
+      return true;
+    }
+
+    const nivelNum = parseInt(args.find(a => /^[123]$/.test(a)) || '0', 10);
+    if (!mentioned && !nivelNum) {
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '👮 Permissões de Moderadores (!modperms)',
+          `Configure 3 níveis de permissão para moderadores do grupo:\n` +
+          `▸ *Nível 1:* Warn, Mute e apagar mensagens\n` +
+          `▸ *Nível 2:* Warn, Adv, Fechar/Abrir chat e Anúncios\n` +
+          `▸ *Nível 3:* Moderação completa (inclui Ban e Blacklist)\n\n` +
+          `› *Como usar:*\n• *!modperms @membro 2* _(define o moderador no Nível 2)_\n• *!modperms 2* _(altera o nível padrão do grupo)_\n• *!mods* _(lista todos os moderadores)_`
+        )
+      }, { quoted: msg });
+      return true;
+    }
+
+    const nv = nivelNum || 1;
+    if (mentioned) {
+      const mK = resolverJidUnificado(mentioned);
+      const mN = resolverNomeLimpo(mentioned, 'Moderador');
+      cG.mods[mK] = { jid: mK, nome: mN, nivel: nv, por: nome };
+      saveDB('painel_adm_v33', cfgAdm);
+      await sock.sendMessage(from, { text: decorarNatal('👮 Moderador Configurado!', `✦ *${mN}* agora é *${NIVEIS_DESC[nv]}*!\n› Veja a equipe em *!mods*.`), mentions: [mentioned] }, { quoted: msg });
+    } else {
+      cG.modNivelPadrao = nv;
+      saveDB('painel_adm_v33', cfgAdm);
+      await sock.sendMessage(from, { text: decorarNatal('👮 Nível Padrão Salvo!', `✦ Nível padrão dos moderadores deste grupo definido para: *${NIVEIS_DESC[nv]}*!`) }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'vencimento') {
+    const upMin = Math.floor(process.uptime() / 60);
+    await sock.sendMessage(from, {
+      text: decorarNatal('⏳ Status & Validade do Bot', `🟢 *Status:* Plano Ativo & Permanente (24h)\n⏱️ *Online sem cair:* ${upMin} minuto(s)\n☁️ *Backup Nuvem:* Ativo no Supabase\n✦ *Grupo liberado:* Sem data de expiração!`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'rankadmin') {
+    const top = Object.values(cG.rankAdm || {}).sort((a, b) => (b.acoes || 0) - (a.acoes || 0)).slice(0, 10);
+    const txt = top.length
+      ? top.map((a, i) => `${['🥇','🥈','🥉'][i] || `${i+1}º`} *${a.nome}* — *${a.acoes} ações ADM*`).join('\n')
+      : 'Ainda sem ações administrativas registradas!';
+    await sock.sendMessage(from, { text: decorarNatal('🏆 Ranking de ADMs Mais Ativos', txt) }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'auto') {
+    const ac = (args[0] || '').toLowerCase();
+    const hora = (args[1] || '').trim();
+    if (!['a', 'f', 'abrir', 'fechar', 'status'].includes(ac)) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('⏰ Horário Automático do Grupo', `Agende abertura e fechamento:\n▸ *!auto a 08:00* — Agenda abrir o grupo às 08:00\n▸ *!auto f 23:00* — Agenda fechar o grupo às 23:00\n▸ *Atual:* Abrir \`${cG.autoAbrir || 'off'}\` · Fechar \`${cG.autoFechar || 'off'}\``)
+      }, { quoted: msg });
+      return true;
+    }
+    if (ac === 'a' || ac === 'abrir') cG.autoAbrir = hora || '08:00';
+    else if (ac === 'f' || ac === 'fechar') cG.autoFechar = hora || '23:00';
+    saveDB('painel_adm_v33', cfgAdm);
+    await sock.sendMessage(from, { text: decorarNatal('⏰ Agendamento Salvo!', `🔓 *Abrir:* \`${cG.autoAbrir || 'Não definido'}\`\n🔒 *Fechar:* \`${cG.autoFechar || 'Não definido'}\``) }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'banghost') {
+    const minMsgs = Math.max(1, parseInt(args[0], 10) || 3);
+    const lvDb = loadDB('level_por_grupo', {})[from] || {};
+    const fantasmas = Object.values(lvDb).filter(u => (u.msgs || 0) < minMsgs).slice(0, 15);
+    const txt = fantasmas.length
+      ? fantasmas.map((u, i) => `${i + 1}. 👻 *${u.nome || 'Membro'}* — _${u.msgs || 0} msg(s)_`).join('\n')
+      : `✨ Nenhum membro fantasma encontrado abaixo de ${minMsgs} mensagens!`;
+    await sock.sendMessage(from, { text: decorarNatal(`💥 Detector de Fantasmas (< ${minMsgs} msgs)`, `${txt}\n\n› Para remover alguém específico use *!ban @membro*!`) }, { quoted: msg });
+    return true;
+  }
+
   if (cmd === 'ativacoes' || cmd === 'ativações') {
     const gS = getGroupSettings(from);
+    saveDB('painel_adm_v33', cfgAdm);
     await sock.sendMessage(from, {
       text: decorarNatal(
         '📊 Painel de Ativações do Grupo',
         `▸ *Prefixo:* \`${gS.pers.prefixo}\`  │  *Tema:* ${gS.pers.temaPrincipal}\n` +
-        `▸ *Só ADMs:* ${cfgAdm[from].soadm ? 'Sim' : 'Não'}  │  *Sistema Golds:* ${cfgAdm[from].sistemgold ? 'Sim' : 'Não'}\n` +
-        `▸ *Anti-Golpe 2.0:* ${cfgAdm[from].antigolpeplus ? 'Ativo' : 'Off'}  │  *Limite Chars:* ${cfgAdm[from].limitecaractere}`
+        `▸ *Só ADMs:* ${cG.soadm ? 'Sim' : 'Não'}  │  *Sistema Golds:* ${cG.sistemgold ? 'Ativo' : 'Off'}\n` +
+        `▸ *Anti-Golpe 2.0:* ${cG.antigolpeplus ? 'Ativo' : 'Off'}  │  *Limite Chars:* ${cG.limitecaractere}\n` +
+        `▸ *Super-ADMs:* ${cG.donosAdm.length}  │  *Moderadores:* ${Object.keys(cG.mods).length}`
       )
     }, { quoted: msg });
     return true;
   }
 
-  // Fallback limpo para aliases de segurança/moderação já existentes
-  const aliasRedirect = {
-    mute: 'mutarbot', unmute: 'desmutarbot', listanegra: 'blacklist', listanegrausers: 'blackrevisar',
-    addpalavra: 'addpalavrao', rempalavra: 'rempalavrao', limpar: 'limparchat',
-    ativartudo: 'blindargrupo', desativartudo: 'desblindar', adminlog: 'historicoadm',
-    golpelog: 'historico', protecaoadm: 'auditoria', checkativo: 'atividade',
-    bannerbv: 'setfotobemvindo', limitarcmd: 'restringircmd', liberarcmd: 'liberarcmd'
+  // ==================== DELEGAÇÃO REAL DE ALIASES (EXECUTA O COMANDO DE VERDADE!) ====================
+  const aliasRealMap = {
+    mute:            ['segurancaV21', 'mutarbot'],
+    unmute:          ['segurancaV21', 'desmutarbot'],
+    listanegra:      ['segurancaV21', 'blacklist'],
+    listanegrausers: ['segurancaV28', 'blackrevisar'],
+    addpalavra:      ['segurancaV28', 'addpalavrao'],
+    rempalavra:      ['segurancaV28', 'rempalavrao'],
+    limpar:          ['segurancaV21', 'limparchat'],
+    ativartudo:      ['segurancaV21', 'blindargrupo'],
+    desativartudo:   ['segurancaV21', 'desblindar'],
+    adminlog:        ['segurancaV21', 'historicoadm'],
+    golpelog:        ['segurancaV21', 'historico'],
+    protecaoadm:     ['segurancaV21', 'auditoria'],
+    checkativo:      ['levelSystem',  'atividade'],
+    bannerbv:        ['personalizar', 'setfotobemvindo'],
+    limitarcmd:      ['botIAV23',     'restringircomando'],
+    liberarcmd:      ['botIAV23',     'liberarcomando']
   };
-  if (aliasRedirect[cmd]) {
-    await sock.sendMessage(from, { text: decorarNatal(`⚙️ !${cmd}`, `✦ Comando integrado! Você também pode usar *!${aliasRedirect[cmd]}* diretamente com todos os parâmetros.`) }, { quoted: msg });
-    return true;
+  if (aliasRealMap[cmd]) {
+    const [modName, targetCmd] = aliasRealMap[cmd];
+    saveDB('painel_adm_v33', cfgAdm);
+    try {
+      const mod = require(`./${modName}`);
+      const fn = mod.handleSegurancaV21 || mod.handleSegurancaV28 || mod.handleLevelAndUtils || mod.handlePersonalizar || mod.handleBotIAV23;
+      if (typeof fn === 'function') return await fn(targetCmd, ctx);
+    } catch {}
   }
 
-  await sock.sendMessage(from, { text: decorarNatal(`⚙️ Painel ADM · !${cmd}`, `✦ Configuração *!${cmd}* registrada com sucesso para este grupo!`) }, { quoted: msg });
-  return true;
+  return false;
 }
 
 module.exports = {

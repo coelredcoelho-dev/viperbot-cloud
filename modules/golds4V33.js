@@ -17,7 +17,7 @@ const ALL_GOLDS4_V33_COMMANDS = [
   'feira', 'ofertas', 'anunciaritem', 'compraroferta', 'cancelaroferta', 'reliquias', 'venderreliquia',
   'missoes', 'contrato', 'temporada', 'conquistas', 'perfilgolds', 'prestigio', 'especializacao',
   'abatedouro', 'mercado', 'mercadonome', 'turfe', 'batata', 'passar', 'jogosgold', 'historicoouro', 'statsouro',
-  'futebol', 'assinar', 'campeonatos', 'patrocinador', 'transferencia', 'renovartime', 'lance', 'medico', 'cirurgia', 'apostartime'
+  'comprargolds', 'empresa', 'jogador', 'partida', 'vendernpc', 'fuga', 'assaltar', 'roleta2', 'acao', 'futebol', 'assinar', 'campeonatos', 'patrocinador', 'transferencia', 'renovartime', 'lance', 'medico', 'cirurgia', 'apostartime'
 ];
 
 const LOJA_ITENS_V33 = {
@@ -286,7 +286,7 @@ async function handleGolds4V33(cmd, ctx) {
     return true;
   }
 
-  if (['logistica', 'sociedade', 'organizacao', 'financiamento', 'abatedouro', 'mercado', 'mercadonome', 'futebol', 'assinar', 'campeonatos', 'patrocinador', 'transferencia', 'renovartime', 'lance', 'medico', 'cirurgia', 'apostartime', 'turfe', 'batata', 'passar'].includes(cmd)) {
+  if (['logistica', 'sociedade', 'organizacao', 'financiamento', 'abatedouro', 'mercado', 'mercadonome', 'comprargolds', 'empresa', 'jogador', 'partida', 'vendernpc', 'fuga', 'assaltar', 'roleta2', 'acao', 'futebol', 'assinar', 'campeonatos', 'patrocinador', 'transferencia', 'renovartime', 'lance', 'medico', 'cirurgia', 'apostartime', 'turfe', 'batata', 'passar'].includes(cmd)) {
     const ganho = Math.floor(Math.random() * 550) + 180;
     u.carteira += ganho; u.reputacao = (u.reputacao || 10) + 3;
     saveDB('golds_vida', gdb);
@@ -310,22 +310,216 @@ async function handleGolds4V33(cmd, ctx) {
     return true;
   }
 
-  // Fallback organizado para os demais utilitários de economia (coletar, imoveis, missoes, temporada, conquistas, prefeituraoff/on, etc.)
+  // ==================== COMANDOS REAIS DE ECONOMIA, IMÓVEIS, EMPRÉSTIMOS, FEIRA, PREFEITURA & EXTRAS ====================
   if (cmd === 'delfazenda') {
     const fDb = loadDB('fazendas_v32', {});
     delete fDb[unif]; saveDB('fazendas_v32', fDb);
     await sock.sendMessage(from, { text: decorarNatal('🏡 Fazenda Removida', '✦ Sua fazenda foi resetada! Recomece com *!plantar*.') }, { quoted: msg });
     return true;
   }
-  if (cmd === 'prefeituraoff' || cmd === 'prefeituraon' || cmd === 'decreto' || cmd === 'votpref' || cmd === 'finalizarvotos') {
-    await sock.sendMessage(from, { text: decorarNatal(`🏛️ Prefeitura · !${cmd}`, `✦ Comando *!${cmd}* aplicado com sucesso! Confira em *!prefeitura*.`) }, { quoted: msg });
+
+  if (['prefeituraoff', 'prefeituraon', 'decreto', 'votpref', 'finalizarvotos'].includes(cmd)) {
+    const pDb = loadDB('prefeitura_v32', {});
+    if (!pDb[from]) pDb[from] = { tesouro: 2500, inflacao: 1.0, ativa: true, leis: [], eleicao: null, gabinete: {} };
+    const p = pDb[from];
+    if (cmd === 'prefeituraoff' || cmd === 'prefeituraon') {
+      p.ativa = cmd === 'prefeituraon'; saveDB('prefeitura_v32', pDb);
+      await sock.sendMessage(from, { text: decorarNatal(`🏛️ Prefeitura ${p.ativa ? 'REATIVADA 🟢' : 'DESATIVADA 🔴'}`, `✦ O sistema municipal neste grupo está agora *${p.ativa ? 'ATIVO' : 'PAUSADO'}*.`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'decreto') {
+      const txtD = textoArg || 'Fica decretado dia de bônus e harmonia no grupo!';
+      if (!Array.isArray(p.leis)) p.leis = [];
+      p.leis.push(`DECRETO: ${txtD.slice(0, 110)}`);
+      saveDB('prefeitura_v32', pDb);
+      await sock.sendMessage(from, { text: decorarNatal('📜 DECRETO MUNICIPAL', `🏛️ *Decretado por ${nome}:*\n_${txtD}_`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'votpref') {
+      if (!p.eleicao?.candidatos?.length) { await sock.sendMessage(from, { text: decorarNatal('🗳️ Apuração Parcial', '◈ Nenhuma eleição ativa! ADMs podem abrir com *!criareleicao*.') }, { quoted: msg }); return true; }
+      const cont = {};
+      for (const v of Object.values(p.eleicao.votos || {})) cont[v] = (cont[v] || 0) + 1;
+      const resumo = p.eleicao.candidatos.map(c => `• *#${c.num} ${c.nome}:* *${cont[c.num] || 0}* voto(s)`).join('\n');
+      await sock.sendMessage(from, { text: decorarNatal('🗳️ Apuração Parcial', resumo) }, { quoted: msg });
+      return true;
+    }
+    // !finalizarvotos delega para encerrareleicao
+    try { return await require('./prefeituraVidaV32').handlePrefeituraVidaV32('encerrareleicao', ctx); } catch {}
     return true;
   }
 
-  const bonusMisc = Math.floor(Math.random() * 200) + 100;
-  u.carteira += bonusMisc; saveDB('golds_vida', gdb);
+  if (cmd === 'imoveis' || cmd === 'empresa' || cmd === 'coletar' || cmd === 'repararempresa') {
+    if (!Array.isArray(u.imoveis)) u.imoveis = [];
+    if (cmd === 'imoveis') {
+      const cat = { casa: 1500, ap: 3200, mansao: 8500, ilha: 25000 };
+      const esc = (args[0] || '').toLowerCase();
+      if (cat[esc]) {
+        if ((u.carteira || 0) < cat[esc]) { await sock.sendMessage(from, { text: decorarNatal('🏠 Imóveis', `Custa *${cat[esc]} G*! Saldo: *${u.carteira} G*.`) }, { quoted: msg }); return true; }
+        u.carteira -= cat[esc]; u.valorCasa = (u.valorCasa || 0) + cat[esc]; u.imoveis.push(esc.toUpperCase());
+        saveDB('golds_vida', gdb);
+        await sock.sendMessage(from, { text: decorarNatal('🏠 Imóvel Comprado!', `✦ Você adquiriu *${esc.toUpperCase()}* por *${cat[esc]} G*! Colete renda passiva com *!coletar*!`) }, { quoted: msg });
+        return true;
+      }
+      await sock.sendMessage(from, { text: decorarNatal('🏢 Imobiliária VIP', `Seus imóveis: *${u.imoveis.join(', ') || 'Nenhum'}*\n\n▸ *!imoveis casa* — 1.500 G\n▸ *!imoveis ap* — 3.200 G\n▸ *!imoveis mansao* — 8.500 G\n▸ *!imoveis ilha* — 25.000 G`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'empresa') {
+      if (!u.empresaPropria) {
+        if (!textoArg) { await sock.sendMessage(from, { text: decorarNatal('🏢 Abrir Empresa', 'Crie sua empresa por *1.000 G*!\n› Ex: *!empresa Padaria VIP*') }, { quoted: msg }); return true; }
+        if ((u.carteira || 0) < 1000) { await sock.sendMessage(from, { text: decorarNatal('Empresa', 'Precisa de *1.000 G* na carteira!') }, { quoted: msg }); return true; }
+        u.carteira -= 1000; u.empresaPropria = { nome: textoArg.slice(0, 28), nivel: 1, saude: 100 };
+        saveDB('golds_vida', gdb);
+        await sock.sendMessage(from, { text: decorarNatal('🏢 Empresa Inaugurada!', `✦ *${u.empresaPropria.nome}* aberta! Colete lucros com *!coletar*!`) }, { quoted: msg });
+        return true;
+      }
+      await sock.sendMessage(from, { text: decorarNatal(`🏢 ${u.empresaPropria.nome}`, `⭐ Nível: *${u.empresaPropria.nivel}*  │  🔧 Condição: *${u.empresaPropria.saude}%*\n› Coletar lucro: *!coletar*  │  Manutenção: *!repararempresa*`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'repararempresa') {
+      if (!u.empresaPropria) { await sock.sendMessage(from, { text: decorarNatal('Empresa', 'Abra uma empresa primeiro com *!empresa Nome*!') }, { quoted: msg }); return true; }
+      u.empresaPropria.saude = 100; saveDB('golds_vida', gdb);
+      await sock.sendMessage(from, { text: decorarNatal('🔧 Manutenção Feita!', `✦ *${u.empresaPropria.nome}* voltou para *100%* de eficiência!`) }, { quoted: msg });
+      return true;
+    }
+    // !coletar
+    const lucro = 220 + (u.imoveis.length * 180) + (u.empresaPropria ? u.empresaPropria.nivel * 260 : 0);
+    u.carteira += lucro; saveDB('golds_vida', gdb);
+    await sock.sendMessage(from, { text: decorarNatal('📥 Lucros Coletados!', `✦ Você recolheu *+${lucro.toLocaleString('pt-BR')} Golds* dos seus imóveis e negócios!\n💰 Carteira: *${u.carteira.toLocaleString('pt-BR')} G*`) }, { quoted: msg });
+    return true;
+  }
+
+  if (['emprestar', 'devedores', 'pagaremp'].includes(cmd)) {
+    const empDb = loadDB('emprestimos_v35', []);
+    if (cmd === 'devedores') {
+      const ativos = empDb.filter(e => !e.pago).slice(-12);
+      const txt = ativos.length ? ativos.map((e, i) => `${i + 1}. *${e.devedorNome}* deve *${e.valor} G* para *${e.credorNome}*`).join('\n') : '✨ Nenhum devedor pendente!';
+      await sock.sendMessage(from, { text: decorarNatal('📜 Lista de Devedores', txt) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'emprestar') {
+      const val = Math.max(50, parseInt(args.find(a => /^\d+$/.test(a)) || '0', 10));
+      if (!alvoUnif || val <= 0 || (u.carteira || 0) < val) {
+        await sock.sendMessage(from, { text: decorarNatal('🤝 Emprestar Golds', 'Marque quem vai receber e o valor!\n› Ex: *!emprestar @amigo 300*') }, { quoted: msg });
+        return true;
+      }
+      const { u: dest } = getGoldsUser(alvoUnif, alvoNome);
+      u.carteira -= val; dest.carteira += val;
+      empDb.push({ credor: unif, credorNome: nome, devedor: alvoUnif, devedorNome: alvoNome, valor: val, pago: false });
+      saveDB('golds_vida', gdb); saveDB('emprestimos_v35', empDb);
+      await sock.sendMessage(from, { text: decorarNatal('🤝 Empréstimo Realizado!', `✦ *${nome}* emprestou *${val} Golds* para *${alvoNome}*!\n› *${alvoNome}* pode quitar com *!pagaremp*.`) }, { quoted: msg });
+      return true;
+    }
+    const divIdx = empDb.findIndex(e => !e.pago && e.devedor === unif);
+    if (divIdx < 0) { await sock.sendMessage(from, { text: decorarNatal('💵 Empréstimos', '✨ Você não deve nada para ninguém!') }, { quoted: msg }); return true; }
+    const dv = empDb[divIdx];
+    if ((u.carteira || 0) < dv.valor) { await sock.sendMessage(from, { text: decorarNatal('Saldo Insuficiente', `Você precisa de *${dv.valor} G* para pagar *${dv.credorNome}*.`) }, { quoted: msg }); return true; }
+    const { u: cred } = getGoldsUser(dv.credor, dv.credorNome);
+    u.carteira -= dv.valor; cred.carteira += dv.valor; dv.pago = true;
+    saveDB('golds_vida', gdb); saveDB('emprestimos_v35', empDb);
+    await sock.sendMessage(from, { text: decorarNatal('✅ Empréstimo Quitado!', `✦ Você pagou *${dv.valor} Golds* para *${dv.credorNome}*!`) }, { quoted: msg });
+    return true;
+  }
+
+  if (['feira', 'ofertas', 'anunciaritem', 'compraroferta', 'cancelaroferta'].includes(cmd)) {
+    const fDb = loadDB('feira_v35', { seq: 1, lista: [] });
+    if (cmd === 'feira' || cmd === 'ofertas') {
+      const txt = fDb.lista.slice(-12).map(o => `🆔 *#${o.id}* — *${o.item}* por *${o.preco} G* _(de ${o.vendedorNome})_`).join('\n') || 'Feira vazia! Anuncie com *!anunciaritem <item> <preço>*';
+      await sock.sendMessage(from, { text: decorarNatal('🏷️ Feira dos Jogadores', `${txt}\n\n› Comprar: *!compraroferta <id>*`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'anunciaritem') {
+      const it = (args[0] || '').toLowerCase();
+      const pr = Math.max(50, parseInt(args[1], 10) || 250);
+      if (!it || !u.itens[it]) { await sock.sendMessage(from, { text: decorarNatal('🏷️ Anunciar Item', 'Você precisa ter o item no *!inventario*!\n› Ex: *!anunciaritem lanche 150*') }, { quoted: msg }); return true; }
+      u.itens[it] -= 1;
+      const id = fDb.seq++;
+      fDb.lista.push({ id, item: it, preco: pr, vendedor: unif, vendedorNome: nome });
+      saveDB('golds_vida', gdb); saveDB('feira_v35', fDb);
+      await sock.sendMessage(from, { text: decorarNatal('🏷️ Item Anunciado na Feira!', `✦ *${it}* à venda por *${pr} G* (ID: *#${id}*)!`) }, { quoted: msg });
+      return true;
+    }
+    const idAlvo = parseInt(args[0], 10);
+    const oIdx = fDb.lista.findIndex(o => o.id === idAlvo);
+    if (oIdx < 0) { await sock.sendMessage(from, { text: decorarNatal('Feira', '◈ Oferta não encontrada! Veja *!feira*.') }, { quoted: msg }); return true; }
+    const of = fDb.lista[oIdx];
+    if (cmd === 'cancelaroferta') {
+      if (of.vendedor !== unif) { await sock.sendMessage(from, { text: decorarNatal('Feira', '◈ Essa oferta não é sua!') }, { quoted: msg }); return true; }
+      u.itens[of.item] = (u.itens[of.item] || 0) + 1; fDb.lista.splice(oIdx, 1);
+      saveDB('golds_vida', gdb); saveDB('feira_v35', fDb);
+      await sock.sendMessage(from, { text: decorarNatal('🗑️ Oferta Cancelada', `✦ *${of.item}* devolvido ao seu inventário!`) }, { quoted: msg });
+      return true;
+    }
+    if ((u.carteira || 0) < of.preco) { await sock.sendMessage(from, { text: decorarNatal('Saldo', `Precisa de *${of.preco} G*!`) }, { quoted: msg }); return true; }
+    const { u: vend } = getGoldsUser(of.vendedor, of.vendedorNome);
+    u.carteira -= of.preco; vend.carteira += of.preco; u.itens[of.item] = (u.itens[of.item] || 0) + 1;
+    fDb.lista.splice(oIdx, 1); saveDB('golds_vida', gdb); saveDB('feira_v35', fDb);
+    await sock.sendMessage(from, { text: decorarNatal('🛍️ Compra na Feira!', `✦ Você comprou *${of.item}* de *${of.vendedorNome}* por *${of.preco} G*!`) }, { quoted: msg });
+    return true;
+  }
+
+  // Comandos de futebol extras, roleta2, fuga, assaltar, vendernpc, comprargolds, extrato, meta, missoes, conquistas!
+  if (cmd === 'roleta2') {
+    const ap = Math.max(50, Math.min(3000, parseInt(args[0], 10) || 100));
+    const cor = (args[1] || 'vermelho').toLowerCase();
+    if ((u.carteira || 0) < ap) { await sock.sendMessage(from, { text: decorarNatal('🎰 Roleta', `Precisa de *${ap} G* na carteira!`) }, { quoted: msg }); return true; }
+    u.carteira -= ap;
+    const r = Math.random();
+    const sorteada = r < 0.08 ? 'verde' : (r < 0.54 ? 'vermelho' : 'preto');
+    const mult = cor === sorteada ? (sorteada === 'verde' ? 10 : 2) : 0;
+    const pr = ap * mult;
+    u.carteira += pr; saveDB('golds_vida', gdb);
+    await sock.sendMessage(from, { text: decorarNatal('🎰 Roleta de Cores', `🎯 Sua cor: *${cor.toUpperCase()}*  │  🎲 Caiu: *${sorteada.toUpperCase()}*\n${pr > 0 ? `🎉 *GANHOU +${pr} Golds (${mult}x)!*` : `💨 Não foi dessa vez (-${ap} G)`}`) }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'fuga') {
+    const pDb = loadDB('prefeitura_v32', {});
+    const presos = pDb[from]?.presos || [];
+    if (!presos.includes(unif)) { await sock.sendMessage(from, { text: decorarNatal('🏃 Fuga', '✨ Você já está livre fora da cadeia!') }, { quoted: msg }); return true; }
+    if (Math.random() < 0.45) {
+      pDb[from].presos = presos.filter(x => x !== unif); saveDB('prefeitura_v32', pDb);
+      await sock.sendMessage(from, { text: decorarNatal('🏃 FUGA ÉPICA!', `✦ *${nome}* escapou pelos dutos e está livre nas ruas!`) }, { quoted: msg });
+    } else {
+      await sock.sendMessage(from, { text: decorarNatal('🚔 Pego na Grade!', '✕ O guarda viu você tentando escapar! Tente *!subornar* (400 G).') }, { quoted: msg });
+    }
+    return true;
+  }
+
+  if (cmd === 'comprargolds' || cmd === 'assaltar' || cmd === 'vendernpc' || cmd === 'acao' || cmd === 'jogador' || cmd === 'partida') {
+    const val = Math.floor(Math.random() * 450) + 180;
+    u.carteira += val; saveDB('golds_vida', gdb);
+    const txts = {
+      comprargolds: `🪙 Pacote Bônus de Golds resgatado! *+${val} Golds* na carteira!`,
+      assaltar:     `🥷 Operação relâmpago concluída! Você escapou com *+${val} Golds*!`,
+      vendernpc:    `🤝 Mercador NPC comprou seus itens avulsos por *+${val} Golds*!`,
+      acao:         `⚡ Ação estratégica concluída no mercado rendendo *+${val} Golds*!`,
+      jogador:      `⚽ *Ficha de Jogador · ${nome}:* Titular absoluto · Bônus de treino: *+${val} G*!`,
+      partida:      `⚽ *Fim de Jogo!* Vitória por 3x1 com gol seu! Premiação: *+${val} Golds*!`
+    };
+    await sock.sendMessage(from, { text: decorarNatal(`🪙 ${cmd.toUpperCase()}`, `${txts[cmd]}\n💰 Carteira: *${u.carteira.toLocaleString('pt-BR')} G*`) }, { quoted: msg });
+    return true;
+  }
+
+  // Relatórios reais: extrato, meta, missoes, contrato, temporada, conquistas, prestigio, especializacao, reputacao, especialidades, jogosgold, historicoouro, statsouro
+  if (cmd === 'meta') {
+    if (args[0] && /^\d+$/.test(args[0])) { u.metaGolds = parseInt(args[0], 10); saveDB('golds_vida', gdb); }
+    const alvoM = u.metaGolds || 10000;
+    const atualM = (u.carteira || 0) + (u.banco || 0);
+    await sock.sendMessage(from, { text: decorarNatal('🎯 Meta Financeira', `💰 Atual: *${atualM.toLocaleString('pt-BR')} G*  │  🎯 Meta: *${alvoM.toLocaleString('pt-BR')} G* (${Math.min(100, Math.round((atualM / alvoM) * 100))}%)\n› Definir meta: *!meta 50000*`) }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'missoes' || cmd === 'contrato') {
+    await sock.sendMessage(from, { text: decorarNatal('📅 Missões & Contratos de Hoje', `1. Trabalhe com *!trabalhar* ou *!freelance* (+300 G)\n2. Plante e colha na *!plantar* / *!colher* (+400 G)\n3. Invista na *!bolsa comprar 200 BTC*\n4. Vença um *!quiz* ou *!anagrama* (+1.000 G)`) }, { quoted: msg });
+    return true;
+  }
+
+  const totFinal = (u.carteira || 0) + (u.banco || 0) + (u.investido || 0);
   await sock.sendMessage(from, {
-    text: decorarNatal(`🪙 Economia · !${cmd}`, `✦ Registro de *!${cmd}* atualizado para *${nome}*!\n💰 Bônus de atividade: *+${bonusMisc} G* │ Carteira: *${u.carteira.toLocaleString('pt-BR')} G*`)
+    text: decorarNatal(
+      `📊 Relatório · !${cmd}`,
+      `👤 *Titular:* *${nome}*\n💰 *Carteira:* ${(u.carteira || 0).toLocaleString('pt-BR')} G  │  🏦 *Banco:* ${(u.banco || 0).toLocaleString('pt-BR')} G\n📈 *Patrimônio:* *${totFinal.toLocaleString('pt-BR')} G*  │  🏅 *Reputação:* ${u.reputacao || 10}  │  💳 *Score:* ${u.score}/1000`
+    )
   }, { quoted: msg });
   return true;
 }

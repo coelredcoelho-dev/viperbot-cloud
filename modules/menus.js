@@ -6,6 +6,8 @@ const { getGroupSettings } = require('../utils/groupConfig');
 const { resolverArrobaOuNome, ehLidBruto } = require('../utils/jidResolver');
 const { enviarInterativo, botaoLista, botaoRapido, botaoUrl } = require('../utils/interactive');
 const { enviarAudioAleatorioMenu } = require('../utils/audioMenu');
+const { gerarCardBannerMenuV35 } = require('../utils/cardsV23');
+const { ALL_EXTRAS_V35_COMMANDS } = require('./extrasV35');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -159,7 +161,7 @@ const CATEGORIAS = [
     cmd: 'utilitarios',
     nome: 'Utilitários & Informações',
     sub: '!perfil, !ping, !info, !clima, !canais, !novidades, !partidas, !copadomundo, !corridas, !votoban & !lastfm',
-    lista: ['perfil','ping','info','clima','canais','novidades','partidas','mundial','copadomundo','corridas','aviao','votoban','bug','sugestao','lastfm','configfm']
+    lista: ['perfil','ping','info','clima','canais','novidades','partidas','mundial','copadomundo','corridas','aviao','votoban','bug','sugestao','lastfm','configfm', ...ALL_EXTRAS_V35_COMMANDS]
   },
   // === NOVAS CATEGORIAS v32 · QUIZ, JUIZ IA, PREFEITURA, CARREIRAS & VIDA ===
   {
@@ -769,33 +771,41 @@ async function handleMenus(cmd, ctx) {
     const cat = CAT_MAP.get(cmd);
     const unicos = [...new Set(cat.lista)];
     const nomeEst = aplicarFonte(cat.nome, 'boldScript');
-    const subEst = paraSmallCaps(cat.sub || 'todos os comandos desta categoria');
+    const subEst = paraSmallCaps(cat.sub || 'todos os comandos explicados abaixo');
 
-    // TODOS os comandos da categoria em 1 ÚNICA MENSAGEM limpa, organizada e sem botão de virar página!
-    let corpoCmds = '';
-    if (unicos.length <= 42) {
-      corpoCmds = unicos.map(c => `┃ ✦ *${pref}${c}* — _${descreverComando(c)}_`).join('\n');
-    } else {
-      const linhas = [];
-      for (let i = 0; i < unicos.length; i += 2) {
-        const c1 = unicos[i];
-        const c2 = unicos[i + 1];
-        linhas.push(c2 ? `┃ ✦ *${pref}${c1}*  ·  *${pref}${c2}*` : `┃ ✦ *${pref}${c1}*`);
-      }
-      corpoCmds = linhas.join('\n');
-    }
+    // TODOS os comandos da categoria com o que cada um faz (em 1 única mensagem — sem paginação!)
+    const corpoCmds = unicos.map(c => `┃ ✦ *${pref}${c}* — _${descreverComando(c)}_`).join('\n');
 
     const msgCompleta =
-      `╔═════ ∘◦ ✦ ◦∘ ═════╗\n` +
-      `   *${nomeEst}*\n` +
-      `╚═════ ∘◦ ✦ ◦∘ ═════╝\n` +
-      `_${subEst}_ · *(${unicos.length} comandos)*\n\n` +
+      `୨୧ 𓂃 ࣪˖ ִֶָ ✦ *${cat.nome}* ✦ ִֶָ˖ ࣪ 𓂃 ୨୧\n` +
+      `ꐎꐎ ☾ ︵͡⌒ ﹗ _${subEst}_ · *(${unicos.length} comandos)*\n\n` +
       `┏━────╯⌬╰────━┓\n` +
       `${corpoCmds}\n` +
       `┗━────╮⌬╭────━┛\n\n` +
-      `> 💡 _Precisa achar algo rápido? Pergunte direto no chat (ex: "tem comando que posta no insta?") ou use *${pref}menu*!_`;
+      `͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝\n` +
+      `💡 _Dúvida sobre qualquer comando? Pergunte *${pref}bot o que faz !comando* ou fale direto no chat!_`;
 
-    await sock.sendMessage(from, { text: msgCompleta }, { quoted: msg });
+    // Gera Banner Card exclusivo da categoria e envia com a lista explicada!
+    let bannerBuf = null;
+    try {
+      bannerBuf = await gerarCardBannerMenuV35({
+        cmd,
+        titulo: cat.nome,
+        subtitulo: cat.sub,
+        totalCmds: unicos.length,
+        chatJid: from
+      });
+    } catch {}
+
+    // WhatsApp aceita até ~4000 chars em caption de imagem; se passar muito disso, envia Banner + texto limpo logo em seguida!
+    if (bannerBuf && msgCompleta.length <= 3800) {
+      await sock.sendMessage(from, { image: bannerBuf, caption: msgCompleta }, { quoted: msg });
+    } else if (bannerBuf) {
+      await sock.sendMessage(from, { image: bannerBuf, caption: `✦ *${cat.nome}* — *${unicos.length} comandos* explicados abaixo!` }, { quoted: msg });
+      await sock.sendMessage(from, { text: msgCompleta }, { quoted: msg });
+    } else {
+      await sock.sendMessage(from, { text: msgCompleta }, { quoted: msg });
+    }
     return true;
   }
 

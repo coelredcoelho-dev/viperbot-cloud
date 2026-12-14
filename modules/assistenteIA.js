@@ -304,6 +304,7 @@ async function detectarPerguntaComandoNatural(sock, from, msg, texto, listaTodos
 
   const parecePergunta =
     /\b(tem|existe|ha|qual|que)\s+(um\s+|algum\s+|o\s+)?comando(s)?\b/.test(q) ||
+    /\b(o que|oq|pra que|para que)\s+(o\s+)?comando\s+[a-z0-9]{2,}/.test(q) ||
     /\bcomando\s+(que|pra|para|de)\s+[a-z0-9]{2,}/.test(q) ||
     /\b(o\s+bot|esse\s+bot|bot)\s+(tem|faz|consegue|posta|baixa|gera|cria)\b/.test(q) ||
     /\bcomo\s+(faco|faz|fazer|usa|usar|manda|mandar|posta|postar|cria|criar|baixa|baixar)\s+(no|na|um|uma|pra|para|o|a)?\s*(bot|insta|instagram|twitter|x|tiktok|figurinha|sticker|video|musica|pokemon|pet|prefeitura|quiz|anagrama|kwami|miraculous|perfil|plaquinha|placa|tinder|fazenda|carreira|emprego)\b/.test(q);
