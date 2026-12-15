@@ -284,13 +284,16 @@ async function handlePersonalizar(cmd, ctx) {
     const t = (args[0] || '').toLowerCase();
     const okTemas = ['viperion', 'intergalactic', 'sakura', 'cyber', 'ouro'];
     if (!okTemas.includes(t)) {
-      await sock.sendMessage(from, { text: decorarNatal('🎨 Tema do WebApp & Menu', `Escolha o tema visual do WebApp deste grupo:
-${okTemas.map(x => `▸ *!setwebtema ${x}*`).join('
-')}`) }, { quoted: msg });
+      const listaT = okTemas.map(x => `▸ *!setwebtema ${x}*`).join('\n');
+      await sock.sendMessage(from, {
+        text: decorarNatal('🎨 Tema do WebApp & Menu', `Escolha o tema visual do WebApp deste grupo:\n${listaT}`)
+      }, { quoted: msg });
       return true;
     }
     updateGroupSettings(from, 'pers', { webTema: t });
-    await sock.sendMessage(from, { text: decorarNatal('🎨 Tema do WebApp Atualizado!', `✦ O Menu Interativo Web e os Jogos Web deste grupo agora usam o tema *${t.toUpperCase()}*!`) }, { quoted: msg });
+    await sock.sendMessage(from, {
+      text: decorarNatal('🎨 Tema do WebApp Atualizado!', `✦ O Menu Interativo Web e os Jogos Web deste grupo agora usam o tema *${t.toUpperCase()}*!`)
+    }, { quoted: msg });
     return true;
   }
 

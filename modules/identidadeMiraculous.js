@@ -494,19 +494,24 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
   const kw = KWAMI_BY_ID.get(kwId) || kwData.kwamis[0];
   const est = ESTETICA_KWAMI[kw.id] || { simbolos: '🦋 ✦ ∞ ✧', ornamento: '୨ৎ', icone: '🦋', cit: kw.frase };
 
-  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${userId}`, nomeOficial, mensagemUsuario);
+  const kdbCheck = loadDB('kwamis_users', {});
+  const unifK = resolverJidUnificado(userId) || userId;
+  const regCheck = kdbCheck[unifK] || kdbCheck[userId];
+  const ehRebelde = Number(regCheck?.vinculo ?? 55) < 30;
+  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, { rebelde: ehRebelde, vinculo: Number(regCheck?.vinculo ?? 55) });
   const nomeBonito = aplicarFonte(kw.nome, 'boldScript');
 
   // Atualiza vínculo automaticamente conforme o TOM da conversa avaliado pela IA!
   const kdb = loadDB('kwamis_users', {});
-  if (!kdb[userId]) {
-    kdb[userId] = { portador: pushName, kwamiId: kw.id, energia: 100, vinculo: 50, fome: 85, transformado: false, pocaoAtiva: 'Nenhuma' };
+  if (!kdb[unifK] && kdb[userId]) { kdb[unifK] = kdb[userId]; delete kdb[userId]; }
+  if (!kdb[unifK]) {
+    kdb[unifK] = { id: unifK, portador: pushName, kwamiId: kw.id, energia: 100, vinculo: 55, fome: 30, saciedade: 70, transformado: false, pocaoAtiva: 'Nenhuma' };
   }
-  const antes = Number(kdb[userId].vinculo ?? 50);
+  const antes = Number(kdb[unifK].vinculo ?? 55);
   const delta = Number(iaRes.tomDelta ?? 1);
   const depois = Math.max(0, Math.min(100, antes + delta));
-  kdb[userId].vinculo = depois;
-  kdb[userId].kwamiId = kw.id;
+  kdb[unifK].vinculo = depois;
+  kdb[unifK].kwamiId = kw.id;
   saveDB('kwamis_users', kdb);
 
   const sinal = delta >= 0 ? `+${delta}%` : `${delta}%`;
@@ -542,10 +547,37 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
   const ident = getIdentidade(sender, pushName, from);
   const nomePortador = ident?.personagem || pushName;
 
-  // 1A. GATILHO DE TRANSFORMAÇÃO EM PT-BR (em qualquer lugar da mensagem!)
+  // 0. DETECÇÃO NATURAL DE RP: "CALADO KWAMI!" / "CALA A BOCA KWAMI" / "CONGELO O KWAMI" -> DERRUBA VÍNCULO E REAGE!
+  if (/\b(calad[oa]\s+kwami|cala\s+a\s+boca\s+kwami|imobiliz\w*\s+(?:o\s+)?kwami|congel\w*\s+(?:o\s+)?kwami)\b/i.test(textoNorm)) {
+    const { handleKwamiV22 } = require('./kwamiV22');
+    return await handleKwamiV22('caladokwami', { sock, from, msg, sender, pushName, args: [], texto });
+  }
+
+  // 1A. GATILHO DE TRANSFORMAÇÃO EM PT-BR (BLOQUEIA SE O KWAMI ESTIVER EM REBELIÃO <30% OU IMOBILIZADO!)
   for (const gt of GATILHOS_TRANSFORMACAO) {
     if (gt.frases.some(fr => textoNorm.includes(fr))) {
       const kw = KWAMI_BY_ID.get(gt.kwamiId);
+      try {
+        const { getIdentidadeKwami } = require('./kwamiV22');
+        const { st: stKw, rebelde } = getIdentidadeKwami(sender, pushName, from);
+        if (rebelde || (stKw.imobilizadoAte && stKw.imobilizadoAte > Date.now())) {
+          const placaRecusa = montarPlacaSimih({
+            cabecalho: `💢 ${aplicarFonte(kw.nome, 'boldScript')} · Recusou Transformar!`,
+            subtitulo: `Vínculo: ${stKw.vinculo}% · MODO REBELIÃO ATIVO`,
+            simbolosLinha: '💢 ❄️ 💔 ⚡',
+            ornamento: '୨ৎ', iconeAcao: '💢', iconeFala: '💬', iconePos: '⚡', iconePens: '💭',
+            acao: `${kw.nome} se afasta da joia de ${kw.miraculous} e cruza os bracinhos recusando entrar`,
+            fala: stKw.imobilizadoAte > Date.now()
+              ? `Você acabou de me imobilizar e agora quer que eu te transforme, ${nomePortador}?! Nem pensar!`
+              : `Esquece, ${nomePortador}! Nosso vínculo está em *${stKw.vinculo}%* (abaixo de 30%). Enquanto você não me tratar direito, eu NÃO entro nessa joia!`,
+            posFala: `A joia de ${kw.miraculous} apaga o brilho deixando ${nomePortador} sem transformação`,
+            pensamento: `Respeito vem antes de qualquer poder!`,
+            rodape: `Recupere o vínculo (30%+) com !pedirdesculpa, !carinho ou !prepararrefeicao!`
+          });
+          await enviarComMidiaKwami(sock, from, msg, kw.id, placaRecusa);
+          return true;
+        }
+      } catch {}
       const est = ESTETICA_KWAMI[gt.kwamiId] || { simbolos: '✦ ✧ ∞ ⋆', ornamento: '୨ৎ', icone: '✦', cit: kw?.frase || '' };
 
       const placaTrans = montarPlacaSimih({

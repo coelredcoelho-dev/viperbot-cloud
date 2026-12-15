@@ -678,7 +678,7 @@ function salvarMemoriaKwami(chaveMem, historico, msgLimpa, falaAssistente) {
   } catch {}
 }
 
-async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
+async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, { rebelde = false, vinculo = 55 } = {}) {
   const kw = KWAMI_BY_ID.get(String(kwamiId || 'sass').toLowerCase()) || kwData.kwamis[0];
   const pers = PERSONALIDADES_KWAMI[kw.id] || PERSONALIDADES_KWAMI.tikki;
 
@@ -699,7 +699,7 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
     `Você é ${kw.nome}, o Kwami do Miraculous de ${kw.miraculous} (conceito: ${kw.conceito}, poder: ${kw.poder}, comida favorita: ${kw.comida}, transformação: "${kw.frase}").\n` +
     `PERSONALIDADE FIXA: ${pers.estilo}. ${pers.jeito}.\n` +
     `REGRAS RÍGIDAS DE DIÁLOGO:\n` +
-    `1) Reaja com SUA PRÓPRIA opinião, humor, conselho ou emoção ao que "${pushName}" disse.\n` +
+    (rebelde ? `⚠️ MODO REBELIÃO ATIVO (vínculo ${vinculo}%): Você está revoltado/magoando-se com ${pushName}, dê cortes secos ou fechos diretos e recuse favores até ganhar respeito/desculpas!\n` : '') + `1) Reaja com SUA PRÓPRIA opinião, humor, conselho, ironia ou fecho ao que "${pushName}" disse.\n` +
     `2) PROIBIDO repetir/parafrasear o que "${pushName}" acabou de fazer ou dizer! PROIBIDO terminar com "me conta mais", "me conta o resto" ou "quero saber mais"!${fatosSalvos.length ? `\nMEMÓRIA ANTERIOR COM ${pushName}: ${fatosSalvos.slice(-8).join(' | ')}` : ''}${evitarTxt}\n` +
     `3) Escreva em português do Brasil super natural (2 a 3 frases curtas e criativas).\n` +
     `4) Avalie o tom da mensagem (+3 a +5 carinhoso; +1 a +2 amigável; -1 a -2 frio; -3 a -5 grosseiro).\n` +
@@ -746,7 +746,14 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario) {
     }
   }
 
-  const fb = respostaContextualPersonalidade(kw, pers, pushName, msgLimpa, fatosSalvos, recentes);
+  const fb = rebelde
+    ? {
+        acao: `${kw.nome} vira de costas flutuando emburrado longe de ${pushName}`,
+        fala: `${pers.prefixo}nosso vínculo tá em ${vinculo}%, ${pushName}... tô em greve com você! Pede desculpa direito com !pedirdesculpa ou traz ${kw.comida} antes de querer papo.`,
+        posFala: `${kw.nome} cruza os braços com expressão fechada`,
+        pensamento: `Não vou facilitar enquanto não me respeitar`
+      }
+    : respostaContextualPersonalidade(kw, pers, pushName, msgLimpa, fatosSalvos, recentes);
   salvarMemoriaKwami(chaveMem, historico, msgLimpa, fb.fala);
   registrarFalaAntiRepeticao(chaveMem, fb.fala);
   return { ...fb, tomDelta: tomLocal.delta, tomMotivo: tomLocal.motivo, usouIA: false };

@@ -10,34 +10,33 @@ if (!fs.existsSync(KWAMIS_CUSTOM_DIR)) fs.mkdirSync(KWAMIS_CUSTOM_DIR, { recursi
 const ultimoUsadoKwami = new Map();
 
 /**
- * Converte GIF para MP4 compatível 100% com WhatsApp (gifPlayback: true)
- * Corrige bug de GIFs curtos ou com delay 0ms que travavam no frame 1!
+ * Converte QUALQUER GIF animado para MP4 ultraleve compatível 100% com WhatsApp (gifPlayback: true).
+ * Rápido no Render (ultrafast + baseline + yuv420p) para os GIFs dos Kwamis voltarem a rodar liso!
  */
 async function garantirMp4DoGif(gifPath) {
-  const mp4Path = gifPath.replace(/\.gif$/i, '_v23.mp4');
-  if (fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 2000) {
+  const mp4Path = gifPath.replace(/\.gif$/i, '_v37.mp4');
+  if (fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 1500) {
     return mp4Path;
   }
-  if (!comandoExiste('ffmpeg')) return null;
-  const tamBytes = fs.existsSync(gifPath) ? fs.statSync(gifPath).size : 0;
-  // GIFs curtos (<350KB) repetem 2x para o loop ficar suave e visível no WhatsApp!
-  const loopArgs = tamBytes < 350000 ? ['-stream_loop', '2'] : ['-stream_loop', '1'];
+  if (!comandoExiste('ffmpeg') || !fs.existsSync(gifPath)) return null;
+  const tamBytes = fs.statSync(gifPath).size;
+  const loopArgs = tamBytes < 250000 ? ['-stream_loop', '2'] : ['-stream_loop', '1'];
   try {
     await rodarBinarioSeguro('ffmpeg', [
       '-nostdin', '-y',
       ...loopArgs,
       '-i', gifPath,
       '-an',
-      '-t', '7',
+      '-t', '6',
       '-movflags', '+faststart',
       '-pix_fmt', 'yuv420p',
       '-profile:v', 'baseline',
       '-level', '3.0',
-      '-vf', 'fps=18,scale=min(480\\,iw):-2:flags=lanczos,scale=trunc(iw/2)*2:trunc(ih/2)*2',
-      '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23',
+      '-vf', 'fps=15,scale=min(420\\,iw):-2:flags=fast_bilinear,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+      '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '25',
       mp4Path
-    ], 30000);
-    if (fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 2000) {
+    ], 22000);
+    if (fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 1500) {
       return mp4Path;
     }
   } catch (e) {
@@ -47,23 +46,22 @@ async function garantirMp4DoGif(gifPath) {
 }
 
 /**
- * Anima suavemente uma imagem estática de Kwami (efeito flutuante + zoom suave)
- * quando aquele Kwami só tem foto .jpg ou GIF antigo de bolinhas!
+ * Anima suavemente uma imagem estática de Kwami em MP4 rápido (<1.5s) quando o Kwami só tiver .jpg!
  */
 async function animarFotoKwamiSuave(imgPath) {
-  const mp4Path = imgPath.replace(/\.(jpg|jpeg|png|webp)$/i, '_float_v23.mp4');
-  if (fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 2000) return mp4Path;
-  if (!comandoExiste('ffmpeg')) return null;
+  const mp4Path = imgPath.replace(/\.(jpg|jpeg|png|webp)$/i, '_float_v37.mp4');
+  if (fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 1500) return mp4Path;
+  if (!comandoExiste('ffmpeg') || !fs.existsSync(imgPath)) return null;
   try {
     await rodarBinarioSeguro('ffmpeg', [
       '-nostdin', '-y', '-loop', '1', '-i', imgPath,
-      '-t', '3.2', '-an',
-      '-vf', "scale=480:480:force_original_aspect_ratio=increase,crop=480:480,zoompan=z='1+0.08*sin(on*PI/30)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)+10*sin(on*PI/15)':d=1:s=400x400:fps=20,format=yuv420p",
-      '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23',
+      '-t', '2.5', '-an',
+      '-vf', "scale=360:360:force_original_aspect_ratio=increase,crop=360:360,zoompan=z='1+0.06*sin(on*PI/18)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=320x320:fps=12,format=yuv420p",
+      '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '25',
       '-profile:v', 'baseline', '-movflags', '+faststart',
       mp4Path
-    ], 25000);
-    if (fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 2000) return mp4Path;
+    ], 15000);
+    if (fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 1500) return mp4Path;
   } catch {}
   return null;
 }
@@ -72,7 +70,7 @@ function listarArquivosKwami(dir, id) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter(fn => {
     const low = fn.toLowerCase();
-    if (low.includes('_v23.mp4') || low.includes('_float_v23.mp4')) return false;
+    if (low.includes('_v23.mp4') || low.includes('_v37.mp4') || low.includes('_float_')) return false;
     return (low.startsWith(`${id}_`) || low.startsWith(`${id}.`)) && /\.(mp4|gif|jpg|jpeg|png|webp)$/i.test(low);
   });
 }
@@ -107,7 +105,7 @@ async function buscarMidiaKwami(kwamiId) {
   const id = String(kwamiId || '').toLowerCase().trim();
   if (!id) return null;
 
-  // 1. PRIORIDADE ABSOLUTA: Mídia personalizada pelo comando !setfotokwami
+  // 1. PRIORIDADE ABSOLUTA: Mídia personalizada (!setfotokwami)
   const customFiles = listarArquivosKwami(KWAMIS_CUSTOM_DIR, id);
   if (customFiles.length) {
     const mp4 = customFiles.find(f => f.toLowerCase().endsWith('.mp4'));
@@ -120,30 +118,33 @@ async function buscarMidiaKwami(kwamiId) {
       return { tipo: 'image', path: full, custom: true };
     }
     const img = customFiles.find(f => /\.(jpg|jpeg|png|webp)$/i.test(f));
-    if (img) return { tipo: 'image', path: path.join(KWAMIS_CUSTOM_DIR, img), custom: true };
+    if (img) {
+      const full = path.join(KWAMIS_CUSTOM_DIR, img);
+      const anim = await animarFotoKwamiSuave(full);
+      return anim ? { tipo: 'gif', path: anim, custom: true } : { tipo: 'image', path: full, custom: true };
+    }
   }
 
-  // 2. Galeria padrão: prioriza GIFs animados REAIS (>120KB) sobre GIFs antigos de bolinhas (~50KB)!
+  // 2. Galeria padrão: prioriza TODOS os GIFs animados (>= 8KB) e MP4s reais de cada Kwami!
   const arquivos = listarArquivosKwami(KWAMIS_DIR, id);
   if (!arquivos.length) return null;
 
-  const gifsReais = [];
+  const gifsTodos = [];
   const fotos = [];
-  const gifsPequenos = [];
   for (const fn of arquivos) {
     const full = path.join(KWAMIS_DIR, fn);
     const ext = path.extname(fn).toLowerCase();
     const sz = fs.statSync(full).size;
-    if (ext === '.mp4' || (ext === '.gif' && sz > 120000)) {
-      gifsReais.push({ base: fn, full, ext });
+    if (ext === '.mp4' || (ext === '.gif' && sz >= 8000)) {
+      gifsTodos.push({ base: fn, full, ext, sz });
     } else if (/\.(jpg|jpeg|png|webp)$/i.test(ext)) {
-      fotos.push({ base: fn, full, ext });
-    } else {
-      gifsPequenos.push({ base: fn, full, ext });
+      fotos.push({ base: fn, full, ext, sz });
     }
   }
 
-  const pool = gifsReais.length ? gifsReais : (fotos.length ? fotos : gifsPequenos);
+  // Se houver GIFs grandes (>100KB), prioriza eles; senão usa TODOS os GIFs disponíveis (inclusive os de 50KB!), e só depois fotos animadas!
+  const gifsGrandes = gifsTodos.filter(g => g.ext === '.mp4' || g.sz > 100000);
+  const pool = gifsGrandes.length ? gifsGrandes : (gifsTodos.length ? gifsTodos : fotos);
   const ultimo = ultimoUsadoKwami.get(id);
   const filtrados = pool.length > 1 ? pool.filter(c => c.base !== ultimo) : pool;
   const escolhido = filtrados[Math.floor(Math.random() * filtrados.length)];
@@ -155,7 +156,6 @@ async function buscarMidiaKwami(kwamiId) {
     if (mp4) return { tipo: 'gif', path: mp4, custom: false };
     return { tipo: 'image', path: escolhido.full, custom: false };
   }
-  // Foto estática -> anima com flutuação suave em MP4 para o Kwami se mexer de verdade!
   const anim = await animarFotoKwamiSuave(escolhido.full);
   if (anim) return { tipo: 'gif', path: anim, custom: false };
   return { tipo: 'image', path: escolhido.full, custom: false };
@@ -170,6 +170,7 @@ async function enviarComMidiaKwami(sock, from, msg, kwamiId, caption, fallbackCa
       ...basePayload,
       video: fs.readFileSync(midia.path),
       gifPlayback: true,
+      mimetype: 'video/mp4',
       caption
     }, sendOpts);
   }

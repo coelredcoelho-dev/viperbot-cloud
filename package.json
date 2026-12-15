@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "36.0.0",
-  "description": "ViperBot v36.0 - Menu Interativo WebApp Viperion (menu_2.gif), Arcade 36 Jogos Real-Time (1v1/2v2/Solo), ViperGuard Auto-Heal, Cards 100% Originais Viperion (Play/LastFM/Partidas/Pokedex), Stalkers Universais (FF/TikTok/Insta/YT/MC/GH/Roblox), Fix Downloads & Kwamis, 25 Carreiras & Zero Diniz",
+  "version": "37.0.0",
+  "description": "ViperBot v37.0 - Fix Render Deploy, Kwamis Vivos 3.0 (!personalidade, !kwami, !opinar, !reclamar, !fofoca, !fechokwami, !unificar, Modo Rebeliao <30% & GIFs Restaurados), Menu WebApp Viperion & Arcade 36 Jogos Live",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

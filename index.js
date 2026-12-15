@@ -104,7 +104,7 @@ const {
 } = require('./modules/segurancaV21');
 const { handleListasComandosV21, ALL_LISTAS_COMMANDS } = require('./modules/listasComandosV21');
 const { handleComemoracoesV22, iniciarRotinaAniversarios, ALL_COMEMORACOES_V22_COMMANDS } = require('./modules/comemoracoesV22');
-const { handleKwamiV22, ALL_KWAMI_V22_COMMANDS } = require('./modules/kwamiV22');
+const { handleKwamiV22, ALL_KWAMI_V22_COMMANDS, registrarMsgGrupoKwami } = require('./modules/kwamiV22');
 const { handleJogosV23, verificarRespostaJogosV23, ALL_JOGOS_V23_COMMANDS } = require('./modules/jogosV23');
 const { handleRedesSociaisV23, detectarResponderTwitterNatural, ALL_REDES_V23_COMMANDS } = require('./modules/redesSociaisV23');
 const { handlePetsV23, ALL_PETS_V23_COMMANDS } = require('./modules/petsV23');
@@ -575,7 +575,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v36.0 WebApp Menu, 36 Jogos Live, Stalkers Pro & Auto-Heal conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v37.0 Kwamis Vivos 3.0, Rebelião, GIFs Restaurados & WebApp Arcade conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -666,10 +666,13 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       // Detecta prefixo configurado no grupo (ou '!' como fallback seguro)
       const usouPrefixoGrupo = texto.startsWith(prefixoGrupo);
       const usouExclamacao = prefixoGrupo !== '!' && texto.startsWith('!');
-      const usouBarraKwami = /^\/(opinar|reclamar|surpreender|preferencias|preferências|humor|humorkwami)\b/i.test(texto);
+      const usouBarraKwami = /^\/(opinar|reclamar|fofoca|kwami|personalidade|fechokwami|conselhokwami|pedirdesculpa|carinho|caladokwami|imobilizar|unificar|despertarpoder|surpreender|preferencias|preferências|humor|humorkwami)\b/i.test(texto);
       const ehComando = usouPrefixoGrupo || usouExclamacao || usouBarraKwami;
 
       if (!ehComando) {
+        // 00. Memória de contexto do grupo para os Kwamis (!reclamar, !fofoca, !kwami, !opinar)
+        try { registrarMsgGrupoKwami(from, pushName, texto); } catch {}
+
         // 0A. Sistema AFK (avisa quando marcam alguém AFK ou quando volta!)
         try { await processarAfkMensagemV33(sock, from, msg, sender, pushName, texto); } catch {}
 
