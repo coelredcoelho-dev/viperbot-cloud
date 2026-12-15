@@ -111,7 +111,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v37 · Kwamis Vivos 3.0, WebApp Arcade & Fix Render 24h</h1>
+  <h1>🐍 ViperBot v38 · Voz IA BR, Design Futurístico & Stalkers Pro 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -130,9 +130,9 @@ function htmlPainel() {
 
   <div class="card" style="border-color:#48f5c7;">
     <h3>🌐 Portais Interativos WebApp (Viperion)</h3>
-    <p class="muted">Abra o Menu Interativo Web com busca e envio direto pro WhatsApp ou a Arena de 36 Jogos em Tempo Real (1v1 / 2v2 / Solo):</p>
+    <p class="muted">Abra o Menu Interativo Web com busca e envio direto pro WhatsApp ou a Arena de 37 Jogos em Tempo Real (1v1 / 2v2 / Solo):</p>
     <a href="/app/menu" style="display:block;text-decoration:none;"><button type="button">🐍 Abrir Menu Interativo WebApp (/app/menu)</button></a>
-    <a href="/app/jogos" style="display:block;text-decoration:none;"><button type="button" class="sec" style="border-color:#38bdf8;color:#7dd3fc;">🎮 Abrir Arcade de 36 Jogos Live (/app/jogos)</button></a>
+    <a href="/app/jogos" style="display:block;text-decoration:none;"><button type="button" class="sec" style="border-color:#38bdf8;color:#7dd3fc;">🎮 Abrir Arcade de 37 Jogos Live (/app/jogos)</button></a>
   </div>
 
   <div class="card" id="cardParear">
@@ -410,11 +410,31 @@ async function handleRequest(req, res) {
   const rota = urlObj.pathname;
 
   // ==================== ROTAS WEBAPP v36 (MENU INTERATIVO + 36 JOGOS REAL-TIME + SALAS LIVE!) ====================
-  if (rota === '/assets/menu_2.gif' || rota === '/assets/menu_intergalactic.jpg' || rota === '/assets/menu.gif') {
+  if (/^\/assets\/(menu_luka\.mp4|menu_luka_poster\.jpg|menu_luka_logo\.jpg|menu_2\.gif|menu_intergalactic\.jpg|menu\.gif)$/.test(rota)) {
     const abs = path.join(__dirname, '..', rota.replace(/^\//, ''));
     if (fs.existsSync(abs)) {
-      const mime = rota.endsWith('.gif') ? 'image/gif' : 'image/jpeg';
-      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=86400' });
+      const stat = fs.statSync(abs);
+      const mime = rota.endsWith('.mp4') ? 'video/mp4' : (rota.endsWith('.gif') ? 'image/gif' : 'image/jpeg');
+      const range = req.headers.range;
+      if (range && rota.endsWith('.mp4')) {
+        const parts = range.replace(/bytes=/, '').split('-');
+        const start = parseInt(parts[0], 10);
+        const end = parts[1] ? parseInt(parts[1], 10) : stat.size - 1;
+        res.writeHead(206, {
+          'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': (end - start) + 1,
+          'Content-Type': mime,
+          'Cache-Control': 'public, max-age=86400'
+        });
+        return fs.createReadStream(abs, { start, end }).pipe(res);
+      }
+      res.writeHead(200, {
+        'Content-Type': mime,
+        'Content-Length': stat.size,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'public, max-age=86400'
+      });
       return fs.createReadStream(abs).pipe(res);
     }
     res.writeHead(404); return res.end('Not found');
@@ -485,7 +505,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v37 Cloud',
+      bot: 'ViperBot v38 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

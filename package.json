@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "37.0.0",
-  "description": "ViperBot v37.0 - Fix Render Deploy, Kwamis Vivos 3.0 (!personalidade, !kwami, !opinar, !reclamar, !fofoca, !fechokwami, !unificar, Modo Rebeliao <30% & GIFs Restaurados), Menu WebApp Viperion & Arcade 36 Jogos Live",
+  "version": "38.0.0",
+  "description": "ViperBot v38.0 - Estudio Voz IA Dublagem BR (!vozluka & !vozia), Design Futuristico Sem Hex-Boxes, Fix Stalkers (TikTok/Insta/YT/MC 3D Skin + Head), Kwamis Lacradores + Auto-Fecho Natural, WebApp Menu Luka Video + In-App WebView & Viper Dash",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

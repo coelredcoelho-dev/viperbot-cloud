@@ -2,11 +2,18 @@ const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, escolher } = require('../utils/natal');
 const { chamarLLMReal } = require('../utils/kwamiAI');
 const { resolverJidUnificado, resolverNomeLimpo } = require('../utils/jidResolver');
+const { enviarInterativo, botaoRapido, botaoUrl } = require('../utils/interactive');
+const { getBaseUrlPublica } = require('./webAppV36');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const dashAtivos = new Map();
 const {
   gerarCardAnagramaDesafioV32,
   gerarCardAnagramaResolvidoV32,
   gerarCardJuizV32,
   gerarCardDinoV32,
+  gerarCardViperDashV38,
   gerarCardShippoV32
 } = require('../utils/cardsV32');
 
@@ -18,7 +25,7 @@ const ALL_JOGOS_V32_COMMANDS = [
   // Jogos com Juiz IA
   'tribunal', 'acusar', 'defesa', 'veredito', 'debater', 'sobreviveria', 'juiz',
   // Dino Interativo
-  'dino', 'dinopular', 'dinoabaixar', 'dinocorrer', 'dinorank',
+  'dino', 'dinopular', 'dinoabaixar', 'dinocorrer', 'dinorank', 'viperdash', 'sonic', 'speedydash', 'dashboost', 'dashpular',
   // Shippo / Dupla HD
   'dupla', 'shippo'
 ];
@@ -410,6 +417,84 @@ async function handleJogosV32(cmd, ctx) {
       const frase = `💥 BATEU NO ${st.obstaculo === 'cacto' ? 'CACTO' : 'PTERODÁCTILO'}! Pontuação final: ${st.pontos} (+${premio} Golds)`;
       const card = await gerarCardDinoV32({ jogador: nome, pontos: st.pontos, obstaculo: st.obstaculo, estado: 'morto', frase });
       await sock.sendMessage(from, card ? { image: card, caption: decorarNatal('🦖 Game Over!', frase) } : { text: frase }, { quoted: msg });
+    }
+    return true;
+  }
+
+  // ==================== 4B. VIPER DASH / SONIC JOGÁVEL DENTRO DA MENSAGEM (COM BOTÕES CLICÁVEIS + LINK 60FPS!) ====================
+  if (['viperdash', 'sonic', 'speedydash', 'dashboost', 'dashpular'].includes(cmd)) {
+    const dk = `${from}:${unif}`;
+    const baseWeb = getBaseUrlPublica();
+    const urlDash60 = `${baseWeb}/app/jogo/viperdash`;
+
+    const enviarFrameDash = async (cardBuf, bodyTxt, vivo) => {
+      let tmpImg = null;
+      if (cardBuf) {
+        tmpImg = path.join(os.tmpdir(), `vdash_${Date.now()}_${Math.random().toString(36).slice(2,5)}.png`);
+        fs.writeFileSync(tmpImg, cardBuf);
+      }
+      try {
+        const btns = vivo
+          ? [botaoRapido('⚡ BOOST (+Rings)', '!dashboost'), botaoRapido('⬆️ JUMP (Pular)', '!dashpular'), botaoUrl('🕹️ Jogar 60fps Live', urlDash60)]
+          : [botaoRapido('🔄 Jogar de Novo', '!viperdash'), botaoUrl('🕹️ Abrir 60fps Live', urlDash60)];
+        await enviarInterativo(sock, from, msg, {
+          mediaPath: tmpImg,
+          bodyText: bodyTxt,
+          footerText: '∞ ViperBot · Viper Dash Interativo',
+          buttons: btns
+        });
+      } finally {
+        try { if (tmpImg && fs.existsSync(tmpImg)) fs.unlinkSync(tmpImg); } catch {}
+      }
+    };
+
+    if (['viperdash', 'sonic', 'speedydash'].includes(cmd)) {
+      const perigo = escolher(['ring', 'laser', 'ring']);
+      const st = { rings: 0, score: 0, speed: 1.0, perigo, vivo: true };
+      dashAtivos.set(dk, st);
+      const aviso = perigo === 'laser' ? 'LASER VERMELHO! Toque em JUMP para pular!' : 'RINGS NA PISTA! Toque em BOOST para acelerar!';
+      const card = await gerarCardViperDashV38({ jogador: nome, ...st, estado: 'vivo', aviso });
+      await enviarFrameDash(card, `⚡ *VIPER DASH INICIADO!*\n${aviso}\n▸ Rings: *0* │ Score: *0*`, true);
+      return true;
+    }
+
+    const st = dashAtivos.get(dk);
+    if (!st || !st.vivo) {
+      await sock.sendMessage(from, { text: decorarNatal('⚡ Viper Dash', 'Inicie a corrida primeiro com *!viperdash* ou *!sonic*!') }, { quoted: msg });
+      return true;
+    }
+
+    const acertou = (st.perigo === 'laser' && cmd === 'dashpular')
+      || (st.perigo === 'boss' && cmd === 'dashboost')
+      || (st.perigo === 'ring' && (cmd === 'dashboost' || cmd === 'dashpular'));
+
+    if (acertou) {
+      const ganhoR = cmd === 'dashboost' ? Math.floor(Math.random() * 8) + 6 : Math.floor(Math.random() * 4) + 3;
+      st.rings += ganhoR;
+      st.score += ganhoR * 35;
+      st.speed = +(Math.min(4.5, st.speed + 0.2)).toFixed(1);
+      st.perigo = (st.rings > 0 && st.rings % 25 < 7) ? 'boss' : escolher(['ring', 'laser', 'ring']);
+      const aviso = st.perigo === 'laser'
+        ? `+${ganhoR} Rings! CUIDADO: LASER VERMELHO — Toque em JUMP!`
+        : (st.perigo === 'boss' ? `BOSS APARECEU! Toque em BOOST para atacar o Boss!` : `+${ganhoR} Rings coletados! Toque em BOOST ou JUMP!`);
+      const card = await gerarCardViperDashV38({ jogador: nome, ...st, estado: 'vivo', aviso });
+      await enviarFrameDash(card, `⚡ *${nome}* · Rings: *${st.rings}* │ Score: *${st.score}* │ *${st.speed}x*\n${aviso}`, true);
+    } else {
+      const perda = Math.max(1, Math.round(st.rings * 0.25));
+      st.rings = Math.max(0, st.rings - perda);
+      if (st.rings <= 0) {
+        st.vivo = false;
+        dashAtivos.delete(dk);
+        const premio = Math.round(st.score * 0.4);
+        if (premio > 0) darGoldsRapido(sender, premio, nome);
+        const card = await gerarCardViperDashV38({ jogador: nome, ...st, estado: 'morto', aviso: `ACERTOU O OBSTÁCULO! Score Final: ${st.score} (+${premio} Golds)` });
+        await enviarFrameDash(card, `💥 *FIM DE CORRIDA!*\n🏆 Score: *${st.score}* (+${premio} Golds)`, false);
+      } else {
+        st.perigo = escolher(['ring', 'laser']);
+        const aviso = `Bateu! Perdeu ${perda} rings (restam ${st.rings})! Continue correndo!`;
+        const card = await gerarCardViperDashV38({ jogador: nome, ...st, estado: 'vivo', aviso });
+        await enviarFrameDash(card, `⚠️ *Quase!* Restam *${st.rings} rings* — ${st.perigo === 'laser' ? 'PULE o laser!' : 'Use BOOST!'}`, true);
+      }
     }
     return true;
   }

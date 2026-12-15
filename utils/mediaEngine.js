@@ -1430,16 +1430,19 @@ async function buscarTikTokSearch(query) {
     if (hit) return hit;
   } catch {}
 
-  // 3. Public TikTok Search Relay (Siputzx / Agatz)
+  // 3. Public TikTok Search Relays (Delirius / Siputzx / Vreden / Ryzendesu / Agatz)
   for (const ep of [
+    `https://delirius-apiofc.vercel.app/search/tiktoksearch?query=${encodeURIComponent(q)}`,
     `https://api.siputzx.my.id/api/s/tiktok?query=${encodeURIComponent(q)}`,
+    `https://api.vreden.my.id/api/tiktoksearch?query=${encodeURIComponent(q)}`,
+    `https://api.ryzendesu.vip/api/search/tiktok?query=${encodeURIComponent(q)}`,
     `https://api.agatz.xyz/api/tiktoksearch?message=${encodeURIComponent(q)}`
   ]) {
     try {
       const { data } = await axios.get(ep, { headers: { 'User-Agent': 'ViperBot/36.0' }, timeout: 12000 });
-      const arr = Array.isArray(data?.data) ? data.data : (data?.data?.no_watermark ? [data.data] : []);
+      const rawList = data?.meta || data?.result || data?.data; const arr = Array.isArray(rawList) ? rawList : (rawList?.no_watermark ? [rawList] : []);
       for (const item of arr.slice(0, 3)) {
-        const u = item.play || item.no_watermark || item.video || item.url;
+        const u = item.hd || item.wm || item.play || item.no_watermark || item.video || item.url;
         if (!u || !/^https?:\/\//i.test(u)) continue;
         const r = await axios.get(u, { responseType: 'arraybuffer', timeout: 25000 });
         const buf = Buffer.from(r.data);

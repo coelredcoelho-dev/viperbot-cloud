@@ -13,6 +13,7 @@ const GAMES_CATALOG_V36 = [
   { slug: 'sudoku',       nome: 'Sudoku Relâmpago 6×6',    cat: 'tabuleiro', modos: ['solo'],        icone: '🧩', desc: 'Complete a grade 6×6 sem repetir números em linhas ou blocos' },
 
   // Arcade 60fps em HTML5 Canvas
+  { slug: 'viperdash',    nome: 'Viper Dash (Speedy Run)', cat: 'arcade',    modos: ['solo'],        icone: '⚡', desc: 'Corra a 60fps coletando rings, use BOOST e pule o laser vermelho + Boss!' },
   { slug: 'pong',         nome: 'Cyber Pong',              cat: 'arcade',    modos: ['1v1', 'solo'], icone: '🏓', desc: 'Pong 60fps em Canvas com bola acelerada e física neon' },
   { slug: 'airhockey',    nome: 'Air Hockey Neon',         cat: 'arcade',    modos: ['1v1', 'solo'], icone: '🏒', desc: 'Mesa de Air Hockey em Canvas — marque 7 gols primeiro!' },
   { slug: 'snake',        nome: 'Snake Viperion',          cat: 'arcade',    modos: ['solo'],        icone: '🐍', desc: 'Cobra bioluminescente 60fps com combos e velocidade progressiva' },

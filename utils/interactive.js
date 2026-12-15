@@ -184,9 +184,22 @@ function botaoUrl(textoVisivel, url) {
     buttonParamsJson: JSON.stringify({
       display_text: textoVisivel,
       url,
-      merchant_url: url
+      merchant_url: url,
+      webview_presentation: 'full'
     })
   };
 }
 
-module.exports = { enviarInterativo, botaoLista, botaoRapido, botaoUrl, garantirJpegCompat };
+function botaoWebView(textoVisivel, url) {
+  return {
+    name: 'cta_url',
+    buttonParamsJson: JSON.stringify({
+      display_text: textoVisivel,
+      url,
+      merchant_url: url,
+      webview_presentation: 'full'
+    })
+  };
+}
+
+module.exports = { enviarInterativo, botaoLista, botaoRapido, botaoUrl, botaoWebView, garantirJpegCompat };

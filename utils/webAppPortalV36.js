@@ -118,14 +118,20 @@ function getTemaWeb(temaKey) {
 function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = '' } = {}) {
   const t = getTemaWeb(tema);
   const numLimpo = String(botNumero || botState.numeroConectado || process.env.NUMERO || '').replace(/\D/g, '');
-  const heroMedia = tema === 'intergalactic' ? '/assets/menu_intergalactic.jpg' : '/assets/menu_2.gif';
+  const isInter = tema === 'intergalactic';
+  const posterUrl = isInter ? '/assets/menu_intergalactic.jpg' : '/assets/menu_luka_poster.jpg';
+  const logoUrl = isInter ? '/assets/menu_intergalactic.jpg' : '/assets/menu_luka_logo.jpg';
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-<title>${t.title} · Menu Interativo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="${t.bg1}" />
+<meta property="og:title" content="${t.title} · Menu Interativo" />
+<meta property="og:description" content="Explore todos os comandos, pesquise em tempo real e jogue 37 jogos live no ViperBot v38!" />
+<meta property="og:image" content="${posterUrl}" />
+<title>${t.title} · Menu Interativo v38</title>
 <style>
   :root {
     --bg1: ${t.bg1}; --bg2: ${t.bg2}; --card: ${t.card};
@@ -133,157 +139,116 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    background: radial-gradient(circle at top right, var(--bg2), var(--bg1) 65%);
-    color: #f1f5f9; min-height: 100vh; padding-bottom: 70px;
+    margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at 15% -10%, var(--bg2), var(--bg1) 58%), #02080f;
+    color: #f8fafc; min-height: 100vh; padding-bottom: 76px;
   }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 14px; }
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 10px 4px 14px;
-  }
-  .brand { display: flex; align-items: center; gap: 11px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 14px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 2px 14px; }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
   .brand-logo {
-    width: 44px; height: 44px; border-radius: 14px; object-fit: cover;
-    border: 2px solid var(--acc); box-shadow: 0 0 14px rgba(72,245,199,0.35);
+    width: 44px; height: 44px; border-radius: 14px; object-fit: cover; flex-shrink: 0;
+    border: 2px solid var(--acc); box-shadow: 0 0 18px rgba(72,245,199,0.4); background: #082032;
   }
-  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; color: #fff; }
-  .brand small { display: block; font-size: 11px; letter-spacing: 1.4px; color: var(--acc); font-weight: 700; }
-  .pills-top { display: flex; gap: 6px; align-items: center; }
+  .brand h1 { margin: 0; font-size: 17px; font-weight: 900; color: #fff; white-space: nowrap; }
+  .brand small { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: var(--acc); font-weight: 800; }
+  .pills-top { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
   .pill {
-    padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    background: var(--card); border: 1px solid var(--border); color: #e2e8f0;
+    padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+    background: rgba(8,27,39,0.85); border: 1px solid var(--border); color: #e2e8f0;
   }
-  .pill.acc { background: var(--badge); border-color: var(--acc); color: var(--acc); }
+  .pill.acc { background: var(--badge); border-color: var(--acc); color: var(--acc); box-shadow: 0 0 12px rgba(72,245,199,0.18); }
 
-  /* Hero Banner com GIF do Luka / Intergalactic */
   .hero {
-    position: relative; border-radius: 22px; overflow: hidden;
+    position: relative; border-radius: 24px; overflow: hidden;
     border: 1.5px solid var(--acc); margin-bottom: 14px;
-    min-height: 205px; display: flex; flex-direction: column; justify-content: flex-end;
-    box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    min-height: 224px; display: flex; flex-direction: column; justify-content: flex-end;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.58), 0 0 28px rgba(72,245,199,0.16);
+    background: linear-gradient(135deg, #062133, #11153a);
   }
-  .hero-bg {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    filter: brightness(0.68) saturate(1.15);
-  }
-  .hero-grad {
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(3,16,24,0.22) 0%, rgba(3,16,24,0.72) 55%, rgba(3,16,24,0.96) 100%);
-  }
-  .hero-top-row {
-    position: absolute; top: 12px; left: 12px; right: 12px;
-    display: flex; justify-content: space-between; z-index: 2;
-  }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.76) saturate(1.18); }
+  .hero-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,10,18,0.18) 0%, rgba(2,10,18,0.55) 48%, rgba(2,10,18,0.95) 100%); }
+  .hero-top-row { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; z-index: 2; gap: 8px; }
   .hero-tag {
-    padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
-    background: rgba(3,16,24,0.72); border: 1px solid var(--acc); color: var(--acc);
-    backdrop-filter: blur(6px);
+    padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: rgba(2,12,20,0.72); border: 1px solid rgba(72,245,199,0.65); color: var(--acc); backdrop-filter: blur(8px);
   }
   .hero-body { position: relative; z-index: 2; padding: 16px; }
-  .hero-body h2 { margin: 0 0 4px; font-size: 25px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
-  .hero-body p { margin: 0 0 12px; font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+  .hero-body h2 {
+    margin: 0 0 4px; font-size: 26px; font-weight: 900; letter-spacing: -0.3px;
+    background: linear-gradient(90deg, #ffffff, var(--acc)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-body p { margin: 0 0 12px; font-size: 13px; color: #dbeafe; line-height: 1.42; }
   .hero-chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip {
-    padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 700;
-    background: rgba(8,27,39,0.85); border: 1px solid var(--border); color: #f8fafc;
-    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 12px; border-radius: 12px; font-size: 12px; font-weight: 800;
+    background: rgba(5,18,28,0.86); border: 1px solid var(--border); color: #f8fafc;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px; backdrop-filter: blur(6px);
   }
-  .chip.glow { border-color: var(--acc); color: var(--acc); background: rgba(6,61,52,0.75); }
+  .chip.glow { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #03111a; border: none; box-shadow: 0 4px 16px rgba(72,245,199,0.32); }
 
-  /* Search & Category Tabs */
   .search-box {
     display: flex; align-items: center; gap: 10px;
-    background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
-    padding: 12px 14px; margin-bottom: 12px;
+    background: rgba(8,27,39,0.78); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 12px 15px; margin-bottom: 12px; backdrop-filter: blur(8px);
   }
-  .search-box:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(72,245,199,0.14); }
-  .search-box input {
-    flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 15px;
-  }
-  .tabs {
-    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
-    scrollbar-width: none;
-  }
+  .search-box:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(72,245,199,0.16); }
+  .search-box input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 15px; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
-    flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    background: var(--card); border: 1px solid var(--border); color: #cbd5e1;
+    flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: rgba(8,27,39,0.85); border: 1px solid var(--border); color: #cbd5e1;
     cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.18s;
   }
-  .tab.active {
-    background: linear-gradient(135deg, var(--acc), var(--acc2));
-    color: #04131c; border-color: transparent;
-  }
-  .tab .cnt { opacity: 0.8; font-size: 11px; }
+  .tab.active { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #03111a; border-color: transparent; box-shadow: 0 4px 14px rgba(72,245,199,0.3); }
+  .tab .cnt { font-size: 11px; opacity: 0.85; padding: 1px 6px; border-radius: 999px; background: rgba(0,0,0,0.22); }
 
-  /* Category Header Card */
   .cat-head {
-    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    background: linear-gradient(135deg, rgba(8,27,39,0.92), rgba(14,34,54,0.88));
+    border: 1px solid var(--border); border-radius: 18px;
     padding: 14px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .cat-head h3 { margin: 0 0 3px; font-size: 17px; color: #fff; }
-  .cat-head p { margin: 0; font-size: 12.5px; color: #94a3b8; }
+  .cat-head h3 { margin: 0 0 3px; font-size: 16.5px; color: #fff; }
+  .cat-head p { margin: 0; font-size: 12px; color: #94a3b8; }
 
-  /* 2-Column Command Grid */
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
   .cmd-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 12px; cursor: pointer; transition: 0.16s; position: relative;
-    display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(160deg, rgba(9,29,43,0.92), rgba(5,17,26,0.96));
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 12px 13px; cursor: pointer; transition: 0.16s;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .cmd-card:hover, .cmd-card:active { border-color: var(--acc); transform: translateY(-2px); background: #0c2434; }
-  .cmd-name {
-    font-size: 14.5px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px;
-    margin-bottom: 4px; word-break: break-word;
-  }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); flex-shrink: 0; }
-  .cmd-desc {
-    font-size: 12px; color: #94a3b8; line-height: 1.35;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
+  .cmd-card:hover, .cmd-card:active { border-color: var(--acc); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(72,245,199,0.14); }
+  .cmd-left { min-width: 0; flex: 1; }
+  .cmd-name { font-size: 14px; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; word-break: break-word; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 8px var(--acc); flex-shrink: 0; }
+  .cmd-desc { font-size: 11.5px; color: #94a3b8; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .chev { color: var(--acc); opacity: 0.65; font-size: 18px; font-weight: 800; flex-shrink: 0; }
 
-  /* Modal when clicking a command */
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(5px);
-    display: none; align-items: flex-end; justify-content: center; z-index: 99; padding: 14px;
-  }
+  .modal-bg { position: fixed; inset: 0; background: rgba(2,8,14,0.78); backdrop-filter: blur(8px); display: none; align-items: flex-end; justify-content: center; z-index: 99; padding: 14px; }
   .modal-bg.open { display: flex; }
-  .modal {
-    width: 100%; max-width: 520px; background: #071925; border: 1.5px solid var(--acc);
-    border-radius: 24px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-  }
-  .modal h3 { margin: 0 0 6px; font-size: 21px; color: var(--acc); }
+  .modal { width: 100%; max-width: 520px; background: linear-gradient(180deg, #092030, #04101a); border: 1.5px solid var(--acc); border-radius: 24px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+  .modal h3 { margin: 0 0 6px; font-size: 22px; color: var(--acc); }
   .modal p { margin: 0 0 14px; font-size: 14px; color: #e2e8f0; line-height: 1.45; }
-  .modal input {
-    width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
-    background: #031018; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none;
-  }
+  .modal input { width: 100%; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border); background: #020a12; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none; }
+  .modal input:focus { border-color: var(--acc); }
   .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn {
-    flex: 1; min-width: 120px; padding: 12px; border-radius: 13px; border: none;
-    font-weight: 800; font-size: 14px; cursor: pointer; text-align: center; text-decoration: none;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  }
+  .btn { flex: 1; min-width: 120px; padding: 12px; border-radius: 13px; border: none; font-weight: 800; font-size: 14px; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .btn-wa { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; }
-  .btn-cp { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #04131c; }
-  .btn-sec { background: #102a3b; color: #e2e8f0; border: 1px solid var(--border); }
-  .toast {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: var(--acc); color: #04131c; padding: 10px 18px; border-radius: 999px;
-    font-weight: 800; font-size: 13px; display: none; z-index: 120;
-  }
+  .btn-cp { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #03111a; }
+  .btn-sec { background: #0c2233; color: #e2e8f0; border: 1px solid var(--border); }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--acc); color: #03111a; padding: 10px 18px; border-radius: 999px; font-weight: 900; font-size: 13px; display: none; z-index: 120; box-shadow: 0 6px 20px rgba(72,245,199,0.4); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
     <div class="brand">
-      <img class="brand-logo" src="${heroMedia}" alt="ViperBot" />
+      <img class="brand-logo" src="${logoUrl}" onerror="this.src='/assets/menu_luka_poster.jpg'" alt="ViperBot" />
       <div>
         <h1>ViperBot · ∞</h1>
-        <small>MENU INTERATIVO VIPERION</small>
+        <small>MENU FUTURÍSTICO VIPERION</small>
       </div>
     </div>
     <div class="pills-top">
@@ -293,32 +258,35 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
   </div>
 
   <div class="hero">
-    <img class="hero-bg" src="${heroMedia}" alt="Capa Viperion" />
+    ${isInter
+      ? `<img class="hero-bg" src="/assets/menu_intergalactic.jpg" alt="Intergalactic" />`
+      : `<video class="hero-bg" autoplay loop muted playsinline poster="/assets/menu_luka_poster.jpg"><source src="/assets/menu_luka.mp4" type="video/mp4" /></video>`
+    }
     <div class="hero-grad"></div>
     <div class="hero-top-row">
-      <span class="hero-tag">🐍 MENU VIPERION · TEMPO RESSONADO</span>
+      <span class="hero-tag">🐍 VIPERION · v38 PRO</span>
       <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
     </div>
     <div class="hero-body">
-      <h2>ViperBot v36</h2>
-      <p>Escolha uma categoria, pesquise qualquer função ou toque em um comando para enviar direto no WhatsApp!</p>
+      <h2>ViperBot v38</h2>
+      <p>Toque em qualquer comando para ver detalhes, copiar ou enviar direto pro WhatsApp — e teste o novo Estúdio de Vozes BR (!vozluka / !vozia)!</p>
       <div class="hero-chips">
         <span class="chip" id="chipCats">📂 Categorias</span>
-        <span class="chip">⚡ Toque para enviar</span>
-        <a class="chip glow" href="/app/jogos?tema=${tema}">🎮 Abrir 36 Jogos Live →</a>
+        <span class="chip">🎙️ Voz IA BR</span>
+        <a class="chip glow" href="/app/jogos?tema=${tema}">🎮 Abrir 37 Jogos Live →</a>
       </div>
     </div>
   </div>
 
   <div class="search-box">
     <span>🔎</span>
-    <input id="inpBusca" placeholder="Buscar comando ou função (ex: play, figurinha, pokemon, warn)..." oninput="renderizar()" />
+    <input id="inpBusca" placeholder="Buscar comando ou função (ex: vozluka, vozia, play, stalktt)..." oninput="renderizar()" />
   </div>
 
   <div class="tabs" id="tabsBar"></div>
 
   <div class="cat-head" id="catHead">
-    <div><h3 id="catTit">Carregando...</h3><p id="catSub">Aguarde um segundo</p></div>
+    <div><h3 id="catTit">Carregando...</h3><p id="catSub">Preparando comandos...</p></div>
     <span class="pill acc" id="catCnt">0</span>
   </div>
 
@@ -329,7 +297,7 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
   <div class="modal">
     <h3 id="mCmd">!comando</h3>
     <p id="mDesc">Descrição</p>
-    <input id="mExtra" placeholder="Argumento opcional (ex: nome da música, @pessoa, texto)..." oninput="atualizarLinksModal()" />
+    <input id="mExtra" placeholder="Argumento opcional (ex: nome da música, @pessoa, frase)..." oninput="atualizarLinksModal()" />
     <div class="btn-row">
       <a class="btn btn-wa" id="btnWa" target="_blank" href="#">⚡ Enviar no WhatsApp</a>
       <button class="btn btn-cp" onclick="copiarComandoModal()">📋 Copiar</button>
@@ -350,15 +318,9 @@ let activeIdx = 0;
 let favs = JSON.parse(localStorage.getItem('viper_favs') || '[]');
 let modalCmdObj = null;
 
-function toast(msg){
-  const el = document.getElementById('toast');
-  el.textContent = msg; el.style.display = 'block';
-  setTimeout(()=> el.style.display = 'none', 1800);
-}
-
-function atualizarBadgeFavs(){
-  document.getElementById('lblFavs').textContent = '★ ' + favs.length + ' SALVOS';
-}
+function toast(msg){ const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block'; setTimeout(()=> el.style.display = 'none', 1800); }
+function atualizarBadgeFavs(){ document.getElementById('lblFavs').textContent = '★ ' + favs.length + ' SALVOS'; }
+function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 async function carregar(){
   const r = await fetch('/api/menu-data');
@@ -372,30 +334,13 @@ async function carregar(){
 }
 
 function renderTabs(){
-  const bar = document.getElementById('tabsBar');
-  bar.innerHTML = CATS.map((c, i) =>
+  document.getElementById('tabsBar').innerHTML = CATS.map((c, i) =>
     '<button class="tab ' + (i === activeIdx ? 'active' : '') + '" onclick="selecionarCat(' + i + ')">' +
     escapeHtml(c.nome.slice(0, 22)) + ' <span class="cnt">' + c.cmds.length + '</span></button>'
   ).join('');
 }
-
-function selecionarCat(i){
-  activeIdx = i;
-  document.getElementById('inpBusca').value = '';
-  renderTabs();
-  renderizar();
-}
-
-function verFavoritos(){
-  if (!favs.length) { toast('Toque em um comando e salve nos favoritos!'); return; }
-  activeIdx = -1;
-  renderTabs();
-  renderizar();
-}
-
-function escapeHtml(s){
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
+function selecionarCat(i){ activeIdx = i; document.getElementById('inpBusca').value = ''; renderTabs(); renderizar(); }
+function verFavoritos(){ if (!favs.length) { toast('Toque em um comando e salve nos favoritos!'); return; } activeIdx = -1; renderTabs(); renderizar(); }
 
 function renderizar(){
   const q = (document.getElementById('inpBusca').value || '').toLowerCase().trim();
@@ -405,20 +350,17 @@ function renderizar(){
     for (const c of CATS) {
       for (const item of c.cmds) {
         if (vistos.has(item.cmd)) continue;
-        if (item.cmd.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)) {
-          vistos.add(item.cmd);
-          lista.push(item);
-        }
+        if (item.cmd.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)) { vistos.add(item.cmd); lista.push(item); }
       }
     }
     document.getElementById('catTit').textContent = '🔎 Busca: "' + q + '"';
-    document.getElementById('catSub').textContent = 'Resultados encontrados em todo o ViperBot';
+    document.getElementById('catSub').textContent = 'Resultados instantâneos em todo o ViperBot';
   } else if (activeIdx === -1) {
     const todosMap = new Map();
     CATS.forEach(c => c.cmds.forEach(it => todosMap.set(it.cmd, it)));
     lista = favs.map(k => todosMap.get(k) || { cmd: k, desc: 'Comando salvo nos favoritos' });
     document.getElementById('catTit').textContent = '★ Meus Comandos Favoritos';
-    document.getElementById('catSub').textContent = 'Acesso rápido aos seus comandos salvos';
+    document.getElementById('catSub').textContent = 'Acesso rápido aos seus favoritos';
   } else {
     const c = CATS[activeIdx] || { nome: 'Menu', sub: '', cmds: [] };
     lista = c.cmds;
@@ -428,14 +370,11 @@ function renderizar(){
 
   document.getElementById('catCnt').textContent = lista.length;
   const grid = document.getElementById('cmdGrid');
-  if (!lista.length) {
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px;color:#94a3b8;">Nenhum comando encontrado para esta busca.</div>';
-    return;
-  }
+  if (!lista.length) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px;color:#94a3b8;">Nenhum comando encontrado.</div>'; return; }
   grid.innerHTML = lista.slice(0, 120).map(it =>
     '<div class="cmd-card" onclick="abrirModal(' + JSON.stringify(it.cmd).replace(/"/g, '&quot;') + ',' + JSON.stringify(it.desc).replace(/"/g, '&quot;') + ')">' +
-      '<div class="cmd-name"><span class="dot"></span>' + escapeHtml(PREF + it.cmd) + (favs.includes(it.cmd) ? ' ★' : '') + '</div>' +
-      '<div class="cmd-desc">' + escapeHtml(it.desc) + '</div>' +
+      '<div class="cmd-left"><div class="cmd-name"><span class="dot"></span>' + escapeHtml(PREF + it.cmd) + (favs.includes(it.cmd) ? ' ★' : '') + '</div>' +
+      '<div class="cmd-desc">' + escapeHtml(it.desc) + '</div></div><span class="chev">›</span>' +
     '</div>'
   ).join('');
 }
@@ -449,35 +388,29 @@ function abrirModal(cmd, desc){
   atualizarLinksModal();
   document.getElementById('modalBg').classList.add('open');
 }
-
 function atualizarLinksModal(){
   if (!modalCmdObj) return;
   const ext = document.getElementById('mExtra').value.trim();
   const fullCmd = PREF + modalCmdObj.cmd + (ext ? ' ' + ext : '');
-  const waUrl = BOT_NUM
+  document.getElementById('btnWa').href = BOT_NUM
     ? 'https://wa.me/' + BOT_NUM + '?text=' + encodeURIComponent(fullCmd)
     : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(fullCmd);
-  document.getElementById('btnWa').href = waUrl;
 }
-
 function copiarComandoModal(){
   if (!modalCmdObj) return;
   const ext = document.getElementById('mExtra').value.trim();
   const fullCmd = PREF + modalCmdObj.cmd + (ext ? ' ' + ext : '');
   navigator.clipboard.writeText(fullCmd).then(() => toast('Copiado: ' + fullCmd)).catch(() => toast(fullCmd));
 }
-
 function toggleFavModal(){
   if (!modalCmdObj) return;
   const c = modalCmdObj.cmd;
-  if (favs.includes(c)) favs = favs.filter(x => x !== c);
-  else favs.push(c);
+  if (favs.includes(c)) favs = favs.filter(x => x !== c); else favs.push(c);
   localStorage.setItem('viper_favs', JSON.stringify(favs));
   atualizarBadgeFavs();
   document.getElementById('btnFav').textContent = favs.includes(c) ? '★ Remover Favorito' : '★ Salvar Favorito';
   renderizar();
 }
-
 function fecharModal(){ document.getElementById('modalBg').classList.remove('open'); }
 carregar();
 </script>
@@ -495,7 +428,7 @@ function renderArcadeHubHtml({ tema = 'viperion' } = {}) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-<title>ViperBot Arcade · 36 Jogos em Tempo Real</title>
+<title>ViperBot Arcade · 37 Jogos em Tempo Real</title>
 <style>
   :root { --bg1:${t.bg1}; --bg2:${t.bg2}; --card:${t.card}; --border:${t.border}; --acc:${t.acc}; --acc2:${t.acc2}; }
   * { box-sizing:border-box; }
@@ -527,7 +460,7 @@ function renderArcadeHubHtml({ tema = 'viperion' } = {}) {
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>🎮 ViperBot Arcade · 36 Jogos Live</h1>
+    <h1>🎮 ViperBot Arcade · 37 Jogos Live</h1>
     <a class="back" href="/app/menu?tema=${tema}">← Menu Web</a>
   </div>
   <div class="hero">
@@ -535,7 +468,7 @@ function renderArcadeHubHtml({ tema = 'viperion' } = {}) {
     <p>Toque em <b>Jogar</b> para jogar na hora ou em <b>Sala Live</b> para criar uma sala multiplayer e mandar o link direto no grupo do WhatsApp!</p>
   </div>
   <div class="filters" id="fltBar">
-    <button class="flt active" onclick="setFlt('todos',this)">🌟 Todos (36)</button>
+    <button class="flt active" onclick="setFlt('todos',this)">🌟 Todos (37)</button>
     <button class="flt" onclick="setFlt('1v1',this)">⚔️ 1v1 Multiplayer</button>
     <button class="flt" onclick="setFlt('2v2',this)">👥 2v2 Equipes</button>
     <button class="flt" onclick="setFlt('arcade',this)">🕹️ Arcade 60fps</button>

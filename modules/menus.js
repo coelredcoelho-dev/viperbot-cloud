@@ -11,6 +11,7 @@ const { ALL_EXTRAS_V35_COMMANDS } = require('./extrasV35');
 const { ALL_STALKERS_V36_COMMANDS } = require('./stalkersV36');
 const { ALL_WEBAPP_V36_COMMANDS, getBaseUrlPublica } = require('./webAppV36');
 const { ALL_AUTOHEAL_V36_COMMANDS } = require('../utils/autoHealV36');
+const { ALL_VOZES_V38_COMMANDS } = require('./vozesV38');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -75,7 +76,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -87,9 +88,16 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVA CATEGORIA v38 · ESTÚDIO DE VOZES IA (DUBLAGEM BRASILEIRA) ===
+  {
+    cmd: 'menuvozes',
+    nome: 'Estúdio de Voz IA · Dublagem Brasileira',
+    sub: '!vozluka <frase>, !vozia <Personagem>: <frase> (Peppa, Goku, Bob Esponja, Luka...) & !listavozes!',
+    lista: ALL_VOZES_V38_COMMANDS
+  },
   // === NOVAS CATEGORIAS v36 · WEBAPP ARCADE (36 JOGOS LIVE) & STALKERS UNIVERSAIS ===
   {
-    cmd: 'menustalkers',
+    cmd: 'menuvozes', 'menustalkers',
     nome: 'Stalkers de Redes & Jogos (FF, TikTok, Insta, Roblox, MC)',
     sub: '!ffstalk, !ttstalk, !igstalk, !ytstalk, !robloxstalk, !mcstalk, !ghstalk, !spotifystalk, !lastfm & !partidas!',
     lista: [...ALL_STALKERS_V36_COMMANDS, 'robloxstalk']
@@ -117,7 +125,7 @@ const CATEGORIAS = [
     cmd: 'menuia',
     nome: 'Inteligência Artificial & Geradores de Imagem',
     sub: '!Viper, !gpt, !gptprompt, !gpt5, !grok41, !gemini3pro, !corretor, !historia, !traduzir, !animagine, !flux2 & !realismo',
-    lista: ['viper','gpt','gptprompt','gpt55','gpt54','gpt51','gpt5','gpt4o','grok41','gemini3pro','gemini31pro','gemini31flashlite','resumir','corretor','historia','traduzir','transcrever','rf','animagine','flux2','realismo','letra']
+    lista: ['viper','gpt','gptprompt','gpt55','gpt54','gpt51','gpt5','gpt4o','grok41','gemini3pro','gemini31pro','gemini31flashlite','resumir','corretor','historia','traduzir','transcrever','rf','animagine','flux2','realismo','letra','vozluka','vozia','listavozes']
   },
   {
     cmd: 'menudownloads',
@@ -624,7 +632,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
       `╭─ ꫂ᷼ ♱ᩙ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 🔭`,
       `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
       `> ✦ Lore & Ficha: *${pref}intergalactic* · *${pref}templateficha* · *${pref}gruposilha*`,
-      `> ✦ Menu Web Interativo: *${pref}menuweb*  │  36 Jogos Live: *${pref}arcade*`,
+      `> ✦ Menu Web Interativo: *${pref}menuweb*  │  37 Jogos Live: *${pref}arcade*`,
       `> ✦ Trocar tema: *${pref}mudartema viperion*  │  Ajuda IA: *${pref}bot <dúvida>*`,
       `╰ 𓂃 ☾ 🌌 ( ˘͈ ᵕ ˘͈ ) »`,
       ``,
@@ -647,7 +655,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     ``,
     `╭─ ꫂ᷼ ✧ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 📂`,
     `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
-    `> ✦ Menu Web Interativo: *${pref}menuweb*  │  36 Jogos Live: *${pref}arcade*`,
+    `> ✦ Menu Web Interativo: *${pref}menuweb*  │  37 Jogos Live: *${pref}arcade*`,
     `> ✦ Trocar tema: *${pref}mudartema intergalactic*  │  Ajuda IA: *${pref}bot <dúvida>*`,
     `╰ 𓂃 ࣪˖ ✧ (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ »`,
     ``,
@@ -743,7 +751,7 @@ async function handleMenus(cmd, ctx) {
     const buttons = [
       botaoLista('📂 CATEGORIAS DO MENU ✦', secoesLista),
       botaoUrl('🌐 ABRIR MENU INTERATIVO WEB', urlMenuWeb),
-      botaoUrl('🎮 36 JOGOS LIVE (1v1 / 2v2)', urlArcadeWeb),
+      botaoUrl('🎮 37 JOGOS LIVE (1v1 / 2v2)', urlArcadeWeb),
       botaoRapido('🎨 Meu Perfil VIP', `${pref}menuperfil`)
     ];
 

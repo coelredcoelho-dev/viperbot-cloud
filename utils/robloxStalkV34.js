@@ -286,36 +286,36 @@ async function gerarCardRobloxStalkV34(p) {
   <rect x="58" y="612" width="294" height="86" rx="16" fill="#090d16" fill-opacity="0.68" stroke="#ffffff" stroke-opacity="0.12" />
   <text x="205" y="640" text-anchor="middle" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="15">ID DA CONTA: <tspan fill="#ffffff" font-weight="bold">${p.id}</tspan></text>
   <text x="205" y="666" text-anchor="middle" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="15">CRIADA EM: <tspan fill="#38bdf8" font-weight="bold">${escRich(p.criadaEm)}</tspan></text>
-  <text x="205" y="688" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="14" font-weight="bold">⏳ Tempo de Conta: ${escRich(p.tempoConta)}</text>
+  <text x="205" y="688" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="14" font-weight="bold">Tempo de Conta: ${escRich(p.tempoConta)}</text>
 
   <!-- RIGHT PANEL: DASHBOARD -->
-  <text x="414" y="72" fill="#c084fc" font-family="${FONT_CLEAN}" font-size="17" font-weight="bold">🎮 ROBLOX STALKER PRO  •  PERFIL COMPLETO</text>
+  <text x="414" y="72" fill="#c084fc" font-family="${FONT_CLEAN}" font-size="17" font-weight="bold">◈ ROBLOX STALKER PRO  •  PERFIL COMPLETO</text>
   <text x="1112" y="72" text-anchor="end" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="15">Última vez online: ${escRich(p.ultimaVez)}</text>
 
   <!-- 6 Stats Grid (2 rows x 3 cols) -->
-  ${statBox(414, 92,  222, 82, '👥 AMIGOS',     fmtNum(p.amigos),      '#38bdf8')}
-  ${statBox(652, 92,  222, 82, '⭐ SEGUIDORES', fmtNum(p.seguidores),  '#ec4899')}
-  ${statBox(890, 92,  222, 82, '➡️ SEGUINDO',   fmtNum(p.seguindo),    '#a855f7')}
+  ${statBox(414, 92,  222, 82, 'AMIGOS',     fmtNum(p.amigos),      '#38bdf8')}
+  ${statBox(652, 92,  222, 82, 'SEGUIDORES', fmtNum(p.seguidores),  '#ec4899')}
+  ${statBox(890, 92,  222, 82, 'SEGUINDO',   fmtNum(p.seguindo),    '#a855f7')}
 
-  ${statBox(414, 188, 222, 82, '🛡️ GRUPOS',     fmtNum(p.gruposCount), '#4ade80')}
-  ${statBox(652, 188, 222, 82, '🏅 BADGES',     p.badgesCount,         '#facc15')}
-  ${statBox(890, 188, 222, 82, '🗺️ MAPAS / VIS.', `${p.mapasCount} (${fmtNum(p.visitasTotais)})`, '#fb923c')}
+  ${statBox(414, 188, 222, 82, 'GRUPOS',     fmtNum(p.gruposCount), '#4ade80')}
+  ${statBox(652, 188, 222, 82, 'BADGES',     p.badgesCount,         '#facc15')}
+  ${statBox(890, 188, 222, 82, 'MAPAS / VIS.', `${p.mapasCount} (${fmtNum(p.visitasTotais)})`, '#fb923c')}
 
   <!-- Bio / Account Signals -->
   <rect x="414" y="286" width="698" height="74" rx="16" fill="#11131c" stroke="#38bdf8" stroke-opacity="0.35" />
-  <text x="434" y="313" fill="#38bdf8" font-family="${FONT_CLEAN}" font-size="15" font-weight="bold">📝 BIO / DESCRIÇÃO DA CONTA</text>
+  <text x="434" y="313" fill="#38bdf8" font-family="${FONT_CLEAN}" font-size="15" font-weight="bold">✦ BIO / DESCRIÇÃO DA CONTA</text>
   ${renderLinhaColoridaSvg({ texto: (p.bio || 'Sem descrição configurada no perfil do Roblox.').slice(0, 68), x: 434, y: 344, fontSize: 17, fill: '#e2e8f0' }).svg}
 
   <!-- Recent Badges Header + Cards -->
-  <text x="414" y="394" fill="#fde047" font-family="${FONT_CLEAN}" font-size="17" font-weight="bold">🏅 BADGES RECENTES CONQUISTADAS</text>
+  <text x="414" y="394" fill="#fde047" font-family="${FONT_CLEAN}" font-size="17" font-weight="bold">BADGES RECENTES CONQUISTADAS</text>
   ${badgesSvg}
 
   <!-- Maps & Top Groups -->
   <rect x="414" y="574" width="698" height="148" rx="18" fill="#11131c" stroke="#a855f7" stroke-opacity="0.4" />
-  <text x="434" y="606" fill="#4ade80" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">🗺️ MAPAS CRIADOS (${p.mapasCount} · ${fmtNum(p.visitasTotais)} visitas)</text>
+  <text x="434" y="606" fill="#4ade80" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">MAPAS CRIADOS (${p.mapasCount} · ${fmtNum(p.visitasTotais)} visitas)</text>
   <text x="434" y="634" fill="#e2e8f0" font-family="${FONT_CLEAN}" font-size="16">${escRich(mapasTxt.slice(0, 74))}</text>
   <line x1="434" y1="650" x2="1092" y2="650" stroke="#ffffff" stroke-opacity="0.1" />
-  <text x="434" y="676" fill="#f472b6" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">🛡️ GRUPOS EM DESTAQUE (${p.gruposCount} grupos)</text>
+  <text x="434" y="676" fill="#f472b6" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">GRUPOS EM DESTAQUE (${p.gruposCount} grupos)</text>
   <text x="434" y="704" fill="#e2e8f0" font-family="${FONT_CLEAN}" font-size="16">${escRich(gruposTxt.slice(0, 74))}</text>
 </svg>`;
   return svgToPng(svg);

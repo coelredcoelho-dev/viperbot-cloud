@@ -306,7 +306,7 @@ async function gerarCenaKwamiViva({ kw, st, pref, portador, modo, assuntoLimpo, 
         : modo === 'fofoca'
           ? `Comente com curiosidade, intriga leve e humor sobre a fofoca/situação recente do grupo ou o assunto pedido!`
           : modo === 'fecho'
-            ? `Dê um FECHO / patada estilosa, inteligente e hilária (sem ofensa pesada) na voz única de ${kw.nome}!`
+            ? `Mande um LACRE / FECHO afiadíssimo, irônico, humano e hilário (estilo zoeira pesada de amigo sem filtro no WhatsApp — nada de discurso robótico, nada de repetir a frase da pessoa, só um corte seco que faz o grupo inteiro rir!) na voz de ${kw.nome}.`
             : modo === 'conselho'
               ? `Dê um conselho sincero, útil e sem filtro de amigo de verdade para ${portador}!`
               : `Apareça espontaneamente no grupo, comente o clima atual e puxe assunto vivo com ${portador}!`) +
@@ -349,11 +349,20 @@ async function gerarCenaKwamiViva({ kw, st, pref, portador, modo, assuntoLimpo, 
   }
 
   if (modo === 'fecho') {
+    const lacresUniversais = [
+      `Amado(a), quem te iludiu dizendo que essa ideia fazia sentido? Porque olha... faltou um neurônio no plantão de hoje!`,
+      `Eu até ia discutir, mas tenho medo de descer no seu nível de lógica e perder a noção também.`,
+      `Nossa, que coragem falar isso em voz alta no grupo! Eu teria apagado pra todos e mudado de número.`,
+      `Parabéns pela confiança — pena que o bom senso ficou offline enquanto você digitava isso!`,
+      `Gente, alguém chama o suporte técnico pro cérebro de ${portador}, porque travou na tela azul faz tempo!`,
+      `Você fala com tanta convicção que quase dá pena avisar que tá 100% errado(a)... quase.`,
+      ...pref.fechos
+    ];
     return {
-      acao: `${kw.nome} ajeita a postura no ar com um sorrisinho afiado`,
-      fala: escolher(pref.fechos),
-      posFala: `${kw.nome} pisca devagar e joga o cabelo imaginário pro lado`,
-      pensamento: `Falei e saí voando — sem arrependimentos!`
+      acao: `${kw.nome} olha de cima a baixo flutuando devagar com um sorriso debochado`,
+      fala: escolher(lacresUniversais),
+      posFala: `${kw.nome} dá uma piscadinha seca e cruza os bracinhos esperando o silêncio constrangedor`,
+      pensamento: `Alguém tinha que dar esse choque de realidade aqui`
     };
   }
 
@@ -689,9 +698,71 @@ async function handleKwamiV22(cmd, ctx) {
   return false;
 }
 
+
+const autoFechoCooldown = new Map(); // `${from}:${unif}` -> ts
+
+/**
+ * INTERVENÇÃO NATURAL & AUTOMÁTICA DO KWAMI v38!
+ * Quando o portador fala alguma besteira óbvia, vai fazer burrice (ex: mandar msg pro ex,
+ * virar a noite sem dormir, gastar tudo no tigrinho, se achar o gênio imbatível),
+ * o Kwami aparece SOZINHO com GIF e manda um lacre/choque de realidade natural e humano!
+ */
+async function detectarBobeiraParaFechoKwami(sock, from, msg, sender, pushName, texto) {
+  if (!from || !texto || msg.key?.fromMe || texto.startsWith('!') || texto.startsWith('/')) return false;
+  if (texto.length < 8 || texto.length > 220) return false;
+
+  const low = norm(texto);
+  const gatilhosBobeira = [
+    /\b(vou fazer (?:uma )?burrice|fiz burrice|sou muito burro|sou burra|confia no pai|o que pode dar errado|nao tem como dar errado)\b/,
+    /\b(vou mandar (?:msg|mensagem) pro ex|mandei mensagem pro ex|voltar pro ex|voltar pra ex)\b/,
+    /\b(nao vou estudar|esqueci de estudar|vou colar na prova|vou virar a noite|nao vou dormir hoje)\b/,
+    /\b(vou apostar tudo|perdi tudo no tigrinho|vou gastar tudo|to zerado de dinheiro)\b/,
+    /\b(sou perfeito|sou perfeita|ninguem me vence|sou o melhor de todos|sou a melhor de todas|sou um genio|sou genial demais)\b/,
+    /\b(cala a boca todo mundo|ninguem liga pra voce|voces sao tudo burro|so eu que presto)\b/
+  ];
+  if (!gatilhosBobeira.some(rx => rx.test(low))) return false;
+
+  // Só dispara se o usuário tiver um Kwami registrado/adotado neste grupo!
+  const { getIdentidade } = require('./identidadeMiraculous');
+  const ident = getIdentidade(sender, pushName, from);
+  if (!ident?.kwamiId) return false;
+
+  const unif = resolverJidUnificado(sender) || sender;
+  const cdKey = `${from}:${unif}`;
+  const agora = Date.now();
+  if (agora - (autoFechoCooldown.get(cdKey) || 0) < 3 * 60 * 1000) return false;
+  autoFechoCooldown.set(cdKey, agora);
+
+  const { st, kw, rebelde } = getIdentidadeKwami(sender, pushName, from);
+  const pref = getPerfilKwami(kw);
+  const cena = await gerarCenaKwamiViva({
+    kw, st, pref,
+    portador: st.portador,
+    modo: 'fecho',
+    assuntoLimpo: `${st.portador} acabou de mandar no chat: "${texto.slice(0, 120)}". Dê um lacre espontâneo, humano e hilário zoando essa fala/atitude!`,
+    contextoGrupo: getContextoRecenteGrupo(from),
+    rebelde
+  });
+
+  const placa = montarPlacaSimih({
+    cabecalho: `⚡ ${aplicarFonte(kw.nome, 'boldScript')} · ${estilizarBoldItalic('Não Aguentou e Falou!')}`,
+    subtitulo: `Humor: ${st.humor} · Intervenção Espontânea`,
+    simbolosLinha: '⚡ 💅 💬 ✦',
+    ornamento: '୨ৎ', iconeAcao: '💅', iconeFala: '💬', iconePos: '⚡', iconePens: '💭',
+    acao: cena.acao,
+    fala: cena.fala,
+    posFala: cena.posFala,
+    pensamento: cena.pensamento,
+    rodape: `Vínculo: ${st.vinculo}% · Seu Kwami está sempre ouvindo 👀`
+  });
+  await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
+  return true;
+}
+
 module.exports = {
   handleKwamiV22,
   ALL_KWAMI_V22_COMMANDS,
   getIdentidadeKwami,
-  registrarMsgGrupoKwami
+  registrarMsgGrupoKwami,
+  detectarBobeiraParaFechoKwami
 };

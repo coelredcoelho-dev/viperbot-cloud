@@ -457,10 +457,68 @@ function iniciarJogo(){
   }
 
   // ==================== ARCADE 60FPS EM HTML5 CANVAS ====================
-  if (['snake','dino','flappy','pong','airhockey','breakout','spaceshooter','tetris','corrida','penalti','labirinto','roleta'].includes(SLUG)) {
+  if (['viperdash','snake','dino','flappy','pong','airhockey','breakout','spaceshooter','tetris','corrida','penalti','labirinto','roleta'].includes(SLUG)) {
     const cw = 360, ch = 400;
     st.innerHTML = '<canvas id="cv" width="'+cw+'" height="'+ch+'"></canvas><div id="padWrap"></div>';
     const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+
+    if (SLUG === 'viperdash') {
+      let y=288, vy=0, rings=0, sc=0, spd=5.2, boost=0, frame=0, dead=false, laserT=0;
+      let items=[{x:380,y:280,t:'ring'},{x:420,y:280,t:'ring'},{x:460,y:280,t:'ring'}];
+      const doJump = () => { if(y>=285 && !dead){ vy=-13.2; beep(640,0.08); } };
+      const doBoost = () => { if(!dead){ boost=42; beep(820,0.1); } };
+      document.getElementById('padWrap').innerHTML =
+        '<div class="controls"><button class="gbtn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:none;flex:1;padding:15px;font-size:17px;" onclick="window._vdBoost()">⚡ BOOST</button>' +
+        '<button class="gbtn primary" style="flex:1;padding:15px;font-size:17px;" onclick="window._vdJump()">⬆️ JUMP</button></div>';
+      window._vdJump = doJump; window._vdBoost = doBoost;
+      cv.onclick = doJump; cv.ontouchstart = (e)=>{ e.preventDefault(); doJump(); };
+      document.onkeydown = (e)=>{ if(e.code==='Space'||e.key==='ArrowUp') doJump(); if(e.key==='ArrowRight'||e.key==='Shift') doBoost(); };
+      setStatus('⚡ Colete rings, use BOOST e pule quando o LASER vermelho piscar!');
+      const tick = () => {
+        if(!dead){
+          frame++; const curSpd = spd + (boost>0?4.5:0); if(boost>0) boost--;
+          vy+=0.75; y=Math.min(288,y+vy);
+          sc += boost>0?2:1;
+          if(frame%12===0) setScore(sc, rings+' RINGS • '+sc);
+          if(frame%210===0){ laserT=75; }
+          if(laserT>0) laserT--;
+          if(frame%28===0){
+            const tp = Math.random()<0.68 ? 'ring' : 'enemy';
+            items.push({x:cw+30, y:tp==='ring'?(Math.random()<0.4?210:282):286, t:tp});
+          }
+          items.forEach(it=>it.x-=curSpd);
+          items = items.filter(it=>it.x>-40);
+          for(const it of items){
+            const dx=Math.abs(78-it.x), dy=Math.abs((y+16)-it.y);
+            if(dx<24 && dy<24 && !it.hit){
+              it.hit=true;
+              if(it.t==='ring'){ rings++; sc+=25; beep(780,0.05); spd=Math.min(9.5,5.2+rings*0.04); }
+              else if(boost>0){ sc+=80; beep(920,0.08); }
+              else { rings=Math.max(0,Math.floor(rings*0.9)-1); beep(190,0.16,'sawtooth'); if(rings<=0){ dead=true; setStatus('💥 Fim de corrida! Score: '+sc); } }
+            }
+          }
+          if(laserT>0 && laserT<22 && y>=265){ rings=Math.max(0,rings-3); beep(160,0.2,'sawtooth'); if(rings<=0){ dead=true; setStatus('⚡ Atingido pelo LASER! Score: '+sc); } }
+        }
+        const gSky=ctx.createLinearGradient(0,0,0,320); gSky.addColorStop(0,'#061d3a'); gSky.addColorStop(1,'#0c4a6e');
+        ctx.fillStyle=gSky; ctx.fillRect(0,0,cw,325);
+        ctx.fillStyle='#065f46'; ctx.fillRect(0,325,cw,75);
+        ctx.fillStyle='#4ade80'; ctx.fillRect(0,325,cw,8);
+        if(laserT>0){
+          ctx.fillStyle = laserT<22 ? '#ef4444' : 'rgba(239,68,68,'+(frame%6<3?0.7:0.2)+')';
+          ctx.fillRect(0,300,cw,laserT<22?14:4);
+        }
+        items.forEach(it=>{
+          if(it.hit) return;
+          if(it.t==='ring'){ ctx.strokeStyle='#facc15'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(it.x,it.y,10,0,Math.PI*2); ctx.stroke(); }
+          else { ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(it.x,it.y,14,0,Math.PI*2); ctx.fill(); }
+        });
+        if(boost>0){ ctx.fillStyle='rgba(72,245,199,0.4)'; ctx.fillRect(20,y+4,54,28); }
+        ctx.fillStyle='#0ea5e9'; ctx.strokeStyle='#48f5c7'; ctx.lineWidth=3;
+        ctx.beginPath(); ctx.arc(78,y+16,18,0,Math.PI*2); ctx.fill(); ctx.stroke();
+        if(!dead) loopId = requestAnimationFrame(tick);
+      };
+      loopId = requestAnimationFrame(tick); return;
+    }
 
     if (SLUG === 'snake') {
       let sn=[{x:9,y:9},{x:8,y:9}], dx=1, dy=0, food={x:14,y:9}, dead=false;

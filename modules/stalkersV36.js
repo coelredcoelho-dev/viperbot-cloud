@@ -1,36 +1,55 @@
 const axios = require('axios');
-const { loadDB, saveDB } = require('../utils/db');
+const { loadDB } = require('../utils/db');
 const { decorarNatal } = require('../utils/natal');
 const { resolverJidUnificado } = require('../utils/jidResolver');
 const {
   gerarCardStalkerUniversalV36,
+  gerarCardMinecraftV38,
   gerarCardLastFMV36,
   gerarCardPartidasFutebolV36
 } = require('../utils/cardsV36');
 const { buscarPerfilRobloxCompleto, gerarCardRobloxStalkV34 } = require('../utils/robloxStalkV34');
 
 const ALL_STALKERS_V36_COMMANDS = [
-  'stalk', 'ffstalk', 'freefire', 'ttstalk', 'tiktokstalk', 'igstalk', 'instastalk',
-  'ytstalk', 'youtubestalk', 'ghstalk', 'github', 'mcstalk', 'minecraftstalk',
-  'spotifystalk', 'lastfm', 'lt', 'topart', 'topalb', 'partidas', 'jogoshoje'
+  'stalk',
+  'ffstalk', 'stalkff', 'freefire',
+  'ttstalk', 'stalktt', 'tiktokstalk', 'stalktiktok',
+  'igstalk', 'stalkig', 'instastalk', 'stalkinsta', 'stalkinstagram',
+  'ytstalk', 'stalkyt', 'youtubestalk', 'stalkyoutube',
+  'ghstalk', 'stalkgh', 'github',
+  'mcstalk', 'stalkmc', 'minecraftstalk', 'stalkminecraft', 'skinmc',
+  'stalkroblox',
+  'spotifystalk', 'stalkspotify',
+  'lastfm', 'lt', 'topart', 'topalb', 'partidas', 'jogoshoje'
 ];
 
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
+const UA_MOB = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
 
 function fmtN(n) {
-  const v = Number(n || 0);
-  if (isNaN(v)) return String(n || '0');
+  if (typeof n === 'string' && /[KMBmil]/i.test(n)) return n;
+  const v = Number(String(n || 0).replace(/[^\d.]/g, ''));
+  if (isNaN(v) || v === 0) return String(n || '0');
   if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
   if (v >= 10_000) return `${(v / 1_000).toFixed(1)}K`;
-  return v.toLocaleString('pt-BR');
+  return Math.round(v).toLocaleString('pt-BR');
 }
 
+function unescHtml(s) {
+  return String(s || '')
+    .replace(/&amp;/g, '&').replace(/&#x27;|&#39;|&apos;/gi, "'")
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/\\u002F/gi, '/').replace(/\\\//g, '/');
+}
+
+// ==================== 1. FREE FIRE STALK ====================
 async function buscarFreeFire(uidRaw) {
   const uid = String(uidRaw || '').replace(/\D/g, '');
   if (!uid || uid.length < 5) throw new Error('Informe o UID numérico do Free Fire! Ex: !ffstalk 123456789');
 
   const endpoints = [
     `https://api.siputzx.my.id/api/stalk/freefire?uid=${uid}`,
+    `https://delirius-apiofc.vercel.app/tools/ffstalk?id=${uid}`,
     `https://api.vreden.my.id/api/ffstalk?id=${uid}`,
     `https://ff-info-api.vercel.app/api/info?uid=${uid}&region=BR`,
     `https://api.agatz.xyz/api/ffstalk?id=${uid}`
@@ -39,9 +58,9 @@ async function buscarFreeFire(uidRaw) {
     try {
       const { data } = await axios.get(ep, { headers: { 'User-Agent': UA }, timeout: 9000 });
       const d = data?.data || data?.result || data?.basicInfo || data;
-      const nick = d?.nickname || d?.name || d?.username || d?.AccountName || d?.basicInfo?.nickname;
+      const b = d?.basicInfo || d;
+      const nick = b?.nickname || b?.name || b?.username || b?.AccountName;
       if (nick) {
-        const b = d?.basicInfo || d;
         const clan = d?.clanBasicInfo || d?.guild || {};
         return {
           uid,
@@ -58,46 +77,88 @@ async function buscarFreeFire(uidRaw) {
       }
     } catch {}
   }
-  throw new Error(`Não consegui puxar o UID ${uid} agora (servidor público do Free Fire ocupado). Tente novamente em alguns segundos!`);
+  throw new Error(`Não consegui consultar o UID ${uid} agora (API pública do Free Fire ocupada). Tente em alguns segundos!`);
 }
 
+// ==================== 2. TIKTOK STALK (Direct Rehydration JSON + TikWM + Relays!) ====================
 async function buscarTikTokStalk(userRaw) {
-  const u = String(userRaw || '').replace(/^@/, '').trim();
-  if (!u) throw new Error('Informe o @ do TikTok! Ex: !ttstalk khaby.lame');
+  const u = String(userRaw || '').replace(/^@/, '').replace(/https?:\/\/(?:www\.|vm\.|vt\.)?tiktok\.com\/@?/i, '').split(/[/?#]/)[0].trim();
+  if (!u) throw new Error('Informe o @ do TikTok! Ex: !stalktt khaby.lame');
 
-  // 1. TikWM User Info API (super estável!)
+  // 1. Extração DIRETA da página oficial do TikTok (__UNIVERSAL_DATA_FOR_REHYDRATION__) — NÃO depende de API externa!
   try {
-    const { data } = await axios.get(`https://www.tikwm.com/api/user/info?unique_id=${encodeURIComponent(u)}`, {
-      headers: { 'User-Agent': UA, Referer: 'https://www.tikwm.com/' },
+    const { data: html } = await axios.get(`https://www.tiktok.com/@${encodeURIComponent(u)}`, {
+      headers: {
+        'User-Agent': UA,
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8'
+      },
       timeout: 10000
     });
-    const info = data?.data;
-    if (info?.user?.uniqueId) {
-      return {
-        nome: info.user.nickname || info.user.uniqueId,
-        handle: '@' + info.user.uniqueId,
-        id: info.user.id || '',
-        bio: info.user.signature || '',
-        verificado: Boolean(info.user.verified),
-        avatarUrl: info.user.avatarLarger || info.user.avatarMedium || null,
-        seguidores: info.stats?.followerCount || 0,
-        seguindo: info.stats?.followingCount || 0,
-        curtidas: info.stats?.heartCount || info.stats?.heart || 0,
-        videos: info.stats?.videoCount || 0,
-        url: `https://www.tiktok.com/@${info.user.uniqueId}`
-      };
+    const mJson = String(html || '').match(/<script[^>]+id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/i);
+    if (mJson) {
+      const parsed = JSON.parse(mJson[1]);
+      const userDetail = parsed?.__DEFAULT_SCOPE__?.['webapp.user-detail']?.userInfo;
+      if (userDetail?.user?.uniqueId) {
+        const usr = userDetail.user;
+        const st = userDetail.stats || {};
+        return {
+          nome: usr.nickname || usr.uniqueId,
+          handle: '@' + usr.uniqueId,
+          id: usr.id || '',
+          bio: usr.signature || '',
+          verificado: Boolean(usr.verified),
+          avatarUrl: usr.avatarLarger || usr.avatarMedium || usr.avatarThumb || null,
+          seguidores: st.followerCount || 0,
+          seguindo: st.followingCount || 0,
+          curtidas: st.heartCount || st.heart || 0,
+          videos: st.videoCount || 0,
+          url: `https://www.tiktok.com/@${usr.uniqueId}`
+        };
+      }
     }
   } catch {}
 
-  // 2. Fallback Siputzx / Vreden
+  // 2. TikWM User Info (POST & GET)
+  for (const method of ['post', 'get']) {
+    try {
+      const res = method === 'post'
+        ? await axios.post('https://www.tikwm.com/api/user/info', new URLSearchParams({ unique_id: u }).toString(), {
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA, Referer: 'https://www.tikwm.com/' }, timeout: 9000
+          })
+        : await axios.get(`https://www.tikwm.com/api/user/info?unique_id=${encodeURIComponent(u)}`, {
+            headers: { 'User-Agent': UA, Referer: 'https://www.tikwm.com/' }, timeout: 9000
+          });
+      const info = res?.data?.data;
+      if (info?.user?.uniqueId) {
+        return {
+          nome: info.user.nickname || info.user.uniqueId,
+          handle: '@' + info.user.uniqueId,
+          id: info.user.id || '',
+          bio: info.user.signature || '',
+          verificado: Boolean(info.user.verified),
+          avatarUrl: info.user.avatarLarger || info.user.avatarMedium || null,
+          seguidores: info.stats?.followerCount || 0,
+          seguindo: info.stats?.followingCount || 0,
+          curtidas: info.stats?.heartCount || info.stats?.heart || 0,
+          videos: info.stats?.videoCount || 0,
+          url: `https://www.tiktok.com/@${info.user.uniqueId}`
+        };
+      }
+    } catch {}
+  }
+
+  // 3. Relays públicos (Delirius / Siputzx / Vreden / Ryzendesu)
   for (const ep of [
+    `https://delirius-apiofc.vercel.app/tools/tiktokstalk?q=${encodeURIComponent(u)}`,
     `https://api.siputzx.my.id/api/stalk/tiktok?username=${encodeURIComponent(u)}`,
-    `https://api.vreden.my.id/api/tiktokstalk?query=${encodeURIComponent(u)}`
+    `https://api.vreden.my.id/api/tiktokstalk?query=${encodeURIComponent(u)}`,
+    `https://api.ryzendesu.vip/api/stalk/tiktok?username=${encodeURIComponent(u)}`
   ]) {
     try {
       const { data } = await axios.get(ep, { headers: { 'User-Agent': UA }, timeout: 9000 });
-      const d = data?.data || data?.result;
-      const usr = d?.user || d;
+      const d = data?.result || data?.data || data;
+      const usr = d?.users || d?.user || d;
       const st = d?.stats || d;
       if (usr?.uniqueId || usr?.username) {
         const un = usr.uniqueId || usr.username;
@@ -107,7 +168,7 @@ async function buscarTikTokStalk(userRaw) {
           id: usr.id || '',
           bio: usr.signature || usr.bio || '',
           verificado: Boolean(usr.verified),
-          avatarUrl: usr.avatarLarger || usr.avatar || null,
+          avatarUrl: usr.avatarLarger || usr.avatar || usr.profile || null,
           seguidores: st.followerCount || st.followers || 0,
           seguindo: st.followingCount || st.following || 0,
           curtidas: st.heartCount || st.likes || 0,
@@ -117,30 +178,63 @@ async function buscarTikTokStalk(userRaw) {
       }
     } catch {}
   }
-  throw new Error(`Perfil TikTok "@${u}" não encontrado ou privado!`);
+  throw new Error(`Perfil TikTok "@${u}" não encontrado (verifique o @ exato sem espaços)!`);
 }
 
+// ==================== 3. INSTAGRAM STALK (Official Web Profile API + 5 Relays + Meta Parser!) ====================
 async function buscarInstagramStalk(userRaw) {
-  const u = String(userRaw || '').replace(/^@/, '').trim();
-  if (!u) throw new Error('Informe o @ do Instagram! Ex: !igstalk instagram');
+  const u = String(userRaw || '').replace(/^@/, '').replace(/https?:\/\/(?:www\.)?instagram\.com\//i, '').split(/[/?#]/)[0].trim();
+  if (!u) throw new Error('Informe o @ do Instagram! Ex: !stalkinsta instagram');
 
-  // 1. Relays públicos IG Stalk
+  // 1. Official Instagram Web Profile Info API (com X-IG-App-ID oficial!)
+  try {
+    const { data } = await axios.get(`https://i.instagram.com/api/v1/users/web_profile_info/?username=${encodeURIComponent(u)}`, {
+      headers: {
+        'User-Agent': UA_MOB,
+        'x-ig-app-id': '936619743392459',
+        'Accept': '*/*',
+        'Referer': `https://www.instagram.com/${u}/`
+      },
+      timeout: 8500
+    });
+    const usr = data?.data?.user;
+    if (usr?.username) {
+      return {
+        nome: usr.full_name || usr.username,
+        handle: '@' + usr.username,
+        id: usr.id || '',
+        bio: usr.biography || '',
+        verificado: Boolean(usr.is_verified),
+        privado: Boolean(usr.is_private),
+        avatarUrl: usr.profile_pic_url_hd || usr.profile_pic_url || null,
+        seguidores: usr.edge_followed_by?.count ?? 0,
+        seguindo: usr.edge_follow?.count ?? 0,
+        posts: usr.edge_owner_to_timeline_media?.count ?? 0,
+        url: `https://www.instagram.com/${usr.username}/`
+      };
+    }
+  } catch {}
+
+  // 2. Relays públicos IG Stalk (Delirius / Siputzx / Vreden / Agatz / Ryzendesu)
   for (const ep of [
+    `https://delirius-apiofc.vercel.app/tools/igstalk?username=${encodeURIComponent(u)}`,
     `https://api.siputzx.my.id/api/stalk/instagram?username=${encodeURIComponent(u)}`,
     `https://api.vreden.my.id/api/igstalk?query=${encodeURIComponent(u)}`,
-    `https://api.agatz.xyz/api/igstalk?username=${encodeURIComponent(u)}`
+    `https://api.agatz.xyz/api/igstalk?username=${encodeURIComponent(u)}`,
+    `https://api.ryzendesu.vip/api/stalk/instagram?username=${encodeURIComponent(u)}`
   ]) {
     try {
-      const { data } = await axios.get(ep, { headers: { 'User-Agent': UA }, timeout: 9500 });
-      const d = data?.data || data?.result;
+      const { data } = await axios.get(ep, { headers: { 'User-Agent': UA }, timeout: 9000 });
+      const d = data?.data || data?.result || data;
       if (d?.username || d?.full_name || d?.fullname) {
         return {
           nome: d.full_name || d.fullname || d.name || u,
           handle: '@' + (d.username || u),
+          id: d.id || '',
           bio: d.biography || d.bio || '',
           verificado: Boolean(d.is_verified || d.verified),
           privado: Boolean(d.is_private || d.private),
-          avatarUrl: d.profile_pic_url_hd || d.profile_pic_url || d.photo || d.avatar || null,
+          avatarUrl: d.profile_pic_url_hd || d.profile_pic_url || d.profile || d.photo || d.avatar || null,
           seguidores: d.followers_count ?? d.followers ?? 0,
           seguindo: d.following_count ?? d.following ?? 0,
           posts: d.posts_count ?? d.posts ?? 0,
@@ -150,56 +244,95 @@ async function buscarInstagramStalk(userRaw) {
     } catch {}
   }
 
-  // 2. Fallback meta-tags públicos da página do Instagram
+  // 3. Fallback HTML Meta-Tags (PT-BR & EN)
   try {
     const { data: html } = await axios.get(`https://www.instagram.com/${encodeURIComponent(u)}/`, {
-      headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9' },
-      timeout: 8000
+      headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9,pt-BR;q=0.8' },
+      timeout: 8500
     });
-    const mDesc = html.match(/property="og:description" content="([^"]+)"/i);
-    const mImg = html.match(/property="og:image" content="([^"]+)"/i);
-    const mTit = html.match(/property="og:title" content="([^"]+)"/i);
-    if (mDesc || mTit) {
-      const desc = (mDesc?.[1] || '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'");
-      const mF = desc.match(/([\d.,]+[KMB]?)\s+Followers/i);
-      const mFg = desc.match(/([\d.,]+[KMB]?)\s+Following/i);
-      const mP = desc.match(/([\d.,]+[KMB]?)\s+Posts/i);
+    const mDesc = html.match(/property="og:description"\s+content="([^"]+)"/i) || html.match(/name="description"\s+content="([^"]+)"/i);
+    const mImg = html.match(/property="og:image"\s+content="([^"]+)"/i);
+    const mTit = html.match(/property="og:title"\s+content="([^"]+)"/i);
+    if (mDesc && /Follower|Seguidor|Post|Publica/i.test(mDesc[1])) {
+      const desc = unescHtml(mDesc[1]);
+      const mF = desc.match(/([\d.,]+\s*[KMBmil]*)\s+(?:Followers|Seguidores)/i);
+      const mFg = desc.match(/([\d.,]+\s*[KMBmil]*)\s+(?:Following|Seguindo)/i);
+      const mP = desc.match(/([\d.,]+\s*[KMBmil]*)\s+(?:Posts|Publica)/i);
       return {
-        nome: (mTit?.[1] || u).split('(')[0].trim(),
+        nome: unescHtml(mTit?.[1] || u).split('(')[0].trim(),
         handle: '@' + u,
-        bio: desc.split('—')[1]?.trim() || desc.slice(0, 110),
+        bio: desc.split(/[-—:]/).slice(1).join(' ').trim().slice(0, 110) || 'Perfil no Instagram',
         verificado: false,
         privado: false,
-        avatarUrl: mImg?.[1]?.replace(/&amp;/g, '&') || null,
-        seguidores: mF?.[1] || '—',
-        seguindo: mFg?.[1] || '—',
-        posts: mP?.[1] || '—',
+        avatarUrl: mImg?.[1] ? unescHtml(mImg[1]) : null,
+        seguidores: mF?.[1]?.trim() || '—',
+        seguindo: mFg?.[1]?.trim() || '—',
+        posts: mP?.[1]?.trim() || '—',
         url: `https://www.instagram.com/${u}/`
       };
     }
   } catch {}
 
-  throw new Error(`Não consegui acessar o perfil Instagram "@${u}" agora (pode ser privado ou estar bloqueando consultas temporariamente).`);
+  throw new Error(`Não foi possível consultar o Instagram "@${u}" agora (conta privada ou bloqueio temporário do Instagram).`);
 }
 
+// ==================== 4. YOUTUBE STALK (Direct @handle HTML FIRST -> Real HD Avatar ALWAYS Loads!) ====================
 async function buscarYouTubeCanal(canalRaw) {
-  const q = String(canalRaw || '').replace(/^@/, '').trim();
-  if (!q) throw new Error('Informe o nome ou @ do canal do YouTube! Ex: !ytstalk mrbeast');
+  const q = String(canalRaw || '').replace(/^@/, '').replace(/https?:\/\/(?:www\.)?youtube\.com\/@?/i, '').split(/[/?#]/)[0].trim();
+  if (!q) throw new Error('Informe o @ ou nome do canal do YouTube! Ex: !stalkyt juliaminegirl');
 
+  // 1. Consulta DIRETA em https://www.youtube.com/@handle (garante avatar yt3.googleusercontent.com HD real!)
+  try {
+    const { data: html } = await axios.get(`https://www.youtube.com/@${encodeURIComponent(q)}`, {
+      headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9' },
+      timeout: 9000
+    });
+    const mTit = html.match(/<meta property="og:title" content="([^"]+)"/i);
+    const mImg = html.match(/<meta property="og:image" content="([^"]+)"/i);
+    const mDesc = html.match(/<meta property="og:description" content="([^"]*)"/i);
+    const mUrl = html.match(/<meta property="og:url" content="([^"]+)"/i);
+    const mSubs = html.match(/"subscriberCountText"\s*:\s*\{"simpleText"\s*:\s*"([^"]+)"/) || html.match(/"content"\s*:\s*"([\d.,]+\s*(?:mi|mil|K|M)?\s*(?:de\s+)?inscritos?)"/i);
+    const mVids = html.match(/"videosCountText"[\s\S]{0,80}"text"\s*:\s*"([\d.,]+)"/) || html.match(/"content"\s*:\s*"([\d.,]+\s*v[ií]deos?)"/i);
+    if (mTit && mImg) {
+      return {
+        nome: unescHtml(mTit[1]),
+        handle: '@' + q,
+        bio: unescHtml(mDesc?.[1] || 'Canal oficial no YouTube').slice(0, 120),
+        verificado: /"BADGE_STYLE_TYPE_VERIFIED"/.test(html),
+        avatarUrl: unescHtml(mImg[1]),
+        inscritos: mSubs ? unescHtml(mSubs[1]).replace(/\s*(de\s+)?inscritos?/i, '').trim() : '—',
+        videos: mVids ? unescHtml(mVids[1]).replace(/\s*v[ií]deos?/i, '').trim() : '—',
+        url: unescHtml(mUrl?.[1] || `https://www.youtube.com/@${q}`)
+      };
+    }
+  } catch {}
+
+  // 2. Fallback Piped Search API (garante URL absoluta no avatar!)
   for (const host of ['https://api.piped.private.coffee', 'https://pipedapi.kavin.rocks', 'https://pipedapi.adminforge.de']) {
     try {
       const { data } = await axios.get(`${host}/search`, { params: { q, filter: 'channels' }, timeout: 8000 });
       const ch = (data?.items || []).find(x => x.type === 'channel' || x.url?.includes('/channel/'));
       if (ch) {
+        let av = ch.thumbnail || null;
+        if (av && av.startsWith('//')) av = 'https:' + av;
+        const chUrl = ch.url?.startsWith('http') ? ch.url : `https://www.youtube.com${ch.url || '/@' + q}`;
+        // Se avatar vier de proxy Piped, busca og:image direto da página do canal para garantir imagem HD!
+        if (!av || /piped/i.test(av)) {
+          try {
+            const { data: cHtml } = await axios.get(chUrl, { headers: { 'User-Agent': UA }, timeout: 6500 });
+            const mi = cHtml.match(/<meta property="og:image" content="([^"]+)"/i);
+            if (mi) av = unescHtml(mi[1]);
+          } catch {}
+        }
         return {
           nome: ch.name || q,
           handle: '@' + q,
           bio: ch.description || 'Canal oficial no YouTube',
           verificado: Boolean(ch.verified),
-          avatarUrl: ch.thumbnail || null,
+          avatarUrl: av,
           inscritos: ch.subscribers >= 0 ? fmtN(ch.subscribers) : 'Oculto',
           videos: ch.videos >= 0 ? fmtN(ch.videos) : '—',
-          url: ch.url?.startsWith('http') ? ch.url : `https://www.youtube.com${ch.url || '/@' + q}`
+          url: chUrl
         };
       }
     } catch {}
@@ -207,12 +340,12 @@ async function buscarYouTubeCanal(canalRaw) {
   throw new Error(`Canal "${q}" não encontrado no YouTube!`);
 }
 
+// ==================== 5. GITHUB & MINECRAFT (HEAD + FULL 3D STANDING SKIN!) ====================
 async function buscarGitHub(userRaw) {
   const u = String(userRaw || '').replace(/^@/, '').trim();
   if (!u) throw new Error('Informe o usuário do GitHub! Ex: !ghstalk torvalds');
   const { data } = await axios.get(`https://api.github.com/users/${encodeURIComponent(u)}`, {
-    headers: { 'User-Agent': 'ViperBot-v36' },
-    timeout: 8000
+    headers: { 'User-Agent': 'ViperBot-v38' }, timeout: 8000
   });
   return {
     nome: data.name || data.login,
@@ -231,14 +364,16 @@ async function buscarGitHub(userRaw) {
 
 async function buscarMinecraft(nickRaw) {
   const nick = String(nickRaw || '').trim();
-  if (!nick) throw new Error('Informe o nick do Minecraft! Ex: !mcstalk Notch');
-  const { data } = await axios.get(`https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(nick)}`, { timeout: 8000 });
-  if (!data?.id) throw new Error(`Jogador "${nick}" não encontrado no Minecraft Java!`);
+  if (!nick) throw new Error('Informe o nick do Minecraft! Ex: !mcstalk RobinHoodGamer');
+  const { data } = await axios.get(`https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(nick)}`, { timeout: 8500 });
+  if (!data?.id) throw new Error(`Jogador "${nick}" não encontrado na Mojang (Minecraft Java)!`);
   return {
     nome: data.name,
     uuid: data.id,
-    avatarUrl: `https://mc-heads.net/body/${encodeURIComponent(data.id)}/right`,
-    headUrl: `https://mc-heads.net/avatar/${encodeURIComponent(data.id)}/256`
+    headUrl: `https://mc-heads.net/avatar/${encodeURIComponent(data.id)}/256`,
+    bodyUrl: `https://visage.surgeplay.com/full/512/${encodeURIComponent(data.id)}`,
+    bodyFallback: `https://mc-heads.net/body/${encodeURIComponent(data.id)}/right`,
+    skinUrl: `https://namemc.com/profile/${encodeURIComponent(data.name)}`
   };
 }
 
@@ -282,7 +417,6 @@ async function handleStalkersV36(cmd, ctx) {
   const unif = resolverJidUnificado(sender);
   const textoArg = args.join(' ').trim();
 
-  // ==================== 1. STALKER UNIVERSAL (!stalk <rede> <user>) ====================
   if (cmd === 'stalk') {
     const rede = (args[0] || '').toLowerCase();
     const alvo = args.slice(1).join(' ').trim();
@@ -293,133 +427,92 @@ async function handleStalkersV36(cmd, ctx) {
       yt: 'ytstalk', youtube: 'ytstalk',
       gh: 'ghstalk', github: 'ghstalk',
       mc: 'mcstalk', minecraft: 'mcstalk',
-      roblox: 'robloxstalk', rb: 'robloxstalk',
+      roblox: 'stalkroblox', rb: 'stalkroblox',
       spotify: 'spotifystalk'
     };
     if (!mapa[rede] || !alvo) {
       await sock.sendMessage(from, {
         text: decorarNatal(
           '🔎 Stalker Universal de Redes & Jogos',
-          'Consulte qualquer perfil público com Card VIP detalhado:\n' +
-          '▸ *!ffstalk <UID>* — Free Fire\n' +
-          '▸ *!ttstalk <@user>* — TikTok\n' +
-          '▸ *!igstalk <@user>* — Instagram\n' +
-          '▸ *!ytstalk <@canal>* — YouTube\n' +
+          'Consulte qualquer perfil público com Card Futurístico:\n' +
+          '▸ *!stalktt <@user>* (ou *!ttstalk*) — TikTok\n' +
+          '▸ *!stalkinsta <@user>* (ou *!igstalk*) — Instagram\n' +
+          '▸ *!stalkyt <@canal>* (ou *!ytstalk*) — YouTube\n' +
+          '▸ *!stalkmc <nick>* (ou *!mcstalk*) — Minecraft (Cabeça + Boneco 3D!)\n' +
+          '▸ *!stalkff <UID>* (ou *!ffstalk*) — Free Fire\n' +
           '▸ *!robloxstalk <user>* — Roblox (Skin 3D + Badges + Mapas)\n' +
-          '▸ *!mcstalk <nick>* — Minecraft (Skin 3D + UUID)\n' +
-          '▸ *!ghstalk <user>* — GitHub\n' +
-          '▸ *!spotifystalk <link ou user>* — Perfil/Playlist pública do Spotify\n' +
-          '› Ou use: *!stalk tiktok @usuario*'
+          '▸ *!ghstalk <user>* · *!spotifystalk <link>*'
         )
       }, { quoted: msg });
-      return true;
-    }
-    if (mapa[rede] === 'robloxstalk') {
-      try {
-        const d = await buscarPerfilRobloxCompleto(alvo);
-        const card = await gerarCardRobloxStalkV34(d);
-        await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`🎮 Roblox · ${d.displayName}`, `👤 @${d.username} │ ID ${d.id}\n🔗 ${d.profileUrl}`) } : { text: d.profileUrl }, { quoted: msg });
-      } catch (e) { await sock.sendMessage(from, { text: decorarNatal('Roblox Stalk', `✕ ${e.message}`) }, { quoted: msg }); }
       return true;
     }
     return await handleStalkersV36(mapa[rede], { ...ctx, args: alvo.split(/\s+/) });
   }
 
-  // ==================== 2. FREE FIRE (!ffstalk / !freefire) ====================
-  if (cmd === 'ffstalk' || cmd === 'freefire') {
+  if (cmd === 'stalkroblox') {
     try {
-      const ff = await buscarFreeFire(textoArg);
-      const card = await gerarCardStalkerUniversalV36({
-        plataforma: 'FREE FIRE',
-        corAcento: '#fb923c',
-        nome: ff.nome,
-        handle: `UID ${ff.uid}`,
-        idConta: ff.uid,
-        bio: ff.bio,
-        status: `Região ${ff.regiao}`,
-        avatarUrl: ff.avatarUrl,
-        stats: [
-          { label: 'Nível', valor: ff.nivel },
-          { label: 'Likes', valor: fmtN(ff.likes) },
-          { label: 'Rank BR', valor: ff.rankBr },
-          { label: 'Rank CS', valor: ff.rankCs },
-          { label: 'Guilda', valor: String(ff.guilda).slice(0, 12) },
-          { label: 'Região', valor: ff.regiao }
-        ],
-        detalhes: [
-          `Guilda Atual: ${ff.guilda}`,
-          `Assinatura: ${ff.bio}`,
-          `UID Oficial: ${ff.uid}`
-        ]
-      });
-      await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`🔥 Free Fire · ${ff.nome}`, `🆔 UID: \`${ff.uid}\` │ 🌟 Nível: *${ff.nivel}* │ ❤️ Likes: *${fmtN(ff.likes)}*\n🛡️ Guilda: *${ff.guilda}*`) } : { text: ff.nome }, { quoted: msg });
-    } catch (e) {
-      await sock.sendMessage(from, { text: decorarNatal('🔥 Free Fire Stalker', `✕ ${e.message}`) }, { quoted: msg });
-    }
+      const d = await buscarPerfilRobloxCompleto(textoArg.split(/\s+/)[0]);
+      const card = await gerarCardRobloxStalkV34(d);
+      await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`🎮 Roblox · ${d.displayName}`, `👤 @${d.username} │ ID ${d.id}\n🔗 ${d.profileUrl}`) } : { text: d.profileUrl }, { quoted: msg });
+    } catch (e) { await sock.sendMessage(from, { text: decorarNatal('Roblox Stalk', `✕ ${e.message}`) }, { quoted: msg }); }
     return true;
   }
 
-  // ==================== 3. TIKTOK (!ttstalk / !tiktokstalk) ====================
-  if (cmd === 'ttstalk' || cmd === 'tiktokstalk') {
+  if (['ffstalk', 'stalkff', 'freefire'].includes(cmd)) {
+    try {
+      const ff = await buscarFreeFire(textoArg);
+      const card = await gerarCardStalkerUniversalV36({
+        plataforma: 'FREE FIRE', corAcento: '#fb923c', nome: ff.nome, handle: `UID ${ff.uid}`, idConta: ff.uid,
+        bio: ff.bio, status: `Região ${ff.regiao}`, avatarUrl: ff.avatarUrl,
+        stats: [
+          { label: 'Nível', valor: ff.nivel }, { label: 'Likes', valor: fmtN(ff.likes) },
+          { label: 'Rank BR', valor: ff.rankBr }, { label: 'Rank CS', valor: ff.rankCs },
+          { label: 'Guilda', valor: String(ff.guilda).slice(0, 12) }, { label: 'Região', valor: ff.regiao }
+        ],
+        detalhes: [`Guilda Atual: ${ff.guilda}`, `Assinatura: ${ff.bio}`, `UID Oficial: ${ff.uid}`]
+      });
+      await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`🔥 Free Fire · ${ff.nome}`, `🆔 UID: \`${ff.uid}\` │ 🌟 Nível: *${ff.nivel}* │ ❤️ Likes: *${fmtN(ff.likes)}*\n🛡️ Guilda: *${ff.guilda}*`) } : { text: ff.nome }, { quoted: msg });
+    } catch (e) { await sock.sendMessage(from, { text: decorarNatal('🔥 Free Fire Stalker', `✕ ${e.message}`) }, { quoted: msg }); }
+    return true;
+  }
+
+  if (['ttstalk', 'stalktt', 'tiktokstalk', 'stalktiktok'].includes(cmd)) {
     try {
       const tt = await buscarTikTokStalk(textoArg);
       const card = await gerarCardStalkerUniversalV36({
-        plataforma: 'TIKTOK',
-        corAcento: '#fe2c55',
-        nome: tt.nome,
-        handle: tt.handle + (tt.verificado ? ' ✓' : ''),
-        idConta: tt.id,
-        bio: tt.bio,
-        status: tt.verificado ? 'Verificado ✓' : 'Público',
-        avatarUrl: tt.avatarUrl,
+        plataforma: 'TIKTOK', corAcento: '#fe2c55', nome: tt.nome, handle: tt.handle + (tt.verificado ? ' ✓' : ''),
+        idConta: tt.id, bio: tt.bio, status: tt.verificado ? 'Verificado ✓' : 'Público', avatarUrl: tt.avatarUrl,
         stats: [
-          { label: 'Seguidores', valor: fmtN(tt.seguidores) },
-          { label: 'Seguindo', valor: fmtN(tt.seguindo) },
-          { label: 'Curtidas', valor: fmtN(tt.curtidas) },
-          { label: 'Vídeos', valor: fmtN(tt.videos) },
-          { label: 'Verificado', valor: tt.verificado ? 'Sim ✓' : 'Não' },
-          { label: 'Rede', valor: 'TikTok' }
+          { label: 'Seguidores', valor: fmtN(tt.seguidores) }, { label: 'Seguindo', valor: fmtN(tt.seguindo) },
+          { label: 'Curtidas', valor: fmtN(tt.curtidas) }, { label: 'Vídeos', valor: fmtN(tt.videos) },
+          { label: 'Verificado', valor: tt.verificado ? 'Sim ✓' : 'Não' }, { label: 'Rede', valor: 'TikTok' }
         ],
         detalhes: [`Link Oficial: ${tt.url}`, `Bio: ${tt.bio || 'Sem bio'}`]
       });
       await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`🎵 TikTok · ${tt.nome}`, `👤 ${tt.handle} │ 👥 *${fmtN(tt.seguidores)}* seguidores │ ❤️ *${fmtN(tt.curtidas)}* likes\n🔗 ${tt.url}`) } : { text: tt.url }, { quoted: msg });
-    } catch (e) {
-      await sock.sendMessage(from, { text: decorarNatal('🎵 TikTok Stalker', `✕ ${e.message}`) }, { quoted: msg });
-    }
+    } catch (e) { await sock.sendMessage(from, { text: decorarNatal('🎵 TikTok Stalker', `✕ ${e.message}`) }, { quoted: msg }); }
     return true;
   }
 
-  // ==================== 4. INSTAGRAM (!igstalk / !instastalk) ====================
-  if (cmd === 'igstalk' || cmd === 'instastalk') {
+  if (['igstalk', 'stalkig', 'instastalk', 'stalkinsta', 'stalkinstagram'].includes(cmd)) {
     try {
       const ig = await buscarInstagramStalk(textoArg);
       const card = await gerarCardStalkerUniversalV36({
-        plataforma: 'INSTAGRAM',
-        corAcento: '#ec4899',
-        nome: ig.nome,
-        handle: ig.handle + (ig.verificado ? ' ✓' : ''),
-        bio: ig.bio,
-        status: ig.privado ? 'Privado 🔒' : 'Público',
-        avatarUrl: ig.avatarUrl,
+        plataforma: 'INSTAGRAM', corAcento: '#ec4899', nome: ig.nome, handle: ig.handle + (ig.verificado ? ' ✓' : ''),
+        idConta: ig.id || '', bio: ig.bio, status: ig.privado ? 'Privado' : 'Público', avatarUrl: ig.avatarUrl,
         stats: [
-          { label: 'Seguidores', valor: fmtN(ig.seguidores) },
-          { label: 'Seguindo', valor: fmtN(ig.seguindo) },
-          { label: 'Posts', valor: fmtN(ig.posts) },
-          { label: 'Verificado', valor: ig.verificado ? 'Sim ✓' : 'Não' },
-          { label: 'Conta', valor: ig.privado ? 'Privada' : 'Aberta' },
-          { label: 'Rede', valor: 'Instagram' }
+          { label: 'Seguidores', valor: fmtN(ig.seguidores) }, { label: 'Seguindo', valor: fmtN(ig.seguindo) },
+          { label: 'Posts', valor: fmtN(ig.posts) }, { label: 'Verificado', valor: ig.verificado ? 'Sim ✓' : 'Não' },
+          { label: 'Conta', valor: ig.privado ? 'Privada' : 'Aberta' }, { label: 'Rede', valor: 'Instagram' }
         ],
         detalhes: [`Link: ${ig.url}`, `Bio: ${ig.bio || 'Sem bio'}`]
       });
       await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`📸 Instagram · ${ig.nome}`, `👤 ${ig.handle} │ 👥 *${fmtN(ig.seguidores)}* seguidores │ 🖼️ *${fmtN(ig.posts)}* posts\n🔗 ${ig.url}`) } : { text: ig.url }, { quoted: msg });
-    } catch (e) {
-      await sock.sendMessage(from, { text: decorarNatal('📸 Instagram Stalker', `✕ ${e.message}`) }, { quoted: msg });
-    }
+    } catch (e) { await sock.sendMessage(from, { text: decorarNatal('📸 Instagram Stalker', `✕ ${e.message}`) }, { quoted: msg }); }
     return true;
   }
 
-  // ==================== 5. YOUTUBE, GITHUB, MINECRAFT & SPOTIFY PUBLIC PROFILE ====================
-  if (cmd === 'ytstalk' || cmd === 'youtubestalk') {
+  if (['ytstalk', 'stalkyt', 'youtubestalk', 'stalkyoutube'].includes(cmd)) {
     try {
       const yt = await buscarYouTubeCanal(textoArg);
       const card = await gerarCardStalkerUniversalV36({
@@ -433,7 +526,7 @@ async function handleStalkersV36(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'ghstalk' || cmd === 'github') {
+  if (['ghstalk', 'stalkgh', 'github'].includes(cmd)) {
     try {
       const gh = await buscarGitHub(textoArg);
       const card = await gerarCardStalkerUniversalV36({
@@ -447,39 +540,46 @@ async function handleStalkersV36(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'mcstalk' || cmd === 'minecraftstalk') {
+  // ==================== MINECRAFT STALK COM CABEÇA + BONECO 3D DA SKIN DO LADO! ====================
+  if (['mcstalk', 'stalkmc', 'minecraftstalk', 'stalkminecraft', 'skinmc'].includes(cmd)) {
     try {
       const mc = await buscarMinecraft(textoArg);
-      const card = await gerarCardStalkerUniversalV36({
-        plataforma: 'MINECRAFT', corAcento: '#4ade80', nome: mc.nome, handle: mc.nome, idConta: mc.uuid.slice(0, 12),
-        bio: 'Jogador Oficial Minecraft Java Edition', status: 'Original ✓', avatarUrl: mc.headUrl,
-        stats: [{ label: 'Edição', valor: 'Java' }, { label: 'Skin 3D', valor: 'Ativa ✓' }, { label: 'Conta', valor: 'Oficial' }],
-        detalhes: [`UUID: ${mc.uuid}`, `Skin completa: https://namemc.com/profile/${mc.nome}`]
+      let bodyUsar = mc.bodyUrl;
+      // Testa se Visage respondeu rápido, senão usa mc-heads body!
+      try {
+        await axios.head(mc.bodyUrl, { timeout: 4500 });
+      } catch {
+        bodyUsar = mc.bodyFallback;
+      }
+      const card = await gerarCardMinecraftV38({
+        nome: mc.nome,
+        uuid: mc.uuid,
+        edicao: 'Java Edition',
+        headUrl: mc.headUrl,
+        bodyUrl: bodyUsar,
+        skinUrl: mc.skinUrl
       });
-      await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`⛏️ Minecraft · ${mc.nome}`, `🆔 UUID: \`${mc.uuid}\`\n🔗 https://namemc.com/profile/${mc.nome}`) } : { text: mc.nome }, { quoted: msg });
-    } catch (e) { await sock.sendMessage(from, { text: decorarNatal('⛏️ Minecraft', `✕ ${e.message}`) }, { quoted: msg }); }
+      await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`⛏️ Minecraft · ${mc.nome}`, `👤 *Jogador:* *${mc.nome}* _(Cabeça + Boneco 3D da Skin)_\n🆔 *UUID:* \`${mc.uuid}\`\n🔗 *NameMC:* ${mc.skinUrl}`) } : { text: mc.nome }, { quoted: msg });
+    } catch (e) { await sock.sendMessage(from, { text: decorarNatal('⛏️ Minecraft Stalker', `✕ ${e.message}`) }, { quoted: msg }); }
     return true;
   }
 
-  if (cmd === 'spotifystalk') {
-    if (!textoArg) { await sock.sendMessage(from, { text: decorarNatal('🎧 Spotify Perfil / Playlist', 'Envie um link público do Spotify (perfil, música ou playlist)!\n› Ex: *!spotifystalk https://open.spotify.com/track/...*') }, { quoted: msg }); return true; }
+  if (['spotifystalk', 'stalkspotify'].includes(cmd)) {
+    if (!textoArg) { await sock.sendMessage(from, { text: decorarNatal('🎧 Spotify', 'Envie um link público do Spotify (perfil, música ou playlist)!') }, { quoted: msg }); return true; }
     try {
       const targetUrl = /^https?:\/\//i.test(textoArg) ? textoArg : `https://open.spotify.com/user/${encodeURIComponent(textoArg)}`;
       const { data } = await axios.get(`https://open.spotify.com/oembed?url=${encodeURIComponent(targetUrl)}`, { timeout: 8000 });
       const card = await gerarCardStalkerUniversalV36({
         plataforma: 'SPOTIFY', corAcento: '#1db954', nome: data.title || textoArg, handle: data.provider_name || 'Spotify',
-        bio: `Conteúdo público verificado no Spotify`, status: 'Spotify Público', avatarUrl: data.thumbnail_url || null,
+        bio: 'Conteúdo público verificado no Spotify', status: 'Público', avatarUrl: data.thumbnail_url || null,
         stats: [{ label: 'Tipo', valor: data.type || 'link' }, { label: 'Plataforma', valor: 'Spotify' }, { label: 'Acesso', valor: 'Público' }],
         detalhes: [`Link: ${targetUrl}`]
       });
       await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`🎧 Spotify · ${data.title}`, `🔗 ${targetUrl}`) } : { text: targetUrl }, { quoted: msg });
-    } catch {
-      await sock.sendMessage(from, { text: decorarNatal('🎧 Spotify', '◈ Envie um link público válido de música, álbum, artista ou perfil do Spotify!') }, { quoted: msg });
-    }
+    } catch { await sock.sendMessage(from, { text: decorarNatal('🎧 Spotify', '◈ Envie um link público válido de música, álbum, artista ou perfil do Spotify!') }, { quoted: msg }); }
     return true;
   }
 
-  // ==================== 6. LIVE LAST.FM + VIPERION VINYL CARD ====================
   if (['lastfm', 'lt', 'topart', 'topalb'].includes(cmd)) {
     const fmDb = loadDB('lastfm_v33', {});
     const userFm = (textoArg && !textoArg.startsWith('!')) ? textoArg.split(/\s+/)[0] : fmDb[unif];
@@ -488,29 +588,20 @@ async function handleStalkersV36(cmd, ctx) {
       return true;
     }
     try {
-      // Tenta API pública Last.fm ou scraping limpo da página pública do perfil!
       const { data: html } = await axios.get(`https://www.last.fm/user/${encodeURIComponent(userFm)}`, {
-        headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9' },
-        timeout: 9000
+        headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9' }, timeout: 9000
       });
       const mScrob = html.match(/header-metadata-display[\s\S]*?<a[^>]*>([\d.,]+)<\/a>/i);
       const mTrack = html.match(/class="chartlist-name"[\s\S]*?title="([^"]+)"/i);
       const mArt = html.match(/class="chartlist-artist"[\s\S]*?title="([^"]+)"/i);
       const mImg = html.match(/class="chartlist-image"[\s\S]*?<img[^>]+src="([^"]+)"/i);
       const aoVivo = /Scrobbling now|Ouvindo agora/i.test(html);
-
-      const musica = (mTrack?.[1] || 'Nenhuma faixa recente').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
-      const artista = (mArt?.[1] || '—').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+      const musica = unescHtml(mTrack?.[1] || 'Nenhuma faixa recente');
+      const artista = unescHtml(mArt?.[1] || '—');
       const scrobbles = mScrob?.[1] || '—';
       const capaUrl = mImg?.[1] ? mImg[1].replace('/64s/', '/300x300/') : null;
-
       const card = await gerarCardLastFMV36({ usuario: userFm, musica, artista, album: 'Last.fm Profile', scrobbles, aoVivo, capaUrl });
-      const cap = decorarNatal(
-        `🎧 Last.fm · ${userFm}`,
-        `👤 *Usuário:* ${userFm}  │  💿 *Scrobbles:* ${scrobbles}\n` +
-        `📡 *Status:* ${aoVivo ? 'Ao vivo 🟢' : 'Última faixa tocada'}\n` +
-        `🎵 *Música:* ${musica}\n🎸 *Artista:* ${artista}\n🔗 https://www.last.fm/user/${encodeURIComponent(userFm)}`
-      );
+      const cap = decorarNatal(`🎧 Last.fm · ${userFm}`, `👤 *Usuário:* ${userFm}  │  💿 *Scrobbles:* ${scrobbles}\n📡 *Status:* ${aoVivo ? 'Ao vivo 🟢' : 'Última faixa'}\n🎵 *Música:* ${musica}\n🎸 *Artista:* ${artista}`);
       await sock.sendMessage(from, card ? { image: card, caption: cap } : { text: cap }, { quoted: msg });
     } catch {
       await sock.sendMessage(from, { text: decorarNatal('🎧 Last.fm', `Perfil *${userFm}*:\nhttps://www.last.fm/user/${encodeURIComponent(userFm)}`) }, { quoted: msg });
@@ -518,7 +609,6 @@ async function handleStalkersV36(cmd, ctx) {
     return true;
   }
 
-  // ==================== 7. PARTIDAS DE FUTEBOL AO VIVO + VIPERION MATCHDAY CARD ====================
   if (cmd === 'partidas' || cmd === 'jogoshoje') {
     const res = await buscarJogosDeHojeAoVivo();
     const card = await gerarCardPartidasFutebolV36({ liga: res.liga, jogos: res.jogos });

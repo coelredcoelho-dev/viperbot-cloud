@@ -72,11 +72,11 @@ async function gerarCardAnagramaDesafioV32({ embaralhada = 'COUS', dica = 'BEBID
 
   <!-- Bottom 2 Boxes -->
   <rect x="52" y="418" width="456" height="86" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5" />
-  <text x="80" y="452" fill="#facc15" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">🪙 RECOMPENSA DESTE ANAGRAMA:</text>
+  <text x="80" y="452" fill="#facc15" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">★ RECOMPENSA DESTE ANAGRAMA:</text>
   <text x="80" y="484" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">${recompensa} Golds  •  +${pontos} PONTOS</text>
 
   <rect x="532" y="418" width="456" height="86" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
-  <text x="560" y="452" fill="#38bdf8" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">💬 COMO RESPONDER:</text>
+  <text x="560" y="452" fill="#38bdf8" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">◈ COMO RESPONDER:</text>
   <text x="560" y="484" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="20" font-weight="bold">Basta enviar a palavra correta no chat!</text>
 
   <!-- Footer -->
@@ -130,7 +130,7 @@ async function gerarCardAnagramaResolvidoV32({ palavra = 'ESPECTADOR', dica = 'P
   <rect width="${w}" height="${h}" fill="url(#anBgG)" />
 
   <rect x="310" y="20" width="420" height="42" rx="21" fill="#064e3b" stroke="#34d399" stroke-width="1.8" />
-  <text x="${w/2}" y="47" text-anchor="middle" fill="#d1fae5" font-family="${FONT_CLEAN}" font-size="18" font-weight="bold">🏆  ANAGRAMA RESOLVIDO!  🏆</text>
+  <text x="${w/2}" y="47" text-anchor="middle" fill="#d1fae5" font-family="${FONT_CLEAN}" font-size="18" font-weight="bold">★  ANAGRAMA RESOLVIDO!  ★</text>
   <text x="${w/2}" y="84" text-anchor="middle" fill="#a7f3d0" font-family="${FONT_CLEAN}" font-size="16">A resposta correta foi adivinhada com sucesso!</text>
 
   <rect x="220" y="102" width="600" height="54" rx="16" fill="#04221b" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.5" />
@@ -144,7 +144,7 @@ async function gerarCardAnagramaResolvidoV32({ palavra = 'ESPECTADOR', dica = 'P
   <rect x="52" y="408" width="${w - 104}" height="96" rx="18" fill="#041e18" stroke="#34d399" stroke-width="1.8" />
   ${avPart}
   <circle cx="108" cy="456" r="32" fill="none" stroke="#34d399" stroke-width="3" />
-  <text x="162" y="444" fill="#6ee7b7" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">🏆 GRANDE VENCEDOR(A):</text>
+  <text x="162" y="444" fill="#6ee7b7" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">★ GRANDE VENCEDOR(A):</text>
   ${vencRen.svg}
   <text x="${w - 80}" y="448" text-anchor="end" fill="#fde047" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">+${recompensa} Golds RECOMPENSA!</text>
   <text x="${w - 80}" y="480" text-anchor="end" fill="#a7f3d0" font-family="${FONT_CLEAN}" font-size="17">Próxima rodada disponível com !anagrama!</text>
@@ -188,7 +188,7 @@ async function gerarCardPokemonSpawnV32({ id = 250, nome = 'HO-OH', raridade = '
   </defs>
   <rect width="${w}" height="${h}" fill="url(#pkSpBg)" />
   <rect width="${w}" height="74" fill="#18181b" />
-  <text x="${w/2}" y="49" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="34" font-weight="bold">✨ UMA NOVA APARIÇÃO! ✨</text>
+  <text x="${w/2}" y="49" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="34" font-weight="bold">★ UMA NOVA APARIÇÃO! ★</text>
 
   <ellipse cx="410" cy="410" rx="180" ry="30" fill="#000000" fill-opacity="0.32" />
   ${spriteSvg}
@@ -242,7 +242,7 @@ async function gerarCardQuemEssePokemonV32({ id = 376, recompensaCoins = 500, re
 
   <rect y="${h - 74}" width="${w}" height="74" fill="#09152b" />
   <rect y="${h - 79}" width="${w}" height="5" fill="#facc15" />
-  <text x="${w/2}" y="${h - 44}" text-anchor="middle" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="18" font-weight="bold">⏱️ TEMPO: 3 MINUTOS  •  DIGITE APENAS O NOME NO CHAT!</text>
+  <text x="${w/2}" y="${h - 44}" text-anchor="middle" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="18" font-weight="bold">◈ TEMPO: 3 MINUTOS  •  DIGITE APENAS O NOME NO CHAT!</text>
   <text x="${w/2}" y="${h - 16}" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="17" font-weight="bold">RECOMPENSA: +${recompensaCoins} POKÉCOINS  |  +${recompensaXp} XP</text>
 </svg>`;
   return svgToPng(svg);
@@ -309,10 +309,10 @@ async function gerarCardPetNeonV32(pet) {
   <text x="372" y="108" fill="#2dd4bf" font-family="${FONT_CLEAN}" font-size="21" font-weight="bold">LVL ${nivel}  •  ${escRich(especie.slice(0, 22))}</text>
 
   ${bar(154, '+ VIDA', vida, '#ec4899', '#ef4444')}
-  ${bar(208, '🍖 FOME', fome, '#f97316', '#facc15')}
+  ${bar(208, '◈ FOME', fome, '#f97316', '#facc15')}
   ${bar(262, '+ HIGIENE', higiene, '#06b6d4', '#10b981')}
   ${bar(316, '★ FELIZ', feliz, '#eab308', '#fef08a')}
-  ${bar(370, '⚡ ENERGIA', energia, '#a855f7', '#d946ef')}
+  ${bar(370, '✦ ENERGIA', energia, '#a855f7', '#d946ef')}
 </svg>`;
   return svgToPng(svg);
 }
@@ -454,7 +454,7 @@ async function gerarCardJuizV32({ titulo = 'TRIBUNAL DO JUIZ IA', veredito = 'CU
   </defs>
   <rect width="${w}" height="${h}" fill="url(#jzBg)" />
   <rect x="16" y="16" width="${w - 32}" height="${h - 32}" rx="24" fill="none" stroke="#facc15" stroke-width="4" />
-  <text x="52" y="72" fill="#facc15" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">⚖️ ${escRich(titulo.toUpperCase())}</text>
+  <text x="52" y="72" fill="#facc15" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">◈ ${escRich(titulo.toUpperCase())}</text>
   <rect x="${w - 230}" y="40" width="180" height="44" rx="22" fill="#facc15" />
   <text x="${w - 140}" y="69" text-anchor="middle" fill="#090d16" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">NOTA: ${nota}/100</text>
 
@@ -471,28 +471,134 @@ async function gerarCardJuizV32({ titulo = 'TRIBUNAL DO JUIZ IA', veredito = 'CU
  * 10. CARD DINO INTERATIVO v32 (Cena animada estilo Chrome Dino em Neon!)
  */
 async function gerarCardDinoV32({ jogador = 'Jogador', pontos = 0, obstaculo = 'cacto', estado = 'vivo', frase = '' }) {
-  const w = 920, h = 380;
-  const corBorda = estado === 'vivo' ? '#48f5c7' : '#ef4444';
+  const nomeLimpo = String(jogador || 'Jogador').replace(/[^\x20-\x7EÀ-ÿ\s]/g, '').trim() || 'Jogador';
+  const fraseLimpa = String(frase || (estado === 'vivo' ? 'Toque em PULAR ou ABAIXAR abaixo!' : 'GAME OVER! Jogue novamente!')).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+  const w = 960, h = 420;
+  const cor = estado === 'vivo' ? '#48f5c7' : '#f43f5e';
+
+  // Futuristic Cyber-Dino silhouette (head, jaw, glowing eye, back spines, tail, legs)
+  const dy = estado === 'vivo' ? 0 : 18;
+  const dinoSvg = `
+    <g transform="translate(130, ${175 + dy})">
+      <!-- Tail & Body -->
+      <path d="M 0 68 L 22 52 L 32 34 L 58 26 L 64 4 L 106 4 L 112 24 L 86 24 L 86 32 L 104 32 L 104 42 L 74 44 L 74 72 L 62 72 L 62 104 L 48 104 L 48 76 L 34 76 L 34 104 L 20 104 L 20 78 L 6 78 Z" fill="${cor}" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" />
+      <!-- Neon Spine & Eye -->
+      <circle cx="80" cy="14" r="4.5" fill="#030b14" />
+      <circle cx="81" cy="13" r="1.8" fill="#ffffff" />
+      <rect x="64" y="48" width="14" height="6" rx="3" fill="#030b14" fill-opacity="0.35" />
+    </g>`;
+
   const obsSvg = obstaculo === 'ptero'
-    ? `<polygon points="620,175 680,155 668,185 710,192 652,202" fill="#f472b6" />`
-    : `<rect x="640" y="218" width="24" height="62" rx="6" fill="#22c55e" /><rect x="622" y="236" width="18" height="12" rx="4" fill="#22c55e" /><rect x="664" y="242" width="18" height="12" rx="4" fill="#22c55e" />`;
+    ? `<g transform="translate(620, 142)">
+         <polygon points="0,36 42,24 62,0 78,24 128,32 76,46 58,64 40,44" fill="#f472b6" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2" />
+         <circle cx="24" cy="34" r="3.5" fill="#030b14" />
+         <line x1="128" y1="32" x2="180" y2="32" stroke="#f472b6" stroke-opacity="0.4" stroke-width="3" stroke-dasharray="10 6" />
+       </g>`
+    : `<g transform="translate(650, 200)">
+         <rect x="20" y="10" width="26" height="90" rx="12" fill="#22c55e" stroke="#86efac" stroke-width="2" />
+         <path d="M 20 44 L 4 44 L 4 24" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+         <path d="M 46 56 L 62 56 L 62 32" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+       </g>`;
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-  <rect width="${w}" height="${h}" fill="#090d1a" />
-  <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="22" fill="none" stroke="${corBorda}" stroke-width="4" />
-  <text x="44" y="62" fill="${corBorda}" font-family="${FONT_CLEAN}" font-size="24" font-weight="bold">🦖 DINO RUNNER INTERATIVO · ${escRich(jogador.slice(0, 18))}</text>
-  <text x="${w - 44}" y="62" text-anchor="end" fill="#fde047" font-family="${FONT_CLEAN}" font-size="26" font-weight="bold">SCORE: ${pontos}</text>
+  <defs>
+    <linearGradient id="dnBg38" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020a14" /><stop offset="55%" stop-color="#071e30" /><stop offset="100%" stop-color="#170b30" />
+    </linearGradient>
+    <linearGradient id="dnGround" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#48f5c7" /><stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <rect width="${w}" height="${h}" fill="url(#dnBg38)" />
+  <!-- Futuristic Stars & Horizon -->
+  <circle cx="190" cy="110" r="2.5" fill="#48f5c7" fill-opacity="0.7" />
+  <circle cx="420" cy="95" r="2" fill="#38bdf8" fill-opacity="0.8" />
+  <circle cx="780" cy="118" r="3" fill="#c084fc" fill-opacity="0.7" />
+  <circle cx="860" cy="90" r="2" fill="#ffffff" fill-opacity="0.6" />
+  <circle cx="520" cy="145" r="1.8" fill="#fde047" fill-opacity="0.7" />
 
-  <!-- Ground -->
-  <line x1="44" y1="280" x2="${w - 44}" y2="280" stroke="#475569" stroke-width="4" stroke-dasharray="18 10" />
-  <!-- Dino -->
-  <rect x="140" y="${estado === 'vivo' ? 210 : 230}" width="54" height="70" rx="12" fill="${estado === 'vivo' ? '#48f5c7' : '#ef4444'}" />
-  <rect x="166" y="${estado === 'vivo' ? 194 : 216}" width="38" height="28" rx="8" fill="${estado === 'vivo' ? '#48f5c7' : '#ef4444'}" />
-  <circle cx="188" cy="${estado === 'vivo' ? 204 : 226}" r="4" fill="#090d1a" />
+  <rect x="18" y="18" width="${w - 36}" height="${h - 36}" rx="24" fill="#030a12" fill-opacity="0.55" stroke="${cor}" stroke-width="3.5" />
+  <text x="48" y="64" fill="${cor}" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">◈ CYBER DINO RUNNER  •  ${escRich(nomeLimpo.slice(0, 18).toUpperCase())}</text>
+  <rect x="${w - 240}" y="34" width="192" height="42" rx="21" fill="#071e30" stroke="#facc15" stroke-width="2" />
+  <text x="${w - 144}" y="62" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">SCORE: ${pontos}</text>
+
+  <!-- Neon Ground Track -->
+  <rect x="44" y="298" width="${w - 88}" height="5" rx="2.5" fill="url(#dnGround)" />
+  <line x1="44" y1="316" x2="${w - 44}" y2="316" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="22 14" />
+
+  ${dinoSvg}
   ${obsSvg}
 
-  <text x="${w/2}" y="328" text-anchor="middle" fill="#e2e8f0" font-family="${FONT_CLEAN}" font-size="20" font-weight="bold">${escRich(frase || (estado === 'vivo' ? 'Escolha rápido: !dinopular (cacto) ou !dinoabaixar (ptero)!' : 'GAME OVER! Use !dino para jogar de novo!'))}</text>
+  <rect x="44" y="336" width="${w - 88}" height="48" rx="14" fill="#071826" stroke="${cor}" stroke-opacity="0.4" />
+  <text x="${w/2}" y="367" text-anchor="middle" fill="#f8fafc" font-family="${FONT_CLEAN}" font-size="19" font-weight="bold">${escRich(fraseLimpa.slice(0, 66))}</text>
+</svg>`;
+  return svgToPng(svg);
+}
+
+/**
+ * 11. CARD VIPER DASH (Inspirado no Speedy Dash — Rings dourados, laser vermelho, velocidade & Boss!)
+ */
+async function gerarCardViperDashV38({ jogador = 'Jogador', rings = 0, score = 0, speed = 1.0, perigo = 'ring', estado = 'vivo', aviso = '' }) {
+  const nomeLimpo = String(jogador || 'Jogador').replace(/[^\x20-\x7EÀ-ÿ\s]/g, '').trim() || 'Jogador';
+  const w = 960, h = 460;
+  const cor = estado === 'vivo' ? '#38bdf8' : '#f43f5e';
+
+  const ringsSvg = [520, 565, 610].map((rx, i) =>
+    `<circle cx="${rx}" cy="${perigo === 'laser' ? 190 : 250}" r="14" fill="none" stroke="#facc15" stroke-width="6" />`
+  ).join('');
+
+  const hazardSvg = perigo === 'laser'
+    ? `<rect x="44" y="276" width="${w - 88}" height="10" rx="5" fill="#ef4444" /><text x="${w/2}" y="264" text-anchor="middle" fill="#fca5a5" font-family="${FONT_CLEAN}" font-size="17" font-weight="bold">!!! LASER VERMELHO ATIVO — PULE AGORA !!!</text>`
+    : (perigo === 'boss'
+      ? `<circle cx="770" cy="215" r="46" fill="#7f1d1d" stroke="#ef4444" stroke-width="4" /><text x="770" y="224" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="22" font-weight="bold">BOSS</text>`
+      : `<polygon points="730,295 758,245 786,295" fill="#ef4444" stroke="#fca5a5" stroke-width="2" />`);
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="vdSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#061d3a" /><stop offset="60%" stop-color="#0c4a6e" /><stop offset="100%" stop-color="#03111c" />
+    </linearGradient>
+    <linearGradient id="vdBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#48f5c7" /><stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <rect width="${w}" height="${h}" fill="#040d18" />
+  <rect x="18" y="18" width="${w - 36}" height="${h - 36}" rx="24" fill="#061322" stroke="${cor}" stroke-width="3.5" />
+
+  <!-- Top HUD -->
+  <text x="48" y="64" fill="#48f5c7" font-family="${FONT_CLEAN}" font-size="28" font-weight="bold">∞ VIPER DASH</text>
+  <text x="48" y="90" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="14" font-weight="bold">EMERALD RUN  •  ${escRich(nomeLimpo.slice(0, 16).toUpperCase())}</text>
+
+  <rect x="430" y="36" width="150" height="58" rx="14" fill="#081d2e" stroke="#facc15" stroke-opacity="0.5" />
+  <text x="505" y="58" text-anchor="middle" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="12" font-weight="bold">RINGS</text>
+  <text x="505" y="85" text-anchor="middle" fill="#facc15" font-family="${FONT_CLEAN}" font-size="24" font-weight="bold">${rings}</text>
+
+  <rect x="596" y="36" width="160" height="58" rx="14" fill="#081d2e" stroke="#48f5c7" stroke-opacity="0.5" />
+  <text x="676" y="58" text-anchor="middle" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="12" font-weight="bold">SCORE</text>
+  <text x="676" y="85" text-anchor="middle" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="24" font-weight="bold">${score}</text>
+
+  <rect x="772" y="36" width="144" height="58" rx="14" fill="#081d2e" stroke="#38bdf8" stroke-opacity="0.5" />
+  <text x="844" y="58" text-anchor="middle" fill="#94a3b8" font-family="${FONT_CLEAN}" font-size="12" font-weight="bold">SPEED</text>
+  <text x="844" y="85" text-anchor="middle" fill="#38bdf8" font-family="${FONT_CLEAN}" font-size="24" font-weight="bold">${Number(speed).toFixed(1)}x</text>
+
+  <!-- Game Viewport -->
+  <rect x="44" y="112" width="${w - 88}" height="240" rx="18" fill="url(#vdSky)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" />
+  <!-- Ground checkers -->
+  <rect x="44" y="300" width="${w - 88}" height="52" rx="12" fill="#065f46" />
+  <rect x="44" y="300" width="${w - 88}" height="10" fill="#4ade80" />
+
+  <!-- Speed Runner Orb (Blue/Turquoise Dash Trail) -->
+  <line x1="90" y1="276" x2="180" y2="276" stroke="#48f5c7" stroke-width="10" stroke-linecap="round" stroke-opacity="0.45" />
+  <circle cx="206" cy="274" r="24" fill="#0ea5e9" stroke="#48f5c7" stroke-width="4" />
+  <circle cx="215" cy="268" r="5" fill="#ffffff" />
+
+  ${ringsSvg}
+  ${hazardSvg}
+
+  <rect x="44" y="370" width="${w - 88}" height="52" rx="14" fill="#081d2e" stroke="${cor}" stroke-opacity="0.45" />
+  <text x="${w/2}" y="403" text-anchor="middle" fill="#e2e8f0" font-family="${FONT_CLEAN}" font-size="19" font-weight="bold">${escRich(aviso || 'Toque em BOOST para coletar rings ou JUMP para pular laser/inimigo!')}</text>
 </svg>`;
   return svgToPng(svg);
 }
@@ -507,5 +613,6 @@ module.exports = {
   gerarCardShippoV32,
   gerarCardTikTokAudioV32,
   gerarCardJuizV32,
-  gerarCardDinoV32
+  gerarCardDinoV32,
+  gerarCardViperDashV38
 };

@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg python3 python3-pip python3-pil webp librsvg2-bin \
     fonts-dejavu-core fonts-noto-core \
     ca-certificates curl \
-    && pip3 install --no-cache-dir --break-system-packages -U "yt-dlp[default]" \
+    && pip3 install --no-cache-dir --break-system-packages -U "yt-dlp[default]" edge-tts \
     && fc-cache -fv \
     && rm -rf /var/lib/apt/lists/*
 
