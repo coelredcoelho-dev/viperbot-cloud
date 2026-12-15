@@ -10,7 +10,7 @@ const ALL_PREFEITURA_VIDA_V32_COMMANDS = [
   'inflacao', 'deflacao', 'pedagio', 'feriado', 'estadositio', 'festapublica', 'multar',
   'imposto', 'beneficio', 'lei', 'anunciar', 'sabotar', 'milicia', 'desviar', 'impeachment', 'votarimp',
   // Agência de Empregos & Carreira (15 áreas!) + RG + Top Magnatas
-  'carreira', 'rg', 'criarrg', 'editarrg', 'renovarrg', 'topmagnatas', 'magnatas',
+  'carreira', 'promovercarreira', 'trabalharcarreira', 'rg', 'criarrg', 'editarrg', 'renovarrg', 'topmagnatas', 'magnatas',
   // Fazenda Interativa
   'fazendav32', 'plantar', 'regar', 'colher', 'topfazenda', 'fazendanome',
   // Crime & Ilegal
@@ -36,7 +36,17 @@ const CARREIRAS_15 = {
   transporte:  { nome: 'Transporte',   sal: 490, emoji: '🚚' },
   turismo:     { nome: 'Turismo',      sal: 550, emoji: '✈️' },
   magarefe:    { nome: 'Magarefe',     sal: 480, emoji: '🥩' },
-  jogador:     { nome: 'Jogador',      sal: 800, emoji: '⚽' }
+  jogador:     { nome: 'Jogador',       sal: 800, emoji: '⚽' },
+  astronauta:  { nome: 'Astronauta',    sal: 920, emoji: '🚀' },
+  streamer:    { nome: 'Streamer',      sal: 750, emoji: '🎮' },
+  musico:      { nome: 'Músico / DJ',   sal: 740, emoji: '🎸' },
+  hackeretico: { nome: 'Hacker Ético',  sal: 860, emoji: '🛡️' },
+  arquiteto:   { nome: 'Arquiteto',     sal: 690, emoji: '📐' },
+  chefvip:     { nome: 'Chef VIP',      sal: 670, emoji: '👨‍🍳' },
+  detetive:    { nome: 'Detetive',      sal: 700, emoji: '🕵️' },
+  piloto:      { nome: 'Piloto',        sal: 840, emoji: '✈️' },
+  psicologo:   { nome: 'Psicólogo',     sal: 660, emoji: '🧠' },
+  designer:    { nome: 'Designer',      sal: 650, emoji: '🎨' }
 };
 
 const OBRAS_CATALOGO = {
@@ -100,6 +110,34 @@ async function handlePrefeituraVidaV32(cmd, ctx) {
   const alvoNome = mentioned ? resolverNomeLimpo(mentioned, 'Membro') : '';
 
   // ==================== 1. AGÊNCIA DE EMPREGOS & CARREIRA (15 ÁREAS!) ====================
+  if (cmd === 'promovercarreira' || cmd === 'trabalharcarreira') {
+    const cDb = loadDB('carreiras_v32', {});
+    const c = cDb[unif];
+    if (!c) {
+      await sock.sendMessage(from, { text: decorarNatal('💼 Carreira', 'Escolha sua profissão primeiro em *!carreira*!') }, { quoted: msg });
+      return true;
+    }
+    const { gdb, g } = getContaGolds(unif, nome);
+    if (cmd === 'promovercarreira') {
+      const custo = (c.nivel || 1) * 1200;
+      if ((g.carteira || 0) < custo) {
+        await sock.sendMessage(from, { text: decorarNatal('📈 Promoção de Carreira', `Para subir *${c.area}* ao Nível ${(c.nivel || 1) + 1} custa *${custo} G*!`) }, { quoted: msg });
+        return true;
+      }
+      g.carteira -= custo;
+      c.nivel = (c.nivel || 1) + 1;
+      c.sal = Math.round(c.sal * 1.35);
+      saveDB('golds_vida', gdb); saveDB('carreiras_v32', cDb);
+      await sock.sendMessage(from, { text: decorarNatal('🏆 PROMOÇÃO CONQUISTADA!', `✦ Sua carreira ${c.emoji} *${c.area}* subiu para o *Nível ${c.nivel}*!\n💰 Novo salário por expediente: *${c.sal} Golds*!`) }, { quoted: msg });
+      return true;
+    }
+    const ganho = Math.round(c.sal * (0.9 + Math.random() * 0.35));
+    g.carteira = (g.carteira || 0) + ganho;
+    saveDB('golds_vida', gdb);
+    await sock.sendMessage(from, { text: decorarNatal(`${c.emoji} Expediente · ${c.area} (Nv.${c.nivel || 1})`, `✦ *${nome}* completou seu turno profissional e recebeu *+${ganho} Golds*!\n💰 Carteira: *${g.carteira.toLocaleString('pt-BR')} G*\n› Evolua o salário com *!promovercarreira*!`) }, { quoted: msg });
+    return true;
+  }
+
   if (cmd === 'carreira') {
     const cDb = loadDB('carreiras_v32', {});
     const key = normStr(args[0] || '');

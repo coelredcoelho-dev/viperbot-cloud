@@ -12,6 +12,9 @@ const {
   buscarPackFigurinhas
 } = require('../utils/mediaEngine');
 const { gerarCardPlayMusica } = require('../utils/cardsV23');
+const { svgToPng, escRich } = require('../utils/graphics');
+const { gerarCardTikTokAudioV32 } = require('../utils/cardsV32');
+const { gerarCardPlayNeonV33, decodificarEntidadesHtml } = require('../utils/cardsV33');
 const { apiGetJson, apiGetBuffer } = require('../utils/apiClient');
 
 const DOWNLOAD_COMMANDS = [

@@ -4,6 +4,7 @@ const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const kwData = require('../data/kwamis_db.json');
 const dialogos = require('../data/kwami_dialogos.json');
 const { loadDB, saveDB } = require('../utils/db');
+const { resolverJidUnificado, acharOuMigrarRegistro, limparNumero } = require('../utils/jidResolver');
 const { decorarNatal, montarPlacaSimih, estilizarBoldItalic, aplicarFonte } = require('../utils/natal');
 const { gerarCardKwami } = require('../utils/graphics');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
@@ -331,10 +332,49 @@ function primeiroNomePersonagem(nomeCompleto) {
 function getIdentidade(userId, pushName = null, chatJid = 'global') {
   const dbAll = loadDB('identidades_por_grupo', {});
   const grupo = dbAll[chatJid] || {};
-  if (grupo[userId]) {
-    if (pushName) { grupo[userId].usuarioNome = pushName; saveDB('identidades_por_grupo', dbAll); }
-    return grupo[userId];
+  const unif = resolverJidUnificado(userId);
+  const numAlvo = limparNumero(unif || userId);
+
+  // 1. Procura na chave unificada ou bruta do grupo atual (migra @lid -> telefone automaticamente!)
+  const { chave, reg } = acharOuMigrarRegistro(grupo, userId);
+  if (reg) {
+    if (pushName && reg.usuarioNome !== pushName) { reg.usuarioNome = pushName; }
+    dbAll[chatJid] = grupo;
+    saveDB('identidades_por_grupo', dbAll);
+    return reg;
   }
+
+  // 2. Procura por número limpo dentro do grupo (resgata identidades salvas antes da v25!)
+  if (numAlvo && numAlvo.length >= 8) {
+    for (const [k, v] of Object.entries(grupo)) {
+      if (limparNumero(k) === numAlvo) {
+        if (unif && k !== unif) { grupo[unif] = { ...v, id: unif }; delete grupo[k]; dbAll[chatJid] = grupo; saveDB('identidades_por_grupo', dbAll); }
+        return grupo[unif] || v;
+      }
+    }
+  }
+
+  // 3. Fallback: se o usuário já adotou um Kwami em kwamis_users (!meukwami / !adotarkwami), usa esse Kwami!
+  try {
+    const kdb = loadDB('kwamis_users', {});
+    const kwReg = kdb[unif] || kdb[userId] || Object.values(kdb).find(x => x && limparNumero(x.id || '') === numAlvo);
+    if (kwReg?.kwamiId) {
+      const kwObj = KWAMI_BY_ID.get(String(kwReg.kwamiId).toLowerCase());
+      if (kwObj) {
+        return {
+          id: unif || userId,
+          usuarioNome: pushName || kwReg.portador || 'Portador',
+          personagem: pushName || kwReg.portador || 'Portador',
+          personagemCurto: pushName || kwReg.portador || 'Portador',
+          heroi: kwObj.miraculous,
+          miraculous: kwObj.miraculous,
+          kwamiId: kwObj.id,
+          kwamiNome: kwObj.nome
+        };
+      }
+    }
+  } catch {}
+
   return null;
 }
 
@@ -347,7 +387,8 @@ function salvarIdentidade(userId, usuarioNome, persObj, registradoPor = null, ch
   const dbAll = loadDB('identidades_por_grupo', {});
   if (!dbAll[chatJid]) dbAll[chatJid] = {};
   const nomeCurto = primeiroNomePersonagem(persObj.nome);
-  dbAll[chatJid][userId] = {
+  const chaveUnif = resolverJidUnificado(userId) || userId;
+  dbAll[chatJid][chaveUnif] = {
     id: userId,
     usuarioNome,
     personagem: persObj.nome,
@@ -563,7 +604,7 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
   const qId = mUnw?.extendedTextMessage?.contextInfo?.stanzaId;
   const replyInfo = qId ? msgIdParaKwami.get(qId) : null;
 
-  if (replyInfo && (!ident?.kwamiId || replyInfo.kwamiId === ident.kwamiId)) {
+  if (replyInfo) {
     const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, replyInfo.kwamiId, from);
     const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
     if (sent?.key?.id) {

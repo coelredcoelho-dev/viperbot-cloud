@@ -8,6 +8,9 @@ const { enviarInterativo, botaoLista, botaoRapido, botaoUrl } = require('../util
 const { enviarAudioAleatorioMenu } = require('../utils/audioMenu');
 const { gerarCardBannerMenuV35 } = require('../utils/cardsV23');
 const { ALL_EXTRAS_V35_COMMANDS } = require('./extrasV35');
+const { ALL_STALKERS_V36_COMMANDS } = require('./stalkersV36');
+const { ALL_WEBAPP_V36_COMMANDS, getBaseUrlPublica } = require('./webAppV36');
+const { ALL_AUTOHEAL_V36_COMMANDS } = require('../utils/autoHealV36');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -72,7 +75,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -84,6 +87,13 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVAS CATEGORIAS v36 · WEBAPP ARCADE (36 JOGOS LIVE) & STALKERS UNIVERSAIS ===
+  {
+    cmd: 'menustalkers',
+    nome: 'Stalkers de Redes & Jogos (FF, TikTok, Insta, Roblox, MC)',
+    sub: '!ffstalk, !ttstalk, !igstalk, !ytstalk, !robloxstalk, !mcstalk, !ghstalk, !spotifystalk, !lastfm & !partidas!',
+    lista: [...ALL_STALKERS_V36_COMMANDS, 'robloxstalk']
+  },
   // === MENUS RÁPIDOS & COMPLETOS v33 (SEM PAGINAÇÃO — TUDO EM 1 MENSAGEM!) ===
   {
     cmd: 'menuadm',
@@ -106,8 +116,8 @@ const CATEGORIAS = [
   {
     cmd: 'menuia',
     nome: 'Inteligência Artificial & Geradores de Imagem',
-    sub: '!diniz, !gpt, !gptprompt, !gpt5, !grok41, !gemini3pro, !corretor, !historia, !traduzir, !animagine, !flux2 & !realismo',
-    lista: ['diniz','gpt','gptprompt','gpt55','gpt54','gpt51','gpt5','gpt4o','grok41','gemini3pro','gemini31pro','gemini31flashlite','resumir','corretor','historia','traduzir','transcrever','rf','animagine','flux2','realismo','letra']
+    sub: '!Viper, !gpt, !gptprompt, !gpt5, !grok41, !gemini3pro, !corretor, !historia, !traduzir, !animagine, !flux2 & !realismo',
+    lista: ['viper','gpt','gptprompt','gpt55','gpt54','gpt51','gpt5','gpt4o','grok41','gemini3pro','gemini31pro','gemini31flashlite','resumir','corretor','historia','traduzir','transcrever','rf','animagine','flux2','realismo','letra']
   },
   {
     cmd: 'menudownloads',
@@ -161,7 +171,7 @@ const CATEGORIAS = [
     cmd: 'utilitarios',
     nome: 'Utilitários & Informações',
     sub: '!perfil, !ping, !info, !clima, !canais, !novidades, !partidas, !copadomundo, !corridas, !votoban & !lastfm',
-    lista: ['perfil','ping','info','clima','canais','novidades','partidas','mundial','copadomundo','corridas','aviao','votoban','bug','sugestao','lastfm','configfm', ...ALL_EXTRAS_V35_COMMANDS]
+    lista: ['perfil','ping','info','clima','canais','novidades','partidas','mundial','copadomundo','corridas','aviao','votoban','bug','sugestao','lastfm','configfm', ...ALL_EXTRAS_V35_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, 'menuweb', 'arcade']
   },
   // === NOVAS CATEGORIAS v32 · QUIZ, JUIZ IA, PREFEITURA, CARREIRAS & VIDA ===
   {
@@ -614,6 +624,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
       `╭─ ꫂ᷼ ♱ᩙ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 🔭`,
       `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
       `> ✦ Lore & Ficha: *${pref}intergalactic* · *${pref}templateficha* · *${pref}gruposilha*`,
+      `> ✦ Menu Web Interativo: *${pref}menuweb*  │  36 Jogos Live: *${pref}arcade*`,
       `> ✦ Trocar tema: *${pref}mudartema viperion*  │  Ajuda IA: *${pref}bot <dúvida>*`,
       `╰ 𓂃 ☾ 🌌 ( ˘͈ ᵕ ˘͈ ) »`,
       ``,
@@ -636,6 +647,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     ``,
     `╭─ ꫂ᷼ ✧ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 📂`,
     `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
+    `> ✦ Menu Web Interativo: *${pref}menuweb*  │  36 Jogos Live: *${pref}arcade*`,
     `> ✦ Trocar tema: *${pref}mudartema intergalactic*  │  Ajuda IA: *${pref}bot <dúvida>*`,
     `╰ 𓂃 ࣪˖ ✧ (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ »`,
     ``,
@@ -724,11 +736,15 @@ async function handleMenus(cmd, ctx) {
       }
     ];
 
+    const baseWeb = getBaseUrlPublica();
+    const temaW = pers.webTema || (pers.temaPrincipal === 'intergalactic' ? 'intergalactic' : 'viperion');
+    const urlMenuWeb = `${baseWeb}/app/menu?tema=${encodeURIComponent(temaW)}&pref=${encodeURIComponent(pref)}`;
+    const urlArcadeWeb = `${baseWeb}/app/jogos?tema=${encodeURIComponent(temaW)}`;
     const buttons = [
       botaoLista('📂 CATEGORIAS DO MENU ✦', secoesLista),
-      botaoRapido('🎨 Meu Perfil VIP', `${pref}menuperfil`),
-      botaoRapido('🎮 Jogos & Akinator', `${pref}menujogospro`),
-      botaoUrl(`🐍🎸 CRIADOR · ${pers.dono}`, 'https://wa.me/' + numero)
+      botaoUrl('🌐 ABRIR MENU INTERATIVO WEB', urlMenuWeb),
+      botaoUrl('🎮 36 JOGOS LIVE (1v1 / 2v2)', urlArcadeWeb),
+      botaoRapido('🎨 Meu Perfil VIP', `${pref}menuperfil`)
     ];
 
     await enviarInterativo(sock, from, msg, {

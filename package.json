@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "35.0.0",
-  "description": "ViperBot v35.0 - Banner Pink Neon Garantido no !play/Video, Cards em Todos os Menus & Comandos, Descricoes Reais (Zero Executa Comando), IA Explicativa, RPG Multi-Universos Aleatorio, Zero Comandos Stub & +12 Novos Comandos (!boss, !sorteio, !enquete, !lembrete, !qr, !moeda, !fuso, !paletacor)",
+  "version": "36.0.0",
+  "description": "ViperBot v36.0 - Menu Interativo WebApp Viperion (menu_2.gif), Arcade 36 Jogos Real-Time (1v1/2v2/Solo), ViperGuard Auto-Heal, Cards 100% Originais Viperion (Play/LastFM/Partidas/Pokedex), Stalkers Universais (FF/TikTok/Insta/YT/MC/GH/Roblox), Fix Downloads & Kwamis, 25 Carreiras & Zero Diniz",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

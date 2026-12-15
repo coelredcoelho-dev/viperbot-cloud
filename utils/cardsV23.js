@@ -67,7 +67,7 @@ function detectarTemaDoComando(cmdRaw = '', titulo = '') {
     return { c1: '#1c0517', c2: '#3b072e', acc: '#ff2e93', acc2: '#facc15', selo: 'SOCIAL & DIVERSÃO', icone: '💖', ring: '#f472b6' };
   }
   // 7. Inteligência Artificial, GPT, Character.AI & RPG IA
-  if (/^(ia|bot|gpt|diniz|grok|gemini|corretor|historia|traduzir|resumir|cai|char|criarchar|salachar|rpgia|rpgacao|tribunal|juiz|debater|sobreviveria|achar|buscarcomando)/.test(c)) {
+  if (/^(ia|bot|gpt|Viper|grok|gemini|corretor|historia|traduzir|resumir|cai|char|criarchar|salachar|rpgia|rpgacao|tribunal|juiz|debater|sobreviveria|achar|buscarcomando)/.test(c)) {
     return { c1: '#0f0724', c2: '#2e1065', acc: '#c084fc', acc2: '#38bdf8', selo: 'INTELIGÊNCIA ARTIFICIAL', icone: '🤖', ring: '#c084fc' };
   }
   // 8. Downloads, Música, Mídia, Voz & Figurinhas

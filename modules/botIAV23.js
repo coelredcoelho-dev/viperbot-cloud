@@ -122,7 +122,7 @@ async function handleBotIAV23(cmd, ctx, { CATEGORIAS = [], TODOS_COMANDOS = [] }
     const listaAchadosTxt = achados.map(c => `!${c} — ${descreverComando(c)}`).join('\n');
 
     const sys =
-      `Você é a IA oficial do ViperBot v35 no WhatsApp. Nunca se chame de "Diniz" nem "Nana", seu nome é ViperBot.\n` +
+      `Você é a IA oficial do ViperBot v35 no WhatsApp. Nunca se chame de "Viper" nem "Nana", seu nome é ViperBot.\n` +
       `Quando o usuário perguntar o que um comando faz ou como usá-lo, EXPLIQUE DE FORMA CLARA, DIRETA E PRÁTICA o que o comando faz, quem pode usar (ex: ADMs ou todos) e dê 1 exemplo real de uso!\n` +
       `Comandos relevantes encontrados no catálogo REAL:\n${listaAchadosTxt || 'Nenhum específico'}\n` +
       `Categorias disponíveis: ${resumoCats}\n` +

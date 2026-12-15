@@ -6,6 +6,10 @@ const { buscarWiki, buscarImagemAkumatizado } = require('../utils/wiki');
 const { gerarWallpaperFallback } = require('../utils/graphics');
 const { loadDB } = require('../utils/db');
 const { botState } = require('../utils/botState');
+const { criarSalaJogo, getSalaJogo, aplicarAcaoSala, renderMenuWebAppHtml, renderArcadeHubHtml } = require('../utils/webAppPortalV36');
+const { renderJogoWebAppHtml } = require('../utils/webAppGamesHtmlV36');
+const { GAMES_CATALOG_V36 } = require('../utils/webAppGamesListV36');
+const { descreverComando } = require('../utils/descriptions');
 const { backupCompletoNuvem, restaurarSnapshotNuvem, exportarBackupCompletoJson, importarBackupCompletoJson } = require('../utils/cloudStorage');
 const {
   comandoExiste,
@@ -107,7 +111,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v35 · Cards em Tudo, IA Explicativa & RPG Aleatório 24h</h1>
+  <h1>🐍 ViperBot v36 · WebApp Menu, 36 Jogos Live & Auto-Heal 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -123,6 +127,13 @@ function htmlPainel() {
     <p class="muted">Digite sua senha do painel uma vez aqui para liberar todos os botões abaixo (parear, reconectar, limpar chaves e resetar sessão).</p>
     <input id="inpSenha" type="password" placeholder="Digite sua PAINEL_SENHA aqui" oninput="salvarSenhaLocal()" />
   </div>` : ''}
+
+  <div class="card" style="border-color:#48f5c7;">
+    <h3>🌐 Portais Interativos WebApp (Viperion)</h3>
+    <p class="muted">Abra o Menu Interativo Web com busca e envio direto pro WhatsApp ou a Arena de 36 Jogos em Tempo Real (1v1 / 2v2 / Solo):</p>
+    <a href="/app/menu" style="display:block;text-decoration:none;"><button type="button">🐍 Abrir Menu Interativo WebApp (/app/menu)</button></a>
+    <a href="/app/jogos" style="display:block;text-decoration:none;"><button type="button" class="sec" style="border-color:#38bdf8;color:#7dd3fc;">🎮 Abrir Arcade de 36 Jogos Live (/app/jogos)</button></a>
+  </div>
 
   <div class="card" id="cardParear">
     <h3>📱 Conectar WhatsApp (Código de Pareamento)</h3>
@@ -398,12 +409,83 @@ async function handleRequest(req, res) {
   const urlObj = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`);
   const rota = urlObj.pathname;
 
+  // ==================== ROTAS WEBAPP v36 (MENU INTERATIVO + 36 JOGOS REAL-TIME + SALAS LIVE!) ====================
+  if (rota === '/assets/menu_2.gif' || rota === '/assets/menu_intergalactic.jpg' || rota === '/assets/menu.gif') {
+    const abs = path.join(__dirname, '..', rota.replace(/^\//, ''));
+    if (fs.existsSync(abs)) {
+      const mime = rota.endsWith('.gif') ? 'image/gif' : 'image/jpeg';
+      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=86400' });
+      return fs.createReadStream(abs).pipe(res);
+    }
+    res.writeHead(404); return res.end('Not found');
+  }
+
+  if (rota === '/app/menu' && req.method === 'GET') {
+    const tema = urlObj.searchParams.get('tema') || 'viperion';
+    const pref = urlObj.searchParams.get('pref') || '!';
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(renderMenuWebAppHtml({ tema, prefixo: pref, botNumero: botState.numeroConectado || '' }));
+  }
+
+  if (rota === '/app/jogos' && req.method === 'GET') {
+    const tema = urlObj.searchParams.get('tema') || 'viperion';
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(renderArcadeHubHtml({ tema }));
+  }
+
+  if (rota.startsWith('/app/jogo/') && req.method === 'GET') {
+    const slug = rota.slice('/app/jogo/'.length).replace(/[^a-z0-9_-]/gi, '').toLowerCase();
+    const tema = urlObj.searchParams.get('tema') || 'viperion';
+    const roomId = urlObj.searchParams.get('room') || '';
+    const player = urlObj.searchParams.get('player') || '';
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(renderJogoWebAppHtml({ slug, tema, roomId, player }));
+  }
+
+  if (rota === '/api/menu-data' && req.method === 'GET') {
+    let catsRaw = [];
+    try { catsRaw = require('../modules/menus').CATEGORIAS || []; } catch {}
+    const unicosGlobal = new Set();
+    const categorias = catsRaw.map(c => {
+      const un = [...new Set(c.lista || [])];
+      un.forEach(x => unicosGlobal.add(x));
+      return {
+        cmd: c.cmd,
+        nome: c.nome,
+        sub: c.sub || '',
+        cmds: un.map(x => ({ cmd: x, desc: descreverComando(x) }))
+      };
+    });
+    return enviarJson(res, 200, { ok: true, totalUnicos: unicosGlobal.size, categorias, jogos: GAMES_CATALOG_V36 });
+  }
+
+  if (rota === '/api/rooms/create' && req.method === 'POST') {
+    const body = await lerJsonBody(req);
+    const sala = criarSalaJogo({ slug: body.slug || 'velha', modo: body.modo || '1v1', criador: body.criador || 'Jogador' });
+    return enviarJson(res, 200, { ok: true, sala });
+  }
+
+  if (rota.startsWith('/api/rooms/') && rota.endsWith('/state') && req.method === 'GET') {
+    const id = rota.split('/')[3];
+    const sala = getSalaJogo(id);
+    if (!sala) return enviarJson(res, 404, { ok: false, erro: 'Sala não encontrada' });
+    return enviarJson(res, 200, { ok: true, sala });
+  }
+
+  if (rota.startsWith('/api/rooms/') && rota.endsWith('/action') && req.method === 'POST') {
+    const id = rota.split('/')[3];
+    const body = await lerJsonBody(req);
+    const sala = aplicarAcaoSala(id, body);
+    if (!sala) return enviarJson(res, 404, { ok: false, erro: 'Sala não encontrada' });
+    return enviarJson(res, 200, { ok: true, sala });
+  }
+
   if ((rota === '/health' || rota === '/ping') && (req.method === 'GET' || req.method === 'HEAD')) {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v35 Cloud',
+      bot: 'ViperBot v36 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

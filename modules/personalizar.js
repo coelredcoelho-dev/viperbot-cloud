@@ -21,7 +21,7 @@ const ALL_PERSONALIZAR_COMMANDS = [
   'setbemvindo', 'setdespedida', 'setrodape', 'setassinatura',
   // Novos comandos v25 de personalização avançada por grupo!
   'mudartema', 'temaintergalactic', 'temaviperion', 'audiopablo', 'audioviperion', 'intergalactic', 'templateficha', 'gruposilha', 'starsearch',
-  'setcorgrupo', 'settemacards', 'vertemascards', 'setfontebot', 'setkaomoji',
+  'setwebtema', 'setcorgrupo', 'settemacards', 'vertemascards', 'setfontebot', 'setkaomoji',
   'setnomecasa', 'setestilo', 'setfotobemvindo', 'setfotodespedida', 'setregrasgrupo',
   'verpersonalizacao', 'resetpersonalizacao'
 ];
@@ -277,6 +277,20 @@ async function handlePersonalizar(cmd, ctx) {
   if (cmd === 'setnomecasa') {
     updateGroupSettings(from, 'pers', { nomeCasa: textoArg.slice(0, 30) });
     await sock.sendMessage(from, { text: decorarNatal('Selo do Grupo Salvo!', textoArg ? `✦ Os cards deste grupo agora exibem *${textoArg.slice(0, 30)}* no cabeçalho!` : '✦ Selo dos cards voltou ao padrão neutro!') }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'setwebtema') {
+    const t = (args[0] || '').toLowerCase();
+    const okTemas = ['viperion', 'intergalactic', 'sakura', 'cyber', 'ouro'];
+    if (!okTemas.includes(t)) {
+      await sock.sendMessage(from, { text: decorarNatal('🎨 Tema do WebApp & Menu', `Escolha o tema visual do WebApp deste grupo:
+${okTemas.map(x => `▸ *!setwebtema ${x}*`).join('
+')}`) }, { quoted: msg });
+      return true;
+    }
+    updateGroupSettings(from, 'pers', { webTema: t });
+    await sock.sendMessage(from, { text: decorarNatal('🎨 Tema do WebApp Atualizado!', `✦ O Menu Interativo Web e os Jogos Web deste grupo agora usam o tema *${t.toUpperCase()}*!`) }, { quoted: msg });
     return true;
   }
 

@@ -30,7 +30,7 @@ const ALL_SOCIAL_EFEITOS_V33_COMMANDS = [
   'esquilo', 'monstro', 'gigante', 'demonio', '8d', 'eco', 'estourado', 'rapido', 'lento', 'reverso', 'tip',
   'videorapido', 'videolento', 'videocontrario', 'igmp3', 'pin', 'baixar', 'webzip', 'robloxstalk', 'robloxperfil',
   // Atalhos de IA & GPT Configurável
-  'diniz', 'gpt', 'gptprompt', 'gpt55', 'gpt54', 'gpt51', 'gpt5', 'gpt4o', 'grok41', 'gemini3pro', 'gemini31pro', 'gemini31flashlite',
+  'viper', 'gpt', 'gptprompt', 'gpt55', 'gpt54', 'gpt51', 'gpt5', 'gpt4o', 'grok41', 'gemini3pro', 'gemini31pro', 'gemini31flashlite',
   'corretor', 'historia', 'transcrever', 'animagine', 'flux2', 'realismo',
   // Pet Virtual Parity (Aliases + Novos)
   'pet', 'regpet', 'delpet', 'verpet', 'historicopet', 'oponentes', 'fotopet', 'nomepet', 'sexopet',
@@ -285,7 +285,7 @@ async function handleSocialEfeitosV33(cmd, ctx) {
     return true;
   }
 
-  // ==================== 5. IA & GPT CONFIGURÁVEL (!diniz, !gpt, !gptprompt, !gpt5, !grok41, !gemini3pro, !corretor, !historia, !transcrever, !animagine, !flux2, !realismo) ====================
+  // ==================== 5. IA & GPT CONFIGURÁVEL (!Viper, !gpt, !gptprompt, !gpt5, !grok41, !gemini3pro, !corretor, !historia, !transcrever, !animagine, !flux2, !realismo) ====================
   if (cmd === 'gptprompt') {
     if (!(await verificarAdmin(sock, from, sender, msg))) {
       await sock.sendMessage(from, { text: decorarNatal('🔒 Somente ADMs', 'Apenas ADMs podem definir a personalidade do *!gpt* neste grupo!') }, { quoted: msg });
@@ -298,7 +298,7 @@ async function handleSocialEfeitosV33(cmd, ctx) {
     return true;
   }
 
-  if (['diniz', 'gpt', 'gpt55', 'gpt54', 'gpt51', 'gpt5', 'gpt4o', 'grok41', 'gemini3pro', 'gemini31pro', 'gemini31flashlite', 'corretor', 'historia'].includes(cmd)) {
+  if (['viper', 'gpt', 'gpt55', 'gpt54', 'gpt51', 'gpt5', 'gpt4o', 'grok41', 'gemini3pro', 'gemini31pro', 'gemini31flashlite', 'corretor', 'historia'].includes(cmd)) {
     if (!textoArg) { await sock.sendMessage(from, { text: decorarNatal(`🤖 IA · !${cmd}`, `Escreva sua pergunta ou pedido após *!${cmd}*!`) }, { quoted: msg }); return true; }
     const customP = loadDB('gpt_prompts_v33', {})[from] || '';
     const sys = cmd === 'corretor'

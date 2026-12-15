@@ -16,7 +16,7 @@ const ALL_SEGURANCA_V28_COMMANDS = [
   'raidalerta', 'bloquearentrada', 'historicoentrada', 'limitarentrada', 'alertainvasao', 'alertageral',
   // Filtros & Moderação (Isentos p/ ADMs!)
   'antiexcesso', 'antidocumento', 'antilink', 'antispam', 'antipalavrao', 'addpalavrao', 'rempalavrao',
-  'antimencao', 'antirepeticao', 'antigolpe', 'antisus',
+  'antimencao', 'antirepeticao', 'antigolpe', 'antisus', 'antistatus', 'antifantasma',
   // Recepção
   'liberarrecepcao', 'setrecepcao',
   // Black List Avançada
@@ -41,6 +41,8 @@ const DEFAULT_V28_CFG = {
   antiRepeticao: true,      // Apaga duplicadas (texto/foto/vídeo) na hora!
   antiGolpe: true,
   antiSus: true,
+  antiStatus: true,
+  antiFantasma: true,
   blackAlerta: true,
   nomeAlerta: false,
   recepcaoTexto: '✦ Sua ficha foi verificada pelos ADMs! Bem-vindo(a) oficialmente — leia as regras e divirta-se com respeito!',
@@ -364,6 +366,19 @@ async function processarSegurancaMensagemV28(sock, from, msg, sender, pushName, 
     }
   }
 
+  // 7B. ANTI-STATUS MENTION & ANTI-FANTASMA (caracteres invisíveis/zero-width!)
+  if (cfg.antiStatus && (m.groupStatusMentionMessage || m.statusMentionMessage)) {
+    await sock.sendMessage(from, { delete: msg.key }).catch(() => {});
+    return { bloquear: true };
+  }
+  if (cfg.antiFantasma && texto) {
+    const invCount = (texto.match(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\u3164\uFEFF]/g) || []).length;
+    if (invCount >= 18) {
+      await sock.sendMessage(from, { delete: msg.key }).catch(() => {});
+      return { bloquear: true };
+    }
+  }
+
   // 8. ANTI-MENÇÃO EXCESSIVA
   if (cfg.antiMencaoExcesso && (ctxInfo.mentionedJid?.length || 0) >= 8) {
     await sock.sendMessage(from, { delete: msg.key }).catch(() => {});
@@ -682,6 +697,8 @@ async function handleSegurancaV28(cmd, ctx) {
     antirepeticao:   ['antiRepeticao',     'Anti-Repetição (Apaga na Hora!)',     'Detecta e apaga na hora mensagens, fotos ou vídeos duplicados repetidamente.'],
     antigolpe:       ['antiGolpe',         'Anti-Golpe Automático',               'Identifica e remove padrões conhecidos de golpes no WhatsApp.'],
     antisus:         ['antiSus',           'Anti-Links Suspeitos (Phishing)',     'Alerta ADMs e apaga links suspeitos de roubo de dados.'],
+    antistatus:      ['antiStatus',        'Anti-Menção de Status',               'Apaga automaticamente mensagens marcando o grupo em Status.'],
+    antifantasma:    ['antiFantasma',      'Anti-Caracteres Fantasma/Invisíveis', 'Apaga mensagens cheias de caracteres invisíveis ou travas ocultas.'],
     blackalerta:     ['blackAlerta',       'Alerta de Correspondência Black List','Marca ADMs imediatamente se um número da Black List tentar entrar.'],
     nomealerta:      ['nomeAlerta',        'Nome Alerta (Símbolos Proibidos)',    'Marca ADMs e fecha o chat temporariamente se detectar símbolo da lista negra no nome!']
   };

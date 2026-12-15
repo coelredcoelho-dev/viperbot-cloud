@@ -1,0 +1,601 @@
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { GAMES_CATALOG_V36, GAME_BY_SLUG } = require('./webAppGamesListV36');
+const { botState } = require('./botState');
+
+// Salas Multiplayer em RAM (1v1, 2v2 & Cooperativo — limpa salas antigas > 2h automaticamente!)
+const salasJogos = new Map();
+
+setInterval(() => {
+  const lim = Date.now() - 2 * 60 * 60 * 1000;
+  for (const [id, r] of salasJogos.entries()) {
+    if ((r.updatedAt || r.createdAt) < lim) salasJogos.delete(id);
+  }
+}, 15 * 60 * 1000);
+
+function criarSalaJogo({ slug = 'velha', modo = '1v1', criador = 'Jogador 1', grupo = '' } = {}) {
+  const g = GAME_BY_SLUG.get(slug) || GAMES_CATALOG_V36[0];
+  const id = crypto.randomBytes(3).toString('hex').toUpperCase();
+  const sala = {
+    id,
+    slug: g.slug,
+    nomeJogo: g.nome,
+    modo: ['1v1', '2v2', 'solo'].includes(modo) ? modo : (g.modos[0] || '1v1'),
+    criador: String(criador || 'Jogador').slice(0, 24),
+    grupo,
+    jogadores: [],
+    estado: {
+      turno: 0,
+      board: null,
+      scoreA: 0,
+      scoreB: 0,
+      tugPos: 50,
+      strokes: [],
+      word: '',
+      guesses: [],
+      vencedor: '',
+      rodada: 1,
+      moves: {}
+    },
+    mensagens: [],
+    createdAt: Date.now(),
+    updatedAt: Date.now()
+  };
+  salasJogos.set(id, sala);
+  return sala;
+}
+
+function getSalaJogo(id) {
+  return salasJogos.get(String(id || '').toUpperCase()) || null;
+}
+
+function aplicarAcaoSala(id, body = {}) {
+  const sala = getSalaJogo(id);
+  if (!sala) return null;
+  sala.updatedAt = Date.now();
+
+  const tipo = String(body.tipo || '').toLowerCase();
+  const player = String(body.player || 'Visitante').slice(0, 22);
+  const team = body.team === 'B' ? 'B' : 'A';
+
+  if (tipo === 'join') {
+    let p = sala.jogadores.find(x => x.nome === player);
+    if (!p) {
+      const assignedTeam = sala.jogadores.filter(x => x.team === 'A').length <= sala.jogadores.filter(x => x.team === 'B').length ? 'A' : 'B';
+      p = { nome: player, team: body.team || assignedTeam, pontos: 0, ultimoPing: Date.now() };
+      sala.jogadores.push(p);
+    } else {
+      p.ultimoPing = Date.now();
+    }
+  } else if (tipo === 'board_move' && body.board) {
+    sala.estado.board = body.board;
+    if (typeof body.turno === 'number') sala.estado.turno = body.turno;
+    if (body.vencedor) sala.estado.vencedor = String(body.vencedor).slice(0, 40);
+  } else if (tipo === 'score_add') {
+    const pts = Math.max(1, Math.min(500, Number(body.pts || 1)));
+    if (team === 'A') sala.estado.scoreA += pts;
+    else sala.estado.scoreB += pts;
+    const p = sala.jogadores.find(x => x.nome === player);
+    if (p) p.pontos += pts;
+  } else if (tipo === 'tug_pull') {
+    const delta = team === 'A' ? -3 : 3;
+    sala.estado.tugPos = Math.max(0, Math.min(100, (sala.estado.tugPos ?? 50) + delta));
+    if (sala.estado.tugPos <= 4) sala.estado.vencedor = 'EQUIPE A (Turquesa) VENCEU!';
+    if (sala.estado.tugPos >= 96) sala.estado.vencedor = 'EQUIPE B (Safira) VENCEU!';
+  } else if (tipo === 'draw_stroke' && body.stroke) {
+    sala.estado.strokes.push(body.stroke);
+    if (sala.estado.strokes.length > 400) sala.estado.strokes = sala.estado.strokes.slice(-400);
+  } else if (tipo === 'draw_clear') {
+    sala.estado.strokes = [];
+  } else if (tipo === 'ppt_pick' && body.pick) {
+    sala.estado.moves[player] = String(body.pick);
+  } else if (tipo === 'chat' && body.texto) {
+    sala.mensagens.push({ autor: player, texto: String(body.texto).slice(0, 120), ts: Date.now() });
+    if (sala.mensagens.length > 25) sala.mensagens.shift();
+  } else if (tipo === 'reset') {
+    sala.estado = { turno: 0, board: null, scoreA: 0, scoreB: 0, tugPos: 50, strokes: [], word: '', guesses: [], vencedor: '', rodada: (sala.estado.rodada || 1) + 1, moves: {} };
+  }
+
+  return sala;
+}
+
+const TEMAS_WEB = {
+  viperion:      { bg1: '#031018', bg2: '#072233', card: '#081b27', border: '#144459', acc: '#48f5c7', acc2: '#38bdf8', badgeBg: '#063d34', title: 'ViperBot · Second Chance' },
+  intergalactic: { bg1: '#070614', bg2: '#1a1038', card: '#120c29', border: '#3c2578', acc: '#c084fc', acc2: '#38bdf8', badgeBg: '#2e1065', title: 'Intergalactic · Estrelas' },
+  sakura:        { bg1: '#1a0713', bg2: '#381029', card: '#260b1d', border: '#6b1d4a', acc: '#f472b6', acc2: '#fbcfe8', badgeBg: '#500724', title: 'ViperBot · Sakura Edition' },
+  cyber:         { bg1: '#050816', bg2: '#111638', card: '#0d122e', border: '#2a377a', acc: '#00f5d4', acc2: '#f43f5e', badgeBg: '#0a2e38', title: 'ViperBot · Cyber Neon' },
+  ouro:          { bg1: '#140f04', bg2: '#2e2208', card: '#1f1706', border: '#6b4f12', acc: '#facc15', acc2: '#fb923c', badgeBg: '#422006', title: 'ViperBot · Royal Gold' }
+};
+
+function getTemaWeb(temaKey) {
+  return TEMAS_WEB[String(temaKey || 'viperion').toLowerCase()] || TEMAS_WEB.viperion;
+}
+
+/**
+ * 1. RENDERIZA O MENU INTERATIVO WEBAPP ESTILO VIPERION (Com a foto/GIF menu_2.gif + busca ao vivo + Enviar no WhatsApp!)
+ */
+function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = '' } = {}) {
+  const t = getTemaWeb(tema);
+  const numLimpo = String(botNumero || botState.numeroConectado || process.env.NUMERO || '').replace(/\D/g, '');
+  const heroMedia = tema === 'intergalactic' ? '/assets/menu_intergalactic.jpg' : '/assets/menu_2.gif';
+
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>${t.title} · Menu Interativo</title>
+<style>
+  :root {
+    --bg1: ${t.bg1}; --bg2: ${t.bg2}; --card: ${t.card};
+    --border: ${t.border}; --acc: ${t.acc}; --acc2: ${t.acc2}; --badge: ${t.badgeBg};
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at top right, var(--bg2), var(--bg1) 65%);
+    color: #f1f5f9; min-height: 100vh; padding-bottom: 70px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 14px; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 4px 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-logo {
+    width: 44px; height: 44px; border-radius: 14px; object-fit: cover;
+    border: 2px solid var(--acc); box-shadow: 0 0 14px rgba(72,245,199,0.35);
+  }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; color: #fff; }
+  .brand small { display: block; font-size: 11px; letter-spacing: 1.4px; color: var(--acc); font-weight: 700; }
+  .pills-top { display: flex; gap: 6px; align-items: center; }
+  .pill {
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--card); border: 1px solid var(--border); color: #e2e8f0;
+  }
+  .pill.acc { background: var(--badge); border-color: var(--acc); color: var(--acc); }
+
+  /* Hero Banner com GIF do Luka / Intergalactic */
+  .hero {
+    position: relative; border-radius: 22px; overflow: hidden;
+    border: 1.5px solid var(--acc); margin-bottom: 14px;
+    min-height: 205px; display: flex; flex-direction: column; justify-content: flex-end;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.68) saturate(1.15);
+  }
+  .hero-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(3,16,24,0.22) 0%, rgba(3,16,24,0.72) 55%, rgba(3,16,24,0.96) 100%);
+  }
+  .hero-top-row {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; z-index: 2;
+  }
+  .hero-tag {
+    padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: rgba(3,16,24,0.72); border: 1px solid var(--acc); color: var(--acc);
+    backdrop-filter: blur(6px);
+  }
+  .hero-body { position: relative; z-index: 2; padding: 16px; }
+  .hero-body h2 { margin: 0 0 4px; font-size: 25px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+  .hero-body p { margin: 0 0 12px; font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 700;
+    background: rgba(8,27,39,0.85); border: 1px solid var(--border); color: #f8fafc;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .chip.glow { border-color: var(--acc); color: var(--acc); background: rgba(6,61,52,0.75); }
+
+  /* Search & Category Tabs */
+  .search-box {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .search-box:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(72,245,199,0.14); }
+  .search-box input {
+    flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 15px;
+  }
+  .tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    background: var(--card); border: 1px solid var(--border); color: #cbd5e1;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.18s;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, var(--acc), var(--acc2));
+    color: #04131c; border-color: transparent;
+  }
+  .tab .cnt { opacity: 0.8; font-size: 11px; }
+
+  /* Category Header Card */
+  .cat-head {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 14px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .cat-head h3 { margin: 0 0 3px; font-size: 17px; color: #fff; }
+  .cat-head p { margin: 0; font-size: 12.5px; color: #94a3b8; }
+
+  /* 2-Column Command Grid */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+  .cmd-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 12px; cursor: pointer; transition: 0.16s; position: relative;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cmd-card:hover, .cmd-card:active { border-color: var(--acc); transform: translateY(-2px); background: #0c2434; }
+  .cmd-name {
+    font-size: 14.5px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px;
+    margin-bottom: 4px; word-break: break-word;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); flex-shrink: 0; }
+  .cmd-desc {
+    font-size: 12px; color: #94a3b8; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  /* Modal when clicking a command */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(5px);
+    display: none; align-items: flex-end; justify-content: center; z-index: 99; padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 520px; background: #071925; border: 1.5px solid var(--acc);
+    border-radius: 24px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+  }
+  .modal h3 { margin: 0 0 6px; font-size: 21px; color: var(--acc); }
+  .modal p { margin: 0 0 14px; font-size: 14px; color: #e2e8f0; line-height: 1.45; }
+  .modal input {
+    width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+    background: #031018; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none;
+  }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    flex: 1; min-width: 120px; padding: 12px; border-radius: 13px; border: none;
+    font-weight: 800; font-size: 14px; cursor: pointer; text-align: center; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-wa { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; }
+  .btn-cp { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #04131c; }
+  .btn-sec { background: #102a3b; color: #e2e8f0; border: 1px solid var(--border); }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--acc); color: #04131c; padding: 10px 18px; border-radius: 999px;
+    font-weight: 800; font-size: 13px; display: none; z-index: 120;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="${heroMedia}" alt="ViperBot" />
+      <div>
+        <h1>ViperBot · ∞</h1>
+        <small>MENU INTERATIVO VIPERION</small>
+      </div>
+    </div>
+    <div class="pills-top">
+      <span class="pill">Prefixo: <b id="lblPref">${prefixo}</b></span>
+      <span class="pill acc" id="lblTotal">... cmds</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <img class="hero-bg" src="${heroMedia}" alt="Capa Viperion" />
+    <div class="hero-grad"></div>
+    <div class="hero-top-row">
+      <span class="hero-tag">🐍 MENU VIPERION · TEMPO RESSONADO</span>
+      <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
+    </div>
+    <div class="hero-body">
+      <h2>ViperBot v36</h2>
+      <p>Escolha uma categoria, pesquise qualquer função ou toque em um comando para enviar direto no WhatsApp!</p>
+      <div class="hero-chips">
+        <span class="chip" id="chipCats">📂 Categorias</span>
+        <span class="chip">⚡ Toque para enviar</span>
+        <a class="chip glow" href="/app/jogos?tema=${tema}">🎮 Abrir 36 Jogos Live →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <span>🔎</span>
+    <input id="inpBusca" placeholder="Buscar comando ou função (ex: play, figurinha, pokemon, warn)..." oninput="renderizar()" />
+  </div>
+
+  <div class="tabs" id="tabsBar"></div>
+
+  <div class="cat-head" id="catHead">
+    <div><h3 id="catTit">Carregando...</h3><p id="catSub">Aguarde um segundo</p></div>
+    <span class="pill acc" id="catCnt">0</span>
+  </div>
+
+  <div class="grid" id="cmdGrid"></div>
+</div>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)fecharModal()">
+  <div class="modal">
+    <h3 id="mCmd">!comando</h3>
+    <p id="mDesc">Descrição</p>
+    <input id="mExtra" placeholder="Argumento opcional (ex: nome da música, @pessoa, texto)..." oninput="atualizarLinksModal()" />
+    <div class="btn-row">
+      <a class="btn btn-wa" id="btnWa" target="_blank" href="#">⚡ Enviar no WhatsApp</a>
+      <button class="btn btn-cp" onclick="copiarComandoModal()">📋 Copiar</button>
+    </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="btn btn-sec" id="btnFav" onclick="toggleFavModal()">★ Salvar Favorito</button>
+      <button class="btn btn-sec" onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+const PREF = ${JSON.stringify(prefixo || '!')};
+const BOT_NUM = ${JSON.stringify(numLimpo)};
+let CATS = [];
+let activeIdx = 0;
+let favs = JSON.parse(localStorage.getItem('viper_favs') || '[]');
+let modalCmdObj = null;
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  setTimeout(()=> el.style.display = 'none', 1800);
+}
+
+function atualizarBadgeFavs(){
+  document.getElementById('lblFavs').textContent = '★ ' + favs.length + ' SALVOS';
+}
+
+async function carregar(){
+  const r = await fetch('/api/menu-data');
+  const d = await r.json();
+  CATS = d.categorias || [];
+  document.getElementById('lblTotal').textContent = (d.totalUnicos || 0) + ' cmds';
+  document.getElementById('chipCats').textContent = '📂 ' + CATS.length + ' categorias';
+  atualizarBadgeFavs();
+  renderTabs();
+  renderizar();
+}
+
+function renderTabs(){
+  const bar = document.getElementById('tabsBar');
+  bar.innerHTML = CATS.map((c, i) =>
+    '<button class="tab ' + (i === activeIdx ? 'active' : '') + '" onclick="selecionarCat(' + i + ')">' +
+    escapeHtml(c.nome.slice(0, 22)) + ' <span class="cnt">' + c.cmds.length + '</span></button>'
+  ).join('');
+}
+
+function selecionarCat(i){
+  activeIdx = i;
+  document.getElementById('inpBusca').value = '';
+  renderTabs();
+  renderizar();
+}
+
+function verFavoritos(){
+  if (!favs.length) { toast('Toque em um comando e salve nos favoritos!'); return; }
+  activeIdx = -1;
+  renderTabs();
+  renderizar();
+}
+
+function escapeHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderizar(){
+  const q = (document.getElementById('inpBusca').value || '').toLowerCase().trim();
+  let lista = [];
+  if (q) {
+    const vistos = new Set();
+    for (const c of CATS) {
+      for (const item of c.cmds) {
+        if (vistos.has(item.cmd)) continue;
+        if (item.cmd.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)) {
+          vistos.add(item.cmd);
+          lista.push(item);
+        }
+      }
+    }
+    document.getElementById('catTit').textContent = '🔎 Busca: "' + q + '"';
+    document.getElementById('catSub').textContent = 'Resultados encontrados em todo o ViperBot';
+  } else if (activeIdx === -1) {
+    const todosMap = new Map();
+    CATS.forEach(c => c.cmds.forEach(it => todosMap.set(it.cmd, it)));
+    lista = favs.map(k => todosMap.get(k) || { cmd: k, desc: 'Comando salvo nos favoritos' });
+    document.getElementById('catTit').textContent = '★ Meus Comandos Favoritos';
+    document.getElementById('catSub').textContent = 'Acesso rápido aos seus comandos salvos';
+  } else {
+    const c = CATS[activeIdx] || { nome: 'Menu', sub: '', cmds: [] };
+    lista = c.cmds;
+    document.getElementById('catTit').textContent = c.nome;
+    document.getElementById('catSub').textContent = c.sub || 'Toque em qualquer comando para usar!';
+  }
+
+  document.getElementById('catCnt').textContent = lista.length;
+  const grid = document.getElementById('cmdGrid');
+  if (!lista.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px;color:#94a3b8;">Nenhum comando encontrado para esta busca.</div>';
+    return;
+  }
+  grid.innerHTML = lista.slice(0, 120).map(it =>
+    '<div class="cmd-card" onclick="abrirModal(' + JSON.stringify(it.cmd).replace(/"/g, '&quot;') + ',' + JSON.stringify(it.desc).replace(/"/g, '&quot;') + ')">' +
+      '<div class="cmd-name"><span class="dot"></span>' + escapeHtml(PREF + it.cmd) + (favs.includes(it.cmd) ? ' ★' : '') + '</div>' +
+      '<div class="cmd-desc">' + escapeHtml(it.desc) + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+function abrirModal(cmd, desc){
+  modalCmdObj = { cmd, desc };
+  document.getElementById('mCmd').textContent = PREF + cmd;
+  document.getElementById('mDesc').textContent = desc;
+  document.getElementById('mExtra').value = '';
+  document.getElementById('btnFav').textContent = favs.includes(cmd) ? '★ Remover Favorito' : '★ Salvar Favorito';
+  atualizarLinksModal();
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function atualizarLinksModal(){
+  if (!modalCmdObj) return;
+  const ext = document.getElementById('mExtra').value.trim();
+  const fullCmd = PREF + modalCmdObj.cmd + (ext ? ' ' + ext : '');
+  const waUrl = BOT_NUM
+    ? 'https://wa.me/' + BOT_NUM + '?text=' + encodeURIComponent(fullCmd)
+    : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(fullCmd);
+  document.getElementById('btnWa').href = waUrl;
+}
+
+function copiarComandoModal(){
+  if (!modalCmdObj) return;
+  const ext = document.getElementById('mExtra').value.trim();
+  const fullCmd = PREF + modalCmdObj.cmd + (ext ? ' ' + ext : '');
+  navigator.clipboard.writeText(fullCmd).then(() => toast('Copiado: ' + fullCmd)).catch(() => toast(fullCmd));
+}
+
+function toggleFavModal(){
+  if (!modalCmdObj) return;
+  const c = modalCmdObj.cmd;
+  if (favs.includes(c)) favs = favs.filter(x => x !== c);
+  else favs.push(c);
+  localStorage.setItem('viper_favs', JSON.stringify(favs));
+  atualizarBadgeFavs();
+  document.getElementById('btnFav').textContent = favs.includes(c) ? '★ Remover Favorito' : '★ Salvar Favorito';
+  renderizar();
+}
+
+function fecharModal(){ document.getElementById('modalBg').classList.remove('open'); }
+carregar();
+</script>
+</body>
+</html>`;
+}
+
+/**
+ * 2. RENDERIZA O HUB DE 36 JOGOS REAL-TIME WEBAPP (/app/jogos)!
+ */
+function renderArcadeHubHtml({ tema = 'viperion' } = {}) {
+  const t = getTemaWeb(tema);
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>ViperBot Arcade · 36 Jogos em Tempo Real</title>
+<style>
+  :root { --bg1:${t.bg1}; --bg2:${t.bg2}; --card:${t.card}; --border:${t.border}; --acc:${t.acc}; --acc2:${t.acc2}; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:radial-gradient(circle at top,var(--bg2),var(--bg1) 70%); color:#f8fafc; min-height:100vh; padding-bottom:60px; }
+  .wrap { max-width:840px; margin:0 auto; padding:14px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+  .top h1 { margin:0; font-size:21px; color:var(--acc); }
+  .back { text-decoration:none; padding:8px 14px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:#fff; font-weight:700; font-size:13px; }
+  .hero { background:linear-gradient(135deg,rgba(8,27,39,0.92),rgba(16,18,46,0.92)); border:1.5px solid var(--acc); border-radius:22px; padding:18px; margin-bottom:14px; }
+  .hero h2 { margin:0 0 6px; font-size:22px; }
+  .hero p { margin:0; color:#94a3b8; font-size:13.5px; }
+  .filters { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; scrollbar-width:none; }
+  .flt { flex:0 0 auto; padding:8px 14px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:#cbd5e1; font-weight:700; font-size:13px; cursor:pointer; }
+  .flt.active { background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#04131c; border-color:transparent; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
+  .gcard { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; transition:0.18s; }
+  .gcard:hover { border-color:var(--acc); transform:translateY(-2px); }
+  .ghead { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .gico { width:44px; height:44px; border-radius:14px; background:rgba(72,245,199,0.12); border:1px solid var(--acc); display:flex; align-items:center; justify-content:center; font-size:23px; flex-shrink:0; }
+  .ghead h3 { margin:0; font-size:15.5px; color:#fff; }
+  .badges { display:flex; gap:5px; margin-top:3px; flex-wrap:wrap; }
+  .b { font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; background:#0d2838; color:var(--acc); border:1px solid rgba(72,245,199,0.35); text-transform:uppercase; }
+  .gdesc { font-size:12.5px; color:#94a3b8; margin:0 0 12px; line-height:1.38; }
+  .acts { display:flex; gap:7px; }
+  .playbtn { flex:1; padding:9px; border-radius:11px; border:none; font-weight:800; font-size:12.5px; cursor:pointer; text-decoration:none; text-align:center; background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#04131c; }
+  .roombtn { padding:9px 11px; border-radius:11px; border:1px solid var(--border); background:#0c2231; color:#e2e8f0; font-weight:700; font-size:12px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>🎮 ViperBot Arcade · 36 Jogos Live</h1>
+    <a class="back" href="/app/menu?tema=${tema}">← Menu Web</a>
+  </div>
+  <div class="hero">
+    <h2>Gráficos Reais em Tempo Real · 1v1, 2v2 & Solo</h2>
+    <p>Toque em <b>Jogar</b> para jogar na hora ou em <b>Sala Live</b> para criar uma sala multiplayer e mandar o link direto no grupo do WhatsApp!</p>
+  </div>
+  <div class="filters" id="fltBar">
+    <button class="flt active" onclick="setFlt('todos',this)">🌟 Todos (36)</button>
+    <button class="flt" onclick="setFlt('1v1',this)">⚔️ 1v1 Multiplayer</button>
+    <button class="flt" onclick="setFlt('2v2',this)">👥 2v2 Equipes</button>
+    <button class="flt" onclick="setFlt('arcade',this)">🕹️ Arcade 60fps</button>
+    <button class="flt" onclick="setFlt('tabuleiro',this)">♟️ Tabuleiro</button>
+    <button class="flt" onclick="setFlt('party',this)">🎉 Party Live</button>
+    <button class="flt" onclick="setFlt('palavras',this)">🔤 Palavras & Cartas</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const GAMES = ${JSON.stringify(GAMES_CATALOG_V36)};
+let curFlt = 'todos';
+function setFlt(f, btn){
+  curFlt = f;
+  document.querySelectorAll('.flt').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function render(){
+  const list = GAMES.filter(g => {
+    if (curFlt === 'todos') return true;
+    if (curFlt === '1v1' || curFlt === '2v2') return g.modos.includes(curFlt);
+    return g.cat === curFlt;
+  });
+  document.getElementById('grid').innerHTML = list.map(g =>
+    '<div class="gcard">' +
+      '<div>' +
+        '<div class="ghead"><div class="gico">' + g.icone + '</div><div><h3>' + g.nome + '</h3><div class="badges">' + g.modos.map(m => '<span class="b">' + m + '</span>').join('') + '</div></div></div>' +
+        '<p class="gdesc">' + g.desc + '</p>' +
+      '</div>' +
+      '<div class="acts">' +
+        '<a class="playbtn" href="/app/jogo/' + g.slug + '?tema=${tema}">▶ Jogar Agora</a>' +
+        (g.modos.includes('1v1') || g.modos.includes('2v2') ? '<button class="roombtn" onclick="criarSala(\\'' + g.slug + '\\',\\'' + (g.modos.includes('2v2') ? '2v2' : '1v1') + '\\')">🔗 Sala Live</button>' : '') +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+async function criarSala(slug, modo){
+  const nome = prompt('Seu apelido na sala:', 'Jogador') || 'Jogador';
+  const r = await fetch('/api/rooms/create', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ slug, modo, criador: nome })
+  });
+  const d = await r.json();
+  if (d.ok && d.sala) {
+    window.location.href = '/app/jogo/' + slug + '?room=' + d.sala.id + '&player=' + encodeURIComponent(nome) + '&tema=${tema}';
+  }
+}
+render();
+</script>
+</body>
+</html>`;
+}
+
+module.exports = {
+  criarSalaJogo,
+  getSalaJogo,
+  aplicarAcaoSala,
+  getTemaWeb,
+  renderMenuWebAppHtml,
+  renderArcadeHubHtml,
+  salasJogos
+};

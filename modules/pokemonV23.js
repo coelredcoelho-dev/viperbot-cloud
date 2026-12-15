@@ -1,7 +1,8 @@
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, escolher } = require('../utils/natal');
 const { resolverJidUnificado, resolverNomeLimpo } = require('../utils/jidResolver');
-const { gerarCardPokedex, gerarCardUniversalAuto } = require('../utils/cardsV23');
+const { gerarCardUniversalAuto } = require('../utils/cardsV23');
+const { gerarCardPokedexNacionalV36: gerarCardPokedex } = require('../utils/cardsV36');
 const { gerarCardPokemonSpawnV32, gerarCardQuemEssePokemonV32 } = require('../utils/cardsV32');
 
 const ALL_POKEMON_V23_COMMANDS = [
@@ -313,7 +314,8 @@ async function handlePokemonV23(cmd, ctx) {
   // ==================== 4. COLEÇÃO DETALHADA (!meuspokemons, !verpokemon, !buscarpokemon, !apelidopokemon) ====================
   if (cmd === 'meuspokemons' || cmd === 'pokedex') {
     if (cmd === 'pokedex') {
-      const card = await gerarCardPokedex({ nome: tr.nome, pokemons: tr.pokemons, vistosCount: tr.vistos.length, totalDex: POKE_DEX.length, pokecoins: tr.pokecoins });
+      let avTrUrl = null; try { avTrUrl = await sock.profilePictureUrl(sender, 'image'); } catch {}
+      const card = await gerarCardPokedex({ nome: tr.nome, avatarUrl: avTrUrl, pokemons: tr.pokemons, vistosCount: tr.vistos.length, totalDex: POKE_DEX.length, pokecoins: tr.pokecoins });
       await sock.sendMessage(from, card ? { image: card, caption: `📖 *Pokédex de ${tr.nome}* (${tr.vistos.length}/${POKE_DEX.length})` } : { text: `📖 Pokédex: ${tr.vistos.length}/${POKE_DEX.length}` }, { quoted: msg });
       return true;
     }

@@ -1096,19 +1096,58 @@ async function baixarAudioFallbackOnline(videoId, meta = {}, queryTexto = '') {
   return null;
 }
 
+async function baixarViaSaveTube(urlAlvo, tipo = 'mp4', meta = {}) {
+  try {
+    const cdnRes = await axios.get('https://media.savetube.me/api/random-cdn', { timeout: 6000 });
+    const cdn = cdnRes?.data?.cdn;
+    if (!cdn) return null;
+    const infoRes = await axios.post(`https://${cdn}/v2/info`, { url: urlAlvo }, {
+      headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
+      timeout: 10000
+    });
+    const key = infoRes?.data?.data?.key;
+    if (!key) return null;
+    const dlRes = await axios.post(`https://${cdn}/download`, {
+      downloadType: tipo === 'mp3' ? 'audio' : 'video',
+      quality: tipo === 'mp3' ? '128' : '480',
+      key
+    }, {
+      headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
+      timeout: 12000
+    });
+    const dlUrl = dlRes?.data?.data?.downloadUrl;
+    if (!dlUrl || !/^https?:\/\//i.test(dlUrl)) return null;
+    const r = await axios.get(dlUrl, { responseType: 'arraybuffer', timeout: 30000 });
+    const buf = Buffer.from(r.data);
+    if (buf.length > 10000 && buf.length < 46 * 1024 * 1024) {
+      return {
+        buffer: buf,
+        mimetype: tipo === 'mp3' ? 'audio/mpeg' : 'video/mp4',
+        titulo: infoRes?.data?.data?.title || meta.titulo || 'YouTube',
+        autor: meta.autor || 'YouTube',
+        duracao: infoRes?.data?.data?.durationLabel || meta.duracao || '',
+        thumbnail: infoRes?.data?.data?.thumbnail || meta.thumbnail || '',
+        url: urlAlvo
+      };
+    }
+  } catch {}
+  return null;
+}
+
 async function baixarVideoFallbackOnline(videoId, urlAlvo, meta = {}) {
-  const cob = await baixarViaCobalt(urlAlvo, 'mp4', meta);
-  if (cob) return cob;
+  // Corrida paralela rápida entre todos os relays de vídeo MP4!
+  const corridas = [
+    baixarViaCobalt(urlAlvo, 'mp4', meta),
+    baixarViaSaveTube(urlAlvo, 'mp4', meta),
+    baixarViaApiPublicaYT(urlAlvo, 'mp4', meta),
+    baixarViaPiped(videoId, 'mp4', meta),
+    baixarViaInvidious(videoId, 'mp4', meta)
+  ].map(p => p.then(r => { if (r?.buffer && r.buffer.length > 12000) return r; throw new Error('vazio'); }));
 
-  const viaApi = await baixarViaApiPublicaYT(urlAlvo, 'mp4', meta);
-  if (viaApi) return viaApi;
-
-  const viaPiped = await baixarViaPiped(videoId, 'mp4', meta);
-  if (viaPiped) return viaPiped;
-
-  const viaInv = await baixarViaInvidious(videoId, 'mp4', meta);
-  if (viaInv) return viaInv;
-
+  try {
+    const win = await Promise.any(corridas);
+    if (win) return win;
+  } catch {}
   return null;
 }
 
@@ -1340,29 +1379,19 @@ async function converterVideoParaGif(buffer, { ext = 'mp4', maxDur = 15, comoArq
  */
 async function buscarTikTokSearch(query) {
   const q = String(query || '').trim();
-  if (!q) throw new Error('Informe o que deseja buscar no TikTok! Ex: !tiktoksearch Messi edit');
+  if (!q) throw new Error('Informe o que deseja buscar no TikTok! Ex: !tiktoksearch Luka Couffaine edit');
 
-  // 1. TikWM Feed Search API (super rápida e gratuita!)
-  try {
-    const { data } = await axios.post(
-      'https://www.tikwm.com/api/feed/search',
-      new URLSearchParams({ keywords: q, count: '6', cursor: '0', hd: '1' }).toString(),
-      {
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-        },
-        timeout: 14000
-      }
-    );
-    const videos = data?.data?.videos || [];
-    if (videos.length) {
-      const pick = videos[Math.floor(Math.random() * Math.min(videos.length, 4))];
-      const mediaUrl = pick.hdplay || pick.play || pick.wmplay;
-      if (mediaUrl) {
-        const res = await axios.get(mediaUrl, { responseType: 'arraybuffer', timeout: 28000 });
+  const extrairVideoTikWM = async (videos) => {
+    if (!Array.isArray(videos) || !videos.length) return null;
+    const pool = videos.slice(0, 6).sort(() => Math.random() - 0.5);
+    for (const pick of pool.slice(0, 3)) {
+      const mediaUrl = pick.play || pick.hdplay || pick.wmplay;
+      if (!mediaUrl) continue;
+      const fullUrl = mediaUrl.startsWith('http') ? mediaUrl : `https://www.tikwm.com${mediaUrl}`;
+      try {
+        const res = await axios.get(fullUrl, { responseType: 'arraybuffer', timeout: 25000, headers: { 'User-Agent': 'Mozilla/5.0' } });
         const buf = Buffer.from(res.data);
-        if (buf.length > 10000) {
+        if (buf.length > 10000 && buf.length < 44 * 1024 * 1024) {
           return {
             buffer: buf,
             criador: pick.author?.unique_id ? `@${pick.author.unique_id}` : (pick.author?.nickname || '@tiktok'),
@@ -1374,14 +1403,64 @@ async function buscarTikTokSearch(query) {
             url: pick.video_id ? `https://www.tiktok.com/@${pick.author?.unique_id || 'user'}/video/${pick.video_id}` : ''
           };
         }
-      }
+      } catch {}
     }
-  } catch (e) {
-    console.log('[TIKTOKSEARCH AVISO]', e.message);
+    return null;
+  };
+
+  // 1. TikWM GET (funciona mesmo quando POST toma rate-limit!)
+  try {
+    const { data } = await axios.get('https://www.tikwm.com/api/feed/search', {
+      params: { keywords: q, count: 8, cursor: 0, web: 1, hd: 1 },
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', Referer: 'https://www.tikwm.com/' },
+      timeout: 12000
+    });
+    const hit = await extrairVideoTikWM(data?.data?.videos);
+    if (hit) return hit;
+  } catch {}
+
+  // 2. TikWM POST
+  try {
+    const { data } = await axios.post(
+      'https://www.tikwm.com/api/feed/search',
+      new URLSearchParams({ keywords: q, count: '8', cursor: '0', hd: '1' }).toString(),
+      { headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'Mozilla/5.0' }, timeout: 12000 }
+    );
+    const hit = await extrairVideoTikWM(data?.data?.videos);
+    if (hit) return hit;
+  } catch {}
+
+  // 3. Public TikTok Search Relay (Siputzx / Agatz)
+  for (const ep of [
+    `https://api.siputzx.my.id/api/s/tiktok?query=${encodeURIComponent(q)}`,
+    `https://api.agatz.xyz/api/tiktoksearch?message=${encodeURIComponent(q)}`
+  ]) {
+    try {
+      const { data } = await axios.get(ep, { headers: { 'User-Agent': 'ViperBot/36.0' }, timeout: 12000 });
+      const arr = Array.isArray(data?.data) ? data.data : (data?.data?.no_watermark ? [data.data] : []);
+      for (const item of arr.slice(0, 3)) {
+        const u = item.play || item.no_watermark || item.video || item.url;
+        if (!u || !/^https?:\/\//i.test(u)) continue;
+        const r = await axios.get(u, { responseType: 'arraybuffer', timeout: 25000 });
+        const buf = Buffer.from(r.data);
+        if (buf.length > 10000 && buf.length < 44 * 1024 * 1024) {
+          return {
+            buffer: buf,
+            criador: item.author?.unique_id ? `@${item.author.unique_id}` : '@tiktok',
+            apelido: item.author?.nickname || 'Criador',
+            titulo: item.title || q,
+            curtidas: item.digg_count || 0,
+            views: item.play_count || 0,
+            duracao: item.duration ? `${item.duration}s` : '',
+            url: ''
+          };
+        }
+      }
+    } catch {}
   }
 
-  // 2. Fallback: busca vídeo curto compatível no YouTube Shorts!
-  const dl = await baixarMidiaRapido(`${q} tiktok edit shorts`, 'mp4');
+  // 4. Fallback: YouTube Shorts MP4
+  const dl = await baixarMidiaRapido(`${q} edit shorts`, 'mp4');
   return {
     buffer: dl.buffer,
     criador: dl.autor || 'Criador',
