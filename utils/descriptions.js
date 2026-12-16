@@ -6,6 +6,8 @@ const al = require('../data/aleatorios_db.json');
 const exp = require('../data/expansao_500.json');
 const expV8 = require('../data/expansao_v8.json');
 const expV16 = require('../data/expansao_v16_500.json');
+const jogos100V42 = require('../data/jogos100_v42.json');
+const brinc100V42 = require('../data/brincadeiras100_v42.json');
 
 const DESC = new Map();
 
@@ -365,6 +367,11 @@ const MANUAIS = {
   autokwami: '[ADM] Liga/desliga falas espontâneas do Kwami em placa Simih',
 
   ajuda: 'Guia simples para entender o bot, comandos, botões e placas Simih',
+  mediafire: 'Baixa arquivos diretamente de links oficiais do MediaFire (!mediafire https://mediafire.com/file/...)',
+  iadiario: 'Recebe uma mensagem motivacional e criativa gerada por IA para o seu dia',
+  figurinhasom2: 'Modo alternativo HD de figurinha com som (envia figurinha animada + áudio 128k juntos!)',
+  menujogos100: 'Abre o Mega Pacote de 100 Jogos Interativos (Esportes, Cartas, Arena, Sobrevivência, Puzzles e Velocidade)',
+  menubrincadeiras100: 'Abre o Mega Pacote de 100 Brincadeiras de Grupo com membros reais e Cards Futurísticos',
   redonda: 'Cria figurinha circular (funciona com foto E vídeo!) com borda neon',
   balao: 'Cria figurinha recortada em formato de balão de fala',
   attp2: 'Cria figurinha de texto neon rosa transparente com contorno',

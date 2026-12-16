@@ -78,10 +78,14 @@ async function gerarFalaWhatsAppV31({
   const tagBg = '#182229';
   const timeFill = '#8696a0';
 
-  const bx = 92, by = 22;
-  const bubH = (tag ? 124 : 80) + linhas.length * 38 + 26;
-  const w = Math.max(520, bx + bubW + 28);
-  const h = bubH + 44;
+  const bx = 96;
+  const bubH = (tag ? 126 : 82) + linhas.length * 38 + 28;
+  const rawW = Math.max(512, bx + bubW + 28);
+  const rawH = bubH + 48;
+  // Quando for figurinha transparente (!qc / !qc2), centraliza em canvas QUADRADO 1:1 para NUNCA achatar a bolha!
+  const w = fundoTransparente ? Math.max(512, rawW, rawH) : rawW;
+  const h = fundoTransparente ? w : rawH;
+  const by = fundoTransparente ? Math.max(24, Math.round((h - bubH) / 2)) : 22;
 
   const nomeRen = renderLinhaColoridaSvg({ texto: nomeLimpo, x: bx + 24, y: by + 35, fontSize: 24, fill: corN, fontWeight: 'bold' });
   const tagSvg = tag ? `
@@ -100,10 +104,10 @@ async function gerarFalaWhatsAppV31({
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-  <defs><clipPath id="fzAv"><circle cx="46" cy="52" r="28" /></clipPath></defs>
+  <defs><clipPath id="fzAv"><circle cx="48" cy="${by + 32}" r="30" /></clipPath></defs>
   ${bgSvg}
-  ${avatarCirculoSvg(avUri, 46, 52, 28, nomeLimpo, 'fzAv', corN)}
-  <circle cx="46" cy="52" r="28" fill="none" stroke="${corN}" stroke-opacity="0.55" stroke-width="2" />
+  ${avatarCirculoSvg(avUri, 48, by + 32, 30, nomeLimpo, 'fzAv', corN)}
+  <circle cx="48" cy="${by + 32}" r="30" fill="none" stroke="${corN}" stroke-opacity="0.7" stroke-width="2.5" />
 
   <path d="M ${bx - 12} ${by + 12} L ${bx + 18} ${by + 12} L ${bx + 18} ${by + 36} Z" fill="${bubBg}" />
   <rect x="${bx}" y="${by}" width="${bubW}" height="${bubH}" rx="22" fill="${bubBg}" stroke="${bubStroke}" stroke-width="1.5" />

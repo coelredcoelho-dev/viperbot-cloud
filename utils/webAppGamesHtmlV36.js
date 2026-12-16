@@ -924,7 +924,7 @@ function iniciarJogo(){
       else { sc=Math.max(0,sc-40); beep(180,0.14,'sawtooth'); }
       slots[i]=''; setScore(sc); draw();
     };
-    setStatus('🦋 Acerte os AKUMAS roxos! Não toque no Kwami verde!'); draw();
+    setStatus('🦋 Acerte os INVASORES roxos! Não toque no aliado verde!'); draw();
     loopId=setInterval(()=>{
       tempo--; slots=Array(9).fill('');
       const idx=Math.floor(Math.random()*9);
@@ -1136,7 +1136,7 @@ function iniciarJogo(){
   }
 
   if (SLUG === 'wordchain') {
-    const usadas=new Set(['VIPERION']); let ultima='VIPERION';
+    const usadas=new Set(['GALAXIA']); let ultima='VIPERION';
     const renderW=()=>{
       const l=ultima[ultima.length-1];
       st.innerHTML='<div style="text-align:center;"><div style="color:#94a3b8;font-size:14px;">Palavra atual:</div><h2 style="color:#48f5c7;font-size:32px;margin:8px 0;">'+ultima+'</h2><div style="margin-bottom:10px;">Digite uma palavra começando com <b style="color:#facc15;font-size:22px;">'+l+'</b></div><input class="ginp" id="wcInp" placeholder="Sua palavra..." /><div class="controls"><button class="gbtn primary" onclick="window._wc()">Enviar</button></div></div>';
@@ -1173,7 +1173,7 @@ function iniciarJogo(){
   }
 
   if (SLUG === 'forca' || SLUG === 'anagramaweb') {
-    const lista=[['VIPERION','Herói da Cobra'],['INTERGALACTIC','Ilha das estrelas'],['GUITARRA','Instrumento musical'],['DIAMANTE','Minério raro'],['CONSTELACAO','Estrelas no céu'],['CHOCOLATE','Doce favorito']];
+    const lista=[['ASTRONAUTA','Viaja pelo espaço'],['INTERGALACTIC','Ilha das estrelas'],['GUITARRA','Instrumento musical'],['DIAMANTE','Minério raro'],['CONSTELACAO','Estrelas no céu'],['CHOCOLATE','Doce favorito']];
     const [pal,dica]=lista[Math.floor(Math.random()*lista.length)];
     const emb=[...pal].sort(()=>Math.random()-0.5).join(' ');
     st.innerHTML='<div style="text-align:center;"><div style="font-size:14px;color:#48f5c7;font-weight:800;margin-bottom:8px;">💡 DICA: '+dica+'</div><div style="font-size:28px;letter-spacing:4px;font-weight:900;margin-bottom:14px;">'+(SLUG==='anagramaweb'?emb:pal.replace(/./g,'_ '))+'</div><input class="ginp" id="wInp" placeholder="Digite a palavra completa..." /><div class="controls"><button class="gbtn primary" onclick="window._wChk()">Verificar</button></div></div>';
@@ -1218,7 +1218,7 @@ function iniciarJogo(){
       ? Array.from({length:12},()=>{ const a=Math.floor(Math.random()*25)+4, b=Math.floor(Math.random()*18)+3, r=a+b; return {p:'Quanto é '+a+' + '+b+'?', ops:[r,r+2,r-1,r+5].sort(()=>Math.random()-0.5), c:r}; })
       : [
           {p:'Qual planeta é o Planeta Vermelho?', ops:['Vênus','Marte','Júpiter','Saturno'], c:'Marte'},
-          {p:'Qual é o Kwami do Viperion?', ops:['Tikki','Plagg','Sass','Trixx'], c:'Sass'},
+          {p:'Qual é o maior planeta do Sistema Solar?', ops:['Terra','Saturno','Júpiter','Netuno'], c:'Júpiter'},
           {p:'Capital do Japão?', ops:['Seul','Tóquio','Quioto','Osaka'], c:'Tóquio'},
           {p:'Maior oceano da Terra?', ops:['Atlântico','Pacífico','Índico','Ártico'], c:'Pacífico'},
           {p:'Bloco indestrutível no Minecraft?', ops:['Obsidiana','Bedrock','Diamante','Ferro'], c:'Bedrock'}

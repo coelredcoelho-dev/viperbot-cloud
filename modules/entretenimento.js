@@ -361,47 +361,56 @@ async function handleEntretenimento(cmd, ctx) {
   // 2. MEDIDORES ENGRAÇADOS (!gado, !sorte, !ship @p1 @p2, !qi)
   // =========================================================================
   if (cmd === 'ship') {
-    const PERSONAGENS_SHIP = [
-      'Luka Couffaine (Viperion)', 'Marinette Dupain-Cheng (Ladybug)', 'Adrien Agreste (Cat Noir)',
-      'Alya Césaire (Rena Rouge)', 'Nino Lahiffe (Carapace)', 'Kagami Tsurugi (Ryuko)',
-      'Juleka Couffaine (Tigresa Púrpura)', 'Rose Lavillant (Pigella)', 'Marc Anciel (Rooster Bold)',
-      'Nathaniel Kurtzberg (Caprikid)', 'Félix Fathom (Argos)', 'Alix Kubdel (Bunnyx)',
-      'Cerise Bianca (Chrysmion)', 'Zoé Lee (Vesperia)', 'Fei Wu (Lady Dragon)',
-      'Kim (King Monkey)', 'Max Kanté (Pegasus)', 'Mylène (Polymouse)', 'Ivan (Minotaurox)', 'Sabrina (Miss Hound)'
-    ];
-    let pA = pushName;
-    let pB = textoArg || '';
-    let mentions = [];
-    let sorteioPersonagens = false;
+    const { resolverNomeLimpo } = require('../utils/jidResolver');
+    const { gerarCardTinderMatchV40 } = require('../utils/cardsV40');
+    const mE = msg.message?.ephemeralMessage?.message || msg.message;
+    const ctxI = mE?.extendedTextMessage?.contextInfo;
+    const ments = ctxI?.mentionedJid || [];
+    let j1 = ments[0] || sender;
+    let j2 = ments[1] || (ments[0] ? sender : ctxI?.participant || null);
 
-    if (mentionedList.length >= 2) {
-      pA = '@' + mentionedList[0].split('@')[0];
-      pB = '@' + mentionedList[1].split('@')[0];
-      mentions = [mentionedList[0], mentionedList[1]];
-    } else if (mentionedList.length === 1) {
-      pA = pushName;
-      pB = '@' + mentionedList[0].split('@')[0];
-      mentions = [mentionedList[0]];
-    } else if (quotedPart) {
-      pA = pushName;
-      pB = '@' + quotedPart.split('@')[0];
-      mentions = [quotedPart];
-    } else if (!textoArg) {
-      sorteioPersonagens = true;
-      const embaralhado = [...PERSONAGENS_SHIP].sort(() => Math.random() - 0.5);
-      pA = embaralhado[0];
-      pB = embaralhado[1];
+    // Sem 2 pessoas marcadas? Sorteia 2 MEMBROS REAIS do grupo!
+    if (!j2 && from.endsWith('@g.us')) {
+      try {
+        const meta = await sock.groupMetadata(from);
+        const parts = (meta?.participants || []).map(p => p.id).filter(Boolean);
+        if (parts.length >= 2) {
+          if (ments[0]) {
+            j1 = ments[0];
+            const outros = parts.filter(x => x !== j1);
+            j2 = outros[Math.floor(Math.random() * outros.length)] || sender;
+          } else {
+            const emb = parts.sort(() => Math.random() - 0.5);
+            j1 = emb[0];
+            j2 = emb[1];
+          }
+        }
+      } catch {}
     }
+    if (!j2) j2 = sender;
 
+    const pA = resolverNomeLimpo(j1, j1 === sender ? pushName : 'Membro 1');
+    const pB = resolverNomeLimpo(j2, j2 === sender ? pushName : 'Membro 2');
     const pct = Math.floor(Math.random() * 101);
-    const { item: frase } = sacarSemRepetir(`ship_${from}`, p1.frases_ship);
-    await sock.sendMessage(from, {
-      text: decorarNatal(
-        sorteioPersonagens ? 'Ship Aleatório · Dupla de Personagens' : 'Compatibilidade Amorosa · Ship',
-        `♡ *${pA}*  +  *${pB}*\n\n◈ ${barraProgresso(pct, 100, 10)}\n✦ _"${frase}"_`
-      ),
-      mentions
-    }, { quoted: msg });
+    const nomeShip = (pA.replace(/[^A-Za-zÀ-ÿ]/g, '').slice(0, 4) + pB.replace(/[^A-Za-zÀ-ÿ]/g, '').slice(-4)) || 'SuperCasal';
+    const barra = '💖'.repeat(Math.round(pct / 20)) + '🤍'.repeat(5 - Math.round(pct / 20));
+    const frase = pct >= 90 ? 'ALMAS GÊMEAS DO GRUPO!! Já pode marcar o casamento!'
+      : pct >= 70 ? 'Química forte demais — o grupo inteiro shippa!'
+      : pct >= 45 ? 'Tem potencial hein... falta só chamar no privado!'
+      : pct >= 20 ? 'Melhor manter na amizade sincera mesmo!'
+      : 'Água e óleo — mas os opostos às vezes surpreendem!';
+
+    let av1 = null, av2 = null;
+    try { av1 = await sock.profilePictureUrl(j1, 'image'); } catch {}
+    try { av2 = await sock.profilePictureUrl(j2, 'image'); } catch {}
+    let card = null;
+    try { card = await gerarCardTinderMatchV40({ nome1: pA, nome2: pB, av1Url: av1, av2Url: av2, compat: pct }); } catch {}
+
+    const cap = decorarNatal(
+      '💘 SHIP DO GRUPO',
+      `💞 *${pA}*  +  *${pB}*\n✨ *Nome do Ship:* *#${nomeShip}*\n${barra} *${pct}%*\n💬 _${frase}_`
+    );
+    await sock.sendMessage(from, card ? { image: card, caption: cap, mentions: [j1, j2] } : { text: cap, mentions: [j1, j2] }, { quoted: msg });
     return true;
   }
 

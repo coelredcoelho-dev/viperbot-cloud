@@ -1,0 +1,602 @@
+[
+  {
+    "cmd": "almagemeavip",
+    "titulo": "Alma Gêmea do Grupo",
+    "dupla": true,
+    "tpl": "O universo uniu {p1} e {p2} com sintonia de {pct}%!"
+  },
+  {
+    "cmd": "duplacaos",
+    "titulo": "Dupla do Caos",
+    "dupla": true,
+    "tpl": "{p1} e {p2} juntos não podem ficar 5 minutos sem aprontar ({pct}% de perigo)!"
+  },
+  {
+    "cmd": "melhoresamigos",
+    "titulo": "Melhores Amigos",
+    "dupla": true,
+    "tpl": "{p1} e {p2} têm nível de parceria {pct}% — confiam até o celular desbloqueado!"
+  },
+  {
+    "cmd": "rivaisgrupo",
+    "titulo": "Rivais do Grupo",
+    "dupla": true,
+    "tpl": "{p1} e {p2} vivem se provocando mas no fundo se adoram ({pct}% tensão)!"
+  },
+  {
+    "cmd": "fofocadupla",
+    "titulo": "Dupla da Fofoca",
+    "dupla": true,
+    "tpl": "{p1} e {p2} já sabem de tudo que rolou no grupo 10 minutos antes ({pct}%)!"
+  },
+  {
+    "cmd": "casalzin",
+    "titulo": "Casalzinho Secreto",
+    "dupla": true,
+    "tpl": "O chat inteiro desconfia que {p1} e {p2} têm algo ({pct}% de chance)!"
+  },
+  {
+    "cmd": "amizadeeterna",
+    "titulo": "Amizade Eterna",
+    "dupla": true,
+    "tpl": "{p1} e {p2} vão continuar se mandando memes até os 80 anos ({pct}%)!"
+  },
+  {
+    "cmd": "parceirocrime",
+    "titulo": "Parceiro de Aventuras",
+    "dupla": true,
+    "tpl": "Se {p1} chamar pra uma ideia maluca às 3h da manhã, {p2} já tá pronto ({pct}%)!"
+  },
+  {
+    "cmd": "trocardevida",
+    "titulo": "Troca de Vidas",
+    "dupla": true,
+    "tpl": "{p1} trocou de vida com {p2} por 24 horas e sobreviveu {pct}%!"
+  },
+  {
+    "cmd": "combinacao",
+    "titulo": "Combinação de Vibes",
+    "dupla": true,
+    "tpl": "A energia de {p1} com a de {p2} deu match de {pct}%!"
+  },
+  {
+    "cmd": "batalhameme",
+    "titulo": "Batalha de Memes",
+    "dupla": true,
+    "tpl": "{p1} mandou um meme tão forte que {p2} riu até perder o ar ({pct}%)!"
+  },
+  {
+    "cmd": "elogiosincero",
+    "titulo": "Elogio Sincero",
+    "dupla": true,
+    "tpl": "{p1} mandou a real: {p2} é uma das pessoas mais incríveis deste grupo!"
+  },
+  {
+    "cmd": "abracoquente",
+    "titulo": "Abraço Apertado",
+    "dupla": true,
+    "tpl": "{p1} deu um abraço de urso em {p2} recarregando {pct}% da bateria social!"
+  },
+  {
+    "cmd": "highfive",
+    "titulo": "Toca Aqui!",
+    "dupla": true,
+    "tpl": "{p1} e {p2} mandaram o toca-aqui mais sincronizado da história ({pct}%)!"
+  },
+  {
+    "cmd": "presentesurpresa",
+    "titulo": "Presente Surpresa",
+    "dupla": true,
+    "tpl": "{p1} deu um presente misterioso para {p2}: {premio}!"
+  },
+  {
+    "cmd": "convitecinema",
+    "titulo": "Convite pro Cinema",
+    "dupla": true,
+    "tpl": "{p1} convidou {p2} pro cinema — chance de ir sem cancelar em cima da hora: {pct}%!"
+  },
+  {
+    "cmd": "dividirpizza",
+    "titulo": "Dividir a Pizza",
+    "dupla": true,
+    "tpl": "{p1} aceitaria dividir a última fatia de pizza com {p2}? Chance: {pct}%!"
+  },
+  {
+    "cmd": "emprestardinheiro",
+    "titulo": "Emprestar Dinheiro",
+    "dupla": true,
+    "tpl": "Se {p1} emprestar R$50 pra {p2}, chance de receber de volta: {pct}%!"
+  },
+  {
+    "cmd": "viajarjuntos",
+    "titulo": "Viagem dos Sonhos",
+    "dupla": true,
+    "tpl": "{p1} e {p2} viajando juntos: {pct}% de diversão e 0% de juízo!"
+  },
+  {
+    "cmd": "duplagames",
+    "titulo": "Dupla Gamer",
+    "dupla": true,
+    "tpl": "{p1} e {p2} jogando juntos no squad: {pct}% de entrosamento!"
+  },
+  {
+    "cmd": "segredoguardado",
+    "titulo": "Guarda Segredo?",
+    "dupla": true,
+    "tpl": "Se {p1} contar um segredo pra {p2}, chance de ficar em sigilo: {pct}%!"
+  },
+  {
+    "cmd": "padrinhos",
+    "titulo": "Dupla de Ouro",
+    "dupla": true,
+    "tpl": "{p1} escolheu {p2} como parceiro(a) VIP de todas as festas ({pct}%)!"
+  },
+  {
+    "cmd": "cantadafail",
+    "titulo": "Cantada no Chat",
+    "dupla": true,
+    "tpl": "{p1} mandou uma cantada pra {p2} — nível de sucesso: {pct}%!"
+  },
+  {
+    "cmd": "ciumesmedidor",
+    "titulo": "Medidor de Ciúmes",
+    "dupla": true,
+    "tpl": "Ciúmes de {p1} quando alguém conversa demais com {p2}: {pct}%!"
+  },
+  {
+    "cmd": "shipaleatorio",
+    "titulo": "Ship Aleatório",
+    "dupla": true,
+    "tpl": "O destino sorteou {p1} + {p2} no grupo — compatibilidade: {pct}%!"
+  },
+  {
+    "cmd": "casamentoano",
+    "titulo": "Casamento do Ano",
+    "dupla": true,
+    "tpl": "{p1} e {p2} têm {pct}% de chance de protagonizar o casamento do grupo!"
+  },
+  {
+    "cmd": "duplaestudo",
+    "titulo": "Dupla de Estudos",
+    "dupla": true,
+    "tpl": "{p1} e {p2} estudando juntos: {pct}% de foco e o resto pura risada!"
+  },
+  {
+    "cmd": "bandagrupo",
+    "titulo": "Dupla Musical",
+    "dupla": true,
+    "tpl": "{p1} no vocal e {p2} no instrumento — hit garantido com {pct}% de sucesso!"
+  },
+  {
+    "cmd": "sobreviverjuntos",
+    "titulo": "Dupla no Apocalipse",
+    "dupla": true,
+    "tpl": "{p1} e {p2} sobreviveriam {pct}% juntos num apocalipse!"
+  },
+  {
+    "cmd": "trocarfigurinha",
+    "titulo": "Rei das Figurinhas",
+    "dupla": true,
+    "tpl": "{p1} e {p2} travaram uma guerra de figurinhas — {pct}% de caos no grupo!"
+  },
+  {
+    "cmd": "admiradorsecreto",
+    "titulo": "Admirador Secreto",
+    "dupla": true,
+    "tpl": "Alerta no grupo! {p2} admira {p1} em segredo ({pct}% confirmado)!"
+  },
+  {
+    "cmd": "duplaentretenimento",
+    "titulo": "Show do Grupo",
+    "dupla": true,
+    "tpl": "{p1} e {p2} carregam {pct}% do entretenimento deste chat nas costas!"
+  },
+  {
+    "cmd": "combinouperfil",
+    "titulo": "Combinou Foto",
+    "dupla": true,
+    "tpl": "{p1} e {p2} deveriam colocar foto combinando agora ({pct}% aprovação)!"
+  },
+  {
+    "cmd": "defesagrupo",
+    "titulo": "Advogado de Defesa",
+    "dupla": true,
+    "tpl": "{p1} defenderia {p2} em qualquer discussão sem nem saber o motivo ({pct}%)!"
+  },
+  {
+    "cmd": "concordancia",
+    "titulo": "Sintonia Mental",
+    "dupla": true,
+    "tpl": "{p1} e {p2} pensam a mesma coisa na mesma hora ({pct}% telepatia)!"
+  },
+  {
+    "cmd": "vibehoje",
+    "titulo": "Vibe de Hoje",
+    "dupla": false,
+    "tpl": "A vibe de {p1} hoje está em {pct}% — energia de {cargo}!"
+  },
+  {
+    "cmd": "bateriasocial",
+    "titulo": "Bateria Social",
+    "dupla": false,
+    "tpl": "A bateria social de {p1} está em {pct}% — {frase}!"
+  },
+  {
+    "cmd": "nivelcaos",
+    "titulo": "Nível de Caos",
+    "dupla": false,
+    "tpl": "{p1} traz exatamente {pct}% de caos organizado para o grupo!"
+  },
+  {
+    "cmd": "nivelcarisma",
+    "titulo": "Nível de Carisma",
+    "dupla": false,
+    "tpl": "{p1} conquista todo mundo no chat com {pct}% de carisma puro!"
+  },
+  {
+    "cmd": "nivelpaciencia",
+    "titulo": "Estoque de Paciência",
+    "dupla": false,
+    "tpl": "A paciência de {p1} hoje está em {pct}% — melhor não testar!"
+  },
+  {
+    "cmd": "nivelsono",
+    "titulo": "Nível de Sono",
+    "dupla": false,
+    "tpl": "{p1} está operando com {pct}% de sono e 100% na força do café!"
+  },
+  {
+    "cmd": "nivelcoragem",
+    "titulo": "Nível de Coragem",
+    "dupla": false,
+    "tpl": "{p1} tem {pct}% de coragem pra encarar qualquer desafio!"
+  },
+  {
+    "cmd": "nivelcriatividade",
+    "titulo": "Nível Criativo",
+    "dupla": false,
+    "tpl": "A mente de {p1} está borbulhando com {pct}% de criatividade!"
+  },
+  {
+    "cmd": "niveldrama",
+    "titulo": "Nível de Drama",
+    "dupla": false,
+    "tpl": "{p1} transforma qualquer detalhe em novela das 9 ({pct}% drama)!"
+  },
+  {
+    "cmd": "nivelironia",
+    "titulo": "Nível de Ironia",
+    "dupla": false,
+    "tpl": "{p1} fala com {pct}% de sarcasmo fino e ninguém sabe se é sério!"
+  },
+  {
+    "cmd": "nivelteimosia",
+    "titulo": "Nível de Teimosia",
+    "dupla": false,
+    "tpl": "Tentar convencer {p1} a mudar de ideia? Teimosia em {pct}%!"
+  },
+  {
+    "cmd": "nivelsorte",
+    "titulo": "Nível de Sorte",
+    "dupla": false,
+    "tpl": "A sorte de {p1} hoje bateu {pct}% — aproveita o dia!"
+  },
+  {
+    "cmd": "nivelazar",
+    "titulo": "Nível de Azar",
+    "dupla": false,
+    "tpl": "O azar de {p1} hoje tá em {pct}% — cuidado pra não tropeçar no ar!"
+  },
+  {
+    "cmd": "niveltimidez",
+    "titulo": "Nível de Timidez",
+    "dupla": false,
+    "tpl": "{p1} tem {pct}% de timidez antes de pegar intimidade!"
+  },
+  {
+    "cmd": "nivelextrovertido",
+    "titulo": "Nível Extrovertido",
+    "dupla": false,
+    "tpl": "{p1} puxa assunto até na fila do pão ({pct}% extrovertido)!"
+  },
+  {
+    "cmd": "nivelfoco",
+    "titulo": "Nível de Foco",
+    "dupla": false,
+    "tpl": "{p1} está com {pct}% de foco — qualquer notificação já distrai!"
+  },
+  {
+    "cmd": "nivelansiedade",
+    "titulo": "Nível de Pressa",
+    "dupla": false,
+    "tpl": "{p1} já quer tudo resolvido pra ontem ({pct}% acelerado)!"
+  },
+  {
+    "cmd": "nivelmadrugada",
+    "titulo": "Coruja da Madrugada",
+    "dupla": false,
+    "tpl": "Chance de {p1} estar acordado(a) às 3h da manhã: {pct}%!"
+  },
+  {
+    "cmd": "nivelmeme",
+    "titulo": "Fábrica de Memes",
+    "dupla": false,
+    "tpl": "{p1} tem a figurinha perfeita pra {pct}% das situações!"
+  },
+  {
+    "cmd": "nivelviciado",
+    "titulo": "Viciado no Celular",
+    "dupla": false,
+    "tpl": "{p1} não larga a tela por nada ({pct}% online 24h)!"
+  },
+  {
+    "cmd": "nivelromantico",
+    "titulo": "Romântico(a)",
+    "dupla": false,
+    "tpl": "{p1} é {pct}% romântico(a) digno(a) de filme!"
+  },
+  {
+    "cmd": "niveldesapego",
+    "titulo": "Nível de Desapego",
+    "dupla": false,
+    "tpl": "{p1} supera rápido e segue o baile ({pct}% desapego)!"
+  },
+  {
+    "cmd": "nivelmisterio",
+    "titulo": "Aura Misteriosa",
+    "dupla": false,
+    "tpl": "{p1} mantém {pct}% da vida em completo mistério!"
+  },
+  {
+    "cmd": "nivelfofura",
+    "titulo": "Nível de Fofura",
+    "dupla": false,
+    "tpl": "{p1} atingiu {pct}% no medidor de fofura oficial!"
+  },
+  {
+    "cmd": "nivelatitude",
+    "titulo": "Nível de Atitude",
+    "dupla": false,
+    "tpl": "{p1} chega impondo presença com {pct}% de atitude!"
+  },
+  {
+    "cmd": "nivelrespeito",
+    "titulo": "Respeito no Grupo",
+    "dupla": false,
+    "tpl": "{p1} tem {pct}% de moral e respeito neste grupo!"
+  },
+  {
+    "cmd": "nivelprotagonista",
+    "titulo": "Aura de Protagonista",
+    "dupla": false,
+    "tpl": "{p1} tem {pct}% de energia de personagem principal!"
+  },
+  {
+    "cmd": "nivelvilao",
+    "titulo": "Aura de Vilão",
+    "dupla": false,
+    "tpl": "{p1} daria um ótimo vilão estiloso de cinema ({pct}%)!"
+  },
+  {
+    "cmd": "niveldetetive",
+    "titulo": "Instinto Detetive",
+    "dupla": false,
+    "tpl": "Nada passa batido por {p1} — {pct}% faro investigativo!"
+  },
+  {
+    "cmd": "nivelatleta",
+    "titulo": "Nível Atleta",
+    "dupla": false,
+    "tpl": "{p1} tem {pct}% de energia esportiva hoje!"
+  },
+  {
+    "cmd": "nivelchef",
+    "titulo": "Nível MasterChef",
+    "dupla": false,
+    "tpl": "Se {p1} cozinhar pro grupo hoje, chance de ficar incrível: {pct}%!"
+  },
+  {
+    "cmd": "nivelcantor",
+    "titulo": "Cantor de Chuveiro",
+    "dupla": false,
+    "tpl": "{p1} daria show no palco com {pct}% de afinação!"
+  },
+  {
+    "cmd": "niveldancarino",
+    "titulo": "Rei da Pista",
+    "dupla": false,
+    "tpl": "{p1} domina a pista de dança com {pct}% de gingado!"
+  },
+  {
+    "cmd": "nivelgamer",
+    "titulo": "Pro Player",
+    "dupla": false,
+    "tpl": "{p1} carrega o time nas costas com {pct}% de habilidade gamer!"
+  },
+  {
+    "cmd": "nivelartistico",
+    "titulo": "Veia Artística",
+    "dupla": false,
+    "tpl": "{p1} tem {pct}% de talento artístico escondido!"
+  },
+  {
+    "cmd": "nivelcomediante",
+    "titulo": "Comediante Nato",
+    "dupla": false,
+    "tpl": "{p1} faz o grupo inteiro chorar de rir ({pct}% humor)!"
+  },
+  {
+    "cmd": "nivelfilosofo",
+    "titulo": "Filósofo às 2h",
+    "dupla": false,
+    "tpl": "{p1} manda reflexões profundas do nada ({pct}% sabedoria)!"
+  },
+  {
+    "cmd": "nivelorganizado",
+    "titulo": "Nível Organizado",
+    "dupla": false,
+    "tpl": "A vida de {p1} está {pct}% organizada hoje!"
+  },
+  {
+    "cmd": "nivelatraso",
+    "titulo": "Chance de Atrasar",
+    "dupla": false,
+    "tpl": "Quando {p1} diz 'tô saindo', chance de ainda estar de pijama: {pct}%!"
+  },
+  {
+    "cmd": "nivelgastador",
+    "titulo": "Mão Aberta",
+    "dupla": false,
+    "tpl": "{p1} não pode ver uma promoção que já quer comprar ({pct}%)!"
+  },
+  {
+    "cmd": "niveleconomico",
+    "titulo": "Mestre da Economia",
+    "dupla": false,
+    "tpl": "{p1} guarda cada moeda como um estrategista ({pct}%)!"
+  },
+  {
+    "cmd": "niveldorminhoco",
+    "titulo": "Dorminhoco(a)",
+    "dupla": false,
+    "tpl": "{p1} bate o recorde mundial de soneca ({pct}%)!"
+  },
+  {
+    "cmd": "nivelcomilao",
+    "titulo": "Fome Eterna",
+    "dupla": false,
+    "tpl": "{p1} acaba de almoçar e já pensa no lanche ({pct}% fome)!"
+  },
+  {
+    "cmd": "nivelcafe",
+    "titulo": "Movido a Café",
+    "dupla": false,
+    "tpl": "O sangue de {p1} já é {pct}% cafeína pura!"
+  },
+  {
+    "cmd": "nivelfrio",
+    "titulo": "Time Frio",
+    "dupla": false,
+    "tpl": "{p1} ama cobertor, chuva e clima gelado ({pct}%)!"
+  },
+  {
+    "cmd": "nivelpraia",
+    "titulo": "Time Praia",
+    "dupla": false,
+    "tpl": "{p1} nasceu pro sol, mar e pé na areia ({pct}%)!"
+  },
+  {
+    "cmd": "cargoempresa",
+    "titulo": "Cargo no Grupo",
+    "dupla": false,
+    "tpl": "Se o grupo fosse uma empresa, {p1} seria: {cargo}!"
+  },
+  {
+    "cmd": "superpoder",
+    "titulo": "Seu Superpoder",
+    "dupla": false,
+    "tpl": "O superpoder secreto de {p1} seria: {poder}!"
+  },
+  {
+    "cmd": "animalinterior",
+    "titulo": "Animal Espiritual",
+    "dupla": false,
+    "tpl": "O animal que representa 100% a energia de {p1} é: {animal}!"
+  },
+  {
+    "cmd": "coraura",
+    "titulo": "Cor da Aura",
+    "dupla": false,
+    "tpl": "A aura de {p1} brilha hoje na cor {cor} ({pct}% intensidade)!"
+  },
+  {
+    "cmd": "profissaofuturo",
+    "titulo": "Profissão do Futuro",
+    "dupla": false,
+    "tpl": "Daqui a 10 anos, {p1} vai ficar famoso(a) como: {prof}!"
+  },
+  {
+    "cmd": "filmevida",
+    "titulo": "Gênero da Sua Vida",
+    "dupla": false,
+    "tpl": "Se a vida de {p1} virasse filme, seria: {filme}!"
+  },
+  {
+    "cmd": "oscar",
+    "titulo": "Oscar do Grupo",
+    "dupla": false,
+    "tpl": "E o Oscar de hoje vai para {p1} na categoria: {oscar}!"
+  },
+  {
+    "cmd": "manias",
+    "titulo": "Mania Secreta",
+    "dupla": false,
+    "tpl": "A mania secreta que {p1} tenta esconder ({pct}% verdade): {mania}!"
+  },
+  {
+    "cmd": "horoscopoflash",
+    "titulo": "Previsão Flash",
+    "dupla": false,
+    "tpl": "Previsão do dia para {p1}: {prev}!"
+  },
+  {
+    "cmd": "frasebiscoito",
+    "titulo": "Biscoito da Sorte",
+    "dupla": false,
+    "tpl": "Biscoito da sorte de {p1}: '{prev}'"
+  },
+  {
+    "cmd": "sobrenomesecreto",
+    "titulo": "Título Real",
+    "dupla": false,
+    "tpl": "Na realeza do grupo, {p1} recebe o título de: {titulo}!"
+  },
+  {
+    "cmd": "reinoelemento",
+    "titulo": "Elemento Natural",
+    "dupla": false,
+    "tpl": "{p1} domina o elemento {elem} com {pct}% de maestria!"
+  },
+  {
+    "cmd": "classerpgvip",
+    "titulo": "Classe de Aventura",
+    "dupla": false,
+    "tpl": "Num mundo de fantasia, {p1} seria um(a) {classe} nível {pct}!"
+  },
+  {
+    "cmd": "esquadrao",
+    "titulo": "Papel no Esquadrão",
+    "dupla": false,
+    "tpl": "Numa missão secreta do grupo, {p1} seria: {papel}!"
+  },
+  {
+    "cmd": "viagemtempo",
+    "titulo": "Época Ideal",
+    "dupla": false,
+    "tpl": "{p1} combinaria perfeitamente vivendo em: {epoca}!"
+  },
+  {
+    "cmd": "comidaalma",
+    "titulo": "Comida da Alma",
+    "dupla": false,
+    "tpl": "A comida que define a personalidade de {p1} é: {comida}!"
+  },
+  {
+    "cmd": "musicaestilo",
+    "titulo": "Ritmo da Alma",
+    "dupla": false,
+    "tpl": "A trilha sonora de {p1} hoje é 100% {ritmo} ({pct}%)!"
+  },
+  {
+    "cmd": "notaestilo",
+    "titulo": "Nota pro Estilo",
+    "dupla": false,
+    "tpl": "A banca avaliou o estilo de {p1}: nota {nota10}/10!"
+  },
+  {
+    "cmd": "vereditodia",
+    "titulo": "Veredito do Dia",
+    "dupla": false,
+    "tpl": "Veredito oficial para {p1}: {pct}% aprovado(a) pra brilhar hoje!"
+  }
+]

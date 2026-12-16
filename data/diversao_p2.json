@@ -1,7 +1,7 @@
 {
   "forca": [
     {
-      "palavra": "MIRACULOUS",
+      "palavra": "Superpoder",
       "dica": "Desenho de super-heróis em Paris"
     },
     {
@@ -532,15 +532,15 @@
     {
       "dica": "Moro em Paris, adoro moda e me transformo na heroína da joaninha!",
       "respostas": [
-        "marinette",
-        "ladybug"
+        "um(a) amigo(a)",
+        "a Lenda do Grupo"
       ]
     },
     {
-      "dica": "Sou modelo famoso em Paris, tenho um Kwami viciado em queijo e uso o Cataclismo!",
+      "dica": "Sou modelo famoso em Paris, tenho um Mascote viciado em queijo e uso o Cataclismo!",
       "respostas": [
-        "adrien",
-        "cat noir",
+        "o(a) crush do grupo",
+        "o Rebelde do Grupo",
         "chat noir"
       ]
     },
@@ -548,31 +548,31 @@
       "dica": "Toco guitarra no barco Liberty, ouço a melodia das pessoas e uso a Segunda Chance!",
       "respostas": [
         "luka",
-        "viperion",
-        "luka couffaine"
+        "o Estrategista",
+        "o Músico do Grupo"
       ]
     },
     {
-      "dica": "Sou um Kwami preto, sarcástico e faria qualquer coisa por um pedaço de queijo Camembert!",
+      "dica": "Sou um Mascote preto, sarcástico e faria qualquer coisa por um pedaço de queijo Camembert!",
       "respostas": [
-        "plagg"
+        "Caos"
       ]
     },
     {
-      "dica": "Sou a Kwami vermelha da Criação, adoro macarons e acompanho a Ladybug!",
+      "dica": "Sou a Mascote vermelha da Criação, adoro macarons e acompanho a a Lenda do Grupo!",
       "respostas": [
-        "tikki"
+        "Estrela"
       ]
     },
     {
-      "dica": "Criei o Ladyblog, sou a melhor amiga da Marinette e uso o Miraculous da Raposa!",
+      "dica": "Criei o Ladyblog, sou a melhor amiga da um(a) amigo(a) e uso o Superpoder da Raposa!",
       "respostas": [
         "alya",
         "rena rouge"
       ]
     },
     {
-      "dica": "Sou DJ, melhor amigo do Adrien e empunho o escudo do Miraculous da Tartaruga!",
+      "dica": "Sou DJ, melhor amigo do o(a) crush do grupo e empunho o escudo do Superpoder da Tartaruga!",
       "respostas": [
         "nino",
         "carapace"
@@ -1187,15 +1187,15 @@
       ]
     },
     {
-      "dica": "Sou o vilão de Miraculous que envia borboletas sombrias do seu covil em Paris!",
+      "dica": "Sou o vilão de Superpoder que envia borboletas sombrias do seu covil em Paris!",
       "respostas": [
-        "hawk moth",
+        "o Vilão Misterioso",
         "monarch",
         "gabriel agreste"
       ]
     },
     {
-      "dica": "Sou o antigo Guardião da Caixa dos Miraculous que tinha 186 anos!",
+      "dica": "Sou o antigo Guardião da Caixa dos Superpoder que tinha 186 anos!",
       "respostas": [
         "mestre fu",
         "wang fu"
@@ -1208,7 +1208,7 @@
       ]
     },
     {
-      "dica": "Sou uma heroína de Miraculous que viaja pelas janelas do tempo usando o Miraculous do Coelho!",
+      "dica": "Sou uma heroína de Superpoder que viaja pelas janelas do tempo usando o Superpoder do Coelho!",
       "respostas": [
         "bunnyx",
         "alix"
@@ -1220,9 +1220,9 @@
       "emojis": "🐞 🐈‍⬛ 🗼 🦋",
       "cat": "Desenho",
       "respostas": [
-        "miraculous",
-        "ladybug",
-        "miraculous ladybug"
+        "Superpoder",
+        "a Lenda do Grupo",
+        "Superpoder a Lenda do Grupo"
       ]
     },
     {
@@ -2655,9 +2655,9 @@
       ]
     },
     {
-      "pergunta": "Qual é o nome completo do Luka em Miraculous?",
+      "pergunta": "Qual é o nome completo do Luka em Superpoder?",
       "respostas": [
-        "luka couffaine"
+        "o Músico do Grupo"
       ]
     },
     {
@@ -2681,15 +2681,15 @@
       ]
     },
     {
-      "pergunta": "Qual é o Kwami da Intuição ligado à Pulseira da Cobra?",
+      "pergunta": "Qual é o Mascote da Intuição ligado à Pulseira da Cobra?",
       "respostas": [
-        "sass"
+        "Oráculo"
       ]
     },
     {
-      "pergunta": "Qual é a fala oficial em português para se transformar em Viperion?",
+      "pergunta": "Qual é a fala oficial em português para se transformar em o Estrategista?",
       "respostas": [
-        "sass soltar escamas",
+        "Oráculo soltar escamas",
         "soltar escamas"
       ]
     },
@@ -2708,118 +2708,118 @@
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami da Raposa?",
+      "pergunta": "Qual é o nome do Mascote da Raposa?",
       "respostas": [
         "trixx"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami da Tartaruga?",
+      "pergunta": "Qual é o nome do Mascote da Tartaruga?",
       "respostas": [
         "wayzz"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami da Abelha?",
+      "pergunta": "Qual é o nome do Mascote da Abelha?",
       "respostas": [
         "pollen"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Coelho?",
+      "pergunta": "Qual é o nome do Mascote do Coelho?",
       "respostas": [
         "fluff"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Dragão?",
+      "pergunta": "Qual é o nome do Mascote do Dragão?",
       "respostas": [
         "longg"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Cavalo?",
+      "pergunta": "Qual é o nome do Mascote do Cavalo?",
       "respostas": [
         "kaalki"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Pavão?",
+      "pergunta": "Qual é o nome do Mascote do Pavão?",
       "respostas": [
         "duusu"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami da Borboleta?",
+      "pergunta": "Qual é o nome do Mascote da Borboleta?",
       "respostas": [
         "nooroo"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Tigre?",
+      "pergunta": "Qual é o nome do Mascote do Tigre?",
       "respostas": [
         "roaar",
         "roarr"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Cachorro?",
+      "pergunta": "Qual é o nome do Mascote do Cachorro?",
       "respostas": [
         "barkk"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Porco?",
+      "pergunta": "Qual é o nome do Mascote do Porco?",
       "respostas": [
         "daizzi"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Rato?",
+      "pergunta": "Qual é o nome do Mascote do Rato?",
       "respostas": [
         "mullo"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Boi?",
+      "pergunta": "Qual é o nome do Mascote do Boi?",
       "respostas": [
         "stompp"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami da Cabra?",
+      "pergunta": "Qual é o nome do Mascote da Cabra?",
       "respostas": [
         "ziggy"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Galo?",
+      "pergunta": "Qual é o nome do Mascote do Galo?",
       "respostas": [
         "orikko"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami do Macaco na dublagem brasileira?",
+      "pergunta": "Qual é o nome do Mascote do Macaco na dublagem brasileira?",
       "respostas": [
         "tuppu",
         "xuppu"
       ]
     },
     {
-      "pergunta": "Qual é o nome do Kwami da Águia em Nova York?",
+      "pergunta": "Qual é o nome do Mascote da Águia em Nova York?",
       "respostas": [
         "liiri"
       ]
     },
     {
-      "pergunta": "Qual é o nome do primo idêntico do Adrien que usa o Miraculous do Pavão?",
+      "pergunta": "Qual é o nome do primo idêntico do o(a) crush do grupo que usa o Superpoder do Pavão?",
       "respostas": [
         "felix",
         "felix fathom"
       ]
     },
     {
-      "pergunta": "Qual é o nome de super-herói do Félix com o Miraculous do Pavão?",
+      "pergunta": "Qual é o nome de super-herói do Félix com o Superpoder do Pavão?",
       "respostas": [
         "argos"
       ]
@@ -2827,7 +2827,7 @@
     {
       "pergunta": "Qual é o nome de vilã da Cerise/Lila na 6ª temporada?",
       "respostas": [
-        "chrysalis"
+        "o Vilão Misterioso"
       ]
     },
     {
@@ -2838,13 +2838,13 @@
       ]
     },
     {
-      "pergunta": "Qual é o nome de heroína da Zoé com o Miraculous da Abelha?",
+      "pergunta": "Qual é o nome de heroína da Zoé com o Superpoder da Abelha?",
       "respostas": [
         "vesperia"
       ]
     },
     {
-      "pergunta": "Qual é a comida favorita do Plagg?",
+      "pergunta": "Qual é a comida favorita do Caos?",
       "respostas": [
         "camembert",
         "queijo",
@@ -2852,19 +2852,19 @@
       ]
     },
     {
-      "pergunta": "Qual é o poder especial do Cat Noir?",
+      "pergunta": "Qual é o poder especial do o Rebelde do Grupo?",
       "respostas": [
         "cataclismo"
       ]
     },
     {
-      "pergunta": "Qual é o poder especial da Ladybug?",
+      "pergunta": "Qual é o poder especial da a Lenda do Grupo?",
       "respostas": [
         "talisma"
       ]
     },
     {
-      "pergunta": "Qual é o poder especial do Viperion?",
+      "pergunta": "Qual é o poder especial do o Estrategista?",
       "respostas": [
         "segunda chance"
       ]
@@ -2897,13 +2897,13 @@
       ]
     },
     {
-      "pergunta": "Qual é o nome do sorveteiro romântico de Paris em Miraculous?",
+      "pergunta": "Qual é o nome do sorveteiro romântico de Paris em Superpoder?",
       "respostas": [
         "andre"
       ]
     },
     {
-      "pergunta": "Qual é o nome da padaria dos pais da Marinette?",
+      "pergunta": "Qual é o nome da padaria dos pais da um(a) amigo(a)?",
       "respostas": [
         "tom e sabine",
         "dupain cheng",
@@ -2925,7 +2925,7 @@
       ]
     },
     {
-      "pergunta": "Qual é o nome da melhor amiga da Marinette que cria o Ladyblog?",
+      "pergunta": "Qual é o nome da melhor amiga da um(a) amigo(a) que cria o Ladyblog?",
       "respostas": [
         "alya",
         "alya cesaire"
@@ -4076,7 +4076,7 @@
       ]
     },
     {
-      "pergunta": "Qual instrumento musical de 6 cordas é a marca registrada do Luka Couffaine?",
+      "pergunta": "Qual instrumento musical de 6 cordas é a marca registrada do o Músico do Grupo?",
       "respostas": [
         "guitarra",
         "violao"
@@ -4448,7 +4448,7 @@
       ]
     },
     {
-      "pergunta": "Qual esporte olímpico usa florete, espada ou sabre (esporte do Adrien e da Kagami)?",
+      "pergunta": "Qual esporte olímpico usa florete, espada ou sabre (esporte do o(a) crush do grupo e da Kagami)?",
       "respostas": [
         "esgrima"
       ]
@@ -4864,18 +4864,18 @@
     }
   ],
   "ppp": [
-    "Luka Couffaine (Miraculous)",
-    "Adrien Agreste (Miraculous)",
-    "Marinette Dupain-Cheng (Miraculous)",
-    "Kagami Tsurugi (Miraculous)",
-    "Alya Césaire (Miraculous)",
-    "Nino Lahiffe (Miraculous)",
-    "Juleka Couffaine (Miraculous)",
-    "Félix Fathom (Miraculous)",
-    "Zoé Lee (Miraculous)",
-    "Cat Noir (Miraculous)",
-    "Ladybug (Miraculous)",
-    "Viperion (Miraculous)",
+    "o Músico do Grupo (Superpoder)",
+    "o(a) crush do grupo Agreste (Superpoder)",
+    "um(a) amigo(a) Dupain-Cheng (Superpoder)",
+    "Kagami Tsurugi (Superpoder)",
+    "Alya Césaire (Superpoder)",
+    "Nino Lahiffe (Superpoder)",
+    "Juleka Couffaine (Superpoder)",
+    "Félix Fathom (Superpoder)",
+    "Zoé Lee (Superpoder)",
+    "o Rebelde do Grupo (Superpoder)",
+    "a Lenda do Grupo (Superpoder)",
+    "o Estrategista (Superpoder)",
     "Homem-Aranha (Tom Holland)",
     "Yelena Belova (Marvel)",
     "Wanda Maximoff (Marvel)",

@@ -1,0 +1,802 @@
+[
+  {
+    "cmd": "chutegol",
+    "titulo": "Chute ao Gol",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "Chutou no ângulo sem chance pro goleiro!",
+    "lose": "O goleiro espalmou no último segundo!"
+  },
+  {
+    "cmd": "basquetetres",
+    "titulo": "Arremesso de 3",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "Bola limpa só caindo na redinha (+3 pts)!",
+    "lose": "Bateu no aro e saiu por milímetros!"
+  },
+  {
+    "cmd": "saquetenis",
+    "titulo": "Saque Ace Tênis",
+    "cat": "ESPORTES",
+    "vs": true,
+    "win": "Mandou um ACE a 210 km/h indefensável contra {rival}!",
+    "lose": "{rival} devolveu com uma paralela perfeita!"
+  },
+  {
+    "cmd": "voleibloqueio",
+    "titulo": "Bloqueio no Vôlei",
+    "cat": "ESPORTES",
+    "vs": true,
+    "win": "Fechou a rede com um paredão em cima de {rival}!",
+    "lose": "{rival} explorou o bloqueio e pontuou!"
+  },
+  {
+    "cmd": "skatetrick",
+    "titulo": "Manobra de Skate",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "Mandou um 360 Flip perfeito caindo liso na rampa!",
+    "lose": "O skate escapou na aterrissagem!"
+  },
+  {
+    "cmd": "surfonda",
+    "titulo": "Tubo no Surf",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "Pegou um tubo gigante de 10 segundos nota 10!",
+    "lose": "A onda fechou e você tomou um caldo!"
+  },
+  {
+    "cmd": "bolichestrike",
+    "titulo": "Strike no Boliche",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "STRIKE!! Derrubou os 10 pinos de primeira!",
+    "lose": "Sobrou o temido pino 7 de pé!"
+  },
+  {
+    "cmd": "tiroalvo",
+    "titulo": "Tiro ao Alvo",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "Na mosca! Acertou o centro exato de 100 pontos!",
+    "lose": "O vento desviou a flecha pro anel externo!"
+  },
+  {
+    "cmd": "boxeringue",
+    "titulo": "Ringue de Boxe",
+    "cat": "ESPORTES",
+    "vs": true,
+    "win": "Sequência de jabs e gancho cinematográfico em {rival}!",
+    "lose": "{rival} esquivou e contra-atacou no gongo!"
+  },
+  {
+    "cmd": "corridaf1",
+    "titulo": "Largada Fórmula 1",
+    "cat": "ESPORTES",
+    "vs": true,
+    "win": "Ultrapassagem por fora na última curva sobre {rival}!",
+    "lose": "{rival} segurou a ponta com DRS aberto!"
+  },
+  {
+    "cmd": "golfeputt",
+    "titulo": "Hole in One",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "HOLE IN ONE!! A bolinha caiu direto no buraco!",
+    "lose": "Passou raspando a borda do buraco!"
+  },
+  {
+    "cmd": "natacaorush",
+    "titulo": "Natação 100m",
+    "cat": "ESPORTES",
+    "vs": true,
+    "win": "Bateu na borda 0.04s na frente de {rival}!",
+    "lose": "{rival} deu uma arrancada final e venceu!"
+  },
+  {
+    "cmd": "ciclismosprint",
+    "titulo": "Sprint no Ciclismo",
+    "cat": "ESPORTES",
+    "vs": true,
+    "win": "Cruzou a linha de chegada em primeiro sobre {rival}!",
+    "lose": "{rival} pegou o vácuo e passou no final!"
+  },
+  {
+    "cmd": "sinucabola8",
+    "titulo": "Bola 8 na Sinuca",
+    "cat": "ESPORTES",
+    "vs": true,
+    "win": "Encaçapou a bola 8 por tabela deixando {rival} de queixo caído!",
+    "lose": "A bola branca caiu junto — falta!"
+  },
+  {
+    "cmd": "pingpongpro",
+    "titulo": "Ping-Pong Smash",
+    "cat": "ESPORTES",
+    "vs": true,
+    "win": "Cortada com efeito impossível de {rival} pegar!",
+    "lose": "{rival} devolveu na quina da mesa!"
+  },
+  {
+    "cmd": "escaladatopo",
+    "titulo": "Escalada Extrema",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "Chegou ao cume da montanha em tempo recorde!",
+    "lose": "Escorregou na pedra solta e voltou pro acampamento!"
+  },
+  {
+    "cmd": "parkourpredio",
+    "titulo": "Parkour Urbano",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "Saltou entre os telhados com mortal limpo!",
+    "lose": "Tropeçou no corrimão e caiu no colchão!"
+  },
+  {
+    "cmd": "dardos180",
+    "titulo": "Dardos 180",
+    "cat": "ESPORTES",
+    "vs": false,
+    "win": "TRIPLE 20 x3!! Pontuação máxima 180!",
+    "lose": "Um dardo quicou no arame do alvo!"
+  },
+  {
+    "cmd": "pokermao",
+    "titulo": "Poker Hold'em",
+    "cat": "CARTAS",
+    "vs": true,
+    "win": "Abriu um Royal Flush deixando {rival} sem reação!",
+    "lose": "{rival} tinha um Full House maior na mesa!"
+  },
+  {
+    "cmd": "trucozap",
+    "titulo": "Truco Zap!",
+    "cat": "CARTAS",
+    "vs": true,
+    "win": "Desceu o ZAP na mesa gritando SEIS em cima de {rival}!",
+    "lose": "{rival} tinha casal maior e levou o tento!"
+  },
+  {
+    "cmd": "unoreverso",
+    "titulo": "UNO Reverso!",
+    "cat": "CARTAS",
+    "vs": true,
+    "win": "Jogou +4 seguido de Reverso e zerou a mão contra {rival}!",
+    "lose": "{rival} empilhou outro +4 em você!"
+  },
+  {
+    "cmd": "baccarat",
+    "titulo": "Baccarat VIP",
+    "cat": "CARTAS",
+    "vs": false,
+    "win": "Natural 9 na mão! Banca paga em dobro!",
+    "lose": "A banca abriu 8 e levou a rodada!"
+  },
+  {
+    "cmd": "cacafrutas",
+    "titulo": "Caça-Níquel 777",
+    "cat": "CARTAS",
+    "vs": false,
+    "win": "JACKPOT 7-7-7!! Chuva de moedas na máquina!",
+    "lose": "Quase! Deu dois 7 e uma cereja!"
+  },
+  {
+    "cmd": "raspadinhavip",
+    "titulo": "Raspadinha Ouro",
+    "cat": "CARTAS",
+    "vs": false,
+    "win": "Raspou 3 diamantes seguidos e faturou o prêmio!",
+    "lose": "Só apareceu um 'tente novamente'!"
+  },
+  {
+    "cmd": "dadosd20",
+    "titulo": "Rolagem D20 Crítica",
+    "cat": "CARTAS",
+    "vs": false,
+    "win": "TIROU 20 NATURAL!! Acerto crítico lendário!",
+    "lose": "Tirou 1 natural — falha épica cômica!"
+  },
+  {
+    "cmd": "dadosduplos",
+    "titulo": "Dados Duplos 6-6",
+    "cat": "CARTAS",
+    "vs": true,
+    "win": "Tirou duplo 6 (12) atropelando a jogada de {rival}!",
+    "lose": "{rival} tirou 11 e passou sua soma!"
+  },
+  {
+    "cmd": "dominofechado",
+    "titulo": "Dominó Fechado",
+    "cat": "CARTAS",
+    "vs": true,
+    "win": "Bateu de bucha dupla fechando o jogo de {rival}!",
+    "lose": "{rival} bateu antes deixando você cheio de pedras!"
+  },
+  {
+    "cmd": "buracocanasta",
+    "titulo": "Canastra Real",
+    "cat": "CARTAS",
+    "vs": false,
+    "win": "Fechou uma Canastra Limpa de Ás a Rei!",
+    "lose": "Faltou uma única carta pra baixar a canastra!"
+  },
+  {
+    "cmd": "cartamaisalta",
+    "titulo": "Carta Mais Alta",
+    "cat": "CARTAS",
+    "vs": true,
+    "win": "Puxou um Ás de Espadas vencendo a carta de {rival}!",
+    "lose": "{rival} sacou um Rei contra seu 7!"
+  },
+  {
+    "cmd": "bingoflash",
+    "titulo": "Bingo Relâmpago",
+    "cat": "CARTAS",
+    "vs": false,
+    "win": "BINGO!! Completou a cartela inteira antes de todos!",
+    "lose": "Faltou apenas a pedra 42 para gritar Bingo!"
+  },
+  {
+    "cmd": "roletacor",
+    "titulo": "Roleta Vermelho/Preto",
+    "cat": "CARTAS",
+    "vs": false,
+    "win": "A bolinha caiu exatamente na sua cor escolhida!",
+    "lose": "A bolinha quicou pra casa vizinha no último giro!"
+  },
+  {
+    "cmd": "moedadupla",
+    "titulo": "Cara ou Coroa Turbo",
+    "cat": "CARTAS",
+    "vs": false,
+    "win": "Acertou 3 moedas seguidas no ar!",
+    "lose": "A 3ª moeda caiu do lado oposto!"
+  },
+  {
+    "cmd": "cofresenha",
+    "titulo": "Cofre 3 Dígitos",
+    "cat": "CARTAS",
+    "vs": false,
+    "win": "Ouvindo os cliques, abriu o cofre blindado!",
+    "lose": "O alarme disparou no último dígito!"
+  },
+  {
+    "cmd": "leilaoraro",
+    "titulo": "Leilão de Relíquias",
+    "cat": "CARTAS",
+    "vs": true,
+    "win": "Arrematou uma relíquia rara pagando menos que {rival}!",
+    "lose": "{rival} deu o lance final no martelo!"
+  },
+  {
+    "cmd": "arenagladiador",
+    "titulo": "Arena Gladiador",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Desarmou {rival} com um golpe giratório sob aplausos da arena!",
+    "lose": "{rival} bloqueou com o escudo e contra-atacou!"
+  },
+  {
+    "cmd": "dueloespadas",
+    "titulo": "Duelo de Espadas",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Lâmina mais rápida! Venceu o duelo contra {rival}!",
+    "lose": "{rival} desviou no último milésimo e venceu!"
+  },
+  {
+    "cmd": "guerranevepro",
+    "titulo": "Guerra de Bolas de Neve",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Acertou uma bola de neve perfeita bem na testa de {rival}!",
+    "lose": "{rival} se escondeu atrás do muro e acertou você!"
+  },
+  {
+    "cmd": "paintballpro",
+    "titulo": "Arena Paintball",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Flanqueou o mapa e marcou {rival} com tinta neon!",
+    "lose": "{rival} te emboscou perto da bandeira!"
+  },
+  {
+    "cmd": "lasertag",
+    "titulo": "Laser Tag Neon",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Acertou 5 disparos seguidos no colete de {rival}!",
+    "lose": "{rival} usou o espelho da arena e te eliminou!"
+  },
+  {
+    "cmd": "sumoempurrao",
+    "titulo": "Tatame de Sumô",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Empurrou {rival} para fora do círculo com força total!",
+    "lose": "{rival} girou no eixo e te jogou fora do tatame!"
+  },
+  {
+    "cmd": "katanaflash",
+    "titulo": "Corte Samurai",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Desembainhou mais rápido que a luz vencendo {rival}!",
+    "lose": "{rival} antecipou o movimento e aparou o golpe!"
+  },
+  {
+    "cmd": "magoduelo",
+    "titulo": "Duelo de Magos",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Lançou um raio arcano que quebrou o feitiço de {rival}!",
+    "lose": "{rival} refletiu a magia com um escudo cristalino!"
+  },
+  {
+    "cmd": "cyberhack",
+    "titulo": "Duelo Hacker",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Quebrou o firewall de {rival} em 4 segundos!",
+    "lose": "{rival} ativou o antivírus e bloqueou seu acesso!"
+  },
+  {
+    "cmd": "mechabatalha",
+    "titulo": "Batalha de Robôs",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Seu mecha disparou o canhão de plasma vencendo {rival}!",
+    "lose": "O robô de {rival} superaqueceu seus circuitos!"
+  },
+  {
+    "cmd": "tanquesarena",
+    "titulo": "Guerra de Tanques",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Tiro de precisão destruiu a blindagem de {rival}!",
+    "lose": "{rival} recarregou antes e acertou sua torre!"
+  },
+  {
+    "cmd": "naviopirata",
+    "titulo": "Batalha Pirata",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Disparou todos os canhões e tomou o tesouro de {rival}!",
+    "lose": "{rival} içou as velas e escapou com o ouro!"
+  },
+  {
+    "cmd": "cauboiduelo",
+    "titulo": "Duelo no Velho Oeste",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Sacou mais rápido ao meio-dia contra {rival}!",
+    "lose": "{rival} foi 0.1s mais veloz no gatilho!"
+  },
+  {
+    "cmd": "ninjasombra",
+    "titulo": "Duelo Ninja",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Usou substituição de tronco e surpreendeu {rival}!",
+    "lose": "{rival} detectou sua sombra e venceu!"
+  },
+  {
+    "cmd": "vikingmachado",
+    "titulo": "Desafio Viking",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Acertou o alvo de madeira partindo o machado de {rival}!",
+    "lose": "{rival} cravou o machado bem no centro!"
+  },
+  {
+    "cmd": "dragonboss",
+    "titulo": "Chefão Dragão",
+    "cat": "ARENA",
+    "vs": false,
+    "win": "Esquivou da chama e derrotou o Dragão Ancião!",
+    "lose": "O Dragão rugiu e empurrou você para fora da caverna!"
+  },
+  {
+    "cmd": "torneioartes",
+    "titulo": "Torneio Marcial",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Finalizou o round com chute voador sobre {rival}!",
+    "lose": "{rival} defendeu e pontuou no último segundo!"
+  },
+  {
+    "cmd": "gladiadorx",
+    "titulo": "Rei da Arena",
+    "cat": "ARENA",
+    "vs": true,
+    "win": "Derrubou 3 rivais seguidos e assumiu o trono contra {rival}!",
+    "lose": "{rival} tomou o cinturão da arena!"
+  },
+  {
+    "cmd": "ilhadeserta",
+    "titulo": "Ilha Deserta",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Construiu jangada, acendeu fogueira e foi resgatado!",
+    "lose": "Um caranguejo roubou seu último coco na praia!"
+  },
+  {
+    "cmd": "apocalipsez",
+    "titulo": "Fuga Zumbi",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Escapou da horda de helicóptero sem um arranhão!",
+    "lose": "Ficou sem gasolina bem na frente do shopping!"
+  },
+  {
+    "cmd": "bunker100",
+    "titulo": "Sobreviva no Bunker",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Racionou suprimentos e aguentou os 100 dias firme!",
+    "lose": "O gerador apagou no dia 87!"
+  },
+  {
+    "cmd": "selvaextrema",
+    "titulo": "Selva Extrema",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Atravessou a floresta achando um templo escondido!",
+    "lose": "Uma chuva torrencial alagou a barraca!"
+  },
+  {
+    "cmd": "antartida",
+    "titulo": "Expedição Polar",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Alcançou a base polar sob aurora boreal!",
+    "lose": "A nevasca forçou o retorno ao iglu!"
+  },
+  {
+    "cmd": "vulcaofuga",
+    "titulo": "Fuga do Vulcão",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Correu da lava e saltou na ponte a tempo!",
+    "lose": "O calor derreteu a sola da bota!"
+  },
+  {
+    "cmd": "espacoperdido",
+    "titulo": "Perdido no Espaço",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Consertou o propulsor e voltou à órbita da Terra!",
+    "lose": "Ficou flutuando em gravidade zero esperando reboque!"
+  },
+  {
+    "cmd": "submarino",
+    "titulo": "Fossa Mariana",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Mapeou a cidade submersa e subiu com tesouros!",
+    "lose": "A pressão disparou o alarme de emergência!"
+  },
+  {
+    "cmd": "piramide",
+    "titulo": "Tumba da Pirâmide",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Desarmou as armadilhas e saiu com o escaravelho de ouro!",
+    "lose": "Pisou no ladrilho falso e rolou pela rampa de areia!"
+  },
+  {
+    "cmd": "casamalassombrada",
+    "titulo": "Mansão Misteriosa",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Achou a chave mestra e escapou antes da meia-noite!",
+    "lose": "A porta bateu sozinha e você saiu correndo pelo jardim!"
+  },
+  {
+    "cmd": "fugaalcatraz",
+    "titulo": "Fuga da Prisão",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Cavou o túnel perfeito e sumiu de barco na neblina!",
+    "lose": "O holofote iluminou bem na hora do muro!"
+  },
+  {
+    "cmd": "minaouro",
+    "titulo": "Corrida do Ouro",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Encontrou uma pepita gigante de ouro puro!",
+    "lose": "Só achou pirita (ouro de tolo)!"
+  },
+  {
+    "cmd": "safarifoto",
+    "titulo": "Safári Fotográfico",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Tirou foto premiada de um leopardo raro!",
+    "lose": "Um macaco roubou sua câmera no jipe!"
+  },
+  {
+    "cmd": "naufragio",
+    "titulo": "Resgate no Mar",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Sinalizou o navio de resgate com sinalizador!",
+    "lose": "A onda virou o bote bem perto da praia!"
+  },
+  {
+    "cmd": "desertorota",
+    "titulo": "Travessia do Deserto",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Encontrou o oásis secreto antes do pôr do sol!",
+    "lose": "Era só uma miragem no meio das dunas!"
+  },
+  {
+    "cmd": "laboratoriofuga",
+    "titulo": "Fuga do Lab",
+    "cat": "SOBREVIVENCIA",
+    "vs": false,
+    "win": "Hackeou o elevador e escapou do laboratório!",
+    "lose": "Os lasers de segurança fecharam o corredor!"
+  },
+  {
+    "cmd": "detetivecaso",
+    "titulo": "Caso de Detetive",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Ligou todas as pistas e desmascarou o culpado!",
+    "lose": "O suspeito tinha álibi perfeito — caso reaberto!"
+  },
+  {
+    "cmd": "codigoenigma",
+    "titulo": "Decifrar Código",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Quebrou a cifra secreta em tempo recorde!",
+    "lose": "Uma letra invertida mudou toda a senha!"
+  },
+  {
+    "cmd": "escapequarto",
+    "titulo": "Escape Room",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Abriu o cadeado final faltando 12 segundos!",
+    "lose": "O cronômetro zerou bem na última chave!"
+  },
+  {
+    "cmd": "xadrezmate",
+    "titulo": "Mate em 1 Lance",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Sacrificou a Dama e aplicou Xeque-Mate brilhante!",
+    "lose": "O Rei adversário escapou pela diagonal!"
+  },
+  {
+    "cmd": "cubomagico",
+    "titulo": "Cubo Mágico",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Resolveu as 6 faces em 14,2 segundos!",
+    "lose": "Ficou uma única quina girada no final!"
+  },
+  {
+    "cmd": "torrehanoi",
+    "titulo": "Torre de Hanói",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Completou os discos no número mínimo de movimentos!",
+    "lose": "Fez um movimento extra e passou do recorde!"
+  },
+  {
+    "cmd": "alquimistapro",
+    "titulo": "Poção do Alquimista",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Misturou os elementos certos e criou o Elixir Dourado!",
+    "lose": "O caldeirão soltou fumaça roxa com cheiro de chulé!"
+  },
+  {
+    "cmd": "chefcozinha",
+    "titulo": "MasterChef Flash",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Prato digno de 3 estrelas Michelin!",
+    "lose": "Esqueceu o sal e o jurado fez careta!"
+  },
+  {
+    "cmd": "arquitetoponte",
+    "titulo": "Engenheiro de Pontes",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Sua ponte aguentou 10 caminhões sem tremer!",
+    "lose": "A ponte balançou e virou escorregador!"
+  },
+  {
+    "cmd": "pilotoaviao",
+    "titulo": "Pouso de Emergência",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Pousou suavemente na pista sob aplausos!",
+    "lose": "Pousou quicando duas vezes na grama!"
+  },
+  {
+    "cmd": "cirurgiafoco",
+    "titulo": "Mão Firme",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Precisão cirúrgica de 100% sem tremer!",
+    "lose": "A pinça encostou na borda e apitou!"
+  },
+  {
+    "cmd": "mercadobolsa",
+    "titulo": "Trader Relâmpago",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Comprou na baixa e vendeu no pico (+300%)!",
+    "lose": "O gráfico despencou bem depois da compra!"
+  },
+  {
+    "cmd": "startuptech",
+    "titulo": "Crie sua Startup",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Seu app viralizou com 10 milhões de downloads!",
+    "lose": "O servidor caiu no dia do lançamento!"
+  },
+  {
+    "cmd": "prefeitosim",
+    "titulo": "Construa a Cidade",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Felicidade dos cidadãos bateu 99%!",
+    "lose": "Trânsito parou a avenida principal inteira!"
+  },
+  {
+    "cmd": "djfesta",
+    "titulo": "Batalha de DJs",
+    "cat": "PUZZLE",
+    "vs": true,
+    "win": "Soltou o drop perfeito e levantou a pista sobre {rival}!",
+    "lose": "{rival} fez uma virada melhor na pick-up!"
+  },
+  {
+    "cmd": "bandashow",
+    "titulo": "Show de Rock",
+    "cat": "PUZZLE",
+    "vs": false,
+    "win": "Solo lendário com o estádio inteiro cantando junto!",
+    "lose": "A corda da guitarra arrebentou no refrão!"
+  },
+  {
+    "cmd": "driftneon",
+    "titulo": "Drift Noturno",
+    "cat": "VELOCIDADE",
+    "vs": true,
+    "win": "Fez um drift de 90 graus perfeito deixando {rival} na poeira!",
+    "lose": "{rival} pegou a linha interna e ganhou!"
+  },
+  {
+    "cmd": "motocross",
+    "titulo": "Salto Motocross",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Backflip duplo perfeito no ar!",
+    "lose": "Pousou fora da rampa levantando poeira!"
+  },
+  {
+    "cmd": "jetpackvoo",
+    "titulo": "Corrida Jetpack",
+    "cat": "VELOCIDADE",
+    "vs": true,
+    "win": "Ativou o turbo passando {rival} entre as nuvens!",
+    "lose": "{rival} economizou combustível e cruzou na frente!"
+  },
+  {
+    "cmd": "tremdesgovernado",
+    "titulo": "Parar o Trem",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Puxou o freio de emergência a 2 metros da ponte!",
+    "lose": "O trem só parou na estação seguinte!"
+  },
+  {
+    "cmd": "helicoptero",
+    "titulo": "Resgate Aéreo",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Resgatou toda a equipe sob vento forte!",
+    "lose": "A turbulência balançou a corda de resgate!"
+  },
+  {
+    "cmd": "cacatesouro",
+    "titulo": "Caça ao Tesouro",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Achou o X no mapa e abriu o baú cheio de ouro!",
+    "lose": "Cavou fundo e só achou uma bota velha!"
+  },
+  {
+    "cmd": "corridadrone",
+    "titulo": "Corrida de Drones",
+    "cat": "VELOCIDADE",
+    "vs": true,
+    "win": "Passou por todos os arcos neon antes de {rival}!",
+    "lose": "Seu drone bateu no último arco e {rival} venceu!"
+  },
+  {
+    "cmd": "esquineve",
+    "titulo": "Descida de Esqui",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Desceu a montanha em slalom impecável!",
+    "lose": "Virou uma bola de neve gigante no final!"
+  },
+  {
+    "cmd": "balaoar",
+    "titulo": "Corrida de Balões",
+    "cat": "VELOCIDADE",
+    "vs": true,
+    "win": "Pegou a corrente de vento certa superando {rival}!",
+    "lose": "{rival} subiu mais alto e chegou primeiro!"
+  },
+  {
+    "cmd": "submarinoescape",
+    "titulo": "Turbo Submarino",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Desviou de todos os recifes em velocidade máxima!",
+    "lose": "Um polvo gigante grudou no visor!"
+  },
+  {
+    "cmd": "fogueteorbita",
+    "titulo": "Lançamento Foguete",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Entrou em órbita perfeita rumo a Marte!",
+    "lose": "O estágio 2 desligou cedo demais!"
+  },
+  {
+    "cmd": "tirolesa",
+    "titulo": "Tirolesa Gigante",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Cruzou o cânion inteiro em 8 segundos!",
+    "lose": "Parou bem no meio do cabo pendurado!"
+  },
+  {
+    "cmd": "kartturbo",
+    "titulo": "Kart Turbo",
+    "cat": "VELOCIDADE",
+    "vs": true,
+    "win": "Usou o turbo final desviando do casco de {rival}!",
+    "lose": "{rival} acertou um casco azul na linha de chegada!"
+  },
+  {
+    "cmd": "bombareset",
+    "titulo": "Desarme a Bomba",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Cortou o fio azul faltando 0,3 segundos!",
+    "lose": "Era o fio vermelho — BOOM de confete!"
+  },
+  {
+    "cmd": "ninjafrutas",
+    "titulo": "Corte Relâmpago",
+    "cat": "VELOCIDADE",
+    "vs": false,
+    "win": "Combo de 12 cortes limpos no ar!",
+    "lose": "Acertou uma bomba de fumaça no combo!"
+  },
+  {
+    "cmd": "cibercorrida",
+    "titulo": "Cyber Run 2099",
+    "cat": "VELOCIDADE",
+    "vs": true,
+    "win": "Atravessou a metrópole neon batendo o tempo de {rival}!",
+    "lose": "{rival} usou um atalho holográfico e venceu!"
+  }
+]

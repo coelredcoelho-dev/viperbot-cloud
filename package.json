@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "41.0.0",
-  "description": "ViperBot v41.0 - Kwamis Canonicos 20 Personalidades + Vinculo Real Sobe/Desce, Pets 36 Especies (Dragao/Leviata/Fenix) com Fotos Reais da Web + Revive 1k/3k/5k, 39 Comandos Figurinhas Pro (EXIF/RmBg/BratAnimado/EmojiMix), 18 Itens !compraritem, Pinterest Search, 50 Jogos Live & Luka no Site",
+  "version": "42.0.0",
+  "description": "ViperBot v42.0 - +100 Jogos Gerais +100 Brincadeiras de Grupo (Zero Miraculous + Ships Reais), Fix GPT 8 Provedores, Fix Figurinhas/Pinterest/MediaFire/RegPet, Brat Autentico + QC 1:1 + ATTP Animado + Figurinha Som 128k HD & Novos Emojis",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

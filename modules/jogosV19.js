@@ -14,14 +14,14 @@ const ALL_JOGOS_V19_COMMANDS = [
 
 // ==================== 1. BASE DO AKINATOR (42 PERSONAGENS + ATRIBUTOS INTELIGENTES!) ====================
 const AK_PERGUNTAS = [
-  { id: 'miraculous', txt: 'Seu personagem é do universo de Miraculous Ladybug?' },
+  { id: 'Aventura', txt: 'Seu personagem é do universo de Aventura Estrela?' },
   { id: 'mulher',     txt: 'Seu personagem é do sexo feminino?' },
   { id: 'heroi',      txt: 'Costuma lutar como herói/heroína ou protagonista do bem?' },
   { id: 'vilao',      txt: 'É um vilão, antagonista ou já foi vilão principal?' },
   { id: 'anime',      txt: 'Vem de um anime ou mangá japonês?' },
   { id: 'game',       txt: 'É famoso principalmente por videogames (Minecraft, Roblox, Sonic, Mario...)?' },
   { id: 'real',       txt: 'É uma pessoa real (cantor, jogador de futebol, youtuber)?' },
-  { id: 'kwami',      txt: 'É uma criatura mágica, animal falante ou Kwami?' },
+  { id: 'Mascote',      txt: 'É uma criatura mágica, animal falante ou Mascote?' },
   { id: 'poder',      txt: 'Possui superpoderes, magia ou habilidades sobrenaturais?' },
   { id: 'musica',     txt: 'Tem ligação forte com música, instrumento ou canto?' },
   { id: 'mascara',    txt: 'Usa máscara, traje secreto ou identidade oculta?' },
@@ -33,24 +33,24 @@ const AK_PERGUNTAS = [
 
 // [nome, desc, { attrs true }]
 const AK_DB = [
-  ['Luka Couffaine (Viperion)', 'Músico calmo e portador do Miraculous da Cobra', { miraculous:1, heroi:1, poder:1, musica:1, mascara:1, cabeloCor:1, tempo:1, escola:1 }],
-  ['Marinette Dupain-Cheng (Ladybug)', 'Guardiã da Caixa dos Miraculous e heroína de Paris', { miraculous:1, mulher:1, heroi:1, poder:1, mascara:1, escola:1 }],
-  ['Adrien Agreste (Cat Noir)', 'Modelo parisiense e portador do Miraculous do Gato Negro', { miraculous:1, heroi:1, poder:1, mascara:1, escola:1 }],
-  ['Alya Césaire (Rena Rouge)', 'Criadora do Ladyblog e heroína da Raposa', { miraculous:1, mulher:1, heroi:1, poder:1, mascara:1, tempo:1, escola:1 }],
-  ['Kagami Tsurugi (Ryuko)', 'Esgrimista disciplinada e portadora do Dragão', { miraculous:1, mulher:1, heroi:1, poder:1, mascara:1, escola:1 }],
-  ['Juleka Couffaine (Tigresa Púrpura)', 'Irmã gêmea do Luka e portadora do Tigre', { miraculous:1, mulher:1, heroi:1, poder:1, mascara:1, cabeloCor:1, escola:1, musica:1 }],
-  ['Cerise Bianca (Chrysalis / Chrysmion)', 'Nova portadora da Borboleta e mestra das máscaras', { miraculous:1, mulher:1, vilao:1, poder:1, mascara:1, tempo:1, escola:1 }],
-  ['Gabriel Agreste (Hawk Moth / Monarch)', 'Antigo portador da Borboleta em Paris', { miraculous:1, vilao:1, poder:1, mascara:1 }],
-  ['Félix Fathom (Argos)', 'Portador do Miraculous do Pavão', { miraculous:1, vilao:1, heroi:1, poder:1, mascara:1, escola:1 }],
-  ['Alix Kubdel (Bunnyx)', 'Guardiã do Tempo com o Miraculous do Coelho', { miraculous:1, mulher:1, heroi:1, poder:1, mascara:1, cabeloCor:1, tempo:1, escola:1 }],
-  ['Marc Anciel (Galo Corajoso)', 'Escritor tímido e portador do Galo', { miraculous:1, heroi:1, poder:1, mascara:1, escola:1 }],
-  ['Nino Lahiffe (Carapace)', 'DJ animado e portador da Tartaruga', { miraculous:1, heroi:1, poder:1, musica:1, mascara:1, escola:1 }],
-  ['Chloé Bourgeois (Queen Bee)', 'Filha do prefeito e ex-portadora da Abelha', { miraculous:1, mulher:1, vilao:1, poder:1, mascara:1, escola:1 }],
-  ['Zoé Lee (Vesperia)', 'Meia-irmã gentil da Chloé e portadora da Abelha', { miraculous:1, mulher:1, heroi:1, poder:1, mascara:1, escola:1 }],
-  ['Tikki', 'Kwami da Criação do Miraculous da Joaninha', { miraculous:1, mulher:1, heroi:1, kwami:1, poder:1 }],
-  ['Plagg', 'Kwami da Destruição apaixonado por queijo Camembert', { miraculous:1, heroi:1, kwami:1, poder:1 }],
-  ['Sass', 'Kwami da Intuição do Miraculous da Cobra', { miraculous:1, heroi:1, kwami:1, poder:1, tempo:1 }],
-  ['Nooroo', 'Kwami da Transmissão do Miraculous da Borboleta', { miraculous:1, kwami:1, poder:1 }],
+  ['Músico Couffaine (Guardião)', 'Músico calmo e portador do Aventura da Cobra', { Aventura:1, heroi:1, poder:1, musica:1, mascara:1, cabeloCor:1, tempo:1, escola:1 }],
+  ['Protagonista Dupain-Cheng (Estrela)', 'Guardiã da Caixa dos Aventura e heroína de Paris', { Aventura:1, mulher:1, heroi:1, poder:1, mascara:1, escola:1 }],
+  ['Herói Agreste (Sombra)', 'Modelo parisiense e portador do Aventura do Gato Negro', { Aventura:1, heroi:1, poder:1, mascara:1, escola:1 }],
+  ['Alya Césaire (Rena Rouge)', 'Criadora do Ladyblog e heroína da Raposa', { Aventura:1, mulher:1, heroi:1, poder:1, mascara:1, tempo:1, escola:1 }],
+  ['Kagami Tsurugi (Ryuko)', 'Esgrimista disciplinada e portadora do Dragão', { Aventura:1, mulher:1, heroi:1, poder:1, mascara:1, escola:1 }],
+  ['Juleka Couffaine (Tigresa Púrpura)', 'Irmã gêmea do Músico e portadora do Tigre', { Aventura:1, mulher:1, heroi:1, poder:1, mascara:1, cabeloCor:1, escola:1, musica:1 }],
+  ['Cerise Bianca (Chrysalis / Chrysmion)', 'Nova portadora da Borboleta e mestra das máscaras', { Aventura:1, mulher:1, vilao:1, poder:1, mascara:1, tempo:1, escola:1 }],
+  ['Gabriel Agreste (Hawk Moth / Monarch)', 'Antigo portador da Borboleta em Paris', { Aventura:1, vilao:1, poder:1, mascara:1 }],
+  ['Félix Fathom (Argos)', 'Portador do Aventura do Pavão', { Aventura:1, vilao:1, heroi:1, poder:1, mascara:1, escola:1 }],
+  ['Alix Kubdel (Bunnyx)', 'Guardiã do Tempo com o Aventura do Coelho', { Aventura:1, mulher:1, heroi:1, poder:1, mascara:1, cabeloCor:1, tempo:1, escola:1 }],
+  ['Marc Anciel (Galo Corajoso)', 'Escritor tímido e portador do Galo', { Aventura:1, heroi:1, poder:1, mascara:1, escola:1 }],
+  ['Nino Lahiffe (Carapace)', 'DJ animado e portador da Tartaruga', { Aventura:1, heroi:1, poder:1, musica:1, mascara:1, escola:1 }],
+  ['Chloé Bourgeois (Queen Bee)', 'Filha do prefeito e ex-portadora da Abelha', { Aventura:1, mulher:1, vilao:1, poder:1, mascara:1, escola:1 }],
+  ['Zoé Lee (Vesperia)', 'Meia-irmã gentil da Chloé e portadora da Abelha', { Aventura:1, mulher:1, heroi:1, poder:1, mascara:1, escola:1 }],
+  ['Solar', 'Mascote da Criação do Aventura da Joaninha', { Aventura:1, mulher:1, heroi:1, Mascote:1, poder:1 }],
+  ['Lunar', 'Mascote da Destruição apaixonado por queijo Camembert', { Aventura:1, heroi:1, Mascote:1, poder:1 }],
+  ['Tempo', 'Mascote da Intuição do Aventura da Cobra', { Aventura:1, heroi:1, Mascote:1, poder:1, tempo:1 }],
+  ['Nooroo', 'Mascote da Transmissão do Aventura da Borboleta', { Aventura:1, Mascote:1, poder:1 }],
   ['Homem-Aranha (Peter Parker)', 'Amigo da vizinhança da Marvel', { heroi:1, poder:1, mascara:1, marvel:1, escola:1 }],
   ['Homem de Ferro (Tony Stark)', 'Gênio bilionário da armadura dos Vingadores', { heroi:1, mascara:1, marvel:1 }],
   ['Batman (Bruce Wayne)', 'O Cavaleiro das Trevas de Gotham', { heroi:1, mascara:1, marvel:1 }],
@@ -61,12 +61,12 @@ const AK_DB = [
   ['Satoru Gojo', 'Feiticeiro mais forte de Jujutsu Kaisen', { heroi:1, anime:1, poder:1, mascara:1 }],
   ['Tanjiro Kamado', 'Caçador de Onis de Demon Slayer', { heroi:1, anime:1, poder:1 }],
   ['Nezuko Kamado', 'Irmã de Tanjiro em Demon Slayer', { mulher:1, heroi:1, anime:1, poder:1 }],
-  ['Pikachu', 'O Pokémon elétrico mais famoso do mundo', { heroi:1, anime:1, game:1, kwami:1, poder:1 }],
+  ['Pikachu', 'O Pokémon elétrico mais famoso do mundo', { heroi:1, anime:1, game:1, Mascote:1, poder:1 }],
   ['Hatsune Miku', 'Cantora virtual icônica de cabelo turquesa', { mulher:1, anime:1, musica:1, cabeloCor:1 }],
   ['Steve (Minecraft)', 'Construtor lendário do mundo de blocos', { heroi:1, game:1 }],
-  ['Sonic the Hedgehog', 'Ouriço azul supersônico dos games', { heroi:1, game:1, kwami:1, poder:1, cabeloCor:1 }],
+  ['Sonic the Hedgehog', 'Ouriço azul supersônico dos games', { heroi:1, game:1, Mascote:1, poder:1, cabeloCor:1 }],
   ['Super Mario', 'Encanador herói do Reino dos Cogumelos', { heroi:1, game:1, poder:1 }],
-  ['Freddy Fazbear', 'Animatrônico principal de FNAF', { vilao:1, game:1, kwami:1, musica:1 }],
+  ['Freddy Fazbear', 'Animatrônico principal de FNAF', { vilao:1, game:1, Mascote:1, musica:1 }],
   ['Wednesday (Wandinha Addams)', 'Estudante gótica de Nunca Mais', { mulher:1, escola:1, poder:1 }],
   ['Harry Potter', 'O menino que sobreviveu em Hogwarts', { heroi:1, poder:1, escola:1 }],
   ['Elsa (Frozen)', 'Rainha com poderes de gelo de Arendelle', { mulher:1, heroi:1, poder:1, musica:1 }],
@@ -134,10 +134,10 @@ const EVENTOS_CASAS_VIDA = [
 
 // ==================== 3. O QUE VOCÊ PREFERE (50 DILEMAS!) ====================
 const DILEMAS_PREFERE = [
-  ['Ter o Miraculous da Cobra (Segunda Chance) na vida real', 'Ter o Miraculous do Coelho (viajar no tempo)'],
+  ['Ter o Aventura da Cobra (Segunda Chance) na vida real', 'Ter o Aventura do Coelho (viajar no tempo)'],
   ['Saber a identidade secreta de todos os heróis sem poder contar', 'Ser um herói mas perder a memória ao devolver a joia'],
-  ['Morar no barco Liberty ouvindo o Luka tocar todo dia', 'Morar na padaria Dupain-Cheng com macarons infinitos'],
-  ['Passar um dia inteiro cuidando do Plagg sem queijo', 'Passar um dia fugindo de um Akuma sem poderes'],
+  ['Morar no barco Liberty ouvindo o Músico tocar todo dia', 'Morar na padaria Dupain-Cheng com macarons infinitos'],
+  ['Passar um dia inteiro cuidando do Lunar sem queijo', 'Passar um dia fugindo de um Vilão sem poderes'],
   ['Ter dinheiro infinito mas nunca poder viajar', 'Viajar o mundo de graça mas sempre com dinheiro contado'],
   ['Ler mentes sem conseguir desligar o poder', 'Ficar invisível mas só quando ninguém olha pra você'],
   ['Nunca mais precisar dormir e ter 24h livres', 'Dormir 10h por dia e sempre acordar 100% renovado'],
@@ -145,7 +145,7 @@ const DILEMAS_PREFERE = [
   ['Comer sua comida favorita todo dia para sempre', 'Nunca mais poder repetir a mesma refeição na vida'],
   ['Falar todas as línguas do mundo fluentemente', 'Tocar perfeitamente todos os instrumentos musicais'],
   ['Voltar 5 anos no passado com tudo que sabe hoje', 'Avançar 5 anos no futuro só por 1 hora para espiar'],
-  ['Ter um dragão miniatura de estimação', 'Ter um Kwami tagarela morando na sua mochila'],
+  ['Ter um dragão miniatura de estimação', 'Ter um Mascote tagarela morando na sua mochila'],
   ['Passar 1 mês sem celular nem internet por R$ 50 mil', 'Continuar conectado mas nunca mais poder ouvir música por 1 mês'],
   ['Ser o vilão mais estiloso de um RPG', 'Ser o estrategista silencioso que salva o time no final'],
   ['Ter sorte máxima em jogos e sorteios', 'Ter memória fotográfica para nunca esquecer nada'],
@@ -157,11 +157,11 @@ const DILEMAS_PREFERE = [
   ['Nunca mais sentir frio nem calor', 'Nunca mais sentir dor de cabeça ou sono na aula'],
   ['Criar um jogo que vira sucesso mundial', 'Criar uma música que todo mundo canta junto'],
   ['Ter um quarto gigante cheio de consoles e PCs', 'Ter uma biblioteca secreta mágica atrás da estante'],
-  ['Ser amigo(a) inseparável da Marinette e da Alya', 'Tocar na banda Kitty Section com Luka e Juleka'],
+  ['Ser amigo(a) inseparável da Protagonista e da Alya', 'Tocar na banda Kitty Section com Músico e Juleka'],
   ['Só poder falar cantando por 1 dia inteiro', 'Só poder falar em rimas por 1 dia inteiro'],
-  ['Ter o Prodigious de Xangai com todos os Renlings', 'Unificar 2 Miraculous da Caixa Chinesa à sua escolha'],
+  ['Ter o Prodigious de Xangai com todos os Renlings', 'Unificar 2 Aventura da Caixa Chinesa à sua escolha'],
   ['Saber exatamente quando alguém está mentindo', 'Conseguir convencer qualquer pessoa uma vez por semana'],
-  ['Ficar preso(a) num elevador com o Plagg faminto', 'Ficar preso(a) numa sala com a Chrysalis planejando algo'],
+  ['Ficar preso(a) num elevador com o Lunar faminto', 'Ficar preso(a) numa sala com a Chrysalis planejando algo'],
   ['Desenhar e tudo o que desenha virar real (Gênese)', 'Recomeçar qualquer conversa que deu errado (Segunda Chance)'],
   ['Ter Wi-Fi ultrarrápido até no meio da floresta', 'Bateria infinita no celular para o resto da vida']
 ];
@@ -305,7 +305,7 @@ async function handleJogosV19(cmd, ctx) {
     const card = gerarCardAkinator({ modo: 'pergunta', passo: 1, certeza: 15, pergunta: primeira.txt });
     const leg = decorarNatal(
       'Akinator · Gênio Iniciado! 🧞',
-      `✦ Pense em um personagem (Miraculous, Anime, Games, Heróis ou Famosos)!\n\n◈ *Pergunta #1:* ${primeira.txt}\n› Responda no chat: *sim*, *não*, *não sei*, *provavelmente* (ou use *!aksim*, *!aknao*, *!akparar*)`
+      `✦ Pense em um personagem (Aventura, Anime, Games, Heróis ou Famosos)!\n\n◈ *Pergunta #1:* ${primeira.txt}\n› Responda no chat: *sim*, *não*, *não sei*, *provavelmente* (ou use *!aksim*, *!aknao*, *!akparar*)`
     );
     await sock.sendMessage(from, card ? { image: card, caption: leg } : { text: leg }, { quoted: msg });
     return true;

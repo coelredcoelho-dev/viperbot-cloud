@@ -162,13 +162,7 @@ async function handleSocial(cmd, ctx) {
   }
 
   if (cmd === 'shipp' || cmd === 'casal' || cmd === 'compatibilidade') {
-    const pct = Math.floor(Math.random() * 101);
-    const barra = '❤️'.repeat(Math.round(pct / 20)) + '🤍'.repeat(5 - Math.round(pct / 20));
-    await sock.sendMessage(from, {
-      text: decorarNatal('💘 MEDIDOR DE SHIPP NATALINO', `✨ *${pushName}* + *${targetName}*\n${barra} *${pct}%*\n${pct >= 80 ? '🔥 Alma gêmea detectada sob o visco!' : pct >= 50 ? '😊 Grande chance de dar namoro!' : '🤝 Melhor amizade linda!'}`),
-      mentions
-    }, { quoted: msg });
-    return true;
+    return await require('./entretenimento').handleEntretenimento('ship', ctx);
   }
 
   if (cmd === 'rankcasais' || cmd === 'ranksocial') {

@@ -38,7 +38,7 @@ const ALL_FIGURINHAS_PRO_V41_COMMANDS = [
   'attp', 'attp2',
   'brat', 'brat2', 'bratanimado', 'bratbranco', 'bratrosa', 'bratvinho',
   'sfundo', 'removerfundo', 'togif',
-  'figaudio', 'figurinhasom',
+  'figaudio', 'figurinhasom', 'figurinhasom2',
   'autorename', 'delrename', 'rename',
   'stickerly', 'emojimix', 'emoji',
   ...Object.keys(FIG_CATEGORIAS)
@@ -264,14 +264,30 @@ async function handleFigurinhasProV41(cmd, ctx) {
     return true;
   }
 
-  // ==================== 2. FIGURINHA COM ÁUDIO (!figaudio / !figurinhasom) ====================
-  if (cmd === 'figaudio' || cmd === 'figurinhasom') {
+  // ==================== 2. FIGURINHA COM ÁUDIO HD (!figaudio / !figurinhasom / !figurinhasom2) ====================
+  if (cmd === 'figaudio' || cmd === 'figurinhasom' || cmd === 'figurinhasom2') {
     const midia = await baixarMidiaFig(msg);
     if (!midia || midia.tipo !== 'video') {
-      await sock.sendMessage(from, { text: decorarNatal('🔊 Figurinha com Áudio HD', 'Envie ou responda um *vídeo curto* com *!figaudio* ou *!figurinhasom*!') }, { quoted: msg });
+      await sock.sendMessage(from, {
+        text: decorarNatal('🔊 Figurinha com Áudio HD', 'Envie ou responda um *vídeo curto (até 10s)* com *!figaudio* ou *!figurinhasom*!\n💡 _Se o seu WhatsApp não tocar o som embutido, use *!figurinhasom2* (envia a figurinha animada HD + áudio 128k juntos!)._')
+      }, { quoted: msg });
       return true;
     }
-    await enviarFigurinhaComSomReal(sock, from, msg, midia.buffer, { ext: midia.ext, maxDur: 25, packname, author });
+    await sock.sendMessage(from, { react: { text: '🔊', key: msg.key } }).catch(() => {});
+    try {
+      const resSom = await enviarFigurinhaComSomReal(sock, from, msg, midia.buffer, {
+        ext: midia.ext,
+        maxDur: 9,
+        packname,
+        author,
+        modoAlternativo: cmd === 'figurinhasom2'
+      });
+      if (!resSom?.comSom && resSom?.motivo) {
+        await sock.sendMessage(from, { text: decorarNatal('🔊 Figurinha com Áudio', `ℹ️ ${resSom.motivo}`) }, { quoted: msg });
+      }
+    } catch (e) {
+      await sock.sendMessage(from, { text: decorarNatal('🔊 Figurinha com Áudio', `✕ Não consegui gerar agora: ${e.message}`) }, { quoted: msg });
+    }
     return true;
   }
 
@@ -365,37 +381,115 @@ async function handleFigurinhasProV41(cmd, ctx) {
     return true;
   }
 
-  // ==================== 6. ATTP, ATTP2, BRAT, BRAT2, BRATANIMADO, BRATBRANCO, BRATROSA, BRATVINHO ====================
+  // ==================== 6. ATTP ANIMADO REAL & BRAT AUTÊNTICO (ESTILO CHARLI XCX TOP-LEFT!) ====================
   if (['attp', 'attp2', 'brat', 'brat2', 'bratanimado', 'bratbranco', 'bratrosa', 'bratvinho'].includes(cmd)) {
     if (!textoArg) {
-      await sock.sendMessage(from, { text: decorarNatal(`✨ !${cmd}`, `Escreva o texto!\n› Ex: *!${cmd} viperbot no topo*`) }, { quoted: msg });
-      return true;
-    }
-    if (cmd === 'bratanimado') {
-      const webp = await gerarBratAnimadoWebp(textoArg, { packname, author });
-      if (webp) await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal(`✨ !${cmd}`, `Escreva o texto!\n› Ex: *!${cmd} tudo bem?*`) }, { quoted: msg });
       return true;
     }
 
-    const estilos = {
-      brat:       { bg: '#8ace00', fg: '#000000', stroke: 'none',    low: true },
-      brat2:      { bg: '#111827', fg: '#8ace00', stroke: 'none',    low: true },
-      bratbranco: { bg: '#ffffff', fg: '#000000', stroke: 'none',    low: true },
-      bratrosa:   { bg: '#f9a8d4', fg: '#3b0724', stroke: 'none',    low: true },
-      bratvinho:  { bg: '#581c38', fg: '#fbcfe8', stroke: 'none',    low: true },
-      attp:       { bg: 'transparent', fg: '#48f5c7', stroke: '#04131c', low: false },
-      attp2:      { bg: 'transparent', fg: '#f472b6', stroke: '#1e1b4b', low: false }
+    // 6A. ATTP / ATTP2 -> Figurinha WebP ANIMADA com texto mudando de cor (Arco-íris / Neon)!
+    if (cmd === 'attp' || cmd === 'attp2') {
+      const linhas = quebrarLinhasBrat(textoArg, 12, 5);
+      const fsSz = linhas.length <= 2 ? 78 : (linhas.length <= 3 ? 62 : 48);
+      const y0 = Math.round(256 - ((linhas.length - 1) * (fsSz + 10)) / 2 + fsSz * 0.34);
+      const cores = cmd === 'attp'
+        ? ['#ff2e93', '#facc15', '#48f5c7', '#38bdf8', '#c084fc', '#fb923c']
+        : ['#48f5c7', '#38bdf8', '#ffffff', '#c084fc', '#f472b6'];
+      const stA = `attp_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+      const dA = path.join(TEMP_FIG, stA);
+      fs.mkdirSync(dA, { recursive: true });
+      const outW = path.join(TEMP_FIG, `${stA}.webp`);
+      try {
+        for (let i = 0; i < cores.length; i++) {
+          const svg = `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${linhas.map((l, k) => `<text x="256" y="${y0 + k * (fsSz + 10)}" text-anchor="middle" fill="${cores[i]}" stroke="#060913" stroke-width="15" stroke-linejoin="round" paint-order="stroke" font-family="${FONT_CLEAN}" font-size="${fsSz}" font-weight="bold">${escRich(l.toUpperCase())}</text>`).join('')}</svg>`;
+          const p = svgToPng(svg);
+          if (p) fs.writeFileSync(path.join(dA, `f_${String(i).padStart(2, '0')}.png`), p);
+        }
+        if (comandoExiste('ffmpeg')) {
+          await rodarBinarioSeguro('ffmpeg', [
+            '-nostdin', '-y', '-framerate', '5', '-i', path.join(dA, 'f_%02d.png'),
+            '-vcodec', 'libwebp', '-lossless', '0', '-q:v', '78', '-loop', '0', outW
+          ], 15000);
+          if (fs.existsSync(outW) && fs.statSync(outW).size > 500) {
+            await sock.sendMessage(from, { sticker: injetarExifWebp(fs.readFileSync(outW), packname, author) }, { quoted: msg });
+            return true;
+          }
+        }
+      } finally {
+        try { fs.rmSync(dA, { recursive: true, force: true }); } catch {}
+        try { if (fs.existsSync(outW)) fs.unlinkSync(outW); } catch {}
+      }
+    }
+
+    // 6B. BRAT ANIMADO (Revela palavra por palavra no estilo autêntico top-left!)
+    if (cmd === 'bratanimado') {
+      const words = String(textoArg).trim().split(/\s+/).filter(Boolean).slice(0, 12);
+      const stamp = `brata_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+      const dirF = path.join(TEMP_FIG, stamp);
+      fs.mkdirSync(dirF, { recursive: true });
+      const outW = path.join(TEMP_FIG, `${stamp}.webp`);
+      try {
+        for (let i = 0; i < words.length; i++) {
+          const sub = words.slice(0, i + 1).join(' ');
+          const linhas = quebrarLinhasBrat(sub, 10, 5);
+          const fsSz = linhas.length <= 2 ? 96 : (linhas.length <= 3 ? 78 : 60);
+          const svg = `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#8ace00" />${linhas.map((l, k) => `<text x="32" y="${108 + k * (fsSz + 10)}" text-anchor="start" fill="#090b02" font-family="DejaVu Sans, Arial, sans-serif" font-size="${fsSz}" font-weight="normal">${escRich(l.toLowerCase())}</text>`).join('')}</svg>`;
+          const p = svgToPng(svg);
+          if (p) fs.writeFileSync(path.join(dirF, `f_${String(i).padStart(2, '0')}.png`), p);
+        }
+        const last = path.join(dirF, `f_${String(words.length - 1).padStart(2, '0')}.png`);
+        if (fs.existsSync(last)) {
+          fs.copyFileSync(last, path.join(dirF, `f_${String(words.length).padStart(2, '0')}.png`));
+          fs.copyFileSync(last, path.join(dirF, `f_${String(words.length + 1).padStart(2, '0')}.png`));
+          await rodarBinarioSeguro('ffmpeg', [
+            '-nostdin', '-y', '-framerate', '2.6', '-i', path.join(dirF, 'f_%02d.png'),
+            '-vf', 'gblur=sigma=0.8',
+            '-vcodec', 'libwebp', '-lossless', '0', '-q:v', '78', '-loop', '0', outW
+          ], 16000);
+          if (fs.existsSync(outW) && fs.statSync(outW).size > 500) {
+            await sock.sendMessage(from, { sticker: injetarExifWebp(fs.readFileSync(outW), packname, author) }, { quoted: msg });
+            return true;
+          }
+        }
+      } finally {
+        try { fs.rmSync(dirF, { recursive: true, force: true }); } catch {}
+        try { if (fs.existsSync(outW)) fs.unlinkSync(outW); } catch {}
+      }
+    }
+
+    // 6C. BRAT ESTÁTICO AUTÊNTICO (Top-left aligned, fonte regular fina, toque suave característico!)
+    const estilosBrat = {
+      brat:       { bg: '#8ace00', fg: '#0a0d02' },
+      brat2:      { bg: '#0b0e14', fg: '#8ace00' },
+      bratbranco: { bg: '#ffffff', fg: '#0a0a0a' },
+      bratrosa:   { bg: '#f9a8d4', fg: '#2b061a' },
+      bratvinho:  { bg: '#5b1332', fg: '#fde2ee' }
     };
-    const est = estilos[cmd] || estilos.brat;
-    const linhas = quebrarLinhasBrat(textoArg, 13, 5);
-    const fsSz = linhas.length <= 2 ? 78 : (linhas.length <= 3 ? 62 : 48);
-    const y0 = Math.round(256 - ((linhas.length - 1) * (fsSz + 10)) / 2 + fsSz * 0.32);
-    const bgRect = est.bg === 'transparent' ? '' : `<rect width="512" height="512" fill="${est.bg}" />`;
-    const stAttr = est.stroke === 'none' ? '' : `stroke="${est.stroke}" stroke-width="14" stroke-linejoin="round" paint-order="stroke"`;
-    const svg = `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${bgRect}${linhas.map((l, i) => `<text x="256" y="${y0 + i * (fsSz + 10)}" text-anchor="middle" fill="${est.fg}" ${stAttr} font-family="${FONT_CLEAN}" font-size="${fsSz}" font-weight="bold">${escRich(est.low ? l.toLowerCase() : l.toUpperCase())}</text>`).join('')}</svg>`;
+    const est = estilosBrat[cmd] || estilosBrat.brat;
+    const linhas = quebrarLinhasBrat(textoArg, 10, 5);
+    const fsSz = linhas.length === 1 && linhas[0].length <= 6 ? 118 : (linhas.length <= 2 ? 96 : (linhas.length <= 3 ? 78 : 60));
+    const svg = `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="${est.bg}" />${linhas.map((l, i) => `<text x="32" y="${108 + i * (fsSz + 10)}" text-anchor="start" fill="${est.fg}" font-family="DejaVu Sans, Arial, sans-serif" font-size="${fsSz}" font-weight="normal" letter-spacing="-1.5">${escRich(l.toLowerCase())}</text>`).join('')}</svg>`;
     const png = svgToPng(svg);
     if (png) {
-      const webp = await criarStickerRapido(png, { ext: 'png', animado: false, packname, author });
+      // Aplica leve suavização autêntica do estilo Brat (sigma=0.9) via FFmpeg se disponível
+      let finalBuf = png;
+      if (comandoExiste('ffmpeg')) {
+        const stB = `brs_${Date.now()}`;
+        const pIn = path.join(TEMP_FIG, `${stB}.png`), pOut = path.join(TEMP_FIG, `${stB}.webp`);
+        fs.writeFileSync(pIn, png);
+        try {
+          await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', pIn, '-vf', 'gblur=sigma=0.9', '-vcodec', 'libwebp', '-q:v', '82', pOut], 8000);
+          if (fs.existsSync(pOut) && fs.statSync(pOut).size > 400) {
+            await sock.sendMessage(from, { sticker: injetarExifWebp(fs.readFileSync(pOut), packname, author) }, { quoted: msg });
+            return true;
+          }
+        } catch {} finally {
+          try { if (fs.existsSync(pIn)) fs.unlinkSync(pIn); } catch {}
+          try { if (fs.existsSync(pOut)) fs.unlinkSync(pOut); } catch {}
+        }
+      }
+      const webp = await criarStickerRapido(finalBuf, { ext: 'png', animado: false, packname, author });
       await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
     }
     return true;

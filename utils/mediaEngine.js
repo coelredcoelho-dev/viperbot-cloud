@@ -641,7 +641,97 @@ async function baixarTikTokRapido(url, tipo = 'mp4') {
   };
 }
 
-async function baixarBufferImagemUrl(url, timeoutMs = 11000) {
+
+/**
+ * Converte QUALQUER buffer de imagem (WebP, AVIF, PNG, GIF, JPEG com EXIF quebrado)
+ * para um JPEG 100% válido pelo WhatsApp Android/iOS (corrige "erro no arquivo de imagem"!).
+ */
+async function garantirJpegValido(rawBuf) {
+  if (!Buffer.isBuffer(rawBuf) || rawBuf.length < 250) return null;
+  // Rejeita HTML/JSON disfarçado de imagem
+  const headStr = rawBuf.slice(0, 32).toString('utf8').trim().toLowerCase();
+  if (headStr.startsWith('<') || headStr.startsWith('{') || headStr.startsWith('[')) return null;
+
+  // Se já é JPEG limpo (FF D8 FF) ou PNG limpo (89 50 4E 47) e tamanho razoável, retorna rápido!
+  const isJpeg = rawBuf[0] === 0xFF && rawBuf[1] === 0xD8 && rawBuf[2] === 0xFF;
+  const isPng = rawBuf[0] === 0x89 && rawBuf[1] === 0x50 && rawBuf[2] === 0x4E && rawBuf[3] === 0x47;
+  if ((isJpeg || isPng) && rawBuf.length > 1200 && rawBuf.length < 8 * 1024 * 1024) {
+    return { buffer: rawBuf, mimetype: isPng ? 'image/png' : 'image/jpeg' };
+  }
+
+  // Converte WebP/AVIF/GIF/BMP para JPEG limpo usando Python Pillow ou FFmpeg!
+  const stamp = `imgfix_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const inP = path.join(TEMP_DIR, `${stamp}.bin`);
+  const outJpg = path.join(TEMP_DIR, `${stamp}.jpg`);
+  fs.writeFileSync(inP, rawBuf);
+  try {
+    if (comandoExiste('python3')) {
+      try {
+        await rodarBinarioSeguro('python3', [
+          '-c',
+          'import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert("RGB"); im.thumbnail((1280,1280)); im.save(sys.argv[2],"JPEG",quality=88)',
+          inP, outJpg
+        ], 9000);
+        if (fs.existsSync(outJpg) && fs.statSync(outJpg).size > 800) {
+          return { buffer: fs.readFileSync(outJpg), mimetype: 'image/jpeg' };
+        }
+      } catch {}
+    }
+    if (comandoExiste('ffmpeg')) {
+      try {
+        await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', inP, '-vframes', '1', '-q:v', '3', outJpg], 9000);
+        if (fs.existsSync(outJpg) && fs.statSync(outJpg).size > 800) {
+          return { buffer: fs.readFileSync(outJpg), mimetype: 'image/jpeg' };
+        }
+      } catch {}
+    }
+  } finally {
+    try { if (fs.existsSync(inP)) fs.unlinkSync(inP); } catch {}
+    try { if (fs.existsSync(outJpg)) fs.unlinkSync(outJpg); } catch {}
+  }
+  return null;
+}
+
+/**
+ * Extrai o link direto de download de uma página real do MediaFire (mediafire.com/file/...)!
+ */
+async function baixarMediaFireReal(url) {
+  const u = String(url || '').trim();
+  if (!/mediafire\.com/i.test(u)) {
+    throw new Error('Envie um link oficial do MediaFire! Ex: *!mediafire https://www.mediafire.com/file/...*');
+  }
+  const { data: html } = await axios.get(u, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+    timeout: 12000
+  });
+  const mLink = String(html || '').match(/href="(https:\/\/download\d+\.mediafire\.com\/[^"]+)"/i)
+    || String(html || '').match(/aria-label="Download file"[^>]*href="([^"]+)"/i);
+  if (!mLink) throw new Error('Não consegui localizar o botão de download nesse link do MediaFire (pode ter expirado ou ter senha).');
+  const dlUrl = mLink[1];
+  const fileName = decodeURIComponent(dlUrl.split('/').pop() || 'arquivo_mediafire').slice(0, 80);
+
+  // Checa tamanho via HEAD antes de baixar na RAM do Render!
+  let tamBytes = 0;
+  try {
+    const h = await axios.head(dlUrl, { timeout: 7000 });
+    tamBytes = Number(h.headers['content-length'] || 0);
+  } catch {}
+  if (tamBytes > 42 * 1024 * 1024) {
+    return { grande: true, fileName, dlUrl, sizeMb: (tamBytes / (1024 * 1024)).toFixed(1) };
+  }
+  const res = await axios.get(dlUrl, { responseType: 'arraybuffer', timeout: 30000 });
+  const buf = Buffer.from(res.data);
+  return {
+    grande: false,
+    buffer: buf,
+    fileName,
+    mimetype: res.headers['content-type'] || 'application/octet-stream',
+    dlUrl,
+    sizeMb: (buf.length / (1024 * 1024)).toFixed(2)
+  };
+}
+
+async function baixarBufferImagemUrl(url, timeoutMs = 8000) {
   if (!url || !/^https?:\/\//i.test(url)) return null;
   try {
     const res = await axios.get(url, {
@@ -649,155 +739,18 @@ async function baixarBufferImagemUrl(url, timeoutMs = 11000) {
       timeout: timeoutMs,
       maxRedirects: 5,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-        Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+        'Accept': 'image/jpeg,image/png,image/webp,image/*,*/*;q=0.8'
       }
     });
-    const ct = String(res.headers['content-type'] || '').toLowerCase();
-    const buf = Buffer.from(res.data);
-    if (buf.length < 3500) return null;
-    if (ct && !ct.includes('image') && !ct.includes('octet-stream')) return null;
-    return { buffer: buf, mimetype: ct.includes('png') ? 'image/png' : 'image/jpeg', url };
+    const rawBuf = Buffer.from(res.data);
+    if (!rawBuf || rawBuf.length < 1000 || rawBuf.length > 10 * 1024 * 1024) return null;
+    const valid = await garantirJpegValido(rawBuf);
+    if (!valid) return null;
+    return { buffer: valid.buffer, mimetype: valid.mimetype, url };
   } catch {
     return null;
   }
-}
-
-/**
- * BUSCADOR MULTI-FONTE DE IMAGENS REAIS (Miraculous Fandom Wiki -> Bing Images -> Wikimedia -> Wallhaven -> Wikipedia)
- * Corrige definitivamente !baixarimagem Aglae, !pinterest gato, !wallpaper, etc.!
- */
-async function buscarImagemWebReal(termo, { modoPinterest = false } = {}) {
-  const q = String(termo || '').trim();
-  if (!q) return null;
-  const qBusca = modoPinterest ? `${q} aesthetic pinterest` : q;
-  const ehMiraculous = /\b(miraculous|ladybug|cat noir|chat noir|luka|viperion|marinette|adrien|alya|nino|chloe|kagami|felix|lila|cerise|chrysalis|aglae|sublime|kwami|tikki|plagg|sass|trixx|wayzz|nooroo|duusu|fluff|hawkmoth|monarch)\b/i.test(q);
-
-  // 1. Miraculous Fandom Wiki (SOMENTE quando a busca for relacionada a Miraculous!)
-  if (ehMiraculous) {
-    try {
-      const { data: fw } = await axios.get('https://miraculousladybug.fandom.com/api.php', {
-        params: {
-          action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 4,
-          prop: 'pageimages', pithumbsize: 1000, format: 'json'
-        },
-        headers: { 'User-Agent': 'ViperBot/31.0' },
-        timeout: 6500
-      });
-      const pages = Object.values(fw?.query?.pages || {});
-      for (const p of pages) {
-        const thumb = p?.thumbnail?.source;
-        if (thumb) {
-          const cleanUrl = thumb.replace(/\/revision\/latest\/scale-to-width-down\/\d+/, '/revision/latest');
-          const hit = await baixarBufferImagemUrl(cleanUrl) || await baixarBufferImagemUrl(thumb);
-          if (hit) return { ...hit, fonte: 'Miraculous Wiki' };
-        }
-      }
-    } catch {}
-  }
-
-  // 2. Bing Images Search (duplo regex: murl&quot; e murl": + fallback thumbnail turl)
-  try {
-    const { data: html } = await axios.get(`https://www.bing.com/images/search?q=${encodeURIComponent(qBusca)}&form=HDRSC2&first=1`, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
-        'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8'
-      },
-      timeout: 9000
-    });
-    const urls = [];
-    for (const rx of [/murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g, /"murl":"(https?:\/\/[^"]+?)"/g, /turl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g]) {
-      let m;
-      while ((m = rx.exec(html)) !== null) {
-        const u = m[1].replace(/\\u002f/gi, '/').replace(/\\\//g, '/');
-        if (!/bing\.com\/rp|microsoft\.com|gstatic\.com/i.test(u) && !urls.includes(u)) urls.push(u);
-        if (urls.length >= 14) break;
-      }
-    }
-    if (urls.length) {
-      const cand = urls.slice(0, 8).sort(() => Math.random() - 0.5);
-      for (const u of cand.slice(0, 5)) {
-        const hit = await baixarBufferImagemUrl(u, 7500);
-        if (hit) return { ...hit, fonte: modoPinterest ? 'Pinterest / Web' : 'Web HD' };
-      }
-    }
-  } catch {}
-
-  // 3. DuckDuckGo Image Search API (super confiável em nuvem!)
-  try {
-    const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
-    const rTok = await axios.get(`https://duckduckgo.com/?q=${encodeURIComponent(qBusca)}&iax=images&ia=images`, {
-      headers: { 'User-Agent': ua }, timeout: 7500
-    });
-    const vqdMatch = String(rTok.data || '').match(/vqd=["']?([0-9-]+)["']?/);
-    if (vqdMatch) {
-      const { data: ddg } = await axios.get('https://duckduckgo.com/i.js', {
-        params: { l: 'br-pt', o: 'json', q: qBusca, vqd: vqdMatch[1], f: ',,,', p: '1' },
-        headers: { 'User-Agent': ua, Referer: 'https://duckduckgo.com/' },
-        timeout: 8000
-      });
-      const resList = (ddg?.results || []).slice(0, 8).sort(() => Math.random() - 0.5);
-      for (const item of resList.slice(0, 4)) {
-        const hit = await baixarBufferImagemUrl(item.image, 7000) || await baixarBufferImagemUrl(item.thumbnail, 6000);
-        if (hit) return { ...hit, fonte: 'DuckDuckGo HD' };
-      }
-    }
-  } catch {}
-
-  // 4. Wallhaven (wallpapers e estética)
-  try {
-    const { data: wh } = await axios.get(`https://wallhaven.cc/api/v1/search?q=${encodeURIComponent(q)}&purity=100&sorting=relevance&page=1`, {
-      headers: { 'User-Agent': 'ViperBot/31.0' }, timeout: 7500
-    });
-    const list = (wh?.data || []).filter(x => x.path || x.thumbs?.large);
-    if (list.length) {
-      const pick = list[Math.floor(Math.random() * Math.min(6, list.length))];
-      const hit = await baixarBufferImagemUrl(pick.path || pick.thumbs.large, 8000);
-      if (hit) return { ...hit, fonte: 'Wallhaven HD' };
-    }
-  } catch {}
-
-  // 5. Wikimedia Commons API (fotos reais de qualquer tema geral!)
-  try {
-    const { data: wm } = await axios.get('https://commons.wikimedia.org/w/api.php', {
-      params: {
-        action: 'query', generator: 'search', gsrsearch: `${q} filetype:bitmap`,
-        gsrnamespace: 6, gsrlimit: 5, prop: 'imageinfo', iiprop: 'url', iiurlwidth: 1000, format: 'json'
-      },
-      headers: { 'User-Agent': 'ViperBot/31.0 (https://github.com)' },
-      timeout: 7500
-    });
-    const pages = Object.values(wm?.query?.pages || {});
-    for (const p of pages) {
-      const u = p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url;
-      if (u) {
-        const hit = await baixarBufferImagemUrl(u, 8000);
-        if (hit) return { ...hit, fonte: 'Wikimedia HD' };
-      }
-    }
-  } catch {}
-
-  // 6. Wikipedia PT/EN fallback
-  for (const lang of ['pt', 'en']) {
-    try {
-      const { data: wk } = await axios.get(`https://${lang}.wikipedia.org/w/api.php`, {
-        params: {
-          action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 3,
-          prop: 'pageimages', pithumbsize: 1000, format: 'json'
-        },
-        headers: { 'User-Agent': 'ViperBot/31.0' },
-        timeout: 6500
-      });
-      for (const p of Object.values(wk?.query?.pages || {})) {
-        if (p?.thumbnail?.source) {
-          const hit = await baixarBufferImagemUrl(p.thumbnail.source, 7000);
-          if (hit) return { ...hit, fonte: `Wikipedia (${lang.toUpperCase()})` };
-        }
-      }
-    } catch {}
-  }
-
-  return null;
 }
 
 async function buscarGifWebReal(termo) {
@@ -1774,16 +1727,90 @@ async function buscarPinterestSearch(termo, qtd = 1) {
   return resBuffers;
 }
 
+async function coletarUrlsRenderProof(termo, lim = 8) {
+  const low = String(termo || '').toLowerCase();
+  const urls = [];
+  const add = (u) => { if (u && /^https?:\/\//i.test(u) && !urls.includes(u)) urls.push(u); };
+
+  // 1. GATOS -> TheCatAPI + Cataas (100% imune a bloqueio de datacenter!)
+  if (/\b(gat[oa]|gatinh|cat|kitty|meow)\b/.test(low)) {
+    try {
+      const { data } = await axios.get(`https://api.thecatapi.com/v1/images/search?limit=${Math.min(10, lim + 3)}`, { timeout: 6500 });
+      for (const it of (Array.isArray(data) ? data : [])) add(it.url);
+    } catch {}
+    for (let i = 0; i < lim; i++) add(`https://cataas.com/cat?width=512&height=512&r=${Date.now()}_${i}`);
+  }
+
+  // 2. CACHORRO -> Dog CEO API (100% grátis e instantâneo!)
+  if (/\b(cachorr|dog|cao|filhote|puppy)\b/.test(low)) {
+    try {
+      const { data } = await axios.get(`https://dog.ceo/api/breeds/image/random/${Math.min(8, lim + 2)}`, { timeout: 6500 });
+      for (const u of (data?.message || [])) add(u);
+    } catch {}
+  }
+
+  // 3. ANIME / KPOP / FOFO -> Waifu.pics + Nekos.best (100% confiável no Render!)
+  if (/\b(anime|kpop|corean|fofo|fofa|waifu|neko|desenho)\b/.test(low)) {
+    const cats = ['happy', 'smile', 'wink', 'blush', 'neko', 'dance'];
+    await Promise.all(cats.slice(0, Math.min(6, lim + 1)).map(async (cat) => {
+      try {
+        const { data } = await axios.get(`https://api.waifu.pics/sfw/${cat}`, { timeout: 5500 });
+        add(data?.url);
+      } catch {}
+    }));
+    try {
+      const { data } = await axios.get(`https://nekos.best/api/v2/happy?amount=${Math.min(6, lim)}`, { timeout: 5500 });
+      for (const r of (data?.results || [])) add(r.url);
+    } catch {}
+  }
+
+  // 4. EMOJI -> Twemoji + Emoji Kitchen (nunca falha!)
+  if (/\b(emoji)\b/.test(low)) {
+    const pares = [['😎','🔥'],['😂','💀'],['🥺','✨'],['😡','💥'],['🤩','🌈'],['😭','💖'],['🤡','🎭'],['🥳','🎉']];
+    for (const [a, b] of pares.sort(() => Math.random() - 0.5).slice(0, lim + 2)) {
+      add(`https://emojik.vercel.app/s/${encodeURIComponent(a)}_${encodeURIComponent(b)}?size=512`);
+    }
+  }
+
+  // 5. TENOR API (funciona perfeitamente para TODOS os temas: roblox, meme, raiva, engraçada, coreana, desenho, stickerly!)
+  try {
+    const apiKey = process.env.TENOR_API_KEY || 'LIVDSRZULELA';
+    const { data } = await axios.get(`https://g.tenor.com/v1/search?q=${encodeURIComponent(termo)}&key=${apiKey}&limit=${Math.min(14, lim + 6)}&media_filter=minimal`, { timeout: 6500 });
+    for (const r of (data?.results || [])) {
+      const m = r.media?.[0];
+      add(m?.gif?.preview || m?.tinygif?.preview || m?.nanogif?.preview || m?.gif?.url);
+    }
+  } catch {}
+
+  // 6. Reddit Public JSON (r/memes, r/robloxmemes, r/cats, r/aww, r/funny)
+  if (urls.length < lim + 2) {
+    const sub = /roblox/.test(low) ? 'robloxmemes' : (/gat|cat/.test(low) ? 'cats' : (/anime/.test(low) ? 'Animemes' : 'memes'));
+    try {
+      const { data } = await axios.get(`https://www.reddit.com/r/${sub}/hot.json?limit=15`, {
+        headers: { 'User-Agent': 'ViperBotStickerApp/42.0' }, timeout: 6000
+      });
+      for (const ch of (data?.data?.children || [])) {
+        const u = ch?.data?.url_overridden_by_dest || ch?.data?.url;
+        if (u && /\.(jpg|jpeg|png|webp)$/i.test(u)) add(u);
+      }
+    } catch {}
+  }
+
+  // 7. Wikimedia Commons + Bing/DDG como reforço final
+  if (urls.length < lim + 2) {
+    const webU = await coletarUrlsImagensWeb(`${termo} meme sticker`, 12);
+    for (const u of webU) add(u);
+  }
+
+  return urls;
+}
+
 async function buscarPackFigurinhas(termo, qtd = 5, { packname = 'ViperBot Pack', author = 'ViperBot' } = {}) {
   const q = String(termo || '').trim();
   if (!q) return [];
-  const lim = Math.max(1, Math.min(8, Number(qtd) || 5));
-  let urls = await coletarUrlsImagensWeb(`${q} sticker png`, 18);
-  if (urls.length < lim) {
-    const extra = await coletarUrlsImagensWeb(`${q} meme fofo`, 14);
-    for (const u of extra) if (!urls.includes(u)) urls.push(u);
-  }
-  urls = urls.slice(0, 18).sort(() => Math.random() - 0.5);
+  const lim = Math.max(1, Math.min(6, Number(qtd) || 4));
+  let urls = await coletarUrlsRenderProof(q, lim + 4);
+  urls = urls.sort(() => Math.random() - 0.5);
 
   const stickers = [];
   for (const u of urls) {
@@ -1805,6 +1832,8 @@ module.exports = {
   criarStickerRapido,
   injetarExifWebp,
   buscarPinterestSearch,
+  garantirJpegValido,
+  baixarMediaFireReal,
   coletarUrlsImagensWeb,
   criarStickerComSom,
   aplicarEfeitoAudio,

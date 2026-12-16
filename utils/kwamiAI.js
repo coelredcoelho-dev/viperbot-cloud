@@ -251,33 +251,71 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     } catch {}
   }
 
-  // 3. Corrida paralela ultra-rápida entre provedores gratuitos (Pollinations + Relays públicos PT-BR!)
+  // 3. Corrida paralela ultra-rápida entre 8 provedores gratuitos (Pollinations POST/GET + Delirius + Siputzx + Vreden + Agatz + Ryzendesu!)
   const seedRnd = Math.floor(Math.random() * 9999999);
+  const promptCompacto = `${String(systemPrompt).slice(0, 460)}\n\nPergunta: ${uMsg.slice(0, 360)}`;
   const reqs = [
     ...['openai-fast', 'openai', 'mistral'].map(model =>
       axios.post('https://text.pollinations.ai/openai', {
         model,
         seed: seedRnd + model.length,
-        temperature: 0.88,
+        temperature: 0.85,
         messages: [
           { role: 'system', content: systemPrompt },
           ...hist.slice(-6),
           { role: 'user', content: uMsg }
         ]
       }, {
-        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/41.0' },
-        timeout: 5500
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/42.0' },
+        timeout: 6500
       }).then(({ data }) => {
         const txt = data?.choices?.[0]?.message?.content?.trim();
         if (respostaLLMSaudavel(txt)) return txt;
         throw new Error('invalida');
       })
     ),
-    // Relay público rápido (Siputzx GPT-4o-mini / Llama)
+    axios.get(`https://text.pollinations.ai/${encodeURIComponent(promptCompacto)}?model=openai-fast&seed=${seedRnd}`, {
+      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 6500
+    }).then(({ data }) => {
+      const txt = typeof data === 'string' ? data.trim() : '';
+      if (respostaLLMSaudavel(txt)) return txt;
+      throw new Error('invalida');
+    }),
+    axios.get('https://delirius-apiofc.vercel.app/ia/gptweb', {
+      params: { text: promptCompacto },
+      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
+    }).then(({ data }) => {
+      const txt = String(data?.gpt || data?.data || data?.result || '').trim();
+      if (respostaLLMSaudavel(txt)) return txt;
+      throw new Error('invalida');
+    }),
+    axios.get('https://delirius-apiofc.vercel.app/ia/chatgpt', {
+      params: { q: promptCompacto },
+      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
+    }).then(({ data }) => {
+      const txt = String(data?.data || data?.result || '').trim();
+      if (respostaLLMSaudavel(txt)) return txt;
+      throw new Error('invalida');
+    }),
     axios.get('https://api.siputzx.my.id/api/ai/gpt3', {
-      params: { prompt: String(systemPrompt).slice(0, 650), content: uMsg.slice(0, 320) },
-      headers: { 'User-Agent': 'ViperBot/41.0' },
-      timeout: 5500
+      params: { prompt: String(systemPrompt).slice(0, 480), content: uMsg.slice(0, 340) },
+      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
+    }).then(({ data }) => {
+      const txt = String(data?.data || data?.result || '').trim();
+      if (respostaLLMSaudavel(txt)) return txt;
+      throw new Error('invalida');
+    }),
+    axios.get('https://api.vreden.my.id/api/gpt', {
+      params: { query: promptCompacto },
+      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
+    }).then(({ data }) => {
+      const txt = String(data?.result || data?.data || '').trim();
+      if (respostaLLMSaudavel(txt)) return txt;
+      throw new Error('invalida');
+    }),
+    axios.get('https://api.agatz.xyz/api/gpt4', {
+      params: { message: promptCompacto },
+      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
     }).then(({ data }) => {
       const txt = String(data?.data || data?.result || '').trim();
       if (respostaLLMSaudavel(txt)) return txt;

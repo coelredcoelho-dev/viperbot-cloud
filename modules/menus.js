@@ -19,6 +19,8 @@ const { ALL_PETS_V40_COMMANDS } = require('./petsV40');
 const { ALL_FIGURINHAS_PRO_V41_COMMANDS } = require('./figurinhasProV41');
 const { ALL_PETS_V41_COMMANDS } = require('./petsV41');
 const { ALL_JOGOS_EXTRAS_V41_COMMANDS } = require('./jogosExtrasV41');
+const { ALL_JOGOS_100_V42_COMMANDS } = require('./jogos100V42');
+const { ALL_BRINCADEIRAS_100_V42_COMMANDS } = require('./brincadeiras100V42');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -83,7 +85,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -95,9 +97,22 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVAS CATEGORIAS v42 · +100 JOGOS & +100 BRINCADEIRAS DE GRUPO (ZERO MIRACULOUS!) ===
+  {
+    cmd: 'menujogos100',
+    nome: 'Mega Pacote · 100 Jogos Interativos',
+    sub: 'Esportes, Cartas/Cassino, Arena 1v1, Sobrevivência, Puzzles & Velocidade com Cards HD!',
+    lista: ALL_JOGOS_100_V42_COMMANDS
+  },
+  {
+    cmd: 'menubrincadeiras100',
+    nome: 'Mega Pacote · 100 Brincadeiras de Grupo',
+    sub: 'Duplas reais do grupo, ships, auras, medidores, oscars & previsões com Cards HD!',
+    lista: ALL_BRINCADEIRAS_100_V42_COMMANDS
+  },
   // === NOVA CATEGORIA v38 · ESTÚDIO DE VOZES IA (DUBLAGEM BRASILEIRA) ===
   {
-    cmd: 'menuvozes',
+    cmd: 'menujogos100', 'menubrincadeiras100', 'menuvozes',
     nome: 'Estúdio de Voz IA · Dublagem Brasileira',
     sub: '!vozluka <frase>, !vozia <Personagem>: <frase> (Peppa, Goku, Bob Esponja, Luka...) & !listavozes!',
     lista: ALL_VOZES_V38_COMMANDS

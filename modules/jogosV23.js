@@ -12,7 +12,7 @@ const ALL_JOGOS_V23_COMMANDS = [
   'ppt', 'jokenpo', 'pedrapapeltesoura',
   // What Beats Rock Game (IA Inteligente!)
   'whatbeatsrock', 'whatsbeatsrock', 'oqueganhadepedra', 'vencepedra', 'wbr', 'wbrparar', 'wbrrank',
-  // Akinator IA Global (QUALQUER personagem do mundo, não só Miraculous!)
+  // Akinator IA Global (QUALQUER personagem do mundo, não só Aventura!)
   'akinatoria', 'akinatorglobal', 'akinator', 'aksim', 'aknao', 'aknaosei', 'akprovsim', 'akprovnao', 'akacertei', 'akerrei', 'akparar'
 ];
 
@@ -173,7 +173,7 @@ async function proximaJogadaAkinatorIA(sessao) {
 
   const sys =
     `Você é o Gênio AKINATOR GLOBAL ultra-inteligente em português do Brasil.\n` +
-    `REGRA CRUCIAL: O jogador pode estar pensando em QUALQUER personagem ou pessoa do mundo inteiro — animes (Naruto, Jujutsu, One Piece, Dragon Ball, Demon Slayer), games (Minecraft, Roblox, Pokémon, Mario, FNAF, Sonic), filmes, séries (Stranger Things, Harry Potter, Disney, Marvel, DC), desenhos (The Owl House, Gravity Falls, Miraculous, Bob Esponja), celebridades reais, cantores, jogadores de futebol ou youtubers. NÃO presuma Miraculous logo no começo! Comece com perguntas amplas (real vs ficção, humano vs não-humano, anime/game/filme/série/desenho, gênero) e vá afunilando inteligentemente!\n` +
+    `REGRA CRUCIAL: O jogador pode estar pensando em QUALQUER personagem ou pessoa do mundo inteiro — animes (Naruto, Jujutsu, One Piece, Dragon Ball, Demon Slayer), games (Minecraft, Roblox, Pokémon, Mario, FNAF, Sonic), filmes, séries (Stranger Things, Harry Potter, Disney, Marvel, DC), desenhos (The Owl House, Gravity Falls, Aventura, Bob Esponja), celebridades reais, cantores, jogadores de futebol ou youtubers. NÃO presuma Aventura logo no começo! Comece com perguntas amplas (real vs ficção, humano vs não-humano, anime/game/filme/série/desenho, gênero) e vá afunilando inteligentemente!\n` +
     `Histórico até agora (${num} perguntas):\n${histTxt || 'Nenhuma pergunta ainda.'}\n` +
     `Se você já tiver >= 82% de certeza (ou após 12 perguntas), faça um palpite ("tipo":"palpite"). Caso contrário, faça UMA única pergunta estratégica nova ("tipo":"pergunta") que divida bem as possibilidades.\n` +
     `Retorne APENAS JSON puro válido (sem markdown):\n` +
@@ -192,7 +192,7 @@ async function proximaJogadaAkinatorIA(sessao) {
     } catch {}
   }
 
-  // Fallback amplo (NÃO focado só em Miraculous!)
+  // Fallback amplo (NÃO focado só em Aventura!)
   const perguntasFallback = [
     'Seu personagem existe na vida real (pessoa real, cantor, jogador, youtuber)?',
     'Seu personagem vem de um anime, mangá ou desenho animado?',
@@ -535,13 +535,13 @@ async function handleJogosV23(cmd, ctx) {
       estado: 'pergunta',
       perguntaNum: 1,
       texto: ses.perguntaAtual,
-      subtexto: 'Pense em QUALQUER personagem/pessoa (anime, game, filme, série, Miraculous, real!)',
+      subtexto: 'Pense em QUALQUER personagem/pessoa (anime, game, filme, série, Aventura, real!)',
       confianca: 15,
       jogador: pushName
     });
     const cap = decorarNatal(
       '🔮 Akinator Global IA · Pergunta #1',
-      `✨ Pense em *QUALQUER* personagem ou pessoa do mundo (animes, filmes, séries, games, futebol, música, Miraculous...)\n\n` +
+      `✨ Pense em *QUALQUER* personagem ou pessoa do mundo (animes, filmes, séries, games, futebol, música, Aventura...)\n\n` +
       `💬 *${ses.perguntaAtual}*\n\n› Responda direto no chat: \`sim\`, \`não\`, \`não sei\`, \`provavelmente sim\` ou \`provavelmente não\`!`
     );
     await sock.sendMessage(from, card ? { image: card, caption: cap } : { text: cap }, { quoted: msg });

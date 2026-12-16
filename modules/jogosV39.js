@@ -44,7 +44,7 @@ const BANDEIRAS = [
 ];
 
 const PALAVRAS_FORCA = [
-  { p: 'VIPERION', dica: 'Herói da cobra' },
+  { p: 'ESTRELAS', dica: 'Brilham no céu à noite' },
   { p: 'GUITARRA', dica: 'Instrumento de cordas' },
   { p: 'MINECRAFT', dica: 'Jogo de blocos' },
   { p: 'GALAXIA', dica: 'Conjunto de estrelas' },

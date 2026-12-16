@@ -8,6 +8,7 @@ const {
   baixarMidiaRapido,
   buscarImagemWebReal,
   buscarPinterestSearch,
+  baixarMediaFireReal,
   buscarGifWebReal,
   buscarTikTokSearch,
   buscarPackFigurinhas

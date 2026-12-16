@@ -72,7 +72,7 @@ const ultimoPerfilVisto = new Map();  // `${from}:${unif}` -> { id, unif, nome }
 const PALAVRAS_FORCA_V40 = [
   { p: 'CONSTELACAO', d: 'Conjunto de estrelas no céu' },
   { p: 'GUITARRA', d: 'Instrumento musical de cordas' },
-  { p: 'VIPERION', d: 'Herói com poder do tempo' },
+  { p: 'HORIZONTE', d: 'Linha onde o céu encontra o mar' },
   { p: 'UNIVERSO', d: 'Tudo o que existe no espaço' },
   { p: 'DIAMANTE', d: 'Pedra preciosa super resistente' },
   { p: 'COMPUTADOR', d: 'Máquina usada para programar e jogar' },

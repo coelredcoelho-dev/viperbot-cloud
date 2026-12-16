@@ -14,9 +14,9 @@ if (!fs.existsSync(PETS_FOTOS_DIR)) fs.mkdirSync(PETS_FOTOS_DIR, { recursive: tr
 
 // 36+ ESPÉCIES VARIADAS (Míticas, Fantasia & Reais — CADA UMA BUSCA FOTO REAL NA INTERNET!)
 const ESPECIES_PET_V41 = {
-  dragao:      { nome: 'Dragão',      rar: 'Lendário', query: 'fantasy blue dragon art hd',            atk: 28, def: 24 },
-  leviata:     { nome: 'Leviatã',     rar: 'Mítico',   query: 'leviathan sea dragon fantasy art hd',   atk: 30, def: 26 },
-  fenix:       { nome: 'Fênix',       rar: 'Lendário', query: 'phoenix fire bird fantasy art hd',      atk: 29, def: 22 },
+  dragao:      { nome: 'Dragão',      rar: 'Lendário', query: 'epic blue fantasy dragon glowing illustration',            atk: 28, def: 24 },
+  leviata:     { nome: 'Leviatã',     rar: 'Mítico',   query: 'giant blue sea serpent leviathan ocean dragon fantasy illustration',   atk: 30, def: 26 },
+  fenix:       { nome: 'Fênix',       rar: 'Lendário', query: 'fiery golden phoenix bird fantasy art',      atk: 29, def: 22 },
   grifo:       { nome: 'Grifo',       rar: 'Épico',    query: 'griffin fantasy creature art hd',       atk: 25, def: 22 },
   kitsune:     { nome: 'Kitsune',     rar: 'Lendário', query: 'nine tailed kitsune fox fantasy art',   atk: 27, def: 23 },
   unicornio:   { nome: 'Unicórnio',   rar: 'Épico',    query: 'magical unicorn fantasy art hd',        atk: 23, def: 24 },
@@ -25,7 +25,7 @@ const ESPECIES_PET_V41 = {
   hidra:       { nome: 'Hidra',       rar: 'Mítico',   query: 'hydra multi headed dragon fantasy',     atk: 30, def: 25 },
   wyvern:      { nome: 'Wyvern',      rar: 'Épico',    query: 'wyvern dragon fantasy art hd',          atk: 26, def: 21 },
   kraken:      { nome: 'Kraken',      rar: 'Lendário', query: 'kraken sea monster fantasy art',        atk: 28, def: 26 },
-  slime:       { nome: 'Slime',       rar: 'Incomum',  query: 'cute blue slime fantasy game',          atk: 16, def: 22 },
+  slime:       { nome: 'Slime',       rar: 'Incomum',  query: 'blue jelly slime monster cute fantasy rpg art',          atk: 16, def: 22 },
   lobo:        { nome: 'Lobo',        rar: 'Raro',     query: 'majestic wolf portrait photography',    atk: 24, def: 20 },
   tigre:       { nome: 'Tigre',       rar: 'Raro',     query: 'white tiger portrait photography',      atk: 26, def: 19 },
   pantera:     { nome: 'Pantera',     rar: 'Raro',     query: 'black panther portrait photography',    atk: 25, def: 20 },
@@ -49,7 +49,7 @@ const ESPECIES_PET_V41 = {
   pinguim:     { nome: 'Pinguim',     rar: 'Incomum',  query: 'cute penguin photography hd',           atk: 17, def: 21 },
   koala:       { nome: 'Koala',       rar: 'Incomum',  query: 'cute koala photography hd',             atk: 16, def: 22 },
   dinossauro:  { nome: 'Dinossauro',  rar: 'Lendário', query: 't rex dinosaur realistic art hd',       atk: 29, def: 24 },
-  alien:       { nome: 'Alien',       rar: 'Mítico',   query: 'cute sci fi alien pet art hd',          atk: 27, def: 25 }
+  alien:       { nome: 'Alien',       rar: 'Mítico',   query: 'cute green alien extraterrestrial cartoon character illustration',          atk: 27, def: 25 }
 };
 
 const LOJA_PET_V41 = {
@@ -160,7 +160,9 @@ async function handlePetsV41(cmd, ctx) {
       || Object.values(ESPECIES_PET_V41).find(e => normP(e.nome) === espKey || espKey.includes(normP(e.nome)))
       || { nome: p1.slice(0, 20), rar: 'Especial', query: `${p1} creature animal art hd`, atk: 20, def: 20 };
 
-    const nomePet = (p2 || `${espObj.nome} de ${nomeDono.split(' ')[0]}`).slice(0, 24);
+    const donoLimpo = String(nomeDono || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-zÀ-ÿ0-9\s]/g, ' ').trim();
+    const primeiroDono = donoLimpo.split(/\s+/)[0] || '';
+    const nomePet = (p2 || (primeiroDono ? `${espObj.nome} de ${primeiroDono}` : espObj.nome)).slice(0, 24);
     await sock.sendMessage(from, { react: { text: '🐾', key: msg.key } }).catch(() => {});
 
     // Busca foto REAL na internet para a espécie escolhida!

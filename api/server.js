@@ -111,7 +111,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v41 · Kwamis Canônicos, Pets 36 Espécies, Figurinhas Pro & 50 Jogos 24h</h1>
+  <h1>🐍 ViperBot v42 · +100 Jogos, +100 Brincadeiras, Figurinhas HD & IA 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -505,7 +505,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v41 Cloud',
+      bot: 'ViperBot v42 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

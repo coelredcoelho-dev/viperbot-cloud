@@ -129,7 +129,7 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="${t.bg1}" />
 <meta property="og:title" content="${t.title} · Menu Interativo" />
-<meta property="og:description" content="Explore todos os comandos, pesquise em tempo real e jogue 37 jogos live no ViperBot v41!" />
+<meta property="og:description" content="Explore todos os comandos, pesquise em tempo real e jogue 37 jogos live no ViperBot v42!" />
 <meta property="og:image" content="${posterUrl}" />
 <title>${t.title} · Menu Interativo v39</title>
 <style>
@@ -217,7 +217,16 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
     border: 1px solid var(--border); border-radius: 18px;
     padding: 14px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
+  .cat-head-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .cat-ico-box {
+    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(72,245,199,0.18), rgba(56,189,248,0.16));
+    border: 1.5px solid var(--acc); display: flex; align-items: center; justify-content: center; font-size: 21px;
+  }
   .cat-head h3 { margin: 0 0 3px; font-size: 16.5px; color: #fff; }
+  .tag-hd { font-size: 9.5px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: rgba(72,245,199,0.16); color: var(--acc); border: 1px solid rgba(72,245,199,0.4); margin-left: 4px; }
+  .web-footer { text-align: center; padding: 26px 10px 8px; color: #64748b; font-size: 12px; }
+  .web-footer b { color: var(--acc); }
   .cat-head p { margin: 0; font-size: 12px; color: #94a3b8; }
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
@@ -269,11 +278,11 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
     <img class="hero-bg" src="${isInter ? '/assets/menu_intergalactic.jpg' : '/assets/luka_gallery/luka_2.jpg'}" onerror="this.src='/assets/menu_luka_poster.jpg'" alt="Luka Couffaine · ViperBot" />
     <div class="hero-grad"></div>
     <div class="hero-top-row">
-      <span class="hero-tag">🐍 VIPERION · v41 TURBO</span>
+      <span class="hero-tag">🐍 VIPERION · v42 PRO</span>
       <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
     </div>
     <div class="hero-body">
-      <h2>ViperBot v41</h2>
+      <h2>ViperBot v42</h2>
       <p>Toque em qualquer comando para ver detalhes, copiar ou enviar direto pro WhatsApp — e teste o novo Estúdio de Vozes BR (!vozluka / !vozia)!</p>
       <div class="hero-chips">
         <span class="chip" id="chipCats">📂 Categorias</span>
@@ -301,11 +310,15 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
   <div class="tabs" id="tabsBar"></div>
 
   <div class="cat-head" id="catHead">
-    <div><h3 id="catTit">Carregando...</h3><p id="catSub">Preparando comandos...</p></div>
+    <div class="cat-head-left">
+      <div class="cat-ico-box" id="catIco">⚡</div>
+      <div><h3 id="catTit">Carregando...</h3><p id="catSub">Preparando comandos...</p></div>
+    </div>
     <span class="pill acc" id="catCnt">0</span>
   </div>
 
   <div class="grid" id="cmdGrid"></div>
+  <div class="web-footer">🐍 <b>ViperBot v42</b> • Menu Interativo Oficial • +100 Jogos & +100 Brincadeiras</div>
 </div>
 
 <div class="modal-bg" id="modalBg" onclick="if(event.target===this)fecharModal()">
@@ -379,6 +392,8 @@ function renderizar(){
   } else {
     const c = CATS[activeIdx] || { nome: 'Menu', sub: '', cmds: [] };
     lista = c.cmds;
+    const icoMap = ['🎮','🎭','🎨','🎙️','🔎','🐾','⚡','🪙','🛡️','🤖','🌐','✨'];
+    const ci = document.getElementById('catIco'); if (ci) ci.textContent = icoMap[activeIdx % icoMap.length];
     document.getElementById('catTit').textContent = c.nome;
     document.getElementById('catSub').textContent = c.sub || 'Toque em qualquer comando para usar!';
   }
