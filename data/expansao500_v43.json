@@ -1,0 +1,3002 @@
+[
+  {
+    "cmd": "papainoel",
+    "cat": "NATAL",
+    "titulo": "Papai Noel",
+    "tpl": "🎅 Ho Ho Ho! Papai Noel passou por aqui e deixou {presente} para {user}!"
+  },
+  {
+    "cmd": "gorronatal",
+    "cat": "NATAL",
+    "titulo": "Gorro de Natal",
+    "tpl": "🎅 {user} colocou o gorro natalino brilhante e entrou 100% no clima de festas!"
+  },
+  {
+    "cmd": "bengaladoce",
+    "cat": "NATAL",
+    "titulo": "Bengala Doce",
+    "tpl": "🍬 {user} dividiu uma bengala doce de hortelã com {alvo} — doce nível {pct}%!"
+  },
+  {
+    "cmd": "biscoitonatal",
+    "cat": "NATAL",
+    "titulo": "Biscoito de Gengibre",
+    "tpl": "🍪 {user} assou uma fornada quentinha de biscoitos natalinos! Aroma nota {nota}/10!"
+  },
+  {
+    "cmd": "arvorenatal",
+    "cat": "NATAL",
+    "titulo": "Árvore de Natal",
+    "tpl": "🎄 A árvore de {user} acendeu com {num} luzinhas douradas e uma estrela no topo!"
+  },
+  {
+    "cmd": "nevecaindo",
+    "cat": "NATAL",
+    "titulo": "Nevasca Mágica",
+    "tpl": "❄️ Flocos de neve começaram a cair suavemente no chat celebrando com {user}!"
+  },
+  {
+    "cmd": "trenonoelpro",
+    "cat": "NATAL",
+    "titulo": "Trenó Mágico",
+    "tpl": "🛷 O trenó das renas sobrevoou o grupo deixando poeira de estrelas sobre {user}!"
+  },
+  {
+    "cmd": "renas",
+    "cat": "NATAL",
+    "titulo": "Renas do Polo Norte",
+    "tpl": "🦌 Rudolph iluminou o caminho do grupo com o nariz brilhando em {pct}%!"
+  },
+  {
+    "cmd": "ceianatalpro",
+    "cat": "NATAL",
+    "titulo": "Ceia de Natal",
+    "tpl": "🍽️ Na ceia de hoje, {user} atacou primeiro: {ceia}!"
+  },
+  {
+    "cmd": "panetonecho",
+    "cat": "NATAL",
+    "titulo": "Panetone ou Chocotone",
+    "tpl": "🍰 Teste natalino: {user} é {pct}% time Chocotone e {pct2}% time Panetone com frutas!"
+  },
+  {
+    "cmd": "presentenatal",
+    "cat": "NATAL",
+    "titulo": "Abrir Presente",
+    "tpl": "🎁 {user} rasgou o embrulho brilhante e ganhou: {presente}!"
+  },
+  {
+    "cmd": "amigosecreto2",
+    "cat": "NATAL",
+    "titulo": "Amigo Secreto Natal",
+    "tpl": "🎁 O sorteio secreto apontou que {user} deveria presentear {alvo} com {presente}!"
+  },
+  {
+    "cmd": "listabom",
+    "cat": "NATAL",
+    "titulo": "Lista do Papai Noel",
+    "tpl": "📜 Papai Noel consultou o caderno: {user} ficou {pct}% na Lista dos Comportados!"
+  },
+  {
+    "cmd": "duende",
+    "cat": "NATAL",
+    "titulo": "Duende Ajudante",
+    "tpl": "🧝 {user} foi promovido(a) a Duende Chefe da Oficina de Brinquedos do Polo Norte!"
+  },
+  {
+    "cmd": "bolanevenatal",
+    "cat": "NATAL",
+    "titulo": "Guerra de Neve Natal",
+    "tpl": "❄️ {user} moldou uma bola de neve gigante e acertou {alvo} em cheio!"
+  },
+  {
+    "cmd": "boneconeve",
+    "cat": "NATAL",
+    "titulo": "Boneco de Neve",
+    "tpl": "⛄ {user} construiu um boneco de neve estiloso usando cachecol turquesa e cenoura!"
+  },
+  {
+    "cmd": "guirlandapro",
+    "cat": "NATAL",
+    "titulo": "Guirlanda Festiva",
+    "tpl": "🎄 {user} pendurou uma guirlanda luminosa na porta do grupo!"
+  },
+  {
+    "cmd": "sinosnatalpro",
+    "cat": "NATAL",
+    "titulo": "Sinos de Natal",
+    "tpl": "🔔 Os sinos de Natal tocaram anunciando {pct}% de boas energias para {user}!"
+  },
+  {
+    "cmd": "chocolatequente",
+    "cat": "NATAL",
+    "titulo": "Chocolate Quente",
+    "tpl": "☕ {user} preparou uma caneca de chocolate quente com marshmallows para {alvo}!"
+  },
+  {
+    "cmd": "meianatal",
+    "cat": "NATAL",
+    "titulo": "Meia na Lareira",
+    "tpl": "🧦 {user} olhou dentro da meia da lareira e encontrou: {presente}!"
+  },
+  {
+    "cmd": "estrelabelem",
+    "cat": "NATAL",
+    "titulo": "Estrela Guia",
+    "tpl": "⭐ Uma estrela brilhante iluminou o caminho de {user} trazendo sorte ({pct}%)!"
+  },
+  {
+    "cmd": "lareira",
+    "cat": "NATAL",
+    "titulo": "Calor da Lareira",
+    "tpl": "🔥 {user} relaxou perto da lareira ouvindo músicas calmas de Natal!"
+  },
+  {
+    "cmd": "vespera",
+    "cat": "NATAL",
+    "titulo": "Clima de Véspera",
+    "tpl": "🎄 Faltam poucos dias pro Natal — nível de animação de {user}: {pct}%!"
+  },
+  {
+    "cmd": "brindenatal",
+    "cat": "NATAL",
+    "titulo": "Brinde de Natal",
+    "tpl": "🥂 {user} ergueu a taça de sidra celebrando a amizade com {alvo}!"
+  },
+  {
+    "cmd": "cartanoel",
+    "cat": "NATAL",
+    "titulo": "Carta pro Noel",
+    "tpl": "✉️ {user} enviou sua cartinha pro Polo Norte pedindo: {presente}!"
+  },
+  {
+    "cmd": "piscapiscapro",
+    "cat": "NATAL",
+    "titulo": "Pisca-Pisca",
+    "tpl": "✨ {user} desembaraçou 10 metros de pisca-pisca sem perder a paciência ({pct}% milagre)!"
+  },
+  {
+    "cmd": "pave",
+    "cat": "NATAL",
+    "titulo": "Piada do Pavê",
+    "tpl": "🍮 É pavê ou pacumê? {user} fez a piada clássica da ceia e {pct}% do grupo riu!"
+  },
+  {
+    "cmd": "rabanada",
+    "cat": "NATAL",
+    "titulo": "Rabanada Dourada",
+    "tpl": "🍞 {user} garantiu a última rabanada com canela antes que {alvo} pegasse!"
+  },
+  {
+    "cmd": "uvapassa",
+    "cat": "NATAL",
+    "titulo": "Detector de Uva Passa",
+    "tpl": "🍇 Alerta natalino: chance de ter uva passa no arroz de {user} hoje: {pct}%!"
+  },
+  {
+    "cmd": "estrelaarvore",
+    "cat": "NATAL",
+    "titulo": "Colocar a Estrela",
+    "tpl": "🌟 {user} foi escolhido(a) para colocar a estrela dourada no topo da árvore do grupo!"
+  },
+  {
+    "cmd": "noitefelizpro",
+    "cat": "NATAL",
+    "titulo": "Noite Feliz",
+    "tpl": "🎶 {user} cantou Noite Feliz com afinação {pct}% emocionando todo mundo!"
+  },
+  {
+    "cmd": "jinglebells",
+    "cat": "NATAL",
+    "titulo": "Jingle Bells",
+    "tpl": "🔔 Jingle bells, jingle bells! {user} entrou no ritmo natalino com energia {pct}%!"
+  },
+  {
+    "cmd": "floconeve",
+    "cat": "NATAL",
+    "titulo": "Floco Único",
+    "tpl": "❄️ Assim como cada floco de neve é único, {user} tem um brilho próprio de {pct}%!"
+  },
+  {
+    "cmd": "natalmagico",
+    "cat": "NATAL",
+    "titulo": "Magia de Natal",
+    "tpl": "✨ Um desejo especial de {user} ganhou {pct}% de chance de se realizar este ano!"
+  },
+  {
+    "cmd": "oficinanoelpro",
+    "cat": "NATAL",
+    "titulo": "Oficina do Polo Norte",
+    "tpl": "🛠️ {user} fabricou {num} brinquedos futurísticos na oficina do Papai Noel!"
+  },
+  {
+    "cmd": "embrulho",
+    "cat": "NATAL",
+    "titulo": "Mestre do Embrulho",
+    "tpl": "🎀 Habilidade de {user} para embrulhar presentes sem rasgar o papel: {pct}%!"
+  },
+  {
+    "cmd": "ceiafamilia",
+    "cat": "NATAL",
+    "titulo": "Mesa Farta",
+    "tpl": "🍗 A mesa natalina de {user} recebeu nota {nota}/10 dos convidados!"
+  },
+  {
+    "cmd": "pinheiro",
+    "cat": "NATAL",
+    "titulo": "Aroma de Pinheiro",
+    "tpl": "🌲 O pinheiro decorado de {user} deixou o grupo inteiro mais aconchegante!"
+  },
+  {
+    "cmd": "anjoarvore",
+    "cat": "NATAL",
+    "titulo": "Anjinho de Natal",
+    "tpl": "👼 {user} ganhou o selo de Anjinho do Grupo neste Natal ({pct}% gentileza)!"
+  },
+  {
+    "cmd": "relogionatal",
+    "cat": "NATAL",
+    "titulo": "Contagem Natalina",
+    "tpl": "⏰ Contagem regressiva ativada! O espírito natalino de {user} já bateu {pct}%!"
+  },
+  {
+    "cmd": "fogueirainverno",
+    "cat": "NATAL",
+    "titulo": "Noite de Inverno",
+    "tpl": "🧣 {user} vestiu cachecol e meias quentinhas aproveitando a noite estrelada!"
+  },
+  {
+    "cmd": "biscoitogengibrepro",
+    "cat": "NATAL",
+    "titulo": "Casinha de Gengibre",
+    "tpl": "🏠 {user} construiu uma casinha de biscoito de gengibre com glacê nota {nota}/10!"
+  },
+  {
+    "cmd": "docenatal",
+    "cat": "NATAL",
+    "titulo": "Saco de Doces",
+    "tpl": "🍭 {user} abriu um saco gigante de doces natalinos e dividiu com o grupo!"
+  },
+  {
+    "cmd": "pingente",
+    "cat": "NATAL",
+    "titulo": "Enfeite Especial",
+    "tpl": "🪩 {user} pendurou uma bola cristalina personalizada na árvore do grupo!"
+  },
+  {
+    "cmd": "coralnatal",
+    "cat": "NATAL",
+    "titulo": "Coral do Grupo",
+    "tpl": "🎤 {user} e {alvo} formaram o coral oficial de Natal do grupo ({pct}% harmonia)!"
+  },
+  {
+    "cmd": "nevefofa",
+    "cat": "NATAL",
+    "titulo": "Anjo na Neve",
+    "tpl": "❄️ {user} deitou na neve fofinha fazendo um anjo de neve perfeito!"
+  },
+  {
+    "cmd": "trenovoador",
+    "cat": "NATAL",
+    "titulo": "Piloto de Trenó",
+    "tpl": "🛷 {user} assumiu as rédeas do trenó voando a {num} km/h sobre a cidade!"
+  },
+  {
+    "cmd": "ceiasurpresa",
+    "cat": "NATAL",
+    "titulo": "Prato Surpresa",
+    "tpl": "🥧 {user} levou {ceia} para a ceia coletiva e todo mundo repetiu!"
+  },
+  {
+    "cmd": "desejonatalpro",
+    "cat": "NATAL",
+    "titulo": "Desejo de Fim de Ano",
+    "tpl": "🌟 {user} desejou paz, saúde e muitas vitórias para todos do grupo!"
+  },
+  {
+    "cmd": "selonatal",
+    "cat": "NATAL",
+    "titulo": "Selo Natalino VIP",
+    "tpl": "🎄 Parabéns, {user}! Você desbloqueou o Selo Natalino Oficial do ViperBot!"
+  },
+  {
+    "cmd": "foco25",
+    "cat": "UTILIDADES",
+    "titulo": "Pomodoro 25m",
+    "tpl": "⏱️ Sessão de foco de 25 minutos iniciada para {user}! Sem distrações até terminar!"
+  },
+  {
+    "cmd": "pausa5",
+    "cat": "UTILIDADES",
+    "titulo": "Pausa Saudável",
+    "tpl": "☕ Hora da pausa de 5 minutos, {user}: estique os braços, beba água e descanse os olhos!"
+  },
+  {
+    "cmd": "beberagua",
+    "cat": "UTILIDADES",
+    "titulo": "Lembrete de Água",
+    "tpl": "💧 Ei {user}, já bebeu água agora? Hidratação mantém o cérebro em 100%!"
+  },
+  {
+    "cmd": "alongar",
+    "cat": "UTILIDADES",
+    "titulo": "Alongamento Rápido",
+    "tpl": "🧘 {user}: gire os ombros, estique o pescoço e respire fundo por 10 segundos!"
+  },
+  {
+    "cmd": "postura",
+    "cat": "UTILIDADES",
+    "titulo": "Check de Postura",
+    "tpl": "🪑 Alerta de postura para {user}! Endireite a coluna agora mesmo!"
+  },
+  {
+    "cmd": "respirar",
+    "cat": "UTILIDADES",
+    "titulo": "Respiração 4-4-4",
+    "tpl": "🌬️ Inspire 4s, segure 4s, solte 4s — calma restaurada para {user}!"
+  },
+  {
+    "cmd": "metahoje",
+    "cat": "UTILIDADES",
+    "titulo": "Meta do Dia",
+    "tpl": "🎯 Meta sugerida para {user} hoje: conclua a tarefa mais importante antes de qualquer distração!"
+  },
+  {
+    "cmd": "checklist",
+    "cat": "UTILIDADES",
+    "titulo": "Checklist Diário",
+    "tpl": "✅ Checklist de {user}: 1) Água 💧  2) Foco 25m ⏱️  3) Descanso 😴  4) Gratidão ✨"
+  },
+  {
+    "cmd": "prioridade",
+    "cat": "UTILIDADES",
+    "titulo": "Matriz de Prioridade",
+    "tpl": "📌 Dica para {user}: se leva menos de 2 minutos, faça agora; se é grande, divida em 3 passos!"
+  },
+  {
+    "cmd": "rotinamanha",
+    "cat": "UTILIDADES",
+    "titulo": "Rotina Matinal",
+    "tpl": "🌅 Rotina leve para {user}: água ao acordar, luz natural e 15 min sem celular!"
+  },
+  {
+    "cmd": "rotinanoite",
+    "cat": "UTILIDADES",
+    "titulo": "Rotina Noturna",
+    "tpl": "🌙 Rotina noturna para {user}: diminua o brilho da tela, anote 1 tarefa de amanhã e durma bem!"
+  },
+  {
+    "cmd": "economiadica",
+    "cat": "UTILIDADES",
+    "titulo": "Dica de Economia",
+    "tpl": "💰 Regra 50-30-20 para {user}: 50% essencial, 30% lazer e 20% guardado pro futuro!"
+  },
+  {
+    "cmd": "organizarchat",
+    "cat": "UTILIDADES",
+    "titulo": "Organizar Ideias",
+    "tpl": "🗂️ Dica rápida para {user}: anote suas 3 prioridades em tópicos curtos antes de começar!"
+  },
+  {
+    "cmd": "tempoleitura",
+    "cat": "UTILIDADES",
+    "titulo": "Tempo de Leitura",
+    "tpl": "📖 Um texto de {num} palavras leva cerca de {min} min para ler com calma!"
+  },
+  {
+    "cmd": "sortearnumero",
+    "cat": "UTILIDADES",
+    "titulo": "Número Aleatório",
+    "tpl": "🎲 Número sorteado para {user}: *{num}*!"
+  },
+  {
+    "cmd": "sortearcor",
+    "cat": "UTILIDADES",
+    "titulo": "Cor do Dia",
+    "tpl": "🎨 Cor sorteada para inspirar {user}: *{cor}*!"
+  },
+  {
+    "cmd": "sortearletra",
+    "cat": "UTILIDADES",
+    "titulo": "Letra Sorteada",
+    "tpl": "🔤 Letra sorteada para a rodada: *{letra}*!"
+  },
+  {
+    "cmd": "simounaopro",
+    "cat": "UTILIDADES",
+    "titulo": "Oráculo Sim/Não",
+    "tpl": "⚖️ Resposta direta para {user}: *{simnao}*!"
+  },
+  {
+    "cmd": "decisor",
+    "cat": "UTILIDADES",
+    "titulo": "Decisor Rápido",
+    "tpl": "🧭 Entre pensar demais e agir, o decisor escolheu para {user}: *VAI EM FRENTE!*"
+  },
+  {
+    "cmd": "porcentagempro",
+    "cat": "UTILIDADES",
+    "titulo": "Medidor Rápido",
+    "tpl": "📊 Índice medido para {user}: *{pct}%*!"
+  },
+  {
+    "cmd": "senhapin",
+    "cat": "UTILIDADES",
+    "titulo": "PIN 6 Dígitos",
+    "tpl": "🔢 PIN aleatório gerado: `{pin}` _(guarde com segurança)_"
+  },
+  {
+    "cmd": "codigovip",
+    "cat": "UTILIDADES",
+    "titulo": "Código Aleatório",
+    "tpl": "🎟️ Código único gerado para {user}: `VIP-{pin}`"
+  },
+  {
+    "cmd": "horamundo",
+    "cat": "UTILIDADES",
+    "titulo": "Fuso Horário",
+    "tpl": "🌍 Dica: Brasil (GMT-3) está 4h atrás de Paris (GMT+1) e 12h atrás de Tóquio (GMT+9)!"
+  },
+  {
+    "cmd": "diasano",
+    "cat": "UTILIDADES",
+    "titulo": "Progresso do Ano",
+    "tpl": "📅 Dezembro já chegou! Falta bem pouco para fechar o ano com chave de ouro, {user}!"
+  },
+  {
+    "cmd": "conversortemp",
+    "cat": "UTILIDADES",
+    "titulo": "Tabela Temperatura",
+    "tpl": "🌡️ Referência rápida: 0°C = 32°F │ 20°C = 68°F │ 30°C = 86°F │ 100°C = 212°F"
+  },
+  {
+    "cmd": "conversormedida",
+    "cat": "UTILIDADES",
+    "titulo": "Tabela Medidas",
+    "tpl": "📏 Referência rápida: 1 km = 1000 m │ 1 pol = 2,54 cm │ 1 pé = 30,48 cm │ 1 milha = 1,61 km"
+  },
+  {
+    "cmd": "conversorpeso",
+    "cat": "UTILIDADES",
+    "titulo": "Tabela Peso",
+    "tpl": "⚖️ Referência rápida: 1 kg = 1000 g = 2,20 lb │ 1 oz = 28,35 g"
+  },
+  {
+    "cmd": "dicateclado",
+    "cat": "UTILIDADES",
+    "titulo": "Atalho de Produtividade",
+    "tpl": "⌨️ Atalho útil: `Ctrl+Shift+T` reabre a última aba fechada no navegador!"
+  },
+  {
+    "cmd": "dicacelular",
+    "cat": "UTILIDADES",
+    "titulo": "Dica de Bateria",
+    "tpl": "🔋 Manter a bateria entre 20% e 85% aumenta muito a vida útil do celular!"
+  },
+  {
+    "cmd": "dicaseguranca",
+    "cat": "UTILIDADES",
+    "titulo": "Dica de Segurança",
+    "tpl": "🔒 Nunca repita a mesma senha em contas importantes e ative a verificação em duas etapas!"
+  },
+  {
+    "cmd": "gerarnomeprojeto",
+    "cat": "UTILIDADES",
+    "titulo": "Nome de Projeto",
+    "tpl": "💡 Sugestão de nome criativo para o projeto de {user}: *{projeto}*!"
+  },
+  {
+    "cmd": "paletacorpro",
+    "cat": "UTILIDADES",
+    "titulo": "Paleta de Cores",
+    "tpl": "🎨 Paleta harmônica sorteada: `{paleta}`!"
+  },
+  {
+    "cmd": "combinacaofonte",
+    "cat": "UTILIDADES",
+    "titulo": "Estilo Visual",
+    "tpl": "✒️ Combinação limpa sugerida: título em Sans Bold + corpo minimalista com bom espaçamento!"
+  },
+  {
+    "cmd": "ideiaconteudo",
+    "cat": "UTILIDADES",
+    "titulo": "Ideia de Conteúdo",
+    "tpl": "🎬 Ideia de post rápido para {user}: '3 coisas que aprendi essa semana e mudaram minha rotina'!"
+  },
+  {
+    "cmd": "ideiabio",
+    "cat": "UTILIDADES",
+    "titulo": "Ideia de Bio",
+    "tpl": "✨ Sugestão de bio limpa: `vivendo em alta definição ✦ música, café e boas ideias`"
+  },
+  {
+    "cmd": "dicafocopro",
+    "cat": "UTILIDADES",
+    "titulo": "Antiprocrastinação",
+    "tpl": "🚀 Regra dos 5 minutos: comece só por 5 minutos — o difícil é dar o primeiro passo!"
+  },
+  {
+    "cmd": "dicamemoria",
+    "cat": "UTILIDADES",
+    "titulo": "Técnica de Memória",
+    "tpl": "🧠 Ensinar o que você acabou de aprender em voz alta aumenta em até 70% a retenção!"
+  },
+  {
+    "cmd": "dicasono",
+    "cat": "UTILIDADES",
+    "titulo": "Qualidade do Sono",
+    "tpl": "😴 Evitar cafeína 6 horas antes de dormir melhora profundamente o descanso!"
+  },
+  {
+    "cmd": "dicacriativa",
+    "cat": "UTILIDADES",
+    "titulo": "Bloqueio Criativo",
+    "tpl": "💡 Mude de ambiente por 10 minutos e anote 3 ideias absurdas sem filtro — a 4ª costuma ser genial!"
+  },
+  {
+    "cmd": "dicagrupo",
+    "cat": "UTILIDADES",
+    "titulo": "Etiqueta de Grupo",
+    "tpl": "💬 Responder marcando a mensagem evita confusão quando o chat está super movimentado!"
+  },
+  {
+    "cmd": "dicafoto",
+    "cat": "UTILIDADES",
+    "titulo": "Dica de Fotografia",
+    "tpl": "📸 Use a regra dos terços e luz natural lateral — sua foto sobe de nível na hora!"
+  },
+  {
+    "cmd": "dicavideo",
+    "cat": "UTILIDADES",
+    "titulo": "Dica de Edição",
+    "tpl": "🎞️ Cortes nos primeiros 2 segundos prendem atenção e deixam o vídeo muito mais dinâmico!"
+  },
+  {
+    "cmd": "dicamusica",
+    "cat": "UTILIDADES",
+    "titulo": "Foco Musical",
+    "tpl": "🎧 Trilhas instrumentais ou Lo-Fi sem letra ajudam a concentrar muito mais nos estudos!"
+  },
+  {
+    "cmd": "dicaleitura",
+    "cat": "UTILIDADES",
+    "titulo": "Hábito de Leitura",
+    "tpl": "📚 Ler apenas 10 páginas por dia equivale a mais de 12 livros completos por ano!"
+  },
+  {
+    "cmd": "dicaescrita",
+    "cat": "UTILIDADES",
+    "titulo": "Escrita Clara",
+    "tpl": "✍️ Frases curtas e diretas deixam qualquer mensagem mais elegante e fácil de ler!"
+  },
+  {
+    "cmd": "dicaestudo",
+    "cat": "UTILIDADES",
+    "titulo": "Revisão Espaçada",
+    "tpl": "📆 Revise o conteúdo em 1 dia, 7 dias e 30 dias — assim você quase nunca esquece!"
+  },
+  {
+    "cmd": "dicatempo",
+    "cat": "UTILIDADES",
+    "titulo": "Gestão do Tempo",
+    "tpl": "⏳ Agrupe tarefas pequenas parecidas no mesmo bloco de 15 minutos!"
+  },
+  {
+    "cmd": "dicameta",
+    "cat": "UTILIDADES",
+    "titulo": "Meta Inteligente",
+    "tpl": "🎯 Transforme 'quero melhorar' em 'vou praticar 20 minutos toda terça e quinta'!"
+  },
+  {
+    "cmd": "dicaconfianca",
+    "cat": "UTILIDADES",
+    "titulo": "Confiança Diária",
+    "tpl": "⭐ Compare-se apenas com quem você era há 6 meses — você evoluiu muito mais do que percebe!"
+  },
+  {
+    "cmd": "dicagratidao",
+    "cat": "UTILIDADES",
+    "titulo": "Momento Gratidão",
+    "tpl": "💛 Pense agora em 1 coisa boa que aconteceu hoje, por menor que tenha sido!"
+  },
+  {
+    "cmd": "dicacomunicacao",
+    "cat": "UTILIDADES",
+    "titulo": "Comunicação Clara",
+    "tpl": "🗣️ Ouvir para entender (e não só para responder) transforma qualquer conversa!"
+  },
+  {
+    "cmd": "dicacodigo",
+    "cat": "UTILIDADES",
+    "titulo": "Código Limpo",
+    "tpl": "💻 Nomes claros em variáveis valem mais do que dez linhas de comentário explicando código confuso!"
+  },
+  {
+    "cmd": "dicadesign",
+    "cat": "UTILIDADES",
+    "titulo": "Design Sem Poluição",
+    "tpl": "✨ Espaço vazio também faz parte do design — menos elementos deixam tudo mais bonito e legível!"
+  },
+  {
+    "cmd": "dicaapresentacao",
+    "cat": "UTILIDADES",
+    "titulo": "Apresentar Bem",
+    "tpl": "🎤 Fale mais devagar do que parece normal e faça contato visual — transmite domínio total!"
+  },
+  {
+    "cmd": "dicaprovapro",
+    "cat": "UTILIDADES",
+    "titulo": "Antes da Prova",
+    "tpl": "📝 Resolva primeiro as questões fáceis para ganhar ritmo e confiança antes das difíceis!"
+  },
+  {
+    "cmd": "dicaredacao",
+    "cat": "UTILIDADES",
+    "titulo": "Estrutura de Redação",
+    "tpl": "📄 Introdução (tese) → 2 desenvolvimentos (argumento + exemplo) → Conclusão com proposta!"
+  },
+  {
+    "cmd": "dicacarro",
+    "cat": "UTILIDADES",
+    "titulo": "Dica Curiosa",
+    "tpl": "🚗 Calibrar os pneus regularmente economiza combustível e aumenta a segurança!"
+  },
+  {
+    "cmd": "dicacozinha",
+    "cat": "UTILIDADES",
+    "titulo": "Dica Culinária",
+    "tpl": "🍳 Uma pitada minúscula de sal realça até o sabor de receitas doces com chocolate!"
+  },
+  {
+    "cmd": "dicacafe",
+    "cat": "UTILIDADES",
+    "titulo": "Café Perfeito",
+    "tpl": "☕ Não use água fervendo a 100°C no café — 92°C evita amargor e realça o aroma!"
+  },
+  {
+    "cmd": "dicaplanta",
+    "cat": "UTILIDADES",
+    "titulo": "Cuidar de Plantas",
+    "tpl": "🪴 Toque a terra com o dedo antes de regar — excesso de água prejudica mais que falta!"
+  },
+  {
+    "cmd": "dicapet",
+    "cat": "UTILIDADES",
+    "titulo": "Carinho Animal",
+    "tpl": "🐾 Brincadeiras curtas de 10 minutos por dia deixam qualquer pet muito mais feliz e saudável!"
+  },
+  {
+    "cmd": "dicafilme",
+    "cat": "UTILIDADES",
+    "titulo": "Noite de Cinema",
+    "tpl": "🍿 Escolha o filme em até 5 minutos com sorteio pra não passar a noite só rolando catálogo!"
+  },
+  {
+    "cmd": "dicagame",
+    "cat": "UTILIDADES",
+    "titulo": "Dica Gamer",
+    "tpl": "🎮 Fazer uma pausa curta após 2 derrotas seguidas evita tilt e melhora sua mira!"
+  },
+  {
+    "cmd": "dicaarte",
+    "cat": "UTILIDADES",
+    "titulo": "Praticar Desenho",
+    "tpl": "✏️ 15 minutos de esboço rápido por dia evoluem o traço mais do que 3 horas só no domingo!"
+  },
+  {
+    "cmd": "dicaviolao",
+    "cat": "UTILIDADES",
+    "titulo": "Praticar Instrumento",
+    "tpl": "🎸 Treinar lento e limpo com metrônomo faz você tocar rápido muito antes!"
+  },
+  {
+    "cmd": "dicaviagem",
+    "cat": "UTILIDADES",
+    "titulo": "Mala Inteligente",
+    "tpl": "🧳 Enrolar as roupas em rolinhos economiza espaço e evita amassar!"
+  },
+  {
+    "cmd": "dicaclima",
+    "cat": "UTILIDADES",
+    "titulo": "Dia de Chuva",
+    "tpl": "🌧️ Clima perfeito para colocar uma playlist calma, tomar algo quente e organizar ideias!"
+  },
+  {
+    "cmd": "dicaamizade",
+    "cat": "UTILIDADES",
+    "titulo": "Cultivar Amigos",
+    "tpl": "🤝 Mandar um simples 'lembrei de você hoje' ilumina o dia de qualquer amigo!"
+  },
+  {
+    "cmd": "dicacalma",
+    "cat": "UTILIDADES",
+    "titulo": "Zero Estresse",
+    "tpl": "🌿 Nem toda urgência dos outros é emergência sua — respire antes de responder!"
+  },
+  {
+    "cmd": "dicacuriosa",
+    "cat": "UTILIDADES",
+    "titulo": "Fato Rápido",
+    "tpl": "⚡ Seu cérebro gasta cerca de 20% de toda a energia do seu corpo!"
+  },
+  {
+    "cmd": "dicavitoria",
+    "cat": "UTILIDADES",
+    "titulo": "Mentalidade Vencedora",
+    "tpl": "🏆 Consistência pequena todo dia vence motivação gigante que só dura um fim de semana!"
+  },
+  {
+    "cmd": "dicapaz",
+    "cat": "UTILIDADES",
+    "titulo": "Paz Mental",
+    "tpl": "🕊️ Silenciar notificações desnecessárias devolve horas de tranquilidade por semana!"
+  },
+  {
+    "cmd": "dicaenergia",
+    "cat": "UTILIDADES",
+    "titulo": "Recarregar Energia",
+    "tpl": "⚡ 10 minutos de sol pela manhã regulam o relógio biológico e melhoram o humor!"
+  },
+  {
+    "cmd": "dicaequilibrio",
+    "cat": "UTILIDADES",
+    "titulo": "Equilíbrio Digital",
+    "tpl": "📱 Reserve 30 minutos longe das telas antes de dormir para acordar bem mais disposto!"
+  },
+  {
+    "cmd": "dicadodia",
+    "cat": "UTILIDADES",
+    "titulo": "Conselho do Dia",
+    "tpl": "🌟 Feito com capricho hoje vale muito mais do que perfeito só na imaginação!"
+  },
+  {
+    "cmd": "mat_pitagoras",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Pitagoras",
+    "tpl": "📐 Teorema de Pitágoras: em todo triângulo retângulo, a² = b² + c² (hipotenusa ao quadrado = soma dos quadrados dos catetos)!"
+  },
+  {
+    "cmd": "mat_bhaskara",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Bhaskara",
+    "tpl": "📐 Bhaskara: Δ = b² - 4ac e x = (-b ± √Δ) / 2a. Se Δ > 0, há 2 raízes reais!"
+  },
+  {
+    "cmd": "mat_porcent",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Porcent",
+    "tpl": "📊 Porcentagem fácil: para achar 15% de X, ache 10% (divida por 10) e some metade disso!"
+  },
+  {
+    "cmd": "mat_regra3",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Regra3",
+    "tpl": "⚖️ Regra de 3: multiplique em cruz os valores diretamente proporcionais e divida pelo termo que sobrou!"
+  },
+  {
+    "cmd": "mat_areas",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Areas",
+    "tpl": "📚 *Revisão · Mat Areas:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Areas*!"
+  },
+  {
+    "cmd": "mat_volumes",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Volumes",
+    "tpl": "📚 *Revisão · Mat Volumes:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Volumes*!"
+  },
+  {
+    "cmd": "mat_fracoes",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Fracoes",
+    "tpl": "📚 *Revisão · Mat Fracoes:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Fracoes*!"
+  },
+  {
+    "cmd": "mat_potencias",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Potencias",
+    "tpl": "📚 *Revisão · Mat Potencias:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Potencias*!"
+  },
+  {
+    "cmd": "mat_raizes",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Raizes",
+    "tpl": "📚 *Revisão · Mat Raizes:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Raizes*!"
+  },
+  {
+    "cmd": "mat_primos",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Primos",
+    "tpl": "📚 *Revisão · Mat Primos:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Primos*!"
+  },
+  {
+    "cmd": "mat_pa",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Pa",
+    "tpl": "📚 *Revisão · Mat Pa:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Pa*!"
+  },
+  {
+    "cmd": "mat_pg",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Pg",
+    "tpl": "📚 *Revisão · Mat Pg:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Pg*!"
+  },
+  {
+    "cmd": "mat_trig",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Trig",
+    "tpl": "📚 *Revisão · Mat Trig:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Trig*!"
+  },
+  {
+    "cmd": "mat_log",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Log",
+    "tpl": "📚 *Revisão · Mat Log:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Log*!"
+  },
+  {
+    "cmd": "mat_prob",
+    "cat": "ESTUDOS",
+    "titulo": "Mat Prob",
+    "tpl": "📚 *Revisão · Mat Prob:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Mat Prob*!"
+  },
+  {
+    "cmd": "fis_velocidade",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Velocidade",
+    "tpl": "📚 *Revisão · Fis Velocidade:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fis Velocidade*!"
+  },
+  {
+    "cmd": "fis_newton",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Newton",
+    "tpl": "🍎 3 Leis de Newton: 1) Inércia · 2) F = m · a · 3) Ação e Reação!"
+  },
+  {
+    "cmd": "fis_energia",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Energia",
+    "tpl": "📚 *Revisão · Fis Energia:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fis Energia*!"
+  },
+  {
+    "cmd": "fis_gravidade",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Gravidade",
+    "tpl": "📚 *Revisão · Fis Gravidade:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fis Gravidade*!"
+  },
+  {
+    "cmd": "fis_eletricidade",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Eletricidade",
+    "tpl": "📚 *Revisão · Fis Eletricidade:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fis Eletricidade*!"
+  },
+  {
+    "cmd": "fis_optica",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Optica",
+    "tpl": "📚 *Revisão · Fis Optica:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fis Optica*!"
+  },
+  {
+    "cmd": "fis_som",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Som",
+    "tpl": "📚 *Revisão · Fis Som:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fis Som*!"
+  },
+  {
+    "cmd": "fis_calor",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Calor",
+    "tpl": "📚 *Revisão · Fis Calor:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fis Calor*!"
+  },
+  {
+    "cmd": "fis_magnetismo",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Magnetismo",
+    "tpl": "📚 *Revisão · Fis Magnetismo:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fis Magnetismo*!"
+  },
+  {
+    "cmd": "fis_relatividade",
+    "cat": "ESTUDOS",
+    "titulo": "Fis Relatividade",
+    "tpl": "📚 *Revisão · Fis Relatividade:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fis Relatividade*!"
+  },
+  {
+    "cmd": "qui_atomo",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Atomo",
+    "tpl": "📚 *Revisão · Qui Atomo:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Qui Atomo*!"
+  },
+  {
+    "cmd": "qui_tabela",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Tabela",
+    "tpl": "📚 *Revisão · Qui Tabela:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Qui Tabela*!"
+  },
+  {
+    "cmd": "qui_agua",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Agua",
+    "tpl": "💧 Fórmula da Água: H₂O (2 átomos de Hidrogênio + 1 de Oxigênio) — essencial para toda forma de vida!"
+  },
+  {
+    "cmd": "qui_ph",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Ph",
+    "tpl": "📚 *Revisão · Qui Ph:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Qui Ph*!"
+  },
+  {
+    "cmd": "qui_ligacoes",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Ligacoes",
+    "tpl": "📚 *Revisão · Qui Ligacoes:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Qui Ligacoes*!"
+  },
+  {
+    "cmd": "qui_organica",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Organica",
+    "tpl": "📚 *Revisão · Qui Organica:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Qui Organica*!"
+  },
+  {
+    "cmd": "qui_gases",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Gases",
+    "tpl": "📚 *Revisão · Qui Gases:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Qui Gases*!"
+  },
+  {
+    "cmd": "qui_reacoes",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Reacoes",
+    "tpl": "📚 *Revisão · Qui Reacoes:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Qui Reacoes*!"
+  },
+  {
+    "cmd": "qui_carbono",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Carbono",
+    "tpl": "📚 *Revisão · Qui Carbono:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Qui Carbono*!"
+  },
+  {
+    "cmd": "qui_oxigenio",
+    "cat": "ESTUDOS",
+    "titulo": "Qui Oxigenio",
+    "tpl": "📚 *Revisão · Qui Oxigenio:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Qui Oxigenio*!"
+  },
+  {
+    "cmd": "bio_celula",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Celula",
+    "tpl": "📚 *Revisão · Bio Celula:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Bio Celula*!"
+  },
+  {
+    "cmd": "bio_dna",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Dna",
+    "tpl": "📚 *Revisão · Bio Dna:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Bio Dna*!"
+  },
+  {
+    "cmd": "bio_fotossintese",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Fotossintese",
+    "tpl": "🌿 Fotossíntese: plantas usam luz solar + CO₂ + água para produzir glicose e liberar oxigênio!"
+  },
+  {
+    "cmd": "bio_coracao",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Coracao",
+    "tpl": "📚 *Revisão · Bio Coracao:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Bio Coracao*!"
+  },
+  {
+    "cmd": "bio_cerebro",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Cerebro",
+    "tpl": "📚 *Revisão · Bio Cerebro:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Bio Cerebro*!"
+  },
+  {
+    "cmd": "bio_evolucao",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Evolucao",
+    "tpl": "📚 *Revisão · Bio Evolucao:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Bio Evolucao*!"
+  },
+  {
+    "cmd": "bio_ecologia",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Ecologia",
+    "tpl": "📚 *Revisão · Bio Ecologia:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Bio Ecologia*!"
+  },
+  {
+    "cmd": "bio_virus",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Virus",
+    "tpl": "📚 *Revisão · Bio Virus:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Bio Virus*!"
+  },
+  {
+    "cmd": "bio_genetica",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Genetica",
+    "tpl": "📚 *Revisão · Bio Genetica:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Bio Genetica*!"
+  },
+  {
+    "cmd": "bio_oceanos",
+    "cat": "ESTUDOS",
+    "titulo": "Bio Oceanos",
+    "tpl": "📚 *Revisão · Bio Oceanos:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Bio Oceanos*!"
+  },
+  {
+    "cmd": "hist_egito",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Egito",
+    "tpl": "📚 *Revisão · Hist Egito:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Hist Egito*!"
+  },
+  {
+    "cmd": "hist_grecia",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Grecia",
+    "tpl": "📚 *Revisão · Hist Grecia:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Hist Grecia*!"
+  },
+  {
+    "cmd": "hist_roma",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Roma",
+    "tpl": "📚 *Revisão · Hist Roma:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Hist Roma*!"
+  },
+  {
+    "cmd": "hist_medieval",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Medieval",
+    "tpl": "📚 *Revisão · Hist Medieval:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Hist Medieval*!"
+  },
+  {
+    "cmd": "hist_renascimento",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Renascimento",
+    "tpl": "📚 *Revisão · Hist Renascimento:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Hist Renascimento*!"
+  },
+  {
+    "cmd": "hist_brasil",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Brasil",
+    "tpl": "🇧🇷 História do Brasil: Independência em 7 de setembro de 1822 e Proclamação da República em 15 de novembro de 1889!"
+  },
+  {
+    "cmd": "hist_industrial",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Industrial",
+    "tpl": "📚 *Revisão · Hist Industrial:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Hist Industrial*!"
+  },
+  {
+    "cmd": "hist_espacial",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Espacial",
+    "tpl": "📚 *Revisão · Hist Espacial:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Hist Espacial*!"
+  },
+  {
+    "cmd": "hist_internet",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Internet",
+    "tpl": "📚 *Revisão · Hist Internet:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Hist Internet*!"
+  },
+  {
+    "cmd": "hist_escrita",
+    "cat": "ESTUDOS",
+    "titulo": "Hist Escrita",
+    "tpl": "📚 *Revisão · Hist Escrita:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Hist Escrita*!"
+  },
+  {
+    "cmd": "geo_continentes",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Continentes",
+    "tpl": "📚 *Revisão · Geo Continentes:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Continentes*!"
+  },
+  {
+    "cmd": "geo_oceanos",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Oceanos",
+    "tpl": "📚 *Revisão · Geo Oceanos:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Oceanos*!"
+  },
+  {
+    "cmd": "geo_biomas",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Biomas",
+    "tpl": "📚 *Revisão · Geo Biomas:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Biomas*!"
+  },
+  {
+    "cmd": "geo_clima",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Clima",
+    "tpl": "📚 *Revisão · Geo Clima:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Clima*!"
+  },
+  {
+    "cmd": "geo_vulcoes",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Vulcoes",
+    "tpl": "📚 *Revisão · Geo Vulcoes:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Vulcoes*!"
+  },
+  {
+    "cmd": "geo_terremotos",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Terremotos",
+    "tpl": "📚 *Revisão · Geo Terremotos:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Terremotos*!"
+  },
+  {
+    "cmd": "geo_rios",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Rios",
+    "tpl": "📚 *Revisão · Geo Rios:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Rios*!"
+  },
+  {
+    "cmd": "geo_montanhas",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Montanhas",
+    "tpl": "📚 *Revisão · Geo Montanhas:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Montanhas*!"
+  },
+  {
+    "cmd": "geo_fusos",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Fusos",
+    "tpl": "📚 *Revisão · Geo Fusos:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Fusos*!"
+  },
+  {
+    "cmd": "geo_cartografia",
+    "cat": "ESTUDOS",
+    "titulo": "Geo Cartografia",
+    "tpl": "📚 *Revisão · Geo Cartografia:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Geo Cartografia*!"
+  },
+  {
+    "cmd": "port_crase",
+    "cat": "ESTUDOS",
+    "titulo": "Port Crase",
+    "tpl": "✍️ Dica de Crase: troque a palavra feminina por uma masculina — se virar 'ao', tem crase (`à`)!"
+  },
+  {
+    "cmd": "port_virgula",
+    "cat": "ESTUDOS",
+    "titulo": "Port Virgula",
+    "tpl": "📚 *Revisão · Port Virgula:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Port Virgula*!"
+  },
+  {
+    "cmd": "port_figuras",
+    "cat": "ESTUDOS",
+    "titulo": "Port Figuras",
+    "tpl": "📚 *Revisão · Port Figuras:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Port Figuras*!"
+  },
+  {
+    "cmd": "port_verbos",
+    "cat": "ESTUDOS",
+    "titulo": "Port Verbos",
+    "tpl": "📚 *Revisão · Port Verbos:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Port Verbos*!"
+  },
+  {
+    "cmd": "port_redacao",
+    "cat": "ESTUDOS",
+    "titulo": "Port Redacao",
+    "tpl": "📚 *Revisão · Port Redacao:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Port Redacao*!"
+  },
+  {
+    "cmd": "ing_verbos",
+    "cat": "ESTUDOS",
+    "titulo": "Ing Verbos",
+    "tpl": "📚 *Revisão · Ing Verbos:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Ing Verbos*!"
+  },
+  {
+    "cmd": "ing_frases",
+    "cat": "ESTUDOS",
+    "titulo": "Ing Frases",
+    "tpl": "📚 *Revisão · Ing Frases:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Ing Frases*!"
+  },
+  {
+    "cmd": "esp_frases",
+    "cat": "ESTUDOS",
+    "titulo": "Esp Frases",
+    "tpl": "📚 *Revisão · Esp Frases:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Esp Frases*!"
+  },
+  {
+    "cmd": "fra_frases",
+    "cat": "ESTUDOS",
+    "titulo": "Fra Frases",
+    "tpl": "📚 *Revisão · Fra Frases:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Fra Frases*!"
+  },
+  {
+    "cmd": "jap_palavras",
+    "cat": "ESTUDOS",
+    "titulo": "Jap Palavras",
+    "tpl": "📚 *Revisão · Jap Palavras:* Ótimo tópico de estudo para {user}! Quer explicação detalhada? Use *!iaexplicar Jap Palavras*!"
+  },
+  {
+    "cmd": "bomdia_vip",
+    "cat": "SOCIAL",
+    "titulo": "Bomdia Vip",
+    "tpl": "💬 *Bomdia Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "boatarde_vip",
+    "cat": "SOCIAL",
+    "titulo": "Boatarde Vip",
+    "tpl": "💬 *Boatarde Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "boanoite_vip",
+    "cat": "SOCIAL",
+    "titulo": "Boanoite Vip",
+    "tpl": "💬 *Boanoite Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "sextou",
+    "cat": "SOCIAL",
+    "titulo": "Sextou",
+    "tpl": "💬 *Sextou:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "sabado_vibe",
+    "cat": "SOCIAL",
+    "titulo": "Sabado Vibe",
+    "tpl": "💬 *Sabado Vibe:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "domingou",
+    "cat": "SOCIAL",
+    "titulo": "Domingou",
+    "tpl": "💬 *Domingou:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "segundou",
+    "cat": "SOCIAL",
+    "titulo": "Segundou",
+    "tpl": "💬 *Segundou:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "cafedamanha",
+    "cat": "SOCIAL",
+    "titulo": "Cafedamanha",
+    "tpl": "💬 *Cafedamanha:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "almoco_vip",
+    "cat": "SOCIAL",
+    "titulo": "Almoco Vip",
+    "tpl": "💬 *Almoco Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "lanchetarde",
+    "cat": "SOCIAL",
+    "titulo": "Lanchetarde",
+    "tpl": "💬 *Lanchetarde:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "elogio_amigo",
+    "cat": "SOCIAL",
+    "titulo": "Elogio Amigo",
+    "tpl": "💬 *Elogio Amigo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "elogio_criativo",
+    "cat": "SOCIAL",
+    "titulo": "Elogio Criativo",
+    "tpl": "💬 *Elogio Criativo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "elogio_estilo",
+    "cat": "SOCIAL",
+    "titulo": "Elogio Estilo",
+    "tpl": "💬 *Elogio Estilo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "elogio_mente",
+    "cat": "SOCIAL",
+    "titulo": "Elogio Mente",
+    "tpl": "💬 *Elogio Mente:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "elogio_humor",
+    "cat": "SOCIAL",
+    "titulo": "Elogio Humor",
+    "tpl": "💬 *Elogio Humor:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "agradecer_grupo",
+    "cat": "SOCIAL",
+    "titulo": "Agradecer Grupo",
+    "tpl": "💬 *Agradecer Grupo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "brinde_amigos",
+    "cat": "SOCIAL",
+    "titulo": "Brinde Amigos",
+    "tpl": "💬 *Brinde Amigos:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "boasvindas_vip",
+    "cat": "SOCIAL",
+    "titulo": "Boasvindas Vip",
+    "tpl": "💬 *Boasvindas Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "atebreve",
+    "cat": "SOCIAL",
+    "titulo": "Atebreve",
+    "tpl": "💬 *Atebreve:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "saudade_chat",
+    "cat": "SOCIAL",
+    "titulo": "Saudade Chat",
+    "tpl": "💬 *Saudade Chat:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "quebragelo1",
+    "cat": "SOCIAL",
+    "titulo": "Quebragelo1",
+    "tpl": "💬 *Quebragelo1:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "quebragelo2",
+    "cat": "SOCIAL",
+    "titulo": "Quebragelo2",
+    "tpl": "💬 *Quebragelo2:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "quebragelo3",
+    "cat": "SOCIAL",
+    "titulo": "Quebragelo3",
+    "tpl": "💬 *Quebragelo3:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "assunto_novo",
+    "cat": "SOCIAL",
+    "titulo": "Assunto Novo",
+    "tpl": "💬 *Assunto Novo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "enquete_rapida",
+    "cat": "SOCIAL",
+    "titulo": "Enquete Rapida",
+    "tpl": "💬 *Enquete Rapida:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "votacao_chat",
+    "cat": "SOCIAL",
+    "titulo": "Votacao Chat",
+    "tpl": "💬 *Votacao Chat:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "clima_grupo",
+    "cat": "SOCIAL",
+    "titulo": "Clima Grupo",
+    "tpl": "💬 *Clima Grupo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "energia_chat",
+    "cat": "SOCIAL",
+    "titulo": "Energia Chat",
+    "tpl": "💬 *Energia Chat:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_destaque",
+    "cat": "SOCIAL",
+    "titulo": "Membro Destaque",
+    "tpl": "💬 *Membro Destaque:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_gentil",
+    "cat": "SOCIAL",
+    "titulo": "Membro Gentil",
+    "tpl": "💬 *Membro Gentil:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_criativo",
+    "cat": "SOCIAL",
+    "titulo": "Membro Criativo",
+    "tpl": "💬 *Membro Criativo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_engracado",
+    "cat": "SOCIAL",
+    "titulo": "Membro Engracado",
+    "tpl": "💬 *Membro Engracado:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_calmo",
+    "cat": "SOCIAL",
+    "titulo": "Membro Calmo",
+    "tpl": "💬 *Membro Calmo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_focado",
+    "cat": "SOCIAL",
+    "titulo": "Membro Focado",
+    "tpl": "💬 *Membro Focado:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_musical",
+    "cat": "SOCIAL",
+    "titulo": "Membro Musical",
+    "tpl": "💬 *Membro Musical:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_gamer",
+    "cat": "SOCIAL",
+    "titulo": "Membro Gamer",
+    "tpl": "💬 *Membro Gamer:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_chef",
+    "cat": "SOCIAL",
+    "titulo": "Membro Chef",
+    "tpl": "💬 *Membro Chef:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_artista",
+    "cat": "SOCIAL",
+    "titulo": "Membro Artista",
+    "tpl": "💬 *Membro Artista:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_noturno",
+    "cat": "SOCIAL",
+    "titulo": "Membro Noturno",
+    "tpl": "💬 *Membro Noturno:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "membro_pontual",
+    "cat": "SOCIAL",
+    "titulo": "Membro Pontual",
+    "tpl": "💬 *Membro Pontual:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "aplauso_vip",
+    "cat": "SOCIAL",
+    "titulo": "Aplauso Vip",
+    "tpl": "💬 *Aplauso Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "torcida_grupo",
+    "cat": "SOCIAL",
+    "titulo": "Torcida Grupo",
+    "tpl": "💬 *Torcida Grupo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "confete_festa",
+    "cat": "SOCIAL",
+    "titulo": "Confete Festa",
+    "tpl": "💬 *Confete Festa:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "fogos_festa",
+    "cat": "SOCIAL",
+    "titulo": "Fogos Festa",
+    "tpl": "💬 *Fogos Festa:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "tapete_vermelho",
+    "cat": "SOCIAL",
+    "titulo": "Tapete Vermelho",
+    "tpl": "💬 *Tapete Vermelho:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "coroa_dia",
+    "cat": "SOCIAL",
+    "titulo": "Coroa Dia",
+    "tpl": "💬 *Coroa Dia:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "trofeu_dia",
+    "cat": "SOCIAL",
+    "titulo": "Trofeu Dia",
+    "tpl": "💬 *Trofeu Dia:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "medalha_ouro",
+    "cat": "SOCIAL",
+    "titulo": "Medalha Ouro",
+    "tpl": "💬 *Medalha Ouro:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "medalha_prata",
+    "cat": "SOCIAL",
+    "titulo": "Medalha Prata",
+    "tpl": "💬 *Medalha Prata:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "medalha_bronze",
+    "cat": "SOCIAL",
+    "titulo": "Medalha Bronze",
+    "tpl": "💬 *Medalha Bronze:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "toca_aqui",
+    "cat": "SOCIAL",
+    "titulo": "Toca Aqui",
+    "tpl": "💬 *Toca Aqui:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "soquinho",
+    "cat": "SOCIAL",
+    "titulo": "Soquinho",
+    "tpl": "💬 *Soquinho:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "sorriso_dia",
+    "cat": "SOCIAL",
+    "titulo": "Sorriso Dia",
+    "tpl": "💬 *Sorriso Dia:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "piscada",
+    "cat": "SOCIAL",
+    "titulo": "Piscada",
+    "tpl": "💬 *Piscada:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "joinha",
+    "cat": "SOCIAL",
+    "titulo": "Joinha",
+    "tpl": "💬 *Joinha:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "coracao_azul",
+    "cat": "SOCIAL",
+    "titulo": "Coracao Azul",
+    "tpl": "💬 *Coracao Azul:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "coracao_verde",
+    "cat": "SOCIAL",
+    "titulo": "Coracao Verde",
+    "tpl": "💬 *Coracao Verde:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "estrela_vip",
+    "cat": "SOCIAL",
+    "titulo": "Estrela Vip",
+    "tpl": "💬 *Estrela Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "estrela_cadente",
+    "cat": "SOCIAL",
+    "titulo": "Estrela Cadente",
+    "tpl": "💬 *Estrela Cadente:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "arcoiris_vibe",
+    "cat": "SOCIAL",
+    "titulo": "Arcoiris Vibe",
+    "tpl": "💬 *Arcoiris Vibe:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "festa_grupo",
+    "cat": "SOCIAL",
+    "titulo": "Festa Grupo",
+    "tpl": "💬 *Festa Grupo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "churrasco_chat",
+    "cat": "SOCIAL",
+    "titulo": "Churrasco Chat",
+    "tpl": "💬 *Churrasco Chat:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "pizzada_chat",
+    "cat": "SOCIAL",
+    "titulo": "Pizzada Chat",
+    "tpl": "💬 *Pizzada Chat:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "acai_chat",
+    "cat": "SOCIAL",
+    "titulo": "Acai Chat",
+    "tpl": "💬 *Acai Chat:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "cinema_grupo",
+    "cat": "SOCIAL",
+    "titulo": "Cinema Grupo",
+    "tpl": "💬 *Cinema Grupo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "karaoke_grupo",
+    "cat": "SOCIAL",
+    "titulo": "Karaoke Grupo",
+    "tpl": "💬 *Karaoke Grupo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "noite_jogos",
+    "cat": "SOCIAL",
+    "titulo": "Noite Jogos",
+    "tpl": "💬 *Noite Jogos:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "maratona_series",
+    "cat": "SOCIAL",
+    "titulo": "Maratona Series",
+    "tpl": "💬 *Maratona Series:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "clube_livro",
+    "cat": "SOCIAL",
+    "titulo": "Clube Livro",
+    "tpl": "💬 *Clube Livro:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "clube_musica",
+    "cat": "SOCIAL",
+    "titulo": "Clube Musica",
+    "tpl": "💬 *Clube Musica:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "parabens_vip",
+    "cat": "SOCIAL",
+    "titulo": "Parabens Vip",
+    "tpl": "💬 *Parabens Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "sucesso_vip",
+    "cat": "SOCIAL",
+    "titulo": "Sucesso Vip",
+    "tpl": "💬 *Sucesso Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "boasorte_vip",
+    "cat": "SOCIAL",
+    "titulo": "Boasorte Vip",
+    "tpl": "💬 *Boasorte Vip:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "forca_amigo",
+    "cat": "SOCIAL",
+    "titulo": "Forca Amigo",
+    "tpl": "💬 *Forca Amigo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "abraco_grupo",
+    "cat": "SOCIAL",
+    "titulo": "Abraco Grupo",
+    "tpl": "💬 *Abraco Grupo:* {user} espalhou boas vibrações pelo grupo junto com {alvo} ({pct}% energia boa)!"
+  },
+  {
+    "cmd": "rpg_taverna",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Taverna",
+    "tpl": "⚔️ *Rpg Taverna:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_guilda",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Guilda",
+    "tpl": "⚔️ *Rpg Guilda:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_bardo",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Bardo",
+    "tpl": "⚔️ *Rpg Bardo:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_mago",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Mago",
+    "tpl": "⚔️ *Rpg Mago:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_guerreiro",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Guerreiro",
+    "tpl": "⚔️ *Rpg Guerreiro:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_arqueiro",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Arqueiro",
+    "tpl": "⚔️ *Rpg Arqueiro:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_ladino",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Ladino",
+    "tpl": "⚔️ *Rpg Ladino:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_paladino",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Paladino",
+    "tpl": "⚔️ *Rpg Paladino:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_druida",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Druida",
+    "tpl": "⚔️ *Rpg Druida:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_alquimista",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Alquimista",
+    "tpl": "⚔️ *Rpg Alquimista:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_espada",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Espada",
+    "tpl": "⚔️ *Rpg Espada:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_escudo",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Escudo",
+    "tpl": "⚔️ *Rpg Escudo:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_arco",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Arco",
+    "tpl": "⚔️ *Rpg Arco:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_cajado",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Cajado",
+    "tpl": "⚔️ *Rpg Cajado:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_adaga",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Adaga",
+    "tpl": "⚔️ *Rpg Adaga:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_machado",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Machado",
+    "tpl": "⚔️ *Rpg Machado:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_lanca",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Lanca",
+    "tpl": "⚔️ *Rpg Lanca:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_armadura",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Armadura",
+    "tpl": "⚔️ *Rpg Armadura:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_capa",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Capa",
+    "tpl": "⚔️ *Rpg Capa:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_anel",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Anel",
+    "tpl": "⚔️ *Rpg Anel:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_pocao_vida",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Pocao Vida",
+    "tpl": "⚔️ *Rpg Pocao Vida:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_pocao_mana",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Pocao Mana",
+    "tpl": "⚔️ *Rpg Pocao Mana:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_pocao_sorte",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Pocao Sorte",
+    "tpl": "⚔️ *Rpg Pocao Sorte:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_pocao_forca",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Pocao Forca",
+    "tpl": "⚔️ *Rpg Pocao Forca:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_elixir_raro",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Elixir Raro",
+    "tpl": "⚔️ *Rpg Elixir Raro:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_pergaminho",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Pergaminho",
+    "tpl": "⚔️ *Rpg Pergaminho:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_grimorio",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Grimorio",
+    "tpl": "⚔️ *Rpg Grimorio:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_bussola",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Bussola",
+    "tpl": "⚔️ *Rpg Bussola:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_mapa",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Mapa",
+    "tpl": "⚔️ *Rpg Mapa:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_tocha",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Tocha",
+    "tpl": "⚔️ *Rpg Tocha:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_floresta",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Floresta",
+    "tpl": "⚔️ *Rpg Floresta:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_montanha",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Montanha",
+    "tpl": "⚔️ *Rpg Montanha:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_deserto",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Deserto",
+    "tpl": "⚔️ *Rpg Deserto:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_castelo",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Castelo",
+    "tpl": "⚔️ *Rpg Castelo:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_masmorra",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Masmorra",
+    "tpl": "⚔️ *Rpg Masmorra:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_porto",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Porto",
+    "tpl": "⚔️ *Rpg Porto:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_ilha",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Ilha",
+    "tpl": "⚔️ *Rpg Ilha:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_caverna",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Caverna",
+    "tpl": "⚔️ *Rpg Caverna:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_ruinas",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Ruinas",
+    "tpl": "⚔️ *Rpg Ruinas:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_torre",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Torre",
+    "tpl": "⚔️ *Rpg Torre:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_bau_comum",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Bau Comum",
+    "tpl": "⚔️ *Rpg Bau Comum:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_bau_raro",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Bau Raro",
+    "tpl": "⚔️ *Rpg Bau Raro:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_bau_epico",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Bau Epico",
+    "tpl": "⚔️ *Rpg Bau Epico:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_bau_lendario",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Bau Lendario",
+    "tpl": "⚔️ *Rpg Bau Lendario:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_moeda_ouro",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Moeda Ouro",
+    "tpl": "⚔️ *Rpg Moeda Ouro:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_gema_rubi",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Gema Rubi",
+    "tpl": "⚔️ *Rpg Gema Rubi:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_gema_safira",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Gema Safira",
+    "tpl": "⚔️ *Rpg Gema Safira:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_gema_esmeralda",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Gema Esmeralda",
+    "tpl": "⚔️ *Rpg Gema Esmeralda:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_cristal",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Cristal",
+    "tpl": "⚔️ *Rpg Cristal:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_reliquia",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Reliquia",
+    "tpl": "⚔️ *Rpg Reliquia:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_dragao_fogo",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Dragao Fogo",
+    "tpl": "⚔️ *Rpg Dragao Fogo:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_dragao_gelo",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Dragao Gelo",
+    "tpl": "⚔️ *Rpg Dragao Gelo:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_grifo_real",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Grifo Real",
+    "tpl": "⚔️ *Rpg Grifo Real:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_fenix_dourada",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Fenix Dourada",
+    "tpl": "⚔️ *Rpg Fenix Dourada:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_golem",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Golem",
+    "tpl": "⚔️ *Rpg Golem:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_kraken",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Kraken",
+    "tpl": "⚔️ *Rpg Kraken:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_slime_rei",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Slime Rei",
+    "tpl": "⚔️ *Rpg Slime Rei:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_lobo_alfa",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Lobo Alfa",
+    "tpl": "⚔️ *Rpg Lobo Alfa:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_coruja_sabia",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Coruja Sabia",
+    "tpl": "⚔️ *Rpg Coruja Sabia:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_fada_luz",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Fada Luz",
+    "tpl": "⚔️ *Rpg Fada Luz:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_missao_facil",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Missao Facil",
+    "tpl": "⚔️ *Rpg Missao Facil:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_missao_media",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Missao Media",
+    "tpl": "⚔️ *Rpg Missao Media:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_missao_dificil",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Missao Dificil",
+    "tpl": "⚔️ *Rpg Missao Dificil:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_missao_epica",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Missao Epica",
+    "tpl": "⚔️ *Rpg Missao Epica:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_contrato",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Contrato",
+    "tpl": "⚔️ *Rpg Contrato:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_recompensa",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Recompensa",
+    "tpl": "⚔️ *Rpg Recompensa:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_acampamento",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Acampamento",
+    "tpl": "⚔️ *Rpg Acampamento:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_fogueira",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Fogueira",
+    "tpl": "⚔️ *Rpg Fogueira:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_descanso",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Descanso",
+    "tpl": "⚔️ *Rpg Descanso:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_treino",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Treino",
+    "tpl": "⚔️ *Rpg Treino:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_titulo_nobre",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Titulo Nobre",
+    "tpl": "⚔️ *Rpg Titulo Nobre:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_profecia",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Profecia",
+    "tpl": "⚔️ *Rpg Profecia:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_portal",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Portal",
+    "tpl": "⚔️ *Rpg Portal:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_oraculo",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Oraculo",
+    "tpl": "⚔️ *Rpg Oraculo:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "rpg_cronica",
+    "cat": "RPG_GERAL",
+    "titulo": "Rpg Cronica",
+    "tpl": "⚔️ *Rpg Cronica:* {user} explorou o reino de fantasia e conquistou um bônus de poder *+{num}* na aventura!"
+  },
+  {
+    "cmd": "indica_filme",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Filme",
+    "tpl": "🎬 *Indica Filme:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Filme*)"
+  },
+  {
+    "cmd": "indica_serie",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Serie",
+    "tpl": "🎬 *Indica Serie:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Serie*)"
+  },
+  {
+    "cmd": "indica_anime",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Anime",
+    "tpl": "🎬 *Indica Anime:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Anime*)"
+  },
+  {
+    "cmd": "indica_manga",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Manga",
+    "tpl": "🎬 *Indica Manga:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Manga*)"
+  },
+  {
+    "cmd": "indica_game",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Game",
+    "tpl": "🎬 *Indica Game:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Game*)"
+  },
+  {
+    "cmd": "indica_musica",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Musica",
+    "tpl": "🎬 *Indica Musica:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Musica*)"
+  },
+  {
+    "cmd": "indica_banda",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Banda",
+    "tpl": "🎬 *Indica Banda:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Banda*)"
+  },
+  {
+    "cmd": "indica_livro",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Livro",
+    "tpl": "🎬 *Indica Livro:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Livro*)"
+  },
+  {
+    "cmd": "indica_podcast",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Podcast",
+    "tpl": "🎬 *Indica Podcast:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Podcast*)"
+  },
+  {
+    "cmd": "indica_desenho",
+    "cat": "CULTURA_POP",
+    "titulo": "Indica Desenho",
+    "tpl": "🎬 *Indica Desenho:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Indica Desenho*)"
+  },
+  {
+    "cmd": "top_acao",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Acao",
+    "tpl": "🎬 *Top Acao:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Acao*)"
+  },
+  {
+    "cmd": "top_comedia",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Comedia",
+    "tpl": "🎬 *Top Comedia:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Comedia*)"
+  },
+  {
+    "cmd": "top_scifi",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Scifi",
+    "tpl": "🎬 *Top Scifi:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Scifi*)"
+  },
+  {
+    "cmd": "top_fantasia",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Fantasia",
+    "tpl": "🎬 *Top Fantasia:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Fantasia*)"
+  },
+  {
+    "cmd": "top_suspense",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Suspense",
+    "tpl": "🎬 *Top Suspense:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Suspense*)"
+  },
+  {
+    "cmd": "top_animacao",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Animacao",
+    "tpl": "🎬 *Top Animacao:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Animacao*)"
+  },
+  {
+    "cmd": "top_aventura",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Aventura",
+    "tpl": "🎬 *Top Aventura:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Aventura*)"
+  },
+  {
+    "cmd": "top_musical",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Musical",
+    "tpl": "🎬 *Top Musical:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Musical*)"
+  },
+  {
+    "cmd": "top_romance",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Romance",
+    "tpl": "🎬 *Top Romance:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Romance*)"
+  },
+  {
+    "cmd": "top_documentario",
+    "cat": "CULTURA_POP",
+    "titulo": "Top Documentario",
+    "tpl": "🎬 *Top Documentario:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Top Documentario*)"
+  },
+  {
+    "cmd": "game_rpg",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Rpg",
+    "tpl": "🎬 *Game Rpg:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Rpg*)"
+  },
+  {
+    "cmd": "game_fps",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Fps",
+    "tpl": "🎬 *Game Fps:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Fps*)"
+  },
+  {
+    "cmd": "game_indie",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Indie",
+    "tpl": "🎬 *Game Indie:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Indie*)"
+  },
+  {
+    "cmd": "game_coop",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Coop",
+    "tpl": "🎬 *Game Coop:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Coop*)"
+  },
+  {
+    "cmd": "game_corrida",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Corrida",
+    "tpl": "🎬 *Game Corrida:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Corrida*)"
+  },
+  {
+    "cmd": "game_estrategia",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Estrategia",
+    "tpl": "🎬 *Game Estrategia:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Estrategia*)"
+  },
+  {
+    "cmd": "game_terror",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Terror",
+    "tpl": "🎬 *Game Terror:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Terror*)"
+  },
+  {
+    "cmd": "game_puzzle",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Puzzle",
+    "tpl": "🎬 *Game Puzzle:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Puzzle*)"
+  },
+  {
+    "cmd": "game_sandbox",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Sandbox",
+    "tpl": "🎬 *Game Sandbox:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Sandbox*)"
+  },
+  {
+    "cmd": "game_retro",
+    "cat": "CULTURA_POP",
+    "titulo": "Game Retro",
+    "tpl": "🎬 *Game Retro:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Game Retro*)"
+  },
+  {
+    "cmd": "som_rock",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Rock",
+    "tpl": "🎬 *Som Rock:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Rock*)"
+  },
+  {
+    "cmd": "som_pop",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Pop",
+    "tpl": "🎬 *Som Pop:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Pop*)"
+  },
+  {
+    "cmd": "som_lofi",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Lofi",
+    "tpl": "🎬 *Som Lofi:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Lofi*)"
+  },
+  {
+    "cmd": "som_eletronica",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Eletronica",
+    "tpl": "🎬 *Som Eletronica:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Eletronica*)"
+  },
+  {
+    "cmd": "som_rap",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Rap",
+    "tpl": "🎬 *Som Rap:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Rap*)"
+  },
+  {
+    "cmd": "som_indie",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Indie",
+    "tpl": "🎬 *Som Indie:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Indie*)"
+  },
+  {
+    "cmd": "som_jazz",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Jazz",
+    "tpl": "🎬 *Som Jazz:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Jazz*)"
+  },
+  {
+    "cmd": "som_acustico",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Acustico",
+    "tpl": "🎬 *Som Acustico:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Acustico*)"
+  },
+  {
+    "cmd": "som_classico",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Classico",
+    "tpl": "🎬 *Som Classico:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Classico*)"
+  },
+  {
+    "cmd": "som_trilha",
+    "cat": "CULTURA_POP",
+    "titulo": "Som Trilha",
+    "tpl": "🎬 *Som Trilha:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Som Trilha*)"
+  },
+  {
+    "cmd": "fato_cinema",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Cinema",
+    "tpl": "🎬 *Fato Cinema:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Cinema*)"
+  },
+  {
+    "cmd": "fato_musica",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Musica",
+    "tpl": "🎬 *Fato Musica:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Musica*)"
+  },
+  {
+    "cmd": "fato_games",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Games",
+    "tpl": "🎬 *Fato Games:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Games*)"
+  },
+  {
+    "cmd": "fato_anime",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Anime",
+    "tpl": "🎬 *Fato Anime:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Anime*)"
+  },
+  {
+    "cmd": "fato_quadrinhos",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Quadrinhos",
+    "tpl": "🎬 *Fato Quadrinhos:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Quadrinhos*)"
+  },
+  {
+    "cmd": "fato_espaco",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Espaco",
+    "tpl": "🎬 *Fato Espaco:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Espaco*)"
+  },
+  {
+    "cmd": "fato_ciencia",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Ciencia",
+    "tpl": "🎬 *Fato Ciencia:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Ciencia*)"
+  },
+  {
+    "cmd": "fato_animais",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Animais",
+    "tpl": "🎬 *Fato Animais:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Animais*)"
+  },
+  {
+    "cmd": "fato_oceano",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Oceano",
+    "tpl": "🎬 *Fato Oceano:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Oceano*)"
+  },
+  {
+    "cmd": "fato_historia",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Historia",
+    "tpl": "🎬 *Fato Historia:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Historia*)"
+  },
+  {
+    "cmd": "fato_tecnologia",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Tecnologia",
+    "tpl": "🎬 *Fato Tecnologia:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Tecnologia*)"
+  },
+  {
+    "cmd": "fato_comida",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Comida",
+    "tpl": "🎬 *Fato Comida:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Comida*)"
+  },
+  {
+    "cmd": "fato_esportes",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Esportes",
+    "tpl": "🎬 *Fato Esportes:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Esportes*)"
+  },
+  {
+    "cmd": "fato_arte",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Arte",
+    "tpl": "🎬 *Fato Arte:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Arte*)"
+  },
+  {
+    "cmd": "fato_natureza",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Natureza",
+    "tpl": "🎬 *Fato Natureza:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Natureza*)"
+  },
+  {
+    "cmd": "fato_linguas",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Linguas",
+    "tpl": "🎬 *Fato Linguas:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Linguas*)"
+  },
+  {
+    "cmd": "fato_viagem",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Viagem",
+    "tpl": "🎬 *Fato Viagem:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Viagem*)"
+  },
+  {
+    "cmd": "fato_invencoes",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Invencoes",
+    "tpl": "🎬 *Fato Invencoes:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Invencoes*)"
+  },
+  {
+    "cmd": "fato_recordes",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Recordes",
+    "tpl": "🎬 *Fato Recordes:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Recordes*)"
+  },
+  {
+    "cmd": "fato_futuro",
+    "cat": "CULTURA_POP",
+    "titulo": "Fato Futuro",
+    "tpl": "🎬 *Fato Futuro:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Fato Futuro*)"
+  },
+  {
+    "cmd": "quiz_pop",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Pop",
+    "tpl": "🎬 *Quiz Pop:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Pop*)"
+  },
+  {
+    "cmd": "quiz_cinema",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Cinema",
+    "tpl": "🎬 *Quiz Cinema:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Cinema*)"
+  },
+  {
+    "cmd": "quiz_games",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Games",
+    "tpl": "🎬 *Quiz Games:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Games*)"
+  },
+  {
+    "cmd": "quiz_rock",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Rock",
+    "tpl": "🎬 *Quiz Rock:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Rock*)"
+  },
+  {
+    "cmd": "quiz_espaco",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Espaco",
+    "tpl": "🎬 *Quiz Espaco:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Espaco*)"
+  },
+  {
+    "cmd": "quiz_animais",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Animais",
+    "tpl": "🎬 *Quiz Animais:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Animais*)"
+  },
+  {
+    "cmd": "quiz_geo",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Geo",
+    "tpl": "🎬 *Quiz Geo:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Geo*)"
+  },
+  {
+    "cmd": "quiz_hist",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Hist",
+    "tpl": "🎬 *Quiz Hist:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Hist*)"
+  },
+  {
+    "cmd": "quiz_ciencia",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Ciencia",
+    "tpl": "🎬 *Quiz Ciencia:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Ciencia*)"
+  },
+  {
+    "cmd": "quiz_esporte",
+    "cat": "CULTURA_POP",
+    "titulo": "Quiz Esporte",
+    "tpl": "🎬 *Quiz Esporte:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Quiz Esporte*)"
+  },
+  {
+    "cmd": "curioso_1",
+    "cat": "CULTURA_POP",
+    "titulo": "Curioso 1",
+    "tpl": "🎬 *Curioso 1:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Curioso 1*)"
+  },
+  {
+    "cmd": "curioso_2",
+    "cat": "CULTURA_POP",
+    "titulo": "Curioso 2",
+    "tpl": "🎬 *Curioso 2:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Curioso 2*)"
+  },
+  {
+    "cmd": "curioso_3",
+    "cat": "CULTURA_POP",
+    "titulo": "Curioso 3",
+    "tpl": "🎬 *Curioso 3:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Curioso 3*)"
+  },
+  {
+    "cmd": "curioso_4",
+    "cat": "CULTURA_POP",
+    "titulo": "Curioso 4",
+    "tpl": "🎬 *Curioso 4:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Curioso 4*)"
+  },
+  {
+    "cmd": "curioso_5",
+    "cat": "CULTURA_POP",
+    "titulo": "Curioso 5",
+    "tpl": "🎬 *Curioso 5:* Destaque cultural escolhido para {user} — nota da crítica *{nota}/10*! (Quer busca real? Use *!buscageral Curioso 5*)"
+  },
+  {
+    "cmd": "piada_curta",
+    "cat": "DIVERSAO",
+    "titulo": "Piada Curta",
+    "tpl": "🎲 *Piada Curta:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "piada_nerd",
+    "cat": "DIVERSAO",
+    "titulo": "Piada Nerd",
+    "tpl": "🎲 *Piada Nerd:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "piada_animal",
+    "cat": "DIVERSAO",
+    "titulo": "Piada Animal",
+    "tpl": "🎲 *Piada Animal:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "piada_escola",
+    "cat": "DIVERSAO",
+    "titulo": "Piada Escola",
+    "tpl": "🎲 *Piada Escola:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "piada_musica",
+    "cat": "DIVERSAO",
+    "titulo": "Piada Musica",
+    "tpl": "🎲 *Piada Musica:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "trocadilho1",
+    "cat": "DIVERSAO",
+    "titulo": "Trocadilho1",
+    "tpl": "🎲 *Trocadilho1:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "trocadilho2",
+    "cat": "DIVERSAO",
+    "titulo": "Trocadilho2",
+    "tpl": "🎲 *Trocadilho2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "travalingua1",
+    "cat": "DIVERSAO",
+    "titulo": "Travalingua1",
+    "tpl": "🎲 *Travalingua1:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "travalingua2",
+    "cat": "DIVERSAO",
+    "titulo": "Travalingua2",
+    "tpl": "🎲 *Travalingua2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "travalingua3",
+    "cat": "DIVERSAO",
+    "titulo": "Travalingua3",
+    "tpl": "🎲 *Travalingua3:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "adivinha1",
+    "cat": "DIVERSAO",
+    "titulo": "Adivinha1",
+    "tpl": "🎲 *Adivinha1:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "adivinha2",
+    "cat": "DIVERSAO",
+    "titulo": "Adivinha2",
+    "tpl": "🎲 *Adivinha2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "adivinha3",
+    "cat": "DIVERSAO",
+    "titulo": "Adivinha3",
+    "tpl": "🎲 *Adivinha3:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "dilema1",
+    "cat": "DIVERSAO",
+    "titulo": "Dilema1",
+    "tpl": "🎲 *Dilema1:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "dilema2",
+    "cat": "DIVERSAO",
+    "titulo": "Dilema2",
+    "tpl": "🎲 *Dilema2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "dilema3",
+    "cat": "DIVERSAO",
+    "titulo": "Dilema3",
+    "tpl": "🎲 *Dilema3:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "oqvcfaria1",
+    "cat": "DIVERSAO",
+    "titulo": "Oqvcfaria1",
+    "tpl": "🎲 *Oqvcfaria1:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "oqvcfaria2",
+    "cat": "DIVERSAO",
+    "titulo": "Oqvcfaria2",
+    "tpl": "🎲 *Oqvcfaria2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "oqvcfaria3",
+    "cat": "DIVERSAO",
+    "titulo": "Oqvcfaria3",
+    "tpl": "🎲 *Oqvcfaria3:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "improvise",
+    "cat": "DIVERSAO",
+    "titulo": "Improvise",
+    "tpl": "🎲 *Improvise:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "mimica_tema",
+    "cat": "DIVERSAO",
+    "titulo": "Mimica Tema",
+    "tpl": "🎲 *Mimica Tema:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "desenho_tema",
+    "cat": "DIVERSAO",
+    "titulo": "Desenho Tema",
+    "tpl": "🎲 *Desenho Tema:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "historia_3palavras",
+    "cat": "DIVERSAO",
+    "titulo": "Historia 3Palavras",
+    "tpl": "🎲 *Historia 3Palavras:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "rima_desafio",
+    "cat": "DIVERSAO",
+    "titulo": "Rima Desafio",
+    "tpl": "🎲 *Rima Desafio:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "acrostico_desafio",
+    "cat": "DIVERSAO",
+    "titulo": "Acrostico Desafio",
+    "tpl": "🎲 *Acrostico Desafio:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "desafio_emoji",
+    "cat": "DIVERSAO",
+    "titulo": "Desafio Emoji",
+    "tpl": "🎲 *Desafio Emoji:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "desafio_musica",
+    "cat": "DIVERSAO",
+    "titulo": "Desafio Musica",
+    "tpl": "🎲 *Desafio Musica:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "desafio_foto",
+    "cat": "DIVERSAO",
+    "titulo": "Desafio Foto",
+    "tpl": "🎲 *Desafio Foto:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "desafio_elogio",
+    "cat": "DIVERSAO",
+    "titulo": "Desafio Elogio",
+    "tpl": "🎲 *Desafio Elogio:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "desafio_criativo",
+    "cat": "DIVERSAO",
+    "titulo": "Desafio Criativo",
+    "tpl": "🎲 *Desafio Criativo:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_tema",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Tema",
+    "tpl": "🎲 *Sorteio Tema:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_comida",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Comida",
+    "tpl": "🎲 *Sorteio Comida:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_pais",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Pais",
+    "tpl": "🎲 *Sorteio Pais:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_animal",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Animal",
+    "tpl": "🎲 *Sorteio Animal:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_cor2",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Cor2",
+    "tpl": "🎲 *Sorteio Cor2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_numero100",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Numero100",
+    "tpl": "🎲 *Sorteio Numero100:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_filme",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Filme",
+    "tpl": "🎲 *Sorteio Filme:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_poder",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Poder",
+    "tpl": "🎲 *Sorteio Poder:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_estilo",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Estilo",
+    "tpl": "🎲 *Sorteio Estilo:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "sorteio_viagem",
+    "cat": "DIVERSAO",
+    "titulo": "Sorteio Viagem",
+    "tpl": "🎲 *Sorteio Viagem:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_engracada",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Engracada",
+    "tpl": "🎲 *Frase Engracada:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_sabia",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Sabia",
+    "tpl": "🎲 *Frase Sabia:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_gamer",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Gamer",
+    "tpl": "🎲 *Frase Gamer:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_musical",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Musical",
+    "tpl": "🎲 *Frase Musical:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_viagem",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Viagem",
+    "tpl": "🎲 *Frase Viagem:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_amizade",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Amizade",
+    "tpl": "🎲 *Frase Amizade:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_sonho",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Sonho",
+    "tpl": "🎲 *Frase Sonho:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_coragem",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Coragem",
+    "tpl": "🎲 *Frase Coragem:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_criativa",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Criativa",
+    "tpl": "🎲 *Frase Criativa:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "frase_positiva",
+    "cat": "DIVERSAO",
+    "titulo": "Frase Positiva",
+    "tpl": "🎲 *Frase Positiva:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "biscoito_sorte2",
+    "cat": "DIVERSAO",
+    "titulo": "Biscoito Sorte2",
+    "tpl": "🎲 *Biscoito Sorte2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "bola_cristal2",
+    "cat": "DIVERSAO",
+    "titulo": "Bola Cristal2",
+    "tpl": "🎲 *Bola Cristal2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "tarot_dia",
+    "cat": "DIVERSAO",
+    "titulo": "Tarot Dia",
+    "tpl": "🎲 *Tarot Dia:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "runa_dia",
+    "cat": "DIVERSAO",
+    "titulo": "Runa Dia",
+    "tpl": "🎲 *Runa Dia:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "horoscopo_zueira",
+    "cat": "DIVERSAO",
+    "titulo": "Horoscopo Zueira",
+    "tpl": "🎲 *Horoscopo Zueira:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "clima_humor",
+    "cat": "DIVERSAO",
+    "titulo": "Clima Humor",
+    "tpl": "🎲 *Clima Humor:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "temperatura_chat",
+    "cat": "DIVERSAO",
+    "titulo": "Temperatura Chat",
+    "tpl": "🎲 *Temperatura Chat:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "termometro_hype",
+    "cat": "DIVERSAO",
+    "titulo": "Termometro Hype",
+    "tpl": "🎲 *Termometro Hype:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "radar_sorte",
+    "cat": "DIVERSAO",
+    "titulo": "Radar Sorte",
+    "tpl": "🎲 *Radar Sorte:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "radar_talento",
+    "cat": "DIVERSAO",
+    "titulo": "Radar Talento",
+    "tpl": "🎲 *Radar Talento:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_hype",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Hype",
+    "tpl": "🎲 *Nivel Hype:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_paz",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Paz",
+    "tpl": "🎲 *Nivel Paz:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_alegria",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Alegria",
+    "tpl": "🎲 *Nivel Alegria:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_estilo2",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Estilo2",
+    "tpl": "🎲 *Nivel Estilo2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_genialidade",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Genialidade",
+    "tpl": "🎲 *Nivel Genialidade:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_musical",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Musical",
+    "tpl": "🎲 *Nivel Musical:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_aventura",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Aventura",
+    "tpl": "🎲 *Nivel Aventura:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_curiosidade",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Curiosidade",
+    "tpl": "🎲 *Nivel Curiosidade:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_amizade",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Amizade",
+    "tpl": "🎲 *Nivel Amizade:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "nivel_natal",
+    "cat": "DIVERSAO",
+    "titulo": "Nivel Natal",
+    "tpl": "🎲 *Nivel Natal:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "surpresa_vip1",
+    "cat": "DIVERSAO",
+    "titulo": "Surpresa Vip1",
+    "tpl": "🎲 *Surpresa Vip1:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "surpresa_vip2",
+    "cat": "DIVERSAO",
+    "titulo": "Surpresa Vip2",
+    "tpl": "🎲 *Surpresa Vip2:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "surpresa_vip3",
+    "cat": "DIVERSAO",
+    "titulo": "Surpresa Vip3",
+    "tpl": "🎲 *Surpresa Vip3:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "surpresa_vip4",
+    "cat": "DIVERSAO",
+    "titulo": "Surpresa Vip4",
+    "tpl": "🎲 *Surpresa Vip4:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  },
+  {
+    "cmd": "surpresa_vip5",
+    "cat": "DIVERSAO",
+    "titulo": "Surpresa Vip5",
+    "tpl": "🎲 *Surpresa Vip5:* {user} ativou a rodada de diversão no grupo com índice de risada *{pct}%*!"
+  }
+]

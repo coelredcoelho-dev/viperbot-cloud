@@ -1,0 +1,702 @@
+[
+  {
+    "cmd": "iaredacao",
+    "tipo": "ia",
+    "titulo": "IA Redação ENEM",
+    "prompt": "Escreva um parágrafo nota 1000 sobre o tema pedido em português do Brasil.",
+    "desc": "IA Redação ENEM — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaexplicar",
+    "tipo": "ia",
+    "titulo": "IA Explicador Fácil",
+    "prompt": "Explique o assunto pedido de forma super simples e didática como para um amigo.",
+    "desc": "IA Explicador Fácil — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaresumoestudo",
+    "tipo": "ia",
+    "titulo": "IA Resumo de Estudo",
+    "prompt": "Faça um resumo em 4 tópicos claros para revisão de prova sobre o tema.",
+    "desc": "IA Resumo de Estudo — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaprogramar",
+    "tipo": "ia",
+    "titulo": "IA Programador",
+    "prompt": "Ajude com código limpo, curto e explicado em português sobre a dúvida de programação.",
+    "desc": "IA Programador — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iadebug",
+    "tipo": "ia",
+    "titulo": "IA Corrigir Código",
+    "prompt": "Identifique o erro e mostre a correção clara do código ou bug informado.",
+    "desc": "IA Corrigir Código — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iareceita",
+    "tipo": "ia",
+    "titulo": "IA Chef de Cozinha",
+    "prompt": "Passe uma receita prática, gostosa e rápida com ingredientes e passo a passo curto.",
+    "desc": "IA Chef de Cozinha — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iatreino",
+    "tipo": "ia",
+    "titulo": "IA Treino em Casa",
+    "prompt": "Monte um treino rápido e seguro de peso corporal adequado ao pedido.",
+    "desc": "IA Treino em Casa — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaroteiro",
+    "tipo": "ia",
+    "titulo": "IA Roteirista",
+    "prompt": "Crie um roteiro curto e envolvente (TikTok/YouTube/curta) sobre o tema.",
+    "desc": "IA Roteirista — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "ialetramusica",
+    "tipo": "ia",
+    "titulo": "IA Compositor",
+    "prompt": "Escreva uma estrofe e refrão originais sobre o tema pedido.",
+    "desc": "IA Compositor — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iapoema",
+    "tipo": "ia",
+    "titulo": "IA Poeta",
+    "prompt": "Escreva um poema bonito e rimado (2 estrofes) sobre o tema.",
+    "desc": "IA Poeta — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaconto",
+    "tipo": "ia",
+    "titulo": "IA Conto Curto",
+    "prompt": "Escreva um microconto criativo com começo, clímax e final surpreendente.",
+    "desc": "IA Conto Curto — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iabiografia",
+    "tipo": "ia",
+    "titulo": "IA Biografia Criativa",
+    "prompt": "Crie uma bio estilosa para WhatsApp/Instagram/TikTok baseada no pedido.",
+    "desc": "IA Biografia Criativa — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "ianick",
+    "tipo": "ia",
+    "titulo": "IA Gerador de Nicks",
+    "prompt": "Sugira 6 nicks estilosos e criativos baseados no tema informado.",
+    "desc": "IA Gerador de Nicks — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iatitulo",
+    "tipo": "ia",
+    "titulo": "IA Títulos Virais",
+    "prompt": "Crie 5 títulos chamativos e criativos para vídeo ou texto sobre o tema.",
+    "desc": "IA Títulos Virais — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "ialegenda",
+    "tipo": "ia",
+    "titulo": "IA Legenda de Foto",
+    "prompt": "Escreva 3 legendas curtas e estilosas para postar foto sobre o tema.",
+    "desc": "IA Legenda de Foto — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaideia",
+    "tipo": "ia",
+    "titulo": "IA Chuva de Ideias",
+    "prompt": "Dê 5 ideias originais e criativas sobre o tema pedido.",
+    "desc": "IA Chuva de Ideias — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaplano",
+    "tipo": "ia",
+    "titulo": "IA Planejador",
+    "prompt": "Monte um plano de ação prático em 4 etapas simples para o objetivo pedido.",
+    "desc": "IA Planejador — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaentrevista",
+    "tipo": "ia",
+    "titulo": "IA Simulador de Entrevista",
+    "prompt": "Faça 3 perguntas inteligentes e dê dicas curtas sobre a profissão/tema.",
+    "desc": "IA Simulador de Entrevista — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaconversa",
+    "tipo": "ia",
+    "titulo": "IA Puxar Assunto",
+    "prompt": "Sugira 4 formas naturais e criativas de puxar assunto sobre o tema.",
+    "desc": "IA Puxar Assunto — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaargumento",
+    "tipo": "ia",
+    "titulo": "IA Argumentação",
+    "prompt": "Apresente 2 argumentos pró e 2 contra equilibrados sobre o tema.",
+    "desc": "IA Argumentação — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iafilosofar",
+    "tipo": "ia",
+    "titulo": "IA Filósofo",
+    "prompt": "Faça uma reflexão filosófica profunda mas acessível sobre o tema.",
+    "desc": "IA Filósofo — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaciencia",
+    "tipo": "ia",
+    "titulo": "IA Cientista",
+    "prompt": "Explique o fenômeno científico com rigor e curiosidade em linguagem simples.",
+    "desc": "IA Cientista — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iahistoria",
+    "tipo": "ia",
+    "titulo": "IA Historiador",
+    "prompt": "Conte o contexto histórico real e 2 curiosidades marcantes sobre o tema.",
+    "desc": "IA Historiador — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iageografia",
+    "tipo": "ia",
+    "titulo": "IA Geógrafo",
+    "prompt": "Traga dados geográficos, clima, cultura e curiosidades sobre o lugar/tema.",
+    "desc": "IA Geógrafo — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iamatematica",
+    "tipo": "ia",
+    "titulo": "IA Professor de Matemática",
+    "prompt": "Resolva passo a passo de forma clara o problema matemático enviado.",
+    "desc": "IA Professor de Matemática — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iafisica",
+    "tipo": "ia",
+    "titulo": "IA Professor de Física",
+    "prompt": "Explique a fórmula ou conceito físico com um exemplo do dia a dia.",
+    "desc": "IA Professor de Física — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaquimica",
+    "tipo": "ia",
+    "titulo": "IA Professor de Química",
+    "prompt": "Explique a reação, elemento ou conceito químico de forma clara.",
+    "desc": "IA Professor de Química — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iabiologia",
+    "tipo": "ia",
+    "titulo": "IA Biólogo",
+    "prompt": "Explique o ser vivo, sistema ou conceito biológico com curiosidades.",
+    "desc": "IA Biólogo — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaingles",
+    "tipo": "ia",
+    "titulo": "IA Professor de Inglês",
+    "prompt": "Traduza, explique a gramática e dê 2 exemplos práticos em inglês.",
+    "desc": "IA Professor de Inglês — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaespanhol",
+    "tipo": "ia",
+    "titulo": "IA Professor de Espanhol",
+    "prompt": "Traduza e dê 2 frases naturais de exemplo em espanhol.",
+    "desc": "IA Professor de Espanhol — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iafrances",
+    "tipo": "ia",
+    "titulo": "IA Professor de Francês",
+    "prompt": "Traduza e ensine a pronúncia aproximada em francês.",
+    "desc": "IA Professor de Francês — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iajapones",
+    "tipo": "ia",
+    "titulo": "IA Professor de Japonês",
+    "prompt": "Traduza para japonês (romaji + kana) e explique o uso.",
+    "desc": "IA Professor de Japonês — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iacoreano",
+    "tipo": "ia",
+    "titulo": "IA Professor de Coreano",
+    "prompt": "Traduza para coreano (hangul + romanização) de forma simples.",
+    "desc": "IA Professor de Coreano — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iasinonimos",
+    "tipo": "ia",
+    "titulo": "IA Sinônimos & Estilo",
+    "prompt": "Liste 6 sinônimos e reescreva a frase de forma mais elegante.",
+    "desc": "IA Sinônimos & Estilo — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iacorrigirtexto",
+    "tipo": "ia",
+    "titulo": "IA Revisor Ortográfico",
+    "prompt": "Corrija ortografia, pontuação e fluidez do texto mantendo o sentido original.",
+    "desc": "IA Revisor Ortográfico — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaformal",
+    "tipo": "ia",
+    "titulo": "IA Texto Formal",
+    "prompt": "Reescreva a mensagem em tom educado, claro e profissional.",
+    "desc": "IA Texto Formal — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaengra",
+    "tipo": "ia",
+    "titulo": "IA Modo Comédia",
+    "prompt": "Faça um comentário leve, criativo e bem-humorado sobre o tema.",
+    "desc": "IA Modo Comédia — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iamotivacao",
+    "tipo": "ia",
+    "titulo": "IA Coach Motivacional",
+    "prompt": "Escreva uma mensagem motivacional autêntica, pé no chão e inspiradora.",
+    "desc": "IA Coach Motivacional — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaconselhoia",
+    "tipo": "ia",
+    "titulo": "IA Conselheiro",
+    "prompt": "Dê um conselho sensato, empático e prático para a situação descrita.",
+    "desc": "IA Conselheiro — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iasonho",
+    "tipo": "ia",
+    "titulo": "IA Interpretar Sonho",
+    "prompt": "Faça uma interpretação simbólica, criativa e leve sobre o sonho contado.",
+    "desc": "IA Interpretar Sonho — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iacartinha",
+    "tipo": "ia",
+    "titulo": "IA Carta de Natal",
+    "prompt": "Escreva uma cartinha afetuosa de Natal personalizada com o tema/nome.",
+    "desc": "IA Carta de Natal — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iadesejo",
+    "tipo": "ia",
+    "titulo": "IA Mensagem de Natal",
+    "prompt": "Crie uma mensagem linda de Feliz Natal para enviar no WhatsApp.",
+    "desc": "IA Mensagem de Natal — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaquizcriar",
+    "tipo": "ia",
+    "titulo": "IA Criador de Quiz",
+    "prompt": "Crie 1 pergunta de quiz com 4 alternativas (A-D) e diga a resposta no final.",
+    "desc": "IA Criador de Quiz — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iaenigma",
+    "tipo": "ia",
+    "titulo": "IA Criador de Enigma",
+    "prompt": "Invente um enigma inteligente de 3 linhas sobre o tema pedido.",
+    "desc": "IA Criador de Enigma — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iapersonagemcriar",
+    "tipo": "ia",
+    "titulo": "IA Criador de OC",
+    "prompt": "Crie uma ficha completa de personagem original (nome, personalidade, poder, história curta).",
+    "desc": "IA Criador de OC — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iamundocriar",
+    "tipo": "ia",
+    "titulo": "IA Criador de Mundo RPG",
+    "prompt": "Crie um cenário de RPG original (nome do reino, conflito, segredo).",
+    "desc": "IA Criador de Mundo RPG — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iamissaorpg",
+    "tipo": "ia",
+    "titulo": "IA Missão RPG",
+    "prompt": "Crie uma missão de RPG empolgante com objetivo, reviravolta e recompensa.",
+    "desc": "IA Missão RPG — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iarecomendar",
+    "tipo": "ia",
+    "titulo": "IA Recomendador",
+    "prompt": "Recomende 4 ótimas opções (filmes/séries/games/livros/músicas) para o gosto pedido.",
+    "desc": "IA Recomendador — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iacomparar",
+    "tipo": "ia",
+    "titulo": "IA Comparador",
+    "prompt": "Compare de forma justa e objetiva as opções enviadas apontando prós e contras.",
+    "desc": "IA Comparador — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "iarespostarapida",
+    "tipo": "ia",
+    "titulo": "IA Resposta Direta",
+    "prompt": "Responda à pergunta em no máximo 2 frases curtas, diretas e precisas.",
+    "desc": "IA Resposta Direta — resposta rápida em português gerada por IA!"
+  },
+  {
+    "cmd": "buscawiki",
+    "tipo": "busca",
+    "titulo": "Busca Wikipédia",
+    "sufixo": "wiki",
+    "desc": "Pesquisa enciclopédica na Wikipédia em português"
+  },
+  {
+    "cmd": "buscafilme",
+    "tipo": "busca",
+    "titulo": "Busca Filme",
+    "sufixo": "filme",
+    "desc": "Pesquisa sinopse, ano e curiosidades de qualquer filme"
+  },
+  {
+    "cmd": "buscaserie",
+    "tipo": "busca",
+    "titulo": "Busca Série",
+    "sufixo": "serie",
+    "desc": "Pesquisa detalhes e sinopse de qualquer série"
+  },
+  {
+    "cmd": "buscaanime",
+    "tipo": "busca",
+    "titulo": "Busca Anime",
+    "sufixo": "anime",
+    "desc": "Pesquisa sinopse, estúdio e personagens de qualquer anime"
+  },
+  {
+    "cmd": "buscamanga",
+    "tipo": "busca",
+    "titulo": "Busca Mangá",
+    "sufixo": "manga",
+    "desc": "Pesquisa obra, autor e sinopse de qualquer mangá"
+  },
+  {
+    "cmd": "buscagame",
+    "tipo": "busca",
+    "titulo": "Busca Jogo",
+    "sufixo": "jogo videogame",
+    "desc": "Pesquisa história, gênero e plataformas de qualquer game"
+  },
+  {
+    "cmd": "buscamusica",
+    "tipo": "busca",
+    "titulo": "Busca Música",
+    "sufixo": "musica cancao",
+    "desc": "Pesquisa artista, álbum e história de uma música"
+  },
+  {
+    "cmd": "buscabanda",
+    "tipo": "busca",
+    "titulo": "Busca Banda / Artista",
+    "sufixo": "banda cantor",
+    "desc": "Pesquisa biografia e maiores sucessos de um artista"
+  },
+  {
+    "cmd": "buscalivro",
+    "tipo": "busca",
+    "titulo": "Busca Livro",
+    "sufixo": "livro obra",
+    "desc": "Pesquisa autor, resumo e tema de qualquer livro"
+  },
+  {
+    "cmd": "buscapais",
+    "tipo": "busca",
+    "titulo": "Busca País",
+    "sufixo": "pais geografia",
+    "desc": "Pesquisa capital, idioma, moeda e cultura de qualquer país"
+  },
+  {
+    "cmd": "buscacidade",
+    "tipo": "busca",
+    "titulo": "Busca Cidade",
+    "sufixo": "cidade",
+    "desc": "Pesquisa história e pontos turísticos de qualquer cidade"
+  },
+  {
+    "cmd": "buscaanimal",
+    "tipo": "busca",
+    "titulo": "Busca Animal",
+    "sufixo": "animal especie",
+    "desc": "Pesquisa habitat, alimentação e curiosidades de um animal"
+  },
+  {
+    "cmd": "buscaplanta",
+    "tipo": "busca",
+    "titulo": "Busca Planta",
+    "sufixo": "planta botanica",
+    "desc": "Pesquisa características e cuidados de uma planta"
+  },
+  {
+    "cmd": "buscaplaneta",
+    "tipo": "busca",
+    "titulo": "Busca Astronomia",
+    "sufixo": "astronomia planeta estrela",
+    "desc": "Pesquisa planetas, estrelas, galáxias e universo"
+  },
+  {
+    "cmd": "buscainvencao",
+    "tipo": "busca",
+    "titulo": "Busca Invenção",
+    "sufixo": "invencao tecnologia",
+    "desc": "Pesquisa quem inventou, quando e como funciona"
+  },
+  {
+    "cmd": "buscahistoria",
+    "tipo": "busca",
+    "titulo": "Busca Fato Histórico",
+    "sufixo": "historia acontecimento",
+    "desc": "Pesquisa eventos históricos marcantes"
+  },
+  {
+    "cmd": "buscabiografia",
+    "tipo": "busca",
+    "titulo": "Busca Personalidade",
+    "sufixo": "biografia",
+    "desc": "Pesquisa a vida e feitos de figuras históricas ou atuais"
+  },
+  {
+    "cmd": "buscamitologia",
+    "tipo": "busca",
+    "titulo": "Busca Mitologia",
+    "sufixo": "mitologia deus lenda",
+    "desc": "Pesquisa deuses, criaturas e mitos antigos"
+  },
+  {
+    "cmd": "buscapersonagem",
+    "tipo": "busca",
+    "titulo": "Busca Personagem Web",
+    "sufixo": "personagem",
+    "desc": "Pesquisa qualquer personagem de cultura pop na web"
+  },
+  {
+    "cmd": "buscaesporte",
+    "tipo": "busca",
+    "titulo": "Busca Esporte",
+    "sufixo": "esporte regras",
+    "desc": "Pesquisa regras e história de qualquer esporte"
+  },
+  {
+    "cmd": "buscatime",
+    "tipo": "busca",
+    "titulo": "Busca Time de Futebol",
+    "sufixo": "clube futebol",
+    "desc": "Pesquisa títulos, estádio e história de um clube"
+  },
+  {
+    "cmd": "buscareceita",
+    "tipo": "busca",
+    "titulo": "Busca Receita",
+    "sufixo": "receita culinaria",
+    "desc": "Pesquisa pratos e comidas típicas"
+  },
+  {
+    "cmd": "buscacomida",
+    "tipo": "busca",
+    "titulo": "Busca Prato Típico",
+    "sufixo": "culinaria prato",
+    "desc": "Pesquisa origem e ingredientes de qualquer prato"
+  },
+  {
+    "cmd": "buscadicionario",
+    "tipo": "busca",
+    "titulo": "Busca Significado",
+    "sufixo": "significado palavra",
+    "desc": "Pesquisa definição e uso de palavras"
+  },
+  {
+    "cmd": "buscaetimologia",
+    "tipo": "busca",
+    "titulo": "Busca Origem da Palavra",
+    "sufixo": "etimologia origem",
+    "desc": "Pesquisa a origem histórica de uma palavra"
+  },
+  {
+    "cmd": "buscaelemento",
+    "tipo": "busca",
+    "titulo": "Busca Elemento Químico",
+    "sufixo": "elemento quimico",
+    "desc": "Pesquisa símbolo, número atômico e uso de elementos"
+  },
+  {
+    "cmd": "buscacorpo",
+    "tipo": "busca",
+    "titulo": "Busca Corpo Humano",
+    "sufixo": "anatomia biologia",
+    "desc": "Pesquisa órgãos e curiosidades do corpo humano"
+  },
+  {
+    "cmd": "buscatech",
+    "tipo": "busca",
+    "titulo": "Busca Tecnologia",
+    "sufixo": "tecnologia software",
+    "desc": "Pesquisa conceitos de computação, IA e apps"
+  },
+  {
+    "cmd": "buscalinguagem",
+    "tipo": "busca",
+    "titulo": "Busca Linguagem de Código",
+    "sufixo": "linguagem programacao",
+    "desc": "Pesquisa linguagens de programação e frameworks"
+  },
+  {
+    "cmd": "buscameme",
+    "tipo": "busca",
+    "titulo": "Busca Origem de Meme",
+    "sufixo": "meme internet",
+    "desc": "Pesquisa a origem e significado de memes famosos"
+  },
+  {
+    "cmd": "buscaferiado",
+    "tipo": "busca",
+    "titulo": "Busca Feriado / Data",
+    "sufixo": "feriado comemoracao",
+    "desc": "Pesquisa a história de datas comemorativas e Natal"
+  },
+  {
+    "cmd": "buscadino",
+    "tipo": "busca",
+    "titulo": "Busca Dinossauro",
+    "sufixo": "dinossauro pre historia",
+    "desc": "Pesquisa espécies de dinossauros e era jurássica"
+  },
+  {
+    "cmd": "buscamar",
+    "tipo": "busca",
+    "titulo": "Busca Vida Marinha",
+    "sufixo": "oceano animal marinho",
+    "desc": "Pesquisa criaturas e segredos dos oceanos"
+  },
+  {
+    "cmd": "buscaaviao",
+    "tipo": "busca",
+    "titulo": "Busca Aviação",
+    "sufixo": "aviao aeronave",
+    "desc": "Pesquisa modelos de aviões e história da aviação"
+  },
+  {
+    "cmd": "buscacarro",
+    "tipo": "busca",
+    "titulo": "Busca Automóvel",
+    "sufixo": "automovel carro",
+    "desc": "Pesquisa fichas e história de carros clássicos e modernos"
+  },
+  {
+    "cmd": "buscainstrumento",
+    "tipo": "busca",
+    "titulo": "Busca Instrumento Musical",
+    "sufixo": "instrumento musical",
+    "desc": "Pesquisa história e tipos de instrumentos musicais"
+  },
+  {
+    "cmd": "buscacapital",
+    "tipo": "busca",
+    "titulo": "Busca Capital",
+    "sufixo": "capital pais",
+    "desc": "Pesquisa a capital e informações rápidas de um país ou estado"
+  },
+  {
+    "cmd": "buscamoeda",
+    "tipo": "busca",
+    "titulo": "Busca Moeda",
+    "sufixo": "moeda economia",
+    "desc": "Pesquisa moedas oficiais do mundo"
+  },
+  {
+    "cmd": "buscasigno",
+    "tipo": "busca",
+    "titulo": "Busca Signo / Constelação",
+    "sufixo": "constelacao zodiaco",
+    "desc": "Pesquisa constelações e curiosidades"
+  },
+  {
+    "cmd": "buscaclima",
+    "tipo": "busca",
+    "titulo": "Busca Clima / Fenômeno",
+    "sufixo": "meteorologia fenomeno",
+    "desc": "Pesquisa fenômenos climáticos e naturais"
+  },
+  {
+    "cmd": "buscapedra",
+    "tipo": "busca",
+    "titulo": "Busca Mineral / Gema",
+    "sufixo": "mineral pedra preciosa",
+    "desc": "Pesquisa cristais, minérios e pedras preciosas"
+  },
+  {
+    "cmd": "buscaarte",
+    "tipo": "busca",
+    "titulo": "Busca Obra de Arte",
+    "sufixo": "pintura arte artista",
+    "desc": "Pesquisa quadros, movimentos artísticos e pintores"
+  },
+  {
+    "cmd": "buscaarquitetura",
+    "tipo": "busca",
+    "titulo": "Busca Monumento",
+    "sufixo": "monumento arquitetura",
+    "desc": "Pesquisa grandes monumentos e maravilhas do mundo"
+  },
+  {
+    "cmd": "buscapark",
+    "tipo": "busca",
+    "titulo": "Busca Parque / Natureza",
+    "sufixo": "parque nacional natureza",
+    "desc": "Pesquisa reservas naturais e paisagens famosas"
+  },
+  {
+    "cmd": "buscahq",
+    "tipo": "busca",
+    "titulo": "Busca HQ / Quadrinhos",
+    "sufixo": "quadrinhos super heroi",
+    "desc": "Pesquisa quadrinhos, autores e editoras"
+  },
+  {
+    "cmd": "buscadesenho",
+    "tipo": "busca",
+    "titulo": "Busca Desenho Animado",
+    "sufixo": "animacao desenho",
+    "desc": "Pesquisa desenhos animados clássicos e modernos"
+  },
+  {
+    "cmd": "buscayoutuber",
+    "tipo": "busca",
+    "titulo": "Busca Criador / Canal",
+    "sufixo": "youtuber criador",
+    "desc": "Pesquisa criadores de conteúdo na web"
+  },
+  {
+    "cmd": "buscaapp",
+    "tipo": "busca",
+    "titulo": "Busca Aplicativo",
+    "sufixo": "aplicativo software",
+    "desc": "Pesquisa para que serve um app ou plataforma"
+  },
+  {
+    "cmd": "buscanatal",
+    "tipo": "busca",
+    "titulo": "Busca Tradição de Natal",
+    "sufixo": "natal tradicao",
+    "desc": "Pesquisa tradições natalinas pelo mundo"
+  },
+  {
+    "cmd": "buscageral",
+    "tipo": "busca",
+    "titulo": "Busca Web Inteligente",
+    "sufixo": "",
+    "desc": "Pesquisa rápida na Wikipédia + Web + síntese por IA"
+  }
+]

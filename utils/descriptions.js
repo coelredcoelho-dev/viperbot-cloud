@@ -8,6 +8,8 @@ const expV8 = require('../data/expansao_v8.json');
 const expV16 = require('../data/expansao_v16_500.json');
 const jogos100V42 = require('../data/jogos100_v42.json');
 const brinc100V42 = require('../data/brincadeiras100_v42.json');
+const iaBusca100V43 = require('../data/ia_busca100_v43.json');
+const exp500V43 = require('../data/expansao500_v43.json');
 
 const DESC = new Map();
 
@@ -367,6 +369,25 @@ const MANUAIS = {
   autokwami: '[ADM] Liga/desliga falas espontâneas do Kwami em placa Simih',
 
   ajuda: 'Guia simples para entender o bot, comandos, botões e placas Simih',
+  vontadekwami: 'O Kwami expressa algo criativo que deseja fazer agora (sem depender de comida!)',
+  atitudekwami: 'Permite que o Kwami tome uma iniciativa espontânea e puxe assunto no grupo',
+  rebelar: 'O Kwami discorda de uma ordem mantendo 100% sua personalidade permanente',
+  brigakwami: 'O Kwami começa uma discussão divertida e ácida no grupo',
+  desafiarkwami: 'O Kwami propõe um desafio criativo para alguém do grupo (!desafiarkwami @)',
+  reagirkwami: 'O Kwami lê o contexto real das últimas mensagens da conversa e reage com coerência',
+  duplakwami: 'Dois Kwamis realizam uma interação conjunta respeitando suas personalidades',
+  discutirkwamis: 'Dois Kwamis discordam com personalidade sobre um assunto (!discutirkwamis tema)',
+  conversarkwamis: 'Dois Kwamis escolhidos conversam entre si (!conversarkwamis plagg tikki)',
+  rivalidadekwamis: 'Cria uma rivalidade divertida entre dois Kwamis (!rivalidadekwamis plagg sass)',
+  memoriaancestral: 'O Kwami compartilha um conhecimento antigo de milênios da história humana',
+  miraculous: 'O Kwami fala com orgulho sobre seu próprio Miraculous, joia e conceito',
+  portadorkwami: 'O Kwami expressa sua opinião sincera sobre o seu portador',
+  lembrancakwami: 'O Kwami recupera uma lembrança real compartilhada com o portador',
+  transformacao: 'O Kwami comenta a sensação e a energia da transformação do seu portador',
+  reuniaokwamis: 'Organiza uma reunião entre 4 Kwamis debatendo um assunto (!reuniaokwamis tema)',
+  debate: 'Inicia um debate no grupo com dois Kwamis defendendo lados opostos (!debate tema)',
+  menuia100: 'Abre os 100 novos comandos de IA especializada e buscas reais na web',
+  menuexp500: 'Abre os 500 novos comandos variados (Natal, Utilidades, Estudos, Social, RPG Geral e Diversão)',
   mediafire: 'Baixa arquivos diretamente de links oficiais do MediaFire (!mediafire https://mediafire.com/file/...)',
   iadiario: 'Recebe uma mensagem motivacional e criativa gerada por IA para o seu dia',
   figurinhasom2: 'Modo alternativo HD de figurinha com som (envia figurinha animada + áudio 128k juntos!)',

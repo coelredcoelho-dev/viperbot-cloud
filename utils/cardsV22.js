@@ -1,3 +1,4 @@
+const path = require('path');
 const fs = require('fs');
 const { esc, normalizarTextoSvg, svgToPng, bufferToDataUri, urlToDataUri, fontSizeAuto } = require('./graphics');
 const { buscarFotoEstaticaKwami } = require('./kwamiMedia');

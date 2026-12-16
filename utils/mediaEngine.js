@@ -1435,100 +1435,74 @@ async function converterVideoParaGif(buffer, { ext = 'mp4', maxDur = 15, comoArq
  */
 async function buscarTikTokSearch(query) {
   const q = String(query || '').trim();
-  if (!q) throw new Error('Informe o que deseja buscar no TikTok! Ex: !tiktoksearch Luka Couffaine edit');
+  if (!q) throw new Error('Informe o que deseja buscar no TikTok! Ex: !tiktoksearch natal aesthetic');
 
-  const extrairVideoTikWM = async (videos) => {
-    if (!Array.isArray(videos) || !videos.length) return null;
-    const pool = videos.slice(0, 6).sort(() => Math.random() - 0.5);
-    for (const pick of pool.slice(0, 3)) {
-      const mediaUrl = pick.play || pick.hdplay || pick.wmplay;
-      if (!mediaUrl) continue;
-      const fullUrl = mediaUrl.startsWith('http') ? mediaUrl : `https://www.tikwm.com${mediaUrl}`;
+  const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
+
+  const baixarVideoCandidato = async (candidatos) => {
+    if (!Array.isArray(candidatos) || !candidatos.length) throw new Error('sem_candidatos');
+    const emb = candidatos.slice(0, 6).sort(() => Math.random() - 0.5);
+    for (const c of emb.slice(0, 3)) {
+      const rawU = c.play || c.hdplay || c.no_watermark || c.hd || c.wm || c.video || c.wmplay;
+      if (!rawU) continue;
+      const fullU = rawU.startsWith('http') ? rawU : `https://www.tikwm.com${rawU}`;
       try {
-        const res = await axios.get(fullUrl, { responseType: 'arraybuffer', timeout: 25000, headers: { 'User-Agent': 'Mozilla/5.0' } });
+        const res = await axios.get(fullU, { responseType: 'arraybuffer', timeout: 18000, headers: { 'User-Agent': UA } });
         const buf = Buffer.from(res.data);
         if (buf.length > 10000 && buf.length < 44 * 1024 * 1024) {
           return {
             buffer: buf,
-            criador: pick.author?.unique_id ? `@${pick.author.unique_id}` : (pick.author?.nickname || '@tiktok'),
-            apelido: pick.author?.nickname || 'Criador',
-            titulo: pick.title || q,
-            curtidas: pick.digg_count || 0,
-            views: pick.play_count || 0,
-            duracao: pick.duration ? `${pick.duration}s` : '',
-            url: pick.video_id ? `https://www.tiktok.com/@${pick.author?.unique_id || 'user'}/video/${pick.video_id}` : ''
+            criador: c.author?.unique_id ? `@${c.author.unique_id}` : (c.author?.nickname || '@tiktok'),
+            apelido: c.author?.nickname || 'Criador TikTok',
+            titulo: String(c.title || q).slice(0, 140),
+            curtidas: c.digg_count || c.likes || 0,
+            views: c.play_count || c.views || 0,
+            duracao: c.duration ? `${c.duration}s` : '',
+            url: c.video_id ? `https://www.tiktok.com/@${c.author?.unique_id || 'user'}/video/${c.video_id}` : ''
           };
         }
       } catch {}
     }
-    return null;
+    throw new Error('download_falhou');
   };
 
-  // 1. TikWM GET (funciona mesmo quando POST toma rate-limit!)
-  try {
-    const { data } = await axios.get('https://www.tikwm.com/api/feed/search', {
+  const corridas = [
+    axios.get('https://www.tikwm.com/api/feed/search', {
       params: { keywords: q, count: 8, cursor: 0, web: 1, hd: 1 },
-      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', Referer: 'https://www.tikwm.com/' },
-      timeout: 12000
-    });
-    const hit = await extrairVideoTikWM(data?.data?.videos);
-    if (hit) return hit;
-  } catch {}
+      headers: { 'User-Agent': UA, Referer: 'https://www.tikwm.com/' }, timeout: 8500
+    }).then(({ data }) => baixarVideoCandidato(data?.data?.videos)),
 
-  // 2. TikWM POST
-  try {
-    const { data } = await axios.post(
-      'https://www.tikwm.com/api/feed/search',
+    axios.post('https://www.tikwm.com/api/feed/search',
       new URLSearchParams({ keywords: q, count: '8', cursor: '0', hd: '1' }).toString(),
-      { headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'Mozilla/5.0' }, timeout: 12000 }
-    );
-    const hit = await extrairVideoTikWM(data?.data?.videos);
-    if (hit) return hit;
-  } catch {}
+      { headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA }, timeout: 8500 }
+    ).then(({ data }) => baixarVideoCandidato(data?.data?.videos)),
 
-  // 3. Public TikTok Search Relays (Delirius / Siputzx / Vreden / Ryzendesu / Agatz)
-  for (const ep of [
-    `https://delirius-apiofc.vercel.app/search/tiktoksearch?query=${encodeURIComponent(q)}`,
-    `https://api.siputzx.my.id/api/s/tiktok?query=${encodeURIComponent(q)}`,
-    `https://api.vreden.my.id/api/tiktoksearch?query=${encodeURIComponent(q)}`,
-    `https://api.ryzendesu.vip/api/search/tiktok?query=${encodeURIComponent(q)}`,
-    `https://api.agatz.xyz/api/tiktoksearch?message=${encodeURIComponent(q)}`
-  ]) {
-    try {
-      const { data } = await axios.get(ep, { headers: { 'User-Agent': 'ViperBot/36.0' }, timeout: 12000 });
-      const rawList = data?.meta || data?.result || data?.data; const arr = Array.isArray(rawList) ? rawList : (rawList?.no_watermark ? [rawList] : []);
-      for (const item of arr.slice(0, 3)) {
-        const u = item.hd || item.wm || item.play || item.no_watermark || item.video || item.url;
-        if (!u || !/^https?:\/\//i.test(u)) continue;
-        const r = await axios.get(u, { responseType: 'arraybuffer', timeout: 25000 });
-        const buf = Buffer.from(r.data);
-        if (buf.length > 10000 && buf.length < 44 * 1024 * 1024) {
-          return {
-            buffer: buf,
-            criador: item.author?.unique_id ? `@${item.author.unique_id}` : '@tiktok',
-            apelido: item.author?.nickname || 'Criador',
-            titulo: item.title || q,
-            curtidas: item.digg_count || 0,
-            views: item.play_count || 0,
-            duracao: item.duration ? `${item.duration}s` : '',
-            url: ''
-          };
-        }
-      }
-    } catch {}
-  }
+    axios.get(`https://delirius-apiofc.vercel.app/search/tiktoksearch?query=${encodeURIComponent(q)}`, {
+      headers: { 'User-Agent': UA }, timeout: 9000
+    }).then(({ data }) => baixarVideoCandidato(data?.meta || data?.result || data?.data)),
 
-  // 4. Fallback: YouTube Shorts MP4
-  const dl = await baixarMidiaRapido(`${q} edit shorts`, 'mp4');
+    axios.get(`https://api.siputzx.my.id/api/s/tiktok?query=${encodeURIComponent(q)}`, {
+      headers: { 'User-Agent': UA }, timeout: 9000
+    }).then(({ data }) => baixarVideoCandidato(data?.data || data?.result)),
+
+    axios.get(`https://api.vreden.my.id/api/tiktoksearch?query=${encodeURIComponent(q)}`, {
+      headers: { 'User-Agent': UA }, timeout: 9000
+    }).then(({ data }) => baixarVideoCandidato(data?.result || data?.data)),
+
+    axios.get(`https://api.ryzendesu.vip/api/search/tiktok?query=${encodeURIComponent(q)}`, {
+      headers: { 'User-Agent': UA }, timeout: 9000
+    }).then(({ data }) => baixarVideoCandidato(data?.data || data?.result))
+  ];
+
+  try { return await Promise.any(corridas); } catch {}
+
+  const dl = await baixarMidiaRapido(`${q} shorts`, 'mp4');
   return {
     buffer: dl.buffer,
     criador: dl.autor || 'Criador',
-    apelido: dl.autor || 'Shorts/Edit',
+    apelido: dl.autor || 'Shorts',
     titulo: dl.titulo || q,
-    curtidas: 0,
-    views: 0,
-    duracao: dl.duracao || '',
-    url: dl.url || ''
+    curtidas: 0, views: 0, duracao: dl.duracao || '', url: dl.url || ''
   };
 }
 
@@ -1812,18 +1786,17 @@ async function buscarPackFigurinhas(termo, qtd = 5, { packname = 'ViperBot Pack'
   let urls = await coletarUrlsRenderProof(q, lim + 4);
   urls = urls.sort(() => Math.random() - 0.5);
 
-  const stickers = [];
-  for (const u of urls) {
-    if (stickers.length >= lim) break;
+  const candidatas = urls.slice(0, Math.min(urls.length, lim + 4));
+  const prontos = await Promise.all(candidatas.map(async (u) => {
     try {
-      const hit = await baixarBufferImagemUrl(u, 6500);
-      if (!hit?.buffer) continue;
+      const hit = await baixarBufferImagemUrl(u, 5500);
+      if (!hit?.buffer) return null;
       const ext = hit.mimetype.includes('png') ? 'png' : 'jpg';
       const webp = await criarStickerRapido(hit.buffer, { ext, animado: false, packname: `${packname} · ${q.slice(0, 16)}`, author });
-      if (webp && webp.length > 500) stickers.push(webp);
-    } catch {}
-  }
-  return stickers;
+      return (webp && webp.length > 500) ? webp : null;
+    } catch { return null; }
+  }));
+  return prontos.filter(Boolean).slice(0, lim);
 }
 
 module.exports = {

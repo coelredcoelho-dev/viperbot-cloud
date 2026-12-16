@@ -8,18 +8,18 @@ const GIF_DINO = path.join(__dirname, '..', 'assets', 'gifs', 'dino_natal.gif');
 const GIF_ANAGRAMA = path.join(__dirname, '..', 'assets', 'gifs', 'anagrama_natal.gif');
 
 const PALAVRAS_ANAGRAMA = [
-  { palavra: 'Aventura', cat: 'Desenho', dica: 'As joias mágicas de Paris!' },
-  { palavra: 'Estrela', cat: 'Heroína', dica: 'Portadora do Talismã da Criação!' },
-  { palavra: 'Guardião', cat: 'Herói', dica: 'Identidade heróica do Músico Couffaine!' },
-  { palavra: 'CAMEMBERT', cat: 'Comida', dica: 'O queijo favorito do Lunar!' },
+  { palavra: 'GALAXIA', cat: 'Espaço', dica: 'Conjunto gigante de estrelas e planetas!' },
+  { palavra: 'ASTRONAUTA', cat: 'Ciência', dica: 'Profissional que viaja pelo espaço!' },
+  { palavra: 'GUITARRA', cat: 'Música', dica: 'Instrumento de cordas que anima qualquer show!' },
   { palavra: 'PANETONE', cat: 'Natal', dica: 'Doce clássico da ceia de Natal!' },
   { palavra: 'RENAS', cat: 'Natal', dica: 'Puxam o trenó do Papai Noel!' },
-  { palavra: 'VilãoTIZADO', cat: 'Vilão', dica: 'Quem foi atingido pela borboleta sombria!' },
-  { palavra: 'CATACLISMO', cat: 'Poder', dica: 'Poder de destruição do Sombra!' },
-  { palavra: 'MACARON', cat: 'Doce', dica: 'Lanche preferido da Solar!' },
+  { palavra: 'BENGALA', cat: 'Natal', dica: 'Doce listrado clássico das festas de fim de ano!' },
+  { palavra: 'DIAMANTE', cat: 'Games', dica: 'Minério azul raríssimo nos jogos de blocos!' },
   { palavra: 'CHOCOLATE', cat: 'Comida', dica: 'Fica perfeito quente no inverno!' },
   { palavra: 'FUTEBOL', cat: 'Esporte', dica: 'Paixão nacional com muitos gols!' },
-  { palavra: 'GUITARRA', cat: 'Música', dica: 'Instrumento inseparável do Músico!' }
+  { palavra: 'BISCOITO', cat: 'Natal', dica: 'Assado fresquinho com cobertura na noite de Natal!' },
+  { palavra: 'HORIZONTE', cat: 'Natureza', dica: 'Linha onde o céu encontra o mar!' },
+  { palavra: 'MELODIA', cat: 'Música', dica: 'Sequência harmoniosa de notas musicais!' }
 ];
 
 function embaralhar(palavra) {
@@ -39,7 +39,7 @@ const ALL_JOGOS_COMMANDS = [
   'dino', 'pular', 'correr', 'abaixar', 'dinostatus', 'dinorank', 'dinogif',
   // +43 jogos divertidos natalinos & interativos = 55 comandos!
   'jogoforca2', 'pistaforca', 'quiznatal', 'quizgeral', 'quizanime', 'quizfutebol', 'quizmusica',
-  'adivinhaVilão', 'adivinhaMascote', 'adivinhanumero', 'chutarnumero', 'termorapido',
+  'adivinhaakuma', 'adivinhakwami', 'adivinhanumero', 'chutarnumero', 'termorapido',
   'ppt', 'pedra', 'papel', 'tesoura', 'caraoucoroa', 'moeda', 'roleta', 'roletanatal',
   'verdaderapida', 'desafiorapido2', 'sorteiovoud', 'sorteio', 'sortearamigo', 'amigosecreto',
   'boladeneve', 'guerraneve', 'corridarenas', 'pescanatal', 'cacaopresente',
@@ -255,7 +255,7 @@ async function handleJogos(cmd, ctx) {
   const jogosTexto = {
     caraoucoroa: `🪙 A moeda natalina girou no ar e caiu: *${escolher(['CARA 🎅', 'COROA 👑'])}*!`,
     moeda: `🪙 Resultado: *${escolher(['CARA 🎄', 'COROA ⭐'])}*!`,
-    verdade: `🤫 *VERDADE:* ${escolher(['Qual personagem de Aventura você teria crush?', 'Qual foi o presente de Natal mais engraçado que já recebeu?', 'Você já fingiu dormir pra não responder mensagem?'])}`,
+    verdade: `🤫 *VERDADE:* ${escolher(['Qual foi o melhor momento desse ano pra você?', 'Qual foi o presente de Natal mais engraçado que já recebeu?', 'Você já fingiu dormir pra não responder mensagem?'])}`,
     desafio: `🔥 *DESAFIO:* ${escolher(['Mande um áudio cantando Jingle Bells!', 'Coloque um emoji de Natal no seu recado por 1 hora!', 'Elogie a última pessoa que falou no grupo!'])}`,
     voud: `🎲 Saiu: *${escolher(['VERDADE! Use !verdade', 'DESAFIO! Use !desafio'])}*`,
     boladeneve: `⛄ *SPLAT!* ${pushName} lançou uma bola de neve gigante e acertou em cheio!`,
@@ -265,8 +265,8 @@ async function handleJogos(cmd, ctx) {
     charada: `🧩 *CHARADA:* ${escolher(['O que cai em pé e corre deitado? (A chuva!)', 'O que tem cabeça, tem dente, mas não é gente? (O alho!)', 'O que quanto mais você tira, maior fica? (Um buraco!)'])}`,
     quiznatal: `🎄 *QUIZ DE NATAL:* Em qual país nasceu a tradição da árvore de Natal decorada? (A) Alemanha (B) França (C) Brasil`,
     quizgeral: `🧠 *QUIZ GERAL:* Qual é o maior planeta do Sistema Solar? (A) Saturno (B) Júpiter (C) Netuno`,
-    adivinhaVilão: `🦋 *ADIVINHE O VilãoTIZADO:* Usa um guarda-chuva roxo e controla tempestades em Paris! Quem é?`,
-    adivinhaMascote: `🦋 *ADIVINHE O Mascote:* Adora Camembert, tem olhos verdes e adora fazer piadas sarcásticas! Quem é?`
+    adivinhaakuma: `❄️ *CHARADA DE NATAL:* Usa roupa vermelha, barba branca e entrega presentes pelo mundo inteiro! Quem é?`,
+    adivinhakwami: `🎮 *ADIVINHE O PERSONAGEM:* É um ouriço azul supersônico que coleta anéis dourados! Quem é?`
   };
 
   jogosDb.scores[sender] = (jogosDb.scores[sender] || 0) + 5;

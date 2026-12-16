@@ -436,23 +436,9 @@ function montarFalaKwamiDoUsuario(userId, pushName, mensagemUsuario = '', kwamiF
 
   let falaFinal = sub(dlg.fala);
   const msgLimpa = String(mensagemUsuario || '').trim();
+  // Regras 1 & 6: sem respostas automáticas engessadas por palavras isoladas (comida/objetos)
   if (msgLimpa) {
-    const low = norm(msgLimpa);
-    if (/fome|comer|lanche|comida|queijo|macaron|biscoito/.test(low)) {
-      falaFinal = `Falou em comida, ${pushName}?! Meus olhinhos já até brilharam — se tiver ${kw.comida} por aí, minha energia de ${kw.conceito} sobe na hora!`;
-    } else if (/triste|cansad|mal|chatead|medo|desanim|chor/.test(low)) {
-      falaFinal = `Ei, ${pushName}... respira fundo comigo. Eu tô aqui pertinho de você e o poder de ${kw.conceito} nunca te abandona. A gente atravessa esse dia difícil juntos!`;
-    } else if (/akuma|luta|batalha|vilao|perigo|ajuda/.test(low)) {
-      falaFinal = `Pode deixar comigo, ${pushName}! É só dizer "${kw.frase}" que o poder de ${kw.poder} desperta na mesma hora!`;
-    } else if (/amo|te amo|fofo|lindo|saudade|obrigad/.test(low)) {
-      falaFinal = `Awwn, ${pushName}!! Assim você deixa o Kwami de ${kw.miraculous} todo sem jeito! Você é o melhor portador que eu poderia ter!`;
-    } else if (/boa noite|dormir|sono/.test(low)) {
-      falaFinal = `Boa noite, ${pushName}! Vou ficar de olho aqui perto da sua joia de ${kw.miraculous} para você ter sonhos super tranquilos.`;
-    } else if (/bom dia|acordei/.test(low)) {
-      falaFinal = `Bom diaa, ${pushName}! Energia de ${kw.conceito} carregada — vamos fazer desse dia algo inesquecível!`;
-    } else if (low !== 'kwami' && low !== norm(kw.nome)) {
-      falaFinal = sub(dlg.fala);
-    }
+    falaFinal = sub(dlg.fala);
   }
 
   const nomeBonito = aplicarFonte(kw.nome, 'boldScript');

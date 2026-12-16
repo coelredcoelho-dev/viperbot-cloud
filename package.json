@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "42.0.0",
-  "description": "ViperBot v42.0 - +100 Jogos Gerais +100 Brincadeiras de Grupo (Zero Miraculous + Ships Reais), Fix GPT 8 Provedores, Fix Figurinhas/Pinterest/MediaFire/RegPet, Brat Autentico + QC 1:1 + ATTP Animado + Figurinha Som 128k HD & Novos Emojis",
+  "version": "43.0.0",
+  "description": "ViperBot v43.0 - Fix Render Deploy, Edicao Especial de Natal (Site Tech + Musica Natalina + Luka Natal), 21 Novos Comandos Kwamis + 6 Regras Estritas, Figurinhas 5x Mais Rapidas, Busca TikTok Paralela + API REST Funcional, +100 IA/Busca & +500 Comandos Variados",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

@@ -193,7 +193,7 @@ async function processarAutomaticosMensagem(sock, from, msg, sender, pushName, t
   }
 
   // 7. Auto-Kwami Simih (a cada 20 mensagens, o Kwami do usuário fala sozinho!)
-  if (auto.autoKwami && count % 20 === 0 && typeof enviarFalaKwamiAuto === 'function') {
+  if (false && auto.autoKwami && count % 20 === 0 && typeof enviarFalaKwamiAuto === 'function') {
     await enviarFalaKwamiAuto(sock, from, msg, sender, pushName).catch(() => {});
   }
 

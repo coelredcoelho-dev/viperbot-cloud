@@ -111,7 +111,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v42 · +100 Jogos, +100 Brincadeiras, Figurinhas HD & IA 24h</h1>
+  <h1>🐍 ViperBot v43 · Natal Tech, Kwamis 2.0, +600 Novos Comandos & API 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -410,7 +410,7 @@ async function handleRequest(req, res) {
   const rota = urlObj.pathname;
 
   // ==================== ROTAS WEBAPP v36 (MENU INTERATIVO + 36 JOGOS REAL-TIME + SALAS LIVE!) ====================
-  if (/^\/assets\/(luka_gallery\/luka_[1-6]\.jpg|menu_luka\.mp4|menu_luka_poster\.jpg|menu_luka_logo\.jpg|menu_2\.gif|menu_intergalactic\.jpg|menu\.gif)$/.test(rota)) {
+  if (/^\/assets\/(luka_christmas\.jpg|luka_christmas_logo\.jpg|luka_gallery\/luka_[1-7]\.jpg|kwamis_faces\/[a-z]+\.jpg|menu_luka\.mp4|menu_luka_poster\.jpg|menu_luka_logo\.jpg|menu_2\.gif|menu_intergalactic\.jpg|menu\.gif)$/.test(rota)) {
     const abs = path.join(__dirname, '..', rota.replace(/^\//, ''));
     if (fs.existsSync(abs)) {
       const stat = fs.statSync(abs);
@@ -479,6 +479,72 @@ async function handleRequest(req, res) {
     return enviarJson(res, 200, { ok: true, totalUnicos: unicosGlobal.size, categorias, jogos: GAMES_CATALOG_V36 });
   }
 
+  // ==================== API REST FUNCIONAL v43 (IA, BUSCA WEB, TIKTOK, KWAMIS & COMANDOS!) ====================
+  if (rota === '/api/comandos' && req.method === 'GET') {
+    const q = (urlObj.searchParams.get('q') || '').toLowerCase().trim();
+    let catsRaw = [];
+    try { catsRaw = require('../modules/menus').CATEGORIAS || []; } catch {}
+    const set = new Map();
+    for (const c of catsRaw) {
+      for (const x of (c.lista || [])) {
+        if (!set.has(x)) set.set(x, { cmd: x, categoria: c.nome, desc: descreverComando(x) });
+      }
+    }
+    let lista = [...set.values()];
+    if (q) lista = lista.filter(i => i.cmd.includes(q) || i.desc.toLowerCase().includes(q));
+    return enviarJson(res, 200, { ok: true, total: lista.length, comandos: lista.slice(0, 150) });
+  }
+
+  if (rota === '/api/ia' && req.method === 'GET') {
+    const q = (urlObj.searchParams.get('q') || urlObj.searchParams.get('prompt') || '').trim();
+    if (!q) return enviarJson(res, 400, { ok: false, erro: 'Informe ?q=sua_pergunta' });
+    try {
+      const { chamarLLMReal } = require('../utils/kwamiAI');
+      const resposta = await chamarLLMReal('Você é a API oficial do ViperBot. Responda em português do Brasil de forma clara e objetiva.', [], q);
+      return enviarJson(res, 200, { ok: Boolean(resposta), pergunta: q, resposta: resposta || 'Servidor de IA ocupado, tente novamente em instantes.' });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message });
+    }
+  }
+
+  if (rota === '/api/search' && req.method === 'GET') {
+    const q = (urlObj.searchParams.get('q') || '').trim();
+    if (!q) return enviarJson(res, 400, { ok: false, erro: 'Informe ?q=termo' });
+    try {
+      const { pesquisarPersonagemWeb } = require('../utils/voiceAIV38');
+      const r = await pesquisarPersonagemWeb(q);
+      return enviarJson(res, 200, { ok: true, query: q, ...r });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message });
+    }
+  }
+
+  if (rota === '/api/tiktok' && req.method === 'GET') {
+    const q = (urlObj.searchParams.get('q') || '').trim();
+    if (!q) return enviarJson(res, 400, { ok: false, erro: 'Informe ?q=termo' });
+    try {
+      const { data } = await axios.get('https://www.tikwm.com/api/feed/search', {
+        params: { keywords: q, count: 6, cursor: 0, web: 1, hd: 1 },
+        headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 9000
+      });
+      const vids = (data?.data?.videos || []).map(v => ({
+        titulo: v.title || q,
+        criador: v.author?.unique_id ? `@${v.author.unique_id}` : '@tiktok',
+        curtidas: v.digg_count || 0,
+        views: v.play_count || 0,
+        videoUrl: v.play ? (v.play.startsWith('http') ? v.play : `https://www.tikwm.com${v.play}`) : ''
+      }));
+      return enviarJson(res, 200, { ok: true, query: q, total: vids.length, videos: vids });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message });
+    }
+  }
+
+  if (rota === '/api/kwami/personalidades' && req.method === 'GET') {
+    const { PERSONALIDADES_KWAMI } = require('../utils/kwamiAI');
+    return enviarJson(res, 200, { ok: true, total: Object.keys(PERSONALIDADES_KWAMI).length, personalidades: PERSONALIDADES_KWAMI });
+  }
+
   if (rota === '/api/rooms/create' && req.method === 'POST') {
     const body = await lerJsonBody(req);
     const sala = criarSalaJogo({ slug: body.slug || 'velha', modo: body.modo || '1v1', criador: body.criador || 'Jogador' });
@@ -505,7 +571,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v42 Cloud',
+      bot: 'ViperBot v43 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

@@ -104,7 +104,7 @@ const {
 } = require('./modules/segurancaV21');
 const { handleListasComandosV21, ALL_LISTAS_COMMANDS } = require('./modules/listasComandosV21');
 const { handleComemoracoesV22, iniciarRotinaAniversarios, ALL_COMEMORACOES_V22_COMMANDS } = require('./modules/comemoracoesV22');
-const { handleKwamiV22, ALL_KWAMI_V22_COMMANDS, registrarMsgGrupoKwami, detectarBobeiraParaFechoKwami } = require('./modules/kwamiV22');
+const { handleKwamiV22, ALL_KWAMI_V22_COMMANDS, registrarMsgGrupoKwami } = require('./modules/kwamiV22');
 const { handleVozesV38, ALL_VOZES_V38_COMMANDS } = require('./modules/vozesV38');
 const { handleJogosV23, verificarRespostaJogosV23, ALL_JOGOS_V23_COMMANDS } = require('./modules/jogosV23');
 const { handleRedesSociaisV23, detectarResponderTwitterNatural, ALL_REDES_V23_COMMANDS } = require('./modules/redesSociaisV23');
@@ -142,6 +142,8 @@ const { handlePetsV41, ALL_PETS_V41_COMMANDS } = require('./modules/petsV41');
 const { handleJogosExtrasV41, ALL_JOGOS_EXTRAS_V41_COMMANDS } = require('./modules/jogosExtrasV41');
 const { handleJogos100V42, ALL_JOGOS_100_V42_COMMANDS } = require('./modules/jogos100V42');
 const { handleBrincadeiras100V42, ALL_BRINCADEIRAS_100_V42_COMMANDS } = require('./modules/brincadeiras100V42');
+const { handleIABusca100V43, ALL_IA_BUSCA_100_V43_COMMANDS } = require('./modules/iaBusca100V43');
+const { handleExpansao500V43, ALL_EXP500_V43_COMMANDS } = require('./modules/expansao500V43');
 const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
 const { handlePlaquinhasV30, ALL_PLAQUINHAS_V30_COMMANDS } = require('./modules/plaquinhasV30');
 const { handleBrincadeirasV30, ALL_BRINCADEIRAS_V30_COMMANDS } = require('./modules/brincadeirasV30');
@@ -173,7 +175,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -585,7 +587,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v42.0 +100 Jogos, +100 Brincadeiras, Figurinhas HD, GPT Turbo & Zero Bugs conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v43.0 Edição Especial de Natal, Kwamis 21 Comandos, +600 Novos Comandos & API Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -676,7 +678,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       // Detecta prefixo configurado no grupo (ou '!' como fallback seguro)
       const usouPrefixoGrupo = texto.startsWith(prefixoGrupo);
       const usouExclamacao = prefixoGrupo !== '!' && texto.startsWith('!');
-      const usouBarraKwami = /^\/(opinar|reclamar|fofoca|kwami|personalidade|fechokwami|conselhokwami|pedirdesculpa|carinho|caladokwami|imobilizar|unificar|despertarpoder|surpreender|preferencias|preferências|humor|humorkwami)\b/i.test(texto);
+      const usouBarraKwami = /^\/(opinar|reclamar|fofoca|kwami|personalidade|vontadekwami|atitudekwami|rebelar|brigakwami|desafiarkwami|reagirkwami|duplakwami|discutirkwamis|conversarkwamis|rivalidadekwamis|memoriaancestral|miraculous|portadorkwami|lembrancakwami|lembrançakwami|transformacao|transformação|reuniaokwamis|reuniao|reunião|debate|fechokwami|conselhokwami|pedirdesculpa|carinho|caladokwami|imobilizar|unificar|despertarpoder|surpreender|preferencias|preferências|humor|humorkwami)\b/i.test(texto);
       const usouBarraQualquer = (texto.startsWith('/') || texto.startsWith('.')) && /^[\/.][a-z0-9à-ÿ_-]{1,28}/i.test(texto) && !/^\.{2,}/.test(texto);
       const ehComando = usouPrefixoGrupo || usouExclamacao || usouBarraKwami || usouBarraQualquer;
 
@@ -699,8 +701,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         try {
           const acionouKwami = await detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, pushName, texto);
           if (acionouKwami) continue;
-          const deuFechoAuto = await detectarBobeiraParaFechoKwami(sock, from, msg, sender, pushName, texto);
-          if (deuFechoAuto) continue;
+          // Regra 1: Proibido disparo automático por palavras aleatórias!
         } catch (e) {
           console.error('Erro no gatilho Kwami/Transformação:', e.message);
         }
@@ -815,7 +816,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           const handlersCombo = [
             handleDonoV27, handleMenus, handleAjuda, handlePerfilCustom, handleJogosV19,
             handleWarnAdminV33, handleGolds4V33, handleAutoHealV36,
-            handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleJogos100V42, handleBrincadeiras100V42, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
+            handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
             handleVozesV38, handleWebAppV36, handleStalkersV36, handleExtrasV35, handleEfeitosV34,
             handleSocialEfeitosV33, handleJogosV32, handlePrefeituraVidaV32, handlePlaquinhasV30,
             handleBrincadeirasV30, handleCharacterAIV25, handleRpgIAV24, handleJogosV23,
@@ -1034,7 +1035,10 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handlePetsV41,
             handleJogosExtrasV41,
             handleJogos100V42,
+            handleKwamiV22,
             handleBrincadeiras100V42,
+            handleIABusca100V43,
+            handleExpansao500V43,
             handleBrincadeirasProV40,
             handlePetsV40,
             handleJogosV39,

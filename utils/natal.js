@@ -40,17 +40,18 @@ const ACENTOS_BASE = {
 };
 
 const KAOMOJIS = [
-  '( •̀ - •́ )✧',
-  '( ˘͈ ᵕ ˘͈ )',
-  '(｡•̀ᴗ-)✧',
-  '٩(ˊᗜˋ*)و',
-  '(✧ω✧)',
-  '♪(´ε｀ )'
+  '( ˘͈ ᵕ ˘͈ )❄️',
+  '(｡•̀ᴗ-)✧🎄',
+  '(ﾉ◕ヮ◕)ﾉ*:･ﾟ❄️',
+  '٩(ˊᗜˋ*)و🍬',
+  '(✧ω✧)🍪',
+  '♪(´ε｀ )🎅'
 ];
 
 // Molduras LIMPAS, LEGÍVEIS E ESTÉTICAS (baseadas exatamente na ficha favorita do usuário!)
 const MOLDURAS = {
-  viper:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🐍 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ✦', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🐍' },
+  viper:         { topo: '୨୧ 𓂃 ࣪˖ ❄️ 🎄 ❄️ ˖ ࣪ 𓂃 ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🎅', bullet: 'ꐎꐎ ❄️ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ 🍬 🍪 ︶ ‿ ⏝ ͝', marca: '🎄' },
+  natal:         { topo: '୨୧ 𓂃 ࣪˖ ❄️ 🎅 ❄️ ˖ ࣪ 𓂃 ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🎄', bullet: 'ꐎꐎ ❄️ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ 🍬 🍪 ︶ ‿ ⏝ ͝', marca: '🎅' },
   intergalactic: { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🌌 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ✧', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🌌' },
   coquette:      { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🎀 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ♡', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🎀' },
   dark:          { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🥀 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🕯️', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🥀' },

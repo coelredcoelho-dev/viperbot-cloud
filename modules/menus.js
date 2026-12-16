@@ -21,6 +21,8 @@ const { ALL_PETS_V41_COMMANDS } = require('./petsV41');
 const { ALL_JOGOS_EXTRAS_V41_COMMANDS } = require('./jogosExtrasV41');
 const { ALL_JOGOS_100_V42_COMMANDS } = require('./jogos100V42');
 const { ALL_BRINCADEIRAS_100_V42_COMMANDS } = require('./brincadeiras100V42');
+const { ALL_IA_BUSCA_100_V43_COMMANDS } = require('./iaBusca100V43');
+const { ALL_EXP500_V43_COMMANDS } = require('./expansao500V43');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -85,7 +87,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -97,6 +99,19 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVAS CATEGORIAS v43 · EDIÇÃO DE NATAL (+100 IA & BUSCA + 500 VARIADOS!) ===
+  {
+    cmd: 'menuia100',
+    nome: 'IA Especializada & Buscas Web (100)',
+    sub: '50 IAs temáticas (!iaredacao, !iaprogramar, !iareceita...) + 50 Buscas reais (!buscafilme, !buscaanime, !buscapais...)',
+    lista: ALL_IA_BUSCA_100_V43_COMMANDS
+  },
+  {
+    cmd: 'menuexp500',
+    nome: 'Mega Pacote Natal & Variados (500)',
+    sub: 'Natal (50), Utilidades, Estudos, Social, RPG Geral, Cultura Pop & Diversão sem poluição visual!',
+    lista: ALL_EXP500_V43_COMMANDS
+  },
   // === NOVAS CATEGORIAS v42 · +100 JOGOS & +100 BRINCADEIRAS DE GRUPO (ZERO MIRACULOUS!) ===
   {
     cmd: 'menujogos100',
@@ -767,12 +782,12 @@ async function handleMenus(cmd, ctx) {
     ];
 
     const baseWeb = getBaseUrlPublica();
-    const temaW = pers.webTema || (pers.temaPrincipal === 'intergalactic' ? 'intergalactic' : 'viperion');
+    const temaW = pers.webTema || (pers.temaPrincipal === 'intergalactic' ? 'intergalactic' : 'natal');
     const urlMenuWeb = `${baseWeb}/app/menu?tema=${encodeURIComponent(temaW)}&pref=${encodeURIComponent(pref)}`;
     const urlArcadeWeb = `${baseWeb}/app/jogos?tema=${encodeURIComponent(temaW)}`;
     const buttons = [
       botaoLista('📂 CATEGORIAS DO MENU ✦', secoesLista),
-      botaoUrl('🌐 ABRIR MENU INTERATIVO WEB', urlMenuWeb),
+      botaoUrl('🎄 MENU INTERATIVO DE NATAL', urlMenuWeb),
       botaoUrl('🎮 50 JOGOS LIVE (1v1 / 2v2)', urlArcadeWeb),
       botaoRapido('🎨 Meu Perfil VIP', `${pref}menuperfil`)
     ];
