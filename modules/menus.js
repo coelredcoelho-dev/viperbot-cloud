@@ -112,7 +112,7 @@ const CATEGORIAS = [
   },
   // === NOVA CATEGORIA v38 · ESTÚDIO DE VOZES IA (DUBLAGEM BRASILEIRA) ===
   {
-    cmd: 'menujogos100', 'menubrincadeiras100', 'menuvozes',
+    cmd: 'menuvozes',
     nome: 'Estúdio de Voz IA · Dublagem Brasileira',
     sub: '!vozluka <frase>, !vozia <Personagem>: <frase> (Peppa, Goku, Bob Esponja, Luka...) & !listavozes!',
     lista: ALL_VOZES_V38_COMMANDS
