@@ -121,6 +121,81 @@ function adicionarExifWebp(webpBuf, packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉
  * FIGURINHAS QUADRADAS CHEIAS (512x512 ESTICADAS) COM SUPORTE ATÉ 20 SEGUNDOS!
  * Ajusta automaticamente FPS/qualidade para ficar abaixo de ~950KB (limite do WhatsApp).
  */
+
+/**
+ * Injeta metadados EXIF oficiais do WhatsApp (Nome do Pacote + Autor) em qualquer figurinha WebP!
+ * Funciona 100% em Node.js puro (WebP estático e animado) para !rename e !autorename funcionarem de verdade!
+ */
+function injetarExifWebp(webpBuf, packname = 'ViperBot · ∞', author = 'ViperBot') {
+  try {
+    if (!Buffer.isBuffer(webpBuf) || webpBuf.length < 16 || webpBuf.slice(0, 4).toString('ascii') !== 'RIFF') {
+      return webpBuf;
+    }
+    const jsonObj = {
+      'sticker-pack-id': 'com.viperbot.stickers.v41',
+      'sticker-pack-name': String(packname || 'ViperBot · ∞').slice(0, 40),
+      'sticker-pack-publisher': String(author || 'ViperBot').slice(0, 40),
+      'emojis': ['✨', '🐍']
+    };
+    const jsonBuf = Buffer.from(JSON.stringify(jsonObj), 'utf8');
+    const exifHeader = Buffer.from([
+      0x49, 0x49, 0x2A, 0x00, 0x08, 0x00, 0x00, 0x00, 0x01, 0x00, 0x41, 0x57,
+      0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00
+    ]);
+    exifHeader.writeUInt32LE(jsonBuf.length, 14);
+    const exifPayload = Buffer.concat([exifHeader, jsonBuf]);
+    const padExif = exifPayload.length % 2 === 1 ? Buffer.from([0]) : Buffer.alloc(0);
+    const exifChunkHdr = Buffer.alloc(8);
+    exifChunkHdr.write('EXIF', 0, 4, 'ascii');
+    exifChunkHdr.writeUInt32LE(exifPayload.length, 4);
+    const exifChunk = Buffer.concat([exifChunkHdr, exifPayload, padExif]);
+
+    // Lê chunks existentes (remove EXIF antigo se houver e detecta se já tem VP8X!)
+    const chunks = [];
+    let offset = 12;
+    let hasVP8X = false;
+    let imgW = 512, imgH = 512;
+    while (offset + 8 <= webpBuf.length) {
+      const fourcc = webpBuf.slice(offset, offset + 4).toString('ascii');
+      const sz = webpBuf.readUInt32LE(offset + 4);
+      const paddedSz = sz + (sz % 2);
+      const end = Math.min(webpBuf.length, offset + 8 + paddedSz);
+      const fullChunk = Buffer.from(webpBuf.slice(offset, end));
+      if (fourcc === 'VP8X') {
+        hasVP8X = true;
+        // Liga o bit EXIF (bit 3 = 0x08) nas flags do VP8X!
+        if (fullChunk.length >= 9) fullChunk[8] = fullChunk[8] | 0x08;
+        chunks.push(fullChunk);
+      } else if (fourcc !== 'EXIF') {
+        chunks.push(fullChunk);
+      }
+      offset = end;
+    }
+
+    if (!hasVP8X) {
+      // Cria header VP8X com flag EXIF (0x08) e dimensões 512x512
+      const vp8x = Buffer.alloc(18);
+      vp8x.write('VP8X', 0, 4, 'ascii');
+      vp8x.writeUInt32LE(10, 4);
+      vp8x[8] = 0x08; // EXIF flag
+      const wM1 = imgW - 1, hM1 = imgH - 1;
+      vp8x[12] = wM1 & 0xFF; vp8x[13] = (wM1 >> 8) & 0xFF; vp8x[14] = (wM1 >> 16) & 0xFF;
+      vp8x[15] = hM1 & 0xFF; vp8x[16] = (hM1 >> 8) & 0xFF; vp8x[17] = (hM1 >> 16) & 0xFF;
+      chunks.unshift(vp8x);
+    }
+
+    chunks.push(exifChunk);
+    const body = Buffer.concat(chunks);
+    const riffHdr = Buffer.alloc(12);
+    riffHdr.write('RIFF', 0, 4, 'ascii');
+    riffHdr.writeUInt32LE(4 + body.length, 4);
+    riffHdr.write('WEBP', 8, 4, 'ascii');
+    return Buffer.concat([riffHdr, body]);
+  } catch {
+    return webpBuf;
+  }
+}
+
 async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur = 30, packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉 · ∞', author = 'Coelred' } = {}) {
   if (!comandoExiste('ffmpeg')) {
     throw new Error('ffmpeg não instalado! No Termux rode: pkg install -y ffmpeg');
@@ -338,7 +413,7 @@ async function aplicarEfeitoImagem(buffer, efeito, ext = 'jpg') {
     await rodarBinarioSeguro('ffmpeg', [
       '-nostdin', '-y', '-i', inPath, '-vframes', '1', '-vf', filtro, outPath
     ], 25000);
-    return fs.readFileSync(outPath);
+    return injetarExifWebp(fs.readFileSync(outPath), packname, author);
   } finally {
     limparArquivo(inPath);
     limparArquivo(outPath);
@@ -1190,9 +1265,37 @@ async function baixarMidiaRapido(alvo, tipo = 'mp4') {
   }
 
   // Em servidores nuvem (Render), tenta APIs públicas rápidas primeiro quando temos videoId do YouTube!
+  // Links diretos de Instagram / Twitter / Facebook / Pinterest -> tenta Cobalt + Relays públicos em paralelo antes do yt-dlp!
+  if (ehLink && /(instagram\.com|twitter\.com|x\.com|facebook\.com|fb\.watch|pin\.it|pinterest\.com)/i.test(query)) {
+    const socialCalls = [
+      baixarViaCobalt(query, tipo, meta),
+      axios.get(`https://api.siputzx.my.id/api/d/igdl?url=${encodeURIComponent(query)}`, { timeout: 9000 }).then(async ({ data }) => {
+        const u = data?.data?.[0]?.url || data?.data?.url;
+        if (!u) throw new Error('sem');
+        const r = await axios.get(u, { responseType: 'arraybuffer', timeout: 22000 });
+        const b = Buffer.from(r.data);
+        if (b.length < 5000) throw new Error('peq');
+        return { buffer: b, mimetype: tipo === 'mp3' ? 'audio/mpeg' : 'video/mp4', titulo: 'Mídia Social', autor: 'Social HD', url: query };
+      }),
+      axios.get(`https://delirius-apiofc.vercel.app/download/instagram?url=${encodeURIComponent(query)}`, { timeout: 9000 }).then(async ({ data }) => {
+        const u = data?.data?.[0]?.url || data?.result?.[0]?.url;
+        if (!u) throw new Error('sem');
+        const r = await axios.get(u, { responseType: 'arraybuffer', timeout: 22000 });
+        const b = Buffer.from(r.data);
+        if (b.length < 5000) throw new Error('peq');
+        return { buffer: b, mimetype: tipo === 'mp3' ? 'audio/mpeg' : 'video/mp4', titulo: 'Instagram HD', autor: 'Instagram', url: query };
+      })
+    ].map(p => p.then(r => { if (r?.buffer && r.buffer.length > 5000) return r; throw new Error('vazio'); }));
+    try {
+      const hitSoc = await Promise.any(socialCalls);
+      if (hitSoc) return hitSoc;
+    } catch {}
+  }
+
+  // Em servidores nuvem (Render), dispara TODOS os relays rápidos em PARALELO tanto para MP4 quanto para MP3!
   if (meta.id && (process.env.RENDER || process.env.CLOUD === '1')) {
     if (tipo === 'mp4') {
-      const fastVid = await baixarViaCobalt(urlAlvo, 'mp4', meta) || await baixarViaApiPublicaYT(urlAlvo, 'mp4', meta);
+      const fastVid = await baixarVideoFallbackOnline(meta.id, urlAlvo, meta);
       if (fastVid) return fastVid;
     } else {
       try {
@@ -1526,7 +1629,7 @@ async function editarVideoRapido(buffer, modo, { ext = 'mp4', inicio = 0, duraca
     }
 
     await rodarBinarioSeguro('ffmpeg', args, 60000);
-    return fs.readFileSync(outPath);
+    return injetarExifWebp(fs.readFileSync(outPath), packname, author);
   } finally {
     limparArquivo(inPath);
     limparArquivo(outPath);
@@ -1583,29 +1686,110 @@ async function compilarTweetVideoGif(overlayPngBuf, videoBuf, { x, y, w, h, tota
 /**
  * PESQUISA UM PACK DE FIGURINHAS REAL NA WEB (Bing/Pinterest Stickers -> converte 4-5 em WebP prontos!)
  */
-async function buscarPackFigurinhas(termo, qtd = 5, { packname = 'ViperBot Pack', author = 'ViperBot' } = {}) {
-  const q = String(termo || '').trim();
-  if (!q) return [];
+async function coletarUrlsImagensWeb(termoBusca, maxUrls = 18) {
+  const q = String(termoBusca || '').trim();
   const urls = [];
+  const addU = (u) => {
+    if (!u || !/^https?:\/\//i.test(u)) return;
+    if (/bing\.com\/rp|microsoft\.com|gstatic\.com|w3\.org/i.test(u)) return;
+    if (!urls.includes(u)) urls.push(u);
+  };
+
+  // 1. Bing Images (3 padrões de extração!)
   try {
-    const { data: html } = await axios.get(`https://www.bing.com/images/search?q=${encodeURIComponent(q + ' sticker figurinha whatsapp png')}&form=HDRSC2&first=1`, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'Accept-Language': 'pt-BR,pt;q=0.9' },
-      timeout: 9000
+    const { data: html } = await axios.get(`https://www.bing.com/images/search?q=${encodeURIComponent(q)}&form=HDRSC2&first=1`, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36', 'Accept-Language': 'pt-BR,pt;q=0.9' },
+      timeout: 7500
     });
-    const reMurl = /murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g;
-    let m;
-    while ((m = reMurl.exec(html)) !== null) {
-      const u = m[1].replace(/\\u002f/gi, '/');
-      if (!/bing\.com|microsoft\.com|gstatic\.com/i.test(u)) urls.push(u);
-      if (urls.length >= 16) break;
+    for (const rx of [/murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g, /"murl":"(https?:\/\/[^"]+?)"/g, /turl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g]) {
+      let m;
+      while ((m = rx.exec(html)) !== null) {
+        addU(m[1].replace(/\\u002f/gi, '/').replace(/\\\//g, '/'));
+        if (urls.length >= maxUrls) break;
+      }
+      if (urls.length >= maxUrls) break;
     }
   } catch {}
 
+  // 2. DuckDuckGo Images fallback (se Bing retornou pouco!)
+  if (urls.length < 4) {
+    try {
+      const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
+      const rTok = await axios.get(`https://duckduckgo.com/?q=${encodeURIComponent(q)}&iax=images&ia=images`, { headers: { 'User-Agent': ua }, timeout: 6500 });
+      const vqd = String(rTok.data || '').match(/vqd=["']?([0-9-]+)["']?/)?.[1];
+      if (vqd) {
+        const { data: ddg } = await axios.get('https://duckduckgo.com/i.js', {
+          params: { l: 'br-pt', o: 'json', q, vqd, f: ',,,', p: '1' },
+          headers: { 'User-Agent': ua, Referer: 'https://duckduckgo.com/' },
+          timeout: 7000
+        });
+        for (const it of (ddg?.results || []).slice(0, maxUrls)) {
+          addU(it.image || it.thumbnail);
+        }
+      }
+    } catch {}
+  }
+
+  return urls;
+}
+
+async function buscarPinterestSearch(termo, qtd = 1) {
+  const q = String(termo || 'aesthetic').trim();
+  const resBuffers = [];
+  const urls = [];
+
+  // 1. Relays dedicados do Pinterest Search (retornam pins reais i.pinimg.com!)
+  for (const ep of [
+    `https://delirius-apiofc.vercel.app/search/pinterestv2?text=${encodeURIComponent(q)}`,
+    `https://api.siputzx.my.id/api/s/pinterest?query=${encodeURIComponent(q)}`,
+    `https://api.vreden.my.id/api/pinterest?query=${encodeURIComponent(q)}`
+  ]) {
+    try {
+      const { data } = await axios.get(ep, { headers: { 'User-Agent': 'ViperBot/41.0' }, timeout: 7500 });
+      const arr = Array.isArray(data?.data) ? data.data : (Array.isArray(data?.result) ? data.result : []);
+      for (const item of arr) {
+        const u = typeof item === 'string' ? item : (item.image || item.images_url || item.url || item.pin);
+        if (u && /^https?:\/\//i.test(u) && !urls.includes(u)) urls.push(u);
+      }
+      if (urls.length >= 6) break;
+    } catch {}
+  }
+
+  // 2. Complemento via Bing/DDG com filtro Pinterest
+  if (urls.length < qtd + 2) {
+    const webU = await coletarUrlsImagensWeb(`${q} site:pinterest.com OR pinterest aesthetic`, 12);
+    for (const u of webU) if (!urls.includes(u)) urls.push(u);
+  }
+  if (urls.length < qtd) {
+    const webU2 = await coletarUrlsImagensWeb(`${q} aesthetic hd`, 10);
+    for (const u of webU2) if (!urls.includes(u)) urls.push(u);
+  }
+
+  const embaralhadas = urls.slice(0, 12).sort(() => Math.random() - 0.5);
+  for (const u of embaralhadas) {
+    if (resBuffers.length >= qtd) break;
+    const hit = await baixarBufferImagemUrl(u, 7000);
+    if (hit?.buffer) resBuffers.push({ ...hit, fonte: /pinimg/i.test(u) ? 'Pinterest HD' : 'Pinterest / Web' });
+  }
+  return resBuffers;
+}
+
+async function buscarPackFigurinhas(termo, qtd = 5, { packname = 'ViperBot Pack', author = 'ViperBot' } = {}) {
+  const q = String(termo || '').trim();
+  if (!q) return [];
+  const lim = Math.max(1, Math.min(8, Number(qtd) || 5));
+  let urls = await coletarUrlsImagensWeb(`${q} sticker png`, 18);
+  if (urls.length < lim) {
+    const extra = await coletarUrlsImagensWeb(`${q} meme fofo`, 14);
+    for (const u of extra) if (!urls.includes(u)) urls.push(u);
+  }
+  urls = urls.slice(0, 18).sort(() => Math.random() - 0.5);
+
   const stickers = [];
   for (const u of urls) {
-    if (stickers.length >= qtd) break;
+    if (stickers.length >= lim) break;
     try {
-      const hit = await baixarBufferImagemUrl(u, 7000);
+      const hit = await baixarBufferImagemUrl(u, 6500);
       if (!hit?.buffer) continue;
       const ext = hit.mimetype.includes('png') ? 'png' : 'jpg';
       const webp = await criarStickerRapido(hit.buffer, { ext, animado: false, packname: `${packname} · ${q.slice(0, 16)}`, author });
@@ -1619,6 +1803,9 @@ module.exports = {
   comandoExiste,
   rodarBinarioSeguro,
   criarStickerRapido,
+  injetarExifWebp,
+  buscarPinterestSearch,
+  coletarUrlsImagensWeb,
   criarStickerComSom,
   aplicarEfeitoAudio,
   aplicarEfeitoImagem,

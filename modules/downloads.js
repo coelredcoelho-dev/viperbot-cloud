@@ -7,6 +7,7 @@ const {
   buscarYouTubeRapido,
   baixarMidiaRapido,
   buscarImagemWebReal,
+  buscarPinterestSearch,
   buscarGifWebReal,
   buscarTikTokSearch,
   buscarPackFigurinhas
@@ -15,6 +16,7 @@ const { gerarCardPlayMusica } = require('../utils/cardsV23');
 const { svgToPng, escRich } = require('../utils/graphics');
 const { gerarCardTikTokAudioV32 } = require('../utils/cardsV32');
 const { gerarCardPlayNeonV33, decodificarEntidadesHtml } = require('../utils/cardsV33');
+const { getAutoRenameUser } = require('./figurinhasProV41');
 const { apiGetJson, apiGetBuffer } = require('../utils/apiClient');
 
 const DOWNLOAD_COMMANDS = [
@@ -38,7 +40,7 @@ const DOWNLOAD_COMMANDS = [
   'wallpaper', 'wallpapernatal', 'wallpapermiraculous', 'wallpaperluka', 'wallpaperparis', 'wallpaperanime',
   'wallpaperneve', 'wallpapergamer', 'wallpaperespaco', 'wallpaperdark', 'wallpaperpastel',
   'letramusica', 'cifra', 'mediafire', 'gdrive', 'apkdl',
-  'ytinfo', 'capamusica', 'baixarimagem', 'buscarimagem', 'foto', 'img', 'extratorlink', 'audionota', 'videocurto'
+  'ytinfo', 'capamusica', 'baixarimagem', 'buscarimagem', 'foto', 'img', 'pinterest', 'pinsearch', 'pinterestsearch', 'extratorlink', 'audionota', 'videocurto'
 ];
 
 const AUDIO_CMDS = new Set([
@@ -211,7 +213,7 @@ async function handleDownloads(cmd, ctx) {
     return true;
   }
 
-  if (['baixarimagem', 'buscarimagem', 'foto', 'img', 'pinterest'].includes(cmd)) {
+  if (['baixarimagem', 'buscarimagem', 'foto', 'img', 'pinterest', 'pinsearch', 'pinterestsearch', 'pinterest'].includes(cmd)) {
     const termo = query || (cmd === 'pinterest' ? 'miraculous aesthetic paris' : 'paris eiffel tower night');
     // Se enviou link direto do Pinterest (pin.it / pinterest.com), tenta baixar mídia real do link!
     if (cmd === 'pinterest' && /^https?:\/\//i.test(termo)) {
@@ -222,7 +224,8 @@ async function handleDownloads(cmd, ctx) {
       } catch {}
     }
     try {
-      const hit = await buscarImagemWebReal(termo, { modoPinterest: cmd === 'pinterest' });
+      const ehPin = ['pinterest', 'pinsearch', 'pinterestsearch'].includes(cmd);
+      const hit = ehPin ? ((await buscarPinterestSearch(termo, 1))[0] || await buscarImagemWebReal(termo, { modoPinterest: true })) : await buscarImagemWebReal(termo, { modoPinterest: false });
       if (hit?.buffer) {
         await sock.sendMessage(from, {
           image: hit.buffer,
@@ -300,6 +303,15 @@ async function handleDownloads(cmd, ctx) {
 
   // ==================== 1. FIGURINHAS QUADRADAS CHEIAS (512x512) + VÍDEOS COM SOM ====================
   if (STICKER_CMDS.has(cmd)) {
+    // Se mandar !fig 5 (número sem mídia), envia 5 figurinhas aleatórias divertidas!
+    if (cmd === 'fig' && /^\d+$/.test(query.trim())) {
+      const qN = Math.max(1, Math.min(6, parseInt(query.trim(), 10) || 3));
+      const { packname: pkA, author: auA } = getAutoRenameUser(sender, pushName);
+      const packs = await buscarPackFigurinhas(escolher(['meme engraçado', 'gato fofo', 'anime reação', 'desenho meme']), qN, { packname: pkA, author: auA });
+      for (const w of packs) await sock.sendMessage(from, { sticker: w }, { quoted: msg });
+      if (!packs.length) await sock.sendMessage(from, { text: decorarNatal('🎭 Figurinhas', 'Responda uma foto/vídeo com *!s* ou tente *!figgatos 4*!') }, { quoted: msg });
+      return true;
+    }
     const midia = await baixarMidiaDaMensagem(msg);
     if (!midia) {
       await sock.sendMessage(from, {
@@ -308,8 +320,7 @@ async function handleDownloads(cmd, ctx) {
       return true;
     }
 
-    let packname = 'ViperBot · ∞';
-    let author = pushName || 'Coelred';
+    let { packname, author } = getAutoRenameUser(sender, pushName);
     if (query.includes('|')) {
       const [p, a] = query.split('|').map(x => x.trim());
       if (p) packname = p.slice(0, 30);

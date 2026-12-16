@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "40.0.0",
-  "description": "ViperBot v40.0 - Velocidade Turbo (!vozia/!vozluka 2-4s + voz jovem Luka), Combo de Comandos (&&), Whitelist Global Todos os Grupos, Galeria Luka no WebApp, !dino com Botoes, Brincadeiras Pro + Tinder 2.0 + 32 Analises & Pets v2.3 Completo",
+  "version": "41.0.0",
+  "description": "ViperBot v41.0 - Kwamis Canonicos 20 Personalidades + Vinculo Real Sobe/Desce, Pets 36 Especies (Dragao/Leviata/Fenix) com Fotos Reais da Web + Revive 1k/3k/5k, 39 Comandos Figurinhas Pro (EXIF/RmBg/BratAnimado/EmojiMix), 18 Itens !compraritem, Pinterest Search, 50 Jogos Live & Luka no Site",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

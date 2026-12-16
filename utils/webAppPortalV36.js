@@ -129,7 +129,7 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="${t.bg1}" />
 <meta property="og:title" content="${t.title} · Menu Interativo" />
-<meta property="og:description" content="Explore todos os comandos, pesquise em tempo real e jogue 37 jogos live no ViperBot v40!" />
+<meta property="og:description" content="Explore todos os comandos, pesquise em tempo real e jogue 37 jogos live no ViperBot v41!" />
 <meta property="og:image" content="${posterUrl}" />
 <title>${t.title} · Menu Interativo v39</title>
 <style>
@@ -266,29 +266,26 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
   </div>
 
   <div class="hero">
-    ${isInter
-      ? `<img class="hero-bg" src="/assets/menu_intergalactic.jpg" alt="Intergalactic" />`
-      : `<video class="hero-bg" autoplay loop muted playsinline poster="/assets/menu_luka_poster.jpg"><source src="/assets/menu_luka.mp4" type="video/mp4" /></video>`
-    }
+    <img class="hero-bg" src="${isInter ? '/assets/menu_intergalactic.jpg' : '/assets/luka_gallery/luka_2.jpg'}" onerror="this.src='/assets/menu_luka_poster.jpg'" alt="Luka Couffaine · ViperBot" />
     <div class="hero-grad"></div>
     <div class="hero-top-row">
-      <span class="hero-tag">🐍 VIPERION · v40 TURBO</span>
+      <span class="hero-tag">🐍 VIPERION · v41 TURBO</span>
       <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
     </div>
     <div class="hero-body">
-      <h2>ViperBot v40</h2>
+      <h2>ViperBot v41</h2>
       <p>Toque em qualquer comando para ver detalhes, copiar ou enviar direto pro WhatsApp — e teste o novo Estúdio de Vozes BR (!vozluka / !vozia)!</p>
       <div class="hero-chips">
         <span class="chip" id="chipCats">📂 Categorias</span>
         <span class="chip">🎙️ Voz IA BR</span>
-        <a class="chip glow" href="/app/jogos?tema=${tema}">🎮 Abrir 45 Jogos Live →</a>
+        <a class="chip glow" href="/app/jogos?tema=${tema}">🎮 Abrir 50 Jogos Live →</a>
       </div>
     </div>
   </div>
 
   <div class="luka-strip" id="lukaGallery">
-    <img class="luka-thumb sel" src="/assets/menu_luka_poster.jpg" title="Vídeo Luka" onclick="trocarCapaHero('video',this)" alt="Luka Intro" />
-    <img class="luka-thumb" src="/assets/luka_gallery/luka_2.jpg" title="Luka Violão" onclick="trocarCapaHero('/assets/luka_gallery/luka_2.jpg',this)" alt="Luka 1" />
+    <img class="luka-thumb sel" src="/assets/luka_gallery/luka_2.jpg" title="Luka Violão" onclick="trocarCapaHero('/assets/luka_gallery/luka_2.jpg',this)" alt="Luka 1" />
+    <img class="luka-thumb" src="/assets/menu_luka_poster.jpg" title="Vídeo Luka" onclick="trocarCapaHero('video',this)" alt="Luka Intro" /> title="Luka Violão" onclick="trocarCapaHero('/assets/luka_gallery/luka_2.jpg',this)" alt="Luka 1" />
     <img class="luka-thumb" src="/assets/luka_gallery/luka_1.jpg" title="Luka Noite" onclick="trocarCapaHero('/assets/luka_gallery/luka_1.jpg',this)" alt="Luka 2" />
     <img class="luka-thumb" src="/assets/luka_gallery/luka_4.jpg" title="Viperion" onclick="trocarCapaHero('/assets/luka_gallery/luka_4.jpg',this)" alt="Viperion" />
     <img class="luka-thumb" src="/assets/luka_gallery/luka_3.jpg" title="Luka & Sass" onclick="trocarCapaHero('/assets/luka_gallery/luka_3.jpg',this)" alt="Luka Sass" />
@@ -464,7 +461,7 @@ function renderArcadeHubHtml({ tema = 'viperion' } = {}) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-<title>ViperBot Arcade · 45 Jogos em Tempo Real</title>
+<title>ViperBot Arcade · 50 Jogos em Tempo Real</title>
 <style>
   :root { --bg1:${t.bg1}; --bg2:${t.bg2}; --card:${t.card}; --border:${t.border}; --acc:${t.acc}; --acc2:${t.acc2}; }
   * { box-sizing:border-box; }
@@ -496,15 +493,16 @@ function renderArcadeHubHtml({ tema = 'viperion' } = {}) {
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>🎮 ViperBot Arcade · 45 Jogos Live</h1>
+    <h1>🎮 ViperBot Arcade · 50 Jogos Live</h1>
     <a class="back" href="/app/menu?tema=${tema}">← Menu Web</a>
   </div>
-  <div class="hero">
-    <h2>Gráficos Reais em Tempo Real · 1v1, 2v2 & Solo</h2>
-    <p>Toque em <b>Jogar</b> para jogar na hora ou em <b>Sala Live</b> para criar uma sala multiplayer e mandar o link direto no grupo do WhatsApp!</p>
+  <div class="hero" style="position:relative;overflow:hidden;min-height:155px;display:flex;flex-direction:column;justify-content:flex-end;">
+    <img src="/assets/luka_gallery/luka_4.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.35;pointer-events:none;" alt="Viperion Arcade" />
+    <div style="position:relative;z-index:2;"><h2>🐍 ViperBot Arcade · 50 Jogos em Tempo Real</h2>
+    <p>Toque em <b>Jogar</b> para jogar a 60fps ou em <b>Sala Live</b> para criar uma sala 1v1/2v2 e mandar o link direto no WhatsApp!</p></div>
   </div>
   <div class="filters" id="fltBar">
-    <button class="flt active" onclick="setFlt('todos',this)">🌟 Todos (45)</button>
+    <button class="flt active" onclick="setFlt('todos',this)">🌟 Todos (50)</button>
     <button class="flt" onclick="setFlt('1v1',this)">⚔️ 1v1 Multiplayer</button>
     <button class="flt" onclick="setFlt('2v2',this)">👥 2v2 Equipes</button>
     <button class="flt" onclick="setFlt('arcade',this)">🕹️ Arcade 60fps</button>

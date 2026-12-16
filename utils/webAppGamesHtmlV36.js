@@ -1053,6 +1053,103 @@ function iniciarJogo(){
     setStatus('🔥 Escolha sua carta elemental para o duelo!'); renderC(); return;
   }
 
+  // ==================== 5 NOVOS JOGOS LIVE v41 (TOTAL 50 JOGOS!) ====================
+  if (SLUG === 'pacviper') {
+    const cw=360, ch=360, N=9, S=40;
+    st.innerHTML='<canvas id="cv" width="'+cw+'" height="'+ch+'"></canvas><div class="dpad"><div></div><button onclick="window._pv(0,-1)">▲</button><div></div><button onclick="window._pv(-1,0)">◀</button><button onclick="window._pv(0,1)">▼</button><button onclick="window._pv(1,0)">▶</button></div>';
+    const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+    let px=1, py=1, gx=7, gy=7, dots=new Set(), dead=false;
+    for(let r=0;r<N;r++) for(let c=0;c<N;c++) if((r+c)%3!==0) dots.add(r+','+c);
+    dots.delete('1,1');
+    const draw=()=>{
+      ctx.fillStyle='#02080d'; ctx.fillRect(0,0,cw,ch);
+      dots.forEach(k=>{ const [r,c]=k.split(',').map(Number); ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(c*S+20,r*S+20,5,0,Math.PI*2); ctx.fill(); });
+      ctx.fillStyle='#48f5c7'; ctx.beginPath(); ctx.arc(px*S+20,py*S+20,15,0.2,Math.PI*1.9); ctx.lineTo(px*S+20,py*S+20); ctx.fill();
+      ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(gx*S+20,gy*S+20,14,0,Math.PI*2); ctx.fill();
+    };
+    window._pv=(dx,dy)=>{
+      if(dead) return;
+      px=Math.max(0,Math.min(N-1,px+dx)); py=Math.max(0,Math.min(N-1,py+dy));
+      if(dots.has(py+','+px)){ dots.delete(py+','+px); setScore(scoreAtual+25); beep(680,0.05); }
+      if(Math.random()<0.65){ if(gx<px)gx++; else if(gx>px)gx--; else if(gy<py)gy++; else if(gy>py)gy--; }
+      if(px===gx&&py===gy){ dead=true; beep(160,0.25,'sawtooth'); setStatus('👻 O fantasma te pegou! Score: '+scoreAtual); }
+      else if(dots.size===0){ dead=true; beep(820,0.2); setStatus('🏆 TODAS AS NOTAS COLETADAS! Score: '+scoreAtual); }
+      draw();
+    };
+    setStatus('🟡 Coma todas as notas fugindo do fantasma rosa!'); draw(); return;
+  }
+
+  if (SLUG === 'neonjump' || SLUG === 'dodgeballs') {
+    const cw=360, ch=400;
+    st.innerHTML='<canvas id="cv" width="'+cw+'" height="'+ch+'"></canvas>';
+    const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+    if (SLUG === 'neonjump') {
+      let px=180, py=280, vy=-10, plats=Array.from({length:7},(_,i)=>({x:30+Math.random()*230,y:60+i*52,w:72})), dead=false;
+      const setX=(cx)=>{ const r=cv.getBoundingClientRect(); px=Math.max(12,Math.min(cw-12,(cx-r.left)*(cw/r.width))); };
+      cv.onmousemove=(e)=>setX(e.clientX); cv.ontouchmove=(e)=>{ e.preventDefault(); setX(e.touches[0].clientX); };
+      setStatus('⬆️ Arraste pro lado para pular nas plataformas!');
+      const tick=()=>{
+        if(!dead){
+          vy+=0.38; py+=vy;
+          if(vy>0) plats.forEach(p=>{ if(px>p.x-8&&px<p.x+p.w+8&&py+14>=p.y&&py+14<=p.y+16){ vy=-10.8; beep(620,0.06); } });
+          if(py<160){ const d=160-py; py=160; setScore(scoreAtual+Math.round(d)); plats.forEach(p=>{ p.y+=d; if(p.y>ch){ p.y=10; p.x=20+Math.random()*250; } }); }
+          if(py>ch+20){ dead=true; beep(150,0.25,'sawtooth'); setStatus('💥 Caiu! Altura alcançada: '+scoreAtual); }
+        }
+        ctx.fillStyle='#02080d'; ctx.fillRect(0,0,cw,ch);
+        ctx.fillStyle='#38bdf8'; plats.forEach(p=>ctx.fillRect(p.x,p.y,p.w,10));
+        ctx.fillStyle='#48f5c7'; ctx.beginPath(); ctx.arc(px,py,14,0,Math.PI*2); ctx.fill();
+        if(!dead) loopId=requestAnimationFrame(tick);
+      };
+      loopId=requestAnimationFrame(tick); return;
+    }
+    let px=180, py=200, balls=Array.from({length:5},()=>({x:Math.random()*320+20,y:30,vx:(Math.random()<0.5?3:-3),vy:3.2+Math.random()*2})), frame=0, dead=false;
+    const setP=(cx,cy)=>{ const r=cv.getBoundingClientRect(); px=Math.max(16,Math.min(cw-16,(cx-r.left)*(cw/r.width))); py=Math.max(16,Math.min(ch-16,(cy-r.top)*(ch/r.height))); };
+    cv.onmousemove=(e)=>setP(e.clientX,e.clientY); cv.ontouchmove=(e)=>{ e.preventDefault(); setP(e.touches[0].clientX,e.touches[0].clientY); };
+    setStatus('🟣 Arraste seu núcleo desviando das esferas!');
+    const tick=()=>{
+      frame++; if(frame%15===0&&!dead) setScore(scoreAtual+10);
+      if(frame%180===0) balls.push({x:20,y:20,vx:3.6,vy:3.6});
+      ctx.fillStyle='#02080d'; ctx.fillRect(0,0,cw,ch);
+      balls.forEach(b=>{
+        b.x+=b.vx; b.y+=b.vy; if(b.x<12||b.x>cw-12) b.vx*=-1; if(b.y<12||b.y>ch-12) b.vy*=-1;
+        ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(b.x,b.y,12,0,Math.PI*2); ctx.fill();
+        if(Math.hypot(px-b.x,py-b.y)<24){ dead=true; beep(150,0.25,'sawtooth'); setStatus('💥 Atingido! Sobreviveu: '+scoreAtual+' pts!'); }
+      });
+      ctx.fillStyle='#48f5c7'; ctx.beginPath(); ctx.arc(px,py,14,0,Math.PI*2); ctx.fill();
+      if(!dead) loopId=requestAnimationFrame(tick);
+    };
+    loopId=requestAnimationFrame(tick); return;
+  }
+
+  if (SLUG === 'mathrush2v2') {
+    let tempo=30, sc=0, ans=0;
+    const nova=()=>{
+      const a=Math.floor(Math.random()*16)+3, b=Math.floor(Math.random()*14)+2, op=Math.random()<0.5?'+':'×';
+      ans = op==='+' ? a+b : a*b;
+      const ops=[ans,ans+2,ans-1,ans+4].sort(()=>Math.random()-0.5);
+      st.innerHTML='<div style="text-align:center;"><div style="color:#48f5c7;font-weight:800;">⏱️ '+tempo+'s restantes</div><h2 style="font-size:38px;margin:14px 0;">'+a+' '+op+' '+b+' = ?</h2><div class="controls">'+ops.map(o=>'<button class="gbtn primary" onclick="window._mr('+o+')">'+o+'</button>').join('')+'</div></div>';
+    };
+    window._mr=(v)=>{ if(tempo<=0) return; if(v===ans){ sc+=100; beep(740,0.07); } else { sc=Math.max(0,sc-30); beep(180,0.12,'sawtooth'); } setScore(sc); nova(); };
+    setStatus('⚡ Resolva o máximo de contas em 30s!'); nova();
+    loopId=setInterval(()=>{ tempo--; if(tempo<=0){ clearInterval(loopId); setStatus('🏆 Fim do Math Rush! Pontuação: '+sc+' pts!'); } }, 1000);
+    return;
+  }
+
+  if (SLUG === 'wordchain') {
+    const usadas=new Set(['VIPERION']); let ultima='VIPERION';
+    const renderW=()=>{
+      const l=ultima[ultima.length-1];
+      st.innerHTML='<div style="text-align:center;"><div style="color:#94a3b8;font-size:14px;">Palavra atual:</div><h2 style="color:#48f5c7;font-size:32px;margin:8px 0;">'+ultima+'</h2><div style="margin-bottom:10px;">Digite uma palavra começando com <b style="color:#facc15;font-size:22px;">'+l+'</b></div><input class="ginp" id="wcInp" placeholder="Sua palavra..." /><div class="controls"><button class="gbtn primary" onclick="window._wc()">Enviar</button></div></div>';
+    };
+    window._wc=()=>{
+      const v=(document.getElementById('wcInp').value||'').toUpperCase().replace(/[^A-Z]/g,'');
+      const l=ultima[ultima.length-1];
+      if(v.length<3||v[0]!==l||usadas.has(v)){ beep(180,0.12,'sawtooth'); setStatus('❌ Precisa começar com "'+l+'", ter 3+ letras e não repetir!'); return; }
+      usadas.add(v); ultima=v; setScore(scoreAtual+50, (usadas.size-1)+' PALAVRAS'); beep(700,0.08); setStatus('✅ Boa! Próxima letra: '+v[v.length-1]); renderW();
+    };
+    setStatus('🔗 Forme a maior corrente de palavras!'); renderW(); return;
+  }
+
   // ==================== PALAVRAS, QUIZ, DIGITAÇÃO, PPT, MATEMÁTICA & BLACKJACK ====================
   if (SLUG === 'termo') {
     const words=['COBRA','SONHO','FESTA','NOITE','PRAIA','MAGIA','CHUVA','MUNDO','ASTRO','PODER','JOGOS','TEMPO'];

@@ -51,7 +51,13 @@ const GAMES_CATALOG_V36 = [
   { slug: 'fruitslice',   nome: 'Cyber Crystal Slice',     cat: 'arcade',    modos: ['solo'],        icone: '⚔️', desc: 'Deslize o dedo para fatiar cristais no ar sem encostar nas bombas!' },
   { slug: 'guitarviper',  nome: 'Guitar Hero Viper',       cat: 'arcade',    modos: ['solo'],        icone: '🎸', desc: 'Toque nas 4 cordas da guitarra do Luka quando as notas cruzarem a linha!' },
   { slug: 'cartaselem',   nome: 'Duelo Elemental 1v1',     cat: 'tabuleiro', modos: ['1v1', 'solo'], icone: '🔥', desc: 'Batalha estratégica de cartas elementais (Fogo, Água, Planta, Raio, Sombra)!' },
-  { slug: 'escapemeteor', nome: 'Chuva de Meteoros 60fps', cat: 'arcade',    modos: ['solo'],        icone: '☄️', desc: 'Desvie de meteoros e colete estrelas de energia na órbita!' }
+  { slug: 'escapemeteor', nome: 'Chuva de Meteoros 60fps', cat: 'arcade',    modos: ['solo'],        icone: '☄️', desc: 'Desvie de meteoros e colete estrelas de energia na órbita!' },
+  // 5 NOVOS JOGOS LIVE v41 (Total: 50 Jogos em Tempo Real!)
+  { slug: 'pacviper',     nome: 'Pac-Viper Neon',          cat: 'arcade',    modos: ['solo'],        icone: '🟡', desc: 'Coma todas as notas musicais no labirinto fugindo dos fantasmas!' },
+  { slug: 'neonjump',     nome: 'Neon Sky Jump',           cat: 'arcade',    modos: ['solo'],        icone: '⬆️', desc: 'Pule de plataforma em plataforma subindo o mais alto possível!' },
+  { slug: 'mathrush2v2',  nome: 'Math Rush 2v2',           cat: 'palavras',  modos: ['2v2', '1v1', 'solo'], icone: '⚡', desc: 'Corrida de contas relâmpago em 30s — Equipe A vs Equipe B!' },
+  { slug: 'dodgeballs',   nome: 'Arena Dodge 60fps',       cat: 'arcade',    modos: ['solo'],        icone: '🟣', desc: 'Desvie de esferas quicando cada vez mais rápido na arena neon!' },
+  { slug: 'wordchain',    nome: 'Corrente de Palavras',    cat: 'palavras',  modos: ['1v1', 'solo'], icone: '🔗', desc: 'Digite uma palavra que comece com a última letra antes do tempo zerar!' }
 ];
 
 const GAME_BY_SLUG = new Map(GAMES_CATALOG_V36.map(g => [g.slug, g]));

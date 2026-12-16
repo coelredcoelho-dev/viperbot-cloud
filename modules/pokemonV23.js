@@ -6,7 +6,7 @@ const { gerarCardPokedexNacionalV36: gerarCardPokedex } = require('../utils/card
 const { gerarCardPokemonSpawnV32, gerarCardQuemEssePokemonV32 } = require('../utils/cardsV32');
 
 const ALL_POKEMON_V23_COMMANDS = [
-  'menupokemon', 'pokemon', 'carteirapokemon', 'pokedex', 'meuspokemons', 'verpokemon', 'buscarpokemon', 'apelidopokemon',
+  'sistempokemon', 'menupokemon', 'pokemon', 'carteirapokemon', 'pokedex', 'meuspokemons', 'verpokemon', 'buscarpokemon', 'apelidopokemon',
   'capturar', 'pegar', 'spawnar', 'procurarpokemon', 'pokespawn',
   'treinarpokemon', 'treinar', 'treino', 'coletartreino', 'cancelartreino', 'treinobooster', 'repetirtreino', 'rtreino', 'pocaoxp',
   'evoluirpokemon', 'evoluir', 'batalhapokemon', 'duelopokemon', 'doarpokemon',
@@ -158,7 +158,25 @@ async function detectarRespostaQuizPokemon(sock, from, msg, sender, pushName, te
 
   if (normPk(texto) === normPk(qz.poke.nome)) {
     quizPokeAtivos.delete(from);
-    const db = loadDB('pokemon_treinadores_v23', {});
+    if (cmd === 'sistempokemon') {
+    const { verificarAdmin } = require('./personalizar');
+    if (!(await verificarAdmin(sock, from, sender, msg))) {
+      await sock.sendMessage(from, { text: decorarNatal('🔒 Somente ADMs', 'Apenas ADMs podem ativar/desativar o sistema Pokémon neste grupo!') }, { quoted: msg });
+      return true;
+    }
+    const cfg = loadDB('sistempokemon_cfg_v41', {});
+    const novo = args[0] === '0' || args[0] === 'off' ? false : (args[0] === '1' || args[0] === 'on' ? true : cfg[from] === false);
+    cfg[from] = novo;
+    saveDB('sistempokemon_cfg_v41', cfg);
+    await sock.sendMessage(from, { text: decorarNatal(`⚡ Sistema Pokémon · ${novo ? 'ATIVADO 🟢' : 'DESATIVADO 🔴'}`, novo ? '✦ Sistema Pokémon liberado neste grupo!' : '🔒 Sistema Pokémon pausado neste grupo.') }, { quoted: msg });
+    return true;
+  }
+  if (loadDB('sistempokemon_cfg_v41', {})[from] === false) {
+    await sock.sendMessage(from, { text: decorarNatal('⚡ Sistema Pokémon Pausado', 'Os ADMs pausaram o sistema Pokémon neste grupo (*!sistempokemon on*).') }, { quoted: msg });
+    return true;
+  }
+
+  const db = loadDB('pokemon_treinadores_v23', {});
     const { chave, tr } = getTreinador(db, sender, pushName);
     tr.pokecoins += qz.coins;
     tr.xp += qz.xp;
@@ -185,6 +203,24 @@ async function handlePokemonV23(cmd, ctx) {
   const { sock, from, msg, sender, pushName, args } = ctx;
   if (!ALL_POKEMON_V23_COMMANDS.includes(cmd)) return false;
 
+  if (cmd === 'sistempokemon') {
+    const { verificarAdmin } = require('./personalizar');
+    if (!(await verificarAdmin(sock, from, sender, msg))) {
+      await sock.sendMessage(from, { text: decorarNatal('🔒 Somente ADMs', 'Apenas ADMs podem ativar/desativar o sistema Pokémon neste grupo!') }, { quoted: msg });
+      return true;
+    }
+    const cfg = loadDB('sistempokemon_cfg_v41', {});
+    const novo = args[0] === '0' || args[0] === 'off' ? false : (args[0] === '1' || args[0] === 'on' ? true : cfg[from] === false);
+    cfg[from] = novo;
+    saveDB('sistempokemon_cfg_v41', cfg);
+    await sock.sendMessage(from, { text: decorarNatal(`⚡ Sistema Pokémon · ${novo ? 'ATIVADO 🟢' : 'DESATIVADO 🔴'}`, novo ? '✦ Sistema Pokémon liberado neste grupo!' : '🔒 Sistema Pokémon pausado neste grupo.') }, { quoted: msg });
+    return true;
+  }
+  if (loadDB('sistempokemon_cfg_v41', {})[from] === false) {
+    await sock.sendMessage(from, { text: decorarNatal('⚡ Sistema Pokémon Pausado', 'Os ADMs pausaram o sistema Pokémon neste grupo (*!sistempokemon on*).') }, { quoted: msg });
+    return true;
+  }
+
   const db = loadDB('pokemon_treinadores_v23', {});
   const { chave: unif, tr } = getTreinador(db, sender, pushName);
   const textoArg = args.join(' ').trim();
@@ -192,7 +228,7 @@ async function handlePokemonV23(cmd, ctx) {
   const mentioned = m?.extendedTextMessage?.contextInfo?.mentionedJid?.[0] || m?.extendedTextMessage?.contextInfo?.participant || null;
 
   // ==================== 1. CARTEIRA DO TREINADOR (!carteirapokemon / !pokemon / !menupokemon) ====================
-  if (['menupokemon', 'pokemon', 'carteirapokemon'].includes(cmd)) {
+  if (['sistempokemon', 'menupokemon', 'pokemon', 'carteirapokemon'].includes(cmd)) {
     const maisForte = tr.pokemons.length ? [...tr.pokemons].sort((a, b) => (b.poder || 0) - (a.poder || 0))[0] : null;
     const shinies = tr.pokemons.filter(p => p.shiny).length;
     const barra = '🟦'.repeat(Math.min(10, Math.floor((tr.xp % 250) / 25))) + '⬜'.repeat(Math.max(0, 10 - Math.floor((tr.xp % 250) / 25)));
@@ -439,13 +475,25 @@ async function handlePokemonV23(cmd, ctx) {
   // ==================== 6. LOJA, DROP, EVOLUÇÃO, DUELO, MERCADO & SANTUÁRIO ====================
   if (['pokeshop', 'lojapokemon', 'compraritem', 'usaritem', 'comprarpokebola', 'comprarpocaoxp', 'comprarpokecoins', 'pokecoin', 'droppokemon'].includes(cmd)) {
     const itens = {
-      pokebola:     { campo: 'pokebolas',   preco: 80,   nome: 'Pokébola ⚪' },
-      greatball:    { campo: 'greatballs',  preco: 180,  nome: 'Great Ball 🔵' },
-      ultraball:    { campo: 'ultrabolas',  preco: 350,  nome: 'Ultra Ball 🟡' },
-      masterball:   { campo: 'masterbolas', preco: 2000, nome: 'Master Ball 🟤' },
-      pocaoxp:      { campo: 'pocoesXp',    preco: 250,  nome: 'Poção XP 🧪' },
-      treinobooster:{ campo: 'boosters',    preco: 400,  nome: 'Treino Booster ⚡' },
-      caixa:        { campo: 'caixas',      preco: 600,  nome: 'Caixa Misteriosa 📦' }
+      pokebola:       { campo: 'pokebolas',      preco: 80,   nome: 'Pokébola ⚪' },
+      greatball:      { campo: 'greatballs',     preco: 180,  nome: 'Great Ball 🔵' },
+      ultraball:      { campo: 'ultrabolas',     preco: 350,  nome: 'Ultra Ball 🟡' },
+      luxuryball:     { campo: 'luxuryballs',    preco: 450,  nome: 'Luxury Ball 🟣 (Bônus amizade/XP)' },
+      quickball:      { campo: 'quickballs',     preco: 320,  nome: 'Quick Ball ⚡ (Alta taxa inicial)' },
+      duskball:       { campo: 'duskballs',      preco: 340,  nome: 'Dusk Ball 🌑 (Forte p/ Sombrio/Fantasma)' },
+      diveball:       { campo: 'diveballs',      preco: 300,  nome: 'Dive Ball 🌊 (Forte p/ Água/Gelo)' },
+      masterball:     { campo: 'masterbolas',    preco: 2000, nome: 'Master Ball 🟤 (100% captura!)' },
+      pocaoxp:        { campo: 'pocoesXp',       preco: 250,  nome: 'Poção XP 🧪 (+3 Níveis)' },
+      rarecandy:      { campo: 'rarecandies',    preco: 520,  nome: 'Rare Candy 🍬 (+5 Níveis direto!)' },
+      luckyegg:       { campo: 'luckyeggs',      preco: 480,  nome: 'Lucky Egg 🥚 (2x XP nas batalhas)' },
+      coinbooster:    { campo: 'coinboosters',   preco: 460,  nome: 'Coin Booster 🪙 (2x PokéCoins)' },
+      incensoshiny:   { campo: 'incensoshiny',   preco: 750,  nome: 'Incenso Shiny ✨ (+Chance Shiny)' },
+      pedraevolucao:  { campo: 'pedrasevo',      preco: 650,  nome: 'Pedra da Evolução 💎' },
+      pocaomaxima:    { campo: 'pocoesmax',      preco: 220,  nome: 'Poção Máxima ❤️ (Cura total)' },
+      treinobooster:  { campo: 'boosters',       preco: 400,  nome: 'Treino Booster ⚡ (Finaliza treino)' },
+      caixamisteriosa:{ campo: 'caixas',         preco: 600,  nome: 'Caixa Misteriosa 📦 (Pokémon IV alto)' },
+      caixalendaria:  { campo: 'caixaslend',     preco: 2600, nome: 'Caixa Lendária 🌟 (Épico/Lendário/Mítico!)' },
+      caixa:          { campo: 'caixas',         preco: 600,  nome: 'Caixa Misteriosa 📦' }
     };
     if (cmd === 'pokecoin') {
       await sock.sendMessage(from, { text: decorarNatal('🪙 PokéCoins', `✦ Seu saldo: *${tr.pokecoins} PokéCoins*`) }, { quoted: msg });
@@ -461,6 +509,31 @@ async function handlePokemonV23(cmd, ctx) {
       gdb[unif].carteira -= qtd; tr.pokecoins += qtd;
       saveDB('golds_vida', gdb); saveDB('pokemon_treinadores_v23', db);
       await sock.sendMessage(from, { text: decorarNatal('🪙 Conversão Concluída!', `✦ *${qtd} Golds* convertidos em *+${qtd} PokéCoins*!`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'usaritem' && normPk(args[0] || '').includes('rarecandy')) {
+      const idxR = (parseInt(args[1], 10) || 1) - 1;
+      const pR = tr.pokemons[idxR];
+      if (!pR || !(tr.rarecandies > 0)) { await sock.sendMessage(from, { text: decorarNatal('🍬 Rare Candy', 'Compre no *!pokeshop* (*!compraritem rarecandy 1*) e use: *!usaritem rarecandy 1*') }, { quoted: msg }); return true; }
+      tr.rarecandies -= 1; pR.nivel += 5;
+      Object.assign(pR, calcStatsPoke(POKE_BY_ID.get(pR.dexId) || pR, pR.nivel, pR.shiny, pR.iv || 15));
+      saveDB('pokemon_treinadores_v23', db);
+      await sock.sendMessage(from, { text: decorarNatal('🍬 RARE CANDY USADO!!', `✦ *${pR.nome}* saltou *+5 níveis* para o *Nível ${pR.nivel}* (Poder: ${pR.poder})!`) }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'usaritem' && normPk(args[0] || '').includes('caixalend')) {
+      if (!(tr.caixaslend > 0)) { await sock.sendMessage(from, { text: decorarNatal('🌟 Caixa Lendária', 'Compre no *!pokeshop* (*!compraritem caixalendaria 1*)!') }, { quoted: msg }); return true; }
+      tr.caixaslend -= 1;
+      const poolL = POKE_DEX.filter(x => ['Épico', 'Lendário', 'Mítico', 'Ultra Beast'].includes(x[3]));
+      const rawL = escolher(poolL);
+      const pkL = POKE_BY_ID.get(rawL[0]);
+      const shinyL = Math.random() < 0.22;
+      const ivL = Math.floor(Math.random() * 10) + 22;
+      const stL = calcStatsPoke(pkL, 18, shinyL, ivL);
+      tr.pokemons.push({ dexId: pkL.id, nome: pkL.nome, apelido: '', tipo: pkL.tipo, raridade: pkL.raridade, shiny: shinyL, nivel: 18, xp: 0, iv: ivL, ...stL });
+      if (!tr.vistos.includes(pkL.id)) tr.vistos.push(pkL.id);
+      saveDB('pokemon_treinadores_v23', db);
+      await sock.sendMessage(from, { text: decorarNatal('🌟 CAIXA LENDÁRIA ABERTA!!', `🎉 Saiu um *${pkL.nome.toUpperCase()}*${shinyL ? ' ✨ SHINY!!' : ''} (*${pkL.raridade}* · Lvl 18 · IV ${ivL}/31)!`) }, { quoted: msg });
       return true;
     }
     if (cmd === 'droppokemon' || (cmd === 'usaritem' && normPk(args[0]).includes('caixa'))) {

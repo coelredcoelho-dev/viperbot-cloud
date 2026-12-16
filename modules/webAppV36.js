@@ -15,7 +15,7 @@ const GAME_SLUGS_CMDS = [
   'caboguerra', 'clicker2v2', 'reacao', 'simon', 'digitacao', 'pptarena', 'gartic',
   'termo', 'quizarena', 'anagramaweb', 'matduelo', 'blackjack',
   // 8 NOVOS JOGOS WEBAPP v39 (Total: 45 Jogos em Tempo Real!)
-  'aimtrainer', 'towerstack', 'whackkwami', 'colormatch', 'fruitslice', 'guitarviper', 'cartaselem', 'escapemeteor'
+  'aimtrainer', 'towerstack', 'whackkwami', 'colormatch', 'fruitslice', 'guitarviper', 'cartaselem', 'escapemeteor', 'pacviper', 'neonjump', 'mathrush2v2', 'dodgeballs', 'wordchain'
 ];
 
 const ALL_WEBAPP_V36_COMMANDS = [

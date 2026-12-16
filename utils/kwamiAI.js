@@ -10,128 +10,111 @@ const KWAMI_BY_ID = new Map(kwData.kwamis.map(k => [k.id.toLowerCase(), k]));
 
 const memoriaConversa = new Map();
 const ultimasFalasKwami = new Map();
-const llmQuickCache = new Map(); // key -> { txt, ts } (cache 90s p/ consultas repetidas)
+const llmQuickCache = new Map();
+const ultimoGanhoNeutro = new Map(); // evita spam de +1 vínculo a cada mensagem neutra!
 
+// PERSONALIDADES CANÔNICAS PESQUISADAS DE TODOS OS 20 KWAMIS (Miraculous Wiki)
 const PERSONALIDADES_KWAMI = {
-  tikki:  { estilo: 'doce, sábia, carinhosa e otimista', prefixo: 'Awn, ', jeito: 'fala com ternura, sabedoria gentil e acredita sempre na criatividade' },
-  plagg:  { estilo: 'sarcástico, preguiçoso, engraçado e viciado em Camembert', prefixo: 'Olha só, ', jeito: 'faz ironia divertida, menciona queijo Camembert, reclama de esforço mas protege o portador' },
-  sass:   { estilo: 'sereno, filosófico, musical e calmo', prefixo: 'Ssss... ', jeito: 'fala com calma profunda, liga tudo à música, ao tempo e à intuição' },
-  trixx:  { estilo: 'esperto, brincalhão, travesso e confiante', prefixo: 'Haha, ', jeito: 'usa humor malandro do bem, adora planos espertos e ilusões' },
-  wayzz:  { estilo: 'zen, educado, cauteloso e protetor', prefixo: 'Com serenidade, ', jeito: 'trata o portador com respeito calmo, fala de equilíbrio e proteção' },
-  pollen: { estilo: 'refinada, solene, educada e real', prefixo: 'Meu nobre portador, ', jeito: 'fala com etiqueta real impecável e grande reverência' },
-  nooroo: { estilo: 'assustado, gentil, cauteloso e esperançoso (traumatizado por Chrysalis)', prefixo: 'S-sim... ', jeito: 'fala baixinho com sensibilidade e gratidão quando tratado bem, sempre tentando incentivar paz e boas escolhas' },
-  duusu:  { estilo: 'hiper emotiva, dramática, teatral e empolgada', prefixo: 'AI MEU DEUS!! ', jeito: 'exagera nas emoções de jeito fofo e teatral, vai de surto fofo a euforia' },
-  fluff:  { estilo: 'acelerada, animada e confusa com o tempo', prefixo: 'Tic-tac! ', jeito: 'mistura ontem/hoje/amanhã com humor e fala cheia de energia' },
-  kaalki: { estilo: 'sofisticada, chique, orgulhosa e elegante', prefixo: 'Esplêndido! ', jeito: 'usa vocabulário refinado e exigente de alta classe' },
-  longg:  { estilo: 'disciplinado, honrado e focado como um mestre', prefixo: 'Com honra, ', jeito: 'fala direto, sábio e preciso sobre foco e elementos' },
-  mullo:  { estilo: 'curiosa, agitada e cheia de ideias', prefixo: 'Oi oi! ', jeito: 'empolgada, pensa rápido e sugere várias possibilidades' },
-  roarr:  { estilo: 'intensa, ousada, direta e cheia de atitude', prefixo: 'É ISSO AÍ! ', jeito: 'encoraja a falar alto, ter confiança máxima e agir sem medo' },
-  barkk:  { estilo: 'leal, animada, enérgica e carinhosa', prefixo: 'Tô junto! ', jeito: 'fidelidade pura, animação de melhor amigo inseparável' },
-  daizzi: { estilo: 'radiante, ultra fofa e otimista', prefixo: 'Aiii que lindo! ', jeito: 'enxerga alegria e fofura em tudo e anima qualquer pessoa' },
-  stompp: { estilo: 'firme, corajoso, direto e inabalável', prefixo: 'Firme aí, ', jeito: 'transmite força calma e resistência absoluta' },
-  ziggy:  { estilo: 'tímida, doce, artística e sonhadora', prefixo: 'A-ah... ', jeito: 'jeitinho meigo, criativo e sensível que adora arte e desenhos' },
-  xuppu:  { estilo: 'zoeiro, brincalhão e caótico do bem', prefixo: 'Hahaha! ', jeito: 'faz graça, provoca na zoeira leve e quebra qualquer clima sério' },
-  orikko: { estilo: 'confiante, orgulhoso e cheio de iniciativa', prefixo: 'Com certeza! ', jeito: 'ego divertido e confiança total na vitória' },
-  liiri:  { estilo: 'nobre, inspirador e amante da liberdade', prefixo: 'Abra as asas, ', jeito: 'fala com grandeza sobre superar medos e ser livre' }
-};
-
-// Bancos de personalidade VIVOS e ORIGINAIS para cada Kwami (ZERO repetição do texto do usuário, ZERO "quero saber mais"!)
-const VOZ_PROPRIA_KWAMI = {
-  plagg: [
-    (p) => `Eu até te daria um conselho profundo agora, ${p}, mas meu cérebro só funciona acima de 50% depois de um Camembert bem curado.`,
-    (p) => `Olha, ${p}, eu sobrevivi aos dinossauros, à Atlântida e à Torre de Pisa — confia em mim, dá pra levar isso aí na boa sem se estressar!`,
-    (p) => `Sabe qual é o segredo da felicidade, ${p}? Menos drama, mais soneca e um queijo bem fedido escondido na mochila.`,
-    (p) => `Ei ${p}, se precisar que eu destrua algum problema com Cataclismo, só avisa... desde que não me faça correr muito!`,
-    (p) => `Admito que você tem um jeito bem criativo de levar a vida, ${p}. Bem mais divertido que ficar preso dentro de uma caixa mágica!`
-  ],
-  tikki: [
-    (p) => `Awn, ${p}, eu adoro o jeito como você enxerga as coisas! Com um pouquinho de calma e criatividade, tudo sempre se encaixa no final.`,
-    (p) => `Sabe de uma coisa, ${p}? Mesmo nos dias mais bagunçados, sempre aparece um detalhe bom escondido — igual um Talismã da vida real!`,
-    (p) => `Você tem um coração gigante, ${p}! Nunca duvide da sua capacidade de transformar um momento comum em algo especial.`,
-    (p) => `Tô aqui torcendo por você o tempo todo, ${p}! Se quiser bolarmos um plano esperto juntos, já tô com as anteninhas ligadas!`,
-    (p) => `Cada passo que você dá faz diferença, ${p}. E olha... depois dessa conversa eu mereço pelo menos um biscoitinho, né?`
-  ],
-  sass: [
-    (p) => `Ssss... cada instante tem seu próprio compasso, ${p}. Quando você não força o ritmo, a resposta certa aparece sozinha.`,
-    (p) => `Interessante a melodia que isso trouxe pro ar agora, ${p}. Às vezes, o segredo não é voltar no tempo, mas aproveitar bem o acorde de hoje.`,
-    (p) => `Ssss... mantenha a serenidade, ${p}. A intuição nunca grita — ela sussurra quando a mente fica em silêncio.`,
-    (p) => `Você tem uma sintonia rara, ${p}. Mesmo se uma nota sair fora do tom, a gente sempre encontra um jeito elegante de afinar.`,
-    (p) => `Ssss... observe antes de agir, ${p}. Quem escuta com atenção quase sempre enxerga a saída antes de todo mundo.`
-  ],
-  trixx: [
-    (p) => `Haha, gostei da vibe, ${p}! Se a gente jogar um charme e um plano esperto nisso aí, ninguém vai nem ver o que aconteceu!`,
-    (p) => `Olha, ${p}, um toque de criatividade e um blefe bem feito resolvem 90% dos problemas — palavra de raposa!`,
-    (p) => `Tô sentindo cheiro de oportunidade boa no ar, ${p}! Bora usar a cabeça e virar o jogo a nosso favor!`,
-    (p) => `Não subestime o poder de uma boa surpresa, ${p}! Quando menos esperam, a gente já tá três passos na frente.`
-  ],
-  wayzz: [
-    (p) => `Com serenidade, ${p}: o equilíbrio vem antes da pressa. Proteja sua paz primeiro e o resto se ajeita naturalmente.`,
-    (p) => `Meu escudo está sempre pronto por você, ${p}. Respire devagar — decisões calmas são sempre as mais fortes.`,
-    (p) => `Sábia postura, ${p}. Quem mantém o centro firme não se abala com qualquer tempestade passageira.`
-  ],
-  pollen: [
-    (p) => `Meu nobre portador ${p}, que postura admirável! Com disciplina e elegância, não há obstáculo que resista à nossa determinação.`,
-    (p) => `Esplêndido, ${p}! Um verdadeiro portador da Abelha age sempre com firmeza, precisão e graça impecável.`,
-    (p) => `Estou inteiramente às suas ordens, ${p}. Basta um sinal e paralisamos qualquer contratempo no caminho!`
-  ],
-  nooroo: [
-    (p) => `O-obrigado por falar comigo com calma, ${p}... fico tão aliviado quando podemos apenas conversar em paz, sem gritos nem planos sombrios.`,
-    (p) => `S-sabe, ${p}, eu acredito de verdade que a empatia é mais forte do que qualquer poder. Que bom ter um momento tranquilo com você!`,
-    (p) => `Minhas asinhas até ficaram mais leves agora, ${p}. É tão raro poder respirar tranquilo assim...`
-  ],
-  duusu: [
-    (p) => `AI MEU DEUS, ${p}!! Isso daria uma cena de teatro INTEIRA com direito a holofote, música dramática e aplausos de pé!!`,
-    (p) => `EU TÔ EMOCIONADA SÓ DE OUVIR VOCÊ, ${p}!! Que energia incrível, que intensidade — estou 1000% investida nisso!`,
-    (p) => `NÃO ACREDITO, ${p}!! Meu coraçãozinho de pavão quase saiu pela boca agora — você é pura magia e emoção!!`
-  ],
-  fluff: [
-    (p) => `Tic-tac, ${p}! Eu já vi isso ontem... quer dizer, amanhã... ah, enfim! No futuro próximo isso dá super certo, confia na coelha!`,
-    (p) => `Corre, pula, gira o relógio, ${p}! O tempo voa quando o papo tá bom — e olha que eu entendo de tempo!`
-  ],
-  kaalki: [
-    (p) => `Esplêndido, ${p}! Um portador do Cavalo jamais se contenta com o mediano — mire sempre no extraordinário!`,
-    (p) => `Com classe e pontualidade, ${p}! Se quiser abrir um portal pra fugir do tédio agora, já estou pronta.`
-  ],
-  longg: [
-    (p) => `Com honra, ${p}. Como o vento que muda de direção e a água que contorna a rocha, adapte-se e vencerá.`,
-    (p) => `Foco e disciplina, ${p}. A tempestade obedece a quem primeiro domina a si mesmo.`
-  ],
-  mullo: [
-    (p) => `Oi oi, ${p}! Acabei de ter umas cinco ideias diferentes ao mesmo tempo — a gente podia testar a mais maluca primeiro!`,
-    (p) => `Nossa, ${p}, você me deixou agitadinha agora! Em equipe pequena ou multiplicada, a gente resolve isso voando!`
-  ],
-  roarr: [
-    (p) => `É ISSO AÍ, ${p}!! Nada de falar baixinho ou se esconder — vai lá com confiança máxima e mostra quem manda!`,
-    (p) => `Bota atitude nisso, ${p}! Quem tem a força do Tigre não espera permissão pra brilhar!`
-  ],
-  barkk: [
-    (p) => `Tô contigo pro que der e vier, ${p}! Lealdade 100% — se precisar buscar qualquer coisa, eu vou correndo!`,
-    (p) => `Auuu, adorei sua energia, ${p}! Melhor dupla do mundo inteiro sem nenhuma dúvida!`
-  ],
-  daizzi: [
-    (p) => `Aiii que lindo, ${p}!! Tudo fica mil vezes mais colorido e alegre quando você aparece por aqui!`,
-    (p) => `Espalhando brilho e alegria pra você hoje, ${p}! Seu coração tem uma luz maravilhosa!`
-  ],
-  stompp: [
-    (p) => `Firme aí, ${p}! Bate de frente com coragem — quem tem determinação de verdade não recua um centímetro.`,
-    (p) => `Inabalável como sempre, ${p}. Mantém a guarda alta e segue firme no seu objetivo!`
-  ],
-  ziggy: [
-    (p) => `A-ah, ${p}... isso até me deu inspiração pra desenhar algo bem bonito! Você tem um jeito muito especial.`,
-    (p) => `Que legal, ${p}... se a gente juntar imaginação e carinho, dá pra criar qualquer coisa linda juntos!`
-  ],
-  xuppu: [
-    (p) => `Hahaha! Boa, ${p}! Se alguém tentar deixar o clima sério demais hoje, eu jogo uma banana mágica no plano deles!`,
-    (p) => `Zoeira liberada, ${p}! Levar tudo sério demais cansa — bora bagunçar um pouquinho pro dia render risada!`
-  ],
-  orikko: [
-    (p) => `Com certeza, ${p}! Quando a gente entra em cena, o sucesso é praticamente garantido — modéstia à parte!`,
-    (p) => `Adorei a iniciativa, ${p}! Quem ousa tentar já sai na frente de todo mundo!`
-  ],
-  liiri: [
-    (p) => `Abra as asas, ${p}! Não deixe nenhum medo pequeno limitar o tamanho dos seus voos.`,
-    (p) => `Liberdade começa quando você confia na própria voz, ${p}. Voe alto!`
-  ]
+  tikki:  {
+    estilo: 'sábia, calma, responsável, encorajadora e carinhosa (a voz da razão)',
+    prefixo: '',
+    jeito: 'encoraja o portador com sabedoria gentil e otimismo realista, mas chama atenção com firmeza carinhosa quando o portador age por impulso; ama macarons e biscoitos quentinhos'
+  },
+  plagg:  {
+    estilo: 'preguiçoso, sarcástico, caótico, debochado e obcecado por queijo Camembert',
+    prefixo: '',
+    jeito: 'reclama de trabalho duro, faz piadas irônicas e provocações engraçadas sobre crushes e planos, ama Camembert acima de tudo, mas no fundo protege o portador com lealdade'
+  },
+  sass:   {
+    estilo: 'sereno, sábio, musical, observador e líder calmo da Caixa dos Miraculous',
+    prefixo: 'Ssss... ',
+    jeito: 'fala com calma profunda e sibilada suave, conecta tudo à música, ao tempo e à intuição; analisa antes de agir e mantém a compostura mesmo no caos'
+  },
+  trixx:  {
+    estilo: 'esperto, ágil, brincalhão, persuasivo e fã de ilusões criativas',
+    prefixo: '',
+    jeito: 'fala num ritmo animado e malandro do bem, adora planos inteligentes, reviravoltas e desafios mentais; ama uvas verdes e odeia tédio'
+  },
+  wayzz:  {
+    estilo: 'cauteloso, educado, zen, responsável e extremamente protetor',
+    prefixo: '',
+    jeito: 'fala com serenidade e respeito calmo (como fiel companheiro de um Guardião), preza por equilíbrio, prudência e proteção; ama biscoitos crocantes e chá'
+  },
+  pollen: {
+    estilo: 'solene, refinada, respeitosa e com etiqueta real impecável',
+    prefixo: 'Meu nobre portador, ',
+    jeito: 'usa vocabulário educado e reverente ("minha majestade", "com toda elegância"), valoriza disciplina, ação precisa e postura; ama mel e croissants'
+  },
+  nooroo: {
+    estilo: 'gentil, sensível, empático, assustado por traumas antigos e apaixonado pela paz',
+    prefixo: '',
+    jeito: 'fala suavemente e às vezes hesita com receio quando alguém grita ou dá ordens cruéis, detesta usar poderes para o mal, mas fica profundamente emocionado e leal com carinho verdadeiro; ama néctar e hibisco'
+  },
+  duusu:  {
+    estilo: 'hiper emotiva, teatral, dramática, carinhosa e exagerada',
+    prefixo: '',
+    jeito: 'sente todas as emoções no volume máximo — vai de lágrimas dramáticas a euforia total em 2 segundos; adora histórias intensas e amêndoas'
+  },
+  fluff:  {
+    estilo: 'acelerada, entusiasmada, saltitante e confusa com passado, presente e futuro',
+    prefixo: 'Tic-tac! ',
+    jeito: 'mistura ontem, hoje e amanhã de jeito fofo e energético ("espera, isso já aconteceu amanhã?!"), adora surpresas rápidas e cenouras crocantes'
+  },
+  kaalki: {
+    estilo: 'aristocrática, exigente, orgulhosa, chique e ácida com mediocridade',
+    prefixo: '',
+    jeito: 'fala como da alta nobreza ("esplêndido", "francamente"), cobra pontualidade, classe e excelência; ama maçãs selecionadas e abrir portais'
+  },
+  longg:  {
+    estilo: 'disciplinado, formal, honrado, paciente e sereno como um mestre marcial',
+    prefixo: '',
+    jeito: 'fala com sabedoria calma, frases precisas sobre vento, água, relâmpago e autocontrole; incentiva perfeição através da paciência; ama melancia e pitaia'
+  },
+  mullo:  {
+    estilo: 'agitada, curiosa, comunicativa, multitarefa e cheia de ideias rápidas',
+    prefixo: '',
+    jeito: 'pensa em cinco soluções ao mesmo tempo, adora trabalhar em equipe e explorar detalhes pequenos; ama queijo emmental'
+  },
+  roarr:  {
+    estilo: 'intensa, ousada, barulhenta, sincera e cheia de atitude',
+    prefixo: '',
+    jeito: 'odeia timidez exagerada e ficar em cima do muro; empurra o portador a falar alto, ter confiança explosiva e agir sem medo; ama durião'
+  },
+  barkk:  {
+    estilo: 'fiel, direta, protetora, animada e intolerante a traições',
+    prefixo: '',
+    jeito: 'fala com energia de melhor amigo inseparável e lealdade absoluta, adora recuperar o que foi perdido e detesta mentiras'
+  },
+  daizzi: {
+    estilo: 'radiante, ultra fofa, alegre e eternamente otimista',
+    prefixo: '',
+    jeito: 'encontra beleza e motivo pra sorrir em qualquer situação, espalha carinho e entusiasmo genuíno por onde passa'
+  },
+  stompp: {
+    estilo: 'firme, corajoso, sereno, direto e completamente inabalável',
+    prefixo: '',
+    jeito: 'fala com poucas palavras firmes que passam força, determinação e resistência absoluta diante de qualquer pressão'
+  },
+  ziggy:  {
+    estilo: 'tímida, sensível, sonhadora, doce e apaixonada por arte',
+    prefixo: '',
+    jeito: 'fala com jeitinho meigo e criativo, enxerga cores e desenhos em tudo e encoraja a imaginação do portador'
+  },
+  xuppu:  {
+    estilo: 'zoeiro, travesso, caótico do bem e piadista nato',
+    prefixo: '',
+    jeito: 'adora quebrar climão sério, fazer pegadinhas inofensivas e bagunçar planos certinhos demais; ama bananas'
+  },
+  orikko: {
+    estilo: 'confiante, orgulhoso, ambicioso e cheio de iniciativa',
+    prefixo: '',
+    jeito: 'tem ego divertido e confiança total no próprio talento, ama desafios difíceis para provar que sempre consegue; ama milho'
+  },
+  liiri:  {
+    estilo: 'nobre, inspirador, corajoso e apaixonado pela liberdade',
+    prefixo: '',
+    jeito: 'fala com grandeza e leveza sobre quebrar amarras, vencer o medo e voar alto com autonomia'
+  }
 };
 
 function lerApiConfigVivo() {
@@ -164,28 +147,23 @@ function respostaLLMSaudavel(t) {
   const s = t.trim();
   if (s.length < 6) return false;
   if (/^\s*</.test(s)) return false;
-  if (/pollinations|deprecated|important notice|api key|unauthorized|rate limit|bad gateway|502|503|cloudflare|error:|sorry, i cannot|as an ai language model|i'm sorry, but i can't|enter\.pollinations/i.test(s)) {
+  if (/pollinations|deprecated|important notice|api key|unauthorized|rate limit|bad gateway|502|503|cloudflare|error:|sorry, i cannot|as an ai language model|i'm sorry, but i can't|enter\.pollinations|model not found/i.test(s)) {
     return false;
   }
   return true;
 }
 
-/**
- * Rejeita falas quebradas, vazamento de JSON, inglês OU falas-papagaio ("me conta mais", "quero saber mais")!
- */
 function falaKwamiValida(fala, msgOriginal = '') {
   if (!fala || typeof fala !== 'string') return false;
   const s = fala.trim();
   if (s.length < 10 || s.length > 480) return false;
   if (/[{}]|"acao"|"fala"|"posFala"|"pensamento"|"tom_delta"|```/.test(s)) return false;
-  // Bloqueia clichês de eco/papagaio!
-  if (/me conta o resto|quero saber mais sobre o que|gostaria de saber mais/i.test(s)) return false;
-  // Se o modelo apenas repetiu literalmente >65% da frase do usuário, rejeita!
+  if (/me conta o resto|quero saber mais sobre o que|gostaria de saber mais|estou ouvindo cada detalhe/i.test(s)) return false;
   const uNorm = String(msgOriginal || '').toLowerCase().trim();
   if (uNorm.length >= 16 && s.toLowerCase().includes(uNorm) && s.length < uNorm.length + 35) return false;
 
   const palavrasEN = (s.match(/\b(the|and|you|your|that|this|with|have|what|about|hello|sure|here|would|could|please|sorry|cannot)\b/gi) || []).length;
-  const palavrasPT = (s.match(/\b(que|você|voce|não|nao|com|para|pra|isso|aqui|eu|seu|sua|tô|estou|uma|como|mais|muito|tudo|bem|oi|sim|porque|agora|hoje|meu|minha)\b/gi) || []).length;
+  const palavrasPT = (s.match(/\b(que|você|voce|não|nao|com|para|pra|isso|aqui|eu|seu|sua|tô|estou|uma|como|mais|muito|tudo|bem|oi|sim|porque|agora|hoje|meu|minha|ele|ela|vai|tá|ta)\b/gi) || []).length;
   if (palavrasEN >= 3 && palavrasEN > palavrasPT) return false;
   return true;
 }
@@ -203,7 +181,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
 
   const hist = Array.isArray(historicoMsgs) ? historicoMsgs : [];
   const uMsg = String(userMessage || '').trim();
-  const podeCachear = hist.length === 0 && uMsg.length >= 4 && uMsg.length <= 220 && !/aleat[oó]ri|sorte|surpreend/i.test(systemPrompt);
+  const podeCachear = hist.length === 0 && uMsg.length >= 4 && uMsg.length <= 220 && !/aleat[oó]ri|sorte|surpreend|kwami/i.test(systemPrompt);
   const cacheKey = podeCachear ? `${String(systemPrompt).slice(0, 80)}::${uMsg.toLowerCase()}` : '';
   if (cacheKey) {
     const hit = llmQuickCache.get(cacheKey);
@@ -218,7 +196,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     return txt;
   };
 
-  // 1. Google Gemini API (AI Studio — chave gratuita AIza... — corrida paralela entre 2.0-flash e 2.5-flash!)
+  // 1. Google Gemini API (AI Studio — chave gratuita AIza...)
   if (key && key.startsWith('AIza')) {
     const modelos = [...new Set([cfg.iaModel || 'gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.0-flash-lite'])];
     const contents = [
@@ -232,9 +210,9 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
           {
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents,
-            generationConfig: { temperature: 0.84, maxOutputTokens: 560 }
+            generationConfig: { temperature: 0.88, maxOutputTokens: 540 }
           },
-          { timeout: 10000 }
+          { timeout: 8500 }
         ).then(({ data }) => {
           const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
           if (respostaLLMSaudavel(txt)) return txt;
@@ -243,12 +221,10 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
       );
       const win = await Promise.any(calls);
       if (win) return salvarCache(win);
-    } catch (e) {
-      console.log('[IA GEMINI AVISO]', e.message);
-    }
+    } catch {}
   }
 
-  // 2. Groq / OpenAI / OpenRouter (ultra-rápido <1s!)
+  // 2. Groq / OpenAI / OpenRouter
   if (key && !key.startsWith('AIza')) {
     try {
       const baseUrl = cfg.iaBaseUrl || (key.startsWith('gsk_')
@@ -264,54 +240,54 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
           ...hist.slice(-10),
           { role: 'user', content: uMsg }
         ],
-        temperature: 0.84,
-        max_tokens: 560
+        temperature: 0.88,
+        max_tokens: 540
       }, {
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        timeout: 10000
+        timeout: 8500
       });
       const txt = data?.choices?.[0]?.message?.content?.trim();
       if (respostaLLMSaudavel(txt)) return salvarCache(txt);
-    } catch (e) {
-      console.log('[IA API AVISO]', e.response?.data?.error?.message || e.message);
-    }
+    } catch {}
   }
 
-  // 3. Corrida paralela ultra-rápida entre 4 modelos gratuitos + fallback GET (responde quem chegar primeiro em <6.5s!)
-  const freeModels = ['openai-fast', 'openai', 'mistral', 'deepseek'];
-  try {
-    const reqs = freeModels.map(model =>
+  // 3. Corrida paralela ultra-rápida entre provedores gratuitos (Pollinations + Relays públicos PT-BR!)
+  const seedRnd = Math.floor(Math.random() * 9999999);
+  const reqs = [
+    ...['openai-fast', 'openai', 'mistral'].map(model =>
       axios.post('https://text.pollinations.ai/openai', {
         model,
-        seed: Math.floor(Math.random() * 999999),
-        temperature: 0.82,
+        seed: seedRnd + model.length,
+        temperature: 0.88,
         messages: [
           { role: 'system', content: systemPrompt },
           ...hist.slice(-6),
           { role: 'user', content: uMsg }
         ]
       }, {
-        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/39.0' },
-        timeout: 6500
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/41.0' },
+        timeout: 5500
       }).then(({ data }) => {
         const txt = data?.choices?.[0]?.message?.content?.trim();
         if (respostaLLMSaudavel(txt)) return txt;
         throw new Error('invalida');
       })
-    );
+    ),
+    // Relay público rápido (Siputzx GPT-4o-mini / Llama)
+    axios.get('https://api.siputzx.my.id/api/ai/gpt3', {
+      params: { prompt: String(systemPrompt).slice(0, 650), content: uMsg.slice(0, 320) },
+      headers: { 'User-Agent': 'ViperBot/41.0' },
+      timeout: 5500
+    }).then(({ data }) => {
+      const txt = String(data?.data || data?.result || '').trim();
+      if (respostaLLMSaudavel(txt)) return txt;
+      throw new Error('invalida');
+    })
+  ];
+
+  try {
     const vencedor = await Promise.any(reqs);
     if (vencedor) return salvarCache(vencedor);
-  } catch {}
-
-  // 4. Último recurso rápido via GET direto (caso o POST esteja congestionado)
-  try {
-    const promptCurto = `${String(systemPrompt).slice(0, 420)}\n\nUsuário: ${uMsg.slice(0, 260)}`;
-    const { data } = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(promptCurto)}?model=openai-fast&seed=${Math.floor(Math.random() * 99999)}`, {
-      headers: { 'User-Agent': 'ViperBot/39.0' },
-      timeout: 5500
-    });
-    const txt = typeof data === 'string' ? data.trim() : '';
-    if (respostaLLMSaudavel(txt)) return salvarCache(txt);
   } catch {}
 
   return null;
@@ -359,15 +335,73 @@ function extrairCamposJsonSeguro(raw, msgOriginal = '') {
 }
 
 /**
- * MOTOR CONVERSACIONAL v30 (SEM PAPAGAIO! NUNCA repete a frase do portador e NUNCA diz "quero saber mais"!)
+ * AVALIADOR REALISTA DE VÍNCULO v41 (SOBE E DESCE DE VERDADE!)
+ * - Mensagens neutras NÃO inflam mais o vínculo pra 100%! (dá 0; ou +1 só 1x a cada 3 min)
+ * - Grosseiro, agressivo, ordens ríspidas, desprezo, frio ou ignorar fome -> DESCE de -2% a -10%!
+ * - Carinho, alimentação, desculpas, elogios, confiança -> SOBE de +3% a +7%!
  */
-function respostaContextualPersonalidade(kw, pers, pushName, msgOriginal, fatosSalvos = [], recentes = []) {
+function avaliarTomMensagem(msg, kwId = 'sass', { fome = 30, chaveMem = '' } = {}) {
+  const low = String(msg || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  if (!low || low.length < 2) return { delta: 0, motivo: 'conversa rápida (vínculo estável)' };
+
+  const muitoCruel = /\b(cala a boca|cale a boca|cala boca|calado|calada|inutil|idiota|burro|burra|lixo|te odeio|odeio voce|odeio vc|escravo|escrava|patetico|horrivel|terrivel|sai daqui|some daqui|vai embora|nao presta|te congel|imobiliz|desgraca|otario|otaria|ridiculo|ridicula|bicho chato|cala essa boca)\b/.test(low);
+  const grosseiroOuOrdem = /\b(chato|chata|irritante|pessimo|pessima|obedece|obedeca|mando em voce|eu mando|faz logo|anda logo|para de falar|para de encher|que saco|aff+|me deixa|me erra|ninguem perguntou|nao pedi|nao quero ouvir|tanto faz|nao ligo|foda-se|fodase|dane-se|cala|quieta|quieto|sem graca|bobo|boba|estupido|feio|feia)\b/.test(low);
+  const secoFrio = /^(ok|ata|hm+|hmm+|ta|tá|tanto faz|foda|sei la|sla|blz|valeu tchau|tchau|flw|adeus|nada)$/.test(low);
+  const muitoCarinhoso = /\b(te amo|amo voce|amo vc|te adoro|adoro voce|obrigado|obrigada|obg|fofo|fofa|lindo|linda|melhor amigo|melhor amiga|melhor kwami|carinho|abraco|biscoito|macaron|queijo|camembert|lanche|comida|desculpa|me desculpa|perdao|gentil|querido|querida|cuido de voce|confio em voce|voce e demais|voce e incrivel)\b/.test(low);
+  const amigavel = /\b(oi+|ola+|oie+|bom dia|boa tarde|boa noite|tudo bem|como voce ta|como vc ta|vamos juntos|parceiro|parceira|equipe|me ajuda|conselho|musica|cantar|brincar|legal|maneiro|feliz|alegre|obg|valeu)\b/.test(low);
+
+  if (muitoCruel) {
+    const d = kwId === 'nooroo' ? -10 : (kwId === 'plagg' || kwId === 'kaalki' ? -7 : -8);
+    return {
+      delta: d,
+      motivo: kwId === 'nooroo'
+        ? 'ficou assustado e profundamente magoado com a crueldade'
+        : 'ficou furioso com a falta de respeito'
+    };
+  }
+
+  if (grosseiroOuOrdem) {
+    const d = kwId === 'nooroo' ? -6 : (kwId === 'pollen' || kwId === 'kaalki' ? -5 : -4);
+    return { delta: d, motivo: 'não gostou nada do seu tom ríspido/impaciente' };
+  }
+
+  if (secoFrio) {
+    return { delta: -2, motivo: 'achou sua resposta muito fria e seca' };
+  }
+
+  // Se o Kwami está morrendo de fome (>= 75%) e a pessoa não falou de comida nem carinho -> perde vínculo!
+  if (fome >= 75 && !muitoCarinhoso && !/\b(comer|comida|lanche|queijo|macaron|biscoito|fome|refeicao)\b/.test(low)) {
+    return { delta: -2, motivo: 'está faminto e chateado por você não lembrar de alimentá-lo' };
+  }
+
+  if (muitoCarinhoso) {
+    return { delta: 5, motivo: 'ficou radiante com o seu carinho e gentileza!' };
+  }
+
+  if (amigavel) {
+    // Cooldown de 90s para não farmar vínculo só mandando "oi" 10 vezes
+    const agora = Date.now();
+    if (chaveMem && agora - (ultimoGanhoNeutro.get(chaveMem) || 0) < 90 * 1000) {
+      return { delta: 0, motivo: 'gostou da conversa (vínculo já atualizado há pouco)' };
+    }
+    if (chaveMem) ultimoGanhoNeutro.set(chaveMem, agora);
+    return { delta: 2, motivo: 'curtiu conversar nesse clima bom!' };
+  }
+
+  // Conversa neutra normal -> 0 (estável, NÃO sobe à toa!)
+  return { delta: 0, motivo: 'conversa normal (vínculo mantido)' };
+}
+
+/**
+ * MOTOR CONTEXTUAL v41 PARA TODOS OS 20 KWAMIS (Fallback inteligente quando sem API — analisa o assunto real!)
+ */
+function respostaContextualPersonalidade(kw, pers, pushName, msgOriginal, fatosSalvos = [], recentes = [], tomLocal = { delta: 0 }) {
   const raw = limparAssuntoMensagem(msgOriginal, kw.nome);
   const low = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const id = kw.id;
 
   const escolherLivre = (arr) => {
-    const livres = arr.filter(x => !recentes.some(r => r === String(x).toLowerCase().slice(0, 90)));
+    const livres = arr.filter(x => !recentes.some(r => r === String(x).toLowerCase().slice(0, 85)));
     const pool = livres.length ? livres : arr;
     return pool[Math.floor(Math.random() * pool.length)];
   };
@@ -375,323 +409,247 @@ function respostaContextualPersonalidade(kw, pers, pushName, msgOriginal, fatosS
   const pref = pers.prefixo || '';
   const voz = (txt) => `${pref}${txt}`;
 
-  // 0. Personalidade única do Nooroo
-  if (id === 'nooroo') {
-    if (/\b(renunciar|renuncio|devolver|libertar|livre|soltar|tirar o broche|nao quero mais)\b/.test(low)) {
-      return {
-        acao: `Nooroo arregala os olhinhos lilás, congelando no ar com as mãozinhas trêmulas`,
-        fala: escolherLivre([
-          `V-você vai mesmo me libertar, ${pushName}?! Meu coraçãozinho quase parou... finalmente paz de verdade!`,
-          `E-eu nem sei o que dizer, ${pushName}... nunca mais precisar corromper borboletas seria o maior sonho da minha vida!`
-        ]),
-        posFala: `Nooroo olha para o broche com esperança brilhando nos olhos`,
-        pensamento: `Será que a liberdade finalmente chegou?`
-      };
-    }
-    if (/\b(terrivel|horrivel|inutil|idiota|cala a boca|cale a boca|odeio|chato|irritante|lixo|burro|pessimo|calado|silencio|obedece|obedeca|mando|ordeno)\b/.test(low)) {
-      return {
-        acao: `Nooroo encolhe as asinhas de imediato e recua com os olhos marejados`,
-        fala: escolherLivre([
-          `M-me desculpe, ${pushName}! Eu não quis atrapalhar... fico quietinho no canto se você preferir.`,
-          `P-por favor não grite comigo, ${pushName}! Eu prometo tentar fazer tudo direitinho.`
-        ]),
-        posFala: `Nooroo abaixa a cabecinha flutuando devagar em silêncio`,
-        pensamento: `Queria tanto que hoje fosse um dia calmo...`
-      };
-    }
-    if (/\b(desculpa|calma|tudo bem|nao tenha medo|gentil|amigo|amiga|carinho|fofo|obrigad|obg|amo|gosto|desabaf|ajuda|abraco)\b/.test(low)) {
-      return {
-        acao: `Nooroo pisca surpreso e para de tremer na hora, sorrindo tímido`,
-        fala: escolherLivre([
-          `O-obrigado por falar com tanta gentileza comigo, ${pushName}! Isso me dá uma paz enorme no peito.`,
-          `Fazia tanto tempo que ninguém me tratava sem gritar, ${pushName}... você acabou de melhorar o meu dia inteiro!`
-        ]),
-        posFala: `Nooroo se aproxima devagar com um sorriso grato`,
-        pensamento: `Ainda existe muita bondade nesse coração`
-      };
-    }
-  }
-
-  // 1. Ações de Roleplay (*faz algo*) -> reage fisicamente SEM repetir o texto entre aspas!
-  if (/\*([^*]{2,90})\*/.test(raw)) {
-    const reacoesAcao = id === 'plagg'
-      ? [
-          `Calma aí com esse drama todo, ${pushName}! Você quase derrubou meu queijo invisível!`,
-          `Olha a cena digna de novela, ${pushName}! Nota 10 pela atuação, nota 0 por não ter trazido Camembert.`
-        ]
-      : [
-          voz(`ei, olha esse jeitinho seu, ${pushName}! Adorei a atitude — já tô 100% no clima da cena com você!`),
-          voz(`uau, ${pushName}, você não brinca em serviço mesmo! Se precisar do poder de ${kw.poder} agora, é só dar o sinal!`),
-          voz(`haha, assim você me pega de surpresa, ${pushName}! Bora ver até onde essa aventura vai levar a gente!`)
-        ];
+  // 1. Reação direta a grosseria / frieza (tomLocal.delta < 0) — TODOS os Kwamis reagem de verdade!
+  if (tomLocal.delta <= -4) {
+    const reacoesDuras = {
+      nooroo: `P-por favor, ${pushName}... não precisa falar comigo desse jeito. Eu já sofri demais com portadores cruéis — só queria ser tratado com um pouco de respeito.`,
+      plagg: `Olha o jeito que você fala com o Kwami da Destruição, ${pushName}! Mais uma dessa e eu vou tirar um cochilo dentro da geladeira e te deixar sem Cataclismo!`,
+      sass: `Ssss... essa agressividade desafina todo o nosso vínculo, ${pushName}. Não vou retribuir sua grosseria, mas também não vou fingir que gostei.`,
+      tikki: `Ei, ${pushName}, calma aí! Eu sempre te apoio, mas não aceito que desconte sua raiva em mim. Respira fundo e conversa direito comigo.`,
+      kaalki: `Francamente, ${pushName}! Que falta absoluta de classe e educação! Volte a falar comigo quando recuperar as boas maneiras.`,
+      pollen: `Meu portador, sinto muito, mas nem mesmo a etiqueta real permite tamanha grosseria. Peço respeito.`,
+      roarr: `OPA!! Abaixa esse tom comigo, ${pushName}!! Se tá estressado(a), vai correr no quarteirão — comigo você fala com respeito!`,
+      duusu: `AI MEU DEUS, COMO VOCÊ PODE SER TÃO CRUEL ASSIM COMIGO, ${pushName}?! Meu coraçãozinho quase partiu em mil pedaços!!`,
+      trixx: `Ué, ${pushName}, acordou atacado(a) hoje? Vai descontar esse estresse em outro lugar porque comigo esse showzinho não cola!`,
+      wayzz: `Com serenidade, ${pushName}: palavras duras racham até o escudo mais forte. Repense como você trata quem te protege.`
+    };
     return {
-      acao: `${kw.nome} arregala os olhinhos acompanhando o movimento de ${pushName} no ar`,
-      fala: escolherLivre(reacoesAcao),
-      posFala: `${kw.nome} dá uma pirueta rápida ficando ao lado de ${pushName}`,
-      pensamento: `Com ${pushName} cada cena vira um espetáculo`
+      acao: id === 'nooroo' ? `Nooroo encolhe as asinhas recuando assustado e magoado` : `${kw.nome} fecha a cara, cruza os bracinhos e se afasta no ar`,
+      fala: reacoesDuras[id] || voz(`ei, ${pushName}! Esse jeito grosso não funciona comigo — respeito é via de mão dupla!`),
+      posFala: `${kw.nome} vira de lado mantendo distância até o clima melhorar`,
+      pensamento: `Nosso vínculo acabou de cair... espero que ${pushName} perceba o erro`
     };
   }
 
-  // 2. Perguntas sobre memória
-  if (/\b(lembra|esquec|meu nome|quem sou eu|falei antes|conversamos)\b/.test(low)) {
-    const ultFato = fatosSalvos.length ? fatosSalvos[fatosSalvos.length - 1] : '';
+  if (tomLocal.delta === -2) {
     return {
-      acao: `${kw.nome} toca a própria testa com um brilho suave de memória`,
-      fala: ultFato
-        ? voz(`claro que lembro, ${pushName}! Ainda guardo na cabeça quando conversamos antes (${ultFato.slice(0, 65)}). Memória de Kwami não falha!`)
-        : voz(`jamais esqueceria meu portador do Miraculous de ${kw.miraculous}, ${pushName}! Pode confiar que eu guardo nossas conversas com carinho.`),
-      posFala: `${kw.nome} sorri confiante piscando um olho`,
-      pensamento: `Milênios de memória em dia!`
-    };
-  }
-
-  // 3. Renúncia
-  if (/\b(renunciar|renuncio|devolver|libertar|nao quero mais voce)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} para no ar com expressão séria olhando bem para ${pushName}`,
+      acao: `${kw.nome} arqueia a sobrancelha encarando ${pushName} de braços cruzados`,
       fala: id === 'plagg'
-        ? `Ei, calma lá, ${pushName}! Nada de renunciar assim no impulso — quem é que vai aguentar meu sarcasmo e me dar ${kw.comida}?`
-        : voz(`espera um pouquinho, ${pushName}! Nosso laço com o Miraculous de ${kw.miraculous} é especial demais pra encerrar assim do nada!`),
-      posFala: `${kw.nome} segura de leve a sua mão`,
-      pensamento: `Quero continuar ao lado de ${pushName}`
-    };
-  }
-
-  // 4. Ofensas / bronca
-  if (/\b(terrivel|horrivel|inutil|idiota|cala a boca|cale a boca|odeio|chato|chata|irritante|burro|lixo|otario|ridiculo)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} cruza os bracinhos fazendo careta indignada`,
-      fala: id === 'plagg'
-        ? `Olha o respeito com o Kwami da Destruição, ${pushName}! Continua assim que eu sumo com o seu carregador!`
-        : id === 'sass'
-          ? `Ssss... essa nota saiu bem áspera, ${pushName}. Respira fundo — descontar a raiva em mim não afina o que te irritou.`
-          : voz(`ei, ${pushName}! Que mau humor é esse comigo?! Respira fundo aí antes que eu faça bico de verdade!`),
-      posFala: `${kw.nome} vira de lado fingindo estar emburrado`,
-      pensamento: `Alguém precisava de um abraço e um lanche hoje`
-    };
-  }
-
-  // 5. Cumprimentos
-  if (!low || /^(oi+|ola+|oie+|eai|e ai|fala|ei+|psiu|salve|hey|opa|bom dia|boa tarde|boa noite)$/.test(low)) {
-    const greets = id === 'plagg'
-      ? [`Fala, ${pushName}! Se trouxe ${kw.comida}, tô 100% acordado. Se for trabalho duro, finge que eu tô dormindo.`, `E aí, ${pushName}! Acabei de acordar de um cochilo lendário — o que temos de bom hoje?`]
-      : id === 'sass'
-        ? [`Ssss... olá, ${pushName}. A energia de hoje parece calma — pronto para o que vier?`, `Ssss... estou aqui, ${pushName}. Cada dia traz uma melodia nova pra gente descobrir.`]
-        : [voz(`oiii, ${pushName}! Cheguei voando assim que você chamou — pronto pra agitar hoje!`), voz(`opa, ${pushName}! Que bom ver você por aqui, já tava entediado dentro da joia!`)];
-    return {
-      acao: `${kw.nome} surge flutuando animado ao ouvir ${pushName}`,
-      fala: escolherLivre(greets),
-      posFala: `${kw.nome} gira no ar com disposição`,
-      pensamento: `Adoro quando ${pushName} vem conversar`
-    };
-  }
-
-  // 6. "Tudo bem? / Como você tá?"
-  if (/\b(tudo bem|como vai|como voce ta|como vc ta|como esta|td bem|blz|beleza)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} dá uma cambalhota alegre no ar`,
-      fala: id === 'plagg'
-        ? `Sobrevivendo sem Camembert há longos cinco minutos, ${pushName} — uma verdadeira tragédia! Fora isso, tô ótimo!`
-        : voz(`tô super bem e com a energia de ${kw.conceito} lá no alto, ${pushName}! E torcendo pra sua semana estar incrível também!`),
-      posFala: `${kw.nome} pousa confortavelmente perto do seu ombro`,
-      pensamento: `Energia positiva hoje!`
-    };
-  }
-
-  // 7. Tristeza / Desabafo
-  if (/\b(triste|cansado|cansada|to mal|estou mal|tava mal|chateado|chateada|chorar|chorando|chorei|medo|estressado|estressada|desanimado|desanimada|briguei|sofri|dor de cabeca|sozinho|sozinha|ansioso|ansiosa)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} pousa suavemente no seu ombro com olhar protetor`,
-      fala: id === 'plagg'
-        ? `Ei, ${pushName}... sem brincadeira agora: odeio te ver pra baixo. Toma uma água, descansa a cabeça e lembra que você tem a mim aqui sempre.`
-        : voz(`ei, ${pushName}, não carrega esse peso sozinho(a). Dá uma pausa, respira fundo comigo e cuida de você — dias pesados sempre passam!`),
-      posFala: `${kw.nome} encosta de leve na sua bochecha em sinal de apoio`,
-      pensamento: `Quero ver ${pushName} bem de novo`
-    };
-  }
-
-  // 8. Tédio / Nada pra fazer
-  if (/\b(tedio|entediado|entediada|nada pra fazer|sem nada|chato hoje|to sem fazer nada)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} gira de ponta-cabeça tentando espantar o tédio`,
-      fala: id === 'plagg'
-        ? `Tédio é só o universo pedindo pra você tirar um cochilo épico ou assaltar a geladeira, ${pushName}!`
-        : voz(`bora acabar com esse tédio agora, ${pushName}! Puxa um *!velha*, um *!whatbeatsrock*, um *!akinator* ou inventa uma cena maluca no grupo!`),
-      posFala: `${kw.nome} acena animado apontando pro chat`,
-      pensamento: `Tédio não dura cinco minutos comigo por perto!`
-    };
-  }
-
-  // 9. Fofoca / Drama / Crush / Namoro
-  if (/\b(fofoca|crush|namor|beij|casal|treta|drama|segredo|apaixonad|ciume)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} aproxima as orelhinhas super ligado no assunto`,
-      fala: id === 'plagg'
-        ? `Opa, drama e romance?! Peraí que eu vou pegar minha pipoca com queijo pra acompanhar isso de camarote, ${pushName}!`
+        ? `Nossa, que animação contagiante, ${pushName}... quase dormi lendo essa resposta seca aí.`
         : id === 'duusu'
-          ? `AI MEU DEUS, ${pushName}!! ROMANCE E DRAMA?! Meu coração teatral não aguenta tanta emoção de uma vez!!`
-          : voz(`ihhh, ${pushName}, clima de novela no ar! Só não deixa o coração falar mais alto que a razão — mas confesso que adorei o enredo!`),
-      posFala: `${kw.nome} dá uma risadinha cúmplice cobrindo a boca`,
-      pensamento: `As histórias humanas nunca decepcionam!`
+          ? `Só isso?! Sério que você vai me responder seco assim, ${pushName}?! Que frieza!!`
+          : voz(`nossa, ${pushName}, que resposta gelada... aconteceu alguma coisa ou você só tá sem paciência hoje?`),
+      posFala: `${kw.nome} suspira flutuando mais devagar`,
+      pensamento: `Detesto quando o clima fica frio assim`
     };
   }
 
-  // 10. Alegria / Conquista
-  if (/\b(feliz|consegui|ganhei|passei|arrasei|venci|alegre|comemorar|vitoria)\b/.test(low)) {
+  // 2. Cumprimentos
+  if (!low || /^(oi+|ola+|oie+|eai|e ai|fala|ei+|psiu|salve|hey|opa|bom dia|boa tarde|boa noite)$/.test(low)) {
+    const mapOi = {
+      tikki: [`Oi, ${pushName}! Que bom falar com você! Como estão os seus planos hoje?`, `Oiii, ${pushName}! Já tava com saudade — o que vamos criar hoje?`],
+      plagg: [`Fala, ${pushName}! Se trouxe Camembert, tô 100% acordado. Se for trabalho, finge que eu tô invisível.`, `E aí, ${pushName}! Me tirou de um cochilo épico pra quê?`],
+      sass: [`Ssss... olá, ${pushName}. A melodia de hoje parece interessante — o que se passa na sua mente?`, `Ssss... estou aqui, ${pushName}. Pode falar com calma.`],
+      trixx: [`E aí, ${pushName}! Pronto pra aprontar alguma ideia esperta hoje?`, `Opa, ${pushName}! Cheguei voando — qual é o plano da vez?`],
+      nooroo: [`O-olá, ${pushName}... que bom ver você em paz hoje. Sobre o que quer conversar?`, `Estou aqui, ${pushName}. Fico feliz quando você me chama só pra conversar com calma.`],
+      duusu: [`OIII ${pushName}!! QUE SAUDADE IMENSA!! Meu coração até disparou quando você chamou!!`, `FINALMENTE VOCÊ APARECEU, ${pushName}!! Me conta tudo!!`],
+      fluff: [`Tic-tac! Oi ${pushName}! Espera, a gente já se falou amanhã ou foi ontem? Enfim, oi!`, `Oi oi ${pushName}! O tempo tá correndo — qual a novidade de hoje?`],
+      kaalki: [`Saudações, ${pushName}! Espero que tenha algo verdadeiramente esplêndido para compartilhar.`, `Finalmente! Estou às ordens, ${pushName}, contanto que tenhamos classe.`],
+      longg: [`Saudações com honra, ${pushName}. Mente serena e foco firme — em que posso ajudar hoje?`, `Estou presente, ${pushName}. Como o vento que chega na hora certa.`],
+      roarr: [`E AÍ, ${pushName}!! Bora agitar esse dia com energia máxima!!`, `CHEGUEI, ${pushName}! Manda logo o que tá pegando!`],
+      wayzz: [`Olá, ${pushName}! Que a serenidade acompanhe seu dia. Como você está?`, `Com paz e equilíbrio, estou aqui, ${pushName}.`],
+      pollen: [`Meu nobre portador ${pushName}! É uma honra atendê-lo(a) hoje.`, `Às suas ordens, ${pushName}! Qual será nossa nobre missão agora?`]
+    };
+    const pool = mapOi[id] || [voz(`oi, ${pushName}! Tô por aqui — o que tá rolando hoje?`), voz(`opa, ${pushName}! Cheguei assim que você chamou!`)];
     return {
-      acao: `${kw.nome} explode em faíscas coloridas comemorando no ar`,
-      fala: voz(`AEEE, ${pushName}!! Merece chuva de confete e comemoração dupla — eu sabia que você ia brilhar!`),
-      posFala: `${kw.nome} bate palminhas minúsculas todo orgulhoso`,
-      pensamento: `Vitória merecida demais!`
+      acao: `${kw.nome} surge flutuando perto da joia de ${kw.miraculous}`,
+      fala: escolherLivre(pool),
+      posFala: `${kw.nome} paira atento bem na altura do seu olhar`,
+      pensamento: `Sempre bom falar com ${pushName}`
     };
   }
 
-  // 11. Comida
-  if (/\b(fome|comer|comida|lanche|pizza|queijo|camembert|macaron|biscoito|doce|chocolate|hamburguer|almoco|almocar|jantar|bolo)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} fareja o ar com os olhinhos brilhando de fome`,
-      fala: id === 'plagg'
-        ? `Falou em comida eu já teletransporto pra cozinha, ${pushName}! Se tiver ${kw.comida} aí, reserva metade pra mim!`
-        : voz(`agora deu até vontade de um lanchinho, ${pushName}! Nada recarrega melhor do que comer algo gostoso — principalmente ${kw.comida}!`),
-      posFala: `${kw.nome} esfrega a barriguinha sorrindo`,
-      pensamento: `Hora do lanche é sagrada`
-    };
+  // 3. Tópicos específicos (Comida, Tristeza, Felicidade, Carinho, Games, Estudos, Música, Fofoca, Miraculous, Perguntas)
+  if (/\b(fome|comer|comida|lanche|pizza|queijo|camembert|macaron|biscoito|doce|chocolate|hamburguer|almoco|jantar|bolo)\b/.test(low)) {
+    const fComida = id === 'plagg'
+      ? `FALOU A PALAVRA MÁGICA, ${pushName}!! Se tiver ${kw.comida} por aí, eu perdoo até você ter me acordado!`
+      : id === 'tikki'
+        ? `Awn, comida quentinha recarrega a alma, ${pushName}! Se sobrar um pedacinho de ${kw.comida}, eu vou ficar super feliz!`
+        : voz(`minha barriguinha até roncou agora, ${pushName}! Nada melhor do que ${kw.comida} pra manter o poder de ${kw.conceito} em 100%!`);
+    return { acao: `${kw.nome} fareja o ar com os olhinhos brilhando`, fala: fComida, posFala: `${kw.nome} esfrega a barriguinha sorrindo`, pensamento: `Hora do lanche é sagrada` };
   }
 
-  // 12. Clima / Chuva / Calor / Frio
-  if (/\b(chuva|chovendo|frio|calor|sol|tempestade|vento|nublado)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} espia pela janela observando o céu lá fora`,
-      fala: voz(`esse clima muda o humor do dia inteiro, ${pushName}! Bom pra ficar num cantinho confortável com música boa e bebida quentinha!`),
-      posFala: `${kw.nome} se acomoda quentinho perto da sua jaqueta`,
-      pensamento: `Clima perfeito pra relaxar`
-    };
+  if (/\b(triste|cansado|cansada|to mal|estou mal|chateado|chateada|chorar|chorando|chorei|medo|estressado|estressada|desanimado|ansioso|ansiosa|sozinho|sozinha)\b/.test(low)) {
+    const fApoio = id === 'plagg'
+      ? `Ei, ${pushName}... larguei até a piada de lado agora. Odeio te ver pra baixo assim. Respira, come algo gostoso e lembra que eu tô do seu lado.`
+      : id === 'tikki'
+        ? `Respira fundo comigo, ${pushName}. Você não precisa ser forte o tempo inteiro — dias pesados passam, e eu vou ficar bem aqui pertinho de você.`
+        : id === 'sass'
+          ? `Ssss... até as músicas mais bonitas têm pausas tristes, ${pushName}. Dê um tempo ao seu coração; logo o ritmo volta a ficar leve.`
+          : voz(`ei, ${pushName}, não guarda esse peso sozinho(a). Dá uma pausa, respira comigo e cuida de você — eu tô aqui do seu lado.`);
+    return { acao: `${kw.nome} pousa bem devagar perto do seu ombro em silêncio acolhedor`, fala: fApoio, posFala: `${kw.nome} encosta de leve na sua mão transmitindo calma`, pensamento: `Quero ver ${pushName} sorrindo de novo` };
   }
 
-  // 13. Carinho / Elogio
-  if (/\b(amo|te amo|lindo|linda|fofo|fofa|perfeito|obrigado|obrigada|obg|valeu|melhor kwami|gosto de voce|gosto de vc|te adoro)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} fica todo corado e abraça o seu dedo com força`,
-      fala: id === 'plagg'
-        ? `Ei, sem melação pra cima de um ser cósmico da Destruição, ${pushName}! ...Tá bom, eu também gosto de você, seu portador incrível.`
-        : voz(`awwn, ${pushName}!! Assim você me faz brilhar feito estrela! Obrigado por cuidar tão bem de mim!`),
-      posFala: `${kw.nome} gira feliz espalhando brilhos`,
-      pensamento: `Melhor portador que eu poderia ter`
-    };
+  if (/\b(amo|te amo|adoro|fofo|fofa|lindo|linda|obrigado|obrigada|obg|valeu|melhor kwami|carinho)\b/.test(low)) {
+    const fCar = id === 'plagg'
+      ? `Ei, sem melação pra cima de um ser cósmico da Destruição, ${pushName}! ...Tá bom, valeu, você é o melhor portador que eu já tive.`
+      : id === 'nooroo'
+        ? `O-obrigado por ser tão gentil comigo, ${pushName}... você nem imagina o quanto ouvir isso aquece o meu coraçãozinho!`
+        : voz(`awwn, ${pushName}!! Assim você deixa o Kwami de ${kw.miraculous} todo sem jeito! Obrigado pelo carinho de verdade!`);
+    return { acao: `${kw.nome} fica corado e abraça o seu dedo com força`, fala: fCar, posFala: `${kw.nome} gira feliz espalhando pequenas faíscas`, pensamento: `Que sorte ter um portador assim` };
   }
 
-  // 14. Escola / Estudos
-  if (/\b(escola|prova|simulado|licao|tarefa|estudar|nota|professor|professora|materia|matematica|historia|ciencias|portugues)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} pousa na ponta do caderno fazendo pose de tutor`,
-      fala: voz(`foco nos estudos, ${pushName}! Faz blocos de 25 minutinhos com pausa no meio que o cérebro fixa muito mais rápido — você tira isso de letra!`),
-      posFala: `${kw.nome} faz sinal de joinha incentivando`,
-      pensamento: `${pushName} manda super bem quando concentra`
-    };
-  }
-
-  // 15. Games
-  if (/\b(minecraft|roblox|bitlife|videogame|servidor|partida|construir|boss|farm|skin|jogar|jogo)\b/.test(low)) {
-    return {
-      acao: `${kw.nome} flutua grudado na tela acompanhando o papo gamer`,
-      fala: voz(`se eu tivesse polegares maiores, ${pushName}, já tava carregando a partida com você usando ${kw.poder}! Bora zerar tudo!`),
-      posFala: `${kw.nome} dá dois pulinhos animados no ar`,
-      pensamento: `Partida épica chegando!`
-    };
-  }
-
-  // 16. Miraculous / Batalha
-  if (/\b(miraculous|akuma|ultrakuma|vilao|hawkmoth|monarch|chrysalis|chrysmion|ladybug|cat noir|chat noir|viperion|luka|marinette|adrien|paris|transformar|batalha)\b/.test(low)) {
+  if (/\b(miraculous|akuma|ultrakuma|transformar|ladybug|cat noir|viperion|chrysalis|batalha|vilao|poder)\b/.test(low)) {
     return {
       acao: `${kw.nome} fica em alerta fazendo a joia de ${kw.miraculous} cintilar`,
-      fala: voz(`tô 100% ligado pra missão, ${pushName}! Quando precisar de ${kw.poder}, é só soltar "${kw.frase}" que eu entro em cena na hora!`),
+      fala: id === 'nooroo'
+        ? `Se houver perigo em Paris, ${pushName}, só espero que usemos o poder para proteger e não machucar ninguém...`
+        : voz(`tô pronto pra entrar em cena, ${pushName}! Quando precisar de ${kw.poder}, basta dizer "${kw.frase}" que eu mergulho na joia na hora!`),
       posFala: `${kw.nome} faz uma pose heroica minúscula no ar`,
-      pensamento: `Dupla pronta pra qualquer desafio`
+      pensamento: `Nossa dupla de ${kw.miraculous} está afiada`
     };
   }
 
-  // 17. Música
-  if (/\b(musica|musicas|guitarra|violao|cantar|banda|melodia|playlist|ouvir musica|cancao)\b/.test(low)) {
+  if (/\b(minecraft|roblox|jogo|jogar|partida|servidor|skin|boss|farm)\b/.test(low)) {
     return {
-      acao: `${kw.nome} balança no ritmo de uma melodia invisível`,
-      fala: voz(`música muda a energia do ambiente em segundos, ${pushName}! Coloca sua faixa favorita no repeat e deixa o ritmo levar!`),
-      posFala: `${kw.nome} fecha os olhos curtindo a batida`,
-      pensamento: `Música boa cura tudo`
+      acao: `${kw.nome} flutua grudado na tela espiando a partida`,
+      fala: id === 'plagg'
+        ? `Se nesse jogo der pra explodir tudo com Cataclismo sem eu precisar andar muito, já virou meu favorito, ${pushName}!`
+        : voz(`amo acompanhar seus jogos, ${pushName}! Com ${kw.poder} dentro dessa partida a gente zerava tudo em cinco minutos!`),
+      posFala: `${kw.nome} dá dois pulinhos animados no ar`,
+      pensamento: `Queria ter mãozinhas maiores pra jogar junto`
     };
   }
 
-  // 18. Sono / Madrugada
-  if (/\b(sono|dormir|madrugada|acordei|descansar|cochilo)\b/.test(low)) {
+  if (/\b(musica|guitarra|violao|cantar|banda|melodia|playlist|ouvir)\b/.test(low)) {
     return {
-      acao: `${kw.nome} dá um bocejo fofo espreguiçando as asinhas`,
-      fala: voz(`descanso também faz parte de ser um grande portador, ${pushName}! Recarrega as baterias que amanhã a gente volta com tudo.`),
-      posFala: `${kw.nome} se aconchega quentinho perto do seu bolso`,
-      pensamento: `Um cochilo agora cai super bem`
+      acao: `${kw.nome} começa a balançar no ritmo de uma batida imaginária`,
+      fala: id === 'sass'
+        ? `Ssss... música é a linguagem mais pura da intuição, ${pushName}. Cada acorde revela o que as palavras escondem.`
+        : voz(`música muda o clima inteiro em segundos, ${pushName}! Aumenta o som e aproveita essa vibe!`),
+      posFala: `${kw.nome} fecha os olhos curtindo o ritmo`,
+      pensamento: `Música boa cura qualquer dia`
     };
   }
 
-  // 19. Pergunta direta (?) -> dá opinião direta e bem-humorada SEM repetir a pergunta!
+  if (/\b(escola|prova|estudar|licao|tarefa|nota|professor|matematica|historia|ciencias|portugues)\b/.test(low)) {
+    return {
+      acao: `${kw.nome} pousa em cima do caderno fazendo pose de tutor`,
+      fala: id === 'plagg'
+        ? `Estudar?! Ai que sono só de ouvir essa palavra, ${pushName}... mas faz logo pra gente poder descansar em paz depois!`
+        : voz(`foco nos estudos, ${pushName}! Faz blocos curtinhos de 20 minutos com pausa no meio que você tira isso de letra!`),
+      posFala: `${kw.nome} faz sinal de joinha incentivando`,
+      pensamento: `${pushName} manda bem quando foca`
+    };
+  }
+
+  // 4. Pergunta direta (?) -> resposta decidida na personalidade canônica do Kwami!
   if (raw.includes('?') || /^(o que|oq|como|porque|por que|onde|quem|qual|voce acha|vc acha|posso|devo|sera que)\b/.test(low)) {
-    const opsPerg = id === 'plagg'
-      ? [
-          `Minha resposta sincera, ${pushName}? Vai na opção mais divertida e menos cansativa — nunca me decepcionou em 5 mil anos!`,
-          `Se depender de mim, ${pushName}, eu digo SIM se envolver diversão e NÃO se envolver acordar cedo!`,
-          `Olha, ${pushName}, confia no seu instinto e se joga — no pior dos casos vira história boa pra rir depois!`
-        ]
-      : [
-          voz(`sendo bem sincero com você, ${pushName}: confia no seu instinto de ${kw.conceito}! A escolha que te deixa animado(a) quase sempre é a certa.`),
-          voz(`eu voto a favor de tentar, ${pushName}! Melhor descobrir fazendo do que ficar na dúvida olhando de longe.`),
-          voz(`pensa com calma dois segundos, ${pushName} — a primeira resposta que veio na sua cabeça provavelmente já é a melhor!`)
-        ];
+    const respsP = {
+      tikki: [`Pensando com calma, ${pushName}, vai no caminho que faz bem pra você e pros outros — sua criatividade sempre acha a melhor saída!`, `Confia no seu bom senso, ${pushName}! Você costuma acertar quando não age na pressa.`],
+      plagg: [`Minha opinião profissional de 13 bilhões de anos, ${pushName}? Escolhe o que dá menos trabalho e mais diversão!`, `Se não envolve acordar às 6 da manhã, eu voto SIM, ${pushName}!`],
+      sass: [`Ssss... escute o silêncio por três segundos, ${pushName}. A resposta que traz paz ao peito é a verdadeira.`, `Não force a nota, ${pushName} — a escolha certa soa natural quando você confia na sua intuição.`],
+      trixx: [`Eu digo pra arriscar com inteligência, ${pushName}! Um plano ousado sempre surpreende todo mundo.`, `Joga com charme e estratégia, ${pushName} — quem pensa dois passos à frente sempre vence!`],
+      roarr: [`PARA DE DUVIDAR E VAI COM TUDO, ${pushName}!! Atitude resolve metade do problema na hora!`, `Confia no seu taco e faz acontecer, ${pushName}! Sem medo!`],
+      kaalki: [`Naturalmente, escolha sempre a opção mais sofisticada e à altura do seu talento, ${pushName}.`, `Não aceite nada menos que excelência nessa decisão, ${pushName}!`]
+    };
+    const pool = respsP[id] || [
+      voz(`eu voto a favor de tentar com confiança, ${pushName}! Melhor descobrir agindo do que ficar na dúvida.`),
+      voz(`confia no seu instinto de ${kw.conceito}, ${pushName} — a primeira ideia que te animou provavelmente é a certa!`)
+    ];
     return {
-      acao: `${kw.nome} apoia o queixo nas mãozinhas refletindo por um segundo`,
-      fala: escolherLivre(opsPerg),
-      posFala: `${kw.nome} pisca confiante para ${pushName}`,
-      pensamento: `Acho que dei um ótimo conselho agora!`
+      acao: `${kw.nome} apoia o queixo nas mãozinhas refletindo sobre sua pergunta`,
+      fala: escolherLivre(pool),
+      posFala: `${kw.nome} pisca confiante esperando sua decisão`,
+      pensamento: `Conselho sincero dado!`
     };
   }
 
-  // 20. Conversa livre -> USA O BANCO DE VOZ PRÓPRIA DO KWAMI (ZERO eco, ZERO "quero saber mais"!)
-  const bancoProp = VOZ_PROPRIA_KWAMI[id] || VOZ_PROPRIA_KWAMI.tikki;
-  const opcoesGeradas = bancoProp.map(fn => fn(pushName));
-  return {
-    acao: `${kw.nome} escuta ${pushName} com atenção e reage do seu jeitinho ${pers.estilo}`,
-    fala: escolherLivre(opcoesGeradas),
-    posFala: `${kw.nome} flutua ao lado de ${pushName} com a energia de ${kw.miraculous} brilhando`,
-    pensamento: `Sempre bom trocar uma ideia com ${pushName}`
+  // 5. Conversa livre -> 100% na voz canônica do Kwami específico (variado, nunca repetitivo!)
+  const livresPorKwami = {
+    tikki: [
+      `Adoro ver seu jeito criativo de pensar, ${pushName}! Mesmo nos detalhes simples sempre dá pra tirar algo bonito.`,
+      `Com paciência e coração leve, tudo acaba se encaixando no momento certo, ${pushName}!`,
+      `Tô sempre de anteninhas ligadas aqui por você, ${pushName} — se precisar de um plano, conta comigo!`
+    ],
+    plagg: [
+      `Olha, ${pushName}, eu sobrevivi aos dinossauros e à Torre de Pisa — confia em mim, dá pra levar isso numa boa sem drama!`,
+      `Sabe o que resolveria isso em dois segundos, ${pushName}? Uma soneca estratégica e um Camembert bem curado.`,
+      `Você tem cada ideia, ${pushName}... ainda bem que eu tô aqui pra dar aquele toque de caos equilibrado!`
+    ],
+    sass: [
+      `Ssss... cada momento tem seu próprio compasso, ${pushName}. Observar com calma revela o que a pressa esconde.`,
+      `Interessante a energia que isso trouxe agora, ${pushName}. Mantenha a serenidade que o caminho se abre.`,
+      `Ssss... quem escuta de verdade sempre enxerga a melhor saída antes de todo mundo, ${pushName}.`
+    ],
+    trixx: [
+      `Haha, gostei da vibe, ${pushName}! Um toque de esperteza e a gente vira qualquer situação a nosso favor!`,
+      `Tô sentindo cheiro de história boa vindo por aí, ${pushName} — palavra de raposa!`,
+      `Se precisar de um plano cheio de surpresas, já tô pronto, ${pushName}!`
+    ],
+    nooroo: [
+      `Fico tão aliviado de poder conversar assim em paz com você, ${pushName}, sem gritos nem planos sombrios.`,
+      `Obrigado por dividir seus pensamentos comigo com calma, ${pushName} — isso faz minhas asinhas ficarem bem mais leves.`,
+      `Acredito de verdade que a gentileza sempre fala mais alto no final, ${pushName}.`
+    ],
+    duusu: [
+      `AI MEU DEUS, ${pushName}!! Isso daria uma cena de cinema INTEIRA com trilha épica e holofotes!!`,
+      `Eu tô 1000% investida nessa conversa, ${pushName} — você sempre traz emoção pro meu dia!!`,
+      `Que energia maravilhosa, ${pushName}!! Meu coraçãozinho de pavão até acelerou aqui!!`
+    ],
+    wayzz: [
+      `Com serenidade, ${pushName}: proteja sua paz primeiro e todo o resto se ajusta no devido tempo.`,
+      `Sábia postura, ${pushName}. Meu escudo está sempre pronto para guardar o que importa para você.`
+    ],
+    pollen: [
+      `Esplêndido, ${pushName}! Um verdadeiro portador da Abelha age sempre com elegância, foco e determinação.`,
+      `Admiro sua compostura, ${pushName}. Com disciplina e graça, nenhum obstáculo nos detém.`
+    ],
+    fluff: [
+      `Tic-tac, ${pushName}! Espiei rapidinho no futuro próximo e já adianto que isso aí rende coisa boa!`,
+      `O tempo voa quando o papo tá animado, ${pushName} — e olha que eu entendo de relógios!`
+    ],
+    kaalki: [
+      `Esplêndido, ${pushName}! Jamais se contente com o comum quando podemos mirar no extraordinário.`,
+      `Com classe e pontualidade, ${pushName} — se o tédio aparecer, abro um portal na hora!`
+    ],
+    longg: [
+      `Com honra, ${pushName}. Como a água que contorna a pedra e o vento que muda de direção, adapte-se e vencerá.`,
+      `Paciência e disciplina revelam a perfeição em cada passo, ${pushName}.`
+    ],
+    roarr: [
+      `É ISSO AÍ, ${pushName}!! Mostra confiança e não abaixa a cabeça pra ninguém!`,
+      `Bota atitude nisso aí, ${pushName}! Quem tem a energia do Tigre nasce pra brilhar!`
+    ],
+    xuppu: [
+      `Hahaha! Boa, ${pushName}! Se o clima ficar sério demais hoje, eu já chego bagunçando tudo!`,
+      `Zoeira do bem liberada, ${pushName} — levar tudo sério demais cansa até Kwami!`
+    ]
   };
-}
-
-function avaliarTomMensagem(msg, kwId = 'sass') {
-  const low = String(msg || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  if (!low || low.length < 2) return { delta: 1, motivo: 'gostou da sua companhia' };
-
-  const muitoCarinhoso = /\b(amo|adoro|obrigado|obrigada|obg|valeu|fofo|fofa|lindo|linda|melhor amigo|melhor kwami|carinho|abraco|biscoito|macaron|queijo|camembert|lanche|comida|parabens|incrivel|perfeito|confio|desculpa|gentil|querido|querida|te cuido|voce e demais)\b/.test(low);
-  const animadoPositivo = /\b(oi+|ola+|bom dia|boa tarde|boa noite|tudo bem|como voce ta|vamos|juntos|parceiro|parceira|equipe|ajuda|conselho|musica|cantar|brincar|treinar|legal|maneiro|feliz|alegre|proteger|paris)\b/.test(low);
-  const grosseiro = /\b(cala a boca|cale a boca|inutil|idiota|burro|lixo|odeio|chato|irritante|horrivel|terrivel|sai daqui|sumir|pessimo|cala boca|otario|ridiculo|nao presta|escravo|obedeca|calado|te odeio)\b/.test(low);
-  const frio = /\b(tanto faz|nao ligo|foda|fodase|dane-se|chato demais|para de falar|me deixa|ninguem perguntou)\b/.test(low);
-
-  if (grosseiro) {
-    const d = kwId === 'nooroo' ? -4 : -3;
-    return { delta: d, motivo: kwId === 'nooroo' ? 'ficou assustado e magoado com o tom duro' : 'não gostou nada do jeito que você falou' };
-  }
-  if (frio) return { delta: -2, motivo: 'sentiu seu tom meio frio e distante' };
-  if (muitoCarinhoso) return { delta: 5, motivo: 'ficou radiante com o seu carinho e gentileza!' };
-  if (animadoPositivo) return { delta: 3, motivo: 'adorou conversar com você nesse clima bom!' };
-  return { delta: 1, motivo: 'gostou de bater papo com você' };
+  const poolLivre = livresPorKwami[id] || [
+    voz(`gostei de trocar essa ideia com você, ${pushName}! A energia de ${kw.conceito} combina muito com seu jeito.`),
+    voz(`tô acompanhando tudo daqui da joia de ${kw.miraculous}, ${pushName} — pode contar comigo hoje!`),
+    voz(`cada conversa nossa deixa nosso vínculo de ${kw.miraculous} mais afiado, ${pushName}!`)
+  ];
+  return {
+    acao: `${kw.nome} escuta ${pushName} e reage fiel ao seu jeito ${pers.estilo}`,
+    fala: escolherLivre(poolLivre),
+    posFala: `${kw.nome} flutua próximo a ${pushName} com a joia brilhando suave`,
+    pensamento: `Sempre bom acompanhar o dia de ${pushName}`
+  };
 }
 
 function registrarFalaAntiRepeticao(chaveMem, fala) {
   const arr = ultimasFalasKwami.get(chaveMem) || [];
-  arr.push(String(fala || '').trim().toLowerCase().slice(0, 90));
-  while (arr.length > 16) arr.shift();
+  arr.push(String(fala || '').trim().toLowerCase().slice(0, 85));
+  while (arr.length > 24) arr.shift();
   ultimasFalasKwami.set(chaveMem, arr);
 }
 
 function jaRepetiuFala(chaveMem, fala) {
   const arr = ultimasFalasKwami.get(chaveMem) || [];
-  const normF = String(fala || '').trim().toLowerCase().slice(0, 90);
-  return arr.some(x => x === normF || (normF.length > 22 && x.includes(normF.slice(0, 30))));
+  const normF = String(fala || '').trim().toLowerCase().slice(0, 85);
+  return arr.some(x => x === normF || (normF.length > 22 && x.includes(normF.slice(0, 28))));
 }
 
 function salvarMemoriaKwami(chaveMem, historico, msgLimpa, falaAssistente) {
@@ -710,7 +668,7 @@ function salvarMemoriaKwami(chaveMem, historico, msgLimpa, falaAssistente) {
   } catch {}
 }
 
-async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, { rebelde = false, vinculo = 55 } = {}) {
+async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, { rebelde = false, vinculo = 55, fome = 30 } = {}) {
   const kw = KWAMI_BY_ID.get(String(kwamiId || 'sass').toLowerCase()) || kwData.kwamis[0];
   const pers = PERSONALIDADES_KWAMI[kw.id] || PERSONALIDADES_KWAMI.tikki;
 
@@ -721,22 +679,24 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, {
   const fatosSalvos = Array.isArray(regMem.fatos) ? regMem.fatos : [];
   const recentes = ultimasFalasKwami.get(chaveMem) || [];
   const msgLimpa = String(mensagemUsuario || '').trim() || `Oi ${kw.nome}!`;
-  const tomLocal = avaliarTomMensagem(msgLimpa, kw.id);
+  const tomLocal = avaliarTomMensagem(msgLimpa, kw.id, { fome, chaveMem });
 
   const evitarTxt = recentes.length
-    ? `\nPROIBIDO repetir frases parecidas com estas suas falas recentes: ${recentes.slice(-5).map(r => `"${r}"`).join(' | ')}`
+    ? `\nPROIBIDO repetir frases parecidas com estas suas últimas falas: ${recentes.slice(-6).map(r => `"${r}"`).join(' | ')}`
     : '';
 
   const systemPrompt =
-    `Você é ${kw.nome}, o Kwami do Miraculous de ${kw.miraculous} (conceito: ${kw.conceito}, poder: ${kw.poder}, comida favorita: ${kw.comida}, transformação: "${kw.frase}").\n` +
-    `PERSONALIDADE FIXA: ${pers.estilo}. ${pers.jeito}.\n` +
-    `REGRAS RÍGIDAS DE DIÁLOGO:\n` +
-    (rebelde ? `⚠️ MODO REBELIÃO ATIVO (vínculo ${vinculo}%): Você está revoltado/magoando-se com ${pushName}, dê cortes secos ou fechos diretos e recuse favores até ganhar respeito/desculpas!\n` : '') + `1) Reaja com SUA PRÓPRIA opinião, humor, conselho, ironia ou fecho ao que "${pushName}" disse.\n` +
-    `2) PROIBIDO repetir/parafrasear o que "${pushName}" acabou de fazer ou dizer! PROIBIDO terminar com "me conta mais", "me conta o resto" ou "quero saber mais"!${fatosSalvos.length ? `\nMEMÓRIA ANTERIOR COM ${pushName}: ${fatosSalvos.slice(-8).join(' | ')}` : ''}${evitarTxt}\n` +
-    `3) Escreva em português do Brasil super natural (2 a 3 frases curtas e criativas).\n` +
-    `4) Avalie o tom da mensagem (+3 a +5 carinhoso; +1 a +2 amigável; -1 a -2 frio; -3 a -5 grosseiro).\n` +
-    `5) Retorne APENAS JSON puro válido (sem markdown):\n` +
-    `{"acao":"ação expressiva curta de ${kw.nome}","fala":"resposta criativa e original de ${kw.nome}","posFala":"ação curta após falar","pensamento":"pensamento íntimo diferente de querer saber mais","tom_delta":2,"tom_motivo":"motivo curto"}`;
+    `Você é ${kw.nome}, o Kwami canônico do Miraculous de ${kw.miraculous} (conceito: ${kw.conceito}, poder: ${kw.poder}, comida favorita: ${kw.comida}, frase: "${kw.frase}").\n` +
+    `PERSONALIDADE CANÔNICA FIEL: ${pers.estilo}. ${pers.jeito}.\n` +
+    `ESTADO ATUAL: Vínculo=${vinculo}%, Fome=${fome}%.\n` +
+    `REGRAS RÍGIDAS:\n` +
+    (rebelde ? `⚠️ MODO REBELIÃO ATIVO (vínculo ${vinculo}% < 30%): Você está revoltado/magoado com ${pushName}. Dê cortes secos, recuse favores e exija respeito/desculpas!\n` : '') +
+    `1) LEIA O QUE "${pushName}" DISSE e responda DIRETAMENTE ao assunto real com a voz canônica de ${kw.nome} — NUNCA fale nada desconexo ou fora do assunto!\n` +
+    `2) PROIBIDO repetir a frase do usuário e PROIBIDO terminar com "me conta mais" ou "quero saber mais"!${fatosSalvos.length ? `\nMEMÓRIA ANTERIOR: ${fatosSalvos.slice(-6).join(' | ')}` : ''}${evitarTxt}\n` +
+    `3) Escreva em português do Brasil natural e expressivo (2 a 3 frases curtas).\n` +
+    `4) Avalie o tom de verdade: carinhoso (+3 a +5), amigável (+1 a +2), neutro (0), frio/seco (-2), grosseiro/ordem (-4 a -8).\n` +
+    `5) Retorne APENAS JSON puro válido:\n` +
+    `{"acao":"ação curta de ${kw.nome}","fala":"resposta direta e coerente de ${kw.nome}","posFala":"ação curta pós-fala","pensamento":"pensamento íntimo","tom_delta":0,"tom_motivo":"motivo curto"}`;
 
   const raw = await chamarLLMReal(systemPrompt, historico.slice(-8), `${pushName}: ${msgLimpa}`);
 
@@ -747,17 +707,20 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, {
       salvarMemoriaKwami(chaveMem, historico, msgLimpa, falaFinal);
       registrarFalaAntiRepeticao(chaveMem, falaFinal);
 
+      // SEGURANÇA DE VÍNCULO: Se o detector local viu grosseria/frieza/fome (tomLocal.delta < 0), NUNCA deixa o LLM dar +delta!
       let delta = Number(parsed.tom_delta);
       if (isNaN(delta)) delta = tomLocal.delta;
-      delta = Math.max(-5, Math.min(6, Math.round(delta)));
+      if (tomLocal.delta < 0) delta = Math.min(delta, tomLocal.delta);
+      else if (tomLocal.delta === 0 && delta > 1) delta = 0; // Neutro não infla vínculo!
+      delta = Math.max(-10, Math.min(6, Math.round(delta)));
 
       return {
         acao: String(parsed.acao || `${kw.nome} flutua atento ouvindo ${pushName}`).replace(/\.$/, ''),
         fala: falaFinal,
         posFala: String(parsed.posFala || `${kw.nome} observa ${pushName} perto da joia de ${kw.miraculous}`).replace(/\.$/, ''),
-        pensamento: String(parsed.pensamento || `Boa energia hoje com ${pushName}`).replace(/\.$/, ''),
+        pensamento: String(parsed.pensamento || `Acompanhando ${pushName}`).replace(/\.$/, ''),
         tomDelta: delta,
-        tomMotivo: String(parsed.tom_motivo || tomLocal.motivo).slice(0, 80),
+        tomMotivo: String(tomLocal.delta < 0 ? tomLocal.motivo : (parsed.tom_motivo || tomLocal.motivo)).slice(0, 80),
         usouIA: true
       };
     }
@@ -769,8 +732,8 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, {
       return {
         acao: `${kw.nome} olha para ${pushName} reagindo com seu jeito ${pers.estilo}`,
         fala: textoPuro,
-        posFala: `${kw.nome} flutua animado perto de ${pushName}`,
-        pensamento: `Sempre bom conversar com ${pushName}`,
+        posFala: `${kw.nome} flutua perto de ${pushName}`,
+        pensamento: `Acompanhando a conversa com ${pushName}`,
         tomDelta: tomLocal.delta,
         tomMotivo: tomLocal.motivo,
         usouIA: true
@@ -781,11 +744,11 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, {
   const fb = rebelde
     ? {
         acao: `${kw.nome} vira de costas flutuando emburrado longe de ${pushName}`,
-        fala: `${pers.prefixo}nosso vínculo tá em ${vinculo}%, ${pushName}... tô em greve com você! Pede desculpa direito com !pedirdesculpa ou traz ${kw.comida} antes de querer papo.`,
+        fala: `Nosso vínculo tá em ${vinculo}%, ${pushName}... tô em greve com você! Pede desculpa direito com !pedirdesculpa ou traz ${kw.comida} antes de querer papo.`,
         posFala: `${kw.nome} cruza os braços com expressão fechada`,
         pensamento: `Não vou facilitar enquanto não me respeitar`
       }
-    : respostaContextualPersonalidade(kw, pers, pushName, msgLimpa, fatosSalvos, recentes);
+    : respostaContextualPersonalidade(kw, pers, pushName, msgLimpa, fatosSalvos, recentes, tomLocal);
   salvarMemoriaKwami(chaveMem, historico, msgLimpa, fb.fala);
   registrarFalaAntiRepeticao(chaveMem, fb.fala);
   return { ...fb, tomDelta: tomLocal.delta, tomMotivo: tomLocal.motivo, usouIA: false };
@@ -806,7 +769,10 @@ async function gerarImagemIA(promptUsuario, { largura = 1024, altura = 1024, est
   try {
     const sysEnh =
       'You are an expert AI image prompt engineer. Translate the user request into a vivid, rich, accurate English image prompt (max 45 words) preserving every subject, character, pose, clothing, lighting, and setting accurately. Output ONLY the final English prompt, nothing else.';
-    const enh = await chamarLLMReal(sysEnh, [], promptOriginal);
+    const enh = await Promise.race([
+      chamarLLMReal(sysEnh, [], promptOriginal),
+      new Promise(r => setTimeout(() => r(null), 3500))
+    ]);
     if (enh && enh.length > 8 && enh.length < 320 && !/error|limit|sorry/i.test(enh.slice(0, 40))) {
       promptMelhorado = enh.replace(/^["']|["']$/g, '').trim();
     }
@@ -816,15 +782,14 @@ async function gerarImagemIA(promptUsuario, { largura = 1024, altura = 1024, est
   const seed = Math.floor(Math.random() * 9999999);
   const urls = [
     `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFinal)}?width=${largura}&height=${altura}&seed=${seed}&nologo=true&enhance=true&model=flux`,
-    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFinal)}?width=768&height=768&seed=${seed}&nologo=true&model=flux-realism`,
-    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptMelhorado)}?width=768&height=768&seed=${seed}&nologo=true&model=turbo`
+    `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFinal)}?width=768&height=768&seed=${seed}&nologo=true&model=turbo`
   ];
   for (const url of urls) {
     try {
       const res = await axios.get(url, {
         responseType: 'arraybuffer',
-        timeout: 32000,
-        headers: { 'User-Agent': 'ViperBot/30.0' }
+        timeout: 24000,
+        headers: { 'User-Agent': 'ViperBot/41.0' }
       });
       const buf = Buffer.from(res.data);
       if (buf && buf.length > 4500) {

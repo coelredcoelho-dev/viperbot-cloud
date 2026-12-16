@@ -16,6 +16,9 @@ const { ALL_JOGOS_V39_COMMANDS } = require('./jogosV39');
 const { ALL_EXTRAS_V39_COMMANDS } = require('./extrasV39');
 const { ALL_BRINCADEIRAS_PRO_V40_COMMANDS } = require('./brincadeirasProV40');
 const { ALL_PETS_V40_COMMANDS } = require('./petsV40');
+const { ALL_FIGURINHAS_PRO_V41_COMMANDS } = require('./figurinhasProV41');
+const { ALL_PETS_V41_COMMANDS } = require('./petsV41');
+const { ALL_JOGOS_EXTRAS_V41_COMMANDS } = require('./jogosExtrasV41');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -123,7 +126,7 @@ const CATEGORIAS = [
     cmd: 'menufig',
     nome: 'Figurinhas, Packs, BratGIF & Efeitos Visuais',
     sub: '!s, !sa (c/ áudio), !sr, !sf, !qc, !brat, !bratgif, !attp, !petpet, !gun, !emojimix & efeitos visuais!',
-    lista: ['s','fig','sticker','sa','sr','sf','qc','qc2','ly','brat','attp','bratgif','bratgifverde','bratgifblack','bratgifred','bratgifamarelo','bratgifciano','petpet','gun','emojimix','toimg','togif','pesquisafig','packfig','falazap','figzap','conversazap','figconversazap','comentariott','figtiktok','glitchgif','rotacao3d','textopulsar','ondasanim','fogogif','vhs','derreter','arquivos','espelho','nao_olhe','falha','entidade','apagar','comunista','conquista','impostor','cerebro', ...ALL_EFEITOS_V34_COMMANDS]
+    lista: ['s','fig','sticker','sa','sr','sf','qc','qc2','ly','brat','attp','bratgif','bratgifverde','bratgifblack','bratgifred','bratgifamarelo','bratgifciano','petpet','gun','emojimix','toimg','togif','pesquisafig','packfig','falazap','figzap','conversazap','figconversazap','comentariott','figtiktok','glitchgif','rotacao3d','textopulsar','ondasanim','fogogif','vhs','derreter','arquivos','espelho','nao_olhe','falha','entidade','apagar','comunista','conquista','impostor','cerebro', ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS]
   },
   {
     cmd: 'menuia',
@@ -135,13 +138,13 @@ const CATEGORIAS = [
     cmd: 'menudownloads',
     nome: 'Downloads Turbo · Músicas & Vídeos',
     sub: '!play (música completa!), !video, !youtube, !tiktok, !tikmp3, !insta, !igmp3, !pinterest, !twitter & !robloxstalk',
-    lista: ['play','video','youtube','ytbusca','tiktok','tikmp3','tiktoksearch','insta','igmp3','pinterest','pin','pinvideo','twitter','facebook','baixar','buscarimagem','tomp3','videorapido','videolento','videocontrario','robloxstalk','robloxperfil','webzip','nightcore','slowed','videoboomerang','videopretoebranco','videoneon']
+    lista: ['play','video','youtube','ytbusca','tiktok','tikmp3','tiktoksearch','insta','igmp3','pinterest','pin','pinsearch','pinterestsearch','pinvideo','twitter','facebook','baixar','buscarimagem','tomp3','videorapido','videolento','videocontrario','robloxstalk','robloxperfil','webzip','nightcore','slowed','videoboomerang','videopretoebranco','videoneon']
   },
   {
     cmd: 'menupet',
     nome: 'Pet Virtual Neon · Cuidados, Arena & Loja',
     sub: '!pet, !regpet, !alimentarpet, !banharpet, !brincarpet, !dormir, !treinarpet, !duelopet & !namorarpet',
-    lista: ['pet','regpet','delpet','verpet','historicopet','oponentes','duelopet','fotopet','nomepet','sexopet','alimentarpet','banharpet','brincarpet','passearpet','dormir','banheiropet','remediopet','treinarpet','explorarpet','lojapet','convitetutor','doarpet','minigamepet','jogarpet','loteriapet','namorarpet','acasalarpet','divorciarpet','academiapet','visitar','conquistaspet','mutarpet','fossilpet','torneiopet', ...ALL_PETS_V40_COMMANDS]
+    lista: ['pet','regpet','delpet','verpet','historicopet','oponentes','duelopet','fotopet','nomepet','sexopet','alimentarpet','banharpet','brincarpet','passearpet','dormir','banheiropet','remediopet','treinarpet','explorarpet','lojapet','convitetutor','doarpet','minigamepet','jogarpet','loteriapet','namorarpet','acasalarpet','divorciarpet','academiapet','visitar','conquistaspet','mutarpet','fossilpet','torneiopet', ...ALL_PETS_V41_COMMANDS, ...ALL_PETS_V40_COMMANDS]
   },
   {
     cmd: 'menuinteracoes',
@@ -190,7 +193,7 @@ const CATEGORIAS = [
     cmd: 'menuquiz',
     nome: 'Quiz A-E, Anagrama HD, Juiz IA & Dino',
     sub: '!quiz, !anagrama, !tribunal, !debater, !sobreviveria, !juiz, !dino & !dupla/!shippo!',
-    lista: [...ALL_JOGOS_V32_COMMANDS, ...ALL_JOGOS_V39_COMMANDS]
+    lista: [...ALL_JOGOS_V32_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS]
   },
   {
     cmd: 'menuprefeitura',
@@ -636,7 +639,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
       `╭─ ꫂ᷼ ♱ᩙ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 🔭`,
       `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
       `> ✦ Lore & Ficha: *${pref}intergalactic* · *${pref}templateficha* · *${pref}gruposilha*`,
-      `> ✦ Menu Web Interativo: *${pref}menuweb*  │  45 Jogos Live: *${pref}arcade*`,
+      `> ✦ Menu Web Interativo: *${pref}menuweb*  │  50 Jogos Live: *${pref}arcade*`,
       `> ✦ Trocar tema: *${pref}mudartema viperion*  │  Ajuda IA: *${pref}bot <dúvida>*`,
       `╰ 𓂃 ☾ 🌌 ( ˘͈ ᵕ ˘͈ ) »`,
       ``,
@@ -659,7 +662,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     ``,
     `╭─ ꫂ᷼ ✧ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 📂`,
     `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
-    `> ✦ Menu Web Interativo: *${pref}menuweb*  │  45 Jogos Live: *${pref}arcade*`,
+    `> ✦ Menu Web Interativo: *${pref}menuweb*  │  50 Jogos Live: *${pref}arcade*`,
     `> ✦ Trocar tema: *${pref}mudartema intergalactic*  │  Ajuda IA: *${pref}bot <dúvida>*`,
     `╰ 𓂃 ࣪˖ ✧ (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ »`,
     ``,
@@ -755,7 +758,7 @@ async function handleMenus(cmd, ctx) {
     const buttons = [
       botaoLista('📂 CATEGORIAS DO MENU ✦', secoesLista),
       botaoUrl('🌐 ABRIR MENU INTERATIVO WEB', urlMenuWeb),
-      botaoUrl('🎮 45 JOGOS LIVE (1v1 / 2v2)', urlArcadeWeb),
+      botaoUrl('🎮 50 JOGOS LIVE (1v1 / 2v2)', urlArcadeWeb),
       botaoRapido('🎨 Meu Perfil VIP', `${pref}menuperfil`)
     ];
 

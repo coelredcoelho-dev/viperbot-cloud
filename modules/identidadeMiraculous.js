@@ -498,7 +498,7 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
   const unifK = resolverJidUnificado(userId) || userId;
   const regCheck = kdbCheck[unifK] || kdbCheck[userId];
   const ehRebelde = Number(regCheck?.vinculo ?? 55) < 30;
-  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, { rebelde: ehRebelde, vinculo: Number(regCheck?.vinculo ?? 55) });
+  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, { rebelde: ehRebelde, vinculo: Number(regCheck?.vinculo ?? 55), fome: Number(regCheck?.fome ?? 30) });
   const nomeBonito = aplicarFonte(kw.nome, 'boldScript');
 
   // Atualiza vínculo automaticamente conforme o TOM da conversa avaliado pela IA!
