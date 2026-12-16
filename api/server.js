@@ -111,7 +111,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v43 · Natal Tech, Kwamis 2.0, +600 Novos Comandos & API 24h</h1>
+  <h1>🐍 ViperBot v43.2 · Natal Tech, Anti-440, Menu Blindado & API 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -156,7 +156,7 @@ function htmlPainel() {
     <input id="inpArquivoBkp" type="file" accept=".json,application/json" style="display:none;" onchange="subirBackupArquivo(event)" />
     <button class="sec" onclick="restaurarSnapshotOntem()" style="border-color:#14b8a6;color:#5eead4;">🕰️ Restaurar Snapshot Automático de Ontem</button>
     <button class="sec" onclick="reconectarSocket()" style="border-color:#38bdf8;color:#7dd3fc;">⚡ Reconectar Socket (Sem Apagar Chaves)</button>
-    <button class="sec" onclick="limparBadMac()" style="border-color:#f59e0b;color:#fde68a;">🧹 Limpar Chaves de Grupo (Sender-Keys)</button>
+    <button class="sec" onclick="limparBadMac()" style="border-color:#f59e0b;color:#fde68a;">🧹 Limpar Chaves BadMAC (Grupos + Privado)</button>
     <button class="sec" onclick="resetarSessao()" style="border-color:#ef4444;color:#fca5a5;">🔄 Resetar Sessão do WhatsApp (Novo Código · Mantém Bancos)</button>
     <p id="msgBackup" class="muted"></p>
   </div>
@@ -571,7 +571,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v43 Cloud',
+      bot: 'ViperBot v43.2 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

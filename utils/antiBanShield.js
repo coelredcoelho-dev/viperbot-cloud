@@ -191,6 +191,14 @@ async function avaliarAntiFloodComandoUniversal(sock, from, msg, sender, cmd, eh
   // 1. Bot em Pausa Global (ex: conta em resfriamento pós-restrição!)
   if (pausadoGlobalAte > agora) {
     statsAntiBan.totalCmdsBloqueados += 1;
+    if (ehDonoBot) {
+      const restMin = Math.ceil((pausadoGlobalAte - agora) / 60000);
+      return {
+        permitir: false,
+        avisoUnico: decorarNatal('⏸️ Bot em Pausa Global', `⏳ Os envios estão pausados por mais *${restMin} min*.
+› Para reativar agora mesmo, envie *!retomarbotglobal*!`)
+      };
+    }
     return { permitir: false, silencioso: true };
   }
 

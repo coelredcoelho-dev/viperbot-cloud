@@ -56,6 +56,10 @@ for (const lista of Object.values(expV8)) {
 for (const lista of Object.values(expV16)) {
   for (const [cmd, titulo] of lista) DESC.set(cmd.toLowerCase(), titulo);
 }
+for (const j of jogos100V42) DESC.set(j.cmd.toLowerCase(), `Jogo ${j.titulo} (${j.cat}) com Card HD, Golds e Pontos`);
+for (const b of brinc100V42) DESC.set(b.cmd.toLowerCase(), `Brincadeira ${b.titulo} entre membros reais do grupo com Card HD`);
+for (const ia of iaBusca100V43) DESC.set(ia.cmd.toLowerCase(), ia.desc);
+for (const ex of exp500V43) DESC.set(ex.cmd.toLowerCase(), `${ex.titulo} (${ex.cat.replace('_', ' ')}) — Edição de Natal`);
 
 const MANUAIS = {
   // === NOVIDADES v19 (5 CATEGORIAS + 395 COMANDOS!) ===

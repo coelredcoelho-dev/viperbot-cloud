@@ -269,13 +269,15 @@ function limparAuthLocalCompleto() {
   }
 }
 
-function limparBadMacLocal() {
+function limparBadMacLocal(incluirSessoes1a1 = true) {
   let removidos = 0;
   try {
     if (!fs.existsSync(AUTH_DIR)) return 0;
     for (const arq of fs.readdirSync(AUTH_DIR)) {
-      // Remove APENAS chaves de grupo (sender-key*), preservando sessões 1:1 (session-*) e creds.json!
-      if (arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-')) {
+      // Remove chaves de grupo (sender-key-*) e sessões 1:1 (session-*) corrompidas — PRESERVA creds.json (sem precisar parear de novo!)
+      const ehChaveGrupo = arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-');
+      const ehSessao1a1 = incluirSessoes1a1 && arq.startsWith('session-');
+      if (ehChaveGrupo || ehSessao1a1) {
         try { fs.unlinkSync(path.join(AUTH_DIR, arq)); removidos++; } catch {}
       }
     }
@@ -571,8 +573,11 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       }
       botState.status = 'reconectando';
       tentativasReconexao += 1;
-      const esperaMs = Math.min(30000, 3000 * Math.min(tentativasReconexao, 5));
-      console.log(`◈ Conexão fechada (${statusCode || '?'}). Reconectando em ${Math.round(esperaMs / 1000)}s...`);
+      const ehConflito440 = statusCode === 440 || /conflict/i.test(String(lastDisconnect?.error?.message || ''));
+      const esperaMs = ehConflito440
+        ? Math.min(45000, 15000 + (tentativasReconexao - 1) * 5000)
+        : Math.min(30000, 3000 * Math.min(tentativasReconexao, 5));
+      console.log(`◈ Conexão fechada (${statusCode || '?'}${ehConflito440 ? ' · CONFLITO DE SESSÃO' : ''}). Reconectando em ${Math.round(esperaMs / 1000)}s...`);
       if (!reconectando && !resetEmAndamento) {
         reconectando = true;
         setTimeout(() => iniciarBot({ pularAutoPareamento: true }), esperaMs);
@@ -587,7 +592,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v43.0 Edição Especial de Natal, Kwamis 21 Comandos, +600 Novos Comandos & API Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v43.2 Natal Tech, Anti-Conflito 440, Menu Blindado & +600 Comandos Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -638,9 +643,9 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       // 🛡️ MOTOR DE SEGURANÇA v21 (Anti-Video Flood, Anti-Trava, Anti-18+, Quarentena, Anti-Flood Comandos 5/min, Cooldown API 2min!)
       try {
         const resSeg = await processarSegurancaEntrada(sock, from, msg, sender, pushName, texto, prefixoGrupo);
-        if (resSeg?.bloquear) continue;
+        if (resSeg?.bloquear) { console.log(`🛡️ [DROP segV21] ${pushName}: ${texto.slice(0, 32)}`); continue; }
         const resSeg28 = await processarSegurancaMensagemV28(sock, from, msg, sender, pushName, texto);
-        if (resSeg28?.bloquear) continue;
+        if (resSeg28?.bloquear) { console.log(`🛡️ [DROP segV28] ${pushName}: ${texto.slice(0, 32)}`); continue; }
       } catch (e) {
         console.error('Erro no escudo v21:', e.message);
       }
@@ -796,6 +801,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       try {
         const resAntiBan = await avaliarAntiFloodComandoUniversal(sock, from, msg, sender, cmd, ehGrupo);
         if (!resAntiBan.permitir) {
+          console.log(`🛡️ [DROP antiBan !${cmd}] ${pushName} (silencioso=${Boolean(resAntiBan.silencioso)})`);
           if (resAntiBan.avisoUnico) {
             await sock.sendMessage(from, { text: resAntiBan.avisoUnico }, { quoted: msg }).catch(() => {});
           }
@@ -1170,14 +1176,22 @@ async function bootstrap() {
     limparCachesExtrasFn: () => { avatarCardCache.clear(); }
   });
   iniciarRotinaAniversarios(() => sockAtual);
+  if (process.env.RENDER) {
+    console.log('⏳ [RENDER] Aguardando 3s para a instância anterior encerrar antes de abrir o WhatsApp...');
+    await new Promise(r => setTimeout(r, 3000));
+  }
   await iniciarBot();
 }
 
 // Salva backup final na nuvem se a host reiniciar o container (zero perda de registros!)
 async function encerramentoSeguro(sinal) {
-  console.log(`◈ [${sinal}] Salvando backup final na nuvem antes de encerrar...`);
+  console.log(`◈ [${sinal}] Encerrando socket WhatsApp imediatamente para evitar conflito 440 no deploy...`);
+  resetEmAndamento = true;
+  reconectando = true;
+  botState.conectado = false;
+  try { await fecharSocketAtual(); } catch {}
   try { flushAllDBSync(); } catch {}
-  try { await backupCompletoNuvem(); } catch {}
+  try { await Promise.race([backupCompletoNuvem(), new Promise(r => setTimeout(r, 4500))]); } catch {}
   process.exit(0);
 }
 process.on('SIGTERM', () => encerramentoSeguro('SIGTERM'));

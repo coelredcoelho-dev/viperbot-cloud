@@ -724,60 +724,36 @@ async function handleMenus(cmd, ctx) {
   if (cmd === 'menu' || cmd === 'menuprincipal') {
     const bodyText = construirCorpoPrincipal({ pushName, numero, ehGrupo, pers });
 
+    const rowDe = (c) => ({
+      header: `✦ ${c.lista.length} cmds`,
+      title: `◈ ${String(c.nome || '').slice(0, 22)}`,
+      description: String(c.sub || '').slice(0, 68),
+      id: `${pref}${c.cmd}`
+    });
     const secoesLista = [
       {
-        title: '🌟 ᴅᴇsᴛᴀǫᴜᴇs ᴠ32 · ǫᴜɪᴢ, ᴘʀᴇғᴇɪᴛᴜʀᴀ, ᴘʟᴀǫᴜɪɴʜᴀs & ʀᴇᴅᴇs',
-        rows: CATEGORIAS.slice(0, 5).map(c => ({
-          header: `✦ ${c.lista.length} cmds`,
-          title: `◈ ${c.nome}`,
-          description: c.sub,
-          id: `${pref}${c.cmd}`
-        }))
+        title: '🎄 ɴᴀᴛᴀʟ · ɪᴀ, ᴊᴏɢᴏs & ʙʀɪɴᴄᴀᴅᴇɪʀᴀs',
+        rows: CATEGORIAS.slice(0, 6).map(rowDe)
       },
       {
-        title: '🐞 ɢᴜᴀʀᴅɪᴀ̃, ᴀᴛɪᴠɪᴅᴀᴅᴇ, ʀᴘ & ɪᴅᴇɴᴛɪᴅᴀᴅᴇ',
-        rows: CATEGORIAS.slice(5, 11).map(c => ({
-          header: `✦ ${c.lista.length} cmds`,
-          title: `◈ ${c.nome}`,
-          description: c.sub,
-          id: `${pref}${c.cmd}`
-        }))
+        title: '🎨 ғɪɢᴜʀɪɴʜᴀs, ᴅᴏᴡɴʟᴏᴀᴅs, ᴠᴏᴢ & ᴘᴇᴛs',
+        rows: CATEGORIAS.slice(6, 12).map(rowDe)
       },
       {
-        title: '◈ ᴅɪᴠᴇʀsᴀ̃ᴏ, ᴅᴏᴡɴʟᴏᴀᴅ, sᴛᴀᴛᴜs, ᴇғᴇɪᴛᴏs & ɢᴏʟᴅs',
-        rows: CATEGORIAS.slice(11, 17).map(c => ({
-          header: `✦ ${c.lista.length} cmds`,
-          title: `◈ ${c.nome}`,
-          description: c.sub,
-          id: `${pref}${c.cmd}`
-        }))
+        title: '🪙 ɢᴏʟᴅs, ᴘʀᴇғᴇɪᴛᴜʀᴀ, ᴘᴏᴋᴇ́ᴍᴏɴ & ʀᴇᴅᴇs',
+        rows: CATEGORIAS.slice(12, 18).map(rowDe)
       },
       {
-        title: '⚙ ᴀᴜᴛᴏᴍᴀ́ᴛɪᴄᴏs, ᴀᴅᴍ, ᴍɪʀᴀᴄᴜʟᴏᴜs, ᴋᴡᴀᴍɪ & ʀᴘɢ',
-        rows: CATEGORIAS.slice(17, 24).map(c => ({
-          header: `✦ ${c.lista.length} cmds`,
-          title: `◈ ${c.nome}`,
-          description: c.sub,
-          id: `${pref}${c.cmd}`
-        }))
-      },
-      {
-        title: '♪ ɴᴀᴛᴀʟ, ᴇɴɪɢᴍᴀs, ᴄɪᴅᴀᴅᴇ ᴅᴏʀᴍᴇ, ᴍᴜ́sɪᴄᴀ & ᴀᴘᴘs',
-        rows: CATEGORIAS.slice(24, 31).map(c => ({
-          header: `✦ ${c.lista.length} cmds`,
-          title: `◈ ${c.nome}`,
-          description: c.sub,
-          id: `${pref}${c.cmd}`
-        }))
-      },
-      {
-        title: '★ sᴏᴄɪᴀʟ, ᴀʀᴇɴᴀ, ᴇsᴄᴏʟᴀ, ɢᴇᴇᴋ, ᴀʀᴛᴇs & ᴇxᴛʀᴀs',
-        rows: CATEGORIAS.slice(31).map(c => ({
-          header: `✦ ${c.lista.length} cmds`,
-          title: `◈ ${c.nome}`,
-          description: c.sub,
-          id: `${pref}${c.cmd}`
-        }))
+        title: '🦋 ᴋᴡᴀᴍɪs, ᴍɪʀᴀᴄᴜʟᴏᴜs, ᴀᴅᴍ & ᴛᴏᴅᴀs',
+        rows: [
+          ...CATEGORIAS.slice(18, 23).map(rowDe),
+          {
+            header: `✦ ${CATEGORIAS.length} cats`,
+            title: '📋 Ver Todas Categorias',
+            description: 'Lista completa de todas as categorias no chat',
+            id: `${pref}menutodos`
+          }
+        ]
       }
     ];
 
