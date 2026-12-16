@@ -1,6 +1,6 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "43.0.0",
+  "version": "43.1.0",
   "description": "ViperBot v43.0 - Fix Render Deploy, Edicao Especial de Natal (Site Tech + Musica Natalina + Luka Natal), 21 Novos Comandos Kwamis + 6 Regras Estritas, Figurinhas 5x Mais Rapidas, Busca TikTok Paralela + API REST Funcional, +100 IA/Busca & +500 Comandos Variados",
   "main": "index.js",
   "scripts": {

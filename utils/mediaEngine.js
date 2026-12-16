@@ -753,6 +753,139 @@ async function baixarBufferImagemUrl(url, timeoutMs = 8000) {
   }
 }
 
+async function buscarImagemWebReal(termo, { modoPinterest = false } = {}) {
+  const q = String(termo || '').trim();
+  if (!q) return null;
+  const qBusca = modoPinterest ? `${q} aesthetic pinterest` : q;
+  const ehMiraculous = /\b(miraculous|ladybug|cat noir|chat noir|luka|viperion|marinette|adrien|alya|nino|chloe|kagami|felix|lila|cerise|chrysalis|aglae|sublime|kwami|tikki|plagg|sass|trixx|wayzz|nooroo|duusu|fluff|hawkmoth|monarch)\b/i.test(q);
+
+  // 1. Miraculous Fandom Wiki (SOMENTE quando a busca for relacionada a Miraculous!)
+  if (ehMiraculous) {
+    try {
+      const { data: fw } = await axios.get('https://miraculousladybug.fandom.com/api.php', {
+        params: {
+          action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 4,
+          prop: 'pageimages', pithumbsize: 1000, format: 'json'
+        },
+        headers: { 'User-Agent': 'ViperBot/31.0' },
+        timeout: 6500
+      });
+      const pages = Object.values(fw?.query?.pages || {});
+      for (const p of pages) {
+        const thumb = p?.thumbnail?.source;
+        if (thumb) {
+          const cleanUrl = thumb.replace(/\/revision\/latest\/scale-to-width-down\/\d+/, '/revision/latest');
+          const hit = await baixarBufferImagemUrl(cleanUrl) || await baixarBufferImagemUrl(thumb);
+          if (hit) return { ...hit, fonte: 'Miraculous Wiki' };
+        }
+      }
+    } catch {}
+  }
+
+  // 2. Bing Images Search (duplo regex: murl&quot; e murl": + fallback thumbnail turl)
+  try {
+    const { data: html } = await axios.get(`https://www.bing.com/images/search?q=${encodeURIComponent(qBusca)}&form=HDRSC2&first=1`, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
+        'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8'
+      },
+      timeout: 9000
+    });
+    const urls = [];
+    for (const rx of [/murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g, /"murl":"(https?:\/\/[^"]+?)"/g, /turl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g]) {
+      let m;
+      while ((m = rx.exec(html)) !== null) {
+        const u = m[1].replace(/\\u002f/gi, '/').replace(/\\\//g, '/');
+        if (!/bing\.com\/rp|microsoft\.com|gstatic\.com/i.test(u) && !urls.includes(u)) urls.push(u);
+        if (urls.length >= 14) break;
+      }
+    }
+    if (urls.length) {
+      const cand = urls.slice(0, 8).sort(() => Math.random() - 0.5);
+      for (const u of cand.slice(0, 5)) {
+        const hit = await baixarBufferImagemUrl(u, 7500);
+        if (hit) return { ...hit, fonte: modoPinterest ? 'Pinterest / Web' : 'Web HD' };
+      }
+    }
+  } catch {}
+
+  // 3. DuckDuckGo Image Search API (super confiável em nuvem!)
+  try {
+    const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
+    const rTok = await axios.get(`https://duckduckgo.com/?q=${encodeURIComponent(qBusca)}&iax=images&ia=images`, {
+      headers: { 'User-Agent': ua }, timeout: 7500
+    });
+    const vqdMatch = String(rTok.data || '').match(/vqd=["']?([0-9-]+)["']?/);
+    if (vqdMatch) {
+      const { data: ddg } = await axios.get('https://duckduckgo.com/i.js', {
+        params: { l: 'br-pt', o: 'json', q: qBusca, vqd: vqdMatch[1], f: ',,,', p: '1' },
+        headers: { 'User-Agent': ua, Referer: 'https://duckduckgo.com/' },
+        timeout: 8000
+      });
+      const resList = (ddg?.results || []).slice(0, 8).sort(() => Math.random() - 0.5);
+      for (const item of resList.slice(0, 4)) {
+        const hit = await baixarBufferImagemUrl(item.image, 7000) || await baixarBufferImagemUrl(item.thumbnail, 6000);
+        if (hit) return { ...hit, fonte: 'DuckDuckGo HD' };
+      }
+    }
+  } catch {}
+
+  // 4. Wallhaven (wallpapers e estética)
+  try {
+    const { data: wh } = await axios.get(`https://wallhaven.cc/api/v1/search?q=${encodeURIComponent(q)}&purity=100&sorting=relevance&page=1`, {
+      headers: { 'User-Agent': 'ViperBot/31.0' }, timeout: 7500
+    });
+    const list = (wh?.data || []).filter(x => x.path || x.thumbs?.large);
+    if (list.length) {
+      const pick = list[Math.floor(Math.random() * Math.min(6, list.length))];
+      const hit = await baixarBufferImagemUrl(pick.path || pick.thumbs.large, 8000);
+      if (hit) return { ...hit, fonte: 'Wallhaven HD' };
+    }
+  } catch {}
+
+  // 5. Wikimedia Commons API (fotos reais de qualquer tema geral!)
+  try {
+    const { data: wm } = await axios.get('https://commons.wikimedia.org/w/api.php', {
+      params: {
+        action: 'query', generator: 'search', gsrsearch: `${q} filetype:bitmap`,
+        gsrnamespace: 6, gsrlimit: 5, prop: 'imageinfo', iiprop: 'url', iiurlwidth: 1000, format: 'json'
+      },
+      headers: { 'User-Agent': 'ViperBot/31.0 (https://github.com)' },
+      timeout: 7500
+    });
+    const pages = Object.values(wm?.query?.pages || {});
+    for (const p of pages) {
+      const u = p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url;
+      if (u) {
+        const hit = await baixarBufferImagemUrl(u, 8000);
+        if (hit) return { ...hit, fonte: 'Wikimedia HD' };
+      }
+    }
+  } catch {}
+
+  // 6. Wikipedia PT/EN fallback
+  for (const lang of ['pt', 'en']) {
+    try {
+      const { data: wk } = await axios.get(`https://${lang}.wikipedia.org/w/api.php`, {
+        params: {
+          action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 3,
+          prop: 'pageimages', pithumbsize: 1000, format: 'json'
+        },
+        headers: { 'User-Agent': 'ViperBot/31.0' },
+        timeout: 6500
+      });
+      for (const p of Object.values(wk?.query?.pages || {})) {
+        if (p?.thumbnail?.source) {
+          const hit = await baixarBufferImagemUrl(p.thumbnail.source, 7000);
+          if (hit) return { ...hit, fonte: `Wikipedia (${lang.toUpperCase()})` };
+        }
+      }
+    } catch {}
+  }
+
+  return null;
+}
+
 async function buscarGifWebReal(termo) {
   const q = String(termo || 'happy').trim();
   // 1. Tenor público (chave demo comunitária)
