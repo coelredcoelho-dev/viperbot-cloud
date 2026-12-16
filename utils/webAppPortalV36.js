@@ -129,9 +129,9 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="${t.bg1}" />
 <meta property="og:title" content="${t.title} · Menu Interativo" />
-<meta property="og:description" content="Explore todos os comandos, pesquise em tempo real e jogue 37 jogos live no ViperBot v38!" />
+<meta property="og:description" content="Explore todos os comandos, pesquise em tempo real e jogue 37 jogos live no ViperBot v39!" />
 <meta property="og:image" content="${posterUrl}" />
-<title>${t.title} · Menu Interativo v38</title>
+<title>${t.title} · Menu Interativo v39</title>
 <style>
   :root {
     --bg1: ${t.bg1}; --bg2: ${t.bg2}; --card: ${t.card};
@@ -264,16 +264,16 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
     }
     <div class="hero-grad"></div>
     <div class="hero-top-row">
-      <span class="hero-tag">🐍 VIPERION · v38 PRO</span>
+      <span class="hero-tag">🐍 VIPERION · v39 PRO</span>
       <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
     </div>
     <div class="hero-body">
-      <h2>ViperBot v38</h2>
+      <h2>ViperBot v39</h2>
       <p>Toque em qualquer comando para ver detalhes, copiar ou enviar direto pro WhatsApp — e teste o novo Estúdio de Vozes BR (!vozluka / !vozia)!</p>
       <div class="hero-chips">
         <span class="chip" id="chipCats">📂 Categorias</span>
         <span class="chip">🎙️ Voz IA BR</span>
-        <a class="chip glow" href="/app/jogos?tema=${tema}">🎮 Abrir 37 Jogos Live →</a>
+        <a class="chip glow" href="/app/jogos?tema=${tema}">🎮 Abrir 45 Jogos Live →</a>
       </div>
     </div>
   </div>
@@ -428,7 +428,7 @@ function renderArcadeHubHtml({ tema = 'viperion' } = {}) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-<title>ViperBot Arcade · 37 Jogos em Tempo Real</title>
+<title>ViperBot Arcade · 45 Jogos em Tempo Real</title>
 <style>
   :root { --bg1:${t.bg1}; --bg2:${t.bg2}; --card:${t.card}; --border:${t.border}; --acc:${t.acc}; --acc2:${t.acc2}; }
   * { box-sizing:border-box; }
@@ -460,7 +460,7 @@ function renderArcadeHubHtml({ tema = 'viperion' } = {}) {
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>🎮 ViperBot Arcade · 37 Jogos Live</h1>
+    <h1>🎮 ViperBot Arcade · 45 Jogos Live</h1>
     <a class="back" href="/app/menu?tema=${tema}">← Menu Web</a>
   </div>
   <div class="hero">
@@ -468,7 +468,7 @@ function renderArcadeHubHtml({ tema = 'viperion' } = {}) {
     <p>Toque em <b>Jogar</b> para jogar na hora ou em <b>Sala Live</b> para criar uma sala multiplayer e mandar o link direto no grupo do WhatsApp!</p>
   </div>
   <div class="filters" id="fltBar">
-    <button class="flt active" onclick="setFlt('todos',this)">🌟 Todos (37)</button>
+    <button class="flt active" onclick="setFlt('todos',this)">🌟 Todos (45)</button>
     <button class="flt" onclick="setFlt('1v1',this)">⚔️ 1v1 Multiplayer</button>
     <button class="flt" onclick="setFlt('2v2',this)">👥 2v2 Equipes</button>
     <button class="flt" onclick="setFlt('arcade',this)">🕹️ Arcade 60fps</button>

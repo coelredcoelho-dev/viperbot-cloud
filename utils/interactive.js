@@ -185,7 +185,8 @@ function botaoUrl(textoVisivel, url) {
       display_text: textoVisivel,
       url,
       merchant_url: url,
-      webview_presentation: 'full'
+      webview_presentation: 'full',
+      webview_interaction: true
     })
   };
 }
@@ -197,7 +198,8 @@ function botaoWebView(textoVisivel, url) {
       display_text: textoVisivel,
       url,
       merchant_url: url,
-      webview_presentation: 'full'
+      webview_presentation: 'full',
+      webview_interaction: true
     })
   };
 }

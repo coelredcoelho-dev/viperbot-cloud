@@ -111,7 +111,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v38 · Voz IA BR, Design Futurístico & Stalkers Pro 24h</h1>
+  <h1>🐍 ViperBot v39 · Fix Render, IA Turbo, 45 Jogos & Dono Pro 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -130,9 +130,9 @@ function htmlPainel() {
 
   <div class="card" style="border-color:#48f5c7;">
     <h3>🌐 Portais Interativos WebApp (Viperion)</h3>
-    <p class="muted">Abra o Menu Interativo Web com busca e envio direto pro WhatsApp ou a Arena de 37 Jogos em Tempo Real (1v1 / 2v2 / Solo):</p>
+    <p class="muted">Abra o Menu Interativo Web com busca e envio direto pro WhatsApp ou a Arena de 45 Jogos em Tempo Real (1v1 / 2v2 / Solo):</p>
     <a href="/app/menu" style="display:block;text-decoration:none;"><button type="button">🐍 Abrir Menu Interativo WebApp (/app/menu)</button></a>
-    <a href="/app/jogos" style="display:block;text-decoration:none;"><button type="button" class="sec" style="border-color:#38bdf8;color:#7dd3fc;">🎮 Abrir Arcade de 37 Jogos Live (/app/jogos)</button></a>
+    <a href="/app/jogos" style="display:block;text-decoration:none;"><button type="button" class="sec" style="border-color:#38bdf8;color:#7dd3fc;">🎮 Abrir Arcade de 45 Jogos Live (/app/jogos)</button></a>
   </div>
 
   <div class="card" id="cardParear">
@@ -505,7 +505,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v38 Cloud',
+      bot: 'ViperBot v39 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

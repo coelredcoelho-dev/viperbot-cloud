@@ -12,6 +12,8 @@ const { ALL_STALKERS_V36_COMMANDS } = require('./stalkersV36');
 const { ALL_WEBAPP_V36_COMMANDS, getBaseUrlPublica } = require('./webAppV36');
 const { ALL_AUTOHEAL_V36_COMMANDS } = require('../utils/autoHealV36');
 const { ALL_VOZES_V38_COMMANDS } = require('./vozesV38');
+const { ALL_JOGOS_V39_COMMANDS } = require('./jogosV39');
+const { ALL_EXTRAS_V39_COMMANDS } = require('./extrasV39');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -97,7 +99,7 @@ const CATEGORIAS = [
   },
   // === NOVAS CATEGORIAS v36 · WEBAPP ARCADE (36 JOGOS LIVE) & STALKERS UNIVERSAIS ===
   {
-    cmd: 'menuvozes', 'menustalkers',
+    cmd: 'menustalkers',
     nome: 'Stalkers de Redes & Jogos (FF, TikTok, Insta, Roblox, MC)',
     sub: '!ffstalk, !ttstalk, !igstalk, !ytstalk, !robloxstalk, !mcstalk, !ghstalk, !spotifystalk, !lastfm & !partidas!',
     lista: [...ALL_STALKERS_V36_COMMANDS, 'robloxstalk']
@@ -179,14 +181,14 @@ const CATEGORIAS = [
     cmd: 'utilitarios',
     nome: 'Utilitários & Informações',
     sub: '!perfil, !ping, !info, !clima, !canais, !novidades, !partidas, !copadomundo, !corridas, !votoban & !lastfm',
-    lista: ['perfil','ping','info','clima','canais','novidades','partidas','mundial','copadomundo','corridas','aviao','votoban','bug','sugestao','lastfm','configfm', ...ALL_EXTRAS_V35_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, 'menuweb', 'arcade']
+    lista: ['perfil','ping','info','clima','canais','novidades','partidas','mundial','copadomundo','corridas','aviao','votoban','bug','sugestao','lastfm','configfm', ...ALL_EXTRAS_V35_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, 'menuweb', 'arcade']
   },
   // === NOVAS CATEGORIAS v32 · QUIZ, JUIZ IA, PREFEITURA, CARREIRAS & VIDA ===
   {
     cmd: 'menuquiz',
     nome: 'Quiz A-E, Anagrama HD, Juiz IA & Dino',
     sub: '!quiz, !anagrama, !tribunal, !debater, !sobreviveria, !juiz, !dino & !dupla/!shippo!',
-    lista: ALL_JOGOS_V32_COMMANDS
+    lista: [...ALL_JOGOS_V32_COMMANDS, ...ALL_JOGOS_V39_COMMANDS]
   },
   {
     cmd: 'menuprefeitura',
@@ -632,7 +634,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
       `╭─ ꫂ᷼ ♱ᩙ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 🔭`,
       `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
       `> ✦ Lore & Ficha: *${pref}intergalactic* · *${pref}templateficha* · *${pref}gruposilha*`,
-      `> ✦ Menu Web Interativo: *${pref}menuweb*  │  37 Jogos Live: *${pref}arcade*`,
+      `> ✦ Menu Web Interativo: *${pref}menuweb*  │  45 Jogos Live: *${pref}arcade*`,
       `> ✦ Trocar tema: *${pref}mudartema viperion*  │  Ajuda IA: *${pref}bot <dúvida>*`,
       `╰ 𓂃 ☾ 🌌 ( ˘͈ ᵕ ˘͈ ) »`,
       ``,
@@ -655,7 +657,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     ``,
     `╭─ ꫂ᷼ ✧ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 📂`,
     `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
-    `> ✦ Menu Web Interativo: *${pref}menuweb*  │  37 Jogos Live: *${pref}arcade*`,
+    `> ✦ Menu Web Interativo: *${pref}menuweb*  │  45 Jogos Live: *${pref}arcade*`,
     `> ✦ Trocar tema: *${pref}mudartema intergalactic*  │  Ajuda IA: *${pref}bot <dúvida>*`,
     `╰ 𓂃 ࣪˖ ✧ (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ »`,
     ``,
@@ -751,7 +753,7 @@ async function handleMenus(cmd, ctx) {
     const buttons = [
       botaoLista('📂 CATEGORIAS DO MENU ✦', secoesLista),
       botaoUrl('🌐 ABRIR MENU INTERATIVO WEB', urlMenuWeb),
-      botaoUrl('🎮 37 JOGOS LIVE (1v1 / 2v2)', urlArcadeWeb),
+      botaoUrl('🎮 45 JOGOS LIVE (1v1 / 2v2)', urlArcadeWeb),
       botaoRapido('🎨 Meu Perfil VIP', `${pref}menuperfil`)
     ];
 

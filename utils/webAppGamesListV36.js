@@ -42,7 +42,16 @@ const GAMES_CATALOG_V36 = [
   { slug: 'anagramaweb',  nome: 'Anagrama Neon Live',      cat: 'palavras',  modos: ['1v1', 'solo'], icone: '🔤', desc: 'Toque nas letras embaralhadas na ordem certa contra o relógio!' },
   { slug: 'matduelo',     nome: 'Duelo Matemático',        cat: 'palavras',  modos: ['1v1', 'solo'], icone: '🧮', desc: 'Resolva contas relâmpago mais rápido que o seu oponente!' },
   { slug: 'blackjack',    nome: 'Blackjack 21 VIP',        cat: 'palavras',  modos: ['solo'],        icone: '🂡', desc: 'Chegue o mais perto de 21 sem estourar contra a banca!' },
-  { slug: 'roleta',       nome: 'Roleta da Sorte Viper',   cat: 'palavras',  modos: ['solo'],        icone: '🎡', desc: 'Gire a roleta animada em Canvas e acumule fichas virtuais!' }
+  { slug: 'roleta',       nome: 'Roleta da Sorte Viper',   cat: 'palavras',  modos: ['solo'],        icone: '🎡', desc: 'Gire a roleta animada em Canvas e acumule fichas virtuais!' },
+  // 8 NOVOS JOGOS LIVE v39 (Total: 45 Jogos em Tempo Real!)
+  { slug: 'aimtrainer',   nome: 'Aim Trainer Neon',        cat: 'arcade',    modos: ['solo'],        icone: '🎯', desc: 'Acerte o máximo de alvos luminosos em 30 segundos — mede precisão!' },
+  { slug: 'towerstack',   nome: 'Torre Neon (Stack)',      cat: 'arcade',    modos: ['solo'],        icone: '🏗️', desc: 'Empilhe blocos em movimento a 60fps com precisão milimétrica!' },
+  { slug: 'whackkwami',   nome: 'Caça-Akuma 30s',          cat: 'party',     modos: ['1v1', 'solo'], icone: '🦋', desc: 'Acerte os Akumas roxos que surgem — NÃO clique nos Kwamis aliados!' },
+  { slug: 'colormatch',   nome: 'Stroop Rush (Cor Real)',  cat: 'party',     modos: ['1v1', 'solo'], icone: '🌈', desc: 'A cor da palavra bate com o texto? Teste seu cérebro contra o tempo!' },
+  { slug: 'fruitslice',   nome: 'Cyber Crystal Slice',     cat: 'arcade',    modos: ['solo'],        icone: '⚔️', desc: 'Deslize o dedo para fatiar cristais no ar sem encostar nas bombas!' },
+  { slug: 'guitarviper',  nome: 'Guitar Hero Viper',       cat: 'arcade',    modos: ['solo'],        icone: '🎸', desc: 'Toque nas 4 cordas da guitarra do Luka quando as notas cruzarem a linha!' },
+  { slug: 'cartaselem',   nome: 'Duelo Elemental 1v1',     cat: 'tabuleiro', modos: ['1v1', 'solo'], icone: '🔥', desc: 'Batalha estratégica de cartas elementais (Fogo, Água, Planta, Raio, Sombra)!' },
+  { slug: 'escapemeteor', nome: 'Chuva de Meteoros 60fps', cat: 'arcade',    modos: ['solo'],        icone: '☄️', desc: 'Desvie de meteoros e colete estrelas de energia na órbita!' }
 ];
 
 const GAME_BY_SLUG = new Map(GAMES_CATALOG_V36.map(g => [g.slug, g]));

@@ -10,6 +10,7 @@ const KWAMI_BY_ID = new Map(kwData.kwamis.map(k => [k.id.toLowerCase(), k]));
 
 const memoriaConversa = new Map();
 const ultimasFalasKwami = new Map();
+const llmQuickCache = new Map(); // key -> { txt, ts } (cache 90s p/ consultas repetidas)
 
 const PERSONALIDADES_KWAMI = {
   tikki:  { estilo: 'doce, sábia, carinhosa e otimista', prefixo: 'Awn, ', jeito: 'fala com ternura, sabedoria gentil e acredita sempre na criatividade' },
@@ -189,7 +190,7 @@ function falaKwamiValida(fala, msgOriginal = '') {
   return true;
 }
 
-async function chamarLLMReal(systemPrompt, historicoMsgs, userMessage) {
+async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '') {
   const cfg = lerApiConfigVivo();
   const key = (
     process.env.IA_API_KEY ||
@@ -200,30 +201,54 @@ async function chamarLLMReal(systemPrompt, historicoMsgs, userMessage) {
     ''
   ).trim();
 
-  // 1. Google Gemini API (AI Studio — chave gratuita AIza...)
+  const hist = Array.isArray(historicoMsgs) ? historicoMsgs : [];
+  const uMsg = String(userMessage || '').trim();
+  const podeCachear = hist.length === 0 && uMsg.length >= 4 && uMsg.length <= 220 && !/aleat[oó]ri|sorte|surpreend/i.test(systemPrompt);
+  const cacheKey = podeCachear ? `${String(systemPrompt).slice(0, 80)}::${uMsg.toLowerCase()}` : '';
+  if (cacheKey) {
+    const hit = llmQuickCache.get(cacheKey);
+    if (hit && Date.now() - hit.ts < 90 * 1000) return hit.txt;
+  }
+
+  const salvarCache = (txt) => {
+    if (cacheKey && txt) {
+      llmQuickCache.set(cacheKey, { txt, ts: Date.now() });
+      if (llmQuickCache.size > 120) llmQuickCache.delete(llmQuickCache.keys().next().value);
+    }
+    return txt;
+  };
+
+  // 1. Google Gemini API (AI Studio — chave gratuita AIza... — corrida paralela entre 2.0-flash e 2.5-flash!)
   if (key && key.startsWith('AIza')) {
     const modelos = [...new Set([cfg.iaModel || 'gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.0-flash-lite'])];
-    for (const model of modelos) {
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
-        const contents = [
-          ...historicoMsgs.slice(-10).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content || '') }] })),
-          { role: 'user', parts: [{ text: String(userMessage || '') }] }
-        ];
-        const { data } = await axios.post(url, {
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents,
-          generationConfig: { temperature: 0.88, maxOutputTokens: 520 }
-        }, { timeout: 14000 });
-        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (respostaLLMSaudavel(txt)) return txt;
-      } catch (e) {
-        console.log(`[IA GEMINI ${model} AVISO]`, e.response?.data?.error?.message || e.message);
-      }
+    const contents = [
+      ...hist.slice(-10).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content || '') }] })),
+      { role: 'user', parts: [{ text: uMsg }] }
+    ];
+    try {
+      const calls = modelos.slice(0, 2).map(model =>
+        axios.post(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: { temperature: 0.84, maxOutputTokens: 560 }
+          },
+          { timeout: 10000 }
+        ).then(({ data }) => {
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (respostaLLMSaudavel(txt)) return txt;
+          throw new Error('vazio');
+        })
+      );
+      const win = await Promise.any(calls);
+      if (win) return salvarCache(win);
+    } catch (e) {
+      console.log('[IA GEMINI AVISO]', e.message);
     }
   }
 
-  // 2. Groq / OpenAI / OpenRouter
+  // 2. Groq / OpenAI / OpenRouter (ultra-rápido <1s!)
   if (key && !key.startsWith('AIza')) {
     try {
       const baseUrl = cfg.iaBaseUrl || (key.startsWith('gsk_')
@@ -236,42 +261,38 @@ async function chamarLLMReal(systemPrompt, historicoMsgs, userMessage) {
         model,
         messages: [
           { role: 'system', content: systemPrompt },
-          ...historicoMsgs.slice(-10),
-          { role: 'user', content: userMessage }
+          ...hist.slice(-10),
+          { role: 'user', content: uMsg }
         ],
-        temperature: 0.88,
-        max_tokens: 520
+        temperature: 0.84,
+        max_tokens: 560
       }, {
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        timeout: 14000
+        timeout: 10000
       });
       const txt = data?.choices?.[0]?.message?.content?.trim();
-      if (respostaLLMSaudavel(txt)) return txt;
+      if (respostaLLMSaudavel(txt)) return salvarCache(txt);
     } catch (e) {
-      console.log('[IA API ERRO]', e.response?.data?.error?.message || e.message);
+      console.log('[IA API AVISO]', e.response?.data?.error?.message || e.message);
     }
   }
 
-  // 3. Endpoints gratuitos sem chave em CORRIDA PARALELA (Promise.any -> 3x mais rápido!)
-  const freeEndpoints = [
-    { url: 'https://text.pollinations.ai/openai', model: 'openai-fast' },
-    { url: 'https://text.pollinations.ai/openai', model: 'openai' },
-    { url: 'https://text.pollinations.ai/openai', model: 'mistral' }
-  ];
+  // 3. Corrida paralela ultra-rápida entre 4 modelos gratuitos + fallback GET (responde quem chegar primeiro em <6.5s!)
+  const freeModels = ['openai-fast', 'openai', 'mistral', 'deepseek'];
   try {
-    const reqs = freeEndpoints.map(ep =>
-      axios.post(ep.url, {
-        model: ep.model,
+    const reqs = freeModels.map(model =>
+      axios.post('https://text.pollinations.ai/openai', {
+        model,
         seed: Math.floor(Math.random() * 999999),
-        temperature: 0.85,
+        temperature: 0.82,
         messages: [
           { role: 'system', content: systemPrompt },
-          ...historicoMsgs.slice(-6),
-          { role: 'user', content: userMessage }
+          ...hist.slice(-6),
+          { role: 'user', content: uMsg }
         ]
       }, {
-        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/33.0' },
-        timeout: 7000
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/39.0' },
+        timeout: 6500
       }).then(({ data }) => {
         const txt = data?.choices?.[0]?.message?.content?.trim();
         if (respostaLLMSaudavel(txt)) return txt;
@@ -279,7 +300,18 @@ async function chamarLLMReal(systemPrompt, historicoMsgs, userMessage) {
       })
     );
     const vencedor = await Promise.any(reqs);
-    if (vencedor) return vencedor;
+    if (vencedor) return salvarCache(vencedor);
+  } catch {}
+
+  // 4. Último recurso rápido via GET direto (caso o POST esteja congestionado)
+  try {
+    const promptCurto = `${String(systemPrompt).slice(0, 420)}\n\nUsuário: ${uMsg.slice(0, 260)}`;
+    const { data } = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(promptCurto)}?model=openai-fast&seed=${Math.floor(Math.random() * 99999)}`, {
+      headers: { 'User-Agent': 'ViperBot/39.0' },
+      timeout: 5500
+    });
+    const txt = typeof data === 'string' ? data.trim() : '';
+    if (respostaLLMSaudavel(txt)) return salvarCache(txt);
   } catch {}
 
   return null;

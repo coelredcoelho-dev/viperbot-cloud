@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "38.0.0",
-  "description": "ViperBot v38.0 - Estudio Voz IA Dublagem BR (!vozluka & !vozia), Design Futuristico Sem Hex-Boxes, Fix Stalkers (TikTok/Insta/YT/MC 3D Skin + Head), Kwamis Lacradores + Auto-Fecho Natural, WebApp Menu Luka Video + In-App WebView & Viper Dash",
+  "version": "39.0.0",
+  "description": "ViperBot v39.0 - Fix Render, IA Turbo + Busca Web para Qualquer Personagem (!vozia/!personageminfo), WebView Nativo WhatsApp, 45 Jogos WebApp + 4 Jogos no Chat, +10 Utilitarios & +16 Novos Comandos Exclusivos do Dono",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

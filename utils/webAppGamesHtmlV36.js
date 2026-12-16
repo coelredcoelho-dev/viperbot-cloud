@@ -857,6 +857,202 @@ function iniciarJogo(){
     setStatus('🎨 Desenhe na tela — quem estiver na sala vê ao vivo!'); return;
   }
 
+  // ==================== 8 NOVOS JOGOS LIVE v39 ====================
+  if (SLUG === 'aimtrainer') {
+    const cw=360, ch=380;
+    st.innerHTML='<canvas id="cv" width="'+cw+'" height="'+ch+'"></canvas>';
+    const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+    let tx=180, ty=190, hits=0, miss=0, tempo=30, over=false;
+    const draw=()=>{
+      ctx.fillStyle='#02080d'; ctx.fillRect(0,0,cw,ch);
+      if(!over){
+        ctx.strokeStyle='#48f5c7'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(tx,ty,26,0,Math.PI*2); ctx.stroke();
+        ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(tx,ty,13,0,Math.PI*2); ctx.fill();
+      }
+      ctx.fillStyle='#94a3b8'; ctx.font='bold 16px sans-serif'; ctx.fillText('Tempo: '+tempo+'s  |  Acertos: '+hits, 14, 26);
+    };
+    const tap=(cx,cy)=>{
+      if(over) return;
+      const r=cv.getBoundingClientRect(), x=(cx-r.left)*(cw/r.width), y=(cy-r.top)*(ch/r.height);
+      if(Math.hypot(x-tx,y-ty)<=30){ hits++; beep(720,0.06); setScore(hits*50, hits+' ALVOS'); tx=36+Math.random()*(cw-72); ty=52+Math.random()*(ch-84); }
+      else { miss++; beep(200,0.06,'sawtooth'); }
+      draw();
+    };
+    cv.onclick=(e)=>tap(e.clientX,e.clientY);
+    setStatus('🎯 Acerte o máximo de alvos em 30 segundos!'); draw();
+    loopId=setInterval(()=>{ tempo--; draw(); if(tempo<=0){ over=true; clearInterval(loopId); const acc=Math.round((hits/Math.max(1,hits+miss))*100); setStatus('🏆 Fim! '+hits+' acertos ('+acc+'% precisão)!'); } }, 1000);
+    return;
+  }
+
+  if (SLUG === 'towerstack') {
+    const cw=360, ch=400;
+    st.innerHTML='<canvas id="cv" width="'+cw+'" height="'+ch+'"></canvas><div class="controls"><button class="gbtn primary" style="padding:14px 28px;font-size:17px;" onclick="window._tsDrop()">🏗️ SOLTAR BLOCO</button></div>';
+    const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+    let stack=[{x:100,w:160}], cur={x:0,w:160,vx:4.2}, dead=false;
+    window._tsDrop=()=>{
+      if(dead) return;
+      const top=stack[stack.length-1];
+      const left=Math.max(top.x,cur.x), right=Math.min(top.x+top.w,cur.x+cur.w), overlap=right-left;
+      if(overlap<=6){ dead=true; beep(160,0.25,'sawtooth'); setStatus('💥 Caiu! Altura da torre: '+(stack.length-1)+' andares!'); return; }
+      stack.push({x:left,w:overlap}); beep(460+stack.length*22,0.08);
+      setScore((stack.length-1)*100, (stack.length-1)+' ANDARES');
+      cur={x:0,w:overlap,vx:Math.min(9,4.2+stack.length*0.25)};
+      if(stack.length>14) stack.shift();
+    };
+    cv.onclick=window._tsDrop;
+    setStatus('🏗️ Solte o bloco alinhado com o de baixo!');
+    const tick=()=>{
+      if(!dead){ cur.x+=cur.vx; if(cur.x<0||cur.x+cur.w>cw) cur.vx*=-1; }
+      ctx.fillStyle='#02080d'; ctx.fillRect(0,0,cw,ch);
+      stack.forEach((b,i)=>{ ctx.fillStyle='hsl('+(165+i*12)+',80%,55%)'; ctx.fillRect(b.x,ch-26-i*24,b.w,22); });
+      if(!dead){ ctx.fillStyle='#facc15'; ctx.fillRect(cur.x,ch-26-stack.length*24,cur.w,22); loopId=requestAnimationFrame(tick); }
+    };
+    loopId=requestAnimationFrame(tick); return;
+  }
+
+  if (SLUG === 'whackkwami') {
+    let slots=Array(9).fill(''), tempo=30, sc=0;
+    st.innerHTML='<div class="board" id="wk" style="grid-template-columns:repeat(3,1fr);max-width:320px;"></div>';
+    const draw=()=>{
+      document.getElementById('wk').innerHTML=slots.map((v,i)=>
+        '<div class="cell" style="font-size:36px;background:'+(v==='akuma'?'#4c1d95':v==='kwami'?'#064e3b':'#071824')+'" onclick="window._wk('+i+')">'+(v==='akuma'?'🦋':v==='kwami'?'🐍':'')+'</div>'
+      ).join('');
+    };
+    window._wk=(i)=>{
+      if(tempo<=0||!slots[i]) return;
+      if(slots[i]==='akuma'){ sc+=50; beep(700,0.07); }
+      else { sc=Math.max(0,sc-40); beep(180,0.14,'sawtooth'); }
+      slots[i]=''; setScore(sc); draw();
+    };
+    setStatus('🦋 Acerte os AKUMAS roxos! Não toque no Kwami verde!'); draw();
+    loopId=setInterval(()=>{
+      tempo--; slots=Array(9).fill('');
+      const idx=Math.floor(Math.random()*9);
+      slots[idx]=Math.random()<0.75?'akuma':'kwami';
+      draw(); setStatus('⏱️ '+tempo+'s restantes • Pontos: '+sc);
+      if(tempo<=0){ clearInterval(loopId); slots=Array(9).fill(''); draw(); setStatus('🏆 Tempo esgotado! Pontuação: '+sc+' pts!'); }
+    }, 780);
+    return;
+  }
+
+  if (SLUG === 'colormatch') {
+    const pal=[['TURQUESA','#48f5c7'],['ROSA','#f43f5e'],['AMARELO','#facc15'],['AZUL','#38bdf8'],['ROXO','#c084fc']];
+    let cur=null, sc=0, tempo=25;
+    const novo=()=>{
+      const w=pal[Math.floor(Math.random()*pal.length)];
+      const match=Math.random()<0.5;
+      const c=match?w:pal[Math.floor(Math.random()*pal.length)];
+      cur={txt:w[0],cor:c[1],igual:w[0]===c[0]};
+      st.innerHTML='<div style="text-align:center;"><div style="font-size:13px;color:#94a3b8;margin-bottom:8px;">A COR BATE COM A PALAVRA? ('+tempo+'s)</div><div style="font-size:44px;font-weight:900;color:'+cur.cor+';margin:18px 0;">'+cur.txt+'</div><div class="controls"><button class="gbtn primary" onclick="window._cmAns(true)">✅ SIM</button><button class="gbtn" style="border-color:#f43f5e;color:#fda4af;" onclick="window._cmAns(false)">❌ NÃO</button></div></div>';
+    };
+    window._cmAns=(resp)=>{
+      if(tempo<=0) return;
+      if(resp===cur.igual){ sc+=50; beep(720,0.06); } else { sc=Math.max(0,sc-25); beep(180,0.12,'sawtooth'); }
+      setScore(sc); novo();
+    };
+    setStatus('🌈 Responda rápido antes do tempo acabar!'); novo();
+    loopId=setInterval(()=>{ tempo--; if(tempo<=0){ clearInterval(loopId); setStatus('🏆 Fim do Stroop Rush! Score: '+sc+' pts!'); } }, 1000);
+    return;
+  }
+
+  if (SLUG === 'fruitslice' || SLUG === 'escapemeteor') {
+    const cw=360, ch=400;
+    st.innerHTML='<canvas id="cv" width="'+cw+'" height="'+ch+'"></canvas>';
+    const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+    if (SLUG === 'fruitslice') {
+      let objs=[], dead=false, frame=0;
+      const cut=(cx,cy)=>{
+        if(dead) return;
+        const r=cv.getBoundingClientRect(), x=(cx-r.left)*(cw/r.width), y=(cy-r.top)*(ch/r.height);
+        objs.forEach(o=>{
+          if(!o.cut && Math.hypot(x-o.x,y-o.y)<28){
+            o.cut=true;
+            if(o.bomb){ dead=true; beep(140,0.3,'sawtooth'); setStatus('💣 Cortou a bomba! Pontos: '+scoreAtual); }
+            else { setScore(scoreAtual+30); beep(760,0.06); }
+          }
+        });
+      };
+      cv.onmousemove=(e)=>{ if(e.buttons) cut(e.clientX,e.clientY); };
+      cv.onclick=(e)=>cut(e.clientX,e.clientY);
+      cv.ontouchmove=(e)=>{ e.preventDefault(); cut(e.touches[0].clientX,e.touches[0].clientY); };
+      setStatus('⚔️ Fatie os cristais brilhantes — evite bombas vermelhas!');
+      const tick=()=>{
+        frame++;
+        if(frame%34===0) objs.push({x:40+Math.random()*(cw-80),y:ch+10,vx:(Math.random()-0.5)*3,vy:-(9.5+Math.random()*3.5),bomb:Math.random()<0.22,col:['#48f5c7','#38bdf8','#facc15','#c084fc'][frame%4]});
+        ctx.fillStyle='#02080d'; ctx.fillRect(0,0,cw,ch);
+        objs.forEach(o=>{ o.x+=o.vx; o.y+=o.vy; o.vy+=0.26; if(!o.cut){ ctx.fillStyle=o.bomb?'#ef4444':o.col; ctx.beginPath(); ctx.arc(o.x,o.y,18,0,Math.PI*2); ctx.fill(); } });
+        objs=objs.filter(o=>o.y<ch+40&&!o.cut);
+        if(!dead) loopId=requestAnimationFrame(tick);
+      };
+      loopId=requestAnimationFrame(tick); return;
+    }
+    // escapemeteor
+    let px=180, py=330, mets=[], frame=0, dead=false;
+    const setP=(cx)=>{ const r=cv.getBoundingClientRect(); px=Math.max(18,Math.min(cw-18,(cx-r.left)*(cw/r.width))); };
+    cv.onmousemove=(e)=>setP(e.clientX); cv.ontouchmove=(e)=>{ e.preventDefault(); setP(e.touches[0].clientX); };
+    setStatus('☄️ Arraste sua nave para desviar dos meteoros!');
+    const tick=()=>{
+      frame++; if(frame%16===0) mets.push({x:20+Math.random()*(cw-40),y:-20,vy:3.5+Math.random()*3.5,star:Math.random()<0.25});
+      if(frame%12===0 && !dead) setScore(scoreAtual+5);
+      ctx.fillStyle='#02080d'; ctx.fillRect(0,0,cw,ch);
+      mets.forEach(m=>{
+        m.y+=m.vy;
+        ctx.fillStyle=m.star?'#facc15':'#f43f5e'; ctx.beginPath(); ctx.arc(m.x,m.y,m.star?11:15,0,Math.PI*2); ctx.fill();
+        if(!m.hit && Math.hypot(px-m.x,py-m.y)<24){
+          m.hit=true;
+          if(m.star){ setScore(scoreAtual+50); beep(820,0.07); }
+          else { dead=true; beep(150,0.28,'sawtooth'); setStatus('☄️ Atingido por meteoro! Score: '+scoreAtual); }
+        }
+      });
+      mets=mets.filter(m=>!m.hit&&m.y<ch+30);
+      ctx.fillStyle='#48f5c7'; ctx.beginPath(); ctx.arc(px,py,15,0,Math.PI*2); ctx.fill();
+      if(!dead) loopId=requestAnimationFrame(tick);
+    };
+    loopId=requestAnimationFrame(tick); return;
+  }
+
+  if (SLUG === 'guitarviper') {
+    const cw=360, ch=360, freqs=[261,329,392,523], cols=['#48f5c7','#38bdf8','#c084fc','#f472b6'];
+    st.innerHTML='<canvas id="cv" width="'+cw+'" height="'+ch+'"></canvas><div class="controls">'+[0,1,2,3].map(i=>'<button class="gbtn" style="flex:1;min-width:66px;border-color:'+cols[i]+';color:'+cols[i]+';padding:16px 6px;" onclick="window._gv('+i+')">♪ '+(i+1)+'</button>').join('')+'</div>';
+    const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+    let notes=[], frame=0, combo=0;
+    window._gv=(lane)=>{
+      const hit=notes.find(n=>!n.hit&&n.lane===lane&&Math.abs(n.y-305)<38);
+      if(hit){ hit.hit=true; combo++; beep(freqs[lane],0.12); setScore(scoreAtual+25*Math.min(4,combo), scoreAtual+25*Math.min(4,combo)+' PTS ('+combo+'x)'); setStatus('🎸 PERFEITO! Combo '+combo+'x!'); }
+      else { combo=0; beep(160,0.08,'sawtooth'); setStatus('✕ Fora do tempo! Combo zerado.'); }
+    };
+    setStatus('🎸 Toque na corda certa quando a nota cruzar a linha luminosa!');
+    const tick=()=>{
+      frame++; if(frame%28===0) notes.push({lane:Math.floor(Math.random()*4),y:-14});
+      ctx.fillStyle='#02080d'; ctx.fillRect(0,0,cw,ch);
+      for(let i=0;i<4;i++){ ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.moveTo(45+i*90,0); ctx.lineTo(45+i*90,ch); ctx.stroke(); }
+      ctx.fillStyle='rgba(72,245,199,0.22)'; ctx.fillRect(0,295,cw,20);
+      notes.forEach(n=>{ n.y+=4.2; if(!n.hit){ ctx.fillStyle=cols[n.lane]; ctx.beginPath(); ctx.arc(45+n.lane*90,n.y,18,0,Math.PI*2); ctx.fill(); } });
+      notes=notes.filter(n=>!n.hit&&n.y<ch+20);
+      loopId=requestAnimationFrame(tick);
+    };
+    loopId=requestAnimationFrame(tick); return;
+  }
+
+  if (SLUG === 'cartaselem') {
+    const elems=[{id:'Fogo',ic:'🔥',win:['Planta','Sombra']},{id:'Água',ic:'💧',win:['Fogo','Raio']},{id:'Planta',ic:'🌿',win:['Água','Raio']},{id:'Raio',ic:'⚡',win:['Fogo','Sombra']},{id:'Sombra',ic:'🌑',win:['Água','Planta']}];
+    let hpMe=3, hpBot=3;
+    const renderC=()=>{
+      st.innerHTML='<div style="text-align:center;width:100%;"><div style="display:flex;justify-content:space-around;font-size:18px;font-weight:900;margin-bottom:14px;"><span style="color:#48f5c7">VOCÊ: '+'❤️'.repeat(hpMe)+'</span><span style="color:#f43f5e">RIVAL: '+'❤️'.repeat(hpBot)+'</span></div><div class="controls">'+elems.map(e=>'<button class="gbtn primary" onclick="window._ce(\\''+e.id+'\\')">'+e.ic+' '+e.id+'</button>').join('')+'</div></div>';
+    };
+    window._ce=(esc)=>{
+      if(hpMe<=0||hpBot<=0) return;
+      const me=elems.find(x=>x.id===esc), bot=elems[Math.floor(Math.random()*elems.length)];
+      if(me.id===bot.id) setStatus('🤝 Empate! Ambos jogaram '+me.ic+' '+me.id);
+      else if(me.win.includes(bot.id)){ hpBot--; setScore(scoreAtual+150); beep(740,0.12); setStatus('✅ '+me.ic+' '+me.id+' venceu '+bot.ic+' '+bot.id+'!'); }
+      else { hpMe--; beep(190,0.16,'sawtooth'); setStatus('💥 '+bot.ic+' '+bot.id+' venceu '+me.ic+' '+me.id+'!'); }
+      if(hpBot<=0) setStatus('🏆 VITÓRIA ELEMENTAL! Você derrotou o rival!');
+      else if(hpMe<=0) setStatus('💀 O rival venceu o duelo! Clique em Reiniciar.');
+      renderC();
+    };
+    setStatus('🔥 Escolha sua carta elemental para o duelo!'); renderC(); return;
+  }
+
   // ==================== PALAVRAS, QUIZ, DIGITAÇÃO, PPT, MATEMÁTICA & BLACKJACK ====================
   if (SLUG === 'termo') {
     const words=['COBRA','SONHO','FESTA','NOITE','PRAIA','MAGIA','CHUVA','MUNDO','ASTRO','PODER','JOGOS','TEMPO'];

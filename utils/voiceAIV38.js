@@ -319,36 +319,110 @@ function salvarElevenLabsKey(key) {
 /**
  * Resolve o perfil vocal ideal em DUBLAGEM BRASILEIRA para QUALQUER personagem (catálogo + IA dinâmica!)
  */
+/**
+ * Pesquisa na WEB (Wikipedia PT/EN + DuckDuckGo) quem é um personagem fora da lista
+ * para a IA montar o perfil vocal exato na DUBLAGEM BRASILEIRA!
+ */
+async function pesquisarPersonagemWeb(nomePersonagem) {
+  const q = String(nomePersonagem || '').trim();
+  if (!q) return { resumo: '', obra: '', fotoUrl: null, fonte: '' };
+
+  const consultas = [
+    // 1. Wikipedia PT (ótima para dubladores brasileiros, gênero e obra!)
+    axios.get('https://pt.wikipedia.org/w/api.php', {
+      params: { action: 'query', generator: 'search', gsrsearch: `${q} personagem`, gsrlimit: 2, prop: 'extracts|pageimages', exintro: 1, explaintext: 1, exchars: 420, pithumbsize: 500, format: 'json' },
+      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 5500
+    }).then(({ data }) => {
+      const p = Object.values(data?.query?.pages || {})[0];
+      if (p?.extract && p.extract.length > 35) return { resumo: p.extract.slice(0, 400), obra: p.title || q, fotoUrl: p.thumbnail?.source || null, fonte: 'Wikipedia PT' };
+      throw new Error('sem');
+    }),
+    // 2. Wikipedia PT busca direta sem "personagem"
+    axios.get('https://pt.wikipedia.org/w/api.php', {
+      params: { action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 2, prop: 'extracts|pageimages', exintro: 1, explaintext: 1, exchars: 420, pithumbsize: 500, format: 'json' },
+      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 5500
+    }).then(({ data }) => {
+      const p = Object.values(data?.query?.pages || {})[0];
+      if (p?.extract && p.extract.length > 35) return { resumo: p.extract.slice(0, 400), obra: p.title || q, fotoUrl: p.thumbnail?.source || null, fonte: 'Wikipedia PT' };
+      throw new Error('sem');
+    }),
+    // 3. DuckDuckGo Instant Answer
+    axios.get('https://api.duckduckgo.com/', {
+      params: { q: `${q} personagem dublagem`, format: 'json', no_html: 1, skip_disambig: 1 },
+      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 5000
+    }).then(({ data }) => {
+      const txt = data?.AbstractText || data?.RelatedTopics?.[0]?.Text || '';
+      if (txt.length > 25) return { resumo: txt.slice(0, 380), obra: data?.Heading || q, fotoUrl: data?.Image ? (data.Image.startsWith('http') ? data.Image : `https://duckduckgo.com${data.Image}`) : null, fonte: 'Web Search' };
+      throw new Error('sem');
+    }),
+    // 4. Wikipedia EN fallback (para personagens de anime/games recentes!)
+    axios.get('https://en.wikipedia.org/w/api.php', {
+      params: { action: 'query', generator: 'search', gsrsearch: `${q} character`, gsrlimit: 2, prop: 'extracts|pageimages', exintro: 1, explaintext: 1, exchars: 380, pithumbsize: 500, format: 'json' },
+      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 5500
+    }).then(({ data }) => {
+      const p = Object.values(data?.query?.pages || {})[0];
+      if (p?.extract && p.extract.length > 35) return { resumo: p.extract.slice(0, 360), obra: p.title || q, fotoUrl: p.thumbnail?.source || null, fonte: 'Wikipedia EN' };
+      throw new Error('sem');
+    })
+  ];
+
+  try {
+    return await Promise.any(consultas);
+  } catch {
+    return { resumo: '', obra: q, fotoUrl: null, fonte: '' };
+  }
+}
+
+/**
+ * Resolve o perfil vocal ideal em DUBLAGEM BRASILEIRA para QUALQUER personagem:
+ * 1) Catálogo de 32+ perfis prontos
+ * 2) Cache de personagens já pesquisados (vozes_descobertas_v39.json)
+ * 3) BUSCA WEB AO VIVO + IA para personagens FORA DA LISTA!
+ */
 async function resolverPerfilPersonagemBR(personagemRaw) {
   const key = normVoz(personagemRaw);
   if (PERFIS_VOZ_BR[key]) {
     const p = PERFIS_VOZ_BR[key];
-    return p.alias ? PERFIS_VOZ_BR[p.alias] : p;
+    return p.alias ? PERFIS_VOZ_BR[p.alias] : { ...p, descobertoWeb: false };
   }
-  // Busca parcial no catálogo
   for (const [k, v] of Object.entries(PERFIS_VOZ_BR)) {
     if (k.length >= 4 && (key.includes(k) || k.includes(key))) {
-      return v.alias ? PERFIS_VOZ_BR[v.alias] : v;
+      const p = v.alias ? PERFIS_VOZ_BR[v.alias] : v;
+      return { ...p, descobertoWeb: false };
     }
   }
 
-  // Classificação automática por IA para QUALQUER personagem do mundo na dublagem brasileira!
-  const nomeBonito = String(personagemRaw || 'Personagem').trim().slice(0, 32);
+  // Checa cache de personagens descobertos anteriormente
+  const descDb = loadDB('vozes_descobertas_v39', {});
+  if (descDb[key]) {
+    return { ...descDb[key], descobertoWeb: true };
+  }
+
+  // PERSONAGEM FORA DA LISTA -> Busca na Web + Classificação Vocal por IA em Dublagem Brasileira!
+  const nomeBonito = String(personagemRaw || 'Personagem').trim().slice(0, 36);
+  const webInfo = await pesquisarPersonagemWeb(nomeBonito);
+
   let perfilIA = null;
   try {
     const sys =
-      `Classifique a voz na DUBLAGEM BRASILEIRA do personagem "${nomeBonito}". ` +
-      `Retorne APENAS JSON puro:\n` +
-      `{"genero":"m ou f","idade":"crianca, jovem, adulto ou grave","ritmo":"lento, normal ou rapido","efeito":"nenhum, agudo, grave, eco ou robo"}`;
-    const raw = await chamarLLMReal(sys, [], nomeBonito);
+      `Você é um diretor de DUBLAGEM BRASILEIRA. Analise o personagem "${nomeBonito}"` +
+      (webInfo.resumo ? ` com base nesta pesquisa real da web:\n"${webInfo.resumo}"\n` : '.\n') +
+      `Defina como é a voz dele(a) na dublagem brasileira (gênero, faixa etária vocal, ritmo, efeito e dublador/obra se souber).\n` +
+      `Retorne APENAS JSON puro válido:\n` +
+      `{"obra":"nome da série/anime/jogo","dublador":"dublador BR ou estilo vocal","genero":"m ou f","idade":"crianca, jovem, adulto ou grave","ritmo":"lento, normal ou rapido","efeito":"nenhum, agudo, grave, eco ou robo","tom_pitch":0}`;
+    const raw = await chamarLLMReal(sys, [], `Perfil vocal BR de ${nomeBonito}`);
     if (raw) {
       const m = raw.match(/\{[\s\S]*\}/);
       if (m) perfilIA = JSON.parse(m[0]);
     }
   } catch {}
 
-  const gen = perfilIA?.genero === 'f' ? 'f' : 'm';
-  const idade = perfilIA?.idade || 'jovem';
+  const gen = perfilIA?.genero === 'f' ? 'f' : (
+    /\b(ela|garota|menina|mulher|princesa|rainha|bruxa|hero[ií]na|she|her|female|girl|woman)\b/i.test(webInfo.resumo) ? 'f' : 'm'
+  );
+  const idade = perfilIA?.idade || (
+    /\b(crian[çc]a|menino|menina|infantil|porquinha|child|kid)\b/i.test(webInfo.resumo) ? 'crianca' : 'jovem'
+  );
   const ritmo = perfilIA?.ritmo || 'normal';
   const ef = perfilIA?.efeito || 'nenhum';
 
@@ -361,20 +435,78 @@ async function resolverPerfilPersonagemBR(personagemRaw) {
     voice = idade === 'crianca' ? 'pt-BR-LeticiaNeural' : (idade === 'jovem' ? 'pt-BR-ThalitaNeural' : 'pt-BR-FranciscaNeural');
     if (idade === 'crianca') { pitch = '+24Hz'; af = 'asetrate=44100*1.14,aresample=44100,atempo=0.90'; }
     else if (ef === 'agudo') { pitch = '+16Hz'; }
+    else if (idade === 'grave' || ef === 'grave') { voice = 'pt-BR-YaraNeural'; pitch = '-6Hz'; }
   } else {
     voice = idade === 'crianca' ? 'pt-BR-JulioNeural' : (idade === 'grave' ? 'pt-BR-HumbertoNeural' : (idade === 'adulto' ? 'pt-BR-ValerioNeural' : 'pt-BR-AntonioNeural'));
-    if (idade === 'crianca') { pitch = '+22Hz'; af = 'asetrate=44100*1.14,aresample=44100,atempo=0.90'; }
+    if (idade === 'crianca') { pitch = '+20Hz'; af = 'asetrate=44100*1.12,aresample=44100,atempo=0.91'; }
     else if (idade === 'grave' || ef === 'grave') { pitch = '-14Hz'; af = 'asetrate=44100*0.88,aresample=44100,atempo=1.08,equalizer=f=160:width_type=o:width=1.4:g=4'; }
   }
   if (ef === 'eco') af = (af ? af + ',' : '') + 'aecho=0.8:0.85:35:0.25';
   if (ef === 'robo') af = 'aecho=0.8:0.8:18:0.35,equalizer=f=1400:width_type=o:width=1.2:g=5';
 
-  return {
-    nome: `${nomeBonito} (Dublagem BR · IA)`,
+  const obraTxt = String(perfilIA?.obra || webInfo.obra || '').slice(0, 36);
+  const dubTxt = String(perfilIA?.dublador || `${gen === 'f' ? 'Feminina' : 'Masculina'} · ${idade}`).slice(0, 42);
+
+  const novoPerfil = {
+    nome: `${nomeBonito} (Dublagem BR · Busca IA)`,
+    obra: obraTxt,
+    dublador: dubTxt,
     voice, rate, pitch, af,
     cor: gen === 'f' ? '#f472b6' : '#38bdf8',
-    estilo: `Perfil vocal brasileiro gerado por IA (${gen === 'f' ? 'Feminino' : 'Masculino'} · ${idade})`
+    estilo: `Encontrado via ${webInfo.fonte || 'IA'}${obraTxt ? ` (${obraTxt})` : ''} · Voz ${dubTxt}`,
+    fotoUrl: webInfo.fotoUrl || null,
+    resumoWeb: webInfo.resumo || '',
+    descobertoWeb: true
   };
+
+  if (key.length >= 2) {
+    descDb[key] = novoPerfil;
+    saveDB('vozes_descobertas_v39', descDb);
+  }
+  return novoPerfil;
+}
+
+/**
+ * Sintetiza áudio em QUALQUER idioma para o comando !traduzirvoz!
+ */
+async function sintetizarVozIdioma(idiomaCod, textoRaw) {
+  const frase = String(textoRaw || '').trim().slice(0, 280);
+  if (!frase) throw new Error('Informe o texto para falar!');
+  const mapaEdge = {
+    en: 'en-US-AndrewNeural', es: 'es-ES-AlvaroNeural', fr: 'fr-FR-HenriNeural',
+    ja: 'ja-JP-KeitaNeural', ko: 'ko-KR-InJoonNeural', it: 'it-IT-DiegoNeural',
+    de: 'de-DE-ConradNeural', pt: 'pt-BR-AntonioNeural'
+  };
+  const lang = mapaEdge[idiomaCod] ? idiomaCod : 'en';
+  const stamp = `trv_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const rawMp3 = path.join(TEMP_VOZ, `${stamp}.mp3`);
+  const outOgg = path.join(TEMP_VOZ, `${stamp}.ogg`);
+
+  try {
+    if (comandoExiste('edge-tts')) {
+      try {
+        await rodarBinarioSeguro('edge-tts', ['--voice', mapaEdge[lang], '--text', frase, '--write-media', rawMp3], 15000);
+      } catch {}
+    }
+    if (!fs.existsSync(rawMp3)) {
+      const r = await axios.get(`https://translate.google.com/translate_tts?ie=UTF-8&tl=${encodeURIComponent(lang)}&client=tw-ob&q=${encodeURIComponent(frase.slice(0, 180))}`, {
+        responseType: 'arraybuffer', headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 10000
+      });
+      fs.writeFileSync(rawMp3, Buffer.from(r.data));
+    }
+    if (comandoExiste('ffmpeg')) {
+      try {
+        await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', rawMp3, '-c:a', 'libopus', '-ar', '48000', '-ac', '1', '-b:a', '64k', outOgg], 15000);
+        if (fs.existsSync(outOgg) && fs.statSync(outOgg).size > 400) {
+          return { buffer: fs.readFileSync(outOgg), mimetype: 'audio/ogg; codecs=opus', ptt: true };
+        }
+      } catch {}
+    }
+    return { buffer: fs.readFileSync(rawMp3), mimetype: 'audio/mpeg', ptt: false };
+  } finally {
+    try { if (fs.existsSync(rawMp3)) fs.unlinkSync(rawMp3); } catch {}
+    try { if (fs.existsSync(outOgg)) fs.unlinkSync(outOgg); } catch {}
+  }
 }
 
 /**
@@ -519,5 +651,7 @@ module.exports = {
   sintetizarVozPersonagemBR,
   resolverPerfilPersonagemBR,
   listarPersonagensVoz,
-  salvarElevenLabsKey
+  salvarElevenLabsKey,
+  pesquisarPersonagemWeb,
+  sintetizarVozIdioma
 };

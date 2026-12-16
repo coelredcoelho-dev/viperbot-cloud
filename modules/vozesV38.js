@@ -107,6 +107,14 @@ async function handleVozesV38(cmd, ctx) {
     await sock.sendMessage(from, { react: { text: '🎙️', key: msg.key } }).catch(() => {});
     try {
       const res = await sintetizarVozPersonagemBR(personagem, frase);
+      if (res.perfil?.descobertoWeb) {
+        await sock.sendMessage(from, {
+          text: decorarNatal(`🎙️ Personagem Encontrado · ${personagem}`, `✦ *Perfil Vocal BR montado via Busca + IA:*
+▸ *Personagem:* ${res.perfil.nome}
+▸ *Referência:* ${res.perfil.estilo}
+▸ *Enviando nota de voz agora...*`)
+        }, { quoted: msg }).catch(() => {});
+      }
       await sock.sendMessage(from, {
         audio: res.buffer,
         mimetype: res.mimetype,
