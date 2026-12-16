@@ -365,6 +365,29 @@ const MANUAIS = {
   autokwami: '[ADM] Liga/desliga falas espontâneas do Kwami em placa Simih',
 
   ajuda: 'Guia simples para entender o bot, comandos, botões e placas Simih',
+  modobrincadeira: 'Ativa (1) ou desativa (0) brincadeiras, minigames, zoeira, relacionamento e Tinder no grupo (ADMs)',
+  aceitarduelo: 'Aceita um convite de !duelo pendente no grupo',
+  recusarduelo: 'Recusa um convite de !duelo pendente no grupo',
+  tndr: 'Explora perfis disponíveis no Tinder 2.0 Global com Card Futurístico',
+  tinderexplorar: 'Explora perfis disponíveis no Tinder 2.0 Global',
+  amei: 'Dá Super Like (+2 curtidas) no último perfil visto no Tinder 2.0',
+  tdenunciar: 'Denuncia o último perfil visualizado no Tinder 2.0 com auditoria',
+  tinderprivacidade: 'Alterna a privacidade do seu número no Tinder 2.0 (oculto por padrão)',
+  tindernumero: 'Mostra ou oculta seu número de telefone no perfil Tinder 2.0',
+  tinderfoto: 'Define ou atualiza a foto do seu perfil Tinder 2.0 (envie ou responda uma imagem)',
+  inventariopet: 'Mostra os itens do seu pet e a loja ampliada (!compraritempet / !usaritempet)',
+  evoluirpet: 'Evolui seu pet por estágios de vida (Filhote → Jovem → Adulto → Ancião → Lendário)',
+  habilidadespet: 'Mostra a personalidade, bônus de combate e habilidades especiais do seu pet',
+  missoespet: 'Completa a missão diária do seu pet ganhando XP e Golds',
+  diariopet: 'Exibe o histórico de acontecimentos registrados do seu pet',
+  eventopet: 'Dispara um evento especial aleatório com recompensas para seu pet',
+  familiapet: 'Exibe a árvore genealógica, parceiro e descendentes do seu pet',
+  verfilhote: 'Exibe o Card Futurístico do filhote do seu pet com genética herdada',
+  treinarfilhote: 'Treina o filhote do seu pet aumentando nível e poder',
+  bestiariopet: 'Abre a enciclopédia de espécies (Bestiário) e seu progresso de descoberta',
+  rankingpet: 'Exibe o ranking global dos pets mais evoluídos do ViperBot',
+  setvozluka: 'Configura opcionalmente um Voice ID clonado do Luka no ElevenLabs (Dono)',
+  setvozpersonagem: 'Configura opcionalmente um Voice ID clonado para qualquer personagem (Dono)',
   bandeira: 'Quiz visual de bandeiras com imagem HD real — digite o país no chat e ganhe +450 Golds!',
   rankbandeira: 'Ranking de quem mais acertou bandeiras no grupo',
   '21': 'Joga Blackjack 21 direto no chat apostando Golds (!21 200)',
@@ -1203,7 +1226,7 @@ function descreverComando(cmdRaw) {
   if (cmd.startsWith('men')) return `Abre lista de comandos da categoria`;
   if (cmd.startsWith('set')) return `Personaliza a configuração "${cmd.slice(3)}" do seu perfil ou grupo`;
   if (cmd.startsWith('ver')) return `Exibe informações e detalhes de "${cmd.slice(3)}"`;
-  if (cmd.startsWith('rank') || cmd.startsWith('top')) return `Exibe o ranking dos destaques de "${cmd.replace(/^(rank|top)/, '') || 'grupo'}"`;
+  if (cmd.startsWith('rank') || cmd.startsWith('top')) return `Exibe o ranking dos destaques de "${cmd.replace(/^(ranking|rank|top)/, '') || 'grupo'}"`;
   if (cmd.startsWith('anti')) return `Ativa ou desativa a proteção automática contra "${cmd.slice(4)}" (ADMs)`;
   if (cmd.startsWith('medidor')) return `Calcula a porcentagem divertida de "${cmd.slice(7)}" para um membro`;
   if (cmd.startsWith('bratgif')) return `Cria figurinha estilizada brat na cor ${cmd.slice(7) || 'padrão'}`;

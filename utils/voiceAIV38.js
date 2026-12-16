@@ -13,12 +13,12 @@ if (!fs.existsSync(TEMP_VOZ)) fs.mkdirSync(TEMP_VOZ, { recursive: true });
 const PERFIS_VOZ_BR = {
   luka: {
     nome: 'Luka Couffaine (Dublagem BR)',
-    voice: 'pt-BR-AntonioNeural',
-    rate: '-4%',
-    pitch: '-2Hz',
-    af: 'equalizer=f=220:width_type=o:width=1.4:g=2.5,equalizer=f=3200:width_type=o:width=1.2:g=1.5,acompressor=threshold=-16dB:ratio=2.5',
+    voice: 'pt-BR-FabioNeural',
+    rate: '-2%',
+    pitch: '+9Hz',
+    af: 'asetrate=44100*1.045,aresample=44100,atempo=0.96,equalizer=f=180:width_type=o:width=1.4:g=-2.5,equalizer=f=2700:width_type=o:width=1.2:g=2.8,acompressor=threshold=-16dB:ratio=2.2',
     cor: '#48f5c7',
-    estilo: 'Voz jovem masculina calma, suave e melódica (Luka / Viperion)'
+    estilo: 'Voz jovem suave, calma e melódica (Luka / Viperion)'
   },
   viperion: { alias: 'luka' },
   marinette: {
@@ -316,6 +316,14 @@ function salvarElevenLabsKey(key) {
   return db;
 }
 
+function salvarVozPersonagemElevenLabs(personagem, voiceId) {
+  const db = loadDB('elevenlabs_cfg_v38', { apiKey: '', voiceMap: {} });
+  if (!db.voiceMap) db.voiceMap = {};
+  db.voiceMap[normVoz(personagem)] = String(voiceId || '').trim();
+  saveDB('elevenlabs_cfg_v38', db);
+  return db;
+}
+
 /**
  * Resolve o perfil vocal ideal em DUBLAGEM BRASILEIRA para QUALQUER personagem (catálogo + IA dinâmica!)
  */
@@ -331,7 +339,7 @@ async function pesquisarPersonagemWeb(nomePersonagem) {
     // 1. Wikipedia PT (ótima para dubladores brasileiros, gênero e obra!)
     axios.get('https://pt.wikipedia.org/w/api.php', {
       params: { action: 'query', generator: 'search', gsrsearch: `${q} personagem`, gsrlimit: 2, prop: 'extracts|pageimages', exintro: 1, explaintext: 1, exchars: 420, pithumbsize: 500, format: 'json' },
-      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 5500
+      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 2400
     }).then(({ data }) => {
       const p = Object.values(data?.query?.pages || {})[0];
       if (p?.extract && p.extract.length > 35) return { resumo: p.extract.slice(0, 400), obra: p.title || q, fotoUrl: p.thumbnail?.source || null, fonte: 'Wikipedia PT' };
@@ -340,7 +348,7 @@ async function pesquisarPersonagemWeb(nomePersonagem) {
     // 2. Wikipedia PT busca direta sem "personagem"
     axios.get('https://pt.wikipedia.org/w/api.php', {
       params: { action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 2, prop: 'extracts|pageimages', exintro: 1, explaintext: 1, exchars: 420, pithumbsize: 500, format: 'json' },
-      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 5500
+      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 2400
     }).then(({ data }) => {
       const p = Object.values(data?.query?.pages || {})[0];
       if (p?.extract && p.extract.length > 35) return { resumo: p.extract.slice(0, 400), obra: p.title || q, fotoUrl: p.thumbnail?.source || null, fonte: 'Wikipedia PT' };
@@ -349,7 +357,7 @@ async function pesquisarPersonagemWeb(nomePersonagem) {
     // 3. DuckDuckGo Instant Answer
     axios.get('https://api.duckduckgo.com/', {
       params: { q: `${q} personagem dublagem`, format: 'json', no_html: 1, skip_disambig: 1 },
-      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 5000
+      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 2200
     }).then(({ data }) => {
       const txt = data?.AbstractText || data?.RelatedTopics?.[0]?.Text || '';
       if (txt.length > 25) return { resumo: txt.slice(0, 380), obra: data?.Heading || q, fotoUrl: data?.Image ? (data.Image.startsWith('http') ? data.Image : `https://duckduckgo.com${data.Image}`) : null, fonte: 'Web Search' };
@@ -358,7 +366,7 @@ async function pesquisarPersonagemWeb(nomePersonagem) {
     // 4. Wikipedia EN fallback (para personagens de anime/games recentes!)
     axios.get('https://en.wikipedia.org/w/api.php', {
       params: { action: 'query', generator: 'search', gsrsearch: `${q} character`, gsrlimit: 2, prop: 'extracts|pageimages', exintro: 1, explaintext: 1, exchars: 380, pithumbsize: 500, format: 'json' },
-      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 5500
+      headers: { 'User-Agent': 'ViperBot/39.0' }, timeout: 2400
     }).then(({ data }) => {
       const p = Object.values(data?.query?.pages || {})[0];
       if (p?.extract && p.extract.length > 35) return { resumo: p.extract.slice(0, 360), obra: p.title || q, fotoUrl: p.thumbnail?.source || null, fonte: 'Wikipedia EN' };
@@ -400,7 +408,7 @@ async function resolverPerfilPersonagemBR(personagemRaw) {
 
   // PERSONAGEM FORA DA LISTA -> Busca na Web + Classificação Vocal por IA em Dublagem Brasileira!
   const nomeBonito = String(personagemRaw || 'Personagem').trim().slice(0, 36);
-  const webInfo = await pesquisarPersonagemWeb(nomeBonito);
+  const webInfo = await Promise.race([pesquisarPersonagemWeb(nomeBonito), new Promise(r => setTimeout(() => r({ resumo: '', obra: nomeBonito, fotoUrl: null, fonte: '' }), 2600))]);
 
   let perfilIA = null;
   try {
@@ -410,7 +418,7 @@ async function resolverPerfilPersonagemBR(personagemRaw) {
       `Defina como é a voz dele(a) na dublagem brasileira (gênero, faixa etária vocal, ritmo, efeito e dublador/obra se souber).\n` +
       `Retorne APENAS JSON puro válido:\n` +
       `{"obra":"nome da série/anime/jogo","dublador":"dublador BR ou estilo vocal","genero":"m ou f","idade":"crianca, jovem, adulto ou grave","ritmo":"lento, normal ou rapido","efeito":"nenhum, agudo, grave, eco ou robo","tom_pitch":0}`;
-    const raw = await chamarLLMReal(sys, [], `Perfil vocal BR de ${nomeBonito}`);
+    const raw = await Promise.race([chamarLLMReal(sys, [], `Perfil vocal BR de ${nomeBonito}`), new Promise(r => setTimeout(() => r(null), 2600))]);
     if (raw) {
       const m = raw.match(/\{[\s\S]*\}/);
       if (m) perfilIA = JSON.parse(m[0]);
@@ -485,18 +493,18 @@ async function sintetizarVozIdioma(idiomaCod, textoRaw) {
   try {
     if (comandoExiste('edge-tts')) {
       try {
-        await rodarBinarioSeguro('edge-tts', ['--voice', mapaEdge[lang], '--text', frase, '--write-media', rawMp3], 15000);
+        await rodarBinarioSeguro('edge-tts', ['--voice', mapaEdge[lang], '--text', frase, '--write-media', rawMp3], 7000);
       } catch {}
     }
     if (!fs.existsSync(rawMp3)) {
       const r = await axios.get(`https://translate.google.com/translate_tts?ie=UTF-8&tl=${encodeURIComponent(lang)}&client=tw-ob&q=${encodeURIComponent(frase.slice(0, 180))}`, {
-        responseType: 'arraybuffer', headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 10000
+        responseType: 'arraybuffer', headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 5500
       });
       fs.writeFileSync(rawMp3, Buffer.from(r.data));
     }
     if (comandoExiste('ffmpeg')) {
       try {
-        await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', rawMp3, '-c:a', 'libopus', '-ar', '48000', '-ac', '1', '-b:a', '64k', outOgg], 15000);
+        await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', rawMp3, '-c:a', 'libopus', '-ar', '48000', '-ac', '1', '-b:a', '64k', outOgg], 7000);
         if (fs.existsSync(outOgg) && fs.statSync(outOgg).size > 400) {
           return { buffer: fs.readFileSync(outOgg), mimetype: 'audio/ogg; codecs=opus', ptt: true };
         }
@@ -544,7 +552,7 @@ async function sintetizarVozPersonagemBR(personagemRaw, textoRaw) {
           {
             headers: { 'xi-api-key': elCfg.apiKey, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
             responseType: 'arraybuffer',
-            timeout: 18000
+            timeout: 9000
           }
         );
         const b = Buffer.from(r.data);
@@ -566,7 +574,7 @@ async function sintetizarVozPersonagemBR(personagemRaw, textoRaw) {
           `--pitch=${perfil.pitch || '+0Hz'}`,
           '--text', frase,
           '--write-media', rawMp3
-        ], 18000);
+        ], 6500);
         if (fs.existsSync(rawMp3) && fs.statSync(rawMp3).size > 1500) {
           motorUsado = `Neural BR (${perfil.voice})`;
         }
@@ -589,7 +597,7 @@ async function sintetizarVozPersonagemBR(personagemRaw, textoRaw) {
         const r = await axios.get(url, {
           responseType: 'arraybuffer',
           headers: { 'User-Agent': 'Mozilla/5.0' },
-          timeout: 10000
+          timeout: 5500
         });
         bufs.push(Buffer.from(r.data));
       }
@@ -605,7 +613,7 @@ async function sintetizarVozPersonagemBR(personagemRaw, textoRaw) {
       if (perfil.af) argsFF.push('-af', perfil.af);
       argsFF.push('-c:a', 'libopus', '-ar', '48000', '-ac', '1', '-b:a', '64k', '-application', 'voip', outOgg);
       try {
-        await rodarBinarioSeguro('ffmpeg', argsFF, 20000);
+        await rodarBinarioSeguro('ffmpeg', argsFF, 9000);
         if (fs.existsSync(outOgg) && fs.statSync(outOgg).size > 500) {
           return {
             buffer: fs.readFileSync(outOgg),
@@ -619,7 +627,7 @@ async function sintetizarVozPersonagemBR(personagemRaw, textoRaw) {
       } catch (ffE) {
         // Retry sem filtro complexo se o filtro falhar
         try {
-          await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', rawMp3, '-c:a', 'libopus', '-ar', '48000', '-ac', '1', '-b:a', '64k', outOgg], 15000);
+          await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', rawMp3, '-c:a', 'libopus', '-ar', '48000', '-ac', '1', '-b:a', '64k', outOgg], 7000);
           if (fs.existsSync(outOgg) && fs.statSync(outOgg).size > 500) {
             return { buffer: fs.readFileSync(outOgg), mimetype: 'audio/ogg; codecs=opus', ptt: true, perfil, frase, motorUsado };
           }
@@ -652,6 +660,7 @@ module.exports = {
   resolverPerfilPersonagemBR,
   listarPersonagensVoz,
   salvarElevenLabsKey,
+  salvarVozPersonagemElevenLabs,
   pesquisarPersonagemWeb,
   sintetizarVozIdioma
 };

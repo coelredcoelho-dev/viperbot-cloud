@@ -471,7 +471,8 @@ async function gerarCardJuizV32({ titulo = 'TRIBUNAL DO JUIZ IA', veredito = 'CU
  * 10. CARD DINO INTERATIVO v32 (Cena animada estilo Chrome Dino em Neon!)
  */
 async function gerarCardDinoV32({ jogador = 'Jogador', pontos = 0, obstaculo = 'cacto', estado = 'vivo', frase = '' }) {
-  const nomeLimpo = String(jogador || 'Jogador').replace(/[^\x20-\x7EÀ-ÿ\s]/g, '').trim() || 'Jogador';
+  const _nfkd = String(jogador || 'Jogador').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7EÀ-ÿ\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const nomeLimpo = /[A-Za-zÀ-ÿ0-9]/.test(_nfkd) ? _nfkd : 'Jogador';
   const fraseLimpa = String(frase || (estado === 'vivo' ? 'Toque em PULAR ou ABAIXAR abaixo!' : 'GAME OVER! Jogue novamente!')).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
   const w = 960, h = 420;
   const cor = estado === 'vivo' ? '#48f5c7' : '#f43f5e';
@@ -540,7 +541,8 @@ async function gerarCardDinoV32({ jogador = 'Jogador', pontos = 0, obstaculo = '
  * 11. CARD VIPER DASH (Inspirado no Speedy Dash — Rings dourados, laser vermelho, velocidade & Boss!)
  */
 async function gerarCardViperDashV38({ jogador = 'Jogador', rings = 0, score = 0, speed = 1.0, perigo = 'ring', estado = 'vivo', aviso = '' }) {
-  const nomeLimpo = String(jogador || 'Jogador').replace(/[^\x20-\x7EÀ-ÿ\s]/g, '').trim() || 'Jogador';
+  const _nfkd = String(jogador || 'Jogador').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7EÀ-ÿ\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const nomeLimpo = /[A-Za-zÀ-ÿ0-9]/.test(_nfkd) ? _nfkd : 'Jogador';
   const w = 960, h = 460;
   const cor = estado === 'vivo' ? '#38bdf8' : '#f43f5e';
 

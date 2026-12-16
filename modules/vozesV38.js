@@ -2,14 +2,15 @@ const { decorarNatal } = require('../utils/natal');
 const {
   sintetizarVozPersonagemBR,
   listarPersonagensVoz,
-  salvarElevenLabsKey
+  salvarElevenLabsKey,
+  salvarVozPersonagemElevenLabs
 } = require('../utils/voiceAIV38');
 const { gerarCardUniversalAutoAsync } = require('../utils/cardsV23');
 
 const ALL_VOZES_V38_COMMANDS = [
   'vozluka', 'luka', 'vozviperion', 'dublarluka',
   'vozia', 'dublar', 'labs', 'elevenlabs', 'personagemfala',
-  'listavozes', 'setelevenlabs'
+  'listavozes', 'setelevenlabs', 'setvozluka', 'setvozpersonagem'
 ];
 
 async function handleVozesV38(cmd, ctx) {
@@ -17,6 +18,32 @@ async function handleVozesV38(cmd, ctx) {
   if (!ALL_VOZES_V38_COMMANDS.includes(cmd)) return false;
 
   const textoArg = args.join(' ').trim();
+
+  if (cmd === 'setvozluka' || cmd === 'setvozpersonagem') {
+    if (!msg.key?.fromMe) {
+      await sock.sendMessage(from, { text: decorarNatal('🔒 Clonagem de Voz', 'Apenas o número principal do bot pode configurar Voice IDs!') }, { quoted: msg });
+      return true;
+    }
+    if (cmd === 'setvozluka') {
+      if (!textoArg) {
+        await sock.sendMessage(from, {
+          text: decorarNatal('🎸 Voice ID Clonado do Luka', 'Cole o Voice ID clonado do Luka no ElevenLabs:\n› *!setvozluka <voice_id>*\n_(Configure também sua chave com !setelevenlabs <api_key>)_')
+        }, { quoted: msg });
+        return true;
+      }
+      salvarVozPersonagemElevenLabs('luka', textoArg);
+      await sock.sendMessage(from, { text: decorarNatal('✅ Voice ID do Luka Salvo!', `✦ Agora *!vozluka* usará o Voice ID clonado \`${textoArg.slice(0, 24)}\`!`) }, { quoted: msg });
+      return true;
+    }
+    const [pNm, vId] = args;
+    if (!pNm || !vId) {
+      await sock.sendMessage(from, { text: decorarNatal('🎙️ Voice ID de Personagem', 'Ex: *!setvozpersonagem peppa <voice_id_elevenlabs>*') }, { quoted: msg });
+      return true;
+    }
+    salvarVozPersonagemElevenLabs(pNm, vId);
+    await sock.sendMessage(from, { text: decorarNatal('✅ Voice ID Salvo!', `✦ *!vozia ${pNm}: ...* agora usará o Voice ID clonado \`${vId}\`!`) }, { quoted: msg });
+    return true;
+  }
 
   if (cmd === 'setelevenlabs') {
     if (!msg.key?.fromMe) {

@@ -1,3 +1,4 @@
+const { resolverJidUnificado } = require('../utils/jidResolver');
 const axios = require('axios');
 const { loadDB, saveDB } = require('../utils/db');
 const { resolverArrobaOuNome, resolverNomeLimpo } = require('../utils/jidResolver');
@@ -441,8 +442,8 @@ async function processarSegurancaEntrada(sock, from, msg, sender, pushName, text
   const agora = Date.now();
 
   // Verifica se está em Whitelist ou é ADM
-  const wlDb = loadDB('seguranca_whitelist_v21', {});
-  const ehWhitelist = (wlDb[from] || []).map(numLimpo).includes(sNum);
+  const { wlSet: wlS21 } = getWhitelistGlobalSet(from);
+  const ehWhitelist = variantesNumeroBR(sender).some(v => wlS21.has(v));
   const ehAdmin = ehGrupo ? await verificarAdmin(sock, from, sender, msg) : true;
   const isentoSeg = ehWhitelist || (ehAdmin && cfg.isentarAdm);
 
@@ -1215,51 +1216,72 @@ async function handleSegurancaV21(cmd, ctx) {
 
   if (['blacklist', 'unblacklist', 'whitelist', 'unwhitelist'].includes(cmd)) {
     const ehBl = cmd.includes('blacklist');
-    const dbNome = ehBl ? 'seguranca_blacklist_v21' : 'seguranca_whitelist_v21';
-    const dbL = loadDB(dbNome, {});
-    if (!Array.isArray(dbL[from])) dbL[from] = [];
+    const numsLote = mentioned
+      ? [numLimpo(resolverJidUnificado(mentioned) || mentioned)]
+      : extrairMultiplosNumeros(textoArg);
 
-    const numsLote = mentioned ? [numLimpo(mentioned)] : extrairMultiplosNumeros(textoArg);
     if (!numsLote.length) {
       if (ehBl) {
         const { todos } = getBlacklistGlobalEModulo(from);
         const arr = [...todos];
         const lista = arr.map((n, i) => `${i + 1}. \`+${n}\``).join('\n') || 'Vazia.';
-        await sock.sendMessage(from, { text: decorarNatal(`🚫 Black List (${arr.length})`, `${lista}\n\n› Adicione 1 ou vários números de uma vez:\n*!blacklist +55 21 99999-9999 +55 11 98888-8888*`) }, { quoted: msg });
+        await sock.sendMessage(from, { text: decorarNatal(`🚫 Black List Global (${arr.length})`, `${lista}\n\n› Adicionar: *!blacklist +55 21 99999-9999*\n› Tirar da Black List: *!unblacklist <num>* ou *!whitelist <num>*`) }, { quoted: msg });
       } else {
-        const lista = dbL[from].map(n => `• ${resolverArrobaOuNome(n + '@lid', 'Membro')}`).join('\n') || 'Vazia.';
-        await sock.sendMessage(from, { text: decorarNatal('Lista Branca (VIP Imune)', `${lista}\n\n› Use *!whitelist @pessoa*!`) }, { quoted: msg });
+        const { wlGlob } = getWhitelistGlobalSet(from);
+        const arrW = [...new Set((wlGlob.numeros || []).map(numLimpo).filter(Boolean))];
+        const lista = arrW.map((n, i) => `${i + 1}. ✅ \`+${n}\``).join('\n') || 'Vazia.';
+        await sock.sendMessage(from, { text: decorarNatal(`✅ Lista Branca Global (${arrW.length})`, `${lista}\n\n› Protege em *TODOS os grupos* e remove automaticamente da Black List!\n› Use: *!whitelist @pessoa* ou *!whitelist 553799971697*`) }, { quoted: msg });
       }
       return true;
     }
 
-    const { gDb } = getBlacklistGlobalEModulo(from);
-    if (cmd.startsWith('un')) {
-      dbL[from] = dbL[from].filter(x => !numsLote.includes(numLimpo(x)));
-      if (ehBl) {
-        gDb.numeros = gDb.numeros.filter(x => !numsLote.includes(numLimpo(x)));
-        saveDB('seguranca_blacklist_global_v28', gDb);
-      }
-    } else {
-      for (const n of numsLote) {
-        if (!dbL[from].includes(n)) dbL[from].push(n);
-        if (ehBl && !gDb.numeros.includes(n)) gDb.numeros.push(n);
-      }
-      if (ehBl) saveDB('seguranca_blacklist_global_v28', gDb);
+    if (cmd === 'whitelist') {
+      // Adiciona na Whitelist GLOBAL (todos os grupos + variantes 12/13 dígitos BR) e REMOVE de todas as Blacklists!
+      adicionarWhitelistGlobal(numsLote, from);
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '✅ Whitelist Global Atualizada!',
+          `✦ *${numsLote.map(n => `+${n}`).join(', ')}* adicionado(s) à *Lista Branca GLOBAL*!\n` +
+          `▸ *Efeito imediato:* removido automaticamente da Black List (com e sem 9º dígito) e protegido contra auto-ban em *TODOS os grupos*!`
+        )
+      }, { quoted: msg });
+      return true;
     }
-    saveDB(dbNome, dbL);
 
-    const resumo = numsLote.length === 1
-      ? `*${mentioned ? resolverArrobaOuNome(mentioned, 'Membro') : `+${numsLote[0]}`}*`
-      : `*${numsLote.length} números*`;
+    if (cmd === 'unwhitelist') {
+      removerWhitelistGlobal(numsLote, from);
+      await sock.sendMessage(from, {
+        text: decorarNatal('Lista Branca Atualizada', `◈ *${numsLote.map(n => `+${n}`).join(', ')}* removido(s) da Lista Branca Global!`)
+      }, { quoted: msg });
+      return true;
+    }
 
+    if (cmd === 'unblacklist') {
+      removerDaBlacklistGlobalTotal(numsLote);
+      await sock.sendMessage(from, {
+        text: decorarNatal('✅ Removido da Black List!', `✦ *${numsLote.map(n => `+${n}`).join(', ')}* foi removido permanentemente da Black List em *TODOS os grupos* (com e sem 9º dígito)!`)
+      }, { quoted: msg });
+      return true;
+    }
+
+    // !blacklist -> adiciona na global + local e remove da whitelist/removidos!
+    removerWhitelistGlobal(numsLote, from);
+    const remDb = loadDB('seguranca_blacklist_removidos_v40', { numeros: [] });
+    const nVars = new Set(numsLote.flatMap(variantesNumeroBR));
+    remDb.numeros = (remDb.numeros || []).filter(x => !nVars.has(numLimpo(x)));
+    saveDB('seguranca_blacklist_removidos_v40', remDb);
+
+    const dbL = loadDB('seguranca_blacklist_v21', {});
+    if (!Array.isArray(dbL[from])) dbL[from] = [];
+    const { gDb } = getBlacklistGlobalEModulo(from);
+    for (const n of numsLote) {
+      if (!dbL[from].includes(n)) dbL[from].push(n);
+      if (!gDb.numeros.includes(n)) gDb.numeros.push(n);
+    }
+    saveDB('seguranca_blacklist_v21', dbL);
+    saveDB('seguranca_blacklist_global_v28', gDb);
     await sock.sendMessage(from, {
-      text: decorarNatal(
-        'Lista Atualizada!',
-        `✦ ${resumo} ${cmd.startsWith('un') ? 'removido(s) da' : 'adicionado(s) à'} *${ehBl ? 'Black List (Global + Grupo)' : 'Lista Branca'}*!\n` +
-        (ehBl ? `› Consulte tudo em *!blackrevisar* ou cheque com *!blackcheck <número>*.` : '')
-      ),
-      mentions: mentioned ? [mentioned] : undefined
+      text: decorarNatal('🚫 Black List Atualizada!', `✦ *${numsLote.map(n => `+${n}`).join(', ')}* adicionado(s) à *Black List* (auto-ban imediato ao entrar)!`)
     }, { quoted: msg });
     return true;
   }

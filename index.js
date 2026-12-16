@@ -135,6 +135,8 @@ const { handleCharacterAIV25, detectarRespostaDiretaCharacterAI, ALL_CAI_V25_COM
 const { handleDonoV27, ALL_DONO_V27_COMMANDS, ehNumeroDoBot, estaEmManutencao, ehBloqueadoPeloDono } = require('./modules/donoV27');
 const { handleJogosV39, detectarRespostaJogosV39, ALL_JOGOS_V39_COMMANDS } = require('./modules/jogosV39');
 const { handleExtrasV39, ALL_EXTRAS_V39_COMMANDS } = require('./modules/extrasV39');
+const { handleBrincadeirasProV40, detectarRespostaBrincadeirasV40, ALL_BRINCADEIRAS_PRO_V40_COMMANDS } = require('./modules/brincadeirasProV40');
+const { handlePetsV40, ALL_PETS_V40_COMMANDS } = require('./modules/petsV40');
 const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
 const { handlePlaquinhasV30, ALL_PLAQUINHAS_V30_COMMANDS } = require('./modules/plaquinhasV30');
 const { handleBrincadeirasV30, ALL_BRINCADEIRAS_V30_COMMANDS } = require('./modules/brincadeirasV30');
@@ -166,7 +168,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -578,7 +580,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v39.0 Fix Render, IA Busca Personagens, 45 Jogos Live, WebView & Painel Dono Pro conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v40.0 Turbo Speed, Combo &&, Pets v2.3, Tinder 2.0, Whitelist Global & Galeria Luka conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -670,7 +672,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       const usouPrefixoGrupo = texto.startsWith(prefixoGrupo);
       const usouExclamacao = prefixoGrupo !== '!' && texto.startsWith('!');
       const usouBarraKwami = /^\/(opinar|reclamar|fofoca|kwami|personalidade|fechokwami|conselhokwami|pedirdesculpa|carinho|caladokwami|imobilizar|unificar|despertarpoder|surpreender|preferencias|preferências|humor|humorkwami)\b/i.test(texto);
-      const ehComando = usouPrefixoGrupo || usouExclamacao || usouBarraKwami;
+      const usouBarraQualquer = texto.startsWith('/') && /^\/[a-z0-9à-ÿ_-]{1,28}/i.test(texto);
+      const ehComando = usouPrefixoGrupo || usouExclamacao || usouBarraKwami || usouBarraQualquer;
 
       if (!ehComando) {
         // 00. Memória de contexto do grupo para os Kwamis (!reclamar, !fofoca, !kwami, !opinar)
@@ -683,6 +686,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         try {
           if (await detectarRespostaJogosV32(sock, from, msg, sender, pushName, texto)) continue;
           if (await detectarRespostaJogosV39(sock, from, msg, sender, pushName, texto)) continue;
+          if (await detectarRespostaBrincadeirasV40(sock, from, msg, sender, pushName, texto)) continue;
           if (await detectarRespostaQuizPokemon(sock, from, msg, sender, pushName, texto)) continue;
         } catch {}
 
@@ -761,7 +765,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         continue;
       }
 
-      const prefUsado = usouBarraKwami ? '/' : (usouPrefixoGrupo ? prefixoGrupo : '!');
+      const prefUsado = (usouBarraKwami || usouBarraQualquer) ? '/' : (usouPrefixoGrupo ? prefixoGrupo : '!');
       const corpoCmd = texto.slice(prefUsado.length).trim();
       if (!corpoCmd) continue;
 
@@ -793,6 +797,98 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         }
       } catch (e) {
         console.error('Erro no Escudo Anti-Ban:', e.message);
+      }
+
+      // 📌 COMBO DE COMANDOS ("&&") — Executa até 2 comandos em 1 única mensagem (ex: !minerar && !trabalhar)!
+      if (texto.includes('&&')) {
+        const blocosRaw = texto.split('&&').map(s => s.trim()).filter(Boolean);
+        const ehPrefValido = (s) => s.startsWith(prefixoGrupo) || s.startsWith('!') || (s.startsWith('/') && /^\/[a-z0-9à-ÿ_-]{1,28}/i.test(s));
+        // Só ativa o combo se os dois primeiros blocos começarem com prefixo (ex: "!gpt a && b" NÃO é combo!)
+        if (blocosRaw.length >= 2 && ehPrefValido(blocosRaw[0]) && ehPrefValido(blocosRaw[1])) {
+          const comboItems = blocosRaw.slice(0, 2);
+          const respostasCombo = [];
+          const handlersCombo = [
+            handleDonoV27, handleMenus, handleAjuda, handlePerfilCustom, handleJogosV19,
+            handleWarnAdminV33, handleGolds4V33, handleAutoHealV36,
+            handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
+            handleVozesV38, handleWebAppV36, handleStalkersV36, handleExtrasV35, handleEfeitosV34,
+            handleSocialEfeitosV33, handleJogosV32, handlePrefeituraVidaV32, handlePlaquinhasV30,
+            handleBrincadeirasV30, handleCharacterAIV25, handleRpgIAV24, handleJogosV23,
+            handleRedesSociaisV23, handlePetsV23, handleFamiliaV23, handlePokemonV23,
+            handleComemoracoesV22, handleKwamiV22, handleMiraculousV20, handleMidiaParisV20,
+            handleIAComandosV20, handleMiraculousV19, handlePersonalizar, handleAutomaticos,
+            handleIdentidade, handleStatusGrupo, handleSimuladores, handleEventoAkuma,
+            handleMiraculousInterativo, handleComandosRecentes, handleEntretenimento,
+            handleNatalEspecial, handleMiraculous, handleKwami, handleGolds, handleRPG,
+            handleEnigmas, handleCidadeDorme, handleMusica, handlePets, handleJogos,
+            handleDownloads, handleLevelAndUtils, handleSocial, handleCombate, handleEscola,
+            handleGeek, handleArtes, handleGrupos, handleAleatorios, handleExpansao,
+            handleExpansaoV8, handleExpansaoV16, handleExpansaoV19
+          ];
+
+          for (const seg of comboItems) {
+            const pSeg = seg.startsWith(prefixoGrupo) ? prefixoGrupo : seg[0];
+            const cBody = seg.slice(pSeg.length).trim();
+            const cParts = cBody.split(/\s+/);
+            const cRaw = (cParts.shift() || '').toLowerCase();
+            const cCmd = COMANDOS_PARA_SUGESTAO.includes(cRaw) ? cRaw : cRaw.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const cArgs = cParts;
+
+            const textosCapturados = [];
+            let enviouMidiaDireta = false;
+            const comboSock = new Proxy(sock, {
+              get(target, prop) {
+                if (prop === 'sendMessage') {
+                  return async (jid, content, opts) => {
+                    if (content && content.react) return null;
+                    if (content && typeof content.text === 'string' && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.delete && !content.poll) {
+                      textosCapturados.push(content.text.trim());
+                      return { key: { id: 'combo_' + Date.now() } };
+                    }
+                    // Mídias reais (!fig, !toimg, !gerarimg, áudio, vídeo, delete) continuam enviando normalmente!
+                    enviouMidiaDireta = true;
+                    return await target.sendMessage(jid, content, opts);
+                  };
+                }
+                const val = target[prop];
+                return typeof val === 'function' ? val.bind(target) : val;
+              }
+            });
+
+            const cCtx = { sock: comboSock, from, msg, sender, pushName, args: cArgs, texto: seg };
+            try {
+              let okC = false;
+              if (!okC && ALL_ANTIBAN_V29_COMMANDS.includes(cCmd)) okC = await handleAntiBanV29(cCmd, cCtx);
+              if (!okC && ALL_SEGURANCA_V28_COMMANDS.includes(cCmd)) okC = await handleSegurancaV28(cCmd, cCtx);
+              if (!okC && ALL_SEGURANCA_V21_COMMANDS.includes(cCmd)) okC = await handleSegurancaV21(cCmd, cCtx);
+              if (!okC && ALL_BOT_IA_V23_COMMANDS.includes(cCmd)) okC = await handleBotIAV23(cCmd, cCtx, { CATEGORIAS, TODOS_COMANDOS: COMANDOS_PARA_SUGESTAO });
+              if (!okC && ALL_IA_COMMANDS.includes(cCmd)) okC = await handleAssistenteIA(cCmd, cCtx, COMANDOS_PARA_SUGESTAO);
+              if (!okC && ALL_UNIFICADOS_COMMANDS.includes(cCmd)) okC = await handleUnificados(cCmd, cCtx, DISPATCH_UNIFICADOS);
+              if (!okC) {
+                for (const fn of handlersCombo) {
+                  okC = await fn(cCmd, cCtx);
+                  if (okC) break;
+                }
+              }
+              if (textosCapturados.length) {
+                respostasCombo.push(`▸ *${cCmd}*\n${textosCapturados.join('\n')}`);
+              } else if (enviouMidiaDireta) {
+                respostasCombo.push(`▸ *${cCmd}*\n✦ Mídia/ação enviada separadamente!`);
+              } else if (!okC) {
+                respostasCombo.push(`▸ *${cCmd}*\n✕ Comando não encontrado.`);
+              }
+            } catch (errC) {
+              registrarErroSeguro(cCmd, errC);
+              respostasCombo.push(`▸ *${cCmd}*\n✕ Erro ao executar: ${String(errC.message || 'falha interna').slice(0, 90)}`);
+            }
+          }
+
+          if (respostasCombo.length) {
+            const comboFinal = respostasCombo.join('\n\n━━━━━━━━━━━━━━\n\n');
+            await sock.sendMessage(from, { text: comboFinal }, { quoted: msg }).catch(() => {});
+          }
+          continue;
+        }
       }
 
       // 🔒 Checa se ADMs restringiram este comando ou categoria neste grupo!
@@ -843,7 +939,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
                     try {
                       avCardUrl = await Promise.race([
                         target.profilePictureUrl(alvoCardJid, 'image'),
-                        new Promise(r => setTimeout(() => r(null), 1600))
+                        new Promise(r => setTimeout(() => r(null), 600))
                       ]);
                     } catch { avCardUrl = null; }
                     avatarCardCache.set(alvoCardJid, { url: avCardUrl, ts: Date.now() });
@@ -929,6 +1025,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleWarnAdminV33,
             handleGolds4V33,
             handleAutoHealV36,
+            handleBrincadeirasProV40,
+            handlePetsV40,
             handleJogosV39,
             handleExtrasV39,
             handleVozesV38,

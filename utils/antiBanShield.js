@@ -10,16 +10,16 @@ const ALL_ANTIBAN_V29_COMMANDS = [
 
 const PERFIS_ANTIBAN = {
   seguro: {
-    maxMsgsPorMinGlobal: 24,
-    maxMsgsGrupo15s: 5,
-    minDelayMs: 550,
-    maxDelayMs: 1050,
-    cooldownUsuarioSegs: 1.5,
-    cooldownAdmSegs: 0.8,
-    maxCmdsUsuarioMin: 10,
-    maxCmdsGrupoMin: 24,
+    maxMsgsPorMinGlobal: 32,
+    maxMsgsGrupo15s: 8,
+    minDelayMs: 180,
+    maxDelayMs: 360,
+    cooldownUsuarioSegs: 1.0,
+    cooldownAdmSegs: 0.4,
+    maxCmdsUsuarioMin: 14,
+    maxCmdsGrupoMin: 30,
     bloquearAutoDisparos: false,
-    simularDigitando: true,
+    simularDigitando: false,
     pularReacoesEmCarga: true
   },
   extremo: {
@@ -224,7 +224,7 @@ async function avaliarAntiFloodComandoUniversal(sock, from, msg, sender, cmd, eh
   const prev = ultimoCmdUser.get(uKey);
   if (prev && !ehDonoBot) {
     const diffMs = agora - prev.ts;
-    if (prev.cmd === cmd && diffMs < 3500) {
+    if (prev.cmd === cmd && diffMs < 2000) {
       statsAntiBan.totalCmdsBloqueados += 1;
       return { permitir: false, silencioso: true };
     }

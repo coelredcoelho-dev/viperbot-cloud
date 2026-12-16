@@ -87,13 +87,134 @@ function setCfgV28(from, patch) {
   return db[from];
 }
 
+/**
+ * Gera variantes de número brasileiro (com e sem o 9º dígito após o DDD!)
+ * Resolve casos como 553799971697 vs 5537999971697!
+ */
+function variantesNumeroBR(raw) {
+  const n = limparNumero(raw);
+  if (!n) return [];
+  const out = new Set([n]);
+  if (n.startsWith('55') && n.length === 12) {
+    // 55 + DD + 8 dígitos -> adiciona 9 após DDD
+    out.add(n.slice(0, 4) + '9' + n.slice(4));
+  } else if (n.startsWith('55') && n.length === 13 && n[4] === '9') {
+    // 55 + DD + 9 + 8 dígitos -> versão sem o 9
+    out.add(n.slice(0, 4) + n.slice(5));
+  }
+  return [...out];
+}
+
+function getWhitelistGlobalSet(from = '') {
+  const wlGlob = loadDB('seguranca_whitelist_global_v40', { numeros: [] });
+  const wlLocal = loadDB('seguranca_whitelist_v21', {});
+  const arr = [
+    ...(Array.isArray(wlGlob.numeros) ? wlGlob.numeros : []),
+    ...(from && Array.isArray(wlLocal[from]) ? wlLocal[from] : [])
+  ];
+  const set = new Set();
+  for (const x of arr) {
+    for (const v of variantesNumeroBR(x)) set.add(v);
+  }
+  return { wlGlob, wlLocal, wlSet: set };
+}
+
+function adicionarWhitelistGlobal(numerosRaw = [], from = '') {
+  const wlGlob = loadDB('seguranca_whitelist_global_v40', { numeros: [] });
+  if (!Array.isArray(wlGlob.numeros)) wlGlob.numeros = [];
+  const remDb = loadDB('seguranca_blacklist_removidos_v40', { numeros: [] });
+  if (!Array.isArray(remDb.numeros)) remDb.numeros = [];
+  const gBl = loadDB('seguranca_blacklist_global_v28', { numeros: [...BLACKLIST_GLOBAL_INICIAL] });
+  if (!Array.isArray(gBl.numeros)) gBl.numeros = [...BLACKLIST_GLOBAL_INICIAL];
+  const localBl = loadDB('seguranca_blacklist_v21', {});
+  const localWl = loadDB('seguranca_whitelist_v21', {});
+  if (from && !Array.isArray(localWl[from])) localWl[from] = [];
+
+  const todasVars = new Set();
+  for (const r of numerosRaw) {
+    for (const v of variantesNumeroBR(r)) todasVars.add(v);
+  }
+
+  for (const v of todasVars) {
+    if (!wlGlob.numeros.includes(v)) wlGlob.numeros.push(v);
+    if (!remDb.numeros.includes(v)) remDb.numeros.push(v);
+    if (from && !localWl[from].includes(v)) localWl[from].push(v);
+  }
+
+  // REMOVE DE TODAS AS BLACKLISTS (Global + TODOS os grupos!)
+  gBl.numeros = gBl.numeros.filter(x => !variantesNumeroBR(x).some(v => todasVars.has(v)));
+  for (const gKey of Object.keys(localBl)) {
+    if (Array.isArray(localBl[gKey])) {
+      localBl[gKey] = localBl[gKey].filter(x => !variantesNumeroBR(x).some(v => todasVars.has(v)));
+    }
+  }
+
+  saveDB('seguranca_whitelist_global_v40', wlGlob);
+  saveDB('seguranca_blacklist_removidos_v40', remDb);
+  saveDB('seguranca_blacklist_global_v28', gBl);
+  saveDB('seguranca_blacklist_v21', localBl);
+  if (from) saveDB('seguranca_whitelist_v21', localWl);
+  return [...todasVars];
+}
+
+function removerWhitelistGlobal(numerosRaw = [], from = '') {
+  const wlGlob = loadDB('seguranca_whitelist_global_v40', { numeros: [] });
+  const localWl = loadDB('seguranca_whitelist_v21', {});
+  const todasVars = new Set();
+  for (const r of numerosRaw) for (const v of variantesNumeroBR(r)) todasVars.add(v);
+  if (Array.isArray(wlGlob.numeros)) {
+    wlGlob.numeros = wlGlob.numeros.filter(x => !variantesNumeroBR(x).some(v => todasVars.has(v)));
+  }
+  for (const gKey of Object.keys(localWl)) {
+    if (Array.isArray(localWl[gKey])) {
+      localWl[gKey] = localWl[gKey].filter(x => !variantesNumeroBR(x).some(v => todasVars.has(v)));
+    }
+  }
+  saveDB('seguranca_whitelist_global_v40', wlGlob);
+  saveDB('seguranca_whitelist_v21', localWl);
+}
+
+function removerDaBlacklistGlobalTotal(numerosRaw = []) {
+  const remDb = loadDB('seguranca_blacklist_removidos_v40', { numeros: [] });
+  if (!Array.isArray(remDb.numeros)) remDb.numeros = [];
+  const gBl = loadDB('seguranca_blacklist_global_v28', { numeros: [...BLACKLIST_GLOBAL_INICIAL] });
+  if (!Array.isArray(gBl.numeros)) gBl.numeros = [...BLACKLIST_GLOBAL_INICIAL];
+  const localBl = loadDB('seguranca_blacklist_v21', {});
+  const todasVars = new Set();
+  for (const r of numerosRaw) for (const v of variantesNumeroBR(r)) todasVars.add(v);
+  for (const v of todasVars) if (!remDb.numeros.includes(v)) remDb.numeros.push(v);
+  gBl.numeros = gBl.numeros.filter(x => !variantesNumeroBR(x).some(v => todasVars.has(v)));
+  for (const gKey of Object.keys(localBl)) {
+    if (Array.isArray(localBl[gKey])) {
+      localBl[gKey] = localBl[gKey].filter(x => !variantesNumeroBR(x).some(v => todasVars.has(v)));
+    }
+  }
+  saveDB('seguranca_blacklist_removidos_v40', remDb);
+  saveDB('seguranca_blacklist_global_v28', gBl);
+  saveDB('seguranca_blacklist_v21', localBl);
+}
+
 function getBlacklistGlobalEModulo(from) {
+  const remDb = loadDB('seguranca_blacklist_removidos_v40', { numeros: [] });
+  const remSet = new Set();
+  for (const x of (Array.isArray(remDb.numeros) ? remDb.numeros : [])) {
+    for (const v of variantesNumeroBR(x)) remSet.add(v);
+  }
+  const { wlSet } = getWhitelistGlobalSet(from);
+
   const gDb = loadDB('seguranca_blacklist_global_v28', { numeros: [...BLACKLIST_GLOBAL_INICIAL] });
   if (!Array.isArray(gDb.numeros)) gDb.numeros = [...BLACKLIST_GLOBAL_INICIAL];
   const localDb = loadDB('seguranca_blacklist_v21', {});
   const locais = Array.isArray(localDb[from]) ? localDb[from].map(limparNumero) : [];
-  const todos = new Set([...gDb.numeros.map(limparNumero), ...locais].filter(Boolean));
-  return { gDb, localDb, todos };
+
+  const todos = new Set();
+  for (const rawNum of [...gDb.numeros, ...locais]) {
+    const vars = variantesNumeroBR(rawNum);
+    // Se QUALQUER variante estiver na Whitelist Global/Grupo ou Removidos -> NÃO está na Blacklist!
+    if (vars.some(v => wlSet.has(v) || remSet.has(v))) continue;
+    for (const v of vars) todos.add(v);
+  }
+  return { gDb, localDb, todos, wlSet };
 }
 
 function getSimbolosBlack() {
@@ -158,9 +279,10 @@ async function processarEntradaSaidaV28(sock, update) {
 
   // 1. BLACK LIST AUTO-BAN IMEDIATO AO ENTRAR (Global + Grupo — checa JID cru e JID unificado!)
   for (const p of participants) {
-    const pNum = limparNumero(p);
-    const pUnifNum = limparNumero(resolverJidUnificado(p));
-    if (blackSet.has(pNum) || (pUnifNum && blackSet.has(pUnifNum))) {
+    const pVars = [...new Set([...variantesNumeroBR(p), ...variantesNumeroBR(resolverJidUnificado(p))])];
+    const { wlSet: wlJoin } = getWhitelistGlobalSet(from);
+    if (pVars.some(v => wlJoin.has(v))) continue;
+    if (pVars.some(v => blackSet.has(v))) {
       let banido = false;
       try {
         await sock.groupParticipantsUpdate(from, [p], 'remove');
@@ -243,9 +365,9 @@ async function processarSegurancaMensagemV28(sock, from, msg, sender, pushName, 
   const m = msg.message?.ephemeralMessage?.message || msg.message || {};
 
   // 0. BLACK LIST IMEDIATA EM MENSAGEM (se um usuário da Black List entrou enquanto o bot estava offline!)
-  const { todos: blackSetMsg } = getBlacklistGlobalEModulo(from);
-  const sUnifNum = limparNumero(resolverJidUnificado(sender));
-  if (blackSetMsg.has(sNum) || (sUnifNum && blackSetMsg.has(sUnifNum))) {
+  const { todos: blackSetMsg, wlSet: wlMsg } = getBlacklistGlobalEModulo(from);
+  const sVars = [...new Set([...variantesNumeroBR(sender), ...variantesNumeroBR(resolverJidUnificado(sender))])];
+  if (!sVars.some(v => wlMsg.has(v)) && sVars.some(v => blackSetMsg.has(v))) {
     await sock.sendMessage(from, { delete: msg.key }).catch(() => {});
     let bMsg = false;
     try { await sock.groupParticipantsUpdate(from, [sender], 'remove'); bMsg = true; } catch {}
@@ -728,5 +850,10 @@ module.exports = {
   setCfgV28,
   extrairMultiplosNumeros,
   getBlacklistGlobalEModulo,
+  getWhitelistGlobalSet,
+  adicionarWhitelistGlobal,
+  removerWhitelistGlobal,
+  removerDaBlacklistGlobalTotal,
+  variantesNumeroBR,
   ALL_SEGURANCA_V28_COMMANDS
 };

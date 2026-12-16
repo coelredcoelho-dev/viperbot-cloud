@@ -374,9 +374,11 @@ async function handleJogosV32(cmd, ctx) {
     return true;
   }
 
-  // ==================== 4. DINO INTERATIVO ====================
+  // ==================== 4. DINO INTERATIVO COM BOTÕES CLICÁVEIS (v40!) ====================
   if (['dino', 'dinopular', 'dinoabaixar', 'dinocorrer', 'dinorank'].includes(cmd)) {
     const dk = `${from}:${unif}`;
+    const urlDino60 = `${getBaseUrlPublica()}/app/jogo/dino`;
+
     if (cmd === 'dinorank') {
       const dDb = loadDB('rank_dino_v32', {});
       const top = Object.values(dDb).sort((a, b) => (b.recorde || 0) - (a.recorde || 0)).slice(0, 10);
@@ -385,12 +387,33 @@ async function handleJogosV32(cmd, ctx) {
       return true;
     }
 
+    const enviarFrameDino = async (cardBuf, bodyTxt, vivo) => {
+      let tmpImg = null;
+      if (cardBuf) {
+        tmpImg = path.join(os.tmpdir(), `dino40_${Date.now()}_${Math.random().toString(36).slice(2,5)}.png`);
+        fs.writeFileSync(tmpImg, cardBuf);
+      }
+      try {
+        const btns = vivo
+          ? [botaoRapido('⬆️ PULAR (!dinopular)', '!dinopular'), botaoRapido('⬇️ ABAIXAR (!dinoabaixar)', '!dinoabaixar'), botaoUrl('🕹️ Jogar 60fps Live', urlDino60)]
+          : [botaoRapido('🔄 Jogar de Novo', '!dino'), botaoRapido('🏆 Ranking Dino', '!dinorank'), botaoUrl('🕹️ Jogar 60fps Live', urlDino60)];
+        await enviarInterativo(sock, from, msg, {
+          mediaPath: tmpImg,
+          bodyText: bodyTxt,
+          footerText: '∞ ViperBot · Cyber Dino Runner',
+          buttons: btns
+        });
+      } finally {
+        try { if (tmpImg && fs.existsSync(tmpImg)) fs.unlinkSync(tmpImg); } catch {}
+      }
+    };
+
     if (cmd === 'dino') {
       const obs = Math.random() < 0.6 ? 'cacto' : 'ptero';
       dinosAtivos.set(dk, { pontos: 0, obstaculo: obs, vivo: true, ts: Date.now() });
-      const frase = obs === 'cacto' ? '🌵 CACTO NA FRENTE! Use !dinopular!' : '🦅 PTERODÁCTILO VOANDO BAIXO! Use !dinoabaixar!';
+      const frase = obs === 'cacto' ? 'CACTO NA FRENTE! Toque em PULAR!' : 'PTERODACTILO VOANDO BAIXO! Toque em ABAIXAR!';
       const card = await gerarCardDinoV32({ jogador: nome, pontos: 0, obstaculo: obs, estado: 'vivo', frase });
-      await sock.sendMessage(from, card ? { image: card, caption: decorarNatal('🦖 Dino Iniciado!', frase) } : { text: frase }, { quoted: msg });
+      await enviarFrameDino(card, decorarNatal('🦖 Cyber Dino Iniciado!', `▸ ${frase}`), true);
       return true;
     }
 
@@ -403,9 +426,9 @@ async function handleJogosV32(cmd, ctx) {
     if (acertou) {
       st.pontos += 100;
       st.obstaculo = Math.random() < 0.55 ? 'cacto' : 'ptero';
-      const frase = st.obstaculo === 'cacto' ? `✅ Desviou! (+100) — 🌵 CACTO chegando! !dinopular` : `✅ Desviou! (+100) — 🦅 PTERO baixo! !dinoabaixar`;
+      const frase = st.obstaculo === 'cacto' ? `Desviou! (+100) — CACTO chegando! Toque em PULAR!` : `Desviou! (+100) — PTERO baixo! Toque em ABAIXAR!`;
       const card = await gerarCardDinoV32({ jogador: nome, pontos: st.pontos, obstaculo: st.obstaculo, estado: 'vivo', frase });
-      await sock.sendMessage(from, card ? { image: card, caption: decorarNatal(`🦖 Score: ${st.pontos}`, frase) } : { text: frase }, { quoted: msg });
+      await enviarFrameDino(card, decorarNatal(`🦖 Score: ${st.pontos}`, `▸ ${frase}`), true);
     } else {
       st.vivo = false;
       dinosAtivos.delete(dk);
@@ -414,9 +437,9 @@ async function handleJogosV32(cmd, ctx) {
       if (st.pontos > prevRec) { dDb[unif] = { nome, recorde: st.pontos }; saveDB('rank_dino_v32', dDb); }
       const premio = Math.round(st.pontos * 1.5);
       if (premio > 0) darGoldsRapido(sender, premio, nome);
-      const frase = `💥 BATEU NO ${st.obstaculo === 'cacto' ? 'CACTO' : 'PTERODÁCTILO'}! Pontuação final: ${st.pontos} (+${premio} Golds)`;
+      const frase = `BATEU NO ${st.obstaculo === 'cacto' ? 'CACTO' : 'PTERO'}! Score Final: ${st.pontos} (+${premio} Golds)`;
       const card = await gerarCardDinoV32({ jogador: nome, pontos: st.pontos, obstaculo: st.obstaculo, estado: 'morto', frase });
-      await sock.sendMessage(from, card ? { image: card, caption: decorarNatal('🦖 Game Over!', frase) } : { text: frase }, { quoted: msg });
+      await enviarFrameDino(card, decorarNatal('🦖 Game Over!', `▸ ${frase}`), false);
     }
     return true;
   }

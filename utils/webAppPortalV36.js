@@ -129,7 +129,7 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="${t.bg1}" />
 <meta property="og:title" content="${t.title} · Menu Interativo" />
-<meta property="og:description" content="Explore todos os comandos, pesquise em tempo real e jogue 37 jogos live no ViperBot v39!" />
+<meta property="og:description" content="Explore todos os comandos, pesquise em tempo real e jogue 37 jogos live no ViperBot v40!" />
 <meta property="og:image" content="${posterUrl}" />
 <title>${t.title} · Menu Interativo v39</title>
 <style>
@@ -187,6 +187,14 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
   }
   .chip.glow { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #03111a; border: none; box-shadow: 0 4px 16px rgba(72,245,199,0.32); }
 
+  /* Galeria Luka Couffaine / Viperion (tocar troca a capa ao vivo!) */
+  .luka-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 6px; scrollbar-width: none; }
+  .luka-strip::-webkit-scrollbar { display: none; }
+  .luka-thumb {
+    width: 78px; height: 54px; border-radius: 13px; object-fit: cover; flex-shrink: 0;
+    border: 1.5px solid var(--border); cursor: pointer; transition: 0.18s; opacity: 0.85;
+  }
+  .luka-thumb:hover, .luka-thumb.sel { border-color: var(--acc); opacity: 1; transform: scale(1.04); box-shadow: 0 0 12px rgba(72,245,199,0.35); }
   .search-box {
     display: flex; align-items: center; gap: 10px;
     background: rgba(8,27,39,0.78); border: 1.5px solid var(--border); border-radius: 16px;
@@ -264,11 +272,11 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
     }
     <div class="hero-grad"></div>
     <div class="hero-top-row">
-      <span class="hero-tag">🐍 VIPERION · v39 PRO</span>
+      <span class="hero-tag">🐍 VIPERION · v40 TURBO</span>
       <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
     </div>
     <div class="hero-body">
-      <h2>ViperBot v39</h2>
+      <h2>ViperBot v40</h2>
       <p>Toque em qualquer comando para ver detalhes, copiar ou enviar direto pro WhatsApp — e teste o novo Estúdio de Vozes BR (!vozluka / !vozia)!</p>
       <div class="hero-chips">
         <span class="chip" id="chipCats">📂 Categorias</span>
@@ -276,6 +284,16 @@ function renderMenuWebAppHtml({ tema = 'viperion', prefixo = '!', botNumero = ''
         <a class="chip glow" href="/app/jogos?tema=${tema}">🎮 Abrir 45 Jogos Live →</a>
       </div>
     </div>
+  </div>
+
+  <div class="luka-strip" id="lukaGallery">
+    <img class="luka-thumb sel" src="/assets/menu_luka_poster.jpg" title="Vídeo Luka" onclick="trocarCapaHero('video',this)" alt="Luka Intro" />
+    <img class="luka-thumb" src="/assets/luka_gallery/luka_2.jpg" title="Luka Violão" onclick="trocarCapaHero('/assets/luka_gallery/luka_2.jpg',this)" alt="Luka 1" />
+    <img class="luka-thumb" src="/assets/luka_gallery/luka_1.jpg" title="Luka Noite" onclick="trocarCapaHero('/assets/luka_gallery/luka_1.jpg',this)" alt="Luka 2" />
+    <img class="luka-thumb" src="/assets/luka_gallery/luka_4.jpg" title="Viperion" onclick="trocarCapaHero('/assets/luka_gallery/luka_4.jpg',this)" alt="Viperion" />
+    <img class="luka-thumb" src="/assets/luka_gallery/luka_3.jpg" title="Luka & Sass" onclick="trocarCapaHero('/assets/luka_gallery/luka_3.jpg',this)" alt="Luka Sass" />
+    <img class="luka-thumb" src="/assets/luka_gallery/luka_5.jpg" title="Viperion Cena" onclick="trocarCapaHero('/assets/luka_gallery/luka_5.jpg',this)" alt="Viperion Cena" />
+    <img class="luka-thumb" src="/assets/luka_gallery/luka_6.jpg" title="Luka Acústico" onclick="trocarCapaHero('/assets/luka_gallery/luka_6.jpg',this)" alt="Luka Acústico" />
   </div>
 
   <div class="search-box">
@@ -412,6 +430,24 @@ function toggleFavModal(){
   renderizar();
 }
 function fecharModal(){ document.getElementById('modalBg').classList.remove('open'); }
+function trocarCapaHero(src, el){
+  document.querySelectorAll('.luka-thumb').forEach(x => x.classList.remove('sel'));
+  if(el) el.classList.add('sel');
+  const hero = document.querySelector('.hero');
+  const old = hero.querySelector('.hero-bg');
+  if(old) old.remove();
+  if(src === 'video'){
+    const v = document.createElement('video');
+    v.className = 'hero-bg'; v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true;
+    v.poster = '/assets/menu_luka_poster.jpg';
+    v.innerHTML = '<source src="/assets/menu_luka.mp4" type="video/mp4" />';
+    hero.insertBefore(v, hero.firstChild);
+  } else {
+    const im = document.createElement('img');
+    im.className = 'hero-bg'; im.src = src; im.alt = 'Luka Viperion';
+    hero.insertBefore(im, hero.firstChild);
+  }
+}
 carregar();
 </script>
 </body>

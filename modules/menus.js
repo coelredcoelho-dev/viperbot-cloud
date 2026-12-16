@@ -14,6 +14,8 @@ const { ALL_AUTOHEAL_V36_COMMANDS } = require('../utils/autoHealV36');
 const { ALL_VOZES_V38_COMMANDS } = require('./vozesV38');
 const { ALL_JOGOS_V39_COMMANDS } = require('./jogosV39');
 const { ALL_EXTRAS_V39_COMMANDS } = require('./extrasV39');
+const { ALL_BRINCADEIRAS_PRO_V40_COMMANDS } = require('./brincadeirasProV40');
+const { ALL_PETS_V40_COMMANDS } = require('./petsV40');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -139,13 +141,13 @@ const CATEGORIAS = [
     cmd: 'menupet',
     nome: 'Pet Virtual Neon · Cuidados, Arena & Loja',
     sub: '!pet, !regpet, !alimentarpet, !banharpet, !brincarpet, !dormir, !treinarpet, !duelopet & !namorarpet',
-    lista: ['pet','regpet','delpet','verpet','historicopet','oponentes','duelopet','fotopet','nomepet','sexopet','alimentarpet','banharpet','brincarpet','passearpet','dormir','banheiropet','remediopet','treinarpet','explorarpet','lojapet','convitetutor','doarpet','minigamepet','jogarpet','loteriapet','namorarpet','acasalarpet','divorciarpet','academiapet','visitar','conquistaspet','mutarpet','fossilpet','torneiopet']
+    lista: ['pet','regpet','delpet','verpet','historicopet','oponentes','duelopet','fotopet','nomepet','sexopet','alimentarpet','banharpet','brincarpet','passearpet','dormir','banheiropet','remediopet','treinarpet','explorarpet','lojapet','convitetutor','doarpet','minigamepet','jogarpet','loteriapet','namorarpet','acasalarpet','divorciarpet','academiapet','visitar','conquistaspet','mutarpet','fossilpet','torneiopet', ...ALL_PETS_V40_COMMANDS]
   },
   {
     cmd: 'menuinteracoes',
     nome: 'Interações & Scanners Neon Cyberpunk',
     sub: '!bonito, !gay, !feio, !gostoso, !corno, !socar, !abracar, !beijar, !tapa, !morder, !acariciar & !lamber',
-    lista: ['bonito','gay','feio','gostoso','gostosa','corno','gado','bebado','vesgo','socar','facada','chutar','empurrar','atirar','executar','matar','sentar','acariciar','rolar','tapa','lamber','abracar','beijar','comer','morder','dancar']
+    lista: ['bonito','bonita','lindo','linda','inteligente','burro','rico','rica','pobre','fiel','talarico','safado','safada','estiloso','npc','sigma','fofo','surtado','chato','engracado','preguicoso','fracassado','perfeito','misterioso','lerdo','gay','feio','gostoso','gostosa','corno','gado','bebado','vesgo','modobrincadeira','socar','facada','chutar','empurrar','atirar','executar','matar','sentar','acariciar','rolar','tapa','lamber','abracar','beijar','comer','morder','dancar']
   },
   {
     cmd: 'brincadeiras',
@@ -163,7 +165,7 @@ const CATEGORIAS = [
     cmd: 'menutinder',
     nome: 'Tinder do Grupo',
     sub: '!rgtinder, !meutinder, !tinder, !curtir, !curtirtinder, !curtidas, !ranktinder & !sairtinder',
-    lista: ['rgtinder','meutinder','tinder','curtir','curtirtinder','curtidas','configtinder','ranktinder','sairtinder']
+    lista: ['rgtinder','meutinder','tinder','curtir','amei','tndr','tinderexplorar','tinderfoto','tdenunciar','tinderprivacidade','tindernumero','curtirtinder','curtidas','configtinder','ranktinder','sairtinder']
   },
   {
     cmd: 'menumodificador',

@@ -111,7 +111,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v39 · Fix Render, IA Turbo, 45 Jogos & Dono Pro 24h</h1>
+  <h1>🐍 ViperBot v40 · Turbo, Combo &&, Pets v2.3, Tinder 2.0 & Luka Web 24h</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -410,7 +410,7 @@ async function handleRequest(req, res) {
   const rota = urlObj.pathname;
 
   // ==================== ROTAS WEBAPP v36 (MENU INTERATIVO + 36 JOGOS REAL-TIME + SALAS LIVE!) ====================
-  if (/^\/assets\/(menu_luka\.mp4|menu_luka_poster\.jpg|menu_luka_logo\.jpg|menu_2\.gif|menu_intergalactic\.jpg|menu\.gif)$/.test(rota)) {
+  if (/^\/assets\/(luka_gallery\/luka_[1-6]\.jpg|menu_luka\.mp4|menu_luka_poster\.jpg|menu_luka_logo\.jpg|menu_2\.gif|menu_intergalactic\.jpg|menu\.gif)$/.test(rota)) {
     const abs = path.join(__dirname, '..', rota.replace(/^\//, ''));
     if (fs.existsSync(abs)) {
       const stat = fs.statSync(abs);
@@ -505,7 +505,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v39 Cloud',
+      bot: 'ViperBot v40 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

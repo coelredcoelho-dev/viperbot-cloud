@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "39.0.0",
-  "description": "ViperBot v39.0 - Fix Render, IA Turbo + Busca Web para Qualquer Personagem (!vozia/!personageminfo), WebView Nativo WhatsApp, 45 Jogos WebApp + 4 Jogos no Chat, +10 Utilitarios & +16 Novos Comandos Exclusivos do Dono",
+  "version": "40.0.0",
+  "description": "ViperBot v40.0 - Velocidade Turbo (!vozia/!vozluka 2-4s + voz jovem Luka), Combo de Comandos (&&), Whitelist Global Todos os Grupos, Galeria Luka no WebApp, !dino com Botoes, Brincadeiras Pro + Tinder 2.0 + 32 Analises & Pets v2.3 Completo",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
