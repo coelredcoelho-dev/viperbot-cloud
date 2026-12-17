@@ -154,6 +154,13 @@ function getIdentidadeKwami(sender, pushName, from) {
   st.portador = nomePortador;
   if (st.vinculo === undefined) st.vinculo = 55;
   if (!st.roupa) st.roupa = 'Gorro de Natal 🎅';
+  const hojeStr = new Date().toISOString().slice(0, 10);
+  if (st.alimentadoNoDia === hojeStr) {
+    st.fome = 0; st.saciedade = 100;
+  } else if (st.fomeDiaStr !== hojeStr) {
+    st.fomeDiaStr = hojeStr;
+    st.fome = 55; st.saciedade = 45;
+  }
 
   const agora = Date.now();
   const rebelde = Number(st.vinculo) < 30;
@@ -588,8 +595,9 @@ async function handleKwamiV22(cmd, ctx) {
   }
 
   if (['prepararrefeicao', 'cozinharrefeicao', 'banhomagico', 'limparkwami', 'hidratarkwami', 'aguakwami', 'descansarkwami', 'sonokwami'].includes(cmdLimpo)) {
-    st.saciedade = Math.min(100, (st.saciedade || 70) + 30);
-    st.fome = Math.max(0, 100 - st.saciedade);
+    st.saciedade = 100;
+    st.fome = 0;
+    st.alimentadoNoDia = new Date().toISOString().slice(0, 10);
     st.energia = 100; st.conforto = 100; st.hidratacao = 100;
     st.vinculo = Math.min(100, (st.vinculo || 55) + 4);
     saveDB('kwamis_users', kdb);

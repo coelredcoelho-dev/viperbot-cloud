@@ -82,7 +82,7 @@ function obterAvatarPersonaIA(arroba, nome = 'IA') {
   <circle cx="35" cy="165" r="32" fill="#ffffff" fill-opacity="0.08" />
   ${ilustra}
 </svg>`;
-  const png = svgToPng(svg);
+  const png = svgToPng(svg, { natal: false });
   if (png) {
     try { fs.writeFileSync(cachePath, png); } catch {}
   }
@@ -276,7 +276,7 @@ async function gerarPrintPerfilX_V24({
   <text x="690" y="${yTabs}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="21">Curtidas</text>
   ${postSvg}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -449,7 +449,7 @@ async function gerarPrintPerfilInsta_V24({
   <text x="682" y="${yTabs + 6}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="24">◉</text>
   ${gridSvg}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -530,7 +530,7 @@ async function gerarPrintPerfilTikTok_V24({
   <rect x="120" y="${yTabs - 3}" width="120" height="3" fill="#ffffff" />
   ${vSvg}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -564,7 +564,7 @@ async function gerarPrintPerfilWhatsApp_V24({ nome = 'Contato', numero = '+55 21
   <text x="54" y="526" fill="#8696a0" font-family="${FONT_STACK}" font-size="18">Recado</text>
   ${recLinhas.map((ln, i) => renderLinhaColoridaSvg({ texto: ln, x: 54, y: 564 + i * 32, fontSize: 23, fill: '#e9edef' }).svg).join('')}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -766,7 +766,7 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
 
   ${repliesSvg}
 </svg>`;
-  const pngBuf = svgToPng(svg);
+  const pngBuf = svgToPng(svg, { natal: false });
   if (paraVideoOverlay) {
     return { pngBuf, videoBox, totalW: w, totalH: h };
   }
@@ -848,7 +848,7 @@ async function gerarPrintTimelineV24({ rede = 'x', posts = [], pagina = 1 }) {
   ${itemsSvg}
   <text x="${w/2}" y="${h - 16}" text-anchor="middle" fill="${sub}" font-family="${FONT_STACK}" font-size="15">Interaja: !curtirpost #ID · !republicar #ID · !respondertwitter #ID msg · !rolartimeline</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -946,7 +946,7 @@ async function gerarPrintDMInterativaV24({
   <circle cx="${w - 54}" cy="${h - 54}" r="30" fill="#16181c" stroke="#2f3336" stroke-width="2" />
   <rect x="${w - 60}" y="${h - 68}" width="12" height="18" rx="6" fill="#1d9bf0" />
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -984,7 +984,7 @@ async function gerarPrintEncontrarPessoasV24({ perfis = [] }) {
   <text x="32" y="84" fill="#9ca3af" font-family="${FONT_STACK}" font-size="18">Perfis criados nas redes · Use !seguir @arroba ou !verperfilinsta @membro</text>
   ${rows}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -1020,7 +1020,7 @@ async function gerarPrintWhatsAppChatV24({ titulo = 'Conversa', mensagens = [] }
   ${titRen.svg}
   ${body}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 
@@ -1076,7 +1076,7 @@ async function gerarPrintEnqueteX_V28({ nome, arroba, pergunta, opcoes = [], ava
   ${barsSvg}
   <text x="32" y="${yCur + 28}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">${votos} votos  ·  Enquete ativa · X</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -1128,7 +1128,7 @@ async function gerarPrintQuoteTweetV28({ autor, textoComentario, citado, temaCla
 
   <text x="32" y="${yMeta}" fill="${sub}" font-family="${FONT_STACK}" font-size="20">Agora  ·  <tspan fill="${fg}" font-weight="bold">${Math.floor(Math.random()*90)+10}K</tspan> Visualizações</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -1154,7 +1154,7 @@ async function gerarPrintTendenciasX_V28({ itens = [] }) {
   <text x="${w - 32}" y="58" text-anchor="end" fill="#1d9bf0" font-family="${FONT_STACK}" font-size="24" font-weight="bold">X</text>
   ${rows}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -1213,7 +1213,7 @@ async function gerarPrintChatAnonimoX_V28({ autor, legenda = 'gente isso não ex
   <text x="48" y="${yMeta + 56}" fill="#71767b" font-family="${FONT_STACK}" font-size="20">💬 104     🔁 299     <tspan fill="#f91880">♥</tspan> 14K     🔖 778</text>
   <text x="32" y="${h - 18}" fill="#71767b" font-family="${FONT_STACK}" font-size="20">Postar sua resposta...</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 module.exports = {

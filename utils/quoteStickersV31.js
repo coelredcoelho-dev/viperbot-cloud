@@ -116,7 +116,7 @@ async function gerarFalaWhatsAppV31({
   ${textSvg}
   <text x="${bx + bubW - 20}" y="${by + bubH - 14}" text-anchor="end" fill="${timeFill}" font-family="${FONT_CLEAN}" font-size="19">${escRich(horaFinal)}</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -199,7 +199,7 @@ async function gerarConversaWhatsAppV31({ mensagens = [], fundoTransparente = fa
   ${bgSvg}
   ${body}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -303,7 +303,7 @@ async function gerarComentarioTikTokV31({
 
   ${respSvg}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 module.exports = {

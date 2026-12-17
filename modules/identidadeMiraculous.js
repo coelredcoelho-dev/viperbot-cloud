@@ -484,7 +484,15 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
   const unifK = resolverJidUnificado(userId) || userId;
   const regCheck = kdbCheck[unifK] || kdbCheck[userId];
   const ehRebelde = Number(regCheck?.vinculo ?? 55) < 30;
-  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, { rebelde: ehRebelde, vinculo: Number(regCheck?.vinculo ?? 55), fome: Number(regCheck?.fome ?? 30) });
+  const hojeFome = new Date().toISOString().slice(0, 10);
+  const fomeRealDia = (regCheck?.alimentadoNoDia === hojeFome) ? 0 : (regCheck?.fomeDiaStr === hojeFome ? Number(regCheck?.fome ?? 35) : 55);
+  if (regCheck && regCheck.alimentadoNoDia !== hojeFome && regCheck.fomeDiaStr !== hojeFome) {
+    regCheck.fomeDiaStr = hojeFome;
+    regCheck.fome = 55;
+    regCheck.saciedade = 45;
+    saveDB('kwamis_users', kdbCheck);
+  }
+  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, { rebelde: ehRebelde, vinculo: Number(regCheck?.vinculo ?? 55), fome: fomeRealDia });
   const nomeBonito = aplicarFonte(kw.nome, 'boldScript');
 
   // Atualiza vínculo automaticamente conforme o TOM da conversa avaliado pela IA!
@@ -617,16 +625,21 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
     }
   }
 
-  // 2. RESPOSTA DIRETA (REPLY) À MENSAGEM DO KWAMI OU CHAMADA PELO NOME DO KWAMI!
+  // 2. RESPOSTA APENAS AO PORTADOR + APENAS SE CHAMAR PELO NOME DO SEU KWAMI!
+  const unifSender = resolverJidUnificado(sender) || sender;
   const mUnw = desembrulhar(msg.message);
   const qId = mUnw?.extendedTextMessage?.contextInfo?.stanzaId;
   const replyInfo = qId ? msgIdParaKwami.get(qId) : null;
 
   if (replyInfo) {
+    const donoReplyUnif = resolverJidUnificado(replyInfo.sender) || replyInfo.sender;
+    if (donoReplyUnif !== unifSender) {
+      return false;
+    }
     const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, replyInfo.kwamiId, from);
     const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
     if (sent?.key?.id) {
-      msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender });
+      msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender: unifSender });
       if (msgIdParaKwami.size > 300) msgIdParaKwami.delete(msgIdParaKwami.keys().next().value);
     }
     return true;
@@ -635,12 +648,12 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
   if (ident && ident.kwamiId) {
     const meuKw = KWAMI_BY_ID.get(ident.kwamiId);
     const palavras = textoNorm.split(/[^a-z0-9]+/).filter(Boolean);
-    const nomesKw = meuKw ? [norm(meuKw.nome), norm(meuKw.id), 'kwami'] : ['kwami'];
-    if (meuKw && nomesKw.some(n => palavras.includes(n))) {
+    const nomesExatos = meuKw ? [...new Set([norm(meuKw.nome), norm(meuKw.id)])] : [];
+    if (meuKw && nomesExatos.some(n => palavras.includes(n))) {
       const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, meuKw.id, from);
       const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
       if (sent?.key?.id) {
-        msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender });
+        msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender: unifSender });
         if (msgIdParaKwami.size > 300) msgIdParaKwami.delete(msgIdParaKwami.keys().next().value);
       }
       return true;

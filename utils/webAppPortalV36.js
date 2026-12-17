@@ -130,9 +130,9 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="${t.bg1}" />
 <meta property="og:title" content="${t.title} · Menu Interativo" />
-<meta property="og:description" content="Explore todos os comandos do ViperBot v43 Edição Especial de Natal — busca instantânea, música natalina e 50 jogos ao vivo!" />
+<meta property="og:description" content="Explore todos os comandos do ViperBot v44 Edição Especial de Natal — busca instantânea, música natalina e 50 jogos ao vivo!" />
 <meta property="og:image" content="${heroImg}" />
-<title>${t.title} · Menu Interativo v43</title>
+<title>${t.title} · Menu Interativo v44</title>
 <style>
   :root {
     --bg1: ${t.bg1}; --bg2: ${t.bg2}; --card: ${t.card};
@@ -242,10 +242,27 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
   }
   .cat-head-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .cat-ico-box {
-    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
-    background: linear-gradient(135deg, rgba(244,63,94,0.18), rgba(250,204,21,0.16));
-    border: 1.5px solid rgba(250,204,21,0.55); display: flex; align-items: center; justify-content: center; font-size: 21px;
+    width: 48px; height: 48px; border-radius: 15px; flex-shrink: 0; overflow: hidden;
+    background: #07221d; border: 2px solid rgba(250,204,21,0.65);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 14px rgba(72,245,199,0.2);
   }
+  .cat-ico-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .kwami-showcase {
+    background: linear-gradient(135deg, rgba(8,29,34,0.9), rgba(26,11,22,0.85));
+    border: 1px solid var(--border); border-radius: 18px; padding: 11px 13px; margin-bottom: 12px;
+  }
+  .kwami-showcase-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .kwami-showcase-head span { font-size: 11.5px; font-weight: 900; letter-spacing: 0.6px; color: #fef08a; }
+  .kwami-showcase-head small { font-size: 11px; color: #94a3b8; }
+  .kwami-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .kwami-row::-webkit-scrollbar { display: none; }
+  .kw-chip { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; cursor: pointer; transition: 0.18s; }
+  .kw-chip:hover { transform: translateY(-2px); }
+  .kw-chip img {
+    width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--acc); box-shadow: 0 0 12px rgba(72,245,199,0.25); background: #04131c;
+  }
+  .kw-chip b { font-size: 10.5px; color: #e2e8f0; }
   .cat-head h3 { margin: 0 0 3px; font-size: 16px; color: #fff; }
   .cat-head p { margin: 0; font-size: 12px; color: #94a3b8; line-height: 1.35; }
 
@@ -311,7 +328,7 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
     <img class="hero-bg" id="heroImgEl" src="${heroImg}" onerror="this.src='/assets/luka_gallery/luka_2.jpg'" alt="Luka Couffaine Natal" />
     <div class="hero-grad"></div>
     <div class="hero-top-row">
-      <span class="hero-tag">🎅 VIPERBOT NATAL · v43</span>
+      <span class="hero-tag">🎅 VIPERBOT NATAL · v44</span>
       <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
     </div>
     <div class="hero-body">
@@ -335,6 +352,22 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
     <img class="luka-thumb" src="/assets/luka_gallery/luka_6.jpg" title="Luka Acústico" onclick="trocarCapaHero('/assets/luka_gallery/luka_6.jpg',this)" alt="Luka Acústico" />
   </div>
 
+  <div class="kwami-showcase">
+    <div class="kwami-showcase-head">
+      <span>🦋 KWAMIS 2.0 · TOQUE PARA VER COMANDOS</span>
+      <small>IA + Fotos Novas HD</small>
+    </div>
+    <div class="kwami-row">
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/sass.jpg" alt="Sass" /><b>Sass</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/tikki.jpg" alt="Tikki" /><b>Tikki</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/plagg.jpg" alt="Plagg" /><b>Plagg</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/nooroo.jpg" alt="Nooroo" /><b>Nooroo</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/pollen.jpg" alt="Pollen" /><b>Pollen</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/roarr.jpg" alt="Roarr" /><b>Roarr</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/trixx.jpg" alt="Trixx" /><b>Trixx</b></div>
+    </div>
+  </div>
+
   <div class="search-box">
     <span>🔎</span>
     <input id="inpBusca" placeholder="Buscar comando ou função (ex: play, brat, opinar, regpet, natal)..." oninput="onBuscaInput()" />
@@ -345,7 +378,7 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
 
   <div class="cat-head" id="catHead">
     <div class="cat-head-left">
-      <div class="cat-ico-box" id="catIco">🎄</div>
+      <div class="cat-ico-box" id="catIco"><img id="catIcoImg" src="/assets/luka_christmas_logo.jpg" alt="Categoria" /></div>
       <div><h3 id="catTit">Carregando...</h3><p id="catSub">Organizando os comandos...</p></div>
     </div>
     <span class="pill acc" id="catCnt">0</span>
@@ -357,7 +390,7 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
   </div>
 
   <div class="web-footer">
-    🎄 <b>ViperBot v43 · Edição Especial de Natal</b> 🎅<br/>
+    🎄 <b>ViperBot v44 · Edição Especial de Natal</b> 🎅<br/>
     🍪 Feito com carinho e fluidez · (ﾉ◕ヮ◕)ﾉ*:･ﾟ❄️
   </div>
 </div>
@@ -488,21 +521,26 @@ function renderizar(){
         if (item.cmd.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)) { vistos.add(item.cmd); lista.push(item); }
       }
     }
-    document.getElementById('catIco').textContent = '🔎';
+    const ci1 = document.getElementById('catIcoImg'); if (ci1) ci1.src = '/assets/luka_christmas_logo.jpg';
     document.getElementById('catTit').textContent = 'Busca: "' + q + '"';
     document.getElementById('catSub').textContent = 'Resultados encontrados em todas as categorias';
   } else if (activeIdx === -1) {
     const todosMap = new Map();
     CATS.forEach(c => c.cmds.forEach(it => todosMap.set(it.cmd, it)));
     lista = favs.map(k => todosMap.get(k) || { cmd: k, desc: 'Comando salvo nos favoritos' });
-    document.getElementById('catIco').textContent = '⭐';
+    const ci2 = document.getElementById('catIcoImg'); if (ci2) ci2.src = '/assets/kwamis_faces/sass.jpg';
     document.getElementById('catTit').textContent = 'Meus Comandos Favoritos';
     document.getElementById('catSub').textContent = 'Acesso rápido aos comandos que você salvou';
   } else {
     const c = CATS[activeIdx] || { nome: 'Menu', sub: '', cmds: [] };
     lista = c.cmds;
-    const icos = ['🎄','🤖','🎮','🎭','🎨','🎙️','🔎','🐾','⚡','🪙','🛡️','🌐','🍪','🍬'];
-    document.getElementById('catIco').textContent = icos[activeIdx % icos.length];
+    const catImgs = [
+      '/assets/luka_christmas_logo.jpg', '/assets/kwamis_faces/sass.jpg', '/assets/luka_gallery/luka_2.jpg',
+      '/assets/kwamis_faces/tikki.jpg', '/assets/luka_gallery/luka_4.jpg', '/assets/kwamis_faces/plagg.jpg',
+      '/assets/kwamis_faces/trixx.jpg', '/assets/kwamis_faces/pollen.jpg', '/assets/kwamis_faces/nooroo.jpg', '/assets/kwamis_faces/roarr.jpg'
+    ];
+    const ci3 = document.getElementById('catIcoImg');
+    if (ci3) ci3.src = catImgs[activeIdx % catImgs.length];
     document.getElementById('catTit').textContent = c.nome;
     document.getElementById('catSub').textContent = c.sub || 'Toque em qualquer comando para usar!';
   }
@@ -557,6 +595,10 @@ function toggleFavModal(){
   renderizar();
 }
 function fecharModal(){ document.getElementById('modalBg').classList.remove('open'); }
+function buscarKwamiNoSite(q){
+  const inp = document.getElementById('inpBusca');
+  if (inp) { inp.value = q; onBuscaInput(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+}
 function trocarCapaHero(src, el){
   document.querySelectorAll('.luka-thumb').forEach(x => x.classList.remove('sel'));
   if(el) el.classList.add('sel');

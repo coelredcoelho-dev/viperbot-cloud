@@ -4,6 +4,7 @@ const { comandoExiste, rodarBinarioSeguro } = require('./mediaEngine');
 
 const KWAMIS_DIR = path.join(__dirname, '..', 'assets', 'kwamis');
 const KWAMIS_CUSTOM_DIR = path.join(__dirname, '..', 'assets', 'kwamis_custom');
+const KWAMIS_FACES_DIR = path.join(__dirname, '..', 'assets', 'kwamis_faces');
 if (!fs.existsSync(KWAMIS_DIR)) fs.mkdirSync(KWAMIS_DIR, { recursive: true });
 if (!fs.existsSync(KWAMIS_CUSTOM_DIR)) fs.mkdirSync(KWAMIS_CUSTOM_DIR, { recursive: true });
 
@@ -89,7 +90,7 @@ function limparMidiaCustomKwami(kwamiId) {
 function buscarFotoEstaticaKwami(kwamiId) {
   const id = String(kwamiId || '').toLowerCase().trim();
   if (!id) return null;
-  for (const dir of [KWAMIS_CUSTOM_DIR, KWAMIS_DIR]) {
+  for (const dir of [KWAMIS_CUSTOM_DIR, KWAMIS_FACES_DIR, KWAMIS_DIR]) {
     if (!fs.existsSync(dir)) continue;
     for (const ext of ['.jpg', '.jpeg', '.png', '.webp']) {
       const p = path.join(dir, `${id}${ext}`);
@@ -125,7 +126,17 @@ async function buscarMidiaKwami(kwamiId) {
     }
   }
 
-  // 2. Galeria padrão: prioriza TODOS os GIFs animados (>= 8KB) e MP4s reais de cada Kwami!
+  // 1B. PRIORIDADE DE ÍCONES NOVOS (assets/kwamis_faces/<id>.jpg — fotos fofas novas enviadas pelo dono!)
+  if (fs.existsSync(KWAMIS_FACES_DIR)) {
+    for (const ext of ['.jpg', '.jpeg', '.png', '.webp']) {
+      const faceP = path.join(KWAMIS_FACES_DIR, `${id}${ext}`);
+      if (fs.existsSync(faceP) && fs.statSync(faceP).size > 1000) {
+        return { tipo: 'image', path: faceP, custom: false, isFaceIcon: true };
+      }
+    }
+  }
+
+  // 2. Galeria padrão (para os demais Kwamis que ainda não têm ícone novo em kwamis_faces):
   const arquivos = listarArquivosKwami(KWAMIS_DIR, id);
   if (!arquivos.length) return null;
 

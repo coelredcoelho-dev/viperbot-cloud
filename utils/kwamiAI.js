@@ -118,7 +118,15 @@ const PERSONALIDADES_KWAMI = {
 };
 
 function lerApiConfigVivo() {
-  try { return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8')); } catch { return apiConfig; }
+  let cfgFile = apiConfig;
+  try { cfgFile = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8')); } catch {}
+  try {
+    const dbCfg = loadDB('ia_config_v44', {});
+    if (dbCfg && dbCfg.iaApiKey) {
+      return { ...cfgFile, ...dbCfg };
+    }
+  } catch {}
+  return cfgFile;
 }
 
 function salvarChaveIA(novaKey, modeloOpcional = '') {
@@ -138,8 +146,72 @@ function salvarChaveIA(novaKey, modeloOpcional = '') {
     cfg.iaModel = 'gpt-4o-mini';
     cfg.iaBaseUrl = 'https://api.openai.com/v1/chat/completions';
   }
-  fs.writeFileSync(CONFIG_PATH, JSON.stringify(cfg, null, 2), 'utf8');
+  try { fs.writeFileSync(CONFIG_PATH, JSON.stringify(cfg, null, 2), 'utf8'); } catch {}
+  try { saveDB('ia_config_v44', { iaApiKey: cfg.iaApiKey, iaModel: cfg.iaModel, iaBaseUrl: cfg.iaBaseUrl }); } catch {}
   return cfg;
+}
+
+async function chamarDuckDuckGoAI(systemPrompt, userMessage) {
+  const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+  const rSt = await axios.get('https://duckduckgo.com/duckchat/v1/status', {
+    headers: { 'User-Agent': UA, 'x-vqd-accept': '1', Referer: 'https://duckduckgo.com/' },
+    timeout: 6000
+  });
+  const vqd = rSt.headers['x-vqd-4'];
+  if (!vqd) throw new Error('sem_vqd');
+  const contentPrompt = `${String(systemPrompt).slice(0, 700)}\n\nUsuário: ${String(userMessage).slice(0, 500)}`;
+  const rChat = await axios.post('https://duckduckgo.com/duckchat/v1/chat', {
+    model: 'gpt-4o-mini',
+    messages: [{ role: 'user', content: contentPrompt }]
+  }, {
+    headers: {
+      'User-Agent': UA,
+      'Content-Type': 'application/json',
+      'Accept': 'text/event-stream',
+      'x-vqd-4': vqd,
+      'Origin': 'https://duckduckgo.com',
+      'Referer': 'https://duckduckgo.com/'
+    },
+    responseType: 'text',
+    timeout: 9500
+  });
+  let out = '';
+  for (const ln of String(rChat.data || '').split('\n')) {
+    const tr = ln.trim();
+    if (!tr.startsWith('data:')) continue;
+    const raw = tr.slice(5).trim();
+    if (!raw || raw === '[DONE]') continue;
+    try {
+      const obj = JSON.parse(raw);
+      if (obj?.message) out += obj.message;
+    } catch {}
+  }
+  const final = out.trim();
+  if (respostaLLMSaudavel(final)) return final;
+  throw new Error('ddg_vazio');
+}
+
+async function chamarBlackboxAI(systemPrompt, userMessage) {
+  const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+  const prompt = `${String(systemPrompt).slice(0, 650)}\n\nUsuário: ${String(userMessage).slice(0, 480)}`;
+  const { data } = await axios.post('https://www.blackbox.ai/api/chat', {
+    messages: [{ id: 'u1', content: prompt, role: 'user' }],
+    id: 'viper_' + Date.now(),
+    previewToken: null,
+    userId: null,
+    codeModelMode: false,
+    agentMode: {},
+    trendingAgentMode: {},
+    isMicMode: false,
+    maxTokens: 512,
+    webSearchModePrompt: false
+  }, {
+    headers: { 'User-Agent': UA, 'Content-Type': 'application/json', Origin: 'https://www.blackbox.ai', Referer: 'https://www.blackbox.ai/' },
+    timeout: 9000
+  });
+  const txt = String(typeof data === 'string' ? data : (data?.response || data?.text || '')).replace(/\$@\$[\s\S]*?\$@\$/g, '').trim();
+  if (respostaLLMSaudavel(txt)) return txt;
+  throw new Error('blackbox_vazio');
 }
 
 function respostaLLMSaudavel(t) {
@@ -251,10 +323,13 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     } catch {}
   }
 
-  // 3. Corrida paralela ultra-rápida entre 8 provedores gratuitos (Pollinations POST/GET + Delirius + Siputzx + Vreden + Agatz + Ryzendesu!)
+  // 3. Corrida paralela entre 14 provedores gratuitos (DuckDuckGo AI + Blackbox + Pollinations + Ryzendesu + BK9 + Siputzx + Delirius + Vreden + Agatz!)
+  const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
   const seedRnd = Math.floor(Math.random() * 9999999);
-  const promptCompacto = `${String(systemPrompt).slice(0, 460)}\n\nPergunta: ${uMsg.slice(0, 360)}`;
+  const promptCompacto = `${String(systemPrompt).slice(0, 480)}\n\nMensagem: ${uMsg.slice(0, 380)}`;
   const reqs = [
+    chamarDuckDuckGoAI(systemPrompt, uMsg).then(t => ({ p: 'DuckDuckGo', t })),
+    chamarBlackboxAI(systemPrompt, uMsg).then(t => ({ p: 'Blackbox', t })),
     ...['openai-fast', 'openai', 'mistral'].map(model =>
       axios.post('https://text.pollinations.ai/openai', {
         model,
@@ -265,68 +340,110 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
           ...hist.slice(-6),
           { role: 'user', content: uMsg }
         ]
-      }, {
-        headers: { 'Content-Type': 'application/json', 'User-Agent': 'ViperBot/42.0' },
-        timeout: 6500
-      }).then(({ data }) => {
+      }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 8500 }).then(({ data }) => {
         const txt = data?.choices?.[0]?.message?.content?.trim();
-        if (respostaLLMSaudavel(txt)) return txt;
+        if (respostaLLMSaudavel(txt)) return { p: `Pollinations-${model}`, t: txt };
         throw new Error('invalida');
       })
     ),
     axios.get(`https://text.pollinations.ai/${encodeURIComponent(promptCompacto)}?model=openai-fast&seed=${seedRnd}`, {
-      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 6500
+      headers: { 'User-Agent': UA }, timeout: 8500
     }).then(({ data }) => {
       const txt = typeof data === 'string' ? data.trim() : '';
-      if (respostaLLMSaudavel(txt)) return txt;
+      if (respostaLLMSaudavel(txt)) return { p: 'Pollinations-GET', t: txt };
+      throw new Error('invalida');
+    }),
+    axios.get('https://api.ryzendesu.vip/api/ai/chatgpt', {
+      params: { text: uMsg.slice(0, 420), prompt: String(systemPrompt).slice(0, 480) },
+      headers: { 'User-Agent': UA }, timeout: 8500
+    }).then(({ data }) => {
+      const txt = String(data?.response || data?.result || data?.data || '').trim();
+      if (respostaLLMSaudavel(txt)) return { p: 'Ryzen-GPT', t: txt };
+      throw new Error('invalida');
+    }),
+    axios.get('https://api.ryzendesu.vip/api/ai/deepseek', {
+      params: { text: promptCompacto },
+      headers: { 'User-Agent': UA }, timeout: 8500
+    }).then(({ data }) => {
+      const txt = String(data?.answer || data?.response || data?.result || '').trim();
+      if (respostaLLMSaudavel(txt)) return { p: 'Ryzen-DeepSeek', t: txt };
+      throw new Error('invalida');
+    }),
+    axios.get('https://bk9.fun/ai/chatgpt', {
+      params: { q: promptCompacto },
+      headers: { 'User-Agent': UA }, timeout: 8500
+    }).then(({ data }) => {
+      const txt = String(data?.BK9 || data?.result || data?.data || '').trim();
+      if (respostaLLMSaudavel(txt)) return { p: 'BK9-GPT', t: txt };
+      throw new Error('invalida');
+    }),
+    axios.get('https://bk9.fun/ai/llama', {
+      params: { q: promptCompacto },
+      headers: { 'User-Agent': UA }, timeout: 8500
+    }).then(({ data }) => {
+      const txt = String(data?.BK9 || data?.result || data?.data || '').trim();
+      if (respostaLLMSaudavel(txt)) return { p: 'BK9-Llama', t: txt };
       throw new Error('invalida');
     }),
     axios.get('https://delirius-apiofc.vercel.app/ia/gptweb', {
       params: { text: promptCompacto },
-      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
+      headers: { 'User-Agent': UA }, timeout: 8500
     }).then(({ data }) => {
       const txt = String(data?.gpt || data?.data || data?.result || '').trim();
-      if (respostaLLMSaudavel(txt)) return txt;
+      if (respostaLLMSaudavel(txt)) return { p: 'Delirius-GPTWeb', t: txt };
       throw new Error('invalida');
     }),
     axios.get('https://delirius-apiofc.vercel.app/ia/chatgpt', {
       params: { q: promptCompacto },
-      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
+      headers: { 'User-Agent': UA }, timeout: 8500
     }).then(({ data }) => {
       const txt = String(data?.data || data?.result || '').trim();
-      if (respostaLLMSaudavel(txt)) return txt;
+      if (respostaLLMSaudavel(txt)) return { p: 'Delirius-ChatGPT', t: txt };
       throw new Error('invalida');
     }),
     axios.get('https://api.siputzx.my.id/api/ai/gpt3', {
       params: { prompt: String(systemPrompt).slice(0, 480), content: uMsg.slice(0, 340) },
-      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
+      headers: { 'User-Agent': UA }, timeout: 8500
     }).then(({ data }) => {
       const txt = String(data?.data || data?.result || '').trim();
-      if (respostaLLMSaudavel(txt)) return txt;
+      if (respostaLLMSaudavel(txt)) return { p: 'Siputzx-GPT3', t: txt };
+      throw new Error('invalida');
+    }),
+    axios.get('https://api.siputzx.my.id/api/ai/llama33', {
+      params: { prompt: String(systemPrompt).slice(0, 480), text: uMsg.slice(0, 340) },
+      headers: { 'User-Agent': UA }, timeout: 8500
+    }).then(({ data }) => {
+      const txt = String(data?.data || data?.result || '').trim();
+      if (respostaLLMSaudavel(txt)) return { p: 'Siputzx-Llama33', t: txt };
       throw new Error('invalida');
     }),
     axios.get('https://api.vreden.my.id/api/gpt', {
       params: { query: promptCompacto },
-      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
+      headers: { 'User-Agent': UA }, timeout: 8500
     }).then(({ data }) => {
       const txt = String(data?.result || data?.data || '').trim();
-      if (respostaLLMSaudavel(txt)) return txt;
+      if (respostaLLMSaudavel(txt)) return { p: 'Vreden-GPT', t: txt };
       throw new Error('invalida');
     }),
     axios.get('https://api.agatz.xyz/api/gpt4', {
       params: { message: promptCompacto },
-      headers: { 'User-Agent': 'ViperBot/42.0' }, timeout: 7000
+      headers: { 'User-Agent': UA }, timeout: 8500
     }).then(({ data }) => {
       const txt = String(data?.data || data?.result || '').trim();
-      if (respostaLLMSaudavel(txt)) return txt;
+      if (respostaLLMSaudavel(txt)) return { p: 'Agatz-GPT4', t: txt };
       throw new Error('invalida');
     })
   ];
 
   try {
-    const vencedor = await Promise.any(reqs);
-    if (vencedor) return salvarCache(vencedor);
-  } catch {}
+    const win = await Promise.any(reqs);
+    if (win?.t) {
+      console.log(`🧠 [IA OK] Provedor vencedor: ${win.p}`);
+      return salvarCache(win.t);
+    }
+  } catch {
+    console.log('⚠️ [IA AVISO] Todos os relays grátis oscilaram nesta chamada (use !setia AIza... para Gemini grátis 100% dedicado).');
+  }
 
   return null;
 }
@@ -820,6 +937,9 @@ async function gerarImagemIA(promptUsuario, { largura = 1024, altura = 1024, est
   const seed = Math.floor(Math.random() * 9999999);
   const urls = [
     `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFinal)}?width=${largura}&height=${altura}&seed=${seed}&nologo=true&enhance=true&model=flux`,
+    `https://api.siputzx.my.id/api/ai/flux?prompt=${encodeURIComponent(promptFinal)}`,
+    `https://api.ryzendesu.vip/api/ai/flux?prompt=${encodeURIComponent(promptFinal)}`,
+    `https://bk9.fun/ai/magicstudio?prompt=${encodeURIComponent(promptFinal)}`,
     `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFinal)}?width=768&height=768&seed=${seed}&nologo=true&model=turbo`
   ];
   for (const url of urls) {

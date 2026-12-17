@@ -158,49 +158,7 @@ async function processarEventosV19(sock, from, msg, sender, pushName, texto) {
   const eraPlaquinha = registrarPlaquinhaRPG(from, sender, pushName, texto);
   if (eraPlaquinha) return false; // Não interrompe o RPG!
 
-  // 3. Kwami espontâneo (fome / vontade de conversar com o portador!)
-  const { getIdentidade } = require('./identidadeMiraculous');
-  const ident = getIdentidade(sender, pushName, from);
-  if (ident && ident.kwamiId) {
-    const kdb = loadDB('kwamis_users', {});
-    if (!kdb[sender]) kdb[sender] = { energia: 100, vinculo: 60, fome: 85, ultimoEspontaneo: 0 };
-    kdb[sender].fome = Math.max(0, (kdb[sender].fome ?? 85) - 4);
-
-    const kCount = (contadorKwamiEspontaneo.get(`${from}_${sender}`) || 0) + 1;
-    contadorKwamiEspontaneo.set(`${from}_${sender}`, kCount);
-
-    const agora = Date.now();
-    const cooldownOk = agora - (kdb[sender].ultimoEspontaneo || 0) > 10 * 60 * 1000;
-    const kw = KWAMI_BY_ID.get(ident.kwamiId);
-
-    if (kw && cooldownOk && (kdb[sender].fome <= 35 || kCount >= 18) && require('../utils/antiBanShield').permitirDisparoAutomatico(from)) {
-      contadorKwamiEspontaneo.set(`${from}_${sender}`, 0);
-      kdb[sender].ultimoEspontaneo = agora;
-      saveDB('kwamis_users', kdb);
-
-      const estaComFome = kdb[sender].fome <= 45;
-      const nomePort = (ident.personagem || pushName).split(' ')[0];
-      const placa = montarPlacaSimih({
-        cabecalho: `✦ ${aplicarFonte(kw.nome, 'boldScript')} · ${estilizarBoldItalic(estaComFome ? 'Com Fome!' : 'Quer Conversar')}`,
-        subtitulo: `Kwami de ${kw.miraculous} · Aparição Espontânea`,
-        simbolosLinha: '✨ ✦ ◈ ✧ ⋆',
-        ornamento: '୨ৎ', iconeAcao: '✨', iconeFala: '💬', iconePos: '✧', iconePens: '💭',
-        acao: estaComFome
-          ? `${kw.nome} sai flutuando devagar do bolso de ${nomePort} segurando a barriguinha que acabou de roncar`
-          : `${kw.nome} espia por cima do ombro de ${nomePort} batendo as asinhas animado querendo puxar papo`,
-        fala: estaComFome
-          ? `${nomePort}... minha energia tá caindo! Você não tem um pedacinho de ${kw.comida} aí? (Use *!alimentarkwami* pra me dar um lanche!)`
-          : `Ei, ${nomePort}! Tô entediado aqui dentro da joia de ${kw.miraculous} — me conta o que tá acontecendo de legal no grupo!`,
-        posFala: `${kw.nome} flutua bem na sua frente esperando sua resposta`,
-        pensamento: estaComFome ? `Sonhando com ${kw.comida} quentinho agora...` : `Adoro conversar com ${nomePort}`,
-        rodape: `Fome atual: ${kdb[sender].fome}% · Use !alimentarkwami ou chame ${kw.nome}`
-      });
-      await enviarComMidiaKwami(sock, from, msg, kw.id, placa).catch(() => {});
-      return false;
-    } else {
-      saveDB('kwamis_users', kdb);
-    }
-  }
+  // 3. Fome dos Kwamis controlada ESTRITAMENTE 1x ao dia (sem spam no chat!).
 
   // 4. Eventos Aleatórios SOMENTE em grupos onde escreveram "eventos on"!
   const evDb = loadDB('eventos_aleatorios_cfg', {});
@@ -475,7 +433,9 @@ async function handleMiraculousV19(cmd, ctx) {
     if (!kdb[sender]) kdb[sender] = { energia: 100, vinculo: 60, fome: 75, ultimoEspontaneo: 0 };
 
     if (cmd === 'alimentarkwami') {
-      kdb[sender].fome = 100;
+      kdb[sender].fome = 0;
+      kdb[sender].saciedade = 100;
+      kdb[sender].alimentadoNoDia = new Date().toISOString().slice(0, 10);
       kdb[sender].energia = 100;
       kdb[sender].vinculo = Math.min(100, (kdb[sender].vinculo || 60) + 5);
       saveDB('kwamis_users', kdb);
@@ -488,8 +448,10 @@ async function handleMiraculousV19(cmd, ctx) {
     }
 
     if (cmd === 'kwamifome') {
-      const f = kdb[sender].fome ?? 80;
-      const status = f <= 35 ? 'Morrendo de fome! 🍽️' : f <= 70 ? 'Com vontade de um lanchinho 🍪' : 'De barriga cheia e feliz! ✨';
+      const hojeF = new Date().toISOString().slice(0, 10);
+      const jaComeuHoje = kdb[sender].alimentadoNoDia === hojeF;
+      const f = jaComeuHoje ? 100 : (kdb[sender].saciedade ?? 45);
+      const status = jaComeuHoje ? 'Já comeu hoje — de barriga cheia pelas próximas 24h! ✨' : 'Com vontade do lanchinho diário (1x ao dia) 🍪';
       await sock.sendMessage(from, {
         text: decorarNatal(`Fome de ${kw.nome}`, `✦ *Kwami:* ${kw.nome} (${kw.miraculous})\n◈ *Saciedade:* ${f}% — _${status}_\n◈ *Comida favorita:* ${kw.comida}\n\n› Alimente com *!alimentarkwami*!`)
       }, { quoted: msg });

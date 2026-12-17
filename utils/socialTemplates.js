@@ -144,7 +144,7 @@ async function gerarPrintDMX({
   <rect x="657" y="${h - 80}" width="14" height="22" rx="7" fill="#1d9bf0" />
   <path d="M 650 ${h - 62} A 14 14 0 0 0 678 ${h - 62} M 664 ${h - 48} L 664 ${h - 42}" fill="none" stroke="#1d9bf0" stroke-width="3" stroke-linecap="round" />
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -233,7 +233,7 @@ async function gerarPrintTweetX({
   <text x="408" y="${actY+2}" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="23">${esc(curtidas)}</text>
   <text x="582" y="${actY+2}" fill="#71767b" font-family="DejaVu Sans, sans-serif" font-size="23">${esc(salvos)}</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -420,7 +420,7 @@ async function gerarPrintInstaPost({
   ${capSvg}
   <text x="26" y="${dateY}" fill="${sub}" font-family="${FONT_CLEAN}" font-size="18">${escRich(dataFinal)}</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -526,7 +526,7 @@ async function gerarPrintInstaStory({
     <polygon points="658,${h - 77} 696,${h - 77} 674,${h - 45} 670,${h - 61}" />
   </g>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -607,7 +607,7 @@ async function gerarPrintInstaStoryRepost({
     <path d="M 656 ${h - 47} L 650 ${h - 42} L 654 ${h - 52}" fill="#000000" />
   </g>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -683,7 +683,7 @@ async function gerarPrintComentariosInsta_V31({ autorPost = 'usuario', comentari
   <rect x="28" y="${h - 66}" width="${w - 56}" height="50" rx="25" fill="#27272a" />
   <text x="54" y="${h - 34}" fill="#a1a1aa" font-family="${FONT_CLEAN}" font-size="20">Adicione um comentário para @${escRich(autorPost.replace(/^@/, '').slice(0, 20))} com !comentarinsta...</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -746,7 +746,7 @@ async function gerarPrintTikTok({
   ${legLinhas.map((ln, idx) => `<text x="28" y="${h - 166 + idx * 34}" fill="#f4f4f5" font-family="DejaVu Sans, sans-serif" font-size="23">${esc(ln)}</text>`).join('')}
   <text x="28" y="${h - 46}" fill="#e4e4e7" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold">♪ ${esc(musica.slice(0, 42))}</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -793,7 +793,7 @@ async function gerarPrintPortalParis({
   ${mLinhas.map((ln, idx) => `<text x="62" y="${456 + idx * 42}" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="33" font-weight="bold">${esc(ln)}</text>`).join('')}
   ${sLinhas.map((ln, idx) => `<text x="62" y="${542 + idx * 28}" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="20">${esc(ln)}</text>`).join('')}
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -836,7 +836,7 @@ async function gerarPrintSpotify({
   <rect x="${w/2 - 12}" y="833" width="8" height="30" rx="2" fill="#000000" />
   <rect x="${w/2 + 4}" y="833" width="8" height="30" rx="2" fill="#000000" />
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -863,7 +863,7 @@ async function gerarPrintWhatsApp({
   ${linhas.map((ln, idx) => `<text x="134" y="${104 + idx * 36}" fill="#e9edef" font-family="DejaVu Sans, sans-serif" font-size="25">${esc(ln)}</text>`).join('')}
   <text x="${w - 50}" y="${h - 42}" text-anchor="end" fill="#8696a0" font-family="DejaVu Sans, sans-serif" font-size="18">${esc(hora)} ✓✓</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 /**
@@ -910,7 +910,7 @@ async function gerarCardEspecialV20({
   ${detLinhas.map((d, idx) => `<text x="350" y="${234 + idx * 36}" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-size="18">• ${esc(String(d).slice(0, 56))}</text>`).join('')}
   <text x="900" y="410" text-anchor="end" fill="#94a3b8" font-family="DejaVu Sans, sans-serif" font-size="14">VIPERBOT v20 · Comunidade</text>
 </svg>`;
-  return svgToPng(svg);
+  return svgToPng(svg, { natal: false });
 }
 
 module.exports = {

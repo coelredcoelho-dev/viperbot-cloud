@@ -1,4 +1,6 @@
 const http = require('http');
+const fs = require('fs');
+const path = require('path');
 const { URL } = require('url');
 const axios = require('axios');
 const config = require('./config.json');
@@ -111,7 +113,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v43.2 · Natal Tech, Anti-440, Menu Blindado & API 24h</h1>
+  <h1>🐍 ViperBot v44 · Natal Mágico, Kwamis IA, Cards Natalinos & Site HD</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -441,21 +443,21 @@ async function handleRequest(req, res) {
   }
 
   if (rota === '/app/menu' && req.method === 'GET') {
-    const tema = urlObj.searchParams.get('tema') || 'viperion';
+    const tema = urlObj.searchParams.get('tema') || 'natal';
     const pref = urlObj.searchParams.get('pref') || '!';
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return res.end(renderMenuWebAppHtml({ tema, prefixo: pref, botNumero: botState.numeroConectado || '' }));
   }
 
   if (rota === '/app/jogos' && req.method === 'GET') {
-    const tema = urlObj.searchParams.get('tema') || 'viperion';
+    const tema = urlObj.searchParams.get('tema') || 'natal';
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return res.end(renderArcadeHubHtml({ tema }));
   }
 
   if (rota.startsWith('/app/jogo/') && req.method === 'GET') {
     const slug = rota.slice('/app/jogo/'.length).replace(/[^a-z0-9_-]/gi, '').toLowerCase();
-    const tema = urlObj.searchParams.get('tema') || 'viperion';
+    const tema = urlObj.searchParams.get('tema') || 'natal';
     const roomId = urlObj.searchParams.get('room') || '';
     const player = urlObj.searchParams.get('player') || '';
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -571,7 +573,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v43.2 Cloud',
+      bot: 'ViperBot v44 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

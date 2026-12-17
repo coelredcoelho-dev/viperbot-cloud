@@ -165,9 +165,73 @@ function bufferToDataUri(buf) {
   return `data:${mime};base64,${buf.toString('base64')}`;
 }
 
-function svgToPng(svgString) {
+function gerarOverlayNatalSvg(w, h) {
+  const lampCores = ['#fde047', '#f43f5e', '#48f5c7', '#38bdf8', '#fb923c', '#ffffff'];
+  const passos = Math.max(8, Math.min(18, Math.floor(w / 72)));
+  let fio = `M 14 14`;
+  let luzes = '';
+  for (let i = 0; i <= passos; i++) {
+    const x = Math.round(18 + ((w - 36) * i) / passos);
+    const y = i % 2 === 0 ? 13 : 22;
+    if (i > 0) fio += ` Q ${Math.round(x - (w - 36) / (passos * 2))} ${y + 6} ${x} ${y}`;
+    if (i > 0 && i < passos) {
+      const cor = lampCores[i % lampCores.length];
+      luzes += `<circle cx="${x}" cy="${y + 3}" r="7.5" fill="${cor}" fill-opacity="0.22" />` +
+               `<circle cx="${x}" cy="${y + 3}" r="3.4" fill="${cor}" />`;
+    }
+  }
+
+  const floco = (cx, cy, r, op = 0.34) => {
+    const d = Math.round(r * 0.72);
+    return `<g stroke="#e0f2fe" stroke-opacity="${op}" stroke-width="1.6" stroke-linecap="round">` +
+      `<line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" />` +
+      `<line x1="${cx}" y1="${cy - r}" x2="${cx}" y2="${cy + r}" />` +
+      `<line x1="${cx - d}" y1="${cy - d}" x2="${cx + d}" y2="${cy + d}" />` +
+      `<line x1="${cx - d}" y1="${cy + d}" x2="${cx + d}" y2="${cy - d}" />` +
+      `<circle cx="${cx}" cy="${cy}" r="${Math.max(2, Math.round(r * 0.22))}" fill="#ffffff" fill-opacity="${op}" stroke="none" />` +
+      `</g>`;
+  };
+
+  const holly = (x, y, flip = 1) => `
+    <g transform="translate(${x},${y}) scale(${flip},1)">
+      <ellipse cx="-14" cy="-3" rx="12" ry="5.5" transform="rotate(-24 -14 -3)" fill="#16a34a" fill-opacity="0.88" stroke="#4ade80" stroke-width="1" />
+      <ellipse cx="14" cy="-3" rx="12" ry="5.5" transform="rotate(24 14 -3)" fill="#15803d" fill-opacity="0.88" stroke="#4ade80" stroke-width="1" />
+      <circle cx="0" cy="-2" r="4.5" fill="#ef4444" stroke="#fecaca" stroke-width="0.9" />
+      <circle cx="-5.5" cy="3.5" r="4" fill="#dc2626" stroke="#fecaca" stroke-width="0.8" />
+      <circle cx="5.5" cy="3.5" r="4" fill="#ef4444" stroke="#fecaca" stroke-width="0.8" />
+    </g>`;
+
+  return `
+  <g pointer-events="none">
+    <path d="${fio}" fill="none" stroke="#fef08a" stroke-opacity="0.42" stroke-width="1.6" />
+    ${luzes}
+    ${floco(34, 46, 11, 0.36)}
+    ${floco(w - 42, h - 42, 12, 0.34)}
+    ${floco(w - 78, 52, 7.5, 0.28)}
+    ${floco(66, h - 38, 8, 0.28)}
+    ${floco(Math.round(w * 0.5), 34, 6.5, 0.24)}
+    ${holly(w - 36, 30, 1)}
+    ${holly(36, h - 24, -1)}
+    <rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="28" fill="none" stroke="#fde047" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="14 10" />
+  </g>`;
+}
+
+function aplicarDecoracaoNatalinaSvg(svgString) {
+  if (!svgString || typeof svgString !== 'string') return svgString;
+  const idxEnd = svgString.lastIndexOf('</svg>');
+  if (idxEnd === -1) return svgString;
+  const mW = svgString.match(/<svg[^>]*\bwidth=["'](\d+(?:\.\d+)?)["']/i);
+  const mH = svgString.match(/<svg[^>]*\bheight=["'](\d+(?:\.\d+)?)["']/i);
+  const w = mW ? Math.round(Number(mW[1])) : 0;
+  const h = mH ? Math.round(Number(mH[1])) : 0;
+  if (w < 760 || h < 340) return svgString;
+  return svgString.slice(0, idxEnd) + gerarOverlayNatalSvg(w, h) + svgString.slice(idxEnd);
+}
+
+function svgToPng(svgString, { natal = true } = {}) {
+  const finalSvg = natal ? aplicarDecoracaoNatalinaSvg(svgString) : svgString;
   const res = spawnSync('rsvg-convert', ['-f', 'png'], {
-    input: Buffer.from(svgString, 'utf8'),
+    input: Buffer.from(finalSvg, 'utf8'),
     maxBuffer: 20 * 1024 * 1024
   });
   if (res.status === 0 && res.stdout && res.stdout.length > 0) {

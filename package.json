@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "43.2.0",
-  "description": "ViperBot v43.2 - Fix Conexao Render (SIGTERM imediato + Backoff 440 + Limpeza Sessao 1:1), Menu Interativo Blindado (24 rows), 800 Descricoes Reais, Edicao de Natal Tech, Kwamis 2.0 (21 cmds) & +600 Comandos",
+  "version": "44.0.0",
+  "description": "ViperBot v44.0 - Fix Fotos Site (fs/path), Fotos Novas Kwamis nas Falas, Falas Ornadas por IA (So Nome + So Portador + Fome 1x/Dia), Todos os Cards Decorados pro Natal & Motor IA 14 Provedores + Chave Permanente Supabase",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

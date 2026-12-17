@@ -138,11 +138,11 @@ function montarPlacaSimih({
   cabecalho,
   subtitulo = '',
   citacao = '',
-  simbolosLinha = '🎸 🎶 🐍 🌊',
+  simbolosLinha = '❄️ 🎄 ✨ 🍬',
   ornamento = '୨୧',
-  iconeAcao = '✦',
+  iconeAcao = '❄️',
   iconeFala = '💬',
-  iconePos = '✧',
+  iconePos = '✨',
   iconePens = '💭',
   acao,
   fala,
@@ -150,25 +150,28 @@ function montarPlacaSimih({
   pensamento,
   rodape = ''
 }) {
+  const kao = escolher(KAOMOJIS);
   const linhas = [
-    `${ornamento} 𓂃 ࣪˖ ִֶָ ✦ *${cabecalho}* ✦ ִֶָ˖ ࣪ 𓂃 ${ornamento}`,
-    subtitulo ? `ꐎꐎ ☾ ︵͡⌒ ﹗ _${subtitulo}_` : '',
-    citacao ? `> “${citacao}”` : '',
+    `${ornamento} 𓂃 ࣪˖ ❄️ ִֶָ ✦ *${cabecalho}* ✦ ִֶָ ❄️ ˖ ࣪ 𓂃 ${ornamento}`,
+    `     ⋆˙⟡ ${simbolosLinha} ⟡˙⋆`,
+    subtitulo ? `ꐎꐎ ❄️ ︵͡⌒ ﹗ _${subtitulo}_` : '',
+    citacao ? `> ✧ _“${citacao}”_ ✧` : '',
+    `͝ ⏝ ‿ ︶ 🍬 ❄️ 🍪 ︶ ‿ ⏝ ͝`,
     '',
-    `ꫂ᷼ ♱ᩙ ࡙ ${iconeAcao} *Ação*`,
-    `> *${acao}.*`,
+    `ꫂ᷼ ♱ᩙ ࡙ ${iconeAcao} 𝑨𝒄̧𝒂̃𝒐`,
+    `> ⊹ *${acao}.*`,
     '',
-    `ꫂ᷼ ♱ᩙ ࡙ ${iconeFala} *Fala*`,
-    `> “ ${fala} ”`,
+    `ꫂ᷼ ♱ᩙ ࡙ ${iconeFala} 𝑭𝒂𝒍𝒂`,
+    `> ✦ “ ${fala} ” ✦`,
     '',
-    `ꫂ᷼ ♱ᩙ ࡙ ${iconePos} *Pós-Fala*`,
-    `> *${posFala}.*`,
+    `ꫂ᷼ ♱ᩙ ࡙ ${iconePos} 𝑷𝒐́𝒔-𝑭𝒂𝒍𝒂`,
+    `> ⊹ *${posFala}.*`,
     '',
-    `ꫂ᷼ ♱ᩙ ࡙ ${iconePens} *Pensamento*`,
-    `> _${pensamento}._`,
+    `ꫂ᷼ ♱ᩙ ࡙ ${iconePens} 𝑷𝒆𝒏𝒔𝒂𝒎𝒆𝒏𝒕𝒐`,
+    `> 🫧 _${pensamento}._`,
     '',
-    `͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝`,
-    rodape ? `_${rodape}_` : ''
+    `͝ ⏝ ‿ ︶ 🎄 ✧ 🎅 ︶ ‿ ⏝ ͝`,
+    rodape ? `ꐎꐎ ❄️ _${rodape}_  ${kao}` : `_${kao}_`
   ].filter(l => l !== null && l !== undefined);
 
   return linhas.join('\n').replace(/\n{3,}/g, '\n\n').trim();
