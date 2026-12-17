@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "44.0.0",
-  "description": "ViperBot v44.0 - Fix Fotos Site (fs/path), Fotos Novas Kwamis nas Falas, Falas Ornadas por IA (So Nome + So Portador + Fome 1x/Dia), Todos os Cards Decorados pro Natal & Motor IA 14 Provedores + Chave Permanente Supabase",
+  "version": "45.0.0",
+  "description": "ViperBot v45.0 - Fix !s (sender), !ssom Turbo 1-Pass ate 40s Fluido Sem Repetir, Figs Ultra Rapidas + Nitidas, Fix Kwami Portador em Todos os Grupos (fromMe + Cross-Group), Fotos Novas Kwamis & Site Natal HD",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

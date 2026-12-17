@@ -109,7 +109,7 @@ async function baixarMidiaDaMensagem(msg) {
 }
 
 async function handleDownloads(cmd, ctx) {
-  const { sock, from, msg, pushName, args } = ctx;
+  const { sock, from, msg, sender, pushName, args } = ctx;
   if (!DOWNLOAD_COMMANDS.includes(cmd)) return false;
 
   const query = args.join(' ').trim();
@@ -335,7 +335,7 @@ async function handleDownloads(cmd, ctx) {
       const webp = await criarStickerRapido(midia.buffer, {
         ext: midia.ext,
         animado,
-        maxDur: 30,
+        maxDur: 40,
         packname,
         author
       });

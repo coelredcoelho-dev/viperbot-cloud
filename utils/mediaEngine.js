@@ -196,11 +196,11 @@ function injetarExifWebp(webpBuf, packname = 'ViperBot · ∞', author = 'ViperB
   }
 }
 
-async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur = 30, packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉 · ∞', author = 'Coelred' } = {}) {
+async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur = 40, packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉 · ∞', author = 'Coelred' } = {}) {
   if (!comandoExiste('ffmpeg')) {
     throw new Error('ffmpeg não instalado! No Termux rode: pkg install -y ffmpeg');
   }
-  const durLimite = Math.max(3, Math.min(45, Number(maxDur) || 30));
+  const durLimite = Math.max(3, Math.min(40, Number(maxDur) || 40));
   const stamp = `st_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
   const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
   const outPath = path.join(TEMP_DIR, `${stamp}.webp`);
@@ -208,39 +208,48 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
 
   try {
     if (!animado) {
-      // Ultra-rápido para imagens (<0.3s!)
+      // Ultra-rápido + nítido para fotos (<0.15s!)
       const args = [
         '-nostdin', '-y', '-threads', '0', '-i', inPath,
         '-vframes', '1',
-        '-vf', 'scale=512:512:flags=lanczos,setsar=1',
-        '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '2', '-q:v', '88',
+        '-vf', 'scale=512:512:flags=lanczos,unsharp=3:3:0.35:3:3:0.0,setsar=1',
+        '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0', '-q:v', '90',
         outPath
       ];
-      await rodarBinarioSeguro('ffmpeg', args, 15000);
+      await rodarBinarioSeguro('ffmpeg', args, 12000);
     } else {
-      // Conversão turbo em menos tentativas (até 3x mais rápido!)
-      const tentativas = durLimite <= 12
-        ? [
-            { fps: 14, dur: durLimite, q: 62, size: 448 },
-            { fps: 10, dur: durLimite, q: 42, size: 320 }
-          ]
-        : [
-            { fps: 10, dur: durLimite, q: 46, size: 360 },
-            { fps: 8,  dur: durLimite, q: 32, size: 256 },
-            { fps: 6,  dur: Math.min(durLimite, 22), q: 24, size: 210 }
-          ];
+      // Detecta duração real para escolher o perfil exato em 1 única passada (até 40s sem travar!)
+      let durReal = durLimite;
+      if (comandoExiste('ffprobe')) {
+        try {
+          const { stdout } = await rodarBinarioSeguro('ffprobe', [
+            '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', inPath
+          ], 5000);
+          const p = parseFloat(String(stdout || '').trim());
+          if (!isNaN(p) && p > 0.3) durReal = Math.min(durLimite, p);
+        } catch {}
+      }
+      const durStr = durReal.toFixed(2);
+      const tentativas = durReal <= 8
+        ? [{ fps: 15, q: 70, size: 512 }, { fps: 12, q: 50, size: 384 }]
+        : durReal <= 16
+          ? [{ fps: 12, q: 56, size: 384 }, { fps: 10, q: 40, size: 300 }]
+          : durReal <= 26
+            ? [{ fps: 10, q: 44, size: 300 }, { fps: 8, q: 30, size: 240 }]
+            : [{ fps: 8, q: 34, size: 240 }, { fps: 7, q: 24, size: 200 }, { fps: 6, q: 18, size: 176 }];
+
       for (const cfg of tentativas) {
         limparArquivo(outPath);
         const args = [
           '-nostdin', '-y', '-threads', '0', '-i', inPath,
           '-map', '0:v:0', '-an',
-          '-t', String(cfg.dur),
+          '-t', durStr,
           '-vf', `fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:flags=lanczos,setsar=1`,
           '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0',
           '-q:v', String(cfg.q), '-loop', '0', '-preset', 'default',
           outPath
         ];
-        await rodarBinarioSeguro('ffmpeg', args, 50000);
+        await rodarBinarioSeguro('ffmpeg', args, 35000);
         if (fs.existsSync(outPath) && fs.statSync(outPath).size <= 960 * 1024) {
           break;
         }
@@ -251,7 +260,7 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
     }
 
     const webp = fs.readFileSync(outPath);
-    return adicionarExifWebp(webp, packname, author);
+    return injetarExifWebp(webp, packname, author);
   } finally {
     limparArquivo(inPath);
     limparArquivo(outPath);

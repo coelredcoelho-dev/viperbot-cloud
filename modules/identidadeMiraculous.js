@@ -334,9 +334,20 @@ function getIdentidade(userId, pushName = null, chatJid = 'global') {
   const grupo = dbAll[chatJid] || {};
   const unif = resolverJidUnificado(userId);
   const numAlvo = limparNumero(unif || userId);
+  const varsAlvo = new Set([
+    ...variantesNumeroBR(userId),
+    ...variantesNumeroBR(unif),
+    ...(numAlvo ? [numAlvo] : [])
+  ].filter(Boolean));
+
+  const bateNumero = (k, obj) => {
+    const nk = limparNumero(k);
+    const ni = limparNumero(obj?.id || '');
+    return (nk && varsAlvo.has(nk)) || (ni && varsAlvo.has(ni));
+  };
 
   // 1. Procura na chave unificada ou bruta do grupo atual (migra @lid -> telefone automaticamente!)
-  const { chave, reg } = acharOuMigrarRegistro(grupo, userId);
+  const { reg } = acharOuMigrarRegistro(grupo, userId);
   if (reg) {
     if (pushName && reg.usuarioNome !== pushName) { reg.usuarioNome = pushName; }
     dbAll[chatJid] = grupo;
@@ -344,20 +355,33 @@ function getIdentidade(userId, pushName = null, chatJid = 'global') {
     return reg;
   }
 
-  // 2. Procura por número limpo dentro do grupo (resgata identidades salvas antes da v25!)
-  if (numAlvo && numAlvo.length >= 8) {
+  // 2. Procura por número limpo (com/sem 9º dígito BR) dentro do grupo atual
+  if (varsAlvo.size > 0) {
     for (const [k, v] of Object.entries(grupo)) {
-      if (limparNumero(k) === numAlvo) {
+      if (v && bateNumero(k, v)) {
         if (unif && k !== unif) { grupo[unif] = { ...v, id: unif }; delete grupo[k]; dbAll[chatJid] = grupo; saveDB('identidades_por_grupo', dbAll); }
         return grupo[unif] || v;
       }
     }
   }
 
-  // 3. Fallback: se o usuário já adotou um Kwami em kwamis_users (!meukwami / !adotarkwami), usa esse Kwami!
+  // 3. Fallback cross-grupo: se o portador registrou seu personagem/Kwami em OUTRO grupo (ex: grupo de RP),
+  //    o Kwami continua reconhecendo o próprio portador em qualquer chat!
+  if (varsAlvo.size > 0) {
+    for (const [gKey, gObj] of Object.entries(dbAll)) {
+      if (gKey === chatJid || !gObj || typeof gObj !== 'object') continue;
+      for (const [k, v] of Object.entries(gObj)) {
+        if (v && v.kwamiId && bateNumero(k, v)) {
+          return v;
+        }
+      }
+    }
+  }
+
+  // 4. Fallback em kwamis_users (!meukwami / !adotarkwami)
   try {
     const kdb = loadDB('kwamis_users', {});
-    const kwReg = kdb[unif] || kdb[userId] || Object.values(kdb).find(x => x && limparNumero(x.id || '') === numAlvo);
+    const kwReg = kdb[unif] || kdb[userId] || Object.entries(kdb).find(([k, x]) => x && bateNumero(k, x))?.[1];
     if (kwReg?.kwamiId) {
       const kwObj = KWAMI_BY_ID.get(String(kwReg.kwamiId).toLowerCase());
       if (kwObj) {
@@ -633,7 +657,9 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
 
   if (replyInfo) {
     const donoReplyUnif = resolverJidUnificado(replyInfo.sender) || replyInfo.sender;
-    if (donoReplyUnif !== unifSender) {
+    const sVarsR = new Set([...variantesNumeroBR(unifSender), ...variantesNumeroBR(sender)]);
+    const dVarsR = [...variantesNumeroBR(donoReplyUnif), ...variantesNumeroBR(replyInfo.sender)];
+    if (donoReplyUnif !== unifSender && !dVarsR.some(v => sVarsR.has(v))) {
       return false;
     }
     const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, replyInfo.kwamiId, from);
@@ -650,6 +676,7 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
     const palavras = textoNorm.split(/[^a-z0-9]+/).filter(Boolean);
     const nomesExatos = meuKw ? [...new Set([norm(meuKw.nome), norm(meuKw.id)])] : [];
     if (meuKw && nomesExatos.some(n => palavras.includes(n))) {
+      console.log(`🦋 [KWAMI CHAMADO] ${meuKw.nome} acionado pelo portador ${pushName} (${unifSender})`);
       const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, meuKw.id, from);
       const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
       if (sent?.key?.id) {

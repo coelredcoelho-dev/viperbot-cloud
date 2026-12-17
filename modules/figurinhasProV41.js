@@ -269,7 +269,7 @@ async function handleFigurinhasProV41(cmd, ctx) {
     const midia = await baixarMidiaFig(msg);
     if (!midia || midia.tipo !== 'video') {
       await sock.sendMessage(from, {
-        text: decorarNatal('🔊 Figurinha com Áudio HD', 'Envie ou responda um *vídeo curto (até 10s)* com *!figaudio* ou *!figurinhasom*!\n💡 _Se o seu WhatsApp não tocar o som embutido, use *!figurinhasom2* (envia a figurinha animada HD + áudio 128k juntos!)._')
+        text: decorarNatal('🔊 Figurinha com Áudio HD', 'Envie ou responda um *vídeo curto (até 40s)* com *!figaudio* ou *!figurinhasom*!\n💡 _Se o seu WhatsApp não tocar o som embutido, use *!figurinhasom2* (envia a figurinha animada HD + áudio 128k juntos!)._')
       }, { quoted: msg });
       return true;
     }
@@ -277,7 +277,7 @@ async function handleFigurinhasProV41(cmd, ctx) {
     try {
       const resSom = await enviarFigurinhaComSomReal(sock, from, msg, midia.buffer, {
         ext: midia.ext,
-        maxDur: 9,
+        maxDur: 40,
         packname,
         author,
         modoAlternativo: cmd === 'figurinhasom2'
@@ -479,7 +479,7 @@ async function handleFigurinhasProV41(cmd, ctx) {
         const pIn = path.join(TEMP_FIG, `${stB}.png`), pOut = path.join(TEMP_FIG, `${stB}.webp`);
         fs.writeFileSync(pIn, png);
         try {
-          await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', pIn, '-vf', 'gblur=sigma=0.9', '-vcodec', 'libwebp', '-q:v', '82', pOut], 8000);
+          await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-threads', '0', '-i', pIn, '-vf', 'gblur=sigma=0.85', '-vcodec', 'libwebp', '-compression_level', '0', '-q:v', '84', pOut], 8000);
           if (fs.existsSync(pOut) && fs.statSync(pOut).size > 400) {
             await sock.sendMessage(from, { sticker: injetarExifWebp(fs.readFileSync(pOut), packname, author) }, { quoted: msg });
             return true;

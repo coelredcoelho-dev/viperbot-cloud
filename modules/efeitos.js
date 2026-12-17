@@ -20,7 +20,7 @@ const { urlParaBuffer } = require('../utils/memes');
 
 const AUDIO_CMDS = Object.keys(AUDIO_FILTERS); // 31 efeitos reais de audio!
 const IMAGE_CMDS = Object.keys(IMAGE_FILTERS); // 25 efeitos reais de imagem!
-const STICKER_EXTRA_CMDS = ['stickersom', 'ssom', 'figs', 'sticker20', 's20'];
+const STICKER_EXTRA_CMDS = ['stickersom', 'ssom', 'figs', 'sticker20', 's20', 's30', 's40', 'sticker40'];
 const AUDIO_MENU_CMDS = ['addaudio', 'listaaudios', 'audiomenuon', 'audiomenuoff', 'testaraudiomenu'];
 
 const ALL_EFEITOS_COMMANDS = [
@@ -90,16 +90,15 @@ async function handleEfeitos(cmd, ctx) {
       await sock.sendMessage(from, {
         text: decorarNatal(
           cmd.includes('som') || cmd === 'figs' ? 'Figurinha com Som' : 'Figurinha 20 Segundos',
-          `◈ Envie ou *responda* um *vídeo* (de até 30 segundos!) usando *!${cmd}*!\n` +
-          `› *!stickersom* / *!ssom* — Cria uma única figurinha quadrada 512×512 com som integrado (até 20s)!\n` +
+          `◈ Envie ou *responda* um *vídeo* (de até 40 segundos!) usando *!${cmd}*!\n` +
+          `› *!stickersom* / *!ssom* — Cria uma única figurinha quadrada 512×512 com som integrado (até 40s completos!)!\n` +
           `› *!sticker20* / *!s20* — Faz figurinha animada longa de até *20 segundos*!`
         )
       }, { quoted: msg });
       return true;
     }
 
-    let packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉 · ∞';
-    let author = pushName || 'Coelred';
+    let { packname, author } = require('./figurinhasProV41').getAutoRenameUser(sender, pushName);
     if (query.includes('|')) {
       const [p, a] = query.split('|').map(x => x.trim());
       if (p) packname = p.slice(0, 30);
@@ -113,7 +112,7 @@ async function handleEfeitos(cmd, ctx) {
         await sock.sendMessage(from, { react: { text: '⏳', key: msg.key } }).catch(() => {});
         const resSom = await enviarFigurinhaComSomReal(sock, from, msg, midia.buffer, {
           ext: midia.ext,
-          maxDur: 30,
+          maxDur: 40,
           packname,
           author
         });
@@ -125,7 +124,7 @@ async function handleEfeitos(cmd, ctx) {
         const webp = await criarStickerRapido(midia.buffer, {
           ext: midia.ext,
           animado: true,
-          maxDur: 30,
+          maxDur: 40,
           packname,
           author
         });

@@ -592,7 +592,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v44.0 Natal Cards HD, Kwamis IA (Só Portador + 1x Fome/Dia), Fotos Novas & Site HD Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v45.0 Turbo Figs (!s/!ssom 40s Fluido), Kwamis 100% Ativos p/ Portador, Cards Natal & Site HD Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -623,7 +623,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       const ts = Number(msg.messageTimestamp || 0);
       if (ts && (agoraSeg - ts > 600)) continue;
 
-      const sender = msg.key.participant || msg.key.remoteJid;
+      const botSelfJid = sock.user?.id ? `${sock.user.id.split(':')[0].split('@')[0]}@s.whatsapp.net` : '';
+      const sender = msg.key.participant || (msg.key.fromMe && botSelfJid ? botSelfJid : msg.key.remoteJid);
       const pushName = msg.pushName || 'Visitante';
       const texto = extrairTexto(msg).trim();
       const ehGrupo = from.endsWith('@g.us');
@@ -1038,6 +1039,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleGolds4V33,
             handleAutoHealV36,
             handleFigurinhasProV41,
+            handleDownloads,
+            handleEfeitos,
             handlePetsV41,
             handleJogosExtrasV41,
             handleJogos100V42,

@@ -388,9 +388,11 @@ async function drenarFilaEnvios(sockRef) {
 
       const delayAlvo = tarefa.ehDelete
         ? randEntre(650, 950)
-        : tarefa.ehMidiaPesada
-          ? randEntre(Math.max(1200, cfg.minDelayMs), Math.max(2200, cfg.maxDelayMs))
-          : randEntre(cfg.minDelayMs, cfg.maxDelayMs);
+        : tarefa.ehSticker
+          ? randEntre(45, 95)
+          : tarefa.ehMidiaPesada
+            ? randEntre(Math.max(900, cfg.minDelayMs), Math.max(1600, cfg.maxDelayMs))
+            : randEntre(cfg.minDelayMs, cfg.maxDelayMs);
 
       const passado = Date.now() - ultimoEnvioTs;
       if (passado < delayAlvo) {
@@ -429,6 +431,7 @@ function enfileirarEnvioSeguro(sockRef, jid, payload, execFn) {
   const { cfg } = getAntiBanCfg();
   const ehReacao = Boolean(payload && typeof payload === 'object' && payload.react);
   const ehDelete = Boolean(payload && typeof payload === 'object' && payload.delete);
+  const ehSticker = Boolean(payload && typeof payload === 'object' && payload.sticker);
   const ehMidiaPesada = Boolean(payload && typeof payload === 'object' && (payload.video || payload.audio || payload.document));
 
   // Reações: pula automaticamente se houver fila ou carga alta (economiza requisições pro WhatsApp!)
@@ -449,7 +452,7 @@ function enfileirarEnvioSeguro(sockRef, jid, payload, execFn) {
   }
 
   return new Promise((resolve, reject) => {
-    filaEnvios.push({ jid, ehReacao, ehDelete, ehMidiaPesada, execFn, resolve, reject });
+    filaEnvios.push({ jid, ehReacao, ehDelete, ehSticker, ehMidiaPesada, execFn, resolve, reject });
     drenarFilaEnvios(sockRef).catch(() => {});
   });
 }
