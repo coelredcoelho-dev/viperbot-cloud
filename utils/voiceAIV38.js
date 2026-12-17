@@ -577,14 +577,17 @@ async function sintetizarVozPersonagemBR(personagemRaw, textoRaw) {
         ], 6500);
         if (fs.existsSync(rawMp3) && fs.statSync(rawMp3).size > 1500) {
           motorUsado = `Neural BR (${perfil.voice})`;
+        } else if (fs.existsSync(rawMp3)) {
+          try { fs.unlinkSync(rawMp3); } catch {}
         }
       } catch (e) {
         console.log('[EDGE-TTS AVISO]', e.message);
+        try { if (fs.existsSync(rawMp3) && fs.statSync(rawMp3).size < 1500) fs.unlinkSync(rawMp3); } catch {}
       }
     }
 
     // 3. Fallback garantido: Google TTS PT-BR (funciona em qualquer servidor mesmo sem edge-tts!)
-    if (!fs.existsSync(rawMp3)) {
+    if (!fs.existsSync(rawMp3) || fs.statSync(rawMp3).size < 1200) {
       const partes = [];
       let rest = frase;
       while (rest.length > 0) {

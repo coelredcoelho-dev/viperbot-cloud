@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "45.0.0",
-  "description": "ViperBot v45.0 - Fix !s (sender), !ssom Turbo 1-Pass ate 40s Fluido Sem Repetir, Figs Ultra Rapidas + Nitidas, Fix Kwami Portador em Todos os Grupos (fromMe + Cross-Group), Fotos Novas Kwamis & Site Natal HD",
+  "version": "46.0.0",
+  "description": "ViperBot v46.0 - Fix /ship Real + Bot, Fix Kwamis Longg/Barkk/Tikki/Trixx, Fix !s (30ms Pillow + Alpha EXIF), Fix Kwami IA + Tom Sem Falso Frio, Novo !mcchat Minecraft, Novo !qc/!qc2/!qcvermelho/!qcnatal com Citacao & +11 Comandos Interativos de Natal",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

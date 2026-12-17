@@ -6,6 +6,7 @@ const { svgToPng, bufferToDataUri, urlToDataUri, escRich, fontSizeRichAuto } = r
 const { prepararEmojisTexto, renderLinhaColoridaSvg, FONT_CLEAN } = require('../utils/emojiEngine');
 const { criarStickerRapido } = require('../utils/mediaEngine');
 const { gerarFalaWhatsAppV31, gerarConversaWhatsAppV31, gerarComentarioTikTokV31 } = require('../utils/quoteStickersV31');
+const { gerarFalaWhatsAppV46 } = require('../utils/cardsV46');
 
 // +22 NOVAS PLACAS DE AVISO COM FOTO NO ESTILO EXATO DO !NAODENEMAGUA!
 const PLACAS_V30 = {
@@ -34,7 +35,7 @@ const PLACAS_V30 = {
 };
 
 const ALL_PLAQUINHAS_V30_COMMANDS = [
-  'placacustom', 'criarplaca', 'falazap', 'quotezap', 'figzap', 'qc', 'qc2', 'conversazap', 'figconversazap', 'comentariott', 'ttcomentario', 'figtiktok',
+  'placacustom', 'criarplaca', 'falazap', 'fakemsg', 'quotezap', 'figzap', 'qc', 'qc2', 'qcclaro', 'qcvermelho', 'qcvinho', 'qcnatal', 'conversazap', 'figconversazap', 'comentariott', 'ttcomentario', 'figtiktok',
   ...Object.keys(PLACAS_V30)
 ];
 
@@ -128,39 +129,84 @@ async function handlePlaquinhasV30(cmd, ctx) {
   }
 
   // ==================== 0. NOVAS PLAQUINHAS / FIGURINHAS v31 (FALA ZAP, CONVERSA ZAP & COMENTÁRIO TIKTOK ISMEIOW!) ====================
-  if (['falazap', 'quotezap', 'figzap', 'qc', 'qc2'].includes(cmd)) {
-    const ehFig = ['figzap', 'qc', 'qc2'].includes(cmd);
+  if (['falazap', 'fakemsg', 'quotezap', 'figzap', 'qc', 'qc2', 'qcclaro', 'qcvermelho', 'qcvinho', 'qcnatal'].includes(cmd)) {
+    const ehFig = ['figzap', 'qc', 'qc2', 'qcclaro', 'qcvermelho', 'qcvinho', 'qcnatal'].includes(cmd);
+    const temaBolha = (cmd === 'qc2' || cmd === 'qcclaro') ? 'light'
+      : (cmd === 'qcvermelho' || cmd === 'qcvinho') ? 'crimson'
+      : (cmd === 'qcnatal') ? 'natal'
+      : 'dark';
+
     const qMsg = desembrulhar(qInfo?.quotedMessage);
     const qTexto = qMsg?.conversation || qMsg?.extendedTextMessage?.text || qMsg?.imageMessage?.caption || '';
+    const qNestedInfo = qMsg?.extendedTextMessage?.contextInfo;
+    const qNestedMsg = desembrulhar(qNestedInfo?.quotedMessage);
+    const qNestedTxt = qNestedMsg?.conversation || qNestedMsg?.extendedTextMessage?.text || '';
+    const qNestedAutor = qNestedInfo?.participant ? resolverNomeLimpo(qNestedInfo.participant, 'Membro') : '';
+
     const qAutorJid = qInfo?.participant || mentioned || sender;
     const textoLimpo = textoArgRaw.replace(/@\d+/g, '').trim();
 
     let nomeFinal = resolverNomeLimpo(qAutorJid, qAutorJid === sender ? pushName : 'Membro');
-    let tagFinal = '';
+    let citNome = qNestedAutor;
+    let citTexto = qNestedTxt;
     let msgFinal = textoLimpo || qTexto;
 
-    if (textoLimpo.includes('|')) {
+    // Formato avançado: !qc Nome | Citado: frase citada >> resposta  OU  !qc frase citada >> resposta
+    if (textoLimpo.includes('>>')) {
+      const [esq, dir] = textoLimpo.split('>>').map(x => x.trim());
+      msgFinal = dir || msgFinal;
+      if (esq.includes('|')) {
+        const [nP, citPart] = esq.split('|').map(x => x.trim());
+        if (nP) nomeFinal = nP;
+        if (citPart.includes(':')) {
+          const iC = citPart.indexOf(':');
+          citNome = citPart.slice(0, iC).trim() || nomeFinal;
+          citTexto = citPart.slice(iC + 1).trim();
+        } else {
+          citNome = nomeFinal;
+          citTexto = citPart;
+        }
+      } else if (esq.includes(':')) {
+        const iC = esq.indexOf(':');
+        citNome = esq.slice(0, iC).trim() || nomeFinal;
+        citTexto = esq.slice(iC + 1).trim();
+      } else {
+        citNome = nomeFinal;
+        citTexto = esq;
+      }
+    } else if (textoLimpo.includes('|')) {
       const ps = textoLimpo.split('|').map(x => x.trim());
-      if (ps.length >= 3) { nomeFinal = ps[0]; tagFinal = ps[1]; msgFinal = ps.slice(2).join(' | '); }
-      else { nomeFinal = ps[0]; msgFinal = ps[1]; }
+      nomeFinal = ps[0] || nomeFinal;
+      msgFinal = ps.slice(1).join(' | ');
     }
 
     if (!msgFinal) {
       await sock.sendMessage(from, {
         text: decorarNatal(
-          ehFig ? '💬 Figurinha de Fala WhatsApp' : '💬 Print de Fala WhatsApp',
-          `Responda a mensagem de alguém com *!${cmd}* (pega foto, nome e texto automaticamente!)\n` +
-          `› Ou personalize: *!${cmd} Nome | Tag opcional | Texto da fala*`
+          ehFig ? '💬 Figurinha de Mensagem Falsa (Quote)' : '💬 Print de Mensagem Falsa',
+          `1) *Responder alguém:* responda uma mensagem e mande *!${cmd}* (ou *!${cmd} texto novo* para falsificar o que a pessoa disse!)\n` +
+          `2) *Com resposta citada (igual WhatsApp real!):*\n` +
+          `   *!${cmd} Nome | PessoaCitada: texto citado >> resposta*\n` +
+          `3) *Estilos:* *!qc* (Dark) · *!qc2* / *!qcclaro* (Branco) · *!qcvermelho* (Vinho) · *!qcnatal* (Natal) · *!fakemsg* (Imagem)`
         )
       }, { quoted: msg });
       return true;
     }
 
+    const { resolverJidUnificado } = require('../utils/jidResolver');
     let avUrlQ = null;
-    try { avUrlQ = await sock.profilePictureUrl(qAutorJid, 'image'); } catch {}
-    const png = await gerarFalaWhatsAppV31({
-      nome: nomeFinal, tag: tagFinal, texto: msgFinal,
-      avatarBuf: fotoAnex, avatarUrl: fotoAnex ? null : avUrlQ,
+    for (const cJid of [qAutorJid, resolverJidUnificado(qAutorJid)].filter(Boolean)) {
+      try { avUrlQ = await sock.profilePictureUrl(cJid, 'image'); if (avUrlQ) break; } catch {}
+    }
+
+    const png = await gerarFalaWhatsAppV46({
+      nome: nomeFinal,
+      texto: msgFinal,
+      citadoNome: citNome,
+      citadoTexto: citTexto,
+      tema: temaBolha,
+      avatarBuf: fotoAnex,
+      avatarUrl: fotoAnex ? null : avUrlQ,
       fundoTransparente: ehFig
     });
     if (png) {
@@ -168,7 +214,7 @@ async function handlePlaquinhasV30(cmd, ctx) {
         const webp = await criarStickerRapido(png, { ext: 'png', animado: false, packname: 'ViperBot · Falas', author: nomeFinal.slice(0, 22) });
         await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
       } else {
-        await sock.sendMessage(from, { image: png, caption: decorarNatal('💬 Fala do WhatsApp', `✦ Gerado para *${nomeFinal}*! _(Dica: use !figzap para receber como figurinha!)_`) }, { quoted: msg });
+        await sock.sendMessage(from, { image: png, caption: decorarNatal('💬 Mensagem Falsa WhatsApp', `✦ Gerado para *${nomeFinal}*! _(Dica: use !qc2, !qcvermelho ou !qcnatal para figurinha!)_`) }, { quoted: msg });
       }
     }
     return true;

@@ -23,6 +23,7 @@ const { ALL_JOGOS_100_V42_COMMANDS } = require('./jogos100V42');
 const { ALL_BRINCADEIRAS_100_V42_COMMANDS } = require('./brincadeiras100V42');
 const { ALL_IA_BUSCA_100_V43_COMMANDS } = require('./iaBusca100V43');
 const { ALL_EXP500_V43_COMMANDS } = require('./expansao500V43');
+const { ALL_INTERATIVOS_NATAL_V46_COMMANDS } = require('./interativosNatalV46');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -110,7 +111,7 @@ const CATEGORIAS = [
     cmd: 'menuexp500',
     nome: 'Mega Pacote Natal & Variados (500)',
     sub: 'Natal (50), Utilidades, Estudos, Social, RPG Geral, Cultura Pop & Diversão sem poluição visual!',
-    lista: ALL_EXP500_V43_COMMANDS
+    lista: [...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_EXP500_V43_COMMANDS]
   },
   // === NOVAS CATEGORIAS v42 · +100 JOGOS & +100 BRINCADEIRAS DE GRUPO (ZERO MIRACULOUS!) ===
   {
@@ -156,7 +157,7 @@ const CATEGORIAS = [
     cmd: 'menufig',
     nome: 'Figurinhas, Packs, BratGIF & Efeitos Visuais',
     sub: '!s, !sa (c/ áudio), !sr, !sf, !qc, !brat, !bratgif, !attp, !petpet, !gun, !emojimix & efeitos visuais!',
-    lista: ['s','fig','sticker','sa','sr','sf','qc','qc2','ly','brat','attp','bratgif','bratgifverde','bratgifblack','bratgifred','bratgifamarelo','bratgifciano','petpet','gun','emojimix','toimg','togif','pesquisafig','packfig','falazap','figzap','conversazap','figconversazap','comentariott','figtiktok','glitchgif','rotacao3d','textopulsar','ondasanim','fogogif','vhs','derreter','arquivos','espelho','nao_olhe','falha','entidade','apagar','comunista','conquista','impostor','cerebro', ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS]
+    lista: ['s','fig','sticker','sa','sr','sf','qc','qc2','qcclaro','qcvermelho','qcnatal','fakemsg','mcchat','mcchatfig','ly','brat','attp','bratgif','bratgifverde','bratgifblack','bratgifred','bratgifamarelo','bratgifciano','petpet','gun','emojimix','toimg','togif','pesquisafig','packfig','falazap','figzap','conversazap','figconversazap','comentariott','figtiktok','glitchgif','rotacao3d','textopulsar','ondasanim','fogogif','vhs','derreter','arquivos','espelho','nao_olhe','falha','entidade','apagar','comunista','conquista','impostor','cerebro', ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS]
   },
   {
     cmd: 'menuia',

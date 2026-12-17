@@ -284,7 +284,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
             contents,
             generationConfig: { temperature: 0.88, maxOutputTokens: 540 }
           },
-          { timeout: 8500 }
+          { timeout: 10000 }
         ).then(({ data }) => {
           const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
           if (respostaLLMSaudavel(txt)) return txt;
@@ -316,7 +316,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
         max_tokens: 540
       }, {
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        timeout: 8500
+        timeout: 10000
       });
       const txt = data?.choices?.[0]?.message?.content?.trim();
       if (respostaLLMSaudavel(txt)) return salvarCache(txt);
@@ -329,6 +329,23 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
   const promptCompacto = `${String(systemPrompt).slice(0, 480)}\n\nMensagem: ${uMsg.slice(0, 380)}`;
   const reqs = [
     chamarDuckDuckGoAI(systemPrompt, uMsg).then(t => ({ p: 'DuckDuckGo', t })),
+    axios.post('https://text.pollinations.ai/', {
+      messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: uMsg }],
+      model: 'openai',
+      seed: seedRnd
+    }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 10000 }).then(({ data }) => {
+      const txt = typeof data === 'string' ? data.trim() : String(data?.choices?.[0]?.message?.content || '').trim();
+      if (respostaLLMSaudavel(txt)) return { p: 'Pollinations-Root', t: txt };
+      throw new Error('invalida');
+    }),
+    axios.get('https://api.davidcyriltech.my.id/ai/gpt4', {
+      params: { text: promptCompacto },
+      headers: { 'User-Agent': UA }, timeout: 9500
+    }).then(({ data }) => {
+      const txt = String(data?.message || data?.result || data?.response || '').trim();
+      if (respostaLLMSaudavel(txt)) return { p: 'DavidCyril-GPT4', t: txt };
+      throw new Error('invalida');
+    }),
     chamarBlackboxAI(systemPrompt, uMsg).then(t => ({ p: 'Blackbox', t })),
     ...['openai-fast', 'openai', 'mistral'].map(model =>
       axios.post('https://text.pollinations.ai/openai', {
@@ -340,14 +357,14 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
           ...hist.slice(-6),
           { role: 'user', content: uMsg }
         ]
-      }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 8500 }).then(({ data }) => {
+      }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 10000 }).then(({ data }) => {
         const txt = data?.choices?.[0]?.message?.content?.trim();
         if (respostaLLMSaudavel(txt)) return { p: `Pollinations-${model}`, t: txt };
         throw new Error('invalida');
       })
     ),
     axios.get(`https://text.pollinations.ai/${encodeURIComponent(promptCompacto)}?model=openai-fast&seed=${seedRnd}`, {
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = typeof data === 'string' ? data.trim() : '';
       if (respostaLLMSaudavel(txt)) return { p: 'Pollinations-GET', t: txt };
@@ -355,7 +372,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://api.ryzendesu.vip/api/ai/chatgpt', {
       params: { text: uMsg.slice(0, 420), prompt: String(systemPrompt).slice(0, 480) },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.response || data?.result || data?.data || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'Ryzen-GPT', t: txt };
@@ -363,7 +380,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://api.ryzendesu.vip/api/ai/deepseek', {
       params: { text: promptCompacto },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.answer || data?.response || data?.result || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'Ryzen-DeepSeek', t: txt };
@@ -371,7 +388,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://bk9.fun/ai/chatgpt', {
       params: { q: promptCompacto },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.BK9 || data?.result || data?.data || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'BK9-GPT', t: txt };
@@ -379,7 +396,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://bk9.fun/ai/llama', {
       params: { q: promptCompacto },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.BK9 || data?.result || data?.data || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'BK9-Llama', t: txt };
@@ -387,7 +404,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://delirius-apiofc.vercel.app/ia/gptweb', {
       params: { text: promptCompacto },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.gpt || data?.data || data?.result || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'Delirius-GPTWeb', t: txt };
@@ -395,7 +412,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://delirius-apiofc.vercel.app/ia/chatgpt', {
       params: { q: promptCompacto },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.data || data?.result || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'Delirius-ChatGPT', t: txt };
@@ -403,7 +420,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://api.siputzx.my.id/api/ai/gpt3', {
       params: { prompt: String(systemPrompt).slice(0, 480), content: uMsg.slice(0, 340) },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.data || data?.result || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'Siputzx-GPT3', t: txt };
@@ -411,7 +428,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://api.siputzx.my.id/api/ai/llama33', {
       params: { prompt: String(systemPrompt).slice(0, 480), text: uMsg.slice(0, 340) },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.data || data?.result || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'Siputzx-Llama33', t: txt };
@@ -419,7 +436,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://api.vreden.my.id/api/gpt', {
       params: { query: promptCompacto },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.result || data?.data || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'Vreden-GPT', t: txt };
@@ -427,7 +444,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     }),
     axios.get('https://api.agatz.xyz/api/gpt4', {
       params: { message: promptCompacto },
-      headers: { 'User-Agent': UA }, timeout: 8500
+      headers: { 'User-Agent': UA }, timeout: 10000
     }).then(({ data }) => {
       const txt = String(data?.data || data?.result || '').trim();
       if (respostaLLMSaudavel(txt)) return { p: 'Agatz-GPT4', t: txt };
@@ -497,18 +514,19 @@ function extrairCamposJsonSeguro(raw, msgOriginal = '') {
  */
 function avaliarTomMensagem(msg, kwId = 'sass', { fome = 30, chaveMem = '' } = {}) {
   const low = String(msg || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-  if (!low || low.length < 2) return { delta: 0, motivo: 'conversa rápida (vínculo estável)' };
+  if (!low || low.length < 2) return { delta: 0, motivo: 'conversa rápida (vínculo estável)', tipoTom: 'neutro' };
 
   const muitoCruel = /\b(cala a boca|cale a boca|cala boca|calado|calada|inutil|idiota|burro|burra|lixo|te odeio|odeio voce|odeio vc|escravo|escrava|patetico|horrivel|terrivel|sai daqui|some daqui|vai embora|nao presta|te congel|imobiliz|desgraca|otario|otaria|ridiculo|ridicula|bicho chato|cala essa boca)\b/.test(low);
-  const grosseiroOuOrdem = /\b(chato|chata|irritante|pessimo|pessima|obedece|obedeca|mando em voce|eu mando|faz logo|anda logo|para de falar|para de encher|que saco|aff+|me deixa|me erra|ninguem perguntou|nao pedi|nao quero ouvir|tanto faz|nao ligo|foda-se|fodase|dane-se|cala|quieta|quieto|sem graca|bobo|boba|estupido|feio|feia)\b/.test(low);
-  const secoFrio = /^(ok|ata|hm+|hmm+|ta|tá|tanto faz|foda|sei la|sla|blz|valeu tchau|tchau|flw|adeus|nada)$/.test(low);
-  const muitoCarinhoso = /\b(te amo|amo voce|amo vc|te adoro|adoro voce|obrigado|obrigada|obg|fofo|fofa|lindo|linda|melhor amigo|melhor amiga|melhor kwami|carinho|abraco|biscoito|macaron|queijo|camembert|lanche|comida|desculpa|me desculpa|perdao|gentil|querido|querida|cuido de voce|confio em voce|voce e demais|voce e incrivel)\b/.test(low);
-  const amigavel = /\b(oi+|ola+|oie+|bom dia|boa tarde|boa noite|tudo bem|como voce ta|como vc ta|vamos juntos|parceiro|parceira|equipe|me ajuda|conselho|musica|cantar|brincar|legal|maneiro|feliz|alegre|obg|valeu)\b/.test(low);
+  const grosseiroOuOrdem = /\b(chato|chata|irritante|pessimo|pessima|obedece|obedeca|mando em voce|eu mando|faz logo|anda logo|para de falar|para de encher|que saco|aff+|me deixa|me erra|ninguem perguntou|nao pedi|nao quero ouvir|tanto faz|nao ligo|foda-se|fodase|dane-se|quieta|quieto|sem graca|estupido|feio|feia)\b/.test(low);
+  const secoFrio = /^(ok|ata|hm+|hmm+|ta|tanto faz|foda|sei la|sla|blz|tchau|flw|adeus|nada)$/.test(low);
+  const muitoCarinhoso = /\b(te amo|amo voce|amo vc|te adoro|adoro voce|gosta de mim|me ama|obrigado|obrigada|obg|fofo|fofa|lindo|linda|melhor amigo|melhor amiga|melhor kwami|carinho|abraco|biscoito|macaron|queijo|camembert|lanche|comida|desculpa|me desculpa|perdao|gentil|querido|querida|cuido de voce|confio em voce|voce e demais|voce e incrivel|feliz natal)\b/.test(low);
+  const amigavel = /\b(oi+|ola+|oie+|bom dia|boa tarde|boa noite|tudo bem|td bem|como vai|como voce ta|como vc ta|como esta|vamos juntos|parceiro|parceira|equipe|me ajuda|conselho|musica|cantar|brincar|legal|maneiro|feliz|alegre|valeu|natal)\b/.test(low);
 
   if (muitoCruel) {
     const d = kwId === 'nooroo' ? -10 : (kwId === 'plagg' || kwId === 'kaalki' ? -7 : -8);
     return {
       delta: d,
+      tipoTom: 'cruel',
       motivo: kwId === 'nooroo'
         ? 'ficou assustado e profundamente magoado com a crueldade'
         : 'ficou furioso com a falta de respeito'
@@ -517,34 +535,27 @@ function avaliarTomMensagem(msg, kwId = 'sass', { fome = 30, chaveMem = '' } = {
 
   if (grosseiroOuOrdem) {
     const d = kwId === 'nooroo' ? -6 : (kwId === 'pollen' || kwId === 'kaalki' ? -5 : -4);
-    return { delta: d, motivo: 'não gostou nada do seu tom ríspido/impaciente' };
+    return { delta: d, tipoTom: 'grosseiro', motivo: 'não gostou nada do seu tom ríspido/impaciente' };
   }
 
   if (secoFrio) {
-    return { delta: -2, motivo: 'achou sua resposta muito fria e seca' };
-  }
-
-  // Se o Kwami está morrendo de fome (>= 75%) e a pessoa não falou de comida nem carinho -> perde vínculo!
-  if (fome >= 75 && !muitoCarinhoso && !/\b(comer|comida|lanche|queijo|macaron|biscoito|fome|refeicao)\b/.test(low)) {
-    return { delta: -2, motivo: 'está faminto e chateado por você não lembrar de alimentá-lo' };
+    return { delta: -2, tipoTom: 'frio', motivo: 'achou sua resposta muito fria e seca' };
   }
 
   if (muitoCarinhoso) {
-    return { delta: 5, motivo: 'ficou radiante com o seu carinho e gentileza!' };
+    return { delta: 4, tipoTom: 'carinhoso', motivo: 'ficou radiante com o seu carinho e gentileza!' };
   }
 
   if (amigavel) {
-    // Cooldown de 90s para não farmar vínculo só mandando "oi" 10 vezes
     const agora = Date.now();
     if (chaveMem && agora - (ultimoGanhoNeutro.get(chaveMem) || 0) < 90 * 1000) {
-      return { delta: 0, motivo: 'gostou da conversa (vínculo já atualizado há pouco)' };
+      return { delta: 0, tipoTom: 'amigavel', motivo: 'gostou da conversa (vínculo atualizado há pouco)' };
     }
     if (chaveMem) ultimoGanhoNeutro.set(chaveMem, agora);
-    return { delta: 2, motivo: 'curtiu conversar nesse clima bom!' };
+    return { delta: 2, tipoTom: 'amigavel', motivo: 'adorou conversar com você nesse clima bom!' };
   }
 
-  // Conversa neutra normal -> 0 (estável, NÃO sobe à toa!)
-  return { delta: 0, motivo: 'conversa normal (vínculo mantido)' };
+  return { delta: 0, tipoTom: 'neutro', motivo: 'conversa normal (vínculo mantido)' };
 }
 
 /**
@@ -586,7 +597,7 @@ function respostaContextualPersonalidade(kw, pers, pushName, msgOriginal, fatosS
     };
   }
 
-  if (tomLocal.delta === -2) {
+  if (tomLocal.tipoTom === 'frio') {
     return {
       acao: `${kw.nome} arqueia a sobrancelha encarando ${pushName} de braços cruzados`,
       fala: id === 'plagg'
@@ -621,6 +632,67 @@ function respostaContextualPersonalidade(kw, pers, pushName, msgOriginal, fatosS
       fala: escolherLivre(pool),
       posFala: `${kw.nome} paira atento bem na altura do seu olhar`,
       pensamento: `Sempre bom falar com ${pushName}`
+    };
+  }
+
+  // 2B. "Tudo bem?" / "Como você tá?" (Respostas autênticas e variadas para TODOS os Kwamis!)
+  if (/\b(tudo bem|td bem|como vai|como voce ta|como vc ta|como esta|ta bem|tudo certo|tudo bom)\b/.test(low)) {
+    const mapTb = {
+      sass: [`Ssss... estou em perfeita harmonia hoje, ${pushName}! O ritmo do dia está tranquilo — e como está a sua melodia agora?`, `Ssss... tudo sereno por aqui, ${pushName}. Obrigado por perguntar com calma! Como você está se sentindo hoje?`],
+      tikki: [`Tô ótima e cheia de inspiração, ${pushName}! Que bom que você perguntou — e você, tá tendo um dia leve?`, `Super bem, ${pushName}! Minha energia da Criação tá 100% recarregada — me conta como você está!`],
+      plagg: [`Sobrevivendo com estilo e preguiça profissional, ${pushName}! Fora a falta de um queijo decente, tô excelente! E aí?`, `Tô vivíssimo e pronto pra não fazer nada de produtivo, ${pushName}! E você, sobreviveu ao dia?`],
+      trixx: [`Melhor impossível, ${pushName}! Cheio de ideias espertas e pronto pra agitar o chat — e você?`, `Tô tinindo, ${pushName}! Sempre em alta velocidade — como tá seu dia?`],
+      nooroo: [`Estou bem e em paz, ${pushName}... obrigado por se importar comigo de verdade! Como você está hoje?`, `Fico muito mais tranquilo só de conversar assim com calma, ${pushName}! E com você, tudo bem?`],
+      duusu: [`ESTOU MARAVILHOSAMENTE EMOCIONADA, ${pushName}!! Só de você perguntar já ganhei meu dia inteiro!!`, `Tô radiante, ${pushName}!! E espero que o seu dia esteja sendo épico também!!`],
+      pollen: [`Esplendidamente bem, meu nobre portador ${pushName}! Agradeço imensamente sua cortesia.`, `Em perfeita ordem e elegância, ${pushName}! E como vai o seu dia?`],
+      longg: [`Em total equilíbrio entre vento, água e serenidade, ${pushName}. Como está o seu foco hoje?`, `Sereno e disciplinado como sempre, ${pushName}. Espero que sua mente também esteja em paz.`],
+      barkk: [`Tô 100% animado e de orelhinhas em pé, ${pushName}! Melhor ainda agora que você me chamou!`, `Super bem, ${pushName}! Pronto pra qualquer aventura junto com você!`],
+      roarr: [`ENERGIA NO MÁXIMO, ${pushName}!! Pronto pra derrubar qualquer obstáculo hoje — e você?!`, `Tô voando alto, ${pushName}! Bota animação nesse dia aí!`],
+      kaalki: [`Naturalmente impecável, ${pushName}! E espero que você também esteja à altura de um dia brilhante.`, `Esplêndida como sempre, ${pushName}! Como andam os seus planos?`],
+      wayzz: [`Com muita paz e serenidade, ${pushName}. Obrigado por perguntar — como está seu coração hoje?`, `Tranquilo e vigilante, ${pushName}! Sempre pronto para proteger sua paz.`]
+    };
+    const pool = mapTb[id] || [voz(`tô super bem hoje, ${pushName}, com a energia de ${kw.conceito} lá em cima! E você, como está?`)];
+    return {
+      acao: `${kw.nome} sorri flutuando pertinho de ${pushName} com os olhinhos brilhando`,
+      fala: escolherLivre(pool),
+      posFala: `${kw.nome} dá uma voltinha leve no ar esperando você contar`,
+      pensamento: `Adoro quando ${pushName} pergunta como eu estou`
+    };
+  }
+
+  // 2C. "Você gosta de mim?" / "Me ama?" (Resposta sincera baseada na personalidade do Kwami!)
+  if (/\b(gosta de mim|voce gosta|vc gosta|me ama|voce me ama|vc me ama|me acha legal|somos amigos)\b/.test(low)) {
+    const mapGosta = {
+      sass: [`Ssss... mais do que palavras conseguem explicar, ${pushName}. A melodia do seu coração é a razão pela qual eu confio a você a Segunda Chance.`, `Ssss... claro que eu gosto de você, ${pushName}! Ninguém escuta o tempo com a calma e a sinceridade que você tem.`],
+      tikki: [`Com todo o meu coração, ${pushName}! Você é incrível, criativo(a) e eu tenho muito orgulho de ser sua Kwami!`, `Claro que sim, ${pushName}!! Nosso vínculo é uma das coisas mais preciosas que existem pra mim!`],
+      plagg: [`Ei, não vai achando que eu vou ficar todo meloso não, ${pushName}... tá bom, eu gosto MUITO de você — quase tanto quanto de Camembert, e isso é um elogio gigante!`, `Você até que é meu humano favorito nos últimos séculos, ${pushName}... mas não espalha por aí pra não estragar minha fama!`],
+      nooroo: [`Eu gosto muito de você, ${pushName}! Você me trata com gentileza e respeito — e isso significa o mundo inteiro pra mim!`, `Sim, ${pushName}, de verdade! Ter um portador gentil como você me deixa imensamente feliz.`],
+      duusu: [`EU TE ADORO COM TODA A MINHA ALMA, ${pushName}!! Melhor portador da história inteira do universo!!`, `ÓBVIO QUE SIM, ${pushName}!! Até me deu vontade de chorar de emoção agora!!`],
+      longg: [`Tenho grande respeito e lealdade por você, ${pushName}. Sua honra e amizade são valiosas para mim.`, `Sim, ${pushName} — nossa parceria é firme como uma montanha e serena como a água.`],
+      barkk: [`ÓBVIO que eu gosto de você, ${pushName}!! Lealdade 1000% — eu nunca te abandonaria por nada!`, `Você é meu melhor amigo no mundo todo, ${pushName}!!`],
+      trixx: [`Com certeza, ${pushName}! A gente forma a dupla mais esperta e divertida que existe!`, `Claro que eu curto você, ${pushName} — sem você minha vida na joia ia ser pura chatice!`],
+      roarr: [`CLARO QUE SIM, ${pushName}!! Você tem garra, estilo e é a melhor parceria que um Tigre poderia querer!`, `Gosto demais de você, ${pushName} — tmj pra qualquer batalha!`]
+    };
+    const pool = mapGosta[id] || [voz(`claro que eu gosto muito de você, ${pushName}! Nossa parceria de ${kw.miraculous} é especial de verdade!`)];
+    return {
+      acao: `${kw.nome} flutua bem pertinho e encosta a cabecinha carinhosamente no seu ombro`,
+      fala: escolherLivre(pool),
+      posFala: `${kw.nome} solta pequenas faíscas brilhantes de alegria`,
+      pensamento: `Que sorte ter ${pushName} como portador`
+    };
+  }
+
+  // 2D. Natal / Fim de Ano!
+  if (/\b(natal|papai noel|presente|arvore|neve|ano novo|ceia|panetone)\b/.test(low)) {
+    return {
+      acao: `${kw.nome} ajeita o gorrinho de Natal flutuando entre luzinhas douradas`,
+      fala: id === 'plagg'
+        ? `Natal só presta se a ceia tiver tábua de queijos e zero trabalho, ${pushName}! Mas confesso que gosto das luzinhas!`
+        : id === 'sass'
+          ? `Ssss... o Natal tem uma melodia acolhedora que aproxima as pessoas, ${pushName}. Aproveite cada instante dessa época!`
+          : voz(`amo esse clima natalino, ${pushName}! Luzes, presentes e boas conversas deixam a energia de ${kw.conceito} ainda mais mágica!`),
+      posFala: `${kw.nome} balança o pompom do gorro de Natal sorrindo`,
+      pensamento: `Clima de Natal é maravilhoso`
     };
   }
 

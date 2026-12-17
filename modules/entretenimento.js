@@ -361,54 +361,146 @@ async function handleEntretenimento(cmd, ctx) {
   // 2. MEDIDORES ENGRAÇADOS (!gado, !sorte, !ship @p1 @p2, !qi)
   // =========================================================================
   if (cmd === 'ship') {
-    const { resolverNomeLimpo } = require('../utils/jidResolver');
-    const { gerarCardTinderMatchV40 } = require('../utils/cardsV40');
+    const {
+      resolverNomeLimpo,
+      resolverJidUnificado,
+      registrarParticipantesGrupo,
+      limparNumero
+    } = require('../utils/jidResolver');
+    const { loadDB } = require('../utils/db');
+    const { gerarCardShipNatalV46 } = require('../utils/cardsV46');
+
     const mE = msg.message?.ephemeralMessage?.message || msg.message;
     const ctxI = mE?.extendedTextMessage?.contextInfo;
     const ments = ctxI?.mentionedJid || [];
-    let j1 = ments[0] || sender;
-    let j2 = ments[1] || (ments[0] ? sender : ctxI?.participant || null);
 
-    // Sem 2 pessoas marcadas? Sorteia 2 MEMBROS REAIS do grupo!
-    if (!j2 && from.endsWith('@g.us')) {
+    const botPhone = limparNumero(sock?.user?.id || process.env.NUMERO || '');
+    const botJidReal = botPhone ? `${botPhone}@s.whatsapp.net` : '';
+    const botLidReal = sock?.user?.lid ? `${sock.user.lid.split(':')[0].split('@')[0]}@lid` : '';
+
+    // Carrega mapa de participantes do grupo + bancos locais para resolver nomes REAIS (zero "Membro 1"!)
+    let groupParts = [];
+    const phonePorId = new Map();
+    const notifyPorId = new Map();
+    if (from.endsWith('@g.us')) {
       try {
         const meta = await sock.groupMetadata(from);
-        const parts = (meta?.participants || []).map(p => p.id).filter(Boolean);
-        if (parts.length >= 2) {
-          if (ments[0]) {
-            j1 = ments[0];
-            const outros = parts.filter(x => x !== j1);
-            j2 = outros[Math.floor(Math.random() * outros.length)] || sender;
-          } else {
-            const emb = parts.sort(() => Math.random() - 0.5);
-            j1 = emb[0];
-            j2 = emb[1];
-          }
+        groupParts = Array.isArray(meta?.participants) ? meta.participants : [];
+        registrarParticipantesGrupo(groupParts);
+        for (const p of groupParts) {
+          if (!p?.id) continue;
+          const pn = p.phoneNumber || (p.id.endsWith('@s.whatsapp.net') ? p.id : '');
+          if (pn) phonePorId.set(p.id, pn);
+          if (p.notify || p.name) notifyPorId.set(p.id, p.notify || p.name);
         }
       } catch {}
     }
-    if (!j2) j2 = sender;
 
-    const pA = resolverNomeLimpo(j1, j1 === sender ? pushName : 'Membro 1');
-    const pB = resolverNomeLimpo(j2, j2 === sender ? pushName : 'Membro 2');
+    const levelGrp = loadDB('level_por_grupo', {})[from] || {};
+    const identGrp = loadDB('identidades_por_grupo', {})[from] || {};
+    const goldsAll = loadDB('golds_vida', {});
+
+    const resolverNomeRealShip = (jid, fallbackName = '') => {
+      if (!jid) return fallbackName || 'Alguém';
+      const unif = resolverJidUnificado(jid) || phonePorId.get(jid) || jid;
+      const num = limparNumero(unif) || limparNumero(jid);
+      if (botPhone && num === botPhone) return 'ViperBot 🐍';
+      if (jid === sender && pushName && pushName !== 'Visitante') return pushName;
+      if (notifyPorId.get(jid)) return notifyPorId.get(jid);
+
+      const resJr = resolverNomeLimpo(jid, '');
+      if (resJr && !/^membro/i.test(resJr) && !/^\+?\d{12,}$/.test(resJr)) return resJr;
+      const resJr2 = resolverNomeLimpo(unif, '');
+      if (resJr2 && !/^membro/i.test(resJr2) && !/^\+?\d{12,}$/.test(resJr2)) return resJr2;
+
+      for (const dbMap of [levelGrp, identGrp, goldsAll]) {
+        const reg = dbMap[unif] || dbMap[jid] || Object.values(dbMap).find(x => x && limparNumero(x.id || '') === num);
+        const nm = reg?.nome || reg?.usuarioNome || reg?.personagemCurto;
+        if (nm && !/^membro/i.test(nm)) return nm;
+      }
+      const pnStr = limparNumero(phonePorId.get(jid) || unif);
+      if (pnStr && pnStr.startsWith('55') && pnStr.length >= 12) return `+${pnStr.slice(2, 4)} ${pnStr.slice(-4)}`;
+      return fallbackName || `@${num.slice(-6) || 'user'}`;
+    };
+
+    const buscarAvatarShip = async (jid) => {
+      const cands = [...new Set([
+        jid,
+        phonePorId.get(jid),
+        resolverJidUnificado(jid),
+        (botPhone && (limparNumero(jid) === botPhone || jid === botLidReal)) ? botJidReal : ''
+      ].filter(Boolean))];
+      for (const c of cands) {
+        try {
+          const u = await Promise.race([
+            sock.profilePictureUrl(c, 'image'),
+            new Promise(r => setTimeout(() => r(null), 1500))
+          ]);
+          if (u) return u;
+        } catch {}
+      }
+      return null;
+    };
+
+    // 1. Escolhe os 2 alvos: 2 mencionados | 1 mencionado/reply + sender | 2 aleatórios REAIS do grupo (INCLUINDO O BOT!)
+    let j1 = null, j2 = null;
+    if (ments.length >= 2) {
+      j1 = ments[0];
+      j2 = ments[1];
+    } else if (ments.length === 1) {
+      j1 = sender;
+      j2 = ments[0];
+    } else if (ctxI?.participant && ctxI.participant !== sender) {
+      j1 = sender;
+      j2 = ctxI.participant;
+    } else if (groupParts.length >= 2) {
+      const todosIds = [...new Set(groupParts.map(p => p.id).filter(Boolean))];
+      // Garante que o próprio número do bot possa ser sorteado!
+      if (botJidReal && !todosIds.some(x => limparNumero(x) === botPhone || x === botLidReal)) {
+        todosIds.push(botJidReal);
+      }
+      // Prioriza participantes cujo nome real já é conhecido (incluindo o bot) para nunca sair genérico!
+      const comNome = todosIds.filter(id => {
+        const n = resolverNomeRealShip(id, '');
+        return n && !n.startsWith('@') && !/^membro/i.test(n);
+      });
+      const pool = comNome.length >= 2 ? comNome : todosIds;
+      const emb = [...pool].sort(() => Math.random() - 0.5);
+      j1 = emb[0];
+      j2 = emb.find(x => x !== j1) || emb[1] || sender;
+    } else {
+      j1 = sender;
+      j2 = botJidReal || sender;
+    }
+
+    const pA = resolverNomeRealShip(j1, j1 === sender ? pushName : 'Participante');
+    const pB = resolverNomeRealShip(j2, j2 === sender ? pushName : 'ViperBot');
     const pct = Math.floor(Math.random() * 101);
-    const nomeShip = (pA.replace(/[^A-Za-zÀ-ÿ]/g, '').slice(0, 4) + pB.replace(/[^A-Za-zÀ-ÿ]/g, '').slice(-4)) || 'SuperCasal';
+    const limpoA = pA.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z]/g, '');
+    const limpoB = pB.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z]/g, '');
+    const nomeShip = ((limpoA.slice(0, Math.max(3, Math.ceil(limpoA.length / 2))) + limpoB.slice(-Math.max(3, Math.ceil(limpoB.length / 2)))) || 'SuperCasal').slice(0, 18);
+
     const barra = '💖'.repeat(Math.round(pct / 20)) + '🤍'.repeat(5 - Math.round(pct / 20));
-    const frase = pct >= 90 ? 'ALMAS GÊMEAS DO GRUPO!! Já pode marcar o casamento!'
-      : pct >= 70 ? 'Química forte demais — o grupo inteiro shippa!'
-      : pct >= 45 ? 'Tem potencial hein... falta só chamar no privado!'
-      : pct >= 20 ? 'Melhor manter na amizade sincera mesmo!'
-      : 'Água e óleo — mas os opostos às vezes surpreendem!';
+    const frase = pct >= 90 ? 'ALMAS GÊMEAS DE NATAL!! O grupo inteiro já pode encomendar o bolo!'
+      : pct >= 70 ? 'Química forte demais — até o Papai Noel shippa esse casal!'
+      : pct >= 45 ? 'Tem potencial hein... só falta chamar no privado!'
+      : pct >= 20 ? 'Melhor manter na amizade sincera e trocar presentes!'
+      : 'Água e óleo — mas os opostos sempre rendem história!';
 
-    let av1 = null, av2 = null;
-    try { av1 = await sock.profilePictureUrl(j1, 'image'); } catch {}
-    try { av2 = await sock.profilePictureUrl(j2, 'image'); } catch {}
+    const [av1, av2] = await Promise.all([buscarAvatarShip(j1), buscarAvatarShip(j2)]);
     let card = null;
-    try { card = await gerarCardTinderMatchV40({ nome1: pA, nome2: pB, av1Url: av1, av2Url: av2, compat: pct }); } catch {}
+    try {
+      card = await gerarCardShipNatalV46({ nome1: pA, nome2: pB, shipNome: nomeShip, pct, frase, av1Url: av1, av2Url: av2 });
+    } catch {}
 
+    const tagA = `@${limparNumero(j1) || pA}`;
+    const tagB = `@${limparNumero(j2) || pB}`;
     const cap = decorarNatal(
-      '💘 SHIP DO GRUPO',
-      `💞 *${pA}*  +  *${pB}*\n✨ *Nome do Ship:* *#${nomeShip}*\n${barra} *${pct}%*\n💬 _${frase}_`
+      '💘 SHIP DO GRUPO · NATAL',
+      `💞 *${pA}* (${tagA})  +  *${pB}* (${tagB})\n` +
+      `✨ *Nome do Ship:* *#${nomeShip}*\n` +
+      `${barra} *${pct}%*\n` +
+      `💬 _${frase}_`
     );
     await sock.sendMessage(from, card ? { image: card, caption: cap, mentions: [j1, j2] } : { text: cap, mentions: [j1, j2] }, { quoted: msg });
     return true;

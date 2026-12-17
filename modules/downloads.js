@@ -83,6 +83,7 @@ function desembrulhar(raw) {
   if (m.ephemeralMessage?.message) m = m.ephemeralMessage.message;
   if (m.viewOnceMessage?.message) m = m.viewOnceMessage.message;
   if (m.viewOnceMessageV2?.message) m = m.viewOnceMessageV2.message;
+  if (m.viewOnceMessageV2Extension?.message) m = m.viewOnceMessageV2Extension.message;
   if (m.documentWithCaptionMessage?.message) m = m.documentWithCaptionMessage.message;
   return m;
 }
@@ -96,7 +97,11 @@ async function streamParaBuffer(mediaObj, tipo) {
 
 async function baixarMidiaDaMensagem(msg) {
   const m = desembrulhar(msg.message);
-  const quoted = desembrulhar(m?.extendedTextMessage?.contextInfo?.quotedMessage);
+  const qRaw = m?.extendedTextMessage?.contextInfo?.quotedMessage
+    || m?.imageMessage?.contextInfo?.quotedMessage
+    || m?.videoMessage?.contextInfo?.quotedMessage
+    || m?.stickerMessage?.contextInfo?.quotedMessage;
+  const quoted = desembrulhar(qRaw);
   const fontes = [m, quoted].filter(Boolean);
 
   for (const f of fontes) {
