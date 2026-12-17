@@ -251,6 +251,22 @@ function limparLidsEmTexto(texto) {
   return s;
 }
 
+
+/**
+ * Retorna variantes brasileiras (com e sem o 9º dígito após o DDD) de qualquer JID/número.
+ */
+function variantesNumeroBR(raw) {
+  const n = limparNumero(raw);
+  if (!n) return [];
+  const out = new Set([n]);
+  if (n.startsWith('55') && n.length === 12) {
+    out.add(n.slice(0, 4) + '9' + n.slice(4));
+  } else if (n.startsWith('55') && n.length === 13 && n[4] === '9') {
+    out.add(n.slice(0, 4) + n.slice(5));
+  }
+  return [...out];
+}
+
 module.exports = {
   limparNumero,
   normBaseJid,
@@ -262,5 +278,6 @@ module.exports = {
   acharOuMigrarRegistro,
   resolverNomeLimpo,
   resolverArrobaOuNome,
-  limparLidsEmTexto
+  limparLidsEmTexto,
+  variantesNumeroBR
 };

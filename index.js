@@ -145,6 +145,7 @@ const { handleBrincadeiras100V42, ALL_BRINCADEIRAS_100_V42_COMMANDS } = require(
 const { handleIABusca100V43, ALL_IA_BUSCA_100_V43_COMMANDS } = require('./modules/iaBusca100V43');
 const { handleExpansao500V43, ALL_EXP500_V43_COMMANDS } = require('./modules/expansao500V43');
 const { handleInterativosNatalV46, ALL_INTERATIVOS_NATAL_V46_COMMANDS } = require('./modules/interativosNatalV46');
+const { handleExpansao500V47, ALL_EXP500_V47_COMMANDS } = require('./modules/expansao500V47');
 const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
 const { handlePlaquinhasV30, ALL_PLAQUINHAS_V30_COMMANDS } = require('./modules/plaquinhasV30');
 const { handleBrincadeirasV30, ALL_BRINCADEIRAS_V30_COMMANDS } = require('./modules/brincadeirasV30');
@@ -176,7 +177,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -423,7 +424,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     markOnlineOnConnect: true,
     keepAliveIntervalMs: 25000,
     connectTimeoutMs: 60000,
-    retryRequestDelayMs: 1500,
+    retryRequestDelayMs: 650,
+    maxMsgRetryCount: 5,
     defaultQueryTimeoutMs: 30000,
     msgRetryCounterCache,
     getMessage: async (key) => msgCache.get(key?.id) || undefined
@@ -593,36 +595,46 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v46.0 MC Chat, Quote Pro, Ship Real + Bot, Figs 30ms, Kwamis IA & Natal Interativo Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v47.0 Menus Por Etapas, Fix Kwami Crash, Auto-BadMAC, IA/API Reconstruída & +500 Cmds Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
   });
 
-  sock.ev.on('messages.upsert', async ({ messages }) => {
+  sock.ev.on('messages.upsert', ({ messages }) => {
     if (!Array.isArray(messages)) return;
     const agoraSeg = Math.floor(Date.now() / 1000);
 
-    for (const msg of messages) {
+    for (const msg of messages) { (async () => {
       if (!msg?.message) {
         if (msg?.messageStubType === 2) {
           botState.errosDecrypt += 1;
+          const agoraD = Date.now();
+          if (!botState._decryptJanela) botState._decryptJanela = [];
+          botState._decryptJanela.push(agoraD);
+          botState._decryptJanela = botState._decryptJanela.filter(t => agoraD - t < 60000);
           if (botState.errosDecrypt <= 5 || botState.errosDecrypt % 10 === 0) {
-            console.log(`⚠️ [DECRYPT CIPHERTEXT #${botState.errosDecrypt}] Mensagem sem chave decifrável em ${msg?.key?.remoteJid || '?'} (Baileys solicitando retry automático)`);
+            console.log(`⚠️ [DECRYPT CIPHERTEXT #${botState.errosDecrypt}] Mensagem sem chave decifrável em ${msg?.key?.remoteJid || '?'} (Baileys solicitando retry)`);
+          }
+          if (botState._decryptJanela.length >= 4 && (!botState._ultimoAutoBadMac || agoraD - botState._ultimoAutoBadMac > 5 * 60 * 1000)) {
+            botState._ultimoAutoBadMac = agoraD;
+            botState._decryptJanela = [];
+            console.log('🩺 [AUTO-CURA BADMAC v47] Detectada dessincronização pós-deploy — limpando chaves de sessão corrompidas e reconectando automaticamente...');
+            limparBadMacEReconectar().catch(() => {});
           }
         }
-        continue;
+        return;
       }
       botState.ultimaMensagemEm = new Date().toISOString();
       botState.totalMensagensRecebidas += 1;
 
       const msgId = msg.key?.id;
       const from = msg.key?.remoteJid;
-      if (!from || from === 'status@broadcast') continue;
-      if (msgId && botSentIds.has(msgId)) continue;
+      if (!from || from === 'status@broadcast') return;
+      if (msgId && botSentIds.has(msgId)) return;
 
       const ts = Number(msg.messageTimestamp || 0);
-      if (ts && (agoraSeg - ts > 600)) continue;
+      if (ts && (agoraSeg - ts > 600)) return;
 
       const botSelfJid = sock.user?.id ? `${sock.user.id.split(':')[0].split('@')[0]}@s.whatsapp.net` : '';
       const sender = msg.key.participant || (msg.key.fromMe && botSelfJid ? botSelfJid : msg.key.remoteJid);
@@ -645,9 +657,9 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       // 🛡️ MOTOR DE SEGURANÇA v21 (Anti-Video Flood, Anti-Trava, Anti-18+, Quarentena, Anti-Flood Comandos 5/min, Cooldown API 2min!)
       try {
         const resSeg = await processarSegurancaEntrada(sock, from, msg, sender, pushName, texto, prefixoGrupo);
-        if (resSeg?.bloquear) { console.log(`🛡️ [DROP segV21] ${pushName}: ${texto.slice(0, 32)}`); continue; }
+        if (resSeg?.bloquear) { console.log(`🛡️ [DROP segV21] ${pushName}: ${texto.slice(0, 32)}`); return; }
         const resSeg28 = await processarSegurancaMensagemV28(sock, from, msg, sender, pushName, texto);
-        if (resSeg28?.bloquear) { console.log(`🛡️ [DROP segV28] ${pushName}: ${texto.slice(0, 32)}`); continue; }
+        if (resSeg28?.bloquear) { console.log(`🛡️ [DROP segV28] ${pushName}: ${texto.slice(0, 32)}`); return; }
       } catch (e) {
         console.error('Erro no escudo v21:', e.message);
       }
@@ -658,7 +670,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         if (
           lower !== `${prefixoGrupo}boton` && lower !== `${prefixoGrupo}ativarbot` &&
           lower !== '!boton' && lower !== '!ativarbot'
-        ) continue;
+        ) return;
       }
 
       // Anti-Link legado do grupos.js
@@ -670,7 +682,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             mentions: [sender]
           });
         } catch {}
-        continue;
+        return;
       }
 
       // Contador de Atividade (SEMPRE registra última mensagem para !inativos não bugar; XP respeita !leveloff)
@@ -698,16 +710,16 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
 
         // 0. Respostas diretas no chat para Quiz (A-E), Anagrama HD & Quiz Pokémon Silhueta!
         try {
-          if (await detectarRespostaJogosV32(sock, from, msg, sender, pushName, texto)) continue;
-          if (await detectarRespostaJogosV39(sock, from, msg, sender, pushName, texto)) continue;
-          if (await detectarRespostaBrincadeirasV40(sock, from, msg, sender, pushName, texto)) continue;
-          if (await detectarRespostaQuizPokemon(sock, from, msg, sender, pushName, texto)) continue;
+          if (await detectarRespostaJogosV32(sock, from, msg, sender, pushName, texto)) return;
+          if (await detectarRespostaJogosV39(sock, from, msg, sender, pushName, texto)) return;
+          if (await detectarRespostaBrincadeirasV40(sock, from, msg, sender, pushName, texto)) return;
+          if (await detectarRespostaQuizPokemon(sock, from, msg, sender, pushName, texto)) return;
         } catch {}
 
         // 1. Verifica gatilhos naturais de Transformação (em qualquer texto!) e Chamada Direta ao Kwami ("kwami" ou nome do Kwami)
         try {
           const acionouKwami = await detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, pushName, texto);
-          if (acionouKwami) continue;
+          if (acionouKwami) return;
           // Regra 1: Proibido disparo automático por palavras aleatórias!
         } catch (e) {
           console.error('Erro no gatilho Kwami/Transformação:', e.message);
@@ -716,7 +728,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         // 2. Verifica perguntas naturais para a IA de comandos ("qual comando uso pra baixar video do tiktok?")
         try {
           const respondeuIA = await detectarPerguntaComandoNatural(sock, from, msg, texto, COMANDOS_PARA_SUGESTAO);
-          if (respondeuIA) continue;
+          if (respondeuIA) return;
         } catch (e) {
           console.error('Erro na IA natural:', e.message);
         }
@@ -724,7 +736,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         // 2B. Eventos RPG de Akumatizados (interação contínua com heróis + disparo eventual quando !eventoaku on)
         try {
           const consumidoAkuma = await processarEventoAkumaMensagem(sock, from, msg, sender, pushName, texto);
-          if (consumidoAkuma) continue;
+          if (consumidoAkuma) return;
         } catch (e) {
           console.error('Erro no evento Akuma:', e.message);
         }
@@ -732,7 +744,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         // 2C. Eventos v19: gatilho "eventos on/off", gravação automática de plaquinhas p/ !resumirrpg, Kwami espontâneo (fome/conversa) e eventos aleatórios!
         try {
           const consumidoV19 = await processarEventosV19(sock, from, msg, sender, pushName, texto);
-          if (consumidoV19) continue;
+          if (consumidoV19) return;
         } catch (e) {
           console.error('Erro em eventos v19:', e.message);
         }
@@ -746,56 +758,56 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
 
         // 2C-v25. Resposta direta (reply) para personagens & salas Character.AI (c.ai)!
         try {
-          if (await detectarRespostaDiretaCharacterAI(sock, from, msg, sender, pushName, texto)) continue;
+          if (await detectarRespostaDiretaCharacterAI(sock, from, msg, sender, pushName, texto)) return;
         } catch {}
 
         // 2C-v23. Família 2.0 XP passivo + Spawn Pokémon + respondertwitter natural + Jogo da Velha (1-9) / Akinator IA!
         try { registrarInteracaoFamilia(sender); } catch {}
         try { if (permitirDisparoAutomatico(from)) await processarSpawnPokemonMensagem(sock, from, msg); } catch {}
         try {
-          if (await detectarResponderTwitterNatural(sock, from, msg, sender, pushName, texto)) continue;
+          if (await detectarResponderTwitterNatural(sock, from, msg, sender, pushName, texto)) return;
         } catch {}
         try {
-          if (await verificarRespostaJogosV23(sock, from, msg, sender, pushName, texto)) continue;
+          if (await verificarRespostaJogosV23(sock, from, msg, sender, pushName, texto)) return;
         } catch {}
 
         // 2D. Respostas naturais para Akinator e O Que Você Prefere
         try {
           const consumidoJogoV19 = await verificarRespostaJogosV19(sock, from, msg, sender, pushName, texto);
-          if (consumidoJogoV19) continue;
+          if (consumidoJogoV19) return;
         } catch {}
 
         // 3. Verifica respostas diretas no chat para jogos ativos (Forca, Termo, Quem Sou Eu, Emoji, Quiz)
         try {
           const consumido = await verificarRespostaAtiva(sock, from, msg, sender, pushName, texto);
-          if (consumido) continue;
+          if (consumido) return;
         } catch {}
 
         // 4. Processa os Automáticos do grupo (respeita Escudo Anti-Ban!)
         try {
           if (permitirDisparoAutomatico(from)) await processarAutomaticosMensagem(sock, from, msg, sender, pushName, texto, enviarFalaKwamiAuto);
         } catch {}
-        continue;
+        return;
       }
 
       const prefUsado = usouBarraKwami ? '/' : (usouBarraQualquer ? texto[0] : (usouPrefixoGrupo ? prefixoGrupo : '!'));
       const corpoCmd = texto.slice(prefUsado.length).trim();
-      if (!corpoCmd) continue;
+      if (!corpoCmd) return;
 
       const partes = corpoCmd.split(/\s+/);
       const cmdRaw = (partes.shift() || '').toLowerCase();
       const cmd = COMANDOS_PARA_SUGESTAO.includes(cmdRaw) ? cmdRaw : cmdRaw.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       // Ignora pontuação solta tipo "!!!" ou "???"
-      if (!/^[a-z0-9à-ÿ_-]+$/i.test(cmd)) continue;
+      if (!/^[a-z0-9à-ÿ_-]+$/i.test(cmd)) return;
 
       const args = partes;
 
       // 👑 BLOQUEIO GLOBAL DO DONO & MODO MANUTENÇÃO (v39)
       if (!ehNumeroDoBot(sock, msg, sender)) {
-        if (ehBloqueadoPeloDono(sender)) continue;
+        if (ehBloqueadoPeloDono(sender)) return;
         if (estaEmManutencao()) {
           await sock.sendMessage(from, { text: decorarNatal('🔧 Bot em Manutenção', '⏳ O dono ativou o Modo Manutenção temporariamente. Voltamos já!') }, { quoted: msg }).catch(() => {});
-          continue;
+          return;
         }
       }
 
@@ -807,7 +819,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           if (resAntiBan.avisoUnico) {
             await sock.sendMessage(from, { text: resAntiBan.avisoUnico }, { quoted: msg }).catch(() => {});
           }
-          continue;
+          return;
         }
       } catch (e) {
         console.error('Erro no Escudo Anti-Ban:', e.message);
@@ -824,7 +836,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           const handlersCombo = [
             handleDonoV27, handleMenus, handleAjuda, handlePerfilCustom, handleJogosV19,
             handleWarnAdminV33, handleGolds4V33, handleAutoHealV36,
-            handleInterativosNatalV46, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
+            handleInterativosNatalV46, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
             handleVozesV38, handleWebAppV36, handleStalkersV36, handleExtrasV35, handleEfeitosV34,
             handleSocialEfeitosV33, handleJogosV32, handlePrefeituraVidaV32, handlePlaquinhasV30,
             handleBrincadeirasV30, handleCharacterAIV25, handleRpgIAV24, handleJogosV23,
@@ -901,7 +913,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             const comboFinal = respostasCombo.join('\n\n━━━━━━━━━━━━━━\n\n');
             await sock.sendMessage(from, { text: comboFinal }, { quoted: msg }).catch(() => {});
           }
-          continue;
+          return;
         }
       }
 
@@ -911,7 +923,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         const ehAdmRestr = await require('./modules/personalizar').verificarAdmin(sock, from, sender, msg);
         if (!ehAdmRestr) {
           await sock.sendMessage(from, { text: decorarNatal('Comando Restrito Neste Grupo', `🚫 ${motivoRestr}`) }, { quoted: msg }).catch(() => {});
-          continue;
+          return;
         }
       }
 
@@ -919,19 +931,43 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       const CMDS_BANNER_PANEL = ['quiz', 'prefeitura', 'carteirapokemon', 'pokemon', 'menupokemon', 'meuspokemons', 'carreira', 'topmagnatas', 'magnatas', 'comousarredes', 'ajudaredes', 'guiaredes', 'menudono', 'comandosia', 'iatwitter', 'listaiatwitter'];
       const ehPainelBanner = autoCardEstaAtivo(from) && CMDS_BANNER_PANEL.includes(cmd);
       const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'brincadeiras', 'utilitarios', 'msg', 'menu', 'menutodos', 'resumir', 'resumirrpg'].includes(cmd) && !/^lista\d+$/i.test(cmd) && !/^menu/i.test(cmd);
+      const buscarAvatarSolicitanteV47 = async (targetSock, jidAlvo) => {
+        const hitAv = avatarCardCache.get(jidAlvo);
+        if (hitAv && Date.now() - hitAv.ts < 8 * 60 * 1000) return hitAv.url;
+        const { resolverJidUnificado } = require('./utils/jidResolver');
+        const cands = [...new Set([jidAlvo, resolverJidUnificado(jidAlvo)].filter(Boolean))];
+        let urlAchada = null;
+        for (const c of cands) {
+          try {
+            urlAchada = await Promise.race([
+              targetSock.profilePictureUrl(c, 'image'),
+              new Promise(r => setTimeout(() => r(null), 1100))
+            ]);
+            if (urlAchada) break;
+          } catch {}
+        }
+        avatarCardCache.set(jidAlvo, { url: urlAchada, ts: Date.now() });
+        if (avatarCardCache.size > 300) avatarCardCache.delete(avatarCardCache.keys().next().value);
+        return urlAchada;
+      };
+
       const sockParaCmd = !usarAutoCard ? sock : new Proxy(sock, {
         get(target, prop) {
           if (prop === 'sendMessage') {
             return async (jid, content, opts) => {
               const ehPlacaSimih = content && typeof content.text === 'string' && (content.text.includes('𝑨𝒄̧𝒂̃𝒐') || content.text.includes('Ação Pós-Fala') || content.text.includes('Página '));
-              const ehTextoPuro = content && typeof content.text === 'string' && !ehPlacaSimih && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 16 && content.text.length <= 1650;
-              if (ehPainelBanner && content && typeof content.text === 'string' && !content.image && !content.video && !content.audio && content.text.length <= 3800) {
+              const ehTextoPuro = content && typeof content.text === 'string' && !ehPlacaSimih && !content.image && !content.video && !content.audio && !content.sticker && !content.document && !content.react && !content.delete && !content.poll && !content.pin && content.text.length >= 10 && content.text.length <= 2400;
+              if (ehPainelBanner && content && typeof content.text === 'string' && !content.image && !content.video && !content.audio && content.text.length <= 3900) {
                 try {
+                  const avSolic = await buscarAvatarSolicitanteV47(target, sender);
+                  const nomeSolic = resolverNomeCardV34(sender, pushName);
                   const bCard = await gerarCardBannerMenuV35({
                     cmd,
                     titulo: `!${cmd.toUpperCase()}`,
                     subtitulo: require('./utils/descriptions').descreverComando(cmd),
-                    chatJid: from
+                    chatJid: from,
+                    avatarUrl: avSolic,
+                    nomeUsuario: nomeSolic
                   });
                   if (bCard) {
                     const { text, ...rest } = content;
@@ -941,32 +977,16 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
               }
               if (ehTextoPuro) {
                 try {
-                  const qInfoCard = msg.message?.ephemeralMessage?.message?.extendedTextMessage?.contextInfo
-                    || msg.message?.extendedTextMessage?.contextInfo;
-                  const alvoCardJid = qInfoCard?.mentionedJid?.[0] || qInfoCard?.participant || sender;
-                  const nomeCardAlvo = resolverNomeCardV34(alvoCardJid, alvoCardJid === sender ? pushName : 'Membro');
-                  let avCardUrl = null;
-                  const hitAv = avatarCardCache.get(alvoCardJid);
-                  if (hitAv && Date.now() - hitAv.ts < 5 * 60 * 1000) {
-                    avCardUrl = hitAv.url;
-                  } else {
-                    try {
-                      avCardUrl = await Promise.race([
-                        target.profilePictureUrl(alvoCardJid, 'image'),
-                        new Promise(r => setTimeout(() => r(null), 600))
-                      ]);
-                    } catch { avCardUrl = null; }
-                    avatarCardCache.set(alvoCardJid, { url: avCardUrl, ts: Date.now() });
-                    if (avatarCardCache.size > 200) avatarCardCache.delete(avatarCardCache.keys().next().value);
-                  }
+                  const nomeSolic = resolverNomeCardV34(sender, pushName);
+                  const avSolicUrl = await buscarAvatarSolicitanteV47(target, sender);
                   const cardBuf = await gerarCardUniversalAutoAsync({
                     cmd,
                     titulo: `!${cmd.toUpperCase()}`,
                     corpo: content.text,
-                    categoria: `VIPERBOT · !${cmd}`,
+                    categoria: `VIPERBOT NATAL · !${cmd}`,
                     chatJid: from,
-                    avatarUrl: avCardUrl,
-                    nomeUsuario: nomeCardAlvo
+                    avatarUrl: avSolicUrl,
+                    nomeUsuario: nomeSolic
                   });
                   if (cardBuf) {
                     const { text, ...rest } = content;
@@ -1050,6 +1070,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleBrincadeiras100V42,
             handleIABusca100V43,
             handleExpansao500V43,
+            handleExpansao500V47,
             handleBrincadeirasProV40,
             handlePetsV40,
             handleJogosV39,
@@ -1129,7 +1150,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
 
         // 3. COMANDO NÃO EXISTE -> Com proteção anti-spam (máx 1 aviso a cada 45s por usuário)!
         if (!executado) {
-          if (!podeResponderComandoInvalido(from, sender)) continue;
+          if (!podeResponderComandoInvalido(from, sender)) return;
           await sock.sendMessage(from, { react: { text: '❓', key: msg.key } }).catch(() => {});
           const parecidas = sugerirComandosParecidos(cmd, COMANDOS_PARA_SUGESTAO, 4);
 
@@ -1163,7 +1184,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       } catch (err) {
         console.error(`✕ Erro no comando ${prefUsado}${cmd}:`, err);
       }
-    }
+    })().catch(e => console.error('⚠️ [MSG WORKER]:', e?.message || e)); }
   });
 }
 
@@ -1182,21 +1203,20 @@ async function bootstrap() {
   });
   iniciarRotinaAniversarios(() => sockAtual);
   if (process.env.RENDER) {
-    console.log('⏳ [RENDER] Aguardando 3s para a instância anterior encerrar antes de abrir o WhatsApp...');
-    await new Promise(r => setTimeout(r, 3000));
+    console.log('⏳ [RENDER] Aguardando 4.5s para a instância anterior liberar o WhatsApp sem conflito...');
+    await new Promise(r => setTimeout(r, 4500));
   }
   await iniciarBot();
 }
 
 // Salva backup final na nuvem se a host reiniciar o container (zero perda de registros!)
 async function encerramentoSeguro(sinal) {
-  console.log(`◈ [${sinal}] Encerrando socket WhatsApp imediatamente para evitar conflito 440 no deploy...`);
+  console.log(`◈ [${sinal}] Encerrando socket WhatsApp imediatamente (zero conflito 440 e sem sobrescrever auth do novo deploy)...`);
   resetEmAndamento = true;
   reconectando = true;
   botState.conectado = false;
   try { await fecharSocketAtual(); } catch {}
   try { flushAllDBSync(); } catch {}
-  try { await Promise.race([backupCompletoNuvem(), new Promise(r => setTimeout(r, 4500))]); } catch {}
   process.exit(0);
 }
 process.on('SIGTERM', () => encerramentoSeguro('SIGTERM'));

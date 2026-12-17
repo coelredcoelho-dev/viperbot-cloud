@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "46.0.0",
-  "description": "ViperBot v46.0 - Fix /ship Real + Bot, Fix Kwamis Longg/Barkk/Tikki/Trixx, Fix !s (30ms Pillow + Alpha EXIF), Fix Kwami IA + Tom Sem Falso Frio, Novo !mcchat Minecraft, Novo !qc/!qc2/!qcvermelho/!qcnatal com Citacao & +11 Comandos Interativos de Natal",
+  "version": "47.0.0",
+  "description": "ViperBot v47.0 - Menus 100% Organizados por Etapas com Emojis, Foto de Perfil do Solicitante em Todos os Cards de Natal, Fix Crash Kwamis (variantesNumeroBR), Auto-BadMAC Pos-Deploy, IA & API Reconstruidas + 500 Novos Comandos Variados",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

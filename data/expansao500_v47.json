@@ -1,0 +1,4002 @@
+[
+  {
+    "cmd": "ceia_vip",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Ceia Vip",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "brinde_ano",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Brinde Ano",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "fogos_virada",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Fogos Virada",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "meta_2027",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Meta 2027",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "presente_misterio",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Presente Misterio",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "neve_estrela",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Neve Estrela",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "gorro_dourado",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Gorro Dourado",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "trenozinho",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Trenozinho",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "rena_veloz",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Rena Veloz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sino_magico",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Sino Magico",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "arvore_luz",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Arvore Luz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estrela_natal",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Estrela Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "duende_chefe",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Duende Chefe",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "carta_secreta",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Carta Secreta",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "biscoito_mel",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Biscoito Mel",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "bengala_menta",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Bengala Menta",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "chocotone_vip",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Chocotone Vip",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "panetone_ouro",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Panetone Ouro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lareira_quente",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Lareira Quente",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "meia_cheia",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Meia Cheia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "bola_cristal_natal",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Bola Cristal Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "guirlanda_ouro",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Guirlanda Ouro",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "anjo_natal",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Anjo Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "prespio_luz",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Presépio Luz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "velas_natal",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Velas Natal",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "noite_magica",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Noite Magica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "inverno_neon",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Inverno Neon",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "patinar_gelo",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Patinar Gelo",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "boneco_cachecol",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Boneco Cachecol",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "floco_diamante",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Floco Diamante",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "coral_estrelas",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Coral Estrelas",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "desejo_2027",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Desejo 2027",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sorte_virada",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Sorte Virada",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cor_reveillon",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Cor Reveillon",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "pular_ondas",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Pular Ondas",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lentilha_sorte",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Lentilha Sorte",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "uvas_desejo",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Uvas Desejo",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "contagem_ano",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Contagem Ano",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "abrao_virada",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Abraço Virada",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mensagem_natal2",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Mensagem Natal2",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "oficina_magica",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Oficina Magica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "embrulho_ouro",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Embrulho Ouro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "saco_presentes",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Saco Presentes",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "cha_canela",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Cha Canela",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "rabanada_vip",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Rabanada Vip",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pave_especial",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Pave Especial",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "ceia_doce",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Ceia Doce",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "festa_inverno",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Festa Inverno",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "nevasca_suave",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Nevasca Suave",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "selo_natal47",
+    "cat": "NATAL_ANO_NOVO",
+    "catLabel": "NATAL & VIRADA",
+    "ico": "🎄",
+    "titulo": "Selo Natal47",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "acorde_dia",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Acorde Dia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "ritmo_natal",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Ritmo Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "show_ao_vivo",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Show Ao Vivo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "solo_guitarra",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Solo Guitarra",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "vinil_raro",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Vinil Raro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_foco",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Foco",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_festa",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Festa",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_chuva",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Chuva",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_noite",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Noite",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_rock",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Rock",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_pop",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Pop",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_lofi",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Lofi",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_indie",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Indie",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_mpb",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Mpb",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "playlist_rap",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Playlist Rap",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "bateria_solo",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Bateria Solo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "piano_classico",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Piano Classico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "violino_suave",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Violino Suave",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "baixo_groove",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Baixo Groove",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sax_jazz",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Sax Jazz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "microfone_ouro",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Microfone Ouro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "palco_lotado",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Palco Lotado",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "bis_plateia",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Bis Plateia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "disco_platina",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Disco Platina",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "disco_ouro",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Disco Ouro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estudio_som",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Estudio Som",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "remix_vip",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Remix Vip",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "acustico_luz",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Acustico Luz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "melodia_calma",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Melodia Calma",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "batida_forte",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Batida Forte",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "letra_inspirada",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Letra Inspirada",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "refro_chiclete",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Refrão Chiclete",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "nota_musical",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Nota Musical",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "clave_sol",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Clave Sol",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "metronomo_pro",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Metronomo Pro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "afinador_nota",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Afinador Nota",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "banda_indie",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Banda Indie",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "festival_verao",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Festival Verao",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "turne_mundial",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Turne Mundial",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "camarim_vip",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Camarim Vip",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "f_clube",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Fã Clube",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "clipe_viral",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Clipe Viral",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "hit_momento",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Hit Momento",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "trilha_epica",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Trilha Epica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "opera_noite",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Opera Noite",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "samba_roda",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Samba Roda",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "bossa_suave",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Bossa Suave",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "synthwave_80",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Synthwave 80",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "eletronica_drop",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Eletronica Drop",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "harmonia_pura",
+    "cat": "MUSICA_PALCO",
+    "catLabel": "MÚSICA & PALCO",
+    "ico": "🎵",
+    "titulo": "Harmonia Pura",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "build_gamer",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Build Gamer",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "loot_box",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Loot Box",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "boss_raid",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Boss Raid",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "speedrun_pro",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Speedrun Pro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "rank_pro",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Rank Pro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "clutch_final",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Clutch Final",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "headshot_pro",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Headshot Pro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "combo_infinito",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Combo Infinito",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "skin_lendaria",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Skin Lendaria",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "passe_batalha",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Passe Batalha",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mapa_secreto",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Mapa Secreto",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "easter_egg",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Easter Egg",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "fase_bonus",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Fase Bonus",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "vida_extra",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Vida Extra",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "powerup_neon",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Powerup Neon",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "escudo_energia",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Escudo Energia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "espada_pixel",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Espada Pixel",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "arco_laser",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Arco Laser",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pocao_turbo",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Pocao Turbo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "checkpoint_ok",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Checkpoint Ok",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "save_game",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Save Game",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "modo_hardcore",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Modo Hardcore",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "modo_criativo",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Modo Criativo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "servidor_smp",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Servidor Smp",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "base_secreta",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Base Secreta",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "farm_automatica",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Farm Automatica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "encantamento_max",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Encantamento Max",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "diamante_achado",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Diamante Achado",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "nether_portal",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Nether Portal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "end_dragon",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "End Dragon",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "setup_rgb",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Setup Rgb",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "monitor_240hz",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Monitor 240Hz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "teclado_mecanico",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Teclado Mecanico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mouse_preciso",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Mouse Preciso",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "headset_71",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Headset 71",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cadeira_gamer",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Cadeira Gamer",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "ping_zero",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Ping Zero",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "fps_maximo",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Fps Maximo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "squad_completo",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Squad Completo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "duo_imbativel",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Duo Imbativel",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "torneio_esports",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Torneio Esports",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "trofeu_mvp",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Trofeu Mvp",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "jogada_semana",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Jogada Semana",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "replay_epico",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Replay Epico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "stream_ao_vivo",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Stream Ao Vivo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "chat_hype",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Chat Hype",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "emblema_pro",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Emblema Pro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "conquista_platina",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Conquista Platina",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "zerar_100",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Zerar 100",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "gg_wp",
+    "cat": "MUNDO_GAMER",
+    "catLabel": "GAMER & E-SPORTS",
+    "ico": "🎮",
+    "titulo": "Gg Wp",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "planeta_novo",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Planeta Novo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estrela_guia2",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Estrela Guia2",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "missao_marte",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Missao Marte",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "curio_cosmos",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Curio Cosmos",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "robo_futuro",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Robo Futuro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "nebula_cores",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Nebula Cores",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "buraco_minhoca",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Buraco Minhoca",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "via_lactea",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Via Lactea",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "andromeda_luz",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Andromeda Luz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "saturno_aneis",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Saturno Aneis",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "jupiter_tempestade",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Jupiter Tempestade",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lua_cheia",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Lua Cheia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "eclipse_solar",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Eclipse Solar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "eclipse_lunar",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Eclipse Lunar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cometa_brilho",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Cometa Brilho",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "chuva_meteoros",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Chuva Meteoros",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estacao_espacial",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Estacao Espacial",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "telescopio_webb",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Telescopio Webb",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "gravidade_zero",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Gravidade Zero",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "traje_espacial",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Traje Espacial",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "foguete_decolar",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Foguete Decolar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "orbita_terra",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Orbita Terra",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sonda_voyager",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Sonda Voyager",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "constelacao_sul",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Constelacao Sul",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "aurora_polar",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Aurora Polar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "supernova_luz",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Supernova Luz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estrela_neutrons",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Estrela Neutrons",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "exoplaneta_agua",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Exoplaneta Agua",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sinal_espaco",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Sinal Espaco",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mapa_estelar",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Mapa Estelar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "atomo_energia",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Atomo Energia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "laser_optico",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Laser Optico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "microscopio_lab",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Microscopio Lab",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "dna_codigo",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Dna Codigo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "neuronio_rede",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Neuronio Rede",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "ia_futuro",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Ia Futuro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "chip_quantico",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Chip Quantico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "holograma_3d",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Holograma 3D",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "drone_autonomo",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Drone Autonomo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "energia_solar",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Energia Solar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "im_magnetico",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Imã Magnetico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "prisma_arcoiris",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Prisma Arcoiris",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "onda_sonora",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Onda Sonora",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "velocidade_luz",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Velocidade Luz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "relogio_atomico",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Relogio Atomico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "experimento_ok",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Experimento Ok",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "patente_genial",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Patente Genial",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "nobel_ciencia",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Nobel Ciencia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "laboratorio_pro",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Laboratorio Pro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "descoberta_ano",
+    "cat": "ESPACO_CIENCIA",
+    "catLabel": "ESPAÇO & CIÊNCIA",
+    "ico": "🚀",
+    "titulo": "Descoberta Ano",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cafe_especial",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Cafe Especial",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "receita_rapida",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Receita Rapida",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sobremesa_vip",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Sobremesa Vip",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pizza_sabor",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Pizza Sabor",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lanche_noite",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Lanche Noite",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "brigadeiro_gourmet",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Brigadeiro Gourmet",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "beijinho_coco",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Beijinho Coco",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "brownie_quente",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Brownie Quente",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cookie_gotas",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Cookie Gotas",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cupcake_rosa",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Cupcake Rosa",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "waffle_mel",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Waffle Mel",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "panqueca_fruta",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Panqueca Fruta",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "torta_limao",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Torta Limao",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mousse_maracuja",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Mousse Maracuja",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pudim_calda",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Pudim Calda",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sorvete_casquinha",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Sorvete Casquinha",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "acai_completo",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Acai Completo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "milkshake_choco",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Milkshake Choco",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "churros_doce",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Churros Doce",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "donuts_glace",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Donuts Glace",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "hamburguer_duplo",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Hamburguer Duplo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "batata_cheddar",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Batata Cheddar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "coxinha_crocante",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Coxinha Crocante",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pastel_feira",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Pastel Feira",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pao_queijo_quente",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Pao Queijo Quente",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lasanha_forno",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Lasanha Forno",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "macarrao_molho",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Macarrao Molho",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "strogonoff_vip",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Strogonoff Vip",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "risoto_queijo",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Risoto Queijo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sushi_combo",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Sushi Combo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "taco_mexicano",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Taco Mexicano",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "burrito_chef",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Burrito Chef",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "ramen_quente",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Ramen Quente",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "temaki_salmao",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Temaki Salmao",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "esfiha_aberta",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Esfiha Aberta",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "empada_frango",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Empada Frango",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sanduiche_natural",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Sanduiche Natural",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tapioca_recheio",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Tapioca Recheio",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "crepe_frances",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Crepe Frances",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "croissant_ouro",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Croissant Ouro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "suco_detox",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Suco Detox",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "limonada_suica",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Limonada Suica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cha_gelado",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Cha Gelado",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cappuccino_espuma",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Cappuccino Espuma",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mocha_caramelo",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Mocha Caramelo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "frappuccino_gelado",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Frappuccino Gelado",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "chocolate_cremoso",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Chocolate Cremoso",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "vitamina_fruta",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Vitamina Fruta",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "agua_coco",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Agua Coco",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "menu_chef",
+    "cat": "CULINARIA_DOCES",
+    "catLabel": "CULINÁRIA & DOCES",
+    "ico": "🍰",
+    "titulo": "Menu Chef",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "animal_raro",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Animal Raro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "bioma_mundo",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Bioma Mundo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mar_profundo",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Mar Profundo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "floresta_viva",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Floresta Viva",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "flor_dia",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Flor Dia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "coruja_noite",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Coruja Noite",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lobo_neve",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Lobo Neve",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "raposa_artica",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Raposa Artica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "panda_bambu",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Panda Bambu",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tigre_bengala",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Tigre Bengala",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "leao_savana",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Leao Savana",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "aguia_real",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Aguia Real",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "falcao_veloz",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Falcao Veloz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "beija_flor",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Beija Flor",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "arara_azul",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Arara Azul",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tucano_bico",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Tucano Bico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "golfinho_mar",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Golfinho Mar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "baleia_azul",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Baleia Azul",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tartaruga_mar",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Tartaruga Mar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "polvo_genio",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Polvo Genio",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cavalo_marinho",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Cavalo Marinho",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estrela_mar",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Estrela Mar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tubarao_baleia",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Tubarao Baleia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pinguim_imperador",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Pinguim Imperador",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "foca_gelo",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Foca Gelo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "urso_polar",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Urso Polar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "capivara_paz",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Capivara Paz",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "axolote_rosa",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Axolote Rosa",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "camaleao_cores",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Camaleao Cores",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "borboleta_azul",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Borboleta Azul",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cachoeira_cristal",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Cachoeira Cristal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "montanha_neve",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Montanha Neve",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "vulcao_ilha",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Vulcao Ilha",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "deserto_dunas",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Deserto Dunas",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lago_espelho",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Lago Espelho",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "campo_lavanda",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Campo Lavanda",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cerejeira_flor",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Cerejeira Flor",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "bosque_outono",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Bosque Outono",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "praia_turquesa",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Praia Turquesa",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "recife_coral",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Recife Coral",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "nascer_sol",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Nascer Sol",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "por_do_sol",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Por Do Sol",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "arco_iris_duplo",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Arco Iris Duplo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "chuva_verao",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Chuva Verao",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "brisa_mar",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Brisa Mar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "neblina_serra",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Neblina Serra",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "orvalho_manha",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Orvalho Manha",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "jardim_secreto",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Jardim Secreto",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "semente_vida",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Semente Vida",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "eco_guardiao",
+    "cat": "NATUREZA_ANIMAIS",
+    "catLabel": "NATUREZA & ANIMAIS",
+    "ico": "🌿",
+    "titulo": "Eco Guardiao",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "destino_sonho",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Destino Sonho",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "passaporte_vip",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Passaporte Vip",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "capital_mundo",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Capital Mundo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "comida_pais",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Comida Pais",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "curio_viagem",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Curio Viagem",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "paris_luzes",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Paris Luzes",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "toquio_neon",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Toquio Neon",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "seul_noite",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Seul Noite",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "londres_chuva",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Londres Chuva",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "roma_historia",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Roma Historia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "veneza_canais",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Veneza Canais",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "ny_avenidas",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Ny Avenidas",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "rio_cristo",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Rio Cristo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "gramado_natal",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Gramado Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "fernando_noronha",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Fernando Noronha",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "foz_iguacu",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Foz Iguacu",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "salvador_cores",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Salvador Cores",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "floripa_praias",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Floripa Praias",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lisboa_bondes",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Lisboa Bondes",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "madrid_sol",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Madrid Sol",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "barcelona_arte",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Barcelona Arte",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "suica_alpes",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Suica Alpes",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "islandia_aurora",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Islandia Aurora",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "noruega_fiordes",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Noruega Fiordes",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "grecia_santorini",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Grecia Santorini",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "egito_piramides",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Egito Piramides",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "canada_neve",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Canada Neve",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "australia_praia",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Australia Praia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mexico_cancun",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Mexico Cancun",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "argentina_tango",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Argentina Tango",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "chile_andes",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Chile Andes",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "peru_machupicchu",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Peru Machupicchu",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "maldivas_mar",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Maldivas Mar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "dubai_torres",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Dubai Torres",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tailandia_templos",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Tailandia Templos",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "hawai_ondas",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Hawai Ondas",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "kyoto_templos",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Kyoto Templos",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "amsterda_bikes",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Amsterda Bikes",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "praga_castelo",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Praga Castelo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "viena_musica",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Viena Musica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mala_pronta",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Mala Pronta",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "janela_aviao",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Janela Aviao",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "trem_panoramico",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Trem Panoramico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cruzeiro_mar",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Cruzeiro Mar",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mochilao_livre",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Mochilao Livre",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "hotel_estrela",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Hotel Estrela",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mapa_mundi",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Mapa Mundi",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "guia_turismo",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Guia Turismo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lembranca_viagem",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Lembranca Viagem",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "carimbo_ouro",
+    "cat": "VIAGENS_CULTURAS",
+    "catLabel": "VIAGENS & CULTURAS",
+    "ico": "✈️",
+    "titulo": "Carimbo Ouro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "paleta_natal",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Paleta Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_visual",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Visual",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "ideia_desenho",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Ideia Desenho",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "frase_estetica",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Frase Estetica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "moodboard_dia",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Moodboard Dia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "aquarela_suave",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Aquarela Suave",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "esboco_lapis",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Esboco Lapis",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "arte_pixel",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Arte Pixel",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "arte_3d",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Arte 3D",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "arte_vetor",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Arte Vetor",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_coquette",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Coquette",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_cyber",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Cyber",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_vintage",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Vintage",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_minimal",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Minimal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_pastel",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Pastel",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_dark",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Dark",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_neon",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Neon",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_vapor",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Vapor",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_anime",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Anime",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estilo_cartoon",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Estilo Cartoon",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "foto_goldenhour",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Foto Goldenhour",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "foto_pb",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Foto Pb",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "foto_macro",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Foto Macro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "foto_retrato",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Foto Retrato",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "foto_paisagem",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Foto Paisagem",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "moldura_ouro",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Moldura Ouro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "moldura_neve",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Moldura Neve",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "moldura_flores",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Moldura Flores",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tipografia_pro",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Tipografia Pro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "caligrafia_arte",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Caligrafia Arte",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "origami_papel",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Origami Papel",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "ceramica_arte",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Ceramica Arte",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pintura_oleo",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Pintura Oleo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mural_urbano",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Mural Urbano",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "colagem_criativa",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Colagem Criativa",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "diario_visual",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Diario Visual",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "capa_livro",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Capa Livro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "poster_cinema",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Poster Cinema",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "icone_clean",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Icone Clean",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "banner_vip",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Banner Vip",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tema_inverno",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Tema Inverno",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tema_aurora",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Tema Aurora",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tema_galaxia",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Tema Galaxia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tema_sakura",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Tema Sakura",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tema_oceano",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Tema Oceano",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "tema_floresta",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Tema Floresta",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "inspiracao_cor",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Inspiracao Cor",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "assinatura_arte",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Assinatura Arte",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "galeria_vip",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Galeria Vip",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "obra_prima",
+    "cat": "ARTE_ESTETICA",
+    "catLabel": "ARTE & ESTÉTICA",
+    "ico": "🎨",
+    "titulo": "Obra Prima",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "enigma_flash",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Enigma Flash",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "logica_rapida",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Logica Rapida",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "paradoxo_dia",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Paradoxo Dia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "dilema_etico",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Dilema Etico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mente_afiada",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Mente Afiada",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sequencia_num",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Sequencia Num",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "padrao_oculto",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Padrao Oculto",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "charada_rapida",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Charada Rapida",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "desafio_memoria",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Desafio Memoria",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "desafio_calculo",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Desafio Calculo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "quiz_relampago",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Quiz Relampago",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "fato_incrivel",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Fato Incrivel",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "mito_ou_verdade",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Mito Ou Verdade",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "ilusao_otica",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Ilusao Otica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "perspectiva_nova",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Perspectiva Nova",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pensamento_lateral",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Pensamento Lateral",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estrategia_xadrez",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Estrategia Xadrez",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "deducao_holmes",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Deducao Holmes",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pista_secreta",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Pista Secreta",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cofre_logico",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Cofre Logico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "labirinto_mental",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Labirinto Mental",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "quebra_gelo_pro",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Quebra Gelo Pro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "pergunta_profunda",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Pergunta Profunda",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "reflexao_noite",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Reflexao Noite",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sabedoria_curta",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Sabedoria Curta",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "filosofia_pop",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Filosofia Pop",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "psicologia_fato",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Psicologia Fato",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "memoria_dica",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Memoria Dica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "leitura_dinamica",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Leitura Dinamica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "criatividade_on",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Criatividade On",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "debate_rapido",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Debate Rapido",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "opiniao_impopular",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Opiniao Impopular",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "escolha_dificil",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Escolha Dificil",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "super_dilema",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Super Dilema",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "e_se_mundo",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "E Se Mundo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "viagem_passado",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Viagem Passado",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "viagem_futuro",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Viagem Futuro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "inveno_maluca",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Invenção Maluca",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "teoria_curiosa",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Teoria Curiosa",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "misterio_mundo",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Misterio Mundo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "codigo_morse_dica",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Codigo Morse Dica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cifra_dica",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Cifra Dica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "anagrama_dica",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Anagrama Dica",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "palavra_rara",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Palavra Rara",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "idioma_curioso",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Idioma Curioso",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "expressao_mundo",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Expressao Mundo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "proverbio_sabio",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Proverbio Sabio",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "haikai_dia",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Haikai Dia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "acertou_miseravi",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Acertou Miseravi",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "genio_selo",
+    "cat": "MENTE_ENIGMAS",
+    "catLabel": "MENTE & ENIGMAS",
+    "ico": "🧩",
+    "titulo": "Genio Selo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "energia_dupla",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Energia Dupla",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "trofeu_grupo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Trofeu Grupo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "selo_lendario",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Selo Lendario",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "resenha_dia",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Resenha Dia",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "conselho_amigo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Conselho Amigo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "vibe_chat",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Vibe Chat",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "destaque_semana",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Destaque Semana",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "membro_ouro",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Membro Ouro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "dupla_natal",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Dupla Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "trio_parada",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Trio Parada",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "momento_epico",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Momento Epico",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "risada_garantida",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Risada Garantida",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "placar_amizade",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Placar Amizade",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "nivel_sintonia",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Nivel Sintonia",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "abrao_natal",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Abraço Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "toca_aqui_natal",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Toca Aqui Natal",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "brinde_chat",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Brinde Chat",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "elogio_surpresa",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Elogio Surpresa",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "homenagem_vip",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Homenagem Vip",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "recado_carinho",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Recado Carinho",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "convite_call",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Convite Call",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "convite_jogo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Convite Jogo",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "convite_filme",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Convite Filme",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "noite_resenha",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Noite Resenha",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "madrugada_chat",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Madrugada Chat",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "cafe_grupo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Cafe Grupo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lanche_grupo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Lanche Grupo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "festa_vip",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Festa Vip",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "tapete_dourado",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Tapete Dourado",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "coroa_natal",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Coroa Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "medalha_amizade",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Medalha Amizade",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "certificado_pro",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Certificado Pro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "diploma_zueira",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Diploma Zueira",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "carterinha_vip",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Carterinha Vip",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "cracha_grupo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Cracha Grupo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "patente_chat",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Patente Chat",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "cargo_natal",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Cargo Natal",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "missao_grupo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Missao Grupo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "desafio_amigos",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Desafio Amigos",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "sorteio_vip",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Sorteio Vip",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "previsao_grupo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Previsao Grupo",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "horoscopo_natal",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Horoscopo Natal",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "biscoito_grupo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Biscoito Grupo",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "carta_amizade",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Carta Amizade",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "estrela_membro",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Estrela Membro",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "aura_natal",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Aura Natal",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "brilho_chat",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Brilho Chat",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "vip_oficial",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Vip Oficial",
+    "usaAlvo": false
+  },
+  {
+    "cmd": "lenda_grupo",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Lenda Grupo",
+    "usaAlvo": true
+  },
+  {
+    "cmd": "fechamento_ouro",
+    "cat": "RESENHA_GRUPO",
+    "catLabel": "RESENHA & GRUPO",
+    "ico": "🎭",
+    "titulo": "Fechamento Ouro",
+    "usaAlvo": false
+  }
+]

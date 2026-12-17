@@ -10,6 +10,7 @@ const jogos100V42 = require('../data/jogos100_v42.json');
 const brinc100V42 = require('../data/brincadeiras100_v42.json');
 const iaBusca100V43 = require('../data/ia_busca100_v43.json');
 const exp500V43 = require('../data/expansao500_v43.json');
+const exp500V47 = require('../data/expansao500_v47.json');
 
 const DESC = new Map();
 
@@ -60,6 +61,7 @@ for (const j of jogos100V42) DESC.set(j.cmd.toLowerCase(), `Jogo ${j.titulo} (${
 for (const b of brinc100V42) DESC.set(b.cmd.toLowerCase(), `Brincadeira ${b.titulo} entre membros reais do grupo com Card HD`);
 for (const ia of iaBusca100V43) DESC.set(ia.cmd.toLowerCase(), ia.desc);
 for (const ex of exp500V43) DESC.set(ex.cmd.toLowerCase(), `${ex.titulo} (${ex.cat.replace('_', ' ')}) — Edição de Natal`);
+for (const ex47 of exp500V47) DESC.set(ex47.cmd.toLowerCase(), `${ex47.titulo} (${ex47.catLabel}) com Card Natalino e sua foto!`);
 
 const MANUAIS = {
   // === NOVIDADES v19 (5 CATEGORIAS + 395 COMANDOS!) ===
@@ -373,6 +375,28 @@ const MANUAIS = {
   autokwami: '[ADM] Liga/desliga falas espontâneas do Kwami em placa Simih',
 
   ajuda: 'Guia simples para entender o bot, comandos, botões e placas Simih',
+  menuv47: 'Abre a Mega Coleção v47 com 500 comandos novos em 10 etapas com Cards de Natal e sua foto',
+  passear: 'Dá uma volta pela cidade achando eventos e Golds extras',
+  cacar: 'Vai caçar tesouros e recursos valendo Golds na aventura',
+  explorar: 'Explora regiões desconhecidas em busca de itens e Golds',
+  repararferramenta: 'Conserta suas ferramentas quebradas para voltar a minerar/pescar',
+  reputacao: 'Exibe seu nível de reputação financeira e social no servidor',
+  especialidades: 'Mostra suas especializações desbloqueadas na economia',
+  especializacao: 'Escolhe ou consulta sua especialização profissional',
+  perfilgolds: 'Exibe seu dossiê completo de Golds, patrimônio, score e conquistas',
+  mercadonome: 'Define um nome personalizado para o seu mercado próprio',
+  passar: 'Passa a batata quente adiante no jogo !batata antes que exploda',
+  jogosgold: 'Lista todos os jogos disponíveis para apostar e ganhar Golds',
+  historicoouro: 'Mostra o histórico de apostas e ganhos em Golds',
+  statsouro: 'Exibe suas estatísticas detalhadas de vitórias e lucros em Golds',
+  vendernpc: 'Vende itens coletados diretamente para o mercador NPC',
+  acao: 'Executa uma ação estratégica de produção ou comércio',
+  transferencia: 'Negocia transferência para um clube melhor no modo futebol',
+  renovartime: 'Renova seu contrato atual com o time de futebol',
+  lance: 'Dá um lance em um leilão ativo na economia',
+  medico: 'Consulta médica rápida no modo futebol/vida',
+  cirurgia: 'Recuperação intensiva de lesão para voltar a jogar',
+  apostartime: 'Aposta Golds na vitória do seu time na próxima rodada',
   mcchat: 'Cria uma imagem autêntica de chat do Minecraft (!mcchat Steve: oi | Alex: tudo bem?)',
   chatmc: 'Cria uma imagem autêntica de chat do Minecraft',
   minechat: 'Cria uma imagem autêntica de chat do Minecraft',

@@ -113,7 +113,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v46 · MC Chat, Quote Pro, Ship Real, Figs 30ms & Natal Interativo</h1>
+  <h1>🐍 ViperBot v47 · Menus Por Etapas, IA/API Reconstruída, Auto-BadMAC & +500 Cmds</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -497,13 +497,40 @@ async function handleRequest(req, res) {
     return enviarJson(res, 200, { ok: true, total: lista.length, comandos: lista.slice(0, 150) });
   }
 
-  if (rota === '/api/ia' && req.method === 'GET') {
-    const q = (urlObj.searchParams.get('q') || urlObj.searchParams.get('prompt') || '').trim();
+  if (rota === '/api/ia' && (req.method === 'GET' || req.method === 'POST')) {
+    const body = req.method === 'POST' ? await lerJsonBody(req) : {};
+    const q = String(urlObj.searchParams.get('q') || urlObj.searchParams.get('prompt') || body?.q || body?.prompt || '').trim();
     if (!q) return enviarJson(res, 400, { ok: false, erro: 'Informe ?q=sua_pergunta' });
     try {
-      const { chamarLLMReal } = require('../utils/kwamiAI');
-      const resposta = await chamarLLMReal('Você é a API oficial do ViperBot. Responda em português do Brasil de forma clara e objetiva.', [], q);
-      return enviarJson(res, 200, { ok: Boolean(resposta), pergunta: q, resposta: resposta || 'Servidor de IA ocupado, tente novamente em instantes.' });
+      const { gerarRespostaIAGeral } = require('../utils/kwamiAI');
+      const resposta = await gerarRespostaIAGeral(q);
+      return enviarJson(res, 200, { ok: Boolean(resposta), pergunta: q, resposta: resposta || 'Tente novamente em instantes ou configure sua chave gratuita com !setia.' });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message });
+    }
+  }
+
+  if (rota === '/api/kwami/falar' && (req.method === 'GET' || req.method === 'POST')) {
+    const body = req.method === 'POST' ? await lerJsonBody(req) : {};
+    const kwId = String(urlObj.searchParams.get('kwami') || body?.kwami || 'sass').toLowerCase().trim();
+    const msgTxt = String(urlObj.searchParams.get('msg') || urlObj.searchParams.get('q') || body?.msg || 'Oi, tudo bem?').trim();
+    const autor = String(urlObj.searchParams.get('nome') || body?.nome || 'Portador').trim();
+    try {
+      const { gerarDialogoKwamiIA } = require('../utils/kwamiAI');
+      const resKw = await gerarDialogoKwamiIA(kwId, `api_${autor}`, autor, msgTxt);
+      return enviarJson(res, 200, { ok: true, kwami: kwId, ...resKw });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message });
+    }
+  }
+
+  if (rota === '/api/pinterest' && req.method === 'GET') {
+    const q = (urlObj.searchParams.get('q') || '').trim();
+    if (!q) return enviarJson(res, 400, { ok: false, erro: 'Informe ?q=termo' });
+    try {
+      const { buscarPinterestSearch } = require('../utils/mediaEngine');
+      const hits = await buscarPinterestSearch(q, 4);
+      return enviarJson(res, 200, { ok: true, query: q, total: hits.length, imagens: hits.map(h => ({ url: h.url, fonte: h.fonte })) });
     } catch (e) {
       return enviarJson(res, 500, { ok: false, erro: e.message });
     }
@@ -573,7 +600,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v46 Cloud',
+      bot: 'ViperBot v47 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

@@ -130,9 +130,9 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="${t.bg1}" />
 <meta property="og:title" content="${t.title} · Menu Interativo" />
-<meta property="og:description" content="Explore todos os comandos do ViperBot v46 Edição Especial de Natal — busca instantânea, música natalina e 50 jogos ao vivo!" />
+<meta property="og:description" content="Explore todos os comandos do ViperBot v47 Edição Especial de Natal — busca instantânea, música natalina e 50 jogos ao vivo!" />
 <meta property="og:image" content="${heroImg}" />
-<title>${t.title} · Menu Interativo v46</title>
+<title>${t.title} · Menu Interativo v47</title>
 <style>
   :root {
     --bg1: ${t.bg1}; --bg2: ${t.bg2}; --card: ${t.card};
@@ -328,7 +328,7 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
     <img class="hero-bg" id="heroImgEl" src="${heroImg}" onerror="this.src='/assets/luka_gallery/luka_2.jpg'" alt="Luka Couffaine Natal" />
     <div class="hero-grad"></div>
     <div class="hero-top-row">
-      <span class="hero-tag">🎅 VIPERBOT NATAL · v46</span>
+      <span class="hero-tag">🎅 VIPERBOT NATAL · v47</span>
       <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
     </div>
     <div class="hero-body">
@@ -393,7 +393,7 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
   </div>
 
   <div class="web-footer">
-    🎄 <b>ViperBot v46 · Edição Especial de Natal</b> 🎅<br/>
+    🎄 <b>ViperBot v47 · Edição Especial de Natal</b> 🎅<br/>
     🍪 Feito com carinho e fluidez · (ﾉ◕ヮ◕)ﾉ*:･ﾟ❄️
   </div>
 </div>

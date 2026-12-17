@@ -1,4 +1,4 @@
-const { resolverJidUnificado } = require('../utils/jidResolver');
+const { resolverJidUnificado, variantesNumeroBR } = require('../utils/jidResolver');
 const axios = require('axios');
 const { loadDB, saveDB } = require('../utils/db');
 const { resolverArrobaOuNome, resolverNomeLimpo } = require('../utils/jidResolver');

@@ -24,6 +24,8 @@ const { ALL_BRINCADEIRAS_100_V42_COMMANDS } = require('./brincadeiras100V42');
 const { ALL_IA_BUSCA_100_V43_COMMANDS } = require('./iaBusca100V43');
 const { ALL_EXP500_V43_COMMANDS } = require('./expansao500V43');
 const { ALL_INTERATIVOS_NATAL_V46_COMMANDS } = require('./interativosNatalV46');
+const { ALL_EXP500_V47_COMMANDS } = require('./expansao500V47');
+const { formatarMenuOrganizadoPorEtapas, emojiParaComando } = require('../utils/menuFormatterV47');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
 const { ALL_AUTOMATICOS_COMMANDS } = require('./automaticos');
@@ -88,7 +90,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuv47', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -100,6 +102,13 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVA CATEGORIA v47 · +500 COMANDOS VARIADOS COM CARDS NATALINOS ===
+  {
+    cmd: 'menuv47',
+    nome: 'Mega Coleção v47 · 500 Comandos',
+    sub: '10 Etapas: Natal/Virada, Música, Gamer, Espaço, Culinária, Natureza, Viagens, Arte, Mente & Resenha!',
+    lista: ALL_EXP500_V47_COMMANDS
+  },
   // === NOVAS CATEGORIAS v43 · EDIÇÃO DE NATAL (+100 IA & BUSCA + 500 VARIADOS!) ===
   {
     cmd: 'menuia100',
@@ -791,15 +800,32 @@ async function handleMenus(cmd, ctx) {
   }
 
   if (cmd === 'menutodos') {
-    const linhas = CATEGORIAS.map(c => `│♪│ ✦ *${pref}${c.cmd}* — *${c.nome}* _(${c.lista.length})_`).join('\n');
-    const corpo = `╭─◈ ༄° Categorias (${CATEGORIAS.length}) °༄◈─╮\n${linhas}\n╰─◈ ༄° ∞ °༄◈─╯`;
+    const gruposMenu = [
+      { tit: '🎄 𝙽𝙰𝚃𝙰𝙻, 𝙸𝙰 & 𝙽𝙾𝚅𝙸𝙳𝙰𝙳𝙴𝚂', slice: CATEGORIAS.slice(0, 7) },
+      { tit: '💰 𝙴𝙲𝙾𝙽𝙾𝙼𝙸𝙰, 𝙿𝙴𝚃𝚂, 𝙿𝙾𝙺𝙴́𝙼𝙾𝙽 & 𝙹𝙾𝙶𝙾𝚂', slice: CATEGORIAS.slice(7, 22) },
+      { tit: '🦋 𝙺𝚆𝙰𝙼𝙸𝚂, 𝙼𝙸𝚁𝙰𝙲𝚄𝙻𝙾𝚄𝚂 & 𝚁𝙿𝙶', slice: CATEGORIAS.slice(22, 42) },
+      { tit: '🎨 𝙵𝙸𝙶𝚄𝚁𝙸𝙽𝙷𝙰𝚂, 𝙼𝙸́𝙳𝙸𝙰, 𝙰𝙳𝙼 & 𝙴𝚇𝚃𝚁𝙰𝚂', slice: CATEGORIAS.slice(42) }
+    ];
+    const blocos = gruposMenu.filter(g => g.slice.length).map(g => {
+      const linhas = g.slice.map(c => `┃ ${emojiParaComando(c.cmd)} *${pref}${c.cmd}* — ${c.nome} _(${c.lista.length})_`).join('\n');
+      return `┏━────╯❄️╰────━┓\n*┣━━「 ${g.tit} 」*\n┃\n${linhas}\n┗━────╮❄️╭────━┛`;
+    }).join('\n');
+    const corpo =
+      `╔═════ ∘◦ 🎄 ◦∘ ═════╗\n` +
+      `        𝐕𝐈𝐏𝐄𝐑𝐁𝐎𝐓 · 𝐍𝐀𝐓𝐀𝐋\n` +
+      `╚═════ ∘◦ 🎄 ◦∘ ═════╝\n` +
+      `🎅 *Todas as Categorias Organizadas (${CATEGORIAS.length})*\n\n` +
+      `${blocos}\n\n` +
+      `͝ ⏝ ‿ ︶ 🍬 🍪 ︶ ‿ ⏝ ͝\n` +
+      `💡 _Digite qualquer *${pref}menu...* acima ou abra *${pref}menuweb*!_`;
+
     await enviarInterativo(sock, from, msg, {
-      bodyText: decorarNatal('Todas as Categorias', corpo, 'Escolha a opção abaixo ou digite o !comando!'),
-      footerText: `© ${pers.nomeBot}`,
+      bodyText: corpo,
+      footerText: `© ${pers.nomeBot} · Edição de Natal`,
       buttons: [
-        botaoRapido('◈ Menu Principal', `${pref}menu`),
-        botaoRapido('🐞 Guardiã & Caixa', `${pref}menuguardiao`),
-        botaoRapido('📊 Ativos & Inativos', `${pref}menuatividade`)
+        botaoRapido('🎄 Menu Principal', `${pref}menu`),
+        botaoRapido('💰 Menu Golds', `${pref}menugold`),
+        botaoRapido('🎁 +500 Cmds v47', `${pref}menuv47`)
       ]
     });
     return true;
@@ -808,22 +834,27 @@ async function handleMenus(cmd, ctx) {
   if (CAT_MAP.has(cmd)) {
     const cat = CAT_MAP.get(cmd);
     const unicos = [...new Set(cat.lista)];
-    const nomeEst = aplicarFonte(cat.nome, 'boldScript');
-    const subEst = paraSmallCaps(cat.sub || 'todos os comandos explicados abaixo');
+    const msgCompleta = formatarMenuOrganizadoPorEtapas({
+      catCmd: cmd,
+      nomeCat: cat.nome,
+      subCat: cat.sub,
+      listaCmds: unicos,
+      pref,
+      descreverFn: descreverComando
+    });
 
-    // TODOS os comandos da categoria com o que cada um faz (em 1 única mensagem — sem paginação!)
-    const corpoCmds = unicos.map(c => `┃ ✦ *${pref}${c}* — _${descreverComando(c)}_`).join('\n');
+    // Busca foto de perfil de quem solicitou o menu para colocar no Banner Natalino!
+    let avSolicUrl = null;
+    try {
+      const { resolverJidUnificado } = require('../utils/jidResolver');
+      for (const cJid of [...new Set([sender, resolverJidUnificado(sender)].filter(Boolean))]) {
+        avSolicUrl = await Promise.race([sock.profilePictureUrl(cJid, 'image'), new Promise(r => setTimeout(() => r(null), 1100))]);
+        if (avSolicUrl) break;
+      }
+    } catch {}
+    const { resolverNomeLimpo } = require('../utils/jidResolver');
+    const nomeSolic = resolverNomeLimpo(sender, pushName);
 
-    const msgCompleta =
-      `୨୧ 𓂃 ࣪˖ ִֶָ ✦ *${cat.nome}* ✦ ִֶָ˖ ࣪ 𓂃 ୨୧\n` +
-      `ꐎꐎ ☾ ︵͡⌒ ﹗ _${subEst}_ · *(${unicos.length} comandos)*\n\n` +
-      `┏━────╯⌬╰────━┓\n` +
-      `${corpoCmds}\n` +
-      `┗━────╮⌬╭────━┛\n\n` +
-      `͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝\n` +
-      `💡 _Dúvida sobre qualquer comando? Pergunte *${pref}bot o que faz !comando* ou fale direto no chat!_`;
-
-    // Gera Banner Card exclusivo da categoria e envia com a lista explicada!
     let bannerBuf = null;
     try {
       bannerBuf = await gerarCardBannerMenuV35({
@@ -831,16 +862,20 @@ async function handleMenus(cmd, ctx) {
         titulo: cat.nome,
         subtitulo: cat.sub,
         totalCmds: unicos.length,
-        chatJid: from
+        chatJid: from,
+        avatarUrl: avSolicUrl,
+        nomeUsuario: nomeSolic
       });
     } catch {}
 
-    // WhatsApp aceita até ~4000 chars em caption de imagem; se passar muito disso, envia Banner + texto limpo logo em seguida!
-    if (bannerBuf && msgCompleta.length <= 3800) {
+    if (bannerBuf && msgCompleta.length <= 3900) {
       await sock.sendMessage(from, { image: bannerBuf, caption: msgCompleta }, { quoted: msg });
     } else if (bannerBuf) {
-      await sock.sendMessage(from, { image: bannerBuf, caption: `✦ *${cat.nome}* — *${unicos.length} comandos* explicados abaixo!` }, { quoted: msg });
-      await sock.sendMessage(from, { text: msgCompleta }, { quoted: msg });
+      await sock.sendMessage(from, { image: bannerBuf, caption: `🎄 *${cat.nome}* — *${unicos.length} comandos* organizados por etapas abaixo!` }, { quoted: msg });
+      // Divide em partes limpas se passar de 3900 caracteres para nunca cortar no WhatsApp
+      for (let i = 0; i < msgCompleta.length; i += 3800) {
+        await sock.sendMessage(from, { text: msgCompleta.slice(i, i + 3800) }, { quoted: msg });
+      }
     } else {
       await sock.sendMessage(from, { text: msgCompleta }, { quoted: msg });
     }

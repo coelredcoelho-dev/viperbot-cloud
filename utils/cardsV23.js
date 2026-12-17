@@ -82,7 +82,31 @@ function detectarTemaDoComando(cmdRaw = '', titulo = '') {
   if (/^(tweet|seguir|deixardeseguir|setnome|setbio|setarroba|setbanner|setavatar|setdestaques|setcategoria|setverificado|timeline|dm|perfil|level|rank|top|afk)/.test(c)) {
     return { c1: '#061224', c2: '#0f2942', acc: '#38bdf8', acc2: '#48f5c7', selo: 'REDES & PERFIL', icone: '🌐', ring: '#38bdf8' };
   }
-  return { c1: '#081121', c2: '#132542', acc: '#48f5c7', acc2: '#a855f7', selo: 'VIPERBOT PRO', icone: '✦', ring: '#48f5c7' };
+  // 11. Natal, Inverno, Neve & Ano Novo
+  if (/^(natal|papainoel|gorro|bengala|biscoito|arvore|enfeitar|neve|treno|renas|ceia|panetone|presente|amigosecreto|duende|bolaneve|boneco|guirlanda|sinos|chocolate|meia|estrela|lareira|vespera|brinde|carta|pisca|pave|rabanada|noitefeliz|jingle|floco|oficina|embrulho|pinheiro|anjo|fogueira|doce|pingente|coral|placaneve|statusnatal|roletanatalina|virada|fogos|meta_2027)/.test(c)) {
+    return { c1: '#23060e', c2: '#07281e', acc: '#fde047', acc2: '#f43f5e', selo: 'EDIÇÃO DE NATAL 🎄', icone: '🎄', ring: '#facc15' };
+  }
+  // 12. Jogos, Arcade, Quiz, Anagrama, Xadrez & Esportes
+  if (/^(jogo|arcade|velha|connect|damas|xadrez|batalhanaval|reversi|campo|2048|sudoku|viperdash|sonic|pong|airhockey|snake|dino|flappy|breakout|space|tetris|penalti|labirinto|caboguerra|clicker|reacao|simon|digitacao|ppt|gartic|termo|quiz|anagrama|matduelo|blackjack|21|bandeira|forca|falta|baterfalta|chute|basquete|saque|volei|skate|surf|boliche|tiro|boxe|corrida|golfe|natacao|ciclismo|sinuca|pingpong|escalada|parkour|dardos|poker|truco|uno|pacviper|neonjump|dodge|wordchain|aimtrainer|towerstack|guitarviper)/.test(c)) {
+    return { c1: '#041224', c2: '#130b2e', acc: '#38bdf8', acc2: '#48f5c7', selo: 'ARCADE & JOGOS', icone: '🎮', ring: '#38bdf8' };
+  }
+  // 13. Voz IA, Dublagem & Música
+  if (/^(voz|dublar|labs|elevenlabs|listavozes|traduzirvoz|musica|acorde|ritmo|show|solo|vinil|playlist|cifra|letra|lastfm|spotify)/.test(c)) {
+    return { c1: '#061a26', c2: '#1d0d30', acc: '#48f5c7', acc2: '#f472b6', selo: 'ESTÚDIO VOZ & MÚSICA', icone: '🎙️', ring: '#48f5c7' };
+  }
+  // 14. Stalkers, Buscas Web & Minecraft
+  if (/^(stalk|ffstalk|ttstalk|igstalk|ytstalk|ghstalk|mcstalk|mcchat|chatmc|minechat|busca|wiki|personageminfo|cep|clima|dicionario|definir|resumirlink)/.test(c)) {
+    return { c1: '#04191e', c2: '#092b36', acc: '#22d3ee', acc2: '#4ade80', selo: 'BUSCA & STALKER PRO', icone: '🔎', ring: '#22d3ee' };
+  }
+  // 15. Estudos, Ciência, Espaço & Utilidades
+  if (/^(mat_|fis_|qui_|bio_|hist_|geo_|port_|ing_|esp_|fra_|jap_|calc|senhaforte|foco|pausa|beberagua|alongar|postura|respirar|meta|checklist|dica|planeta|cosmos|robo|enigma|logica|paradoxo)/.test(c)) {
+    return { c1: '#061426', c2: '#0c2740', acc: '#60a5fa', acc2: '#fde047', selo: 'ESTUDOS & CIÊNCIA', icone: '📚', ring: '#60a5fa' };
+  }
+  // 16. RPG Geral, Fantasia & Aventura
+  if (/^(rpg|ilha|apocalipse|bunker|selva|antartida|vulcao|espaco|submarino|piramide|mansao|alcatraz|mina|safari|naufragio|deserto|laboratorio|gladiador|espada|paintball|laser|sumo|katana|mago|cyber|mecha|tanque|navio|cauboi|ninja|viking|dragon)/.test(c)) {
+    return { c1: '#150824', c2: '#260d36', acc: '#c084fc', acc2: '#facc15', selo: 'AVENTURA & RPG', icone: '⚔️', ring: '#c084fc' };
+  }
+  return { c1: '#051a1e', c2: '#142624', acc: '#48f5c7', acc2: '#fde047', selo: 'VIPERBOT NATAL', icone: '🎄', ring: '#48f5c7' };
 }
 
 function resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria, cmdName = '') {
@@ -273,7 +297,7 @@ function gerarCardUniversalAuto({
   ${textoSvg}
   ${barSvg}
 
-  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v35 · CARD EXCLUSIVO</text>
+  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v47 · NATAL EXCLUSIVO</text>
 </svg>`;
   return svgToPng(svg);
 }
@@ -888,62 +912,52 @@ async function gerarCardCasalPerfeito({ nome1, nome2, av1Url = null, av2Url = nu
  * BANNER CARD DEDICADO PARA TODOS OS MENUS & PAINÉIS ESTRUTURADOS (v35!)
  * Dá um visual cyberpunk neon único para cada categoria (!menuadm, !menugold, !menufig, !quiz, !prefeitura, !carteirapokemon, etc.)!
  */
-async function gerarCardBannerMenuV35({ cmd = 'menu', titulo = 'Menu ViperBot', subtitulo = '', totalCmds = 0, chatJid = null }) {
+async function gerarCardBannerMenuV35({ cmd = 'menu', titulo = 'Menu ViperBot', subtitulo = '', totalCmds = 0, chatJid = null, avatarUrl = null, nomeUsuario = '' }) {
   const { c1, c2, acc, acc2, icone, catFinal } = resolverCoresCardGrupo(chatJid, '', '', '', titulo, cmd);
-  const titLimpo = limparLidsEmTexto(String(titulo || 'Menu').replace(/[*_~`]/g, '')).trim().slice(0, 36);
-  const subLimpo = limparLidsEmTexto(String(subtitulo || 'Todos os comandos com explicação abaixo!').replace(/[*_~`]/g, '')).trim().slice(0, 62);
-  await prepararEmojisTexto(titLimpo, subLimpo, icone);
+  const titLimpo = limparLidsEmTexto(String(titulo || 'Menu').replace(/[*_~`]/g, '')).trim().slice(0, 34);
+  const subLimpo = limparLidsEmTexto(String(subtitulo || 'Todos os comandos organizados por etapa abaixo!').replace(/[*_~`]/g, '')).trim().slice(0, 56);
+  const nomeLimpo = limparLidsEmTexto(String(nomeUsuario || '').replace(/[*_~`]/g, '')).trim().slice(0, 18);
+  await prepararEmojisTexto(titLimpo, subLimpo, icone, nomeLimpo);
+  const avUri = avatarUrl ? await urlToDataUri(avatarUrl) : null;
 
-  const w = 1020, h = 290;
-  const hashes = Array.from({ length: 6 }, (_, i) =>
-    `<line x1="${820 + i * 11}" y1="36" x2="${826 + i * 11}" y2="48" stroke="${acc}" stroke-opacity="0.65" stroke-width="2" />`
-  ).join('');
+  const w = 1040, h = 340;
+  const titRen = renderLinhaColoridaSvg({ texto: titLimpo, x: 168, y: 150, fontSize: fontSizeRichAuto(titLimpo, 36, 22, 24), fill: '#ffffff', fontWeight: 'bold' });
+  const subRen = renderLinhaColoridaSvg({ texto: subLimpo, x: 168, y: 194, fontSize: 18, fill: '#cbd5e1' });
+  const iconRen = renderLinhaColoridaSvg({ texto: icone || '🎄', x: 96, y: 170, fontSize: 52, fill: acc, anchor: 'middle' });
+  const seloRen = renderLinhaColoridaSvg({ texto: `${catFinal.toUpperCase().slice(0, 34)}`, x: 168, y: 98, fontSize: 15, fill: acc, fontWeight: 'bold' });
 
-  const titRen = renderLinhaColoridaSvg({ texto: titLimpo, x: 162, y: 140, fontSize: fontSizeRichAuto(titLimpo, 38, 24, 24), fill: '#ffffff', fontWeight: 'bold' });
-  const subRen = renderLinhaColoridaSvg({ texto: subLimpo, x: 162, y: 184, fontSize: 19, fill: '#cbd5e1' });
-  const iconRen = renderLinhaColoridaSvg({ texto: icone || '✦', x: 94, y: 160, fontSize: 52, fill: acc, anchor: 'middle' });
-  const seloRen = renderLinhaColoridaSvg({ texto: `${catFinal.toUpperCase().slice(0, 38)}`, x: 162, y: 86, fontSize: 16, fill: acc, fontWeight: 'bold' });
+  const avBlock = avUri
+    ? `<image href="${avUri}" x="${w - 196}" y="76" width="136" height="136" preserveAspectRatio="xMidYMid slice" clip-path="url(#mbAv)" />
+       <circle cx="${w - 128}" cy="144" r="70" fill="none" stroke="url(#mbLine)" stroke-width="5" />`
+    : `<circle cx="${w - 128}" cy="144" r="68" fill="#09212c" stroke="url(#mbLine)" stroke-width="4" />
+       <text x="${w - 128}" y="166" text-anchor="middle" fill="${acc}" font-family="${FONT_CLEAN}" font-size="56" font-weight="bold">${escRich((nomeLimpo[0] || 'V').toUpperCase())}</text>`;
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>
     <linearGradient id="mbBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${c1}" /><stop offset="100%" stop-color="${c2}" />
+      <stop offset="0%" stop-color="${c1}" /><stop offset="55%" stop-color="${c2}" /><stop offset="100%" stop-color="#041016" />
     </linearGradient>
     <linearGradient id="mbLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="${acc}" /><stop offset="100%" stop-color="${acc2}" />
+      <stop offset="0%" stop-color="${acc}" /><stop offset="50%" stop-color="#fde047" /><stop offset="100%" stop-color="${acc2}" />
     </linearGradient>
-    <pattern id="mbGrid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" />
-    </pattern>
+    <clipPath id="mbAv"><circle cx="${w - 128}" cy="144" r="68" /></clipPath>
   </defs>
-
   <rect width="${w}" height="${h}" fill="url(#mbBg)" />
-  <rect width="${w}" height="${h}" fill="url(#mbGrid)" />
-  <circle cx="920" cy="60" r="140" fill="${acc}" fill-opacity="0.16" />
-  <circle cx="90" cy="240" r="120" fill="${acc2}" fill-opacity="0.14" />
+  <rect x="20" y="20" width="${w - 40}" height="${h - 40}" rx="26" fill="#040c14" fill-opacity="0.62" stroke="url(#mbLine)" stroke-width="3" />
 
-  <polygon points="44,16 976,16 1004,44 1004,${h - 44} 976,${h - 16} 44,${h - 16} 16,${h - 44} 16,44" fill="#050811" fill-opacity="0.62" stroke="${acc}" stroke-width="4" />
-  <polygon points="52,26 968,26 992,50 992,${h - 50} 968,${h - 26} 52,${h - 26} 28,${h - 50} 28,50" fill="none" stroke="${acc}" stroke-opacity="0.3" stroke-width="1.4" />
-  ${hashes}
-
-  <!-- Left Glowing Icon Orb -->
-  <circle cx="94" cy="145" r="46" fill="#000000" fill-opacity="0.55" stroke="${acc}" stroke-width="3.5" />
+  <circle cx="96" cy="152" r="52" fill="#061822" stroke="${acc}" stroke-width="3" />
   ${iconRen.svg}
-
   ${seloRen.svg}
   ${titRen.svg}
   ${subRen.svg}
 
-  <!-- Bottom Info Pills -->
-  <rect x="162" y="212" width="180" height="34" rx="17" fill="${acc}" />
-  <text x="252" y="234" text-anchor="middle" fill="#090d16" font-family="${FONT_CLEAN}" font-size="15" font-weight="bold">!${escRich(String(cmd).toUpperCase().slice(0, 16))}</text>
+  <rect x="168" y="226" width="248" height="40" rx="20" fill="#07222b" stroke="${acc}" stroke-opacity="0.55" />
+  <text x="292" y="252" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">★ ${totalCmds ? `${totalCmds} COMANDOS` : 'EDIÇÃO DE NATAL'}</text>
 
-  ${totalCmds > 0 ? `<rect x="356" y="212" width="196" height="34" rx="17" fill="#000000" fill-opacity="0.55" stroke="${acc2}" stroke-width="1.6" />
-  <text x="454" y="234" text-anchor="middle" fill="#f8fafc" font-family="${FONT_CLEAN}" font-size="15" font-weight="bold">✦ ${totalCmds} COMANDOS</text>` : ''}
-
-  <rect x="162" y="256" width="800" height="4" rx="2" fill="url(#mbLine)" />
-  <text x="962" y="242" text-anchor="end" fill="${acc}" font-family="${FONT_CLEAN}" font-size="14" font-weight="bold">VIPERBOT v35 · GUIA VISUAL</text>
+  ${avBlock}
+  ${nomeLimpo ? `<text x="${w - 128}" y="246" text-anchor="middle" fill="#ffffff" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">${escRich(nomeLimpo)}</text>` : ''}
+  <text x="${w - 128}" y="272" text-anchor="middle" fill="${acc}" font-family="${FONT_CLEAN}" font-size="12" font-weight="bold">SOLICITADO POR VOCÊ</text>
 </svg>`;
   return svgToPng(svg);
 }
