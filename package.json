@@ -1,6 +1,6 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "48.0.0",
+  "version": "48.1.0",
   "description": "ViperBot v48.0 - Fix Desconexao 405 e Botoes Painel Web, Fix Aviso ADM/Despedida, !ssom 512x512 Rapido Sem Bordas, Filtro Mensagens Antigas 120s, Todos os 20 Kwamis 100% IA + !testaria e Painel IA Supabase",
   "main": "index.js",
   "scripts": {

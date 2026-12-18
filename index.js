@@ -629,7 +629,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v48.0 Estabilidade 24h (Zero Queda 405), Fix ADM, !ssom Turbo 512px & Todos 20 Kwamis IA Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v48.1 Estabilidade 24h (Zero Queda 405), Fix ADM, !ssom Turbo 512px & Todos 20 Kwamis IA Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
