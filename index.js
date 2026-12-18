@@ -1,3 +1,10 @@
+// Silencia apenas o dump gigante interno do libsignal ("Closing session: SessionEntry") para manter os logs do Render limpos!
+const _origConsoleInfo = console.info.bind(console);
+console.info = (...args) => {
+  if (typeof args[0] === 'string' && args[0].startsWith('Closing session:')) return;
+  return _origConsoleInfo(...args);
+};
+
 // ==============================================================================
 // PROTEÇÃO ANTI-CRASH 24h (Impede que Connection Closed / 500 / sendRetryRequest derrubem o bot!)
 // ==============================================================================
@@ -385,17 +392,39 @@ async function limparBadMacEReconectar() {
   return nLocal;
 }
 
-// Watchdog anti-socket-zumbi: a cada 3 minutos verifica se o WebSocket morreu silenciosamente!
-setInterval(() => {
+// WATCHDOG ATIVO v49 (ANTI-SOCKET-ZUMBI 24h): a cada 90s faz PING REAL no servidor do WhatsApp!
+// Detecta conexões "mortas" mesmo quando ws.readyState ainda aparece como 1!
+let falhasHeartbeatSeguidas = 0;
+setInterval(async () => {
   if (resetEmAndamento || reconectando) return;
-  if (botState.conectado && sockAtual) {
-    const wsState = sockAtual.ws?.readyState;
-    if (wsState !== undefined && wsState !== 1) {
-      console.log(`⚠️ [WATCHDOG] WebSocket zumbi detectado (readyState=${wsState}). Reconectando automaticamente...`);
-      reconectarSocketLimpo('Watchdog WebSocket zumbi').catch(() => {});
+  if (!sockAtual) return;
+
+  const wsState = sockAtual.ws?.readyState;
+  if (botState.conectado && wsState !== undefined && wsState !== 1) {
+    console.log(`⚠️ [WATCHDOG v49] WebSocket fechado (readyState=${wsState}). Reconectando imediatamente...`);
+    falhasHeartbeatSeguidas = 0;
+    reconectarSocketLimpo('Watchdog WebSocket fechado').catch(() => {});
+    return;
+  }
+
+  if (botState.conectado && typeof sockAtual.query === 'function') {
+    try {
+      await Promise.race([
+        sockAtual.query({ tag: 'iq', attrs: { to: '@s.whatsapp.net', type: 'get', xmlns: 'w:p' } }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('iq_ping_timeout')), 12000))
+      ]);
+      falhasHeartbeatSeguidas = 0;
+    } catch (e) {
+      falhasHeartbeatSeguidas += 1;
+      console.log(`⚠️ [HEARTBEAT v49] Ping ativo falhou (${falhasHeartbeatSeguidas}/2): ${e.message}`);
+      if (falhasHeartbeatSeguidas >= 2) {
+        falhasHeartbeatSeguidas = 0;
+        console.log('🩺 [AUTO-RECONEXÃO v49] Socket zumbi confirmado após 2 falhas de ping — reconectando limpo (mantendo sessão)!');
+        reconectarSocketLimpo('Heartbeat ativo falhou 2x (socket zumbi)').catch(() => {});
+      }
     }
   }
-}, 3 * 60 * 1000);
+}, 90 * 1000);
 
 botState.reconectarFn = () => reconectarSocketLimpo('Reconexão solicitada pelo Painel Web');
 botState.resetarSessaoFn = () => resetarSessaoEReconectar('Reset solicitado pelo Painel Web');
@@ -629,7 +658,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v48.1 Estabilidade 24h (Zero Queda 405), Fix ADM, !ssom Turbo 512px & Todos 20 Kwamis IA Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v49.0 Estabilidade 24h (Zero Queda 405), Fix ADM, !ssom Turbo 512px & Todos 20 Kwamis IA Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -1177,37 +1206,36 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           }
         }
 
-        // 3. COMANDO NÃO EXISTE -> Com proteção anti-spam (máx 1 aviso a cada 45s por usuário)!
+        // 3. COMANDO NÃO EXISTE -> SEMPRE responde com texto decorado estilo Ficha + sugestões clicáveis/copiáveis (100% visível em todos os WhatsApps!)
         if (!executado) {
           if (!podeResponderComandoInvalido(from, sender)) return;
           await sock.sendMessage(from, { react: { text: '❓', key: msg.key } }).catch(() => {});
           const parecidas = sugerirComandosParecidos(cmd, COMANDOS_PARA_SUGESTAO, 4);
+          const { emojiParaComando } = require('./utils/menuFormatterV47');
 
           if (parecidas.length) {
-            const listaSug = parecidas.map(s => `│♪│ ✦ *${prefUsado}${s}* — _${descreverComando(s)}_`).join('\n');
-            const botoes = parecidas.slice(0, 3).map(s => botaoRapido(`✦ ${prefUsado}${s}`, `${prefUsado}${s}`));
-            botoes.push(botaoRapido('◈ Abrir Menu', `${prefUsado}menu`));
-
-            await enviarInterativo(sock, from, msg, {
-              bodyText: decorarNatal(
-                'Comando Não Encontrado',
-                `✕ O comando *${prefUsado}${cmd}* não existe.\n\n◈ *Você quis dizer algum destes?*\n${listaSug}\n\n› Toque em um botão abaixo ou digite *${prefUsado}ajuda*!`
-              ),
-              footerText: `© ${pers.nomeBot}`,
-              buttons: botoes
-            });
+            const listaSug = parecidas.map((s, idxS) =>
+              `┃ ${emojiParaComando(s, 'sass', idxS)} ✧ *${prefUsado}${s}* — _${descreverComando(s)}_`
+            ).join('\n');
+            const textoSug =
+              `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 ❓ 🩵 ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` +
+              `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *𝓒𝓸𝓶𝓪𝓷𝓭𝓸 𝓝𝓪̃𝓸 𝓔𝓷𝓬𝓸𝓷𝓽𝓻𝓪𝓭𝓸* !\n` +
+              `ꐎꐎ ☾ ︵͡⌒ ﹗ ⊹ O comando *${prefUsado}${cmd}* não existe.\n\n` +
+              `ꫂ᷼ ♱ᩙ ࡙ ✨ *𝓥𝓸𝓬𝓮̂ 𝓺𝓾𝓲𝓼 𝓭𝓲𝔃𝓮𝓻 𝓪𝓵𝓰𝓾𝓶 𝓭𝓮𝓼𝓽𝓮𝓼?* ˚\n` +
+              `┏━────╯🩵╰────━┓\n` +
+              `${listaSug}\n` +
+              `┗━────╮🫧╭────━┛\n\n` +
+              `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝\n` +
+              `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ _Digite *${prefUsado}menu* ou *${prefUsado}menuweb* para ver tudo!_ ( ˘͈ ᵕ ˘͈ )🩵`;
+            await sock.sendMessage(from, { text: textoSug }, { quoted: msg });
           } else {
-            await enviarInterativo(sock, from, msg, {
-              bodyText: decorarNatal(
-                'Comando Não Encontrado',
-                `✕ O comando *${prefUsado}${cmd}* não existe.\n› Abra *${prefUsado}menu* ou *${prefUsado}ajuda* para ver todas as categorias organizadas!`
-              ),
-              footerText: `© ${pers.nomeBot}`,
-              buttons: [
-                botaoRapido('◈ Abrir Menu', `${prefUsado}menu`),
-                botaoRapido('✦ Ver Ajuda', `${prefUsado}ajuda`)
-              ]
-            });
+            const textoVazio =
+              `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 ❓ 🩵 ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` +
+              `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *𝓒𝓸𝓶𝓪𝓷𝓭𝓸 𝓝𝓪̃𝓸 𝓔𝓷𝓬𝓸𝓷𝓽𝓻𝓪𝓭𝓸* !\n` +
+              `ꐎꐎ ☾ ︵͡⌒ ﹗ ⊹ O comando *${prefUsado}${cmd}* não existe.\n` +
+              `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ Abra *${prefUsado}menu*, *${prefUsado}menuweb* ou pergunte com *${prefUsado}bot*!\n\n` +
+              `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝`;
+            await sock.sendMessage(from, { text: textoVazio }, { quoted: msg });
           }
         }
       } catch (err) {

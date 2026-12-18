@@ -15,4 +15,4 @@ RUN npm install --omit=dev
 COPY . .
 
 EXPOSE 10000
-CMD ["node", "index.js"]
+CMD ["node", "--max-old-space-size=384", "index.js"]

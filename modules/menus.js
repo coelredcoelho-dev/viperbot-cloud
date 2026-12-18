@@ -811,13 +811,12 @@ async function handleMenus(cmd, ctx) {
       return `┏━────╯❄️╰────━┓\n*┣━━「 ${g.tit} 」*\n┃\n${linhas}\n┗━────╮❄️╭────━┛`;
     }).join('\n');
     const corpo =
-      `╔═════ ∘◦ 🎄 ◦∘ ═════╗\n` +
-      `        𝐕𝐈𝐏𝐄𝐑𝐁𝐎𝐓 · 𝐍𝐀𝐓𝐀𝐋\n` +
-      `╚═════ ∘◦ 🎄 ◦∘ ═════╝\n` +
-      `🎅 *Todas as Categorias Organizadas (${CATEGORIAS.length})*\n\n` +
+      `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 🎄 🩵 ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` +
+      `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *𝓣𝓸𝓭𝓪𝓼 𝓪𝓼 𝓒𝓪𝓽𝓮𝓰𝓸𝓻𝓲𝓪𝓼* ! 🫧\n` +
+      `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ ꒰ *${CATEGORIAS.length} ᴍᴇɴᴜs* ꒱ 🩵 ₊\n\n` +
       `${blocos}\n\n` +
-      `͝ ⏝ ‿ ︶ 🍬 🍪 ︶ ‿ ⏝ ͝\n` +
-      `💡 _Digite qualquer *${pref}menu...* acima ou abra *${pref}menuweb*!_`;
+      `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝\n` +
+      `ꐎꐎ ☾ ︵͡⌒ ﹗ ⊹ _Digite qualquer *${pref}menu...* acima ou abra *${pref}menuweb*!_ ( ˘͈ ᵕ ˘͈ )🩵`;
 
     await enviarInterativo(sock, from, msg, {
       bodyText: corpo,
@@ -834,13 +833,19 @@ async function handleMenus(cmd, ctx) {
   if (CAT_MAP.has(cmd)) {
     const cat = CAT_MAP.get(cmd);
     const unicos = [...new Set(cat.lista)];
+    let kwamiUser = 'sass';
+    try {
+      const idUsr = require('./identidadeMiraculous').getIdentidade(sender, pushName, from);
+      if (idUsr?.kwamiId) kwamiUser = idUsr.kwamiId;
+    } catch {}
     const msgCompleta = formatarMenuOrganizadoPorEtapas({
       catCmd: cmd,
       nomeCat: cat.nome,
       subCat: cat.sub,
       listaCmds: unicos,
       pref,
-      descreverFn: descreverComando
+      descreverFn: descreverComando,
+      kwamiId: kwamiUser
     });
 
     // Busca foto de perfil de quem solicitou o menu para colocar no Banner Natalino!

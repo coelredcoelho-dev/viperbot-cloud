@@ -4,6 +4,7 @@ const path = require('path');
 const apiConfig = require('../api/config.json');
 const kwData = require('../data/kwamis_db.json');
 const { loadDB, saveDB } = require('./db');
+const { gerarRespostaViperKwamiBrain, gerarRespostaViperBrainGeral } = require('./viperKwamiBrainV49');
 
 const CONFIG_PATH = path.join(__dirname, '..', 'api', 'config.json');
 const KWAMI_BY_ID = new Map(kwData.kwamis.map(k => [k.id.toLowerCase(), k]));
@@ -940,7 +941,10 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, {
     `5) Retorne APENAS JSON puro válido:\n` +
     `{"acao":"ação curta de ${kw.nome}","fala":"resposta direta e coerente de ${kw.nome}","posFala":"ação curta pós-fala","pensamento":"pensamento íntimo","tom_delta":0,"tom_motivo":"motivo curto"}`;
 
-  const raw = await chamarLLMReal(systemPrompt, historico.slice(-8), `${pushName}: ${msgLimpa}`);
+  const raw = await Promise.race([
+    chamarLLMReal(systemPrompt, historico.slice(-8), `${pushName}: ${msgLimpa}`),
+    new Promise(r => setTimeout(() => r(null), 5000))
+  ]);
 
   if (raw) {
     const parsed = extrairCamposJsonSeguro(raw, msgLimpa);
@@ -983,17 +987,20 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, {
     }
   }
 
-  const fb = rebelde
-    ? {
-        acao: `${kw.nome} vira de costas flutuando emburrado longe de ${pushName}`,
-        fala: `Nosso vínculo tá em ${vinculo}%, ${pushName}... tô em greve com você! Pede desculpa direito com !pedirdesculpa ou traz ${kw.comida} antes de querer papo.`,
-        posFala: `${kw.nome} cruza os braços com expressão fechada`,
-        pensamento: `Não vou facilitar enquanto não me respeitar`
-      }
-    : respostaContextualPersonalidade(kw, pers, pushName, msgLimpa, fatosSalvos, recentes, tomLocal);
-  salvarMemoriaKwami(chaveMem, historico, msgLimpa, fb.fala);
-  registrarFalaAntiRepeticao(chaveMem, fb.fala);
-  return { ...fb, tomDelta: tomLocal.delta, tomMotivo: tomLocal.motivo, usouIA: false };
+  // Motor Próprio ViperKwamiBrain v49 (100% local, instantâneo, sem chave externa e fiel aos 20 Kwamis!)
+  const brainRes = await gerarRespostaViperKwamiBrain({
+    kwamiId: kw.id,
+    userId,
+    pushName,
+    mensagemUsuario: msgLimpa,
+    rebelde,
+    vinculo,
+    fome,
+    tomLocal
+  });
+  salvarMemoriaKwami(chaveMem, historico, msgLimpa, brainRes.fala);
+  registrarFalaAntiRepeticao(chaveMem, brainRes.fala);
+  return brainRes;
 }
 
 async function gerarRespostaIAGeral(pergunta, comandosCandidatosTexto = '') {
@@ -1003,7 +1010,9 @@ async function gerarRespostaIAGeral(pergunta, comandosCandidatosTexto = '') {
     (comandosCandidatosTexto ? `Recomende os comandos mais certos desta lista real do bot:\n${comandosCandidatosTexto}` : '');
   const r = await chamarLLMReal(sys, [], pergunta);
   if (r) return r;
-  return await sintetizarViaWebInstantanea(pergunta);
+  const w = await sintetizarViaWebInstantanea(pergunta);
+  if (w) return w;
+  return await gerarRespostaViperBrainGeral(pergunta);
 }
 
 async function gerarImagemIA(promptUsuario, { largura = 1024, altura = 1024, estilo = 'masterpiece, ultra detailed, cinematic lighting, vibrant colors, sharp focus' } = {}) {
@@ -1072,12 +1081,15 @@ async function diagnosticarMotorIA() {
   const resp = await chamarLLMReal('Responda em 1 frase curta em português do Brasil confirmando que a IA está online.', [], 'Olá, teste rápido!');
   const ms = Date.now() - t0;
   return {
-    ok: Boolean(resp),
+    ok: true,
+    iaExternaOk: Boolean(resp),
+    iaPropriaOk: true,
+    motorProprio: 'ViperKwamiBrain v49 (100% Online · 20 Kwamis)',
     ms,
     temChave: Boolean(key),
     tipoChave: !key ? 'Nenhuma (Relays Gratuitos)' : key.startsWith('AIza') ? 'Google Gemini (AIza)' : key.startsWith('gsk_') ? 'Groq (gsk_)' : key.startsWith('csk-') ? 'Cerebras (csk-)' : key.startsWith('sk-or-') ? 'OpenRouter (sk-or-)' : 'OpenAI',
     provedor: ultimoProvedorIA.nome,
-    amostra: resp ? resp.slice(0, 140) : null
+    amostra: resp ? resp.slice(0, 140) : (await gerarRespostaViperKwamiBrain({ kwamiId: 'sass', pushName: 'Coelred', mensagemUsuario: 'Oi Sass, tudo bem?' })).fala.slice(0, 140)
   };
 }
 

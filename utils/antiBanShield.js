@@ -161,7 +161,7 @@ function podeResponderComandoInvalido(from, sender) {
   const k = `${from}:${limparNumero(sender)}`;
   const agora = Date.now();
   const ult = avisoInvalidoCd.get(k) || 0;
-  if (agora - ult < 45000) return false;
+  if (agora - ult < 4000) return false;
   avisoInvalidoCd.set(k, agora);
   return true;
 }

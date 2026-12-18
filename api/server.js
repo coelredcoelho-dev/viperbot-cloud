@@ -113,7 +113,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v48.1 · Estabilidade 24h, Fix ADM, !ssom Turbo & Kwamis IA</h1>
+  <h1>🐍 ViperBot v49 · IA Própria 20 Kwamis, Anti-Queda 24h & Menus Ficha</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -519,6 +519,48 @@ async function handleRequest(req, res) {
   }
 
   // ==================== API REST FUNCIONAL v43 (IA, BUSCA WEB, TIKTOK, KWAMIS & COMANDOS!) ====================
+  // ==================== API PRÓPRIA VIPER-IA v49 (100% LOCAL · 20 KWAMIS · ZERO DEPENDÊNCIA EXTERNA!) ====================
+  if (rota === '/api/viper-ia/status' && req.method === 'GET') {
+    const { KWAMI_VOICES } = require('../utils/viperKwamiBrainV49');
+    return enviarJson(res, 200, {
+      ok: true,
+      engine: 'ViperKwamiBrain v49 (IA Própria 100% Local)',
+      online: true,
+      kwamisDisponiveis: Object.keys(KWAMI_VOICES),
+      totalKwamis: Object.keys(KWAMI_VOICES).length,
+      uptimeSegundos: Math.floor(process.uptime())
+    });
+  }
+
+  if (rota === '/api/viper-ia/kwami' && (req.method === 'GET' || req.method === 'POST')) {
+    const body = req.method === 'POST' ? await lerJsonBody(req) : {};
+    const kwamiId = String(urlObj.searchParams.get('kwami') || body?.kwami || 'sass').toLowerCase().trim();
+    const mensagem = String(urlObj.searchParams.get('msg') || urlObj.searchParams.get('q') || body?.msg || 'Oi, tudo bem?').trim();
+    const nome = String(urlObj.searchParams.get('nome') || body?.nome || 'Portador').trim();
+    try {
+      const { gerarRespostaViperKwamiBrain } = require('../utils/viperKwamiBrainV49');
+      const { avaliarTomMensagem } = require('../utils/kwamiAI');
+      const tomLocal = avaliarTomMensagem(mensagem, kwamiId);
+      const r = await gerarRespostaViperKwamiBrain({ kwamiId, userId: `api_${nome}`, pushName: nome, mensagemUsuario: mensagem, tomLocal });
+      return enviarJson(res, 200, { ok: true, kwami: kwamiId, ...r });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message });
+    }
+  }
+
+  if (rota === '/api/viper-ia/chat' && (req.method === 'GET' || req.method === 'POST')) {
+    const body = req.method === 'POST' ? await lerJsonBody(req) : {};
+    const q = String(urlObj.searchParams.get('q') || urlObj.searchParams.get('msg') || body?.q || body?.msg || '').trim();
+    if (!q) return enviarJson(res, 400, { ok: false, erro: 'Informe ?q=sua_pergunta' });
+    try {
+      const { gerarRespostaViperBrainGeral } = require('../utils/viperKwamiBrainV49');
+      const resposta = await gerarRespostaViperBrainGeral(q);
+      return enviarJson(res, 200, { ok: true, motor: 'ViperBrain v49 (IA Própria)', pergunta: q, resposta });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message });
+    }
+  }
+
   if (rota === '/api/comandos' && req.method === 'GET') {
     const q = (urlObj.searchParams.get('q') || '').toLowerCase().trim();
     let catsRaw = [];
@@ -637,7 +679,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v48.1 Cloud',
+      bot: 'ViperBot v49 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
