@@ -110,7 +110,7 @@ function iniciarWatchdogAutoCura({ limparBadMacFn, reconectarFn, limparCachesExt
     const curErr = Number(botState.errosDecrypt || 0);
     if (ultimoDecryptCheck && (agora - ultimoDecryptCheck <= 150000)) {
       const delta = curErr - ultimoDecryptCount;
-      if (delta >= 14 && botState.conectado && (agora - ultimoAutoBadMacTs > 10 * 60 * 1000)) {
+      if (delta >= 22 && botState.conectado && (agora - ultimoAutoBadMacTs > 15 * 60 * 1000)) {
         ultimoAutoBadMacTs = agora;
         healStats.autoBadMacFixes++;
         logHeal(`Surto de ${delta} erros CIPHERTEXT detectado — limpando sender-keys automaticamente!`);

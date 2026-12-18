@@ -211,10 +211,18 @@ async function processarEntradaSaidaGrupo(sock, update) {
   const { id: from, participants, action } = update || {};
   if (!from || !Array.isArray(participants) || !participants.length) return;
 
+  // IMPORTANTE v48: separa corretamente ENTRADA (add), SAÍDA (remove/leave) e PROMOÇÃO A ADM (promote)!
+  // Nunca mais envia "Até Breve / saiu do grupo" quando alguém vira ADM ou perde ADM!
   const { pers, auto } = getGroupSettings(from);
-  if (action === 'add' && !auto.autoBoasVindas) return;
-  if (action === 'remove' && !auto.autoDespedida) return;
+  const ehEntrada = action === 'add';
+  const ehSaida = action === 'remove' || action === 'leave';
+  const ehPromocao = action === 'promote';
 
+  if (!ehEntrada && !ehSaida && !ehPromocao) return; // demote / outros eventos ignorados silenciosamente!
+  if (ehEntrada && !auto.autoBoasVindas) return;
+  if (ehSaida && !auto.autoDespedida) return;
+
+  const { resolverNomeLimpo, limparNumero } = require('../utils/jidResolver');
   let nomeGrupo = 'Nosso Grupo';
   let totalMembros = 1;
   try {
@@ -224,16 +232,32 @@ async function processarEntradaSaidaGrupo(sock, update) {
   } catch {}
 
   for (const jid of participants) {
-    const num = jid.split('@')[0];
+    const num = limparNumero(jid) || String(jid || '').split('@')[0];
+    const nomeLimpo = resolverNomeLimpo(jid, num);
     const tag = `@${num}`;
-    const modelo = action === 'add' ? pers.bemvindoMsg : pers.despedidaMsg;
-    const textoFinal = modelo.replace(/\{user\}/g, tag).replace(/\{grupo\}/g, nomeGrupo);
-    const caption = decorarNatal(action === 'add' ? 'Bem-Vindo(a)!' : 'Até Breve!', textoFinal, '', from);
+
     try {
-      if (action === 'add') {
+      // 1. PROMOÇÃO A ADM (mensagem própria e elegante!)
+      if (ehPromocao) {
+        const msgAdm = decorarNatal(
+          '👑 Novo(a) Administrador(a)!',
+          `✨ ${tag} (*${nomeLimpo}*) agora se tornou *Administrador(a)* de *${nomeGrupo}*!\n🎄 Parabéns pela confiança e pelo cargo!`,
+          '',
+          from
+        );
+        await sock.sendMessage(from, { text: msgAdm, mentions: [jid] });
+        continue;
+      }
+
+      // 2. BOAS-VINDAS (add) OU DESPEDIDA REAL (remove / leave)
+      const modelo = ehEntrada ? pers.bemvindoMsg : pers.despedidaMsg;
+      const textoFinal = modelo.replace(/\{user\}/g, tag).replace(/\{grupo\}/g, nomeGrupo);
+      const caption = decorarNatal(ehEntrada ? 'Bem-Vindo(a)!' : 'Até Breve!', textoFinal, '', from);
+
+      if (ehEntrada) {
         let avatarUrl = null;
         try { avatarUrl = await sock.profilePictureUrl(jid, 'image'); } catch {}
-        const card = await gerarCardBoasVindas({ nome: num, avatarUrl, nomeGrupo, totalMembros });
+        const card = await gerarCardBoasVindas({ nome: nomeLimpo, avatarUrl, nomeGrupo, totalMembros });
         if (card) {
           await sock.sendMessage(from, { image: card, caption, mentions: [jid] });
           continue;

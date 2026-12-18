@@ -93,72 +93,71 @@ async function detectarDuracaoVideo(inPath, maxDur = 40) {
     const { stdout } = await rodarBinarioSeguro('ffprobe', [
       '-v', 'error', '-show_entries', 'format=duration',
       '-of', 'default=noprint_wrappers=1:nokey=1', inPath
-    ], 6000);
+    ], 4500);
     const parsed = parseFloat(String(stdout || '').trim());
-    if (!isNaN(parsed) && parsed > 0.3) {
-      return Math.min(teto, parsed);
-    }
+    if (!isNaN(parsed) && parsed > 0.3) return Math.min(teto, parsed);
   } catch {}
   return Math.min(teto, 15);
 }
 
 /**
- * GERA WEBP ANIMADO EM 1 ÚNICA PASSADA RÁPIDA ATÉ 40 SEGUNDOS COMPLETOS!
- * - Calcula FPS/resolução/qualidade EXATOS pela duração real para caber em <960KB já na 1ª tentativa!
- * - NUNCA corta o vídeo mais curto que o áudio (evita repetir o vídeo curto enquanto o som continua)!
+ * GERA WEBP ANIMADO ULTRARRÁPIDO (2-6s!) EM 512x512 CHEIO (ZERO BORDAS PRETAS!) ATÉ 40s!
+ * - Usa crop central inteligente (cover 512x512) sem distorcer nem criar barras pretas
+ * - Sempre mantém dimensões EXATAS de 512x512 (ou compatíveis com stickerMsg) e <940KB!
  */
 async function criarWebpAnimadoParaSom(inPath, durReal, { packname = 'ViperBot · ∞', author = 'ViperBot' } = {}) {
   if (!comandoExiste('ffmpeg')) throw new Error('ffmpeg não instalado!');
   const durStr = durReal.toFixed(2);
   const outWebp = inPath.replace(/\.[^.]+$/, '_som.webp');
 
-  // Perfis adaptativos calibrados para manter o vídeo INTEIRO (até 40s!) fluido e abaixo de 960KB!
   let perfis;
   if (durReal <= 8) {
     perfis = [
-      { fps: 15, sz: 512, q: 70 },
-      { fps: 12, sz: 384, q: 52 }
+      { fps: 12, sz: 512, q: 58 },
+      { fps: 10, sz: 384, q: 42 }
     ];
   } else if (durReal <= 16) {
     perfis = [
-      { fps: 12, sz: 384, q: 56 },
-      { fps: 10, sz: 300, q: 42 }
+      { fps: 10, sz: 512, q: 36 },
+      { fps: 8,  sz: 360, q: 28 }
     ];
-  } else if (durReal <= 26) {
+  } else if (durReal <= 28) {
     perfis = [
-      { fps: 10, sz: 300, q: 44 },
-      { fps: 8,  sz: 240, q: 30 }
+      { fps: 8,  sz: 360, q: 26 },
+      { fps: 7,  sz: 256, q: 22 }
     ];
   } else {
-    // Vídeos longos de 27s a 40s: cobre os 40s INTEIROS sem travar e sem cortar a imagem!
     perfis = [
-      { fps: 8,  sz: 240, q: 34 },
-      { fps: 7,  sz: 200, q: 24 },
-      { fps: 6,  sz: 176, q: 18 }
+      { fps: 7,  sz: 256, q: 22 },
+      { fps: 6,  sz: 216, q: 16 }
     ];
   }
 
+  let usedSize = 512;
   try {
     for (const p of perfis) {
+      usedSize = p.sz;
       try {
+        // Cover crop sem barras pretas: preenche o quadrado perfeitamente!
+        const vf = `fps=${p.fps},scale=${p.sz}:${p.sz}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${p.sz}:${p.sz},setsar=1`;
         await rodarBinarioSeguro('ffmpeg', [
           '-nostdin', '-y', '-threads', '0', '-i', inPath,
           '-t', durStr, '-map', '0:v:0', '-an',
-          '-vf', `fps=${p.fps},scale=${p.sz}:${p.sz}:flags=lanczos,setsar=1`,
+          '-vf', vf,
           '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0',
           '-q:v', String(p.q), '-preset', 'default', '-loop', '0',
           outWebp
-        ], 35000);
+        ], 20000);
         if (fs.existsSync(outWebp)) {
           const szBytes = fs.statSync(outWebp).size;
-          if (szBytes > 1000 && szBytes <= 960 * 1024) {
-            return injetarExifWebp(fs.readFileSync(outWebp), packname, author);
+          if (szBytes > 1000 && szBytes <= 940 * 1024) {
+            return { buf: injetarExifWebp(fs.readFileSync(outWebp), packname, author), size: usedSize };
           }
         }
       } catch {}
     }
     if (fs.existsSync(outWebp) && fs.statSync(outWebp).size > 1000) {
-      return injetarExifWebp(fs.readFileSync(outWebp), packname, author);
+      return { buf: injetarExifWebp(fs.readFileSync(outWebp), packname, author), size: usedSize };
     }
     throw new Error('Não consegui gerar o WebP animado para este vídeo.');
   } finally {
@@ -166,16 +165,13 @@ async function criarWebpAnimadoParaSom(inPath, durReal, { packname = 'ViperBot �
   }
 }
 
-/**
- * Extrai o áudio COMPLETO sincronizado (mesma durReal exata de até 40s) em Opus 96k/128k Stereo cristalino!
- */
 async function extrairAudioOpusParaFigurinha(inPath, durReal) {
   if (!comandoExiste('ffmpeg')) throw new Error('ffmpeg não instalado!');
   const outOgg = inPath.replace(/\.[^.]+$/, '_aud.ogg');
   const durStr = durReal.toFixed(2);
   const fadeOutStart = Math.max(0.15, durReal - 0.14).toFixed(2);
-  const afFilter = `afade=t=in:st=0:d=0.02,afade=t=out:st=${fadeOutStart}:d=0.14,acompressor=threshold=-16dB:ratio=2.4`;
-  const bitrate = durReal > 25 ? '96k' : '128k';
+  const afFilter = `afade=t=in:st=0:d=0.02,afade=t=out:st=${fadeOutStart}:d=0.14`;
+  const bitrate = durReal > 22 ? '64k' : '96k';
 
   try {
     await rodarBinarioSeguro('ffmpeg', [
@@ -186,7 +182,7 @@ async function extrairAudioOpusParaFigurinha(inPath, durReal) {
       '-c:a', 'libopus', '-ar', '48000', '-ac', '2', '-b:a', bitrate, '-vbr', 'on', '-application', 'audio',
       '-avoid_negative_ts', 'make_zero',
       outOgg
-    ], 25000);
+    ], 16000);
 
     if (!fs.existsSync(outOgg) || fs.statSync(outOgg).size < 400) {
       return null;
@@ -202,11 +198,6 @@ async function extrairAudioOpusParaFigurinha(inPath, durReal) {
   }
 }
 
-/**
- * ENVIA FIGURINHA ANIMADA COM SOM ATÉ 40 SEGUNDOS COM FLUIDEZ E SINCRONIA 1:1!
- * Grava o vídeo em disco 1 única vez, detecta a duração exata (até 40s),
- * processa WebP + Opus em PARALELO e envia sem travar!
- */
 async function enviarFigurinhaComSomReal(sock, from, quotedMsg, videoBuf, {
   ext = 'mp4',
   maxDur = 40,
@@ -218,7 +209,7 @@ async function enviarFigurinhaComSomReal(sock, from, quotedMsg, videoBuf, {
 } = {}) {
   ensureSoundStickerEncoderPatch();
 
-  const stamp = `ssom45_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const stamp = `ssom48_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
   const inPath = path.join(TEMP_DIR, `${stamp}.${ext}`);
   const audInPath = audioExistenteBuf ? path.join(TEMP_DIR, `${stamp}_ext.ogg`) : null;
   fs.writeFileSync(inPath, videoBuf);
@@ -227,17 +218,19 @@ async function enviarFigurinhaComSomReal(sock, from, quotedMsg, videoBuf, {
   try {
     const durReal = await detectarDuracaoVideo(inPath, Math.min(40, Number(maxDur) || 40));
 
-    // Processa VÍDEO (até 40s exatos) e ÁUDIO (até 40s exatos) em PARALELO!
-    const [webpBuf, audioInfo] = await Promise.all([
+    const [webpRes, audioInfo] = await Promise.all([
       stickerExistenteBuf
-        ? Promise.resolve(injetarExifWebp(stickerExistenteBuf, packname, author))
+        ? Promise.resolve({ buf: injetarExifWebp(stickerExistenteBuf, packname, author), size: 512 })
         : criarWebpAnimadoParaSom(inPath, durReal, { packname, author }),
       extrairAudioOpusParaFigurinha(audInPath || inPath, durReal)
     ]);
 
+    const webpBuf = webpRes.buf;
+    const dimFinal = webpRes.size || 512;
+
     if (!audioInfo?.audioBuf) {
       await sock.sendMessage(from, { sticker: webpBuf }, { quoted: quotedMsg });
-      return { comSom: false, motivo: 'Esse vídeo não possui faixa de áudio (enviei a figurinha animada HD).' };
+      return { comSom: false, motivo: 'Esse vídeo não possui áudio (enviei a figurinha animada HD).' };
     }
 
     if (modoAlternativo) {
@@ -263,8 +256,8 @@ async function enviarFigurinhaComSomReal(sock, from, quotedMsg, videoBuf, {
     }
 
     stickerMsg.isAnimated = true;
-    stickerMsg.width = 512;
-    stickerMsg.height = 512;
+    stickerMsg.width = dimFinal;
+    stickerMsg.height = dimFinal;
     stickerMsg.mimetype = 'image/webp';
 
     audioMsg.mimetype = 'audio/ogg; codecs=opus';

@@ -48,14 +48,19 @@ async function handleKwami(cmd, ctx) {
 
 
   if (cmd === 'falarluka') {
+    const { chamarLLMReal } = require('../utils/kwamiAI');
+    const frasePedido = args.join(' ').trim() || `Oi Luka, me dá uma palavra calma hoje!`;
+    const sysLuka = 'Você é Luka Couffaine (Miraculous Ladybug): músico sereno, empático, profundo e observador. Responda em 2 frases naturais em português do Brasil sem clichês.';
+    const falaLukaIA = (await chamarLLMReal(sysLuka, [], `${pushName}: ${frasePedido}`))
+      || `Ei, ${pushName}... escuta o ritmo do que você tá sentindo antes de apressar o próximo acorde.`;
     const placaLuka = montarPlacaSimih({
       cabecalho: `🎸 *${estilizarBoldItalic('Luka Couffaine')}* 🎶`,
-      citacao: `Cada coração tem sua própria melodia; basta aprender a ouvir`,
-      simbolosLinha: `🎸 🎶 🐍 🌊`,
-      acao: `${pushName} dedilha suavemente as cordas da guitarra enquanto a brisa passa pelo convés`,
-      fala: `Ei, ${pushName}... escute o ritmo do momento antes de decidir o próximo passo`,
-      posFala: `Luka sorri calmo e deixa a última nota ecoar sobre as águas serenas`,
-      pensamento: `Toda melodia encontra o seu tempo certo de ressoar`
+      citacao: `Cada coração tem sua própria melodia`,
+      simbolosLinha: `🎸 🎶 ❄️ 🐍`,
+      acao: `Luka apoia a guitarra no colo e olha para ${pushName} com atenção serena`,
+      fala: falaLukaIA,
+      posFala: `Luka dedilha um acorde suave deixando a nota ecoar pelo convés`,
+      pensamento: `Cada conversa tem a sua própria música`
     });
     await sock.sendMessage(from, { text: placaLuka }, { quoted: msg });
     return true;
@@ -111,17 +116,17 @@ async function handleKwami(cmd, ctx) {
     }
   }
 
-  // 2. COMIDAS DE KWAMI (25 cmds)
+  // 2. COMIDAS DE KWAMI (25 cmds — com reação REAL por IA do Kwami + controle 1x/dia!)
   if (comMap.has(cmd)) {
     const c = comMap.get(cmd);
-    st.energia = Math.min(100, st.energia + c.energia);
-    st.fome = Math.min(100, st.fome + c.energia);
-    st.vinculo = Math.min(100, st.vinculo + 5);
+    st.energia = Math.min(100, (st.energia || 80) + c.energia);
+    st.fome = 0;
+    st.saciedade = 100;
+    st.alimentadoNoDia = new Date().toISOString().slice(0, 10);
+    st.vinculo = Math.min(100, (st.vinculo || 55) + 5);
     saveDB('kwamis_users', db);
-    await enviarComMidiaKwami(sock, from, msg, kw.id, decorarNatal(
-      `🍪 LANCHE MÁGICO: ${c.nome}`,
-      `🦋 *${kw.nome}* comeu *${c.nome}* flutuando feliz em volta da árvore de Natal!\n🔋 Energia: ${st.energia}% | 🍽️ Saciedade: ${st.fome}% | ❤️ Vínculo: ${st.vinculo}%`
-    ));
+    const { placa } = await montarFalaKwamiComIA(sender, pushName, `Toma esse lanche de ${c.nome} que eu trouxe pra você!`, kw.id, from);
+    await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
     return true;
   }
 
@@ -208,14 +213,12 @@ async function handleKwami(cmd, ctx) {
       return true;
     }
 
-    st.vinculo = Math.min(100, st.vinculo + 4);
+    st.vinculo = Math.min(100, (st.vinculo || 55) + 3);
     saveDB('kwamis_users', db);
-    await sock.sendMessage(from, {
-      text: decorarNatal(
-        `🦋 ${acao.nome.toUpperCase()}`,
-        `✨ *${pushName}* e *${kw.nome}* (${kw.miraculous}) executaram: *${acao.nome}*!\n🔋 Energia: ${st.energia}% | ❤️ Vínculo: ${st.vinculo}% | 🍪 Favorita: ${kw.comida}`
-      )
-    }, { quoted: msg });
+    const extraTxt = args.join(' ').trim();
+    const promptAcao = extraTxt ? `${acao.nome}: ${extraTxt}` : `Estou fazendo a interação "${acao.nome}" com você agora!`;
+    const { placa } = await montarFalaKwamiComIA(sender, pushName, promptAcao, kw.id, from);
+    await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
     return true;
   }
 

@@ -3,7 +3,7 @@ const path = require('path');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal } = require('../utils/natal');
-const { chamarLLMReal } = require('../utils/kwamiAI');
+const { chamarLLMReal, diagnosticarMotorIA } = require('../utils/kwamiAI');
 const { descreverComando } = require('../utils/descriptions');
 const { verificarAdmin } = require('./personalizar');
 const { gerarCardUniversalAuto } = require('../utils/cardsV23');
@@ -13,7 +13,7 @@ const MENUS_GIFS_DIR = path.join(__dirname, '..', 'assets', 'menus_gifs');
 if (!fs.existsSync(MENUS_GIFS_DIR)) fs.mkdirSync(MENUS_GIFS_DIR, { recursive: true });
 
 const ALL_BOT_IA_V23_COMMANDS = [
-  'bot', 'ajudaia', 'perguntar',
+  'bot', 'ajudaia', 'perguntar', 'testaria',
   'restringircomando', 'liberarcomando', 'restringircategoria', 'liberarcategoria', 'verrestricoes', 'limparrestricoes',
   'autocard', 'autocardon', 'autocardoff',
   'addgifmenu', 'limpargifsmenu'
@@ -86,6 +86,16 @@ async function handleBotIAV23(cmd, ctx, { CATEGORIAS = [], TODOS_COMANDOS = [] }
   if (!ALL_BOT_IA_V23_COMMANDS.includes(cmd)) return false;
 
   const textoArg = args.join(' ').trim();
+
+  if (cmd === 'testaria') {
+    await sock.sendMessage(from, { react: { text: '🧠', key: msg.key } }).catch(() => {});
+    const d = await diagnosticarMotorIA();
+    const txt = d.ok
+      ? `✅ *IA ONLINE E RESPONDENDO!*\n▸ *Provedor ativo:* *${d.provedor}*\n▸ *Chave configurada:* ${d.tipoChave}\n▸ *Tempo de resposta:* ${d.ms} ms\n💬 *Teste real:* _"${d.amostra}"_`
+      : `⚠️ *Relays gratuitos sem chave oscilaram no IP do Render agora!*\n▸ *Chave atual:* ${d.tipoChave}\n\n💡 *Como deixar 100% instantâneo 24h (GRÁTIS):*\n1) Pegue uma chave grátis em *console.groq.com/keys* (\`gsk_...\`) ou *aistudio.google.com/apikey* (\`AIza...\`)\n2) Salve aqui com *!setia SUA_CHAVE* (ou direto no Painel Web!) — fica gravada no Supabase para sempre!`;
+    await sock.sendMessage(from, { text: decorarNatal('🧠 Diagnóstico do Motor de IA', txt) }, { quoted: msg });
+    return true;
+  }
 
   // ==================== 1. IA /bot & !bot (INTERAGE 100% COM TODOS OS ARQUIVOS DO BOT + PERGUNTAS ALEATÓRIAS!) ====================
   if (['bot', 'ajudaia', 'perguntar'].includes(cmd)) {

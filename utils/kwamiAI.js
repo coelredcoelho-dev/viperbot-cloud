@@ -11,7 +11,8 @@ const KWAMI_BY_ID = new Map(kwData.kwamis.map(k => [k.id.toLowerCase(), k]));
 const memoriaConversa = new Map();
 const ultimasFalasKwami = new Map();
 const llmQuickCache = new Map();
-const iaFalhasProvedor = new Map(); // provider -> { fails, cooldownAte }
+const iaFalhasProvedor = new Map();
+let ultimoProvedorIA = { nome: 'Nenhum ainda', em: null, temChave: false };
 const ultimoGanhoNeutro = new Map(); // evita spam de +1 vínculo a cada mensagem neutra!
 
 // PERSONALIDADES CANÔNICAS PESQUISADAS DE TODOS OS 20 KWAMIS (Miraculous Wiki)
@@ -143,6 +144,9 @@ function salvarChaveIA(novaKey, modeloOpcional = '') {
   } else if (cfg.iaApiKey.startsWith('sk-or-')) {
     cfg.iaModel = 'meta-llama/llama-3.3-70b-instruct:free';
     cfg.iaBaseUrl = 'https://openrouter.ai/api/v1/chat/completions';
+  } else if (cfg.iaApiKey.startsWith('csk-')) {
+    cfg.iaModel = 'llama3.3-70b';
+    cfg.iaBaseUrl = 'https://api.cerebras.ai/v1/chat/completions';
   } else {
     cfg.iaModel = 'gpt-4o-mini';
     cfg.iaBaseUrl = 'https://api.openai.com/v1/chat/completions';
@@ -229,7 +233,7 @@ function respostaLLMSaudavel(t) {
 function falaKwamiValida(fala, msgOriginal = '') {
   if (!fala || typeof fala !== 'string') return false;
   const s = fala.trim();
-  if (s.length < 10 || s.length > 480) return false;
+  if (s.length < 6 || s.length > 850) return false;
   if (/[{}]|"acao"|"fala"|"posFala"|"pensamento"|"tom_delta"|```/.test(s)) return false;
   if (/me conta o resto|quero saber mais sobre o que|gostaria de saber mais|estou ouvindo cada detalhe/i.test(s)) return false;
   const uNorm = String(msgOriginal || '').toLowerCase().trim();
@@ -292,6 +296,8 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     process.env.IA_API_KEY ||
     process.env.GEMINI_API_KEY ||
     process.env.GROQ_API_KEY ||
+    process.env.OPENROUTER_API_KEY ||
+    process.env.CEREBRAS_API_KEY ||
     process.env.OPENAI_API_KEY ||
     cfg.iaApiKey ||
     ''
@@ -316,13 +322,13 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
 
   // 1. Google Gemini API (AI Studio — chave gratuita AIza...)
   if (key && key.startsWith('AIza')) {
-    const modelos = [...new Set([cfg.iaModel || 'gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.0-flash-lite'])];
+    const modelos = [...new Set([cfg.iaModel || 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'])];
     const contents = [
       ...hist.slice(-10).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content || '') }] })),
       { role: 'user', parts: [{ text: uMsg }] }
     ];
     try {
-      const calls = modelos.slice(0, 2).map(model =>
+      const calls = modelos.slice(0, 3).map(model =>
         axios.post(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
           {
@@ -338,7 +344,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
         })
       );
       const win = await Promise.any(calls);
-      if (win) return salvarCache(win);
+      if (win) { ultimoProvedorIA = { nome: 'Google Gemini (Chave Própria)', em: new Date().toISOString(), temChave: true }; return salvarCache(win); }
     } catch {}
   }
 
@@ -349,7 +355,9 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
         ? 'https://api.groq.com/openai/v1/chat/completions'
         : key.startsWith('sk-or-')
           ? 'https://openrouter.ai/api/v1/chat/completions'
-          : 'https://api.openai.com/v1/chat/completions');
+          : key.startsWith('csk-')
+            ? 'https://api.cerebras.ai/v1/chat/completions'
+            : 'https://api.openai.com/v1/chat/completions');
       const model = cfg.iaModel || (key.startsWith('gsk_') ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini');
       const { data } = await axios.post(baseUrl, {
         model,
@@ -365,7 +373,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
         timeout: 10000
       });
       const txt = data?.choices?.[0]?.message?.content?.trim();
-      if (respostaLLMSaudavel(txt)) return salvarCache(txt);
+      if (respostaLLMSaudavel(txt)) { ultimoProvedorIA = { nome: `Chave Própria (${model})`, em: new Date().toISOString(), temChave: true }; return salvarCache(txt); }
     } catch {}
   }
 
@@ -374,18 +382,82 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
   const seedRnd = Math.floor(Math.random() * 9999999);
   const promptCompacto = `${String(systemPrompt).slice(0, 480)}\n\nMensagem: ${uMsg.slice(0, 380)}`;
   const todasChamadas = [
+    ['LLM7-GPT4oMini', () => axios.post('https://api.llm7.io/v1/chat/completions', {
+      model: 'gpt-4o-mini-2024-07-18',
+      temperature: 0.85,
+      messages: [{ role: 'system', content: systemPrompt }, ...hist.slice(-6), { role: 'user', content: uMsg }]
+    }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 11000 }).then(({ data }) => {
+      const t = String(data?.choices?.[0]?.message?.content || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
+    ['LLM7-Mistral', () => axios.post('https://api.llm7.io/v1/chat/completions', {
+      model: 'mistral-small-2503',
+      temperature: 0.85,
+      messages: [{ role: 'system', content: systemPrompt }, ...hist.slice(-6), { role: 'user', content: uMsg }]
+    }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 11000 }).then(({ data }) => {
+      const t = String(data?.choices?.[0]?.message?.content || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
+    ['GenPollinations', () => axios.post('https://gen.pollinations.ai/v1/chat/completions', {
+      model: 'openai',
+      seed: seedRnd,
+      messages: [{ role: 'system', content: systemPrompt }, ...hist.slice(-6), { role: 'user', content: uMsg }]
+    }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 10500 }).then(({ data }) => {
+      const t = String(data?.choices?.[0]?.message?.content || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
+    ['Airforce-GPT4o', () => axios.post('https://api.airforce/v1/chat/completions', {
+      model: 'gpt-4o-mini',
+      messages: [{ role: 'system', content: systemPrompt }, ...hist.slice(-4), { role: 'user', content: uMsg }]
+    }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 10500 }).then(({ data }) => {
+      const t = String(data?.choices?.[0]?.message?.content || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
+    ['Pollinations-Root', () => axios.post('https://text.pollinations.ai/', {
+      messages: [{ role: 'system', content: systemPrompt }, ...hist.slice(-4), { role: 'user', content: uMsg }],
+      model: 'openai', seed: seedRnd
+    }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 10500 }).then(({ data }) => {
+      const t = typeof data === 'string' ? data.trim() : String(data?.choices?.[0]?.message?.content || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
+    ['Pollinations-Fast', () => axios.post('https://text.pollinations.ai/openai', {
+      model: 'openai-fast', seed: seedRnd, temperature: 0.85,
+      messages: [{ role: 'system', content: systemPrompt }, ...hist.slice(-6), { role: 'user', content: uMsg }]
+    }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 10500 }).then(({ data }) => {
+      const t = data?.choices?.[0]?.message?.content?.trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
+    ['ApiFreeLLM', () => axios.post('https://apifreellm.com/api/chat', {
+      message: promptCompacto
+    }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 10500 }).then(({ data }) => {
+      const t = String(data?.response || data?.reply || data?.message || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
     ['DuckDuckGo', () => chamarDuckDuckGoAI(systemPrompt, uMsg)],
-    ['Herkai', () => axios.get(`https://hercai.onrender.com/v3/hercai?question=${encodeURIComponent(promptCompacto.slice(0, 600))}`, { headers: { 'User-Agent': UA }, timeout: 9000 }).then(({ data }) => { const t = String(data?.reply || '').trim(); if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })],
-    ['DarkAI', () => axios.get('https://api.paxsenix.biz.id/ai/gpt4o', { params: { text: promptCompacto.slice(0, 650) }, headers: { 'User-Agent': UA }, timeout: 9000 }).then(({ data }) => { const t = String(data?.message || data?.result || data?.data || '').trim(); if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })],
-    ['Pollinations-Root', () => axios.post('https://text.pollinations.ai/', { messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: uMsg }], model: 'openai', seed: seedRnd }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 9500 }).then(({ data }) => { const t = typeof data === 'string' ? data.trim() : String(data?.choices?.[0]?.message?.content || '').trim(); if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })],
-    ['Pollinations-Fast', () => axios.post('https://text.pollinations.ai/openai', { model: 'openai-fast', seed: seedRnd, temperature: 0.85, messages: [{ role: 'system', content: systemPrompt }, ...hist.slice(-6), { role: 'user', content: uMsg }] }, { headers: { 'Content-Type': 'application/json', 'User-Agent': UA }, timeout: 9500 }).then(({ data }) => { const t = data?.choices?.[0]?.message?.content?.trim(); if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })],
-    ['Pollinations-GET', () => axios.get(`https://text.pollinations.ai/${encodeURIComponent(promptCompacto)}?model=openai-fast&seed=${seedRnd}`, { headers: { 'User-Agent': UA }, timeout: 9500 }).then(({ data }) => { const t = typeof data === 'string' ? data.trim() : ''; if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })],
-    ['Blackbox', () => chamarBlackboxAI(systemPrompt, uMsg)],
-    ['DavidCyril', () => axios.get('https://api.davidcyriltech.my.id/ai/gpt4', { params: { text: promptCompacto }, headers: { 'User-Agent': UA }, timeout: 9500 }).then(({ data }) => { const t = String(data?.message || data?.result || data?.response || '').trim(); if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })],
-    ['Ryzen-GPT', () => axios.get('https://api.ryzendesu.vip/api/ai/chatgpt', { params: { text: uMsg.slice(0, 420), prompt: String(systemPrompt).slice(0, 480) }, headers: { 'User-Agent': UA }, timeout: 9500 }).then(({ data }) => { const t = String(data?.response || data?.result || data?.data || '').trim(); if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })],
-    ['Siputzx-GPT3', () => axios.get('https://api.siputzx.my.id/api/ai/gpt3', { params: { prompt: String(systemPrompt).slice(0, 480), content: uMsg.slice(0, 340) }, headers: { 'User-Agent': UA }, timeout: 9500 }).then(({ data }) => { const t = String(data?.data || data?.result || '').trim(); if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })],
-    ['Delirius-GPTWeb', () => axios.get('https://delirius-apiofc.vercel.app/ia/gptweb', { params: { text: promptCompacto }, headers: { 'User-Agent': UA }, timeout: 9500 }).then(({ data }) => { const t = String(data?.gpt || data?.data || data?.result || '').trim(); if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })],
-    ['BK9-GPT', () => axios.get('https://bk9.fun/ai/chatgpt', { params: { q: promptCompacto }, headers: { 'User-Agent': UA }, timeout: 9500 }).then(({ data }) => { const t = String(data?.BK9 || data?.result || data?.data || '').trim(); if (respostaLLMSaudavel(t)) return t; throw new Error('inv'); })]
+    ['Ryzen-GPT', () => axios.get('https://api.ryzendesu.vip/api/ai/chatgpt', {
+      params: { text: uMsg.slice(0, 420), prompt: String(systemPrompt).slice(0, 480) }, headers: { 'User-Agent': UA }, timeout: 10000
+    }).then(({ data }) => {
+      const t = String(data?.response || data?.result || data?.data || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
+    ['Siputzx-GPT3', () => axios.get('https://api.siputzx.my.id/api/ai/gpt3', {
+      params: { prompt: String(systemPrompt).slice(0, 480), content: uMsg.slice(0, 340) }, headers: { 'User-Agent': UA }, timeout: 10000
+    }).then(({ data }) => {
+      const t = String(data?.data || data?.result || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
+    ['Delirius-GPTWeb', () => axios.get('https://delirius-apiofc.vercel.app/ia/gptweb', {
+      params: { text: promptCompacto }, headers: { 'User-Agent': UA }, timeout: 10000
+    }).then(({ data }) => {
+      const t = String(data?.gpt || data?.data || data?.result || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })],
+    ['BK9-GPT', () => axios.get('https://bk9.fun/ai/chatgpt', {
+      params: { q: promptCompacto }, headers: { 'User-Agent': UA }, timeout: 10000
+    }).then(({ data }) => {
+      const t = String(data?.BK9 || data?.result || data?.data || '').trim();
+      if (respostaLLMSaudavel(t)) return t; throw new Error('inv');
+    })]
   ];
   const ativos = todasChamadas.filter(([nm]) => !provedorEmCooldown(nm));
   const poolExec = ativos.length >= 3 ? ativos : todasChamadas;
@@ -397,6 +469,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
   try {
     const win = await Promise.any(reqs);
     if (win?.t) {
+      ultimoProvedorIA = { nome: win.p, em: new Date().toISOString(), temChave: Boolean(key) };
       console.log(`🧠 [IA OK] Provedor vencedor: ${win.p}`);
       return salvarCache(win.t);
     }
@@ -988,6 +1061,26 @@ async function gerarImagemIA(promptUsuario, { largura = 1024, altura = 1024, est
   }
 }
 
+
+async function diagnosticarMotorIA() {
+  const cfg = lerApiConfigVivo();
+  const key = (
+    process.env.IA_API_KEY || process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY ||
+    process.env.OPENROUTER_API_KEY || process.env.CEREBRAS_API_KEY || process.env.OPENAI_API_KEY || cfg.iaApiKey || ''
+  ).trim();
+  const t0 = Date.now();
+  const resp = await chamarLLMReal('Responda em 1 frase curta em português do Brasil confirmando que a IA está online.', [], 'Olá, teste rápido!');
+  const ms = Date.now() - t0;
+  return {
+    ok: Boolean(resp),
+    ms,
+    temChave: Boolean(key),
+    tipoChave: !key ? 'Nenhuma (Relays Gratuitos)' : key.startsWith('AIza') ? 'Google Gemini (AIza)' : key.startsWith('gsk_') ? 'Groq (gsk_)' : key.startsWith('csk-') ? 'Cerebras (csk-)' : key.startsWith('sk-or-') ? 'OpenRouter (sk-or-)' : 'OpenAI',
+    provedor: ultimoProvedorIA.nome,
+    amostra: resp ? resp.slice(0, 140) : null
+  };
+}
+
 module.exports = {
   PERSONALIDADES_KWAMI,
   chamarLLMReal,
@@ -997,5 +1090,6 @@ module.exports = {
   avaliarTomMensagem,
   salvarChaveIA,
   lerApiConfigVivo,
-  sintetizarViaWebInstantanea
+  sintetizarViaWebInstantanea,
+  diagnosticarMotorIA
 };

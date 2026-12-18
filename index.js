@@ -255,6 +255,7 @@ function extrairTexto(msg) {
 
 let numeroSalvoNaExecucao = process.env.NUMERO || '';
 let reconectando = false;
+let reconnTimer = null;
 let resetEmAndamento = false;
 let sockAtual = null;
 let tentativasReconexao = 0;
@@ -271,12 +272,12 @@ function limparAuthLocalCompleto() {
   }
 }
 
-function limparBadMacLocal(incluirSessoes1a1 = true) {
+function limparBadMacLocal(incluirSessoes1a1 = false) {
   let removidos = 0;
   try {
     if (!fs.existsSync(AUTH_DIR)) return 0;
     for (const arq of fs.readdirSync(AUTH_DIR)) {
-      // Remove chaves de grupo (sender-key-*) e sessões 1:1 (session-*) corrompidas — PRESERVA creds.json (sem precisar parear de novo!)
+      // Remove chaves de grupo (sender-key-*) corrompidas — PRESERVA creds.json e sessões 1:1 estáveis!
       const ehChaveGrupo = arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-');
       const ehSessao1a1 = incluirSessoes1a1 && arq.startsWith('session-');
       if (ehChaveGrupo || ehSessao1a1) {
@@ -317,25 +318,39 @@ async function fecharSocketAtual() {
   }
 }
 
+function cancelarTimerReconexao() {
+  if (reconnTimer) {
+    clearTimeout(reconnTimer);
+    reconnTimer = null;
+  }
+}
+
 async function reconectarSocketLimpo(motivo = 'Reconexão solicitada') {
-  if (resetEmAndamento) return;
-  console.log(`⚡ [RECONECTAR] ${motivo} — reiniciando WebSocket sem apagar chaves...`);
+  console.log(`⚡ [RECONECTAR] ${motivo} — reiniciando WebSocket sem apagar creds.json...`);
+  cancelarTimerReconexao();
+  resetEmAndamento = false;
+  reconectando = true;
   botState.conectado = false;
   botState.status = 'reconectando';
-  await fecharSocketAtual();
-  await new Promise(r => setTimeout(r, 1200));
-  await iniciarBot({ pularAutoPareamento: true });
+  try {
+    await fecharSocketAtual();
+    await new Promise(r => setTimeout(r, 1200));
+    await iniciarBot({ pularAutoPareamento: true });
+  } finally {
+    reconectando = false;
+  }
 }
 
 async function resetarSessaoEReconectar(motivo = 'Reset manual') {
   if (resetEmAndamento) return;
+  cancelarTimerReconexao();
   resetEmAndamento = true;
   reconectando = true;
   botState.conectado = false;
   botState.status = 'resetando';
   botState.codigoPareamento = '';
   botState.numeroConectado = '';
-  console.log(`🧹 [AUTO-FIX 401/SESSÃO] ${motivo} — limpando chaves antigas (bancos db:* 100% preservados)...`);
+  console.log(`🧹 [RESET SESSÃO] ${motivo} — limpando chaves antigas (bancos db:* 100% preservados)...`);
   try {
     await fecharSocketAtual();
     limparAuthLocalCompleto();
@@ -350,15 +365,22 @@ async function resetarSessaoEReconectar(motivo = 'Reset manual') {
 }
 
 async function limparBadMacEReconectar() {
+  cancelarTimerReconexao();
+  resetEmAndamento = false;
+  reconectando = true;
+  botState.conectado = false;
   botState.status = 'resetando';
-  await fecharSocketAtual();
-  const nLocal = limparBadMacLocal();
-  await limparChavesBadMacNuvem().catch(() => {});
-  console.log(`🧹 [LIMPAR SENDER-KEYS] ${nLocal} chave(s) de grupo removida(s) (sessões 1:1 mantidas). Reconectando...`);
-  botState.status = 'reconectando';
-  if (!reconectando) {
-    reconectando = true;
-    setTimeout(() => iniciarBot({ pularAutoPareamento: true }), 1500);
+  let nLocal = 0;
+  try {
+    await fecharSocketAtual();
+    nLocal = limparBadMacLocal(false);
+    await limparChavesBadMacNuvem().catch(() => {});
+    console.log(`🧹 [LIMPAR SENDER-KEYS] ${nLocal} chave(s) de grupo removida(s) (creds.json 100% preservado!). Reconectando...`);
+    botState.status = 'reconectando';
+    await new Promise(r => setTimeout(r, 1400));
+    await iniciarBot({ pularAutoPareamento: true });
+  } finally {
+    reconectando = false;
   }
   return nLocal;
 }
@@ -422,7 +444,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     browser: Browsers.ubuntu('Chrome'),
     syncFullHistory: false,
     markOnlineOnConnect: true,
-    keepAliveIntervalMs: 25000,
+    keepAliveIntervalMs: 20000,
     connectTimeoutMs: 60000,
     retryRequestDelayMs: 650,
     maxMsgRetryCount: 5,
@@ -557,11 +579,14 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     if (connection === 'close') {
       botState.conectado = false;
       const statusCode = lastDisconnect?.error?.output?.statusCode;
-      const foiDeslogado = statusCode === DisconnectReason.loggedOut || statusCode === 401 || statusCode === 405;
+      const msgDisc = String(lastDisconnect?.error?.message || '');
+      const ehConflito440 = statusCode === 440 || /conflict|replaced/i.test(msgDisc);
+      // CRÍTICO v48: 405 NÃO é loggedOut! Nunca mais apaga a sessão no erro 405 ou quedas de rede!
+      const foiDeslogado = statusCode === DisconnectReason.loggedOut || statusCode === 401;
 
       if (foiDeslogado) {
-        console.log('◈ Conexão fechada (401). Sessão revogada/encerrada — limpando chaves antigas automaticamente para liberar novo pareamento!');
-        resetarSessaoEReconectar('Erro 401 (loggedOut) detectado').catch((e) => {
+        console.log(`◈ Conexão revogada oficialmente pelo WhatsApp (${statusCode}). Limpando sessão antiga para novo pareamento...`);
+        resetarSessaoEReconectar(`Erro ${statusCode} (loggedOut oficial)`).catch((e) => {
           console.error('✕ Erro no auto-reset 401:', e.message);
         });
         return;
@@ -574,16 +599,25 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         console.log(`◈ Socket sem pareamento encerrado (${statusCode || '?'}). Aguardando número no Painel Web para gerar novo código!`);
         return;
       }
+
       botState.status = 'reconectando';
       tentativasReconexao += 1;
-      const ehConflito440 = statusCode === 440 || /conflict/i.test(String(lastDisconnect?.error?.message || ''));
       const esperaMs = ehConflito440
-        ? Math.min(45000, 15000 + (tentativasReconexao - 1) * 5000)
-        : Math.min(30000, 3000 * Math.min(tentativasReconexao, 5));
-      console.log(`◈ Conexão fechada (${statusCode || '?'}${ehConflito440 ? ' · CONFLITO DE SESSÃO' : ''}). Reconectando em ${Math.round(esperaMs / 1000)}s...`);
+        ? Math.min(45000, 12000 + (tentativasReconexao - 1) * 5000)
+        : (statusCode === 405
+          ? Math.min(25000, 6000 + tentativasReconexao * 2000)
+          : Math.min(25000, 2500 * Math.min(tentativasReconexao, 5)));
+      console.log(`◈ Conexão fechada (${statusCode || '?'}${ehConflito440 ? ' · CONFLITO 440' : ''}). Mantendo sessão salva e reconectando em ${Math.round(esperaMs / 1000)}s...`);
       if (!reconectando && !resetEmAndamento) {
         reconectando = true;
-        setTimeout(() => iniciarBot({ pularAutoPareamento: true }), esperaMs);
+        cancelarTimerReconexao();
+        reconnTimer = setTimeout(() => {
+          reconnTimer = null;
+          iniciarBot({ pularAutoPareamento: true }).catch(e => {
+            reconectando = false;
+            console.error('✕ Erro na reconexão:', e.message);
+          });
+        }, esperaMs);
       }
     } else if (connection === 'open') {
       tentativasReconexao = 0;
@@ -595,7 +629,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v47.0 Menus Por Etapas, Fix Kwami Crash, Auto-BadMAC, IA/API Reconstruída & +500 Cmds Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v48.0 Estabilidade 24h (Zero Queda 405), Fix ADM, !ssom Turbo 512px & Todos 20 Kwamis IA Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -616,12 +650,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           if (botState.errosDecrypt <= 5 || botState.errosDecrypt % 10 === 0) {
             console.log(`⚠️ [DECRYPT CIPHERTEXT #${botState.errosDecrypt}] Mensagem sem chave decifrável em ${msg?.key?.remoteJid || '?'} (Baileys solicitando retry)`);
           }
-          if (botState._decryptJanela.length >= 4 && (!botState._ultimoAutoBadMac || agoraD - botState._ultimoAutoBadMac > 5 * 60 * 1000)) {
-            botState._ultimoAutoBadMac = agoraD;
-            botState._decryptJanela = [];
-            console.log('🩺 [AUTO-CURA BADMAC v47] Detectada dessincronização pós-deploy — limpando chaves de sessão corrompidas e reconectando automaticamente...');
-            limparBadMacEReconectar().catch(() => {});
-          }
+          // Auto-cura BadMAC agora é gerenciada com calma pelo watchdog autoHealV36 (evita quedas em cascata!)
         }
         return;
       }
@@ -634,7 +663,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       if (msgId && botSentIds.has(msgId)) return;
 
       const ts = Number(msg.messageTimestamp || 0);
-      if (ts && (agoraSeg - ts > 600)) return;
+      if (ts && (agoraSeg - ts > 120)) return;
 
       const botSelfJid = sock.user?.id ? `${sock.user.id.split(':')[0].split('@')[0]}@s.whatsapp.net` : '';
       const sender = msg.key.participant || (msg.key.fromMe && botSelfJid ? botSelfJid : msg.key.remoteJid);

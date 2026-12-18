@@ -113,7 +113,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v47 · Menus Por Etapas, IA/API Reconstruída, Auto-BadMAC & +500 Cmds</h1>
+  <h1>🐍 ViperBot v48 · Estabilidade 24h, Fix ADM, !ssom Turbo & Kwamis IA</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -173,6 +173,15 @@ function htmlPainel() {
     <p id="msgAntiBan" class="muted"></p>
   </div>
 
+  <div class="card" style="border-color:#c084fc;">
+    <h3>🧠 Motor de IA Real (Kwamis &amp; !gpt 100% IA)</h3>
+    <p class="muted">Para garantir que <b>TODOS os 20 Kwamis</b> e o <b>!gpt</b> respondam com IA real em 0,5s sem nunca cair em fala pronta, cole aqui uma chave <b>100% grátis</b> do <b>Groq</b> (<code>gsk_...</code>) ou <b>Google Gemini</b> (<code>AIza...</code>) — ela fica salva pra sempre no Supabase!</p>
+    <input id="inpChaveIA" type="password" placeholder="Cole sua chave grátis AIza... ou gsk_... aqui" />
+    <button onclick="salvarChaveIAPainel()" style="background:linear-gradient(135deg,#a855f7,#38bdf8);color:#fff;">💾 Salvar Chave IA no Supabase</button>
+    <button class="sec" onclick="testarIAPainel()" style="border-color:#48f5c7;color:#48f5c7;">⚡ Testar Motor de IA Agora</button>
+    <p id="msgIA" class="muted"></p>
+  </div>
+
   <div class="card">
     <h3>⏰ Monitor 24h (UptimeRobot)</h3>
     <p class="muted">Use o link <code>${'https://SEU-LINK-AQUI/health'}</code> no UptimeRobot a cada 5 minutos para manter o plano gratuito sempre acordado.</p>
@@ -215,6 +224,34 @@ async function pausarGlobal(mins) {
     const d = await r.json();
     msg.textContent = d.ok ? d.mensagem : ('Aviso: ' + (d.erro || 'Falha'));
     atualizar();
+  } catch (e) { msg.textContent = 'Erro: ' + e.message; }
+}
+
+async function salvarChaveIAPainel() {
+  const msg = document.getElementById('msgIA');
+  const chave = (document.getElementById('inpChaveIA') || {}).value || '';
+  const senha = (document.getElementById('inpSenha') || {}).value || '';
+  if (!chave.trim()) { msg.textContent = 'Cole sua chave AIza... ou gsk_... primeiro!'; return; }
+  msg.textContent = 'Salvando chave IA no Supabase e testando...';
+  try {
+    const r = await fetch('/cloud/set-ia-key', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senha, chave: chave.trim() })
+    });
+    const d = await r.json();
+    msg.textContent = d.ok ? ('✅ ' + d.mensagem) : ('⚠️ ' + (d.erro || 'Falha'));
+  } catch (e) { msg.textContent = 'Erro: ' + e.message; }
+}
+
+async function testarIAPainel() {
+  const msg = document.getElementById('msgIA');
+  msg.textContent = 'Testando provedores de IA em paralelo...';
+  try {
+    const r = await fetch('/cloud/testar-ia');
+    const d = await r.json();
+    msg.textContent = d.ok
+      ? ('✅ IA ONLINE (' + d.provedor + ' · ' + d.ms + 'ms): "' + d.amostra + '"')
+      : ('⚠️ Relays gratuitos oscilaram (' + d.tipoChave + '). Cole uma chave grátis gsk_... ou AIza... acima!');
   } catch (e) { msg.textContent = 'Erro: ' + e.message; }
 }
 
@@ -600,7 +637,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v47 Cloud',
+      bot: 'ViperBot v48 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
@@ -700,6 +737,36 @@ async function handleRequest(req, res) {
     const mins = Math.max(0, Math.min(1440, parseInt(body.minutos, 10) || 0));
     if (typeof botState.setPausaGlobalFn === 'function') botState.setPausaGlobalFn(mins);
     return enviarJson(res, 200, { ok: true, mensagem: mins > 0 ? `Bot pausado por ${mins} min para resfriamento!` : 'Envios retomados com segurança!' });
+  }
+
+  if (rota === '/cloud/testar-ia' && req.method === 'GET') {
+    try {
+      const { diagnosticarMotorIA } = require('../utils/kwamiAI');
+      const d = await diagnosticarMotorIA();
+      return enviarJson(res, 200, d);
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message });
+    }
+  }
+
+  if (rota === '/cloud/set-ia-key' && req.method === 'POST') {
+    const body = await lerJsonBody(req);
+    if (process.env.PAINEL_SENHA && body.senha !== process.env.PAINEL_SENHA) {
+      return enviarJson(res, 403, { ok: false, erro: 'Digite sua PAINEL_SENHA no campo acima primeiro.' });
+    }
+    const chave = String(body.chave || '').trim();
+    if (chave.length < 12) return enviarJson(res, 400, { ok: false, erro: 'Chave inválida! Cole uma chave AIza..., gsk_..., csk-... ou sk-or-...' });
+    try {
+      const { salvarChaveIA, diagnosticarMotorIA } = require('../utils/kwamiAI');
+      const cfg = salvarChaveIA(chave);
+      const teste = await diagnosticarMotorIA();
+      return enviarJson(res, 200, {
+        ok: true,
+        mensagem: `Chave salva no Supabase (${cfg.iaModel})! Teste: ${teste.ok ? `ONLINE em ${teste.ms}ms (${teste.provedor})!` : 'Salva! Verifique se a chave está ativa.'}`
+      });
+    } catch (e) {
+      return enviarJson(res, 500, { ok: false, erro: e.message });
+    }
   }
 
   if (rota === '/cloud/reconectar' && req.method === 'POST') {

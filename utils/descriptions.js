@@ -375,6 +375,7 @@ const MANUAIS = {
   autokwami: '[ADM] Liga/desliga falas espontâneas do Kwami em placa Simih',
 
   ajuda: 'Guia simples para entender o bot, comandos, botões e placas Simih',
+  testaria: 'Testa em tempo real todos os provedores de IA do bot e mostra qual respondeu',
   menuv47: 'Abre a Mega Coleção v47 com 500 comandos novos em 10 etapas com Cards de Natal e sua foto',
   passear: 'Dá uma volta pela cidade achando eventos e Golds extras',
   cacar: 'Vai caçar tesouros e recursos valendo Golds na aventura',
