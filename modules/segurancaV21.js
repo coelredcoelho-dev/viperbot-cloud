@@ -5,7 +5,7 @@ const { resolverArrobaOuNome, resolverNomeLimpo } = require('../utils/jidResolve
 const { decorarNatal, aplicarFonte, estilizarBoldItalic } = require('../utils/natal');
 const { verificarAdmin, getGroupMetadataCached, invalidarMetaGrupo } = require('./personalizar');
 const { lerApiConfigVivo } = require('../utils/kwamiAI');
-const { getCfgV28, setCfgV28, extrairMultiplosNumeros, getBlacklistGlobalEModulo } = require('./segurancaV28');
+const { getCfgV28, setCfgV28, extrairMultiplosNumeros, getBlacklistGlobalEModulo, getWhitelistGlobalSet } = require('./segurancaV28');
 const segData = require('../data/seguranca_v21.json');
 
 const TOGGLE_MAP = new Map(segData.toggles.map(([cmd, titulo, campo, desc]) => [cmd, { titulo, campo, desc }]));

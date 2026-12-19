@@ -269,10 +269,11 @@ function formatarMenuOrganizadoPorEtapas({ catCmd, nomeCat, subCat, listaCmds, p
     }).join('\n');
 
     return (
-      `ꫂ᷼ ♱ᩙ ࡙ ${vKw.emojis[eIdx % vKw.emojis.length]} ${et.tit} ˚\n` +
-      `┏━────╯${e1}╰────━┓\n` +
+      `┏━────╯⌬╰────━┓\n` +
+      `*┣━━「 ${et.tit} 」*\n` +
+      `┃\n` +
       `${linhas}\n` +
-      `┗━────╮${e3}╭────━┛`
+      `┗━────╮⌬╭────━┛`
     );
   }).join('\n\n');
 

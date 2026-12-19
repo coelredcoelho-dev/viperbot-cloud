@@ -25,6 +25,7 @@ const { ALL_IA_BUSCA_100_V43_COMMANDS } = require('./iaBusca100V43');
 const { ALL_EXP500_V43_COMMANDS } = require('./expansao500V43');
 const { ALL_INTERATIVOS_NATAL_V46_COMMANDS } = require('./interativosNatalV46');
 const { ALL_EXP500_V47_COMMANDS } = require('./expansao500V47');
+const { ALL_TEMA_CHAT_V50_COMMANDS } = require('./temaChatV50');
 const { formatarMenuOrganizadoPorEtapas, emojiParaComando } = require('../utils/menuFormatterV47');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
@@ -90,7 +91,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuv47', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menutema', 'menuv47', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -102,6 +103,13 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVA CATEGORIA v50 · TEMA, WALLPAPER & COR DOS BALÕES (PARA TODOS!) ===
+  {
+    cmd: 'menutema',
+    nome: 'Tema do Chat · Wallpaper & Balões',
+    sub: 'Troque o papel de parede (!papeldeparede) e a cor dos balões (!balao roxo) no grupo ou PV!',
+    lista: ALL_TEMA_CHAT_V50_COMMANDS
+  },
   // === NOVA CATEGORIA v47 · +500 COMANDOS VARIADOS COM CARDS NATALINOS ===
   {
     cmd: 'menuv47',
@@ -688,25 +696,35 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
   }
 
   return [
-    `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 𓆩◈𓆪 *${nomeBotEst} · ∞* 🎸 ִֶָ˖ ࣪ 𓂃 ୨୧`,
-    `　　ꐎꐎ ☾ ︵͡⌒ ﹗ ${subEst} ⋆｡˚`,
+    `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 🎄 🩵 ִֶָ ˖ ࣪ 𓂃 ୨୧`,
+    `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ 𝖻ᧉꭑ-𝘃ꪱᥒꛆꭷ ᥲ̀ *${nomeBotEst} · ∞* !`,
+    `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ _${subEst}_ 🫧 ˚`,
+    `͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝`,
     ``,
-    `> «♪ “𝓝em a maré mais forte apaga uma Segunda Chance.” 🎶»`,
+    `┏━────╯⌬╰────━┓`,
+    `*┣━━「 🕯️ 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 」*`,
+    `┃`,
+    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿50.0 ꒱`,
+    `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
+    `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
+    `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,
+    `┗━────╮⌬╭────━┛`,
     ``,
-    `╭─ ꫂ᷼ 🐍 ࡙ 𝓟𝒶𝒾𝓃ℯℓ · *${estilizarBoldItalic('Luka Couffaine')}* 🎸`,
-    `> ▸ *Bot:* \`${nomeBase}\`  │  *Dono:* ${donoEst}`,
-    `> ▸ *Usuário:* ${pushName}`,
-    `> ▸ *Conta:* \`${contaExib}\`  │  *Prefixo:* \`${pref}\``,
-    `> ▸ *Tema:* \`Viperion\`  │  *Grupo:* ${ehGrupo ? 'Sim ✦' : 'Privado'}`,
-    `╰ 𓂃 ࣪˖ 🎶 (｡•̀ᴗ-)✧ »`,
+    `┏━────╯⌬╰────━┓`,
+    `*┣━━「 🎄 𝒂𝒕𝒂𝒍𝒉𝒐𝒔 𝒓𝒂́𝒑𝒊𝒅𝒐𝒔 」*`,
+    `┃`,
+    `┃ 🌐 ✧ *${pref}menuweb* — _Site Interativo de Natal_`,
+    `┃ 🎮 ⊹ *${pref}arcade* — _50 Jogos ao Vivo (1v1/2v2)_`,
+    `┃ 🎨 ✧ *${pref}balao* / *${pref}papeldeparede* — _Tema do Chat_`,
+    `┃ 💰 ⊹ *${pref}menugold* — _Economia & RPG em Etapas_`,
+    `┃ 🦋 ✧ *${pref}menukwamiv22* — _20 Kwamis c/ IA Própria_`,
+    `┃ 🖼️ ⊹ *${pref}menufig* — _Figurinhas, Brat, QC & Som 40s_`,
+    `┃ 🎁 ✧ *${pref}menuv47* — _Mega Coleção +500 Comandos_`,
+    `┃ 📋 ⊹ *${pref}menutodos* — _Todas as Categorias_`,
+    `┗━────╮⌬╭────━┛`,
     ``,
-    `╭─ ꫂ᷼ ✧ ࡙ 𝓒𝒶𝓉ℯ𝑔ℴ𝓇𝒾𝒶𝓈 & 𝓐𝓉𝒶𝓁𝒽ℴ𝓈 📂`,
-    `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
-    `> ✦ Menu Web Interativo: *${pref}menuweb*  │  50 Jogos Live: *${pref}arcade*`,
-    `> ✦ Trocar tema: *${pref}mudartema intergalactic*  │  Ajuda IA: *${pref}bot <dúvida>*`,
-    `╰ 𓂃 ࣪˖ ✧ (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ »`,
-    ``,
-    `　　͝ ⏝ ‿ ︶ ✦ 𓆩 ∞ 𓆪 ✦ ︶ ‿ ⏝ ͝`
+    `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝`,
+    `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ _Toque em *CATEGORIAS* abaixo ou use *${pref}bot <dúvida>*!_ ( ˘͈ ᵕ ˘͈ )🩵`
   ].join('\n');
 }
 

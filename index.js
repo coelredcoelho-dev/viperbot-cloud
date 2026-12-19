@@ -10,7 +10,7 @@ console.info = (...args) => {
 // ==============================================================================
 process.on('unhandledRejection', (reason) => {
   const msg = String(reason?.message || reason || '');
-  if (/Connection Closed|Timed Out|Stream Errored|ECONNRESET|socket hang up|500|428|408/i.test(msg)) {
+  if (/Connection Closed|Timed Out|Stream Errored|ECONNRESET|socket hang up|bad-request|500|428|408/i.test(msg)) {
     console.log('◈ [ANTI-CRASH] Queda temporária de rede ignorada com segurança:', msg.slice(0, 90));
     return;
   }
@@ -19,7 +19,7 @@ process.on('unhandledRejection', (reason) => {
 
 process.on('uncaughtException', (err) => {
   const msg = String(err?.message || err || '');
-  if (/Connection Closed|Timed Out|Stream Errored|ECONNRESET|socket hang up|500|428|408/i.test(msg)) {
+  if (/Connection Closed|Timed Out|Stream Errored|ECONNRESET|socket hang up|bad-request|500|428|408/i.test(msg)) {
     console.log('◈ [ANTI-CRASH] Exceção de rede absorvida (reconexão automática ativa):', msg.slice(0, 90));
     return;
   }
@@ -32,7 +32,8 @@ const {
   makeCacheableSignalKeyStore,
   DisconnectReason,
   Browsers,
-  fetchLatestBaileysVersion
+  fetchLatestBaileysVersion,
+  S_WHATSAPP_NET
 } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 const fs = require('fs');
@@ -153,6 +154,7 @@ const { handleIABusca100V43, ALL_IA_BUSCA_100_V43_COMMANDS } = require('./module
 const { handleExpansao500V43, ALL_EXP500_V43_COMMANDS } = require('./modules/expansao500V43');
 const { handleInterativosNatalV46, ALL_INTERATIVOS_NATAL_V46_COMMANDS } = require('./modules/interativosNatalV46');
 const { handleExpansao500V47, ALL_EXP500_V47_COMMANDS } = require('./modules/expansao500V47');
+const { handleTemaChatV50, ALL_TEMA_CHAT_V50_COMMANDS } = require('./modules/temaChatV50');
 const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
 const { handlePlaquinhasV30, ALL_PLAQUINHAS_V30_COMMANDS } = require('./modules/plaquinhasV30');
 const { handleBrincadeirasV30, ALL_BRINCADEIRAS_V30_COMMANDS } = require('./modules/brincadeirasV30');
@@ -184,7 +186,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_TEMA_CHAT_V50_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -392,8 +394,8 @@ async function limparBadMacEReconectar() {
   return nLocal;
 }
 
-// WATCHDOG ATIVO v49 (ANTI-SOCKET-ZUMBI 24h): a cada 90s faz PING REAL no servidor do WhatsApp!
-// Detecta conexões "mortas" mesmo quando ws.readyState ainda aparece como 1!
+// WATCHDOG ATIVO v50 (ESTABILIDADE DEFINITIVA 24h):
+// Usa o JID oficial S_WHATSAPP_NET ('s.whatsapp.net') + só reconecta em queda REAL de rede (NUNCA em bad-request!)
 let falhasHeartbeatSeguidas = 0;
 setInterval(async () => {
   if (resetEmAndamento || reconectando) return;
@@ -401,7 +403,7 @@ setInterval(async () => {
 
   const wsState = sockAtual.ws?.readyState;
   if (botState.conectado && wsState !== undefined && wsState !== 1) {
-    console.log(`⚠️ [WATCHDOG v49] WebSocket fechado (readyState=${wsState}). Reconectando imediatamente...`);
+    console.log(`⚠️ [WATCHDOG v50] WebSocket fechado (readyState=${wsState}). Reconectando limpo...`);
     falhasHeartbeatSeguidas = 0;
     reconectarSocketLimpo('Watchdog WebSocket fechado').catch(() => {});
     return;
@@ -410,21 +412,31 @@ setInterval(async () => {
   if (botState.conectado && typeof sockAtual.query === 'function') {
     try {
       await Promise.race([
-        sockAtual.query({ tag: 'iq', attrs: { to: '@s.whatsapp.net', type: 'get', xmlns: 'w:p' } }),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('iq_ping_timeout')), 12000))
+        sockAtual.query({
+          tag: 'iq',
+          attrs: { to: S_WHATSAPP_NET || 's.whatsapp.net', type: 'get', xmlns: 'w:p' },
+          content: [{ tag: 'ping', attrs: {} }]
+        }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('iq_ping_timeout')), 14000))
       ]);
       falhasHeartbeatSeguidas = 0;
     } catch (e) {
-      falhasHeartbeatSeguidas += 1;
-      console.log(`⚠️ [HEARTBEAT v49] Ping ativo falhou (${falhasHeartbeatSeguidas}/2): ${e.message}`);
-      if (falhasHeartbeatSeguidas >= 2) {
+      const mErr = String(e?.message || e || '');
+      // Se o servidor respondeu qualquer erro de protocolo (ex: bad-request), a conexão ESTÁ VIVA! Não reconectar!
+      if (/bad-request|not-acceptable|item-not-found|feature-not-implemented/i.test(mErr)) {
         falhasHeartbeatSeguidas = 0;
-        console.log('🩺 [AUTO-RECONEXÃO v49] Socket zumbi confirmado após 2 falhas de ping — reconectando limpo (mantendo sessão)!');
-        reconectarSocketLimpo('Heartbeat ativo falhou 2x (socket zumbi)').catch(() => {});
+        return;
+      }
+      falhasHeartbeatSeguidas += 1;
+      console.log(`⚠️ [HEARTBEAT v50] Rede sem resposta (${falhasHeartbeatSeguidas}/3): ${mErr.slice(0, 80)}`);
+      if (falhasHeartbeatSeguidas >= 3) {
+        falhasHeartbeatSeguidas = 0;
+        console.log('🩺 [AUTO-RECONEXÃO v50] Socket zumbi confirmado (3 timeouts seguidos) — reconectando limpo!');
+        reconectarSocketLimpo('Heartbeat timeout 3x (socket zumbi)').catch(() => {});
       }
     }
   }
-}, 90 * 1000);
+}, 2 * 60 * 1000);
 
 botState.reconectarFn = () => reconectarSocketLimpo('Reconexão solicitada pelo Painel Web');
 botState.resetarSessaoFn = () => resetarSessaoEReconectar('Reset solicitado pelo Painel Web');
@@ -465,6 +477,14 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       : state.keys
   };
 
+  // Cache de metadados de grupos para Baileys (evita flood de queries e erro bad-request em grupos movimentados!)
+  const groupMetaCache = new Map();
+  const cachedGroupMetadata = async (jid) => {
+    const hit = groupMetaCache.get(jid);
+    if (hit && Date.now() - hit.ts < 5 * 60 * 1000) return hit.data;
+    return undefined;
+  };
+
   const sock = makeWASocket({
     ...(version ? { version } : {}),
     auth: authConfig,
@@ -473,13 +493,28 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     browser: Browsers.ubuntu('Chrome'),
     syncFullHistory: false,
     markOnlineOnConnect: true,
-    keepAliveIntervalMs: 20000,
+    keepAliveIntervalMs: 25000,
     connectTimeoutMs: 60000,
-    retryRequestDelayMs: 650,
+    retryRequestDelayMs: 800,
     maxMsgRetryCount: 5,
     defaultQueryTimeoutMs: 30000,
+    shouldIgnoreJid: (jid) => !jid || jid === 'status@broadcast' || jid.endsWith('@broadcast') || jid.endsWith('@newsletter'),
+    cachedGroupMetadata,
     msgRetryCounterCache,
     getMessage: async (key) => msgCache.get(key?.id) || undefined
+  });
+
+  // Mantém o cache de metadados sincronizado com atualizações reais de grupos
+  sock.ev.on('groups.update', (ups) => {
+    for (const u of (ups || [])) {
+      if (u?.id && groupMetaCache.has(u.id)) {
+        const cur = groupMetaCache.get(u.id);
+        groupMetaCache.set(u.id, { data: { ...cur.data, ...u }, ts: Date.now() });
+      }
+    }
+  });
+  sock.ev.on('group-participants.update', (ev) => {
+    if (ev?.id) groupMetaCache.delete(ev.id);
   });
 
   sockAtual = sock;
@@ -572,9 +607,15 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     }
   }
 
+  let _credsSyncTimer = null;
   sock.ev.on('creds.update', async () => {
     await saveCreds();
-    sincronizarAuthParaNuvem(false).catch(() => {});
+    if (!_credsSyncTimer) {
+      _credsSyncTimer = setTimeout(() => {
+        _credsSyncTimer = null;
+        sincronizarAuthParaNuvem(false).catch(() => {});
+      }, 3000);
+    }
   });
 
   // Evento de entrada / saída + Auditoria Completa de Membros & ADMs (v21)
@@ -658,7 +699,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v49.0 Estabilidade 24h (Zero Queda 405), Fix ADM, !ssom Turbo 512px & Todos 20 Kwamis IA Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v50.0 Estabilidade Blindada 24h, Wallpaper/Balões Chat, IA Própria & Menus Ficha Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -669,26 +710,22 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     const agoraSeg = Math.floor(Date.now() / 1000);
 
     for (const msg of messages) { (async () => {
+      const msgId = msg.key?.id;
+      const from = msg.key?.remoteJid;
+      // CRÍTICO v50: Ignora status@broadcast, newsletters e broadcasts ANTES de qualquer contagem de decrypt!
+      if (!from || from === 'status@broadcast' || from.endsWith('@broadcast') || from.endsWith('@newsletter')) return;
+
       if (!msg?.message) {
         if (msg?.messageStubType === 2) {
           botState.errosDecrypt += 1;
-          const agoraD = Date.now();
-          if (!botState._decryptJanela) botState._decryptJanela = [];
-          botState._decryptJanela.push(agoraD);
-          botState._decryptJanela = botState._decryptJanela.filter(t => agoraD - t < 60000);
-          if (botState.errosDecrypt <= 5 || botState.errosDecrypt % 10 === 0) {
-            console.log(`⚠️ [DECRYPT CIPHERTEXT #${botState.errosDecrypt}] Mensagem sem chave decifrável em ${msg?.key?.remoteJid || '?'} (Baileys solicitando retry)`);
+          if (botState.errosDecrypt <= 5 || botState.errosDecrypt % 15 === 0) {
+            console.log(`⚠️ [DECRYPT CIPHERTEXT #${botState.errosDecrypt}] Mensagem real sem chave decifrável em ${from} (Baileys solicitando retry)`);
           }
-          // Auto-cura BadMAC agora é gerenciada com calma pelo watchdog autoHealV36 (evita quedas em cascata!)
         }
         return;
       }
       botState.ultimaMensagemEm = new Date().toISOString();
       botState.totalMensagensRecebidas += 1;
-
-      const msgId = msg.key?.id;
-      const from = msg.key?.remoteJid;
-      if (!from || from === 'status@broadcast') return;
       if (msgId && botSentIds.has(msgId)) return;
 
       const ts = Number(msg.messageTimestamp || 0);
@@ -894,7 +931,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           const handlersCombo = [
             handleDonoV27, handleMenus, handleAjuda, handlePerfilCustom, handleJogosV19,
             handleWarnAdminV33, handleGolds4V33, handleAutoHealV36,
-            handleInterativosNatalV46, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
+            handleInterativosNatalV46, handleTemaChatV50, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
             handleVozesV38, handleWebAppV36, handleStalkersV36, handleExtrasV35, handleEfeitosV34,
             handleSocialEfeitosV33, handleJogosV32, handlePrefeituraVidaV32, handlePlaquinhasV30,
             handleBrincadeirasV30, handleCharacterAIV25, handleRpgIAV24, handleJogosV23,
@@ -1118,6 +1155,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleGolds4V33,
             handleAutoHealV36,
             handleInterativosNatalV46,
+            handleTemaChatV50,
             handleFigurinhasProV41,
             handleDownloads,
             handleEfeitos,

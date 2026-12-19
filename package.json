@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "49.0.0",
-  "description": "ViperBot v49.0 - IA/API Propria ViperKwamiBrain (20 Kwamis 100% Local Zero Queda), Sistema Anti-Queda 24h (Heartbeat Ativo IQ 90s + Self-Keepalive + Heap 384MB), Fix Comando Errado 100% Visivel & Menus Estilo Ficha com Emojis do Kwami",
+  "version": "50.0.0",
+  "description": "ViperBot v50.0 - Fix Definitivo Estabilidade 24h (shouldIgnoreJid + S_WHATSAPP_NET Ping + cachedGroupMetadata + Zero Auto-Wipe BadMAC + Fix getWhitelistGlobalSet + Baileys 6.7.16), Wallpaper & Cor dos Baloes para Todos os Membros & Menus Estilo Ficha em Etapas",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -12,7 +12,7 @@
     "limpar-sessao": "node scripts/limpar-sessao.js"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "^6.7.8",
+    "@whiskeysockets/baileys": "^6.7.16",
     "axios": "^1.7.7",
     "pino": "^9.4.0"
   }

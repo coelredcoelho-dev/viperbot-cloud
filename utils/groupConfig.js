@@ -35,6 +35,10 @@ const DEFAULTS_PERS = {
   audioMenuPath: null,
   fotoBemVindoPath: null,
   fotoDespedidaPath: null,
+  corBalaoChat: '',
+  temaChatTec: '',
+  wallpaperChatPath: null,
+  temaLivre: true,
   bemvindoMsg: '୨ৎ Bem-vindo(a), {user}, ao grupo *{grupo}*! Digite *!menu* ou *!ajuda* para começar.',
   despedidaMsg: '𓂃 ࣪˖ {user} saiu do grupo *{grupo}*. Até a próxima!'
 };

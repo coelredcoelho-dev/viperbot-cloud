@@ -106,17 +106,13 @@ function iniciarWatchdogAutoCura({ limparBadMacFn, reconectarFn, limparCachesExt
       limparArquivosTemporariosAntigos();
     }
 
-    // B. Watchdog de Decrypt (CIPHERTEXT / Bad MAC / MessageCounterError)
+    // B. Monitoramento passivo de Decrypt (v50): NUNCA apaga chaves Signal automaticamente em segundo plano!
+    // O Baileys gerencia retries sozinho; limpeza manual fica disponível no Painel Web se necessário.
     const curErr = Number(botState.errosDecrypt || 0);
     if (ultimoDecryptCheck && (agora - ultimoDecryptCheck <= 150000)) {
       const delta = curErr - ultimoDecryptCount;
-      if (delta >= 22 && botState.conectado && (agora - ultimoAutoBadMacTs > 15 * 60 * 1000)) {
-        ultimoAutoBadMacTs = agora;
-        healStats.autoBadMacFixes++;
-        logHeal(`Surto de ${delta} erros CIPHERTEXT detectado — limpando sender-keys automaticamente!`);
-        if (typeof limparBadMacFn === 'function') {
-          limparBadMacFn().catch(() => {});
-        }
+      if (delta >= 30 && botState.conectado) {
+        logHeal(`Aviso passivo: ${delta} erros de decrypt em grupos (sessão preservada sem derrubar o bot).`);
       }
     }
     ultimoDecryptCheck = agora;
