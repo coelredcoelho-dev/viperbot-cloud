@@ -113,7 +113,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v51 · 27 Kwamis (Manno'li + 6 OCs), Twitter Sem Corte, Auto-Figs & +65 Cmds</h1>
+  <h1>🐍 ViperBot v52 · Tema Nativo Real (!balao/!wallpaper), IA Própria 27 Kwamis & Reação Kwami</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -679,7 +679,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v51 Cloud',
+      bot: 'ViperBot v52 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

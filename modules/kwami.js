@@ -5,6 +5,7 @@ const { decorarNatal, montarPlacaSimih, estilizarBoldItalic, escolher } = requir
 const { gerarCardKwami } = require('../utils/graphics');
 const { enviarComMidiaKwami } = require('../utils/kwamiMedia');
 const { montarFalaKwamiComIA } = require('./identidadeMiraculous');
+const { getEmojiKwami } = require('../utils/viperKwamiBrainV49');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
 
 const GIF_KWAMI = path.join(__dirname, '..', 'assets', 'gifs', 'kwami_magia.gif');
@@ -89,6 +90,7 @@ async function handleKwami(cmd, ctx) {
       return true;
     }
     if (item.tipo === 'falar') {
+      await sock.sendMessage(from, { react: { text: getEmojiKwami(alvo.id), key: msg.key } }).catch(() => {});
       const { placa } = await montarFalaKwamiComIA(sender, pushName, args.join(' '), alvo.id, from);
       await enviarComMidiaKwami(sock, from, msg, alvo.id, placa);
       return true;

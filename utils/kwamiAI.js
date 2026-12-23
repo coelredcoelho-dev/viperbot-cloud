@@ -241,7 +241,7 @@ function respostaLLMSaudavel(t) {
 function falaKwamiValida(fala, msgOriginal = '') {
   if (!fala || typeof fala !== 'string') return false;
   const s = fala.trim();
-  if (s.length < 6 || s.length > 850) return false;
+  if (s.length < 4 || s.length > 850) return false;
   if (/[{}]|"acao"|"fala"|"posFala"|"pensamento"|"tom_delta"|```/.test(s)) return false;
   if (/me conta o resto|quero saber mais sobre o que|gostaria de saber mais|estou ouvindo cada detalhe/i.test(s)) return false;
   const uNorm = String(msgOriginal || '').toLowerCase().trim();
@@ -306,6 +306,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
     process.env.GROQ_API_KEY ||
     process.env.OPENROUTER_API_KEY ||
     process.env.CEREBRAS_API_KEY ||
+    process.env.MISTRAL_API_KEY ||
     process.env.OPENAI_API_KEY ||
     cfg.iaApiKey ||
     ''
@@ -365,7 +366,9 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
           ? 'https://openrouter.ai/api/v1/chat/completions'
           : key.startsWith('csk-')
             ? 'https://api.cerebras.ai/v1/chat/completions'
-            : 'https://api.openai.com/v1/chat/completions');
+            : (process.env.MISTRAL_API_KEY && key === process.env.MISTRAL_API_KEY)
+              ? 'https://api.mistral.ai/v1/chat/completions'
+              : 'https://api.openai.com/v1/chat/completions');
       const model = cfg.iaModel || (key.startsWith('gsk_') ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini');
       const { data } = await axios.post(baseUrl, {
         model,
@@ -1100,7 +1103,7 @@ async function diagnosticarMotorIA() {
     ok: true,
     iaExternaOk: Boolean(resp),
     iaPropriaOk: true,
-    motorProprio: 'ViperKwamiBrain v49 (100% Online · 20 Kwamis)',
+    motorProprio: 'ViperKwamiBrain v52 (100% Online · 27 Kwamis)',
     ms,
     temChave: Boolean(key),
     tipoChave: !key ? 'Nenhuma (Relays Gratuitos)' : key.startsWith('AIza') ? 'Google Gemini (AIza)' : key.startsWith('gsk_') ? 'Groq (gsk_)' : key.startsWith('csk-') ? 'Cerebras (csk-)' : key.startsWith('sk-or-') ? 'OpenRouter (sk-or-)' : 'OpenAI',

@@ -51,6 +51,7 @@ const {
   iniciarRotinaCloud24h
 } = require('./utils/cloudStorage');
 const { ensureSoundStickerEncoderPatch } = require('./utils/soundSticker');
+const { ensureChatThemeEncoderPatch } = require('./utils/chatThemeV50');
 const { loadDB, flushAllDBSync } = require('./utils/db');
 const { getGroupSettings } = require('./utils/groupConfig');
 const { decorarNatal, setCurrentChat } = require('./utils/natal');
@@ -700,7 +701,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v51.0 27 Kwamis (Manno\'li + 6 OCs), Twitter Sem Corte, Auto-Figs Sem Barra, Brat & +65 Cmds Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v52.0 Tema Nativo Real (!balao/!wallpaper), IA Própria 27 Kwamis & Reação por Kwami Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -1301,6 +1302,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
 
 async function bootstrap() {
   ensureSoundStickerEncoderPatch();
+  ensureChatThemeEncoderPatch();
   // Inicia servidor HTTP imediatamente para passar no health check do Render/Koyeb!
   iniciarApi();
   // Restaura TODOS os bancos (rankings, miraculous, golds...) e sessão WhatsApp do Supabase antes de iniciar o bot

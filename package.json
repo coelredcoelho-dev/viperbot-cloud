@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "51.0.0",
-  "description": "ViperBot v51.0 - Zero ?/Tofu Cards, Twitter Sem Corte, Auto-Enquadramento Sem Barra Preta nas Figs, !brat Autentico, Novo Dino Natal, Fix !youtubestalk/!tiktoksearch/!ssom PV/!s, Botoes em Erro, 27 Kwamis (Manno'li + 6 OCs) & +65 Cmds Entretenimento/RPG",
+  "version": "52.0.0",
+  "description": "ViperBot v52.0 - Protocolo Nativo Real WhatsApp CHAT_THEME_SETTING (type=34) para !balao & !wallpaper, IA Propria Reconstruida ViperKwamiBrain v52 (27 Kwamis com Conhecimento Real e Zero Eco) & Reacao Automatica com Emoji do Kwami",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

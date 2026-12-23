@@ -9,6 +9,7 @@ const { decorarNatal, montarPlacaSimih, estilizarBoldItalic, aplicarFonte } = re
 const { gerarCardKwami } = require('../utils/graphics');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
 const { gerarDialogoKwamiIA } = require('../utils/kwamiAI');
+const { getEmojiKwami } = require('../utils/viperKwamiBrainV49');
 const { KWAMIS_DIR, KWAMIS_CUSTOM_DIR, limparMidiaCustomKwami, buscarMidiaKwami, enviarComMidiaKwami } = require('../utils/kwamiMedia');
 const { comandoExiste, rodarBinarioSeguro } = require('../utils/mediaEngine');
 const { verificarAdmin } = require('./personalizar');
@@ -694,6 +695,7 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
     if (donoReplyUnif !== unifSender && !dVarsR.some(v => sVarsR.has(v))) {
       return false;
     }
+    await sock.sendMessage(from, { react: { text: getEmojiKwami(replyInfo.kwamiId), key: msg.key } }).catch(() => {});
     const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, replyInfo.kwamiId, from);
     const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
     if (sent?.key?.id) {
@@ -706,9 +708,12 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
   if (ident && ident.kwamiId) {
     const meuKw = KWAMI_BY_ID.get(ident.kwamiId);
     const palavras = textoNorm.split(/[^a-z0-9]+/).filter(Boolean);
-    const nomesExatos = meuKw ? [...new Set([norm(meuKw.nome), norm(meuKw.id)])] : [];
-    if (meuKw && nomesExatos.some(n => palavras.includes(n))) {
+    const nomesExatos = meuKw ? [...new Set([norm(meuKw.nome), norm(meuKw.nome).replace(/[^a-z0-9]/g, ''), norm(meuKw.id)])] : [];
+    const textoSemApos = textoNorm.replace(/['’`]/g, '');
+    const palavrasLimpas = textoSemApos.split(/[^a-z0-9]+/).filter(Boolean);
+    if (meuKw && nomesExatos.some(n => palavras.includes(n) || palavrasLimpas.includes(n))) {
       console.log(`🦋 [KWAMI CHAMADO] ${meuKw.nome} acionado pelo portador ${pushName} (${unifSender})`);
+      await sock.sendMessage(from, { react: { text: getEmojiKwami(meuKw.id), key: msg.key } }).catch(() => {});
       const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, meuKw.id, from);
       const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
       if (sent?.key?.id) {
