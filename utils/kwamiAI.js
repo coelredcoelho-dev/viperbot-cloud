@@ -83,7 +83,7 @@ function salvarChaveIA(novaKey, modeloOpcional = '') {
   if (modeloOpcional) {
     cfg.iaModel = modeloOpcional.trim();
   } else if (limpa.startsWith('AQ.') || limpa.startsWith('AIza')) {
-    cfg.iaModel = 'gemini-2.5-flash';
+    cfg.iaModel = 'gemini-3.5-flash-lite';
     cfg.iaBaseUrl = 'https://generativelanguage.googleapis.com/v1beta/models';
   } else if (limpa.startsWith('gsk_')) {
     cfg.iaModel = 'llama-3.3-70b-versatile';
@@ -132,6 +132,56 @@ function formatarErroAxios(err) {
  *   com fallback OpenAI-compat (`v1beta/openai/chat/completions`) e Vertex AI Express por último!
  * - Groq (`gsk_`), OpenRouter (`sk-or-`), Cerebras (`csk-`), OpenAI (`sk-`).
  */
+const modelosDescobertosCache = new Map(); // keyPrefix -> { lista, ts }
+
+/**
+ * Consulta GET /v1beta/models na conta do usuário para descobrir automaticamente
+ * quais modelos Gemini estão ativos (ex: gemini-3.5-flash-lite, gemini-3.8-flash, etc.)
+ * — assim o bot NUNCA mais quebra com HTTP 404 quando o Google trocar versões!
+ */
+async function descobrirModelosGeminiDisponiveis(key) {
+  const kId = String(key || '').slice(0, 14);
+  const hit = modelosDescobertosCache.get(kId);
+  if (hit && Date.now() - hit.ts < 30 * 60 * 1000) return hit.lista;
+
+  try {
+    const { data } = await axios.get('https://generativelanguage.googleapis.com/v1beta/models', {
+      headers: { 'x-goog-api-key': key },
+      timeout: 7000
+    });
+    const raw = Array.isArray(data?.models) ? data.models : [];
+    const validos = raw
+      .filter(m =>
+        Array.isArray(m?.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.includes('generateContent') &&
+        /^models\/gemini-/i.test(String(m?.name || '')) &&
+        !/embedding|imagen|veo|tts|audio|live|aqa|vision-only|robotics|computer-use/i.test(String(m?.name || ''))
+      )
+      .map(m => String(m.name).replace(/^models\//i, '').trim());
+
+    // Ordena priorizando flash-lite e flash mais recentes!
+    const pontuar = (nm) => {
+      let s = 0;
+      const mVer = nm.match(/gemini-(\d+(?:\.\d+)?)/i);
+      if (mVer) s += parseFloat(mVer[1]) * 100;
+      if (/flash-lite/i.test(nm)) s += 40;
+      else if (/flash/i.test(nm)) s += 30;
+      if (/exp|preview/i.test(nm)) s -= 12;
+      if (/pro/i.test(nm)) s -= 5;
+      return s;
+    };
+    const ordenados = [...new Set(validos)].sort((a, b) => pontuar(b) - pontuar(a));
+    if (ordenados.length) {
+      modelosDescobertosCache.set(kId, { lista: ordenados, ts: Date.now() });
+      console.log('🧠 [GEMINI AUTO-DISCOVERY] Modelos ativos na chave:', ordenados.slice(0, 5).join(', '));
+      return ordenados;
+    }
+  } catch (e) {
+    console.log('⚠️ [GEMINI AUTO-DISCOVERY]:', formatarErroAxios(e));
+  }
+  return [];
+}
+
 async function chamarLLMComChave(systemPrompt, historicoMsgs = [], userMessage = '', { maxTokens = 900, temperature = 0.88 } = {}) {
   const { key, cfg } = obterChaveAtiva();
   if (!key) return null;
@@ -156,13 +206,17 @@ async function chamarLLMComChave(systemPrompt, historicoMsgs = [], userMessage =
     return txt;
   };
 
-  // 1. GOOGLE AI STUDIO (AQ. e AIza) + FALLBACK OPENAI-COMPAT + VERTEX EXPRESS
+  // 1. GOOGLE AI STUDIO (AQ. e AIza) COM AUTO-DESCOBERTA DE MODELOS + GEMINI 3.5/3.8 + RETRY INTELIGENTE!
   if (key.startsWith('AQ.') || key.startsWith('AIza')) {
+    const descobertos = await descobrirModelosGeminiDisponiveis(key);
+    const modeloSalvo = cfg.iaModel && /gemini/i.test(cfg.iaModel) && !/gemini-2\.(0|5)-flash/i.test(cfg.iaModel) ? cfg.iaModel : '';
     const modelos = [...new Set([
-      cfg.iaModel && /gemini/i.test(cfg.iaModel) ? cfg.iaModel : 'gemini-2.5-flash',
+      ...(modeloSalvo ? [modeloSalvo] : []),
+      ...descobertos.slice(0, 4),
+      'gemini-3.5-flash-lite',
+      'gemini-3.8-flash',
       'gemini-2.5-flash',
-      'gemini-2.5-flash-lite',
-      'gemini-2.0-flash'
+      'gemini-2.5-flash-lite'
     ])];
 
     const contents = [
@@ -173,44 +227,49 @@ async function chamarLLMComChave(systemPrompt, historicoMsgs = [], userMessage =
       { role: 'user', parts: [{ text: uMsg }] }
     ];
 
-    const montarPayload = (model) => ({
+    const montarPayload = () => ({
       systemInstruction: { parts: [{ text: String(systemPrompt || 'Você é um assistente amigável em português do Brasil.') }] },
       contents,
       generationConfig: {
         temperature,
-        maxOutputTokens: Math.max(512, maxTokens),
-        ...(/2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+        maxOutputTokens: Math.max(700, maxTokens)
       }
     });
 
     const extrairTextoGemini = (data) => {
       const parts = data?.candidates?.[0]?.content?.parts || [];
-      // Ignora blocos internos de pensamento (`thought: true`) para nunca sujar a fala do Kwami!
       const visiveis = parts.filter(p => !p?.thought && typeof p?.text === 'string').map(p => p.text);
       return visiveis.join('').trim();
     };
 
-    const erros = [];
+    const chamarModeloGemini = async (model) => {
+      const { data } = await axios.post(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        montarPayload(),
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': key
+          },
+          timeout: 11000
+        }
+      );
+      const txt = extrairTextoGemini(data);
+      if (respostaLLMSaudavel(txt)) return { txt, model, nome: 'Google Gemini API' };
+      throw new Error('resposta vazia');
+    };
 
-    // ROTA A (OFICIAL AI STUDIO): generativelanguage.googleapis.com com header `x-goog-api-key`!
+    const erros = [];
+    const modelosSugeridos404 = new Set();
+
+    // ROTA A (OFICIAL AI STUDIO): tenta os 3 melhores modelos em paralelo com `x-goog-api-key`!
     try {
       const chamadasA = modelos.slice(0, 3).map(model =>
-        axios.post(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-          montarPayload(model),
-          {
-            headers: {
-              'Content-Type': 'application/json',
-              'x-goog-api-key': key
-            },
-            timeout: 11000
-          }
-        ).then(({ data }) => {
-          const txt = extrairTextoGemini(data);
-          if (respostaLLMSaudavel(txt)) return { txt, model, nome: 'Google Gemini API' };
-          throw new Error('resposta vazia');
-        }).catch(err => {
-          erros.push(`Gemini/${model}: ${formatarErroAxios(err)}`);
+        chamarModeloGemini(model).catch(err => {
+          const msgE = formatarErroAxios(err);
+          erros.push(`Gemini/${model}: ${msgE}`);
+          const mHint = msgE.match(/models\/(gemini-[a-z0-9.\-]+)/i);
+          if (mHint && !modelos.slice(0, 3).includes(mHint[1])) modelosSugeridos404.add(mHint[1]);
           throw err;
         })
       );
@@ -218,40 +277,52 @@ async function chamarLLMComChave(systemPrompt, historicoMsgs = [], userMessage =
       if (winA?.txt) return registrarWin(winA.txt, winA.nome, winA.model);
     } catch {}
 
-    // ROTA B: Endpoint OpenAI-compatible oficial do Google AI Studio (`Authorization: Bearer`)
-    try {
-      const { data } = await axios.post(
-        'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
-        {
-          model: 'gemini-2.5-flash',
-          messages: [
-            { role: 'system', content: String(systemPrompt || 'Responda em português do Brasil.') },
-            ...hist.slice(-8).map(m => ({ role: m.role === 'model' ? 'assistant' : m.role, content: String(m.content || '') })),
-            { role: 'user', content: uMsg }
-          ],
-          temperature,
-          max_tokens: Math.max(512, maxTokens)
-        },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${key}`
-          },
-          timeout: 10000
-        }
-      );
-      const txtB = String(data?.choices?.[0]?.message?.content || '').trim();
-      if (respostaLLMSaudavel(txtB)) return registrarWin(txtB, 'Google Gemini OpenAI-Compat', 'gemini-2.5-flash');
-    } catch (err) {
-      erros.push(`GeminiOpenAI: ${formatarErroAxios(err)}`);
+    // ROTA A2: Se o Google sugeriu outro modelo específico no erro 404, testa ele imediatamente!
+    for (const mSug of modelosSugeridos404) {
+      try {
+        const winSug = await chamarModeloGemini(mSug);
+        if (winSug?.txt) return registrarWin(winSug.txt, winSug.nome, winSug.model);
+      } catch (err) {
+        erros.push(`Gemini/${mSug}: ${formatarErroAxios(err)}`);
+      }
     }
 
-    // ROTA C: Vertex AI Express (caso a chave AQ. tenha sido gerada no Vertex AI Studio!)
+    // ROTA B: Endpoint OpenAI-compatible oficial do Google AI Studio (`Authorization: Bearer`)
+    for (const mCompat of modelos.slice(0, 2)) {
+      try {
+        const { data } = await axios.post(
+          'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+          {
+            model: mCompat,
+            messages: [
+              { role: 'system', content: String(systemPrompt || 'Responda em português do Brasil.') },
+              ...hist.slice(-8).map(m => ({ role: m.role === 'model' ? 'assistant' : m.role, content: String(m.content || '') })),
+              { role: 'user', content: uMsg }
+            ],
+            temperature,
+            max_tokens: Math.max(700, maxTokens)
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${key}`
+            },
+            timeout: 10000
+          }
+        );
+        const txtB = String(data?.choices?.[0]?.message?.content || '').trim();
+        if (respostaLLMSaudavel(txtB)) return registrarWin(txtB, 'Google Gemini OpenAI-Compat', mCompat);
+      } catch (err) {
+        erros.push(`GeminiOpenAI/${mCompat}: ${formatarErroAxios(err)}`);
+      }
+    }
+
+    // ROTA C: Vertex AI Express (fallback caso a chave AQ. seja exclusiva de Vertex)
     try {
       const chamadasC = modelos.slice(0, 2).map(model =>
         axios.post(
           `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
-          montarPayload(model),
+          montarPayload(),
           {
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
             timeout: 10000
@@ -269,7 +340,6 @@ async function chamarLLMComChave(systemPrompt, historicoMsgs = [], userMessage =
       if (winC?.txt) return registrarWin(winC.txt, winC.nome, winC.model);
     } catch {}
 
-    // Registra o resumo real (priorizando o erro do Gemini API para não ficar escondido atrás do Vertex!)
     ultimoStatusIA.ultimoErro = erros.slice(0, 3).join('  |  ') || 'Falha na chamada Google/Vertex AI';
     console.log('⚠️ [IA GOOGLE ERRO]:', ultimoStatusIA.ultimoErro);
     return null;

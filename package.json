@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "54.1.0",
-  "description": "ViperBot v54.1 - Fix Google AI Studio AQ. (x-goog-api-key em generativelanguage.googleapis.com primeiro + thinkingBudget:0 no Gemini 2.5 + prioridade chave Supabase sobre env antiga)",
+  "version": "54.2.0",
+  "description": "ViperBot v54.2 - Auto-Descoberta de Modelos Gemini (/v1beta/models) + Suporte Gemini 3.5 Flash-Lite & Gemini 3.8 Flash + Retry Automatico em 404",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
