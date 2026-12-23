@@ -26,6 +26,7 @@ const { ALL_EXP500_V43_COMMANDS } = require('./expansao500V43');
 const { ALL_INTERATIVOS_NATAL_V46_COMMANDS } = require('./interativosNatalV46');
 const { ALL_EXP500_V47_COMMANDS } = require('./expansao500V47');
 const { ALL_TEMA_CHAT_V50_COMMANDS } = require('./temaChatV50');
+const { ALL_ENTRETENIMENTO_RPG_V51_COMMANDS } = require('./entretenimentoRpgV51');
 const { formatarMenuOrganizadoPorEtapas, emojiParaComando } = require('../utils/menuFormatterV47');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
@@ -91,7 +92,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menutema', 'menuv47', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menutema', 'menurpg51', 'menuv47', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -103,6 +104,13 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVA CATEGORIA v51 · ENTRETENIMENTO, SCANNERS, HOUSE & RPG ===
+  {
+    cmd: 'menurpg51',
+    nome: 'Entretenimento, Scanners & House RPG',
+    sub: '!modobrincadeira, !correio, !adivinhe, !ladyblog, !andre, !boss, !cenaatual, !pista & +65 cmds!',
+    lista: ALL_ENTRETENIMENTO_RPG_V51_COMMANDS
+  },
   // === NOVA CATEGORIA v50 · TEMA, WALLPAPER & COR DOS BALÕES (PARA TODOS!) ===
   {
     cmd: 'menutema',
@@ -704,7 +712,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `┏━────╯⌬╰────━┓`,
     `*┣━━「 🕯️ 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 」*`,
     `┃`,
-    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿50.0 ꒱`,
+    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿51.0 ꒱`,
     `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
     `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
     `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,

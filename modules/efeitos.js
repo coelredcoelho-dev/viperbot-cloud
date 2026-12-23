@@ -41,10 +41,20 @@ function desembrulhar(raw) {
 }
 
 async function streamParaBuffer(mediaObj, tipo) {
-  const stream = await downloadContentFromMessage(mediaObj, tipo);
-  let buf = Buffer.from([]);
-  for await (const chunk of stream) buf = Buffer.concat([buf, chunk]);
-  return buf;
+  let lastErr = null;
+  for (let t = 0; t < 2; t++) {
+    try {
+      const stream = await downloadContentFromMessage(mediaObj, tipo);
+      let buf = Buffer.from([]);
+      for await (const chunk of stream) buf = Buffer.concat([buf, chunk]);
+      if (buf.length > 0) return buf;
+    } catch (e) {
+      lastErr = e;
+      await new Promise(r => setTimeout(r, 450));
+    }
+  }
+  if (lastErr) throw lastErr;
+  return Buffer.from([]);
 }
 
 async function baixarAudioOuVideo(msg) {

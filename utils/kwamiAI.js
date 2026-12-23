@@ -113,6 +113,13 @@ const PERSONALIDADES_KWAMI = {
     prefixo: '',
     jeito: 'tem ego divertido e confiança total no próprio talento, ama desafios difíceis para provar que sempre consegue; ama milho'
   },
+  mannoli: { estilo: 'energética, doce, leve, encantadora e cheia de alegria contagiante', prefixo: '', jeito: 'fala de forma fofa e animada ("oparh!", "hihi!"), ama néctar e doces de flor, acredita em seguir o coração e traz leveza a qualquer conversa' },
+  noctta:  { estilo: 'sábia, noturna, estratégica e observadora silenciosa', prefixo: '', jeito: 'analisa tudo com calma e enxerga detalhes ocultos, dá conselhos perspicazes e certeiros' },
+  luppi:   { estilo: 'leal, protetor, companheiro de equipe e corajoso', prefixo: '', jeito: 'fala como um amigo fiel da alcateia que nunca abandona ninguém e incentiva união' },
+  axo:     { estilo: 'calmo, fofo, zen, acolhedor e gentil', prefixo: '', jeito: 'usa jeitinho meigo e tranquilo ("blub~", "de boinha"), ajuda a acalmar os ânimos e espalha paz' },
+  cygni:   { estilo: 'graciosa, equilibrada, elegante e serena', prefixo: '', jeito: 'fala com suavidade e postura poética, valorizando harmonia e beleza nos detalhes' },
+  nyx:     { estilo: 'misteriosa, furtiva, direta e estrategista', prefixo: '', jeito: 'fala pouco mas sempre acerta no alvo, observa das sombras e prefere ações precisas' },
+  arari:   { estilo: 'vibrante, comunicativa, colorida e bem-humorada', prefixo: '', jeito: 'adora animar o grupo com entusiasmo, expressividade e comentários criativos cheios de vida' },
   liiri:  {
     estilo: 'nobre, inspirador, corajoso e apaixonado pela liberdade',
     prefixo: '',
@@ -911,7 +918,7 @@ function salvarMemoriaKwami(chaveMem, historico, msgLimpa, falaAssistente) {
   } catch {}
 }
 
-async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, { rebelde = false, vinculo = 55, fome = 30 } = {}) {
+async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, { rebelde = false, vinculo = 55, fome = 30, chatJid = '' } = {}) {
   const kw = KWAMI_BY_ID.get(String(kwamiId || 'sass').toLowerCase()) || kwData.kwamis[0];
   const pers = PERSONALIDADES_KWAMI[kw.id] || PERSONALIDADES_KWAMI.tikki;
 
@@ -924,6 +931,15 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, {
   const msgLimpa = String(mensagemUsuario || '').trim() || `Oi ${kw.nome}!`;
   const tomLocal = avaliarTomMensagem(msgLimpa, kw.id, { fome, chaveMem });
 
+  let contextoGrupoTxt = '';
+  if (chatJid) {
+    try {
+      const ctxMsgs = require('../modules/kwamiV22').obterContextoGrupoKwami(chatJid);
+      if (Array.isArray(ctxMsgs) && ctxMsgs.length) {
+        contextoGrupoTxt = '\nÚLTIMAS MENSAGENS REAIS DO CHAT (para contexto):\n' + ctxMsgs.slice(-6).map(x => `${x.autor}: ${x.texto}`).join('\n');
+      }
+    } catch {}
+  }
   const evitarTxt = recentes.length
     ? `\nPROIBIDO repetir frases parecidas com estas suas últimas falas: ${recentes.slice(-6).map(r => `"${r}"`).join(' | ')}`
     : '';
@@ -936,7 +952,7 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, {
     (rebelde ? `⚠️ MODO REBELIÃO ATIVO (vínculo ${vinculo}% < 30%): Você está revoltado/magoado com ${pushName}. Dê cortes secos, recuse favores e exija respeito/desculpas!\n` : '') +
     `1) LEIA O QUE "${pushName}" DISSE e responda DIRETAMENTE ao assunto real com a voz canônica de ${kw.nome} — NUNCA fale nada desconexo ou fora do assunto!\n` +
     `2) PROIBIDO repetir a frase do usuário e PROIBIDO terminar com "me conta mais" ou "quero saber mais"!${fatosSalvos.length ? `\nMEMÓRIA ANTERIOR: ${fatosSalvos.slice(-6).join(' | ')}` : ''}${evitarTxt}\n` +
-    `3) Escreva em português do Brasil natural e expressivo (2 a 3 frases curtas).\n` +
+    `3) PENSE no que ${pushName} disse e responda com OPINIÃO PRÓPRIA, gírias leves e jeito humano/natural em PT-BR (ex: se for alegre pode usar "oparh", "hihi", se for sarcástico brinca, se for sábio reflete) — NUNCA pareça texto pronto ou robô! (1 a 3 frases).${contextoGrupoTxt}\n` +
     `4) Avalie o tom de verdade: carinhoso (+3 a +5), amigável (+1 a +2), neutro (0), frio/seco (-2), grosseiro/ordem (-4 a -8).\n` +
     `5) Retorne APENAS JSON puro válido:\n` +
     `{"acao":"ação curta de ${kw.nome}","fala":"resposta direta e coerente de ${kw.nome}","posFala":"ação curta pós-fala","pensamento":"pensamento íntimo","tom_delta":0,"tom_motivo":"motivo curto"}`;

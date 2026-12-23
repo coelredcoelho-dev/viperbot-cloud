@@ -26,19 +26,19 @@ const DOWNLOAD_COMMANDS = [
   'tiktokmp3', 'tikmp3', 'spotify', 'deezer', 'soundcloud', 'podcast', 'phonk', 'lofi',
   'rockdl', 'popdl', 'rapdl', 'trapdl', 'acusticodl', 'remixdl', 'instrumental',
   // Vídeo & YouTube & Redes Sociais (30)
-  'youtube', 'ytbusca', 'ytlista', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'ytshorts', 'ytcapa', 'ytplaylist', 'ytlive',
+  'youtube', 'ytbusca', 'ytlista', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'dl', 'media', 'baixalink', 'ytshorts', 'ytcapa', 'ytplaylist', 'ytlive',
   'tiktok', 'tiktokhd', 'tiktokslide', 'tiktoksearch', 'tiktokserch', 'ttsearch', 'buscartiktok', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
   'facebook', 'twitter', 'xvideo', 'kwai', 'pinvideo', 'redditdl', 'vimeo',
   'dailymotion', 'twitchclip', 'baixarvideostatus',
   // Figurinhas (512x512 esticada + vídeo c/ som!) & Conversores (20)
   'sticker', 's', 'fig', 'figurinha', 'stickergif', 'sgif', 'f', 'st',
-  'stickerpack', 'sr', 'stickerredondo', 'brat', 'packfig', 'buscarfigurinhas', 'stickersearch', 'packfigurinhas', 'roubarfig', 'toimg', 'paraimg', 'tomp3', 'paramp3', 'tomp4', 'paramp4',
+  'stickerpack', 'sr', 'stickerredondo', 'packfig', 'buscarfigurinhas', 'stickersearch', 'packfigurinhas', 'roubarfig', 'toimg', 'paraimg', 'tomp3', 'paramp3', 'tomp4', 'paramp4',
   'baixarstatus', 'extrairaudio', 'comprimirvideo', 'convertergif',
   // GIFs, Wallpapers & Letras (35)
   'gif', 'gifnatal', 'gifmiraculous', 'gifluka', 'gifladybug', 'gifcatnoir', 'gifpet', 'giffutebol',
   'gifanime', 'gifdanca', 'gifneve', 'gifgato', 'gifcachorro', 'gifrock', 'gifabraco', 'gifrindo',
   'gifchocado', 'gifaplauso', 'giftriste', 'giffofo',
-  'wallpaper', 'wallpapernatal', 'wallpapermiraculous', 'wallpaperluka', 'wallpaperparis', 'wallpaperanime',
+  'buscarwallpaper', 'wallpapernatal', 'wallpapermiraculous', 'wallpaperluka', 'wallpaperparis', 'wallpaperanime',
   'wallpaperneve', 'wallpapergamer', 'wallpaperespaco', 'wallpaperdark', 'wallpaperpastel',
   'letramusica', 'cifra', 'mediafire', 'gdrive', 'apkdl',
   'ytinfo', 'capamusica', 'baixarimagem', 'buscarimagem', 'foto', 'img', 'pinterest', 'pinsearch', 'pinterestsearch', 'extratorlink', 'audionota', 'videocurto'
@@ -51,7 +51,7 @@ const AUDIO_CMDS = new Set([
 ]);
 
 const VIDEO_CMDS = new Set([
-  'youtube', 'ytbusca', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'ytshorts', 'ytplaylist', 'ytlive',
+  'youtube', 'ytbusca', 'playmp4', 'ytmp4', 'video', 'baixarvideo', 'dl', 'media', 'baixalink', 'ytshorts', 'ytplaylist', 'ytlive',
   'tiktok', 'tiktokhd', 'tiktokslide', 'tiktoksearch', 'tiktokserch', 'ttsearch', 'buscartiktok', 'reels', 'insta', 'instastory', 'instafoto', 'instaperfil',
   'facebook', 'twitter', 'xvideo', 'kwai', 'pinvideo', 'redditdl', 'vimeo',
   'dailymotion', 'twitchclip', 'baixarvideostatus', 'mediafire', 'gdrive', 'apkdl'
@@ -69,7 +69,7 @@ const GIF_TERMOS = {
 };
 
 const WALLPAPER_TERMOS = {
-  wallpaper: 'aesthetic night sky stars',
+  buscarwallpaper: 'aesthetic night sky stars',
   wallpapernatal: 'christmas snow night lights', wallpapermiraculous: 'Ladybug',
   wallpaperluka: 'Luka Couffaine', wallpaperparis: 'Eiffel Tower Paris night',
   wallpaperanime: 'night sky stars aurora', wallpaperneve: 'winter snow forest',
@@ -89,10 +89,20 @@ function desembrulhar(raw) {
 }
 
 async function streamParaBuffer(mediaObj, tipo) {
-  const stream = await downloadContentFromMessage(mediaObj, tipo);
-  let buf = Buffer.from([]);
-  for await (const chunk of stream) buf = Buffer.concat([buf, chunk]);
-  return buf;
+  let lastErr = null;
+  for (let t = 0; t < 2; t++) {
+    try {
+      const stream = await downloadContentFromMessage(mediaObj, tipo);
+      let buf = Buffer.from([]);
+      for await (const chunk of stream) buf = Buffer.concat([buf, chunk]);
+      if (buf.length > 0) return buf;
+    } catch (e) {
+      lastErr = e;
+      await new Promise(r => setTimeout(r, 450));
+    }
+  }
+  if (lastErr) throw lastErr;
+  return Buffer.from([]);
 }
 
 async function baixarMidiaDaMensagem(msg) {

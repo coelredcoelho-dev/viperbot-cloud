@@ -279,65 +279,108 @@ async function buscarInstagramStalk(userRaw) {
 // ==================== 4. YOUTUBE STALK (Direct @handle HTML FIRST -> Real HD Avatar ALWAYS Loads!) ====================
 async function buscarYouTubeCanal(canalRaw) {
   const q = String(canalRaw || '').replace(/^@/, '').replace(/https?:\/\/(?:www\.)?youtube\.com\/@?/i, '').split(/[/?#]/)[0].trim();
-  if (!q) throw new Error('Informe o @ ou nome do canal do YouTube! Ex: !stalkyt juliaminegirl');
+  if (!q) throw new Error('Informe o @ ou nome do canal do YouTube! Ex: !youtubestalk juliaminegirl');
 
-  // 1. Consulta DIRETA em https://www.youtube.com/@handle (garante avatar yt3.googleusercontent.com HD real!)
+  const baixarAvatarYt = async (url) => {
+    if (!url) return null;
+    const cleanU = unescHtml(url).replace(/^\/\//, 'https://').replace(/=s\d+-c-k/, '=s400-c-k');
+    try {
+      const r = await axios.get(cleanU, {
+        responseType: 'arraybuffer',
+        headers: { 'User-Agent': UA, Referer: 'https://www.youtube.com/' },
+        timeout: 7000
+      });
+      const b = Buffer.from(r.data);
+      return b.length > 800 ? b : null;
+    } catch { return null; }
+  };
+
   try {
     const { data: html } = await axios.get(`https://www.youtube.com/@${encodeURIComponent(q)}`, {
-      headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9' },
-      timeout: 9000
+      headers: {
+        'User-Agent': UA,
+        'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8',
+        Cookie: 'CONSENT=YES+cb.20240101-01-p0.pt+FX+111'
+      },
+      timeout: 9500
     });
-    const mTit = html.match(/<meta property="og:title" content="([^"]+)"/i);
-    const mImg = html.match(/<meta property="og:image" content="([^"]+)"/i);
+    const mTit = html.match(/<meta property="og:title" content="([^"]+)"/i) || html.match(/"title"\s*:\s*"([^"]{2,60})"/);
+    const mImg = html.match(/<meta property="og:image" content="([^"]+)"/i)
+      || html.match(/"avatar"\s*:\s*\{"thumbnails"\s*:\s*\[\{"url"\s*:\s*"(https?:\/\/yt3[^"]+)"/i)
+      || html.match(/(https:\/\/yt3\.googleusercontent\.com\/[A-Za-z0-9_=-]+)/i);
     const mDesc = html.match(/<meta property="og:description" content="([^"]*)"/i);
     const mUrl = html.match(/<meta property="og:url" content="([^"]+)"/i);
-    const mSubs = html.match(/"subscriberCountText"\s*:\s*\{"simpleText"\s*:\s*"([^"]+)"/) || html.match(/"content"\s*:\s*"([\d.,]+\s*(?:mi|mil|K|M)?\s*(?:de\s+)?inscritos?)"/i);
-    const mVids = html.match(/"videosCountText"[\s\S]{0,80}"text"\s*:\s*"([\d.,]+)"/) || html.match(/"content"\s*:\s*"([\d.,]+\s*v[ií]deos?)"/i);
-    if (mTit && mImg) {
+
+    const mSubs = html.match(/"subscriberCountText"\s*:\s*\{"simpleText"\s*:\s*"([^"]+)"/)
+      || html.match(/"content"\s*:\s*"([\d.,]+\s*(?:mi|mil|K|M|B)?\s*(?:de\s+)?(?:inscritos?|subscribers?))"/i);
+    const mVids = html.match(/"videosCountText"\s*:\s*\{"runs"\s*:\s*\[\{"text"\s*:\s*"([\d.,]+\s*(?:mil|K|M)?)"/i)
+      || html.match(/"content"\s*:\s*"([\d.,]+\s*(?:mil|K|M)?\s*v[ií]deos?)"/i)
+      || html.match(/"text"\s*:\s*"([\d.,]+\s*(?:mil|K|M)?)\s*v[ií]deos?"/i);
+
+    if (mTit) {
+      const avUrl = mImg ? unescHtml(mImg[1]) : null;
+      const avBuf = await baixarAvatarYt(avUrl);
       return {
         nome: unescHtml(mTit[1]),
         handle: '@' + q,
         bio: unescHtml(mDesc?.[1] || 'Canal oficial no YouTube').slice(0, 120),
-        verificado: /"BADGE_STYLE_TYPE_VERIFIED"/.test(html),
-        avatarUrl: unescHtml(mImg[1]),
-        inscritos: mSubs ? unescHtml(mSubs[1]).replace(/\s*(de\s+)?inscritos?/i, '').trim() : '—',
+        verificado: /"BADGE_STYLE_TYPE_VERIFIED"|CHECK_CIRCLE_THICK/.test(html),
+        avatarUrl: avUrl,
+        avatarBuf: avBuf,
+        inscritos: mSubs ? unescHtml(mSubs[1]).replace(/\s*(de\s+)?(?:inscritos?|subscribers?)/i, '').trim() : '—',
         videos: mVids ? unescHtml(mVids[1]).replace(/\s*v[ií]deos?/i, '').trim() : '—',
         url: unescHtml(mUrl?.[1] || `https://www.youtube.com/@${q}`)
       };
     }
   } catch {}
 
-  // 2. Fallback Piped Search API (garante URL absoluta no avatar!)
   for (const host of ['https://api.piped.private.coffee', 'https://pipedapi.kavin.rocks', 'https://pipedapi.adminforge.de']) {
     try {
       const { data } = await axios.get(`${host}/search`, { params: { q, filter: 'channels' }, timeout: 8000 });
       const ch = (data?.items || []).find(x => x.type === 'channel' || x.url?.includes('/channel/'));
       if (ch) {
-        let av = ch.thumbnail || null;
-        if (av && av.startsWith('//')) av = 'https:' + av;
-        const chUrl = ch.url?.startsWith('http') ? ch.url : `https://www.youtube.com${ch.url || '/@' + q}`;
-        // Se avatar vier de proxy Piped, busca og:image direto da página do canal para garantir imagem HD!
-        if (!av || /piped/i.test(av)) {
-          try {
-            const { data: cHtml } = await axios.get(chUrl, { headers: { 'User-Agent': UA }, timeout: 6500 });
-            const mi = cHtml.match(/<meta property="og:image" content="([^"]+)"/i);
-            if (mi) av = unescHtml(mi[1]);
-          } catch {}
-        }
+        const avU = ch.thumbnail ? (ch.thumbnail.startsWith('http') ? ch.thumbnail : `${host}${ch.thumbnail}`) : null;
+        const avBuf = await baixarAvatarYt(avU);
         return {
           nome: ch.name || q,
           handle: '@' + q,
-          bio: ch.description || 'Canal oficial no YouTube',
+          bio: String(ch.description || 'Canal no YouTube').slice(0, 120),
           verificado: Boolean(ch.verified),
-          avatarUrl: av,
-          inscritos: ch.subscribers >= 0 ? fmtN(ch.subscribers) : 'Oculto',
+          avatarUrl: avU,
+          avatarBuf: avBuf,
+          inscritos: ch.subscribers >= 0 ? fmtN(ch.subscribers) : '—',
           videos: ch.videos >= 0 ? fmtN(ch.videos) : '—',
-          url: chUrl
+          url: ch.url ? `https://www.youtube.com${ch.url}` : `https://www.youtube.com/@${q}`
         };
       }
     } catch {}
   }
-  throw new Error(`Canal "${q}" não encontrado no YouTube!`);
+
+  for (const ep of [
+    `https://delirius-apiofc.vercel.app/tools/ytstalk?channel=${encodeURIComponent(q)}`,
+    `https://api.siputzx.my.id/api/stalk/youtube?username=${encodeURIComponent(q)}`
+  ]) {
+    try {
+      const { data } = await axios.get(ep, { headers: { 'User-Agent': UA }, timeout: 8000 });
+      const d = data?.data?.channel || data?.data || data?.result;
+      if (d?.username || d?.name || d?.title) {
+        const avU = d.avatar || d.avatarUrl || d.thumbnail || null;
+        const avBuf = await baixarAvatarYt(avU);
+        return {
+          nome: d.name || d.title || d.username || q,
+          handle: '@' + q,
+          bio: String(d.description || 'Canal no YouTube').slice(0, 120),
+          verificado: Boolean(d.verified),
+          avatarUrl: avU,
+          avatarBuf: avBuf,
+          inscritos: fmtN(d.subscriber_count || d.subscribers || '—'),
+          videos: fmtN(d.video_count || d.videos || '—'),
+          url: d.channelUrl || d.url || `https://www.youtube.com/@${q}`
+        };
+      }
+    } catch {}
+  }
+  throw new Error(`Canal "${q}" não encontrado no YouTube! Tente digitar o @ exato.`);
 }
 
 // ==================== 5. GITHUB & MINECRAFT (HEAD + FULL 3D STANDING SKIN!) ====================
@@ -518,6 +561,7 @@ async function handleStalkersV36(cmd, ctx) {
       const card = await gerarCardStalkerUniversalV36({
         plataforma: 'YOUTUBE', corAcento: '#ef4444', nome: yt.nome, handle: yt.handle, bio: yt.bio,
         status: yt.verificado ? 'Verificado ✓' : 'Canal', avatarUrl: yt.avatarUrl,
+        avatarBuf: yt.avatarBuf,
         stats: [{ label: 'Inscritos', valor: yt.inscritos }, { label: 'Vídeos', valor: yt.videos }, { label: 'Plataforma', valor: 'YouTube' }],
         detalhes: [`Canal: ${yt.url}`]
       });

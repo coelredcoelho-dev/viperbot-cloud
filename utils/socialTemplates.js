@@ -174,7 +174,15 @@ async function gerarPrintTweetX({
   const linhasTexto = wrapLines(texto, 34, 5);
   const textBlockH = linhasTexto.length * 44;
   const photoY = 165 + textBlockH + 14;
-  const photoH = fotoUri ? 440 : 0;
+  let photoH = 0;
+  if (fotoUri) {
+    const dimsX = fotoBuf ? getImageDimensions(fotoBuf) : null;
+    if (dimsX && dimsX.width > 0 && dimsX.height > 0) {
+      photoH = Math.max(220, Math.min(980, Math.round(((w - 68) * dimsX.height) / dimsX.width)));
+    } else {
+      photoH = 440;
+    }
+  }
   const metaY = fotoUri ? (photoY + photoH + 54) : (photoY + 34);
   const h = metaY + 115;
   const badgeX = 132 + Math.min(340, nomeLimpo.length * 17.5);
@@ -185,7 +193,8 @@ async function gerarPrintTweetX({
 
   const photoSvg = fotoUri ? `
     <clipPath id="twPhotoClip"><rect x="34" y="${photoY}" width="${w - 68}" height="${photoH}" rx="22" /></clipPath>
-    <image href="${fotoUri}" x="34" y="${photoY}" width="${w - 68}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#twPhotoClip)" />
+    <rect x="34" y="${photoY}" width="${w - 68}" height="${photoH}" rx="22" fill="#090c10" />
+    <image href="${fotoUri}" x="34" y="${photoY}" width="${w - 68}" height="${photoH}" preserveAspectRatio="xMidYMid meet" clip-path="url(#twPhotoClip)" />
     <rect x="34" y="${photoY}" width="${w - 68}" height="${photoH}" rx="22" fill="none" stroke="#2f3336" stroke-width="1.5" />
   ` : '';
 

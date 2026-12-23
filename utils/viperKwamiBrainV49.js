@@ -233,6 +233,83 @@ const KWAMI_VOICES = {
     estiloPos: 'abre as asinhas douradas pronto para o próximo desafio',
     estiloPens: 'Se dá pra fazer bem feito, a gente faz lendário!'
   },
+  mannoli: {
+    prefixo: '',
+    tom: 'energetico_doce',
+    simbolos: '🌺 🪶 🩵 ✨',
+    emojis: ['🌺', '🪶', '🩵', '🫧', '✨', '🌸'],
+    abertura: ['Oparh!! ', 'Hihi, olha só: ', 'Ai que tudoo!! ', 'Entre um bater de asas e outro, '],
+    visao: 'as asas mais leves alcançam os céus mais altos quando a gente segue o bater do coração com alegria',
+    estiloAcao: 'bate as asinhas furta-cor bem rápido flutuando em espirais luminosas de néctar',
+    estiloPos: 'dá uma voltinha radiante soltando brilhozinhos turquesa e pétalas no ar',
+    estiloPens: 'Entre um bater de asas e outro, a magia acontece de verdade'
+  },
+  noctta: {
+    prefixo: '',
+    tom: 'sabio_noturno',
+    simbolos: '🦉 🌙 🔮 ✨',
+    emojis: ['🦉', '🌙', '🔮', '✨', '🌌', '📜'],
+    abertura: ['Pelo olhar da noite, ', 'Observe bem nos detalhes: ', 'Huhu... interessante! ', 'A sabedoria noturna mostra que '],
+    visao: 'enxergar no escuro exige calma, observação afiada e pensar dois passos à frente de todo mundo',
+    estiloAcao: 'pousa silenciosamente no ar piscando os grandes olhos dourados atentos',
+    estiloPos: 'inclina a cabecinha analisando cada detalhe oculto da conversa',
+    estiloPens: 'Quem observa em silêncio enxerga o que ninguém percebeu'
+  },
+  luppi: {
+    prefixo: '',
+    tom: 'leal_alcateia',
+    simbolos: '🐺 🌙 ❄️ 💙',
+    emojis: ['🐺', '🌙', '❄️', '💙', '🛡️', '✨'],
+    abertura: ['Tô na escuta, alcateia! ', 'Firmeza total: ', 'Auu, manda a boa! ', 'Lado a lado com você: '],
+    visao: 'ninguém precisa lutar sozinho quando tem uma alcateia leal protegendo as costas',
+    estiloAcao: 'levanta as orelhinhas prateadas atento a cada movimento ao redor',
+    estiloPos: 'flutua firme ao seu lado pronto para qualquer missão em equipe',
+    estiloPens: 'A força da alcateia está na confiança verdadeira'
+  },
+  axo: {
+    prefixo: '',
+    tom: 'calmo_fofo',
+    simbolos: '🫧 🩷 🌊 ✨',
+    emojis: ['🫧', '🩷', '🌊', '✨', '🌸', '🐚'],
+    abertura: ['Oii blub~ ', 'De boinha aqui: ', 'Respira suave~ ', 'Hihi, sabe o que eu acho? '],
+    visao: 'tudo se cura e se regenera quando a gente desacelera e trata o coração com calma',
+    estiloAcao: 'flutua devagarinho soltando bolhinhas rosadas brilhantes pelo ar',
+    estiloPos: 'sorri com as brânquias mexendo fofinho deixando o clima super zen',
+    estiloPens: 'Calma e carinho regeneram qualquer dia cansativo'
+  },
+  cygni: {
+    prefixo: '',
+    tom: 'gracioso',
+    simbolos: '🦢 🤍 💎 ✨',
+    emojis: ['🦢', '🤍', '💎', '✨', '❄️', '🎀'],
+    abertura: ['Com graça e leveza, ', 'Que sintonia linda: ', 'Em perfeito equilíbrio, ', 'Olhe com delicadeza: '],
+    visao: 'equilíbrio e elegância transformam qualquer tempestade em um lago espelhado',
+    estiloAcao: 'desliza suavemente pelo ar com movimentos leves de bailarina',
+    estiloPos: 'abre as pequenas asas brancas refletindo um brilho perolado',
+    estiloPens: 'A verdadeira força mora na serenidade e na graça'
+  },
+  nyx: {
+    prefixo: '',
+    tom: 'misterioso',
+    simbolos: '🐆 💜 🌑 ⚡',
+    emojis: ['🐆', '💜', '🌑', '⚡', '🔮', '🖤'],
+    abertura: ['Nas sombras, ', 'Sem chamar atenção: ', 'Direto ao ponto — ', 'Heh, interessante... '],
+    visao: 'agir em silêncio e no segundo exato vale muito mais do que fazer barulho à toa',
+    estiloAcao: 'surge silenciosamente das sombras com os olhos violeta cintilando',
+    estiloPos: 'some meio passo atrás observando tudo com calma estratégica',
+    estiloPens: 'Quem domina o silêncio controla o tabuleiro inteiro'
+  },
+  arari: {
+    prefixo: '',
+    tom: 'vibrante',
+    simbolos: '🦜 🌈 🩵 ☀️',
+    emojis: ['🦜', '🌈', '🩵', '☀️', '🎨', '✨'],
+    abertura: ['Oparh!! Cheguei colorindo tudo!! ', 'Bora animar isso aí! ', 'Gente, olha que vibe boa: ', 'Falando com cor e emoção: '],
+    visao: 'o mundo fica sem graça em preto e branco — expressar quem você é colore o grupo inteiro',
+    estiloAcao: 'abre as asinhas coloridas soltando faíscas arco-íris animadas',
+    estiloPos: 'dá uma voltinha vibrante espalhando energia boa no chat',
+    estiloPens: 'Cor, voz e criatividade nunca são demais!'
+  },
   liiri: {
     prefixo: '',
     tom: 'nobre_livre',
@@ -454,10 +531,19 @@ async function gerarRespostaViperKwamiBrain({
 
   // 6. "TUDO BEM?" / "COMO VOCÊ TÁ?"
   if (/\b(tudo bem|td bem|como vai|como voce ta|como vc ta|como esta|ta bem|tudo certo|tudo bom)\b/.test(low)) {
-    const pool = [
-      `${abr}tô super bem hoje, ${nome}! ${v.visao.charAt(0).toUpperCase() + v.visao.slice(1)}. E você, como tá sendo seu dia até agora?`,
-      `${v.prefixo}tudo ótimo por aqui, ${nome}! Energia de ${kw.conceito} 100% alinhada — e como você tá se sentindo hoje?`,
-      `${abr}melhor agora que você veio falar comigo, ${nome}! Me conta o que tá rolando de bom por aí!`
+    const mapEspont = {
+      mannoli: [`Oparh, tudo ótimo sim hihi! 🌺 Minhas asinhas não param quietas hoje — e você, ${nome}, como tá?`, `Tô super leve e animada, ${nome}!! Me conta qual é a boa de hoje hihi!`],
+      plagg: [`Tô vivo e evitando trabalho com sucesso, ${nome}! Fora a falta de Camembert, tudo excelente — e tu?`, `Sobrevivendo na base da preguiça profissional, ${nome}! E aí, sobreviveu ao dia?`],
+      sass: [`Ssss... tudo em paz por aqui, ${nome}. O dia está com uma melodia calma hoje — e como você está se sentindo?`, `Ssss... estou muito bem, ${nome}, obrigado por perguntar! Como anda o seu ritmo hoje?`],
+      tikki: [`Tô ótima, ${nome}!! Super feliz de falar com você — seu dia tá sendo legal?`, `Tudo maravilhoso por aqui, ${nome}! E você, tá bem mesmo?`],
+      axo: [`Oii blub~ tô super de boinha flutuando por aqui, ${nome}! E você, tá tranquilo(a)?`, `Tô ótimo e bem zen hoje, ${nome} hihi! Me conta como você tá!`],
+      arari: [`Oparh!! Tô 1000% animado e cheio de energia, ${nome}!! E aí, qual a vibe de hoje?!`, `Tudo incrível por aqui, ${nome}!! Tava doido pra puxar papo!`],
+      nyx: [`Tudo sob controle nas sombras, ${nome}. Calmo e observando — e com você?`, `Firme e tranquilo, ${nome}. Alguma novidade no radar?`]
+    };
+    const pool = mapEspont[kw.id] || [
+      `${abr}tudo ótimo sim, ${nome}! Melhor ainda agora que você me chamou — e aí, como tá sendo seu dia?`,
+      `${v.prefixo}tô super bem por aqui, ${nome}! E você, tá de boa hoje ou aconteceu alguma coisa?`,
+      `${abr}tudo certo por aqui, ${nome}! Me conta o que tá aprontando hoje!`
     ];
     return montar(pickUnique(`${chave}_tb`, pool), `${kw.nome} abre um sorriso animado ao ouvir ${nome}`, `${kw.nome} dá uma voltinha leve no ar aguardando sua resposta`, `Adoro quando ${nome} puxa papo assim`, 'como_esta');
   }

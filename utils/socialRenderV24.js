@@ -639,17 +639,20 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
       <clipPath id="twM24A"><rect x="32" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" /></clipPath>
       <clipPath id="twM24B"><rect x="${32 + halfW + 6}" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" /></clipPath>`;
     mediaSvg = `
-      <image href="${fotoUri}" x="32" y="${curY}" width="${halfW}" height="${mediaH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#twM24A)" />
+      <rect x="32" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" fill="#090c10" />
+      <image href="${fotoUri}" x="32" y="${curY}" width="${halfW}" height="${mediaH}" preserveAspectRatio="xMidYMid meet" clip-path="url(#twM24A)" />
       <rect x="32" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" fill="none" stroke="${border}" stroke-width="1.5" />
-      <image href="${fotoUri2}" x="${32 + halfW + 6}" y="${curY}" width="${halfW}" height="${mediaH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#twM24B)" />
+      <rect x="${32 + halfW + 6}" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" fill="#090c10" />
+      <image href="${fotoUri2}" x="${32 + halfW + 6}" y="${curY}" width="${halfW}" height="${mediaH}" preserveAspectRatio="xMidYMid meet" clip-path="url(#twM24B)" />
       <rect x="${32 + halfW + 6}" y="${curY}" width="${halfW}" height="${mediaH}" rx="16" fill="none" stroke="${border}" stroke-width="1.5" />`;
     curY += mediaH + 22;
   } else if (fotoUri) {
     // 1 IMAGEM: caixa ajustada EXATAMENTE na proporção real (ZERO barras pretas, ZERO recorte, ZERO achatamento!)
-    const { drawW, drawH } = calcularCaixaImagemProporcional(tweet.fotoBuf, w - 64, 720, 420);
+    const { drawW, drawH } = calcularCaixaImagemProporcional(tweet.fotoBuf, w - 64, 1120, 420);
     extraDefs += `<clipPath id="twM24"><rect x="32" y="${curY}" width="${drawW}" height="${drawH}" rx="20" /></clipPath>`;
     mediaSvg = `
-      <image href="${fotoUri}" x="32" y="${curY}" width="${drawW}" height="${drawH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#twM24)" />
+      <rect x="32" y="${curY}" width="${drawW}" height="${drawH}" rx="20" fill="#090c10" />
+      <image href="${fotoUri}" x="32" y="${curY}" width="${drawW}" height="${drawH}" preserveAspectRatio="xMidYMid meet" clip-path="url(#twM24)" />
       <rect x="32" y="${curY}" width="${drawW}" height="${drawH}" rx="20" fill="none" stroke="${border}" stroke-width="1.5" />
       ${tweet.ehVideo ? videoPlayOverlaySvg(32, curY, drawW, drawH, tweet.duracao || '0:15') : ''}
     `;
@@ -703,14 +706,14 @@ async function gerarPrintTweetThreadV24({ tweet, comentarios = [], repostadoPor 
         <clipPath id="rpMA_${i}"><rect x="104" y="${ry - 10}" width="${hw}" height="${rh}" rx="14" /></clipPath>
         <clipPath id="rpMB_${i}"><rect x="${104 + hw + 6}" y="${ry - 10}" width="${hw}" height="${rh}" rx="14" /></clipPath>`;
       repliesSvg += `
-        <image href="${rFotoUri}" x="104" y="${ry - 10}" width="${hw}" height="${rh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#rpMA_${i})" />
-        <image href="${rFotoUri2}" x="${104 + hw + 6}" y="${ry - 10}" width="${hw}" height="${rh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#rpMB_${i})" />`;
+        <rect x="104" y="${ry - 10}" width="${hw}" height="${rh}" rx="14" fill="#090c10" /><image href="${rFotoUri}" x="104" y="${ry - 10}" width="${hw}" height="${rh}" preserveAspectRatio="xMidYMid meet" clip-path="url(#rpMA_${i})" />
+        <rect x="${104 + hw + 6}" y="${ry - 10}" width="${hw}" height="${rh}" rx="14" fill="#090c10" /><image href="${rFotoUri2}" x="${104 + hw + 6}" y="${ry - 10}" width="${hw}" height="${rh}" preserveAspectRatio="xMidYMid meet" clip-path="url(#rpMB_${i})" />`;
       ry += rh + 12;
     } else if (rFotoUri) {
       const mcid = `rpM24_${i}`;
-      const { drawW: rw, drawH: rh } = calcularCaixaImagemProporcional(rep.fotoBuf, w - 138, 520, 280);
+      const { drawW: rw, drawH: rh } = calcularCaixaImagemProporcional(rep.fotoBuf, w - 138, 860, 280);
       extraDefs += `<clipPath id="${mcid}"><rect x="104" y="${ry - 10}" width="${rw}" height="${rh}" rx="16" /></clipPath>`;
-      repliesSvg += `<image href="${rFotoUri}" x="104" y="${ry - 10}" width="${rw}" height="${rh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${mcid})" />`;
+      repliesSvg += `<rect x="104" y="${ry - 10}" width="${rw}" height="${rh}" rx="16" fill="#090c10" /><image href="${rFotoUri}" x="104" y="${ry - 10}" width="${rw}" height="${rh}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${mcid})" />`;
       repliesSvg += `<rect x="104" y="${ry - 10}" width="${rw}" height="${rh}" rx="16" fill="none" stroke="${border}" stroke-width="1.2" />`;
       if (rep.ehVideo) repliesSvg += videoPlayOverlaySvg(104, ry - 10, rw, rh, rep.duracao || '0:10');
       ry += rh + 12;

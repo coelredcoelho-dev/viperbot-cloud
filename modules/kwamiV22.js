@@ -619,9 +619,14 @@ async function handleKwamiV22(cmd, ctx) {
   return false;
 }
 
+
+function obterContextoGrupoKwami(from) { return (contextoGrupoKwami && contextoGrupoKwami.get(from)) || []; }
+
 module.exports = {
   handleKwamiV22,
   ALL_KWAMI_V22_COMMANDS,
   getIdentidadeKwami,
   registrarMsgGrupoKwami
+,
+  obterContextoGrupoKwami
 };

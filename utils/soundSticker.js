@@ -134,12 +134,22 @@ async function criarWebpAnimadoParaSom(inPath, durReal, { packname = 'ViperBot �
   }
 
   let usedSize = 512;
+  let autoCropF = '';
+  try {
+    const det = await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-ss', '0.3', '-i', inPath, '-vframes', '8', '-vf', 'cropdetect=24:2:0', '-f', 'null', '-'], 4500);
+    const mc = String(det.stderr || '').match(/crop=(\d+:\d+:\d+:\d+)/g);
+    if (mc && mc.length) {
+      const lc = mc[mc.length - 1];
+      const [cw, ch] = lc.replace('crop=', '').split(':').map(Number);
+      if (cw >= 120 && ch >= 120) autoCropF = `${lc},`;
+    }
+  } catch {}
   try {
     for (const p of perfis) {
       usedSize = p.sz;
       try {
         // Cover crop sem barras pretas: preenche o quadrado perfeitamente!
-        const vf = `fps=${p.fps},scale=${p.sz}:${p.sz}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${p.sz}:${p.sz},setsar=1`;
+        const vf = `${autoCropF}fps=${p.fps},scale=${p.sz}:${p.sz}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${p.sz}:${p.sz},setsar=1`;
         await rodarBinarioSeguro('ffmpeg', [
           '-nostdin', '-y', '-threads', '0', '-i', inPath,
           '-t', durStr, '-map', '0:v:0', '-an',
@@ -233,7 +243,8 @@ async function enviarFigurinhaComSomReal(sock, from, quotedMsg, videoBuf, {
       return { comSom: false, motivo: 'Esse vídeo não possui áudio (enviei a figurinha animada HD).' };
     }
 
-    if (modoAlternativo) {
+    const ehPvOuSelf = !String(from || '').endsWith('@g.us');
+    if (modoAlternativo || ehPvOuSelf) {
       await sock.sendMessage(from, { sticker: webpBuf }, { quoted: quotedMsg });
       await sock.sendMessage(from, { audio: audioInfo.audioBuf, mimetype: 'audio/ogg; codecs=opus', ptt: true }, { quoted: quotedMsg });
       return { comSom: true, modo: 'alternativo', duracao: Math.round(durReal) };

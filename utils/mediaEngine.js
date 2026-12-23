@@ -198,7 +198,6 @@ function injetarExifWebp(webpBuf, packname = 'ViperBot · ∞', author = 'ViperB
 }
 
 async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur = 40, packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉 · ∞', author = 'Coelred' } = {}) {
-  // Se a entrada já for uma figurinha WebP (ex: responder !s em uma figurinha), só aplica EXIF em 1ms!
   if (ext === 'webp' && Buffer.isBuffer(buffer) && buffer.length > 24 && buffer.slice(0, 4).toString('ascii') === 'RIFF' && buffer.slice(8, 12).toString('ascii') === 'WEBP') {
     return injetarExifWebp(buffer, packname, author);
   }
@@ -211,26 +210,50 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
 
   try {
     if (!animado) {
-      // 1. ULTRA-RÁPIDO VIA PILLOW (~30ms! 10x mais rápido que FFmpeg e 100% compatível com PNG/JPG/WebP!)
+      // 1. ULTRA-RÁPIDO VIA PILLOW (~40ms) COM AUTO-RECORTE DE BARRAS PRETAS + ENQUADRAMENTO AUTOMÁTICO 512x512!
       if (comandoExiste('python3')) {
+        const pyAutoFrame = `
+import sys
+from PIL import Image, ImageOps
+
+im = Image.open(sys.argv[1]).convert('RGBA')
+w, h = im.size
+# Detecta se imagem tem transparência real (PNG recortado -> preserva alpha!)
+alpha_min = im.getchannel('A').getextrema()[0]
+if alpha_min < 250:
+    bbox = im.getbbox()
+    if bbox and (bbox[2] - bbox[0]) > 20 and (bbox[3] - bbox[1]) > 20:
+        im = im.crop(bbox)
+    im = ImageOps.contain(im, (512, 512), Image.LANCZOS)
+    canvas = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
+    canvas.paste(im, ((512 - im.width)//2, (512 - im.height)//2), im)
+    canvas.save(sys.argv[2], 'WEBP', quality=88, method=0)
+else:
+    # Imagem opaca (foto/print): remove barras pretas/muito escuras nas bordas automaticamente!
+    gray = im.convert('L')
+    mask = gray.point(lambda p: 255 if p > 18 else 0)
+    bbox = mask.getbbox()
+    if bbox:
+        bw, bh = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        if bw > w * 0.35 and bh > h * 0.35 and (bw < w * 0.98 or bh < h * 0.98):
+            im = im.crop(bbox)
+    # Enquadramento automático central 512x512 (preenche 100% do quadrado sem achatar nem deixar barra preta!)
+    out = ImageOps.fit(im, (512, 512), method=Image.LANCZOS, centering=(0.5, 0.5))
+    out.save(sys.argv[2], 'WEBP', quality=88, method=0)
+`;
         try {
-          await rodarBinarioSeguro('python3', [
-            '-c',
-            'import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert("RGBA").resize((512,512), Image.LANCZOS); im.save(sys.argv[2], "WEBP", quality=86, method=0)',
-            inPath, outPath
-          ], 7000);
+          await rodarBinarioSeguro('python3', ['-c', pyAutoFrame, inPath, outPath], 8000);
           if (fs.existsSync(outPath) && fs.statSync(outPath).size > 400) {
             return injetarExifWebp(fs.readFileSync(outPath), packname, author);
           }
         } catch {}
       }
-      // 2. Fallback FFmpeg ultrarrápido (<0.2s)
       if (!comandoExiste('ffmpeg')) throw new Error('ffmpeg/python3 não instalado!');
       await rodarBinarioSeguro('ffmpeg', [
         '-nostdin', '-y', '-threads', '0', '-i', inPath,
         '-vframes', '1',
-        '-vf', 'scale=512:512:flags=lanczos,setsar=1',
-        '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0', '-q:v', '84',
+        '-vf', 'scale=512:512:force_original_aspect_ratio=increase:flags=lanczos,crop=512:512,setsar=1',
+        '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0', '-q:v', '86',
         outPath
       ], 12000);
     } else {
@@ -245,6 +268,20 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
           if (!isNaN(p) && p > 0.3) durReal = Math.min(durLimite, p);
         } catch {}
       }
+      // Auto-detecta barras pretas no vídeo para recortar antes de enquadrar em quadrado cheio!
+      let autoCropFilter = '';
+      try {
+        const det = await rodarBinarioSeguro('ffmpeg', [
+          '-nostdin', '-ss', '0.3', '-i', inPath, '-vframes', '8', '-vf', 'cropdetect=24:2:0', '-f', 'null', '-'
+        ], 5000);
+        const mCrop = String(det.stderr || '').match(/crop=(\d+:\d+:\d+:\d+)/g);
+        if (mCrop && mCrop.length) {
+          const lastC = mCrop[mCrop.length - 1];
+          const [cw, ch] = lastC.replace('crop=', '').split(':').map(Number);
+          if (cw >= 120 && ch >= 120) autoCropFilter = `${lastC},`;
+        }
+      } catch {}
+
       const durStr = durReal.toFixed(2);
       const tentativas = durReal <= 8
         ? [{ fps: 12, q: 62, size: 360 }, { fps: 10, q: 42, size: 280 }]
@@ -256,11 +293,12 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
 
       for (const cfg of tentativas) {
         limparArquivo(outPath);
+        const vf = `${autoCropFilter}fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${cfg.size}:${cfg.size},setsar=1`;
         await rodarBinarioSeguro('ffmpeg', [
           '-nostdin', '-y', '-threads', '0', '-i', inPath,
           '-map', '0:v:0', '-an',
           '-t', durStr,
-          '-vf', `fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:flags=fast_bilinear,setsar=1`,
+          '-vf', vf,
           '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0',
           '-q:v', String(cfg.q), '-loop', '0', '-preset', 'default',
           outPath
@@ -1651,16 +1689,22 @@ async function buscarTikTokSearch(query) {
     }).then(({ data }) => baixarVideoCandidato(data?.data || data?.result))
   ];
 
+  // Rotas extras V3 & V4 (BK9 + Agatz + TikWM trending/music fallback!)
+  corridas.push(
+    axios.get(`https://bk9.fun/search/tiktok?q=${encodeURIComponent(q)}`, {
+      headers: { 'User-Agent': UA }, timeout: 9000
+    }).then(({ data }) => baixarVideoCandidato(data?.BK9 || data?.data || data?.result)),
+    axios.get(`https://api.agatz.xyz/api/tiktoksearch?message=${encodeURIComponent(q)}`, {
+      headers: { 'User-Agent': UA }, timeout: 9000
+    }).then(({ data }) => baixarVideoCandidato(Array.isArray(data?.data) ? data.data : (data?.data ? [data.data] : []))),
+    axios.get(`https://www.tikwm.com/api/feed/search?keywords=${encodeURIComponent(q.split(/\s+/).slice(0, 2).join(' '))}&count=6&cursor=0&web=1`, {
+      headers: { 'User-Agent': UA }, timeout: 9000
+    }).then(({ data }) => baixarVideoCandidato(data?.data?.videos))
+  );
+
   try { return await Promise.any(corridas); } catch {}
 
-  const dl = await baixarMidiaRapido(`${q} shorts`, 'mp4');
-  return {
-    buffer: dl.buffer,
-    criador: dl.autor || 'Criador',
-    apelido: dl.autor || 'Shorts',
-    titulo: dl.titulo || q,
-    curtidas: 0, views: 0, duracao: dl.duracao || '', url: dl.url || ''
-  };
+  throw new Error(`Nenhum vídeo do TikTok respondeu para "${q}" neste instante (Rotas V1–V4 ocupadas). Tente termos mais curtos ou envie o link direto com !dl <link>!`);
 }
 
 /**

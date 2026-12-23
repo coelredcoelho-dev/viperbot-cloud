@@ -155,6 +155,7 @@ const { handleExpansao500V43, ALL_EXP500_V43_COMMANDS } = require('./modules/exp
 const { handleInterativosNatalV46, ALL_INTERATIVOS_NATAL_V46_COMMANDS } = require('./modules/interativosNatalV46');
 const { handleExpansao500V47, ALL_EXP500_V47_COMMANDS } = require('./modules/expansao500V47');
 const { handleTemaChatV50, ALL_TEMA_CHAT_V50_COMMANDS } = require('./modules/temaChatV50');
+const { handleEntretenimentoRpgV51, ALL_ENTRETENIMENTO_RPG_V51_COMMANDS } = require('./modules/entretenimentoRpgV51');
 const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
 const { handlePlaquinhasV30, ALL_PLAQUINHAS_V30_COMMANDS } = require('./modules/plaquinhasV30');
 const { handleBrincadeirasV30, ALL_BRINCADEIRAS_V30_COMMANDS } = require('./modules/brincadeirasV30');
@@ -186,7 +187,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_TEMA_CHAT_V50_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_ENTRETENIMENTO_RPG_V51_COMMANDS, ...ALL_TEMA_CHAT_V50_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -699,7 +700,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v50.0 Estabilidade Blindada 24h, Wallpaper/Balões Chat, IA Própria & Menus Ficha Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v51.0 27 Kwamis (Manno\'li + 6 OCs), Twitter Sem Corte, Auto-Figs Sem Barra, Brat & +65 Cmds Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -931,7 +932,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           const handlersCombo = [
             handleDonoV27, handleMenus, handleAjuda, handlePerfilCustom, handleJogosV19,
             handleWarnAdminV33, handleGolds4V33, handleAutoHealV36,
-            handleInterativosNatalV46, handleTemaChatV50, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
+            handleInterativosNatalV46, handleTemaChatV50, handleEntretenimentoRpgV51, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
             handleVozesV38, handleWebAppV36, handleStalkersV36, handleExtrasV35, handleEfeitosV34,
             handleSocialEfeitosV33, handleJogosV32, handlePrefeituraVidaV32, handlePlaquinhasV30,
             handleBrincadeirasV30, handleCharacterAIV25, handleRpgIAV24, handleJogosV23,
@@ -1156,6 +1157,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleAutoHealV36,
             handleInterativosNatalV46,
             handleTemaChatV50,
+            handleEntretenimentoRpgV51,
             handleFigurinhasProV41,
             handleDownloads,
             handleEfeitos,
@@ -1244,7 +1246,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           }
         }
 
-        // 3. COMANDO NÃO EXISTE -> SEMPRE responde com texto decorado estilo Ficha + sugestões clicáveis/copiáveis (100% visível em todos os WhatsApps!)
+        // 3. COMANDO NÃO EXISTE -> BOTÕES INTERATIVOS CLICÁVEIS + fallback texto decorado estilo Ficha!
         if (!executado) {
           if (!podeResponderComandoInvalido(from, sender)) return;
           await sock.sendMessage(from, { react: { text: '❓', key: msg.key } }).catch(() => {});
@@ -1255,25 +1257,39 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             const listaSug = parecidas.map((s, idxS) =>
               `┃ ${emojiParaComando(s, 'sass', idxS)} ✧ *${prefUsado}${s}* — _${descreverComando(s)}_`
             ).join('\n');
-            const textoSug =
+            const corpoSug =
               `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 ❓ 🩵 ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` +
               `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *𝓒𝓸𝓶𝓪𝓷𝓭𝓸 𝓝𝓪̃𝓸 𝓔𝓷𝓬𝓸𝓷𝓽𝓻𝓪𝓭𝓸* !\n` +
               `ꐎꐎ ☾ ︵͡⌒ ﹗ ⊹ O comando *${prefUsado}${cmd}* não existe.\n\n` +
-              `ꫂ᷼ ♱ᩙ ࡙ ✨ *𝓥𝓸𝓬𝓮̂ 𝓺𝓾𝓲𝓼 𝓭𝓲𝔃𝓮𝓻 𝓪𝓵𝓰𝓾𝓶 𝓭𝓮𝓼𝓽𝓮𝓼?* ˚\n` +
-              `┏━────╯🩵╰────━┓\n` +
+              `┏━────╯⌬╰────━┓\n` +
+              `*┣━━「 ✨ 𝑽𝒐𝒄𝒆̂ 𝒒𝒖𝒊𝒔 𝒅𝒊𝒛𝒆𝒓? 」*\n` +
+              `┃\n` +
               `${listaSug}\n` +
-              `┗━────╮🫧╭────━┛\n\n` +
+              `┗━────╮⌬╭────━┛\n\n` +
               `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝\n` +
-              `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ _Digite *${prefUsado}menu* ou *${prefUsado}menuweb* para ver tudo!_ ( ˘͈ ᵕ ˘͈ )🩵`;
-            await sock.sendMessage(from, { text: textoSug }, { quoted: msg });
+              `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ _Toque em um botão abaixo para executar na hora!_`;
+            const botoes = parecidas.slice(0, 3).map(s => botaoRapido(`${emojiParaComando(s)} ${prefUsado}${s}`, `${prefUsado}${s}`));
+            botoes.push(botaoRapido('🎄 Abrir Menu', `${prefUsado}menu`));
+            await enviarInterativo(sock, from, msg, {
+              bodyText: corpoSug,
+              footerText: `© ${pers.nomeBot} · Toque no comando certo abaixo`,
+              buttons: botoes
+            });
           } else {
-            const textoVazio =
+            const corpoVazio =
               `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 ❓ 🩵 ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` +
               `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *𝓒𝓸𝓶𝓪𝓷𝓭𝓸 𝓝𝓪̃𝓸 𝓔𝓷𝓬𝓸𝓷𝓽𝓻𝓪𝓭𝓸* !\n` +
               `ꐎꐎ ☾ ︵͡⌒ ﹗ ⊹ O comando *${prefUsado}${cmd}* não existe.\n` +
-              `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ Abra *${prefUsado}menu*, *${prefUsado}menuweb* ou pergunte com *${prefUsado}bot*!\n\n` +
-              `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝`;
-            await sock.sendMessage(from, { text: textoVazio }, { quoted: msg });
+              `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ Toque em um botão abaixo ou pergunte com *${prefUsado}bot*!`;
+            await enviarInterativo(sock, from, msg, {
+              bodyText: corpoVazio,
+              footerText: `© ${pers.nomeBot}`,
+              buttons: [
+                botaoRapido('🎄 Abrir Menu', `${prefUsado}menu`),
+                botaoRapido('🌐 Site WebApp', `${prefUsado}menuweb`),
+                botaoRapido('🤖 Ajuda IA', `${prefUsado}bot`)
+              ]
+            });
           }
         }
       } catch (err) {

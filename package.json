@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "50.0.0",
-  "description": "ViperBot v50.0 - Fix Definitivo Estabilidade 24h (shouldIgnoreJid + S_WHATSAPP_NET Ping + cachedGroupMetadata + Zero Auto-Wipe BadMAC + Fix getWhitelistGlobalSet + Baileys 6.7.16), Wallpaper & Cor dos Baloes para Todos os Membros & Menus Estilo Ficha em Etapas",
+  "version": "51.0.0",
+  "description": "ViperBot v51.0 - Zero ?/Tofu Cards, Twitter Sem Corte, Auto-Enquadramento Sem Barra Preta nas Figs, !brat Autentico, Novo Dino Natal, Fix !youtubestalk/!tiktoksearch/!ssom PV/!s, Botoes em Erro, 27 Kwamis (Manno'li + 6 OCs) & +65 Cmds Entretenimento/RPG",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

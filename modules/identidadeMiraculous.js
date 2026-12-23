@@ -40,6 +40,13 @@ const ESTETICA_KWAMI = {
   ziggy:  { simbolos: '🐐 ✒ ✦ ✧ ⋆', ornamento: '୨ৎ', icone: '🐐', cit: 'Tudo o que a imaginação desenha pode ganhar forma.' },
   xuppu:  { simbolos: '🐒 ★ ✧ ✦ ♪', ornamento: '୨ৎ', icone: '🐒', cit: 'Um toque de caos criativo desconserta qualquer inimigo.' },
   orikko: { simbolos: '🐓 ★ ✦ ✧ ☀', ornamento: '◈',  icone: '🐓', cit: 'A confiança desperta o poder exato que o momento pede.' },
+  mannoli: { simbolos: '🌺 🪶 🩵 ✨', ornamento: '୨୧', icone: '🌺', cit: "As asas mais leves alcançam os céus mais altos... basta seguir o bater do coração." },
+  noctta:  { simbolos: '🦉 🌙 🔮 ✨', ornamento: '୨ৎ', icone: '🦉', cit: 'Na quietude da noite, toda verdade se revela.' },
+  luppi:   { simbolos: '🐺 🌙 ❄️ 💙', ornamento: '୨ৎ', icone: '🐺', cit: 'A força do lobo é a alcateia, e a força da alcateia é o lobo.' },
+  axo:     { simbolos: '🫧 🩷 🌊 ✨', ornamento: '୨୧', icone: '🫧', cit: 'Com calma e leveza, todo coração se regenera.' },
+  cygni:   { simbolos: '🦢 🤍 💎 ✨', ornamento: '୨୧', icone: '🦢', cit: 'A graça transforma qualquer tempestade em dança.' },
+  nyx:     { simbolos: '🐆 💜 🌑 ⚡', ornamento: '୨ৎ', icone: '🐆', cit: 'O passo silencioso sempre chega primeiro.' },
+  arari:   { simbolos: '🦜 🌈 🩵 ☀️', ornamento: '୨୧', icone: '🦜', cit: 'Onde há cor e voz, o mundo ganha vida.' },
   liiri:  { simbolos: '🦅 ✦ ✧ ★ ༄', ornamento: '◈',  icone: '🦅', cit: 'Asas livres atravessam qualquer fronteira do medo.' }
 };
 
@@ -516,7 +523,7 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
     regCheck.saciedade = 45;
     saveDB('kwamis_users', kdbCheck);
   }
-  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, { rebelde: ehRebelde, vinculo: Number(regCheck?.vinculo ?? 55), fome: fomeRealDia });
+  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, { rebelde: ehRebelde, vinculo: Number(regCheck?.vinculo ?? 55), fome: fomeRealDia, chatJid });
   const nomeBonito = aplicarFonte(kw.nome, 'boldScript');
 
   // Atualiza vínculo automaticamente conforme o TOM da conversa avaliado pela IA!
@@ -537,22 +544,47 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
   const avisoKwagatama = (antes < 100 && depois >= 100) ? ' │ ★ 100%! Use !kwagatama!' : '';
   const rodapeVinculo = `${kw.nome} · ${iconeVinculo} Vínculo ${sinal} (${depois}%) — ${iaRes.tomMotivo || 'reagiu ao seu tom'}${avisoKwagatama}`;
 
-  const placa = montarPlacaSimih({
-    cabecalho: `${est.icone} ${nomeBonito} · ${estilizarBoldItalic(kw.miraculous)}`,
-    subtitulo: `Kwami de ${kw.conceito} · Poder: ${kw.poder}`,
-    citacao: est.cit,
-    simbolosLinha: est.simbolos,
-    ornamento: est.ornamento,
-    iconeAcao: est.icone,
-    iconeFala: '💬',
-    iconePos: '✧',
-    iconePens: '💭',
-    acao: iaRes.acao,
-    fala: iaRes.fala,
-    posFala: iaRes.posFala,
-    pensamento: iaRes.pensamento,
-    rodape: rodapeVinculo
-  });
+  let placa;
+  if (kw.id === 'mannoli') {
+    // Plaquinha oficial exclusiva da Manno'li (Kwami do Beija-Flor 🌺🪶)!
+    placa =
+      `🌺𓂃 ࣪˖ ִֶָ 𝑴𝒂𝒏𝒏𝒐'𝒍𝒊 🪶𓆩🩵𓆪\n` +
+      `　　　　𓆩 𝑲𝒘𝒂𝒎𝒊 𝒅𝒐 𝑩𝒆𝒊𝒋𝒂-𝑭𝒍𝒐𝒓 𓆪\n\n` +
+      `«𓆩🌺𓆪 “𝑨𝒔 𝒂𝒔𝒂𝒔 𝒎𝒂𝒊𝒔 𝒍𝒆𝒗𝒆𝒔 𝒂𝒍𝒄𝒂𝒏𝒄̧𝒂𝒎 𝒐𝒔 𝒄𝒆́𝒖𝒔 𝒎𝒂𝒊𝒔 𝒂𝒍𝒕𝒐𝒔... 𝒃𝒂𝒔𝒕𝒂 𝒔𝒆𝒈𝒖𝒊𝒓 𝒐 𝒃𝒂𝒕𝒆𝒓 𝒅𝒐 𝒄𝒐𝒓𝒂𝒄̧𝒂̃𝒐.” 𓂃 🪶»»\n\n` +
+      `　　͝ ⏝ ‿ ︶ ✦ 𓆩 🌺 𓆪 ✦ ︶ ‿ ⏝ ͝\n\n` +
+      `╭─ ୨୧ 🌺𓆩🩵𓆪 𝑨𝒄̧𝒂̃𝒐\n` +
+      `│ *${iaRes.acao}.*\n` +
+      `╰ 𓂃 🪶 ⋆｡˚ (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧\n\n` +
+      `╭─ ୨୧ 🫧𓇼 𝑭𝒂𝒍𝒂 🌺\n` +
+      `│ “ ${iaRes.fala} ”\n` +
+      `╰ 𓂃 🩵 𓏲\n\n` +
+      `╭─ ୨୧ ✨𓆩🪶𓆪 𝑨𝒄̧𝒂̃𝒐 𝑷𝒐́𝒔-𝑭𝒂𝒍𝒂\n` +
+      `│ *${iaRes.posFala}.*\n` +
+      `╰ 𓂃 🌸 𓆩♡𓆪 ( ˘͈ ᵕ ˘͈ )\n\n` +
+      `╭─ ୨୧ 𓇣 🩵 𝑷𝒆𝒏𝒔𝒂𝒎𝒆𝒏𝒕𝒐\n` +
+      `« _${iaRes.pensamento}._\n` +
+      `╰ 𓂃 🌺 🪶»\n\n` +
+      `ㅤㅤ𓆩 🌺 𓆪 𓂃 𓈒𓏸 ୨🪶୧ 𓏸𓈒𓂃 𓆩 🩵 𓆪\n\n` +
+      `«𓆩✨𓆪 “𝑬𝒏𝒕𝒓𝒆 𝒖𝒎 𝒃𝒂𝒕𝒆𝒓 𝒅𝒆 𝒂𝒔𝒂𝒔 𝒆 𝒐𝒖𝒕𝒓𝒐, 𝒂 𝒎𝒂𝒈𝒊𝒂 𝒂𝒄𝒐𝒏𝒕𝒆𝒄𝒆.” 𓂃 🌺 ✧»»\n` +
+      `_${rodapeVinculo}_`;
+  } else {
+    placa = montarPlacaSimih({
+      cabecalho: `${est.icone} ${nomeBonito} · ${estilizarBoldItalic(kw.miraculous)}`,
+      subtitulo: `Kwami de ${kw.conceito} · Poder: ${kw.poder}`,
+      citacao: est.cit,
+      simbolosLinha: est.simbolos,
+      ornamento: est.ornamento,
+      iconeAcao: est.icone,
+      iconeFala: '💬',
+      iconePos: '✧',
+      iconePens: '💭',
+      acao: iaRes.acao,
+      fala: iaRes.fala,
+      posFala: iaRes.posFala,
+      pensamento: iaRes.pensamento,
+      rodape: rodapeVinculo
+    });
+  }
 
   return { placa, kw, usouIA: iaRes.usouIA, vinculo: depois, tomDelta: delta };
 }

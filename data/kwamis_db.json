@@ -219,6 +219,83 @@
       "frase": "Liiri, asas da liberdade!",
       "cor": "#52796f",
       "fraseDes": "Liiri, recolher asas!"
+    },
+    {
+      "id": "mannoli",
+      "nome": "Manno'li",
+      "miraculous": "Beija-Flor",
+      "conceito": "Leveza e Alegria",
+      "comida": "Néctar & Doces de Flor",
+      "poder": "Bater Celestial (Voo Relâmpago)",
+      "frase": "Manno'li, bater asas!",
+      "cor": "#f472b6",
+      "fraseDes": "Manno'li, pousar!"
+    },
+    {
+      "id": "noctta",
+      "nome": "Noctta",
+      "miraculous": "Coruja",
+      "conceito": "Sabedoria Noturna",
+      "comida": "Amêndoas Caramelizadas",
+      "poder": "Visão Astral",
+      "frase": "Noctta, abrir visão!",
+      "cor": "#6366f1",
+      "fraseDes": "Noctta, recolher asas!"
+    },
+    {
+      "id": "luppi",
+      "nome": "Luppi",
+      "miraculous": "Lobo",
+      "conceito": "Lealdade e Alcateia",
+      "comida": "Biscoitos Salgados",
+      "poder": "Uivo da Alcateia",
+      "frase": "Luppi, uivar!",
+      "cor": "#64748b",
+      "fraseDes": "Luppi, descansar!"
+    },
+    {
+      "id": "axo",
+      "nome": "Axo",
+      "miraculous": "Axolote",
+      "conceito": "Regeneração e Calma",
+      "comida": "Jujubas de Morango",
+      "poder": "Pulso Restaurador",
+      "frase": "Axo, regenerar!",
+      "cor": "#f9a8d4",
+      "fraseDes": "Axo, mergulhar!"
+    },
+    {
+      "id": "cygni",
+      "nome": "Cygni",
+      "miraculous": "Cisne",
+      "conceito": "Graça e Equilíbrio",
+      "comida": "Suspiros de Baunilha",
+      "poder": "Dança do Espelho",
+      "frase": "Cygni, deslizar!",
+      "cor": "#e0f2fe",
+      "fraseDes": "Cygni, repousar!"
+    },
+    {
+      "id": "nyx",
+      "nome": "Nyx",
+      "miraculous": "Pantera",
+      "conceito": "Furtividade e Sombras",
+      "comida": "Chocolate Amargo",
+      "poder": "Passo Sombrio",
+      "frase": "Nyx, ocultar!",
+      "cor": "#4c1d95",
+      "fraseDes": "Nyx, revelar!"
+    },
+    {
+      "id": "arari",
+      "nome": "Arari",
+      "miraculous": "Arara",
+      "conceito": "Cores e Expressão",
+      "comida": "Manga & Frutas Tropicais",
+      "poder": "Prisma Radiante",
+      "frase": "Arari, colorir!",
+      "cor": "#06b6d4",
+      "fraseDes": "Arari, silenciar!"
     }
   ],
   "especificos": [
@@ -700,6 +777,174 @@
       "cmd": "poderliiri",
       "nome": "Ativar Poder de Liiri",
       "kwamiId": "liiri",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamimannoli",
+      "nome": "Escolher/Ver Kwami Manno'li",
+      "kwamiId": "mannoli",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarmannoli",
+      "nome": "Conversar com Manno'li",
+      "kwamiId": "mannoli",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loremannoli",
+      "nome": "Historia Ancestral de Manno'li",
+      "kwamiId": "mannoli",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "podermannoli",
+      "nome": "Ativar Poder de Manno'li",
+      "kwamiId": "mannoli",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwaminoctta",
+      "nome": "Escolher/Ver Kwami Noctta",
+      "kwamiId": "noctta",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarnoctta",
+      "nome": "Conversar com Noctta",
+      "kwamiId": "noctta",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorenoctta",
+      "nome": "Historia Ancestral de Noctta",
+      "kwamiId": "noctta",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "podernoctta",
+      "nome": "Ativar Poder de Noctta",
+      "kwamiId": "noctta",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiluppi",
+      "nome": "Escolher/Ver Kwami Luppi",
+      "kwamiId": "luppi",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarluppi",
+      "nome": "Conversar com Luppi",
+      "kwamiId": "luppi",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loreluppi",
+      "nome": "Historia Ancestral de Luppi",
+      "kwamiId": "luppi",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderluppi",
+      "nome": "Ativar Poder de Luppi",
+      "kwamiId": "luppi",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiaxo",
+      "nome": "Escolher/Ver Kwami Axo",
+      "kwamiId": "axo",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falaraxo",
+      "nome": "Conversar com Axo",
+      "kwamiId": "axo",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "loreaxo",
+      "nome": "Historia Ancestral de Axo",
+      "kwamiId": "axo",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderaxo",
+      "nome": "Ativar Poder de Axo",
+      "kwamiId": "axo",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamicygni",
+      "nome": "Escolher/Ver Kwami Cygni",
+      "kwamiId": "cygni",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarcygni",
+      "nome": "Conversar com Cygni",
+      "kwamiId": "cygni",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorecygni",
+      "nome": "Historia Ancestral de Cygni",
+      "kwamiId": "cygni",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "podercygni",
+      "nome": "Ativar Poder de Cygni",
+      "kwamiId": "cygni",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwaminyx",
+      "nome": "Escolher/Ver Kwami Nyx",
+      "kwamiId": "nyx",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falarnyx",
+      "nome": "Conversar com Nyx",
+      "kwamiId": "nyx",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorenyx",
+      "nome": "Historia Ancestral de Nyx",
+      "kwamiId": "nyx",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "podernyx",
+      "nome": "Ativar Poder de Nyx",
+      "kwamiId": "nyx",
+      "tipo": "poder"
+    },
+    {
+      "cmd": "kwamiarari",
+      "nome": "Escolher/Ver Kwami Arari",
+      "kwamiId": "arari",
+      "tipo": "escolher"
+    },
+    {
+      "cmd": "falararari",
+      "nome": "Conversar com Arari",
+      "kwamiId": "arari",
+      "tipo": "falar"
+    },
+    {
+      "cmd": "lorearari",
+      "nome": "Historia Ancestral de Arari",
+      "kwamiId": "arari",
+      "tipo": "lore"
+    },
+    {
+      "cmd": "poderarari",
+      "nome": "Ativar Poder de Arari",
+      "kwamiId": "arari",
       "tipo": "poder"
     }
   ],

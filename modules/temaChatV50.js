@@ -14,7 +14,7 @@ const {
 
 const ALL_TEMA_CHAT_V50_COMMANDS = [
   'balao', 'corbalao', 'baloes', 'temachat', 'temagrupo', 'coresbalao', 'resettema',
-  'papeldeparede', 'setwallpaper', 'wallpapergrupo', 'wallpaperchat', 'removerwallpaper',
+  'wallpaper', 'wallpapers', 'salvarwallpaper', 'listawallpapers', 'papeldeparede', 'setwallpaper', 'wallpapergrupo', 'wallpaperchat', 'removerwallpaper',
   'temalivre'
 ];
 
@@ -54,15 +54,6 @@ async function handleTemaChatV50(cmd, ctx) {
   const pref = pers.prefixo || '!';
   const nomeSolic = resolverNomeLimpo(sender, pushName);
 
-  // Coexistência inteligente: se mandar `!balao` puro respondendo/anexando uma IMAGEM (sem nome de cor),
-  // deixa cair para modules/figurinhasProV41.js gerar a figurinha em formato de balão!
-  if (cmd === 'balao' && !textoArg) {
-    const m = desembrulhar(msg.message);
-    const q = desembrulhar(m?.extendedTextMessage?.contextInfo?.quotedMessage);
-    if (m?.imageMessage || q?.imageMessage) {
-      return false;
-    }
-  }
 
   // Controle opcional para ADMs (!temalivre on/off) — PADRÃO LIBERADO PARA TODOS OS MEMBROS!
   if (cmd === 'temalivre') {
@@ -114,15 +105,52 @@ async function handleTemaChatV50(cmd, ctx) {
     return true;
   }
 
-  // ==================== 2. PAPEL DE PAREDE DO GRUPO / PV (!papeldeparede / !setwallpaper / !wallpapergrupo) ====================
-  if (['papeldeparede', 'setwallpaper', 'wallpapergrupo', 'wallpaperchat'].includes(cmd)) {
-    const imgBuf = await extrairImagemAnexaOuCitada(msg);
+  // ==================== 2A. GALERIA DE WALLPAPERS SALVOS (!salvarwallpaper / !listawallpapers) ====================
+  if (cmd === 'listawallpapers') {
+    const wDb = require('../utils/db').loadDB('wallpapers_salvos_v51', {});
+    const chaves = Object.keys(wDb);
+    const lista = chaves.length
+      ? chaves.map(k => `┃ 🖼️ ✧ *${pref}wallpaper ${k}* _(salvo por ${wDb[k].autor})_`).join('\n')
+      : `┃ 🫧 Nenhum wallpaper salvo ainda! Responda uma foto com *${pref}salvarwallpaper natal*!`;
+    await sock.sendMessage(from, {
+      text: `୨୧ 𓂃 ࣪˖ ִֶָ 🖼️ 🎄 ✨ ִֶָ ˖ ࣪ 𓂃 ୨୧\n\nꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *𝓖𝓪𝓵𝓮𝓻𝓲𝓪 𝓭𝓮 𝓦𝓪𝓵𝓵𝓹𝓪𝓹𝓮𝓻𝓼* !\n┏━────╯⌬╰────━┓\n${lista}\n┗━────╮⌬╭────━┛\n\n͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝`
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'salvarwallpaper') {
+    const nomeWp = textoArg.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+    const imgS = await extrairImagemAnexaOuCitada(msg);
+    if (!nomeWp || !imgS) {
+      await sock.sendMessage(from, { text: decorarNatal('🖼️ Salvar Wallpaper', `Envie ou responda uma foto com *${pref}salvarwallpaper <nome>*!\n› Ex: *${pref}salvarwallpaper luka* (depois qualquer um aplica com *${pref}wallpaper luka*!)`) }, { quoted: msg });
+      return true;
+    }
+    const fp = salvarWallpaperChat(`preset_${nomeWp}`, imgS);
+    const { loadDB, saveDB } = require('../utils/db');
+    const wDb = loadDB('wallpapers_salvos_v51', {});
+    wDb[nomeWp] = { path: fp, autor: nomeSolic, em: Date.now() };
+    saveDB('wallpapers_salvos_v51', wDb);
+    await sock.sendMessage(from, { text: decorarNatal('🖼️ Wallpaper Salvo na Galeria!', `✨ Salvo como *${nomeWp}*!\n› Aplique em qualquer grupo ou PV com *${pref}wallpaper ${nomeWp}*!`) }, { quoted: msg });
+    return true;
+  }
+
+  // ==================== 2B. PAPEL DE PAREDE DO GRUPO / PV (!wallpaper / !wallpapers / !papeldeparede / !setwallpaper) ====================
+  if (['wallpaper', 'wallpapers', 'papeldeparede', 'setwallpaper', 'wallpapergrupo', 'wallpaperchat'].includes(cmd)) {
+    let imgBuf = await extrairImagemAnexaOuCitada(msg);
+    if (!imgBuf && textoArg) {
+      const kWp = textoArg.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      const wDb = require('../utils/db').loadDB('wallpapers_salvos_v51', {});
+      const hitWp = wDb[kWp];
+      if (hitWp?.path && require('fs').existsSync(hitWp.path)) {
+        imgBuf = require('fs').readFileSync(hitWp.path);
+      }
+    }
     if (!imgBuf) {
       await sock.sendMessage(from, {
         text:
           `୨୧ 𓂃 ࣪˖ ִֶָ 🖼️ 🎀 ✨ ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` +
           `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *${aplicarFonte('Papel de Parede do Chat', 'boldScript')}* !\n` +
-          `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ Envie ou *responda uma foto* com *${pref}papeldeparede* (ou *${pref}setwallpaper*)!\n` +
+          `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ Envie ou *responda uma foto* com *${pref}wallpaper* (ou *${pref}wallpaper <nome_salvo>* · salvar: *${pref}salvarwallpaper <nome>* · ver galeria: *${pref}listawallpapers*)!\n` +
           `ꐎꐎ ☾ ︵͡⌒ ﹗ ⊹ Funciona em *grupos e privado* — liberado para *todos os membros*!\n` +
           `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ Remover: *${pref}removerwallpaper*\n\n` +
           `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝`
