@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "52.0.0",
-  "description": "ViperBot v52.0 - Protocolo Nativo Real WhatsApp CHAT_THEME_SETTING (type=34) para !balao & !wallpaper, IA Propria Reconstruida ViperKwamiBrain v52 (27 Kwamis com Conhecimento Real e Zero Eco) & Reacao Automatica com Emoji do Kwami",
+  "version": "53.0.0",
+  "description": "ViperBot v53.0 - Patch Baileys Nativo mediatype='chat_theme' + Exact WAProto ChatThemeSetting (type=34, float dimLevel, fixed32 solidColor, IDs oficiais Tyrian-Purple/Emerald/Default-Blue) + Nova IA Propria Criada do Zero (utils/viperAI.js, Zero API Externa, 27 Kwamis)",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

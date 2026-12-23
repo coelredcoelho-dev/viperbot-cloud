@@ -13,8 +13,7 @@ const CHAT_THEME_MARKER = Symbol('viperChatThemeRawBytes');
 let themeEncoderPatched = false;
 
 // =========================================================================
-// ENCODER PROTOBUF RAW (WIRE-LEVEL) PARA CHAT_THEME_SETTING (ProtocolMessage type=34)
-// Compatível com qualquer versão do @whiskeysockets/baileys 6.7.x (encadeado com soundSticker.js!)
+// WIRE-LEVEL PROTOBUF ENCODER EXATO (WAProto.proto 2026: CHAT_THEME_SETTING)
 // =========================================================================
 function encodeVarint64(val) {
   let v = typeof val === 'bigint' ? val : BigInt(Math.max(0, Math.floor(Number(val) || 0)));
@@ -36,14 +35,25 @@ function encodeVarintField(fieldNumber, value) {
   return Buffer.concat([encodeTag(fieldNumber, 0), encodeVarint64(value)]);
 }
 
+function encodeFixed32Field(fieldNumber, uint32Val) {
+  const b = Buffer.alloc(4);
+  b.writeUInt32LE(uint32Val >>> 0, 0);
+  return Buffer.concat([encodeTag(fieldNumber, 5), b]);
+}
+
+function encodeFloat32Field(fieldNumber, floatVal) {
+  const b = Buffer.alloc(4);
+  b.writeFloatLE(Number(floatVal) || 0, 0);
+  return Buffer.concat([encodeTag(fieldNumber, 5), b]);
+}
+
 function encodeBytesField(fieldNumber, buf) {
   const b = Buffer.isBuffer(buf) ? buf : Buffer.from(buf || []);
   return Buffer.concat([encodeTag(fieldNumber, 2), encodeVarint64(b.length), b]);
 }
 
 function encodeStringField(fieldNumber, str) {
-  const b = Buffer.from(String(str || ''), 'utf8');
-  return encodeBytesField(fieldNumber, b);
+  return encodeBytesField(fieldNumber, Buffer.from(String(str || ''), 'utf8'));
 }
 
 function ensureChatThemeEncoderPatch() {
@@ -78,35 +88,32 @@ function ensureChatThemeEncoderPatch() {
   };
 }
 
-// Mapa oficial de cores de balões -> IDs técnicos reais do WhatsApp (@Minimal / @Tonal@Minimal) + ARGB para cor sólida
+// IDs OFICIAIS VERIFICADOS NO WHATSAPP (2026):
+// Default-Blue@Minimal, Default-Blue@Tonal@Minimal, Emerald@Minimal, Emerald@Tonal@Minimal,
+// Pink@Minimal, Pink@Tonal@Minimal, Red@Minimal, Red@Tonal@Minimal,
+// Royal-Blue@Minimal, Royal-Blue@Tonal@Minimal, Tyrian-Purple@Minimal, Tyrian-Purple@Tonal@Minimal,
+// WhatsApp-Green@Minimal, WhatsApp-Green@Tonal@Minimal
 const CORES_BALAO_CHAT = {
-  padrao:     { nome: 'Padrão',       tec: 'Default@Minimal',              argb: 0xFF0B141A, bg: '#005c4b', bg2: '#075e54', acc: '#48f5c7', temaCard: 'viper' },
-  azul:       { nome: 'Azul',         tec: 'Default-Blue@Minimal',         argb: 0xFF0A2463, bg: '#1d4ed8', bg2: '#1e3a8a', acc: '#60a5fa', temaCard: 'oceano' },
-  azulreal:   { nome: 'Azul Real',    tec: 'Royal-Blue@Minimal',           argb: 0xFF1E3A8A, bg: '#1e40af', bg2: '#172554', acc: '#60a5fa', temaCard: 'oceano' },
-  oceano:     { nome: 'Oceano',       tec: 'Default-Blue@Tonal@Minimal',   argb: 0xFF0C4A6E, bg: '#0369a1', bg2: '#0c4a6e', acc: '#38bdf8', temaCard: 'oceano' },
-  ciano:      { nome: 'Ciano',        tec: 'Default-Blue@Tonal@Minimal',   argb: 0xFF0E7490, bg: '#0e7490', bg2: '#164e63', acc: '#22d3ee', temaCard: 'cyber' },
-  roxo:       { nome: 'Roxo',         tec: 'Purple@Minimal',               argb: 0xFF3B0764, bg: '#6d28d9', bg2: '#4c1d95', acc: '#c084fc', temaCard: 'roxo' },
-  lilas:      { nome: 'Lilás',        tec: 'Purple@Tonal@Minimal',         argb: 0xFF4C1D95, bg: '#7c3aed', bg2: '#5b21b6', acc: '#d8b4fe', temaCard: 'roxo' },
-  lavanda:    { nome: 'Lavanda',      tec: 'Purple@Tonal@Minimal',         argb: 0xFF4C1D95, bg: '#7c3aed', bg2: '#5b21b6', acc: '#d8b4fe', temaCard: 'roxo' },
-  rosa:       { nome: 'Rosa',         tec: 'Pink@Minimal',                 argb: 0xFF831843, bg: '#be185d', bg2: '#831843', acc: '#f472b6', temaCard: 'rosa' },
-  sakura:     { nome: 'Sakura',       tec: 'Pink@Tonal@Minimal',           argb: 0xFF9D174D, bg: '#db2777', bg2: '#9d174d', acc: '#f9a8d4', temaCard: 'sakura' },
-  vermelho:   { nome: 'Vermelho',     tec: 'Red@Minimal',                  argb: 0xFF7F1D1D, bg: '#b91c1c', bg2: '#7f1d1d', acc: '#fb7185', temaCard: 'fogo' },
-  vinho:      { nome: 'Vinho',        tec: 'Red@Tonal@Minimal',            argb: 0xFF4C0519, bg: '#881337', bg2: '#4c0519', acc: '#fda4af', temaCard: 'fogo' },
-  coral:      { nome: 'Coral',        tec: 'Sunset-Orange@Minimal',        argb: 0xFF9A3412, bg: '#e11d48', bg2: '#881337', acc: '#fda4af', temaCard: 'rosa' },
-  laranja:    { nome: 'Laranja',      tec: 'Sunset-Orange@Minimal',        argb: 0xFF7C2D12, bg: '#c2410c', bg2: '#7c2d12', acc: '#fb923c', temaCard: 'fogo' },
-  amarelo:    { nome: 'Amarelo',      tec: 'Yellow@Minimal',               argb: 0xFF713F12, bg: '#a16207', bg2: '#713f12', acc: '#fde047', temaCard: 'ouro' },
-  ouro:       { nome: 'Dourado',      tec: 'Yellow@Tonal@Minimal',         argb: 0xFF78350F, bg: '#b45309', bg2: '#78350f', acc: '#facc15', temaCard: 'ouro' },
-  dourado:    { nome: 'Dourado',      tec: 'Yellow@Tonal@Minimal',         argb: 0xFF78350F, bg: '#b45309', bg2: '#78350f', acc: '#facc15', temaCard: 'ouro' },
-  verde:      { nome: 'Verde',        tec: 'Emerald@Minimal',              argb: 0xFF064E3B, bg: '#15803d', bg2: '#14532d', acc: '#4ade80', temaCard: 'esmeralda' },
-  esmeralda:  { nome: 'Esmeralda',    tec: 'Emerald@Minimal',              argb: 0xFF065F46, bg: '#047857', bg2: '#064e3b', acc: '#34d399', temaCard: 'esmeralda' },
-  floresta:   { nome: 'Floresta',     tec: 'Emerald@Tonal@Minimal',        argb: 0xFF052E16, bg: '#166534', bg2: '#052e16', acc: '#4ade80', temaCard: 'esmeralda' },
-  turquesa:   { nome: 'Turquesa',     tec: 'Emerald@Tonal@Minimal',        argb: 0xFF134E4A, bg: '#0f766e', bg2: '#134e4a', acc: '#48f5c7', temaCard: 'viper' },
-  viperion:   { nome: 'Viperion',     tec: 'Emerald@Tonal@Minimal',        argb: 0xFF062832, bg: '#0f766e', bg2: '#062832', acc: '#48f5c7', temaCard: 'viper' },
-  natal:      { nome: 'Natal',        tec: 'Red@Minimal',                  argb: 0xFF6B0F1A, bg: '#991b1b', bg2: '#14532d', acc: '#fde047', temaCard: 'fogo' },
-  meianoite:  { nome: 'Meia-Noite',   tec: 'Royal-Blue@Tonal@Minimal',     argb: 0xFF0F172A, bg: '#1e1b4b', bg2: '#0f172a', acc: '#818cf8', temaCard: 'intergalactic' },
-  preto:      { nome: 'Preto',        tec: 'Dark@Minimal',                 argb: 0xFF09090B, bg: '#18181b', bg2: '#09090b', acc: '#e4e4e7', temaCard: 'dark' },
-  escuro:     { nome: 'Escuro',       tec: 'Dark@Minimal',                 argb: 0xFF111827, bg: '#1f2937', bg2: '#111827', acc: '#cbd5e1', temaCard: 'dark' },
-  cinza:      { nome: 'Cinza',        tec: 'Dark@Tonal@Minimal',           argb: 0xFF1F2937, bg: '#374151', bg2: '#1f2937', acc: '#d1d5db', temaCard: 'dark' }
+  padrao:     { nome: 'Verde WhatsApp',  tec: 'WhatsApp-Green@Minimal',        argbLight: 0xFFEFEAE2, argbDark: 0xFF0B141A, acc: '#48f5c7', temaCard: 'viper' },
+  verde:      { nome: 'Verde',           tec: 'WhatsApp-Green@Minimal',        argbLight: 0xFFDCFCE7, argbDark: 0xFF052E16, acc: '#4ade80', temaCard: 'esmeralda' },
+  verdetonal: { nome: 'Verde Tonal',     tec: 'WhatsApp-Green@Tonal@Minimal',  argbLight: 0xFFDCFCE7, argbDark: 0xFF064E3B, acc: '#4ade80', temaCard: 'esmeralda' },
+  esmeralda:  { nome: 'Esmeralda',       tec: 'Emerald@Minimal',               argbLight: 0xFFD1FAE5, argbDark: 0xFF064E3B, acc: '#34d399', temaCard: 'esmeralda' },
+  turquesa:   { nome: 'Turquesa',        tec: 'Emerald@Tonal@Minimal',         argbLight: 0xFFCCFBF1, argbDark: 0xFF062832, acc: '#48f5c7', temaCard: 'viper' },
+  viperion:   { nome: 'Viperion',        tec: 'Emerald@Tonal@Minimal',         argbLight: 0xFFCCFBF1, argbDark: 0xFF062832, acc: '#48f5c7', temaCard: 'viper' },
+  ciano:      { nome: 'Ciano',           tec: 'Default-Blue@Tonal@Minimal',    argbLight: 0xFFCFFAFE, argbDark: 0xFF083344, acc: '#22d3ee', temaCard: 'cyber' },
+  azul:       { nome: 'Azul',            tec: 'Default-Blue@Minimal',          argbLight: 0xFFDBEAFE, argbDark: 0xFF0A2463, acc: '#60a5fa', temaCard: 'oceano' },
+  oceano:     { nome: 'Oceano',          tec: 'Default-Blue@Tonal@Minimal',    argbLight: 0xFFE0F2FE, argbDark: 0xFF0C4A6E, acc: '#38bdf8', temaCard: 'oceano' },
+  azulreal:   { nome: 'Azul Real',       tec: 'Royal-Blue@Minimal',            argbLight: 0xFFE0E7FF, argbDark: 0xFF1E1B4B, acc: '#818cf8', temaCard: 'oceano' },
+  meianoite:  { nome: 'Meia-Noite',      tec: 'Royal-Blue@Tonal@Minimal',      argbLight: 0xFFE0E7FF, argbDark: 0xFF0F172A, acc: '#818cf8', temaCard: 'intergalactic' },
+  roxo:       { nome: 'Roxo',            tec: 'Tyrian-Purple@Minimal',         argbLight: 0xFFF3E8FF, argbDark: 0xFF3B0764, acc: '#c084fc', temaCard: 'roxo' },
+  lilas:      { nome: 'Lilás',           tec: 'Tyrian-Purple@Tonal@Minimal',   argbLight: 0xFFF5D0FE, argbDark: 0xFF4C1D95, acc: '#d8b4fe', temaCard: 'roxo' },
+  lavanda:    { nome: 'Lavanda',         tec: 'Tyrian-Purple@Tonal@Minimal',   argbLight: 0xFFF3E8FF, argbDark: 0xFF4C1D95, acc: '#d8b4fe', temaCard: 'roxo' },
+  rosa:       { nome: 'Rosa',            tec: 'Pink@Minimal',                  argbLight: 0xFFFCE7F3, argbDark: 0xFF831843, acc: '#f472b6', temaCard: 'rosa' },
+  sakura:     { nome: 'Sakura',          tec: 'Pink@Tonal@Minimal',            argbLight: 0xFFFCE7F3, argbDark: 0xFF9D174D, acc: '#f9a8d4', temaCard: 'sakura' },
+  vermelho:   { nome: 'Vermelho',        tec: 'Red@Minimal',                   argbLight: 0xFFFEE2E2, argbDark: 0xFF7F1D1D, acc: '#fb7185', temaCard: 'fogo' },
+  vinho:      { nome: 'Vinho',           tec: 'Red@Tonal@Minimal',             argbLight: 0xFFFFE4E6, argbDark: 0xFF4C0519, acc: '#fda4af', temaCard: 'fogo' },
+  natal:      { nome: 'Natal',           tec: 'Red@Minimal',                   argbLight: 0xFFFEE2E2, argbDark: 0xFF6B0F1A, acc: '#fde047', temaCard: 'fogo' },
+  preto:      { nome: 'Preto',           tec: 'Default-Blue@Tonal@Minimal',    argbLight: 0xFF18181B, argbDark: 0xFF09090B, acc: '#e4e4e7', temaCard: 'dark', preferSolid: true }
 };
 
 function normCor(s) {
@@ -119,72 +126,98 @@ function resolverCorBalao(entradaRaw) {
   const k = normCor(raw);
   if (CORES_BALAO_CHAT[k]) return { chave: k, ...CORES_BALAO_CHAT[k] };
 
-  // Aceita nome técnico direto do WhatsApp (ex: Default-Blue@Minimal, Emerald@Minimal, Pink@Tonal@Minimal)
+  // Aceita nome técnico oficial direto (ex: Default-Blue@Minimal, Tyrian-Purple@Minimal, Red@Tonal@Minimal)
   if (raw.includes('@') || /^[A-Za-z]+-[A-Za-z]+/.test(raw)) {
     const baseNome = raw.split('@')[0].replace(/[-_]/g, ' ');
     return {
       chave: 'custom',
       nome: baseNome,
       tec: raw,
-      argb: 0xFF0A2463,
-      bg: '#1d4ed8',
-      bg2: '#1e293b',
+      argbLight: 0xFFE0F2FE,
+      argbDark: 0xFF0A2463,
       acc: '#48f5c7',
       temaCard: 'viper'
     };
   }
-  // Aceita código HEX (#7c3aed)
+  // Aceita HEX direto (#7c3aed) -> aplica como cor sólida ARGB!
   if (/^#?[0-9a-f]{6}$/i.test(raw)) {
     const hex = raw.startsWith('#') ? raw : `#${raw}`;
     const argb = parseInt('FF' + hex.slice(1), 16) >>> 0;
     return {
       chave: 'hex',
       nome: hex.toUpperCase(),
-      tec: `Default-Blue@Minimal`,
-      argb,
-      bg: hex,
-      bg2: '#0f172a',
+      tec: 'Default-Blue@Minimal',
+      argbLight: argb,
+      argbDark: argb,
       acc: hex,
-      temaCard: 'viper'
+      temaCard: 'viper',
+      preferSolid: true
     };
   }
   return null;
 }
 
 /**
- * Monta o pacote binário oficial de `Message { protocolMessage (12): { type (2): 34, chatThemeSetting (30): ... } }`
- * e dispara via `sock.relayMessage` mudando a cor dos balões e/ou o papel de parede PARA TODOS na conversa!
+ * APLICA TEMA NATIVO NO WHATSAPP (COR DOS BALÕES / PAPEL DE PAREDE / COR SÓLIDA / RESET)!
+ * 1) Se o socket possuir método nativo (ex: fork com setChatTheme/setChatWallpaper), usa direto!
+ * 2) Caso contrário, envia ProtocolMessage type=34 (CHAT_THEME_SETTING) com `__viperChatTheme: true`
+ *    (que faz o patch em `messages-send.js` enviar `mediatype="chat_theme"` no <enc>!)
  */
 async function aplicarTemaNativoWhatsApp(sock, jid, {
   colorSchemeId = null,
   wallpaperBuf = null,
-  solidColorArgb = null,
+  solidColorLightArgb = null,
+  solidColorDarkArgb = null,
+  isDoodleEnabled = true,
   clearTheme = false,
   defaultWallpaper = false,
-  dimLevel = 15
+  dimLevel = 0.0
 } = {}) {
   ensureChatThemeEncoderPatch();
   if (!sock || !jid) return { ok: false, motivo: 'Socket indisponível.' };
 
   try {
+    // 1. Se a biblioteca já expor helpers nativos de chat theme, usa direto!
+    if (clearTheme && typeof sock.clearChatTheme === 'function') {
+      await sock.clearChatTheme(jid);
+      return { ok: true, metodo: 'sock.clearChatTheme' };
+    }
+    if (wallpaperBuf && typeof sock.setChatWallpaper === 'function') {
+      await sock.setChatWallpaper(jid, wallpaperBuf, { dimLevel });
+      return { ok: true, metodo: 'sock.setChatWallpaper' };
+    }
+    if (solidColorDarkArgb && !wallpaperBuf && typeof sock.setChatThemeColor === 'function') {
+      await sock.setChatThemeColor(jid, {
+        backgroundLightArgb: solidColorLightArgb >>> 0,
+        backgroundDarkArgb: solidColorDarkArgb >>> 0,
+        isDoodleEnabled: Boolean(isDoodleEnabled)
+      });
+      return { ok: true, metodo: 'sock.setChatThemeColor' };
+    }
+    if (colorSchemeId && !wallpaperBuf && !solidColorDarkArgb && !defaultWallpaper && typeof sock.setChatTheme === 'function') {
+      await sock.setChatTheme(jid, colorSchemeId);
+      return { ok: true, metodo: 'sock.setChatTheme' };
+    }
+
+    // 2. Encoder Protobuf EXATO (WAProto.proto: Message.protocolMessage(12) -> type(2)=34 + chatThemeSetting(30))
     const settingParts = [];
-    // Field 1: settingTimestampMs (int64 varint)
+    // Field 1: settingTimestampMs (int64)
     settingParts.push(encodeVarintField(1, BigInt(Date.now())));
 
     if (clearTheme) {
       // Field 2: clearTheme = true
       settingParts.push(encodeVarintField(2, 1));
     } else {
-      // Field 3: colorSchemeId (ex: "Purple@Minimal", "Default-Blue@Minimal")
+      // Field 3: colorSchemeId (ex: "Tyrian-Purple@Minimal", "Red@Minimal", "Default-Blue@Minimal")
       if (colorSchemeId) {
         settingParts.push(encodeStringField(3, colorSchemeId));
       }
 
       // Wallpaper oneof: 10=defaultWallpaper, 11=solidColor, 13=customImage
       if (defaultWallpaper) {
-        settingParts.push(encodeBytesField(10, Buffer.alloc(0)));
+        const defWp = encodeVarintField(1, isDoodleEnabled ? 1 : 0);
+        settingParts.push(encodeBytesField(10, defWp));
       } else if (wallpaperBuf && Buffer.isBuffer(wallpaperBuf) && wallpaperBuf.length > 200) {
-        // Faz upload criptografado da imagem para os servidores do WhatsApp
         const uploaded = await prepareWAMessageMedia(
           { image: wallpaperBuf, mimetype: 'image/jpeg' },
           { upload: sock.waUploadToServer }
@@ -193,42 +226,52 @@ async function aplicarTemaNativoWhatsApp(sock, jid, {
         if (!imgMsg?.directPath || !imgMsg?.mediaKey) {
           throw new Error('Falha no upload da imagem para o servidor do WhatsApp.');
         }
+        // ChatCustomImageWallpaper: directPath=1(string), mediaKey=2(bytes), fileEncSha256=3(bytes), fileSha256=4(bytes), dimLevel=5(float 0..1)
         const customWpParts = [
           encodeStringField(1, imgMsg.directPath),
           encodeBytesField(2, Buffer.from(imgMsg.mediaKey))
         ];
         if (imgMsg.fileEncSha256) customWpParts.push(encodeBytesField(3, Buffer.from(imgMsg.fileEncSha256)));
         if (imgMsg.fileSha256) customWpParts.push(encodeBytesField(4, Buffer.from(imgMsg.fileSha256)));
-        customWpParts.push(encodeVarintField(5, Math.max(0, Math.min(100, Number(dimLevel) || 15))));
+        const dimFloat = Math.max(0, Math.min(1, Number(dimLevel) || 0));
+        if (dimFloat > 0) customWpParts.push(encodeFloat32Field(5, dimFloat));
 
         settingParts.push(encodeBytesField(13, Buffer.concat(customWpParts)));
-      } else if (solidColorArgb) {
-        settingParts.push(encodeVarintField(11, solidColorArgb >>> 0));
+      } else if (solidColorDarkArgb) {
+        // ChatSolidColorWallpaper: backgroundLightArgb=1(fixed32), backgroundDarkArgb=2(fixed32), isDoodleEnabled=3(bool)
+        const solidParts = [
+          encodeFixed32Field(1, (solidColorLightArgb || solidColorDarkArgb) >>> 0),
+          encodeFixed32Field(2, solidColorDarkArgb >>> 0),
+          encodeVarintField(3, isDoodleEnabled ? 1 : 0)
+        ];
+        settingParts.push(encodeBytesField(11, Buffer.concat(solidParts)));
       }
     }
 
     const chatThemeSettingBytes = Buffer.concat(settingParts);
-
-    // ProtocolMessage: field 2 = type (34 = CHAT_THEME_SETTING), field 30 = chatThemeSetting
     const protocolMsgBytes = Buffer.concat([
       encodeVarintField(2, 34),
       encodeBytesField(30, chatThemeSettingBytes)
     ]);
-
-    // Outer Message: field 12 = protocolMessage
     const outerMessageBytes = encodeBytesField(12, protocolMsgBytes);
 
     const stubMsg = generateWAMessageFromContent(jid, { protocolMessage: { type: 0 } }, {
       userJid: sock.user?.id
     });
-    const markedMessage = { [CHAT_THEME_MARKER]: outerMessageBytes };
+
+    // __viperChatTheme + protocolMessage.type=34 ativa `mediatype="chat_theme"` no patch do Baileys!
+    const markedMessage = {
+      __viperChatTheme: true,
+      protocolMessage: { type: 34 },
+      [CHAT_THEME_MARKER]: outerMessageBytes
+    };
 
     await Promise.race([
       sock.relayMessage(jid, markedMessage, { messageId: stubMsg.key.id }),
       new Promise((_, rej) => setTimeout(() => rej(new Error('timeout_tema_wa')), 12000))
     ]);
 
-    return { ok: true, metodo: 'protocolMessage.CHAT_THEME_SETTING(34)', messageId: stubMsg.key.id };
+    return { ok: true, metodo: 'protocolMessage.CHAT_THEME_SETTING(34)+mediatype:chat_theme', messageId: stubMsg.key.id };
   } catch (e) {
     console.log('[TEMA NATIVO WA AVISO]', e?.message || e);
     return { ok: false, motivo: String(e?.message || 'Erro ao enviar pacote de tema') };

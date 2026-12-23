@@ -26,6 +26,9 @@ process.on('uncaughtException', (err) => {
   console.error('⚠️ [ANTI-CRASH uncaughtException]:', msg.slice(0, 180));
 });
 
+// Aplica patch de mediatype='chat_theme' no Baileys ANTES de carregar o socket!
+try { require('./utils/patchBaileysChatTheme').aplicarPatchBaileysChatTheme(); } catch {}
+
 const {
   default: makeWASocket,
   useMultiFileAuthState,
@@ -701,7 +704,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v52.0 Tema Nativo Real (!balao/!wallpaper), IA Própria 27 Kwamis & Reação por Kwami Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v53.0 Patch Baileys chat_theme (!balao/!wallpaper) & Nova IA Própria do Zero (27 Kwamis) Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -1027,7 +1030,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       // 🎨 UNIVERSAL AUTO-CARD ENGINE v23: transforma respostas de texto puro de comandos em Cards Gráficos HD automaticamente!
       const CMDS_BANNER_PANEL = ['quiz', 'prefeitura', 'carteirapokemon', 'pokemon', 'menupokemon', 'meuspokemons', 'carreira', 'topmagnatas', 'magnatas', 'comousarredes', 'ajudaredes', 'guiaredes', 'menudono', 'comandosia', 'iatwitter', 'listaiatwitter'];
       const ehPainelBanner = autoCardEstaAtivo(from) && CMDS_BANNER_PANEL.includes(cmd);
-      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'brincadeiras', 'utilitarios', 'msg', 'menu', 'menutodos', 'resumir', 'resumirrpg'].includes(cmd) && !/^lista\d+$/i.test(cmd) && !/^menu/i.test(cmd);
+      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'brincadeiras', 'utilitarios', 'msg', 'menu', 'menutodos', 'resumir', 'resumirrpg', 'balao', 'corbalao', 'baloes', 'temachat', 'temagrupo', 'coresbalao', 'resettema', 'wallpaper', 'wallpapers', 'papeldeparede', 'setwallpaper', 'wallpapergrupo', 'wallpaperchat', 'removerwallpaper', 'salvarwallpaper', 'listawallpapers'].includes(cmd) && !/^lista\d+$/i.test(cmd) && !/^menu/i.test(cmd);
       const buscarAvatarSolicitanteV47 = async (targetSock, jidAlvo) => {
         const hitAv = avatarCardCache.get(jidAlvo);
         if (hitAv && Date.now() - hitAv.ts < 8 * 60 * 1000) return hitAv.url;

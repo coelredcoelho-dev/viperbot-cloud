@@ -113,7 +113,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v52 · Tema Nativo Real (!balao/!wallpaper), IA Própria 27 Kwamis & Reação Kwami</h1>
+  <h1>🐍 ViperBot v53 · Patch chat_theme Nativo (!balao/!wallpaper) & IA Própria do Zero</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -521,13 +521,13 @@ async function handleRequest(req, res) {
   // ==================== API REST FUNCIONAL v43 (IA, BUSCA WEB, TIKTOK, KWAMIS & COMANDOS!) ====================
   // ==================== API PRÓPRIA VIPER-IA v49 (100% LOCAL · 20 KWAMIS · ZERO DEPENDÊNCIA EXTERNA!) ====================
   if (rota === '/api/viper-ia/status' && req.method === 'GET') {
-    const { KWAMI_VOICES } = require('../utils/viperKwamiBrainV49');
+    const { KWAMI_PROFILES } = require('../utils/viperAI');
     return enviarJson(res, 200, {
       ok: true,
-      engine: 'ViperKwamiBrain v49 (IA Própria 100% Local)',
+      engine: 'ViperAI v53 (IA Própria Criada do Zero · 27 Kwamis)',
       online: true,
-      kwamisDisponiveis: Object.keys(KWAMI_VOICES),
-      totalKwamis: Object.keys(KWAMI_VOICES).length,
+      kwamisDisponiveis: Object.keys(KWAMI_PROFILES),
+      totalKwamis: Object.keys(KWAMI_PROFILES).length,
       uptimeSegundos: Math.floor(process.uptime())
     });
   }
@@ -538,10 +538,10 @@ async function handleRequest(req, res) {
     const mensagem = String(urlObj.searchParams.get('msg') || urlObj.searchParams.get('q') || body?.msg || 'Oi, tudo bem?').trim();
     const nome = String(urlObj.searchParams.get('nome') || body?.nome || 'Portador').trim();
     try {
-      const { gerarRespostaViperKwamiBrain } = require('../utils/viperKwamiBrainV49');
+      const { gerarDialogoKwamiProprio } = require('../utils/viperAI');
       const { avaliarTomMensagem } = require('../utils/kwamiAI');
       const tomLocal = avaliarTomMensagem(mensagem, kwamiId);
-      const r = await gerarRespostaViperKwamiBrain({ kwamiId, userId: `api_${nome}`, pushName: nome, mensagemUsuario: mensagem, tomLocal });
+      const r = await gerarDialogoKwamiProprio({ kwamiId, userId: `api_${nome}`, pushName: nome, mensagemUsuario: mensagem, tomLocal });
       return enviarJson(res, 200, { ok: true, kwami: kwamiId, ...r });
     } catch (e) {
       return enviarJson(res, 500, { ok: false, erro: e.message });
@@ -553,8 +553,8 @@ async function handleRequest(req, res) {
     const q = String(urlObj.searchParams.get('q') || urlObj.searchParams.get('msg') || body?.q || body?.msg || '').trim();
     if (!q) return enviarJson(res, 400, { ok: false, erro: 'Informe ?q=sua_pergunta' });
     try {
-      const { gerarRespostaViperBrainGeral } = require('../utils/viperKwamiBrainV49');
-      const resposta = await gerarRespostaViperBrainGeral(q);
+      const { gerarRespostaViperIAPropria } = require('../utils/viperAI');
+      const resposta = await gerarRespostaViperIAPropria('ViperAI', q);
       return enviarJson(res, 200, { ok: true, motor: 'ViperBrain v49 (IA Própria)', pergunta: q, resposta });
     } catch (e) {
       return enviarJson(res, 500, { ok: false, erro: e.message });
@@ -679,7 +679,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v52 Cloud',
+      bot: 'ViperBot v53 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())

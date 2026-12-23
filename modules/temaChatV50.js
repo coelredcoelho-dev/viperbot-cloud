@@ -214,8 +214,9 @@ async function handleTemaChatV50(cmd, ctx) {
     } else {
       updateGroupSettings(from, 'pers', { wallpaperChatPath: null });
       resWa = await aplicarTemaNativoWhatsApp(sock, from, {
-        solidColorArgb: solidCor.argb,
-        colorSchemeId: pers.temaChatTec || solidCor.tec
+        solidColorLightArgb: solidCor.argbLight,
+        solidColorDarkArgb: solidCor.argbDark,
+        isDoodleEnabled: false
       });
     }
 
@@ -243,10 +244,10 @@ async function handleTemaChatV50(cmd, ctx) {
       `┃ 💜 ✧ ${pref}balao roxo  ·  💙 ${pref}balao azul\n` +
       `┃ 🩷 ⊹ ${pref}balao rosa  ·  ❤️ ${pref}balao vermelho\n` +
       `┃ 🍷 ✧ ${pref}balao vinho  ·  💚 ${pref}balao verde\n` +
-      `┃ 🩵 ⊹ ${pref}balao turquesa  ·  🌊 ${pref}balao oceano\n` +
-      `┃ 🧡 ✧ ${pref}balao laranja  ·  💛 ${pref}balao amarelo\n` +
-      `┃ 🖤 ⊹ ${pref}balao preto  ·  🎄 ${pref}balao natal\n` +
-      `┃ 🌌 ✧ ${pref}balao meianoite  ·  🌸 ${pref}balao sakura\n` +
+      `┃ 🩵 ⊹ ${pref}balao turquesa  ·  💎 ${pref}balao esmeralda\n` +
+      `┃ 🌊 ✧ ${pref}balao oceano  ·  🌌 ${pref}balao azulreal\n` +
+      `┃ 🔮 ⊹ ${pref}balao lilas  ·  🌸 ${pref}balao sakura\n` +
+      `┃ 🖤 ✧ ${pref}balao preto  ·  🎄 ${pref}balao natal\n` +
       `┃ 🔄 ⊹ ${pref}resettema  _(voltar ao padrão)_\n` +
       `┗━────╮⌬╭────━┛\n\n` +
       `💡 _Também aceita o nome técnico da cor, ex:_ \`${pref}balao Default-Blue@Minimal\`\n` +
@@ -273,9 +274,10 @@ async function handleTemaChatV50(cmd, ctx) {
     temaCards: corObj.temaCard || pers.temaCards
   });
 
-  const resWa = await aplicarTemaNativoWhatsApp(sock, from, {
-    colorSchemeId: corObj.tec
-  });
+  const resWa = await aplicarTemaNativoWhatsApp(sock, from, corObj.preferSolid
+    ? { solidColorLightArgb: corObj.argbLight, solidColorDarkArgb: corObj.argbDark, isDoodleEnabled: true }
+    : { colorSchemeId: corObj.tec }
+  );
 
   const avisoAdm = (ehGrupo && !botEhAdm)
     ? `\n\n⚠️ _Nota: o bot não está como ADM neste grupo — se a cor não mudar para todos os membros, dê ADM ao bot e tente novamente!_`

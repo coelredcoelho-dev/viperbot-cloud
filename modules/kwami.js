@@ -5,7 +5,7 @@ const { decorarNatal, montarPlacaSimih, estilizarBoldItalic, escolher } = requir
 const { gerarCardKwami } = require('../utils/graphics');
 const { enviarComMidiaKwami } = require('../utils/kwamiMedia');
 const { montarFalaKwamiComIA } = require('./identidadeMiraculous');
-const { getEmojiKwami } = require('../utils/viperKwamiBrainV49');
+const { getEmojiKwami } = require('../utils/viperAI');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
 
 const GIF_KWAMI = path.join(__dirname, '..', 'assets', 'gifs', 'kwami_magia.gif');

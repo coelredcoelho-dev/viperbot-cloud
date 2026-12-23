@@ -1,5 +1,5 @@
 const { aplicarFonte, estilizarBoldItalic, paraSmallCaps } = require('./natal');
-const { getKwamiVoice } = require('./viperKwamiBrainV49');
+const { getKwamiVoice } = require('./viperAI');
 
 /**
  * ORGANIZADOR ARTÍSTICO DE MENUS v49 — ESTILO FICHA + EMOJIS BASEADOS NO KWAMI (ZERO REPETIÇÃO!)
