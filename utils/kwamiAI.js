@@ -39,31 +39,35 @@ function lerApiConfigVivo() {
   try { cfgFile = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8')); } catch {}
   try {
     const dbCfg = loadDB('ia_config_v44', {});
-    if (dbCfg && dbCfg.iaApiKey) return { ...cfgFile, ...dbCfg };
+    if (dbCfg && dbCfg.iaApiKey) return { ...cfgFile, ...dbCfg, _origemDb: true };
   } catch {}
   return cfgFile;
 }
 
 function obterChaveAtiva() {
   const cfg = lerApiConfigVivo();
-  const key = (
+  const chaveEnv = (
     process.env.IA_API_KEY ||
-    process.env.VERTEX_API_KEY ||
     process.env.GEMINI_API_KEY ||
+    process.env.VERTEX_API_KEY ||
     process.env.GROQ_API_KEY ||
     process.env.OPENROUTER_API_KEY ||
     process.env.CEREBRAS_API_KEY ||
     process.env.MISTRAL_API_KEY ||
     process.env.OPENAI_API_KEY ||
-    cfg.iaApiKey ||
     ''
   ).trim();
-  return { key, cfg };
+  const chaveDb = String(cfg.iaApiKey || '').trim();
+
+  // Se o dono salvou uma chave nova pelo Painel Web ou !setia (Supabase), ela tem prioridade sobre env antiga!
+  const key = (cfg._origemDb && chaveDb) ? chaveDb : (chaveEnv || chaveDb);
+  const origem = (cfg._origemDb && chaveDb) ? 'Supabase (!setia / Painel Web)' : (chaveEnv ? 'Render Environment' : (chaveDb ? 'api/config.json' : 'Nenhuma'));
+  return { key, cfg, origem };
 }
 
 function identificarTipoChave(key) {
   if (!key) return 'Nenhuma (usando ViperAI local)';
-  if (key.startsWith('AQ.')) return 'Google Cloud / Vertex AI Express (AQ.)';
+  if (key.startsWith('AQ.')) return 'Google AI Studio / Gemini (AQ.)';
   if (key.startsWith('AIza')) return 'Google AI Studio / Gemini (AIza)';
   if (key.startsWith('gsk_')) return 'Groq Llama 3.3 (gsk_)';
   if (key.startsWith('sk-or-')) return 'OpenRouter (sk-or-)';
@@ -74,38 +78,42 @@ function identificarTipoChave(key) {
 
 function salvarChaveIA(novaKey, modeloOpcional = '') {
   const cfg = lerApiConfigVivo();
-  cfg.iaApiKey = String(novaKey || '').trim();
+  const limpa = String(novaKey || '').replace(/[\s"'`]/g, '').trim();
+  cfg.iaApiKey = limpa;
   if (modeloOpcional) {
     cfg.iaModel = modeloOpcional.trim();
-  } else if (cfg.iaApiKey.startsWith('AQ.')) {
-    cfg.iaModel = 'gemini-2.5-flash';
-    cfg.iaBaseUrl = 'https://aiplatform.googleapis.com/v1/publishers/google/models';
-  } else if (cfg.iaApiKey.startsWith('AIza')) {
+  } else if (limpa.startsWith('AQ.') || limpa.startsWith('AIza')) {
     cfg.iaModel = 'gemini-2.5-flash';
     cfg.iaBaseUrl = 'https://generativelanguage.googleapis.com/v1beta/models';
-  } else if (cfg.iaApiKey.startsWith('gsk_')) {
+  } else if (limpa.startsWith('gsk_')) {
     cfg.iaModel = 'llama-3.3-70b-versatile';
     cfg.iaBaseUrl = 'https://api.groq.com/openai/v1/chat/completions';
-  } else if (cfg.iaApiKey.startsWith('sk-or-')) {
+  } else if (limpa.startsWith('sk-or-')) {
     cfg.iaModel = 'meta-llama/llama-3.3-70b-instruct:free';
     cfg.iaBaseUrl = 'https://openrouter.ai/api/v1/chat/completions';
-  } else if (cfg.iaApiKey.startsWith('csk-')) {
+  } else if (limpa.startsWith('csk-')) {
     cfg.iaModel = 'llama-3.3-70b';
     cfg.iaBaseUrl = 'https://api.cerebras.ai/v1/chat/completions';
   } else {
     cfg.iaModel = 'gpt-4o-mini';
     cfg.iaBaseUrl = 'https://api.openai.com/v1/chat/completions';
   }
-  try { fs.writeFileSync(CONFIG_PATH, JSON.stringify(cfg, null, 2), 'utf8'); } catch {}
-  try { saveDB('ia_config_v44', { iaApiKey: cfg.iaApiKey, iaModel: cfg.iaModel, iaBaseUrl: cfg.iaBaseUrl }); } catch {}
+  const registro = {
+    iaApiKey: cfg.iaApiKey,
+    iaModel: cfg.iaModel,
+    iaBaseUrl: cfg.iaBaseUrl,
+    atualizadoEm: Date.now()
+  };
+  try { fs.writeFileSync(CONFIG_PATH, JSON.stringify({ ...cfg, ...registro }, null, 2), 'utf8'); } catch {}
+  try { saveDB('ia_config_v44', registro); } catch {}
   ultimoStatusIA.ultimoErro = '';
-  return cfg;
+  return { ...cfg, ...registro };
 }
 
 function respostaLLMSaudavel(t) {
   if (!t || typeof t !== 'string') return false;
   const s = t.trim();
-  if (s.length < 3) return false;
+  if (s.length < 2) return false;
   if (/^\s*</.test(s)) return false;
   if (/api key not valid|unauthorized|invalid_api_key|rate limit exceeded|quota exceeded|as an ai language model/i.test(s)) return false;
   return true;
@@ -118,10 +126,13 @@ function formatarErroAxios(err) {
 }
 
 /**
- * MOTOR GENERATIVO REAL v54 (Google Vertex AI Express AQ., Google Gemini AIza, Groq, OpenRouter, Cerebras, OpenAI!)
- * - Se não houver chave configurada ou se a API falhar, cai com segurança no ViperAI local sem travar o bot!
+ * MOTOR GENERATIVO REAL v54.1:
+ * - Google AI Studio (`AQ.` e `AIza`): usa header oficial `x-goog-api-key` em `generativelanguage.googleapis.com`
+ *   PRIMEIRO + `thinkingConfig: { thinkingBudget: 0 }` nos modelos 2.5 (evita cortar JSON no pensamento!),
+ *   com fallback OpenAI-compat (`v1beta/openai/chat/completions`) e Vertex AI Express por último!
+ * - Groq (`gsk_`), OpenRouter (`sk-or-`), Cerebras (`csk-`), OpenAI (`sk-`).
  */
-async function chamarLLMComChave(systemPrompt, historicoMsgs = [], userMessage = '', { maxTokens = 560, temperature = 0.88 } = {}) {
+async function chamarLLMComChave(systemPrompt, historicoMsgs = [], userMessage = '', { maxTokens = 900, temperature = 0.88 } = {}) {
   const { key, cfg } = obterChaveAtiva();
   if (!key) return null;
 
@@ -145,14 +156,15 @@ async function chamarLLMComChave(systemPrompt, historicoMsgs = [], userMessage =
     return txt;
   };
 
-  // 1. GOOGLE VERTEX AI EXPRESS (AQ....) OU GOOGLE AI STUDIO (AIza...)
+  // 1. GOOGLE AI STUDIO (AQ. e AIza) + FALLBACK OPENAI-COMPAT + VERTEX EXPRESS
   if (key.startsWith('AQ.') || key.startsWith('AIza')) {
     const modelos = [...new Set([
-      cfg.iaModel || 'gemini-2.5-flash',
+      cfg.iaModel && /gemini/i.test(cfg.iaModel) ? cfg.iaModel : 'gemini-2.5-flash',
       'gemini-2.5-flash',
-      'gemini-2.0-flash',
-      'gemini-2.5-flash-lite'
+      'gemini-2.5-flash-lite',
+      'gemini-2.0-flash'
     ])];
+
     const contents = [
       ...hist.slice(-10).map(m => ({
         role: m.role === 'assistant' || m.role === 'model' ? 'model' : 'user',
@@ -160,47 +172,106 @@ async function chamarLLMComChave(systemPrompt, historicoMsgs = [], userMessage =
       })),
       { role: 'user', parts: [{ text: uMsg }] }
     ];
-    const payload = {
+
+    const montarPayload = (model) => ({
       systemInstruction: { parts: [{ text: String(systemPrompt || 'Você é um assistente amigável em português do Brasil.') }] },
       contents,
-      generationConfig: { temperature, maxOutputTokens: maxTokens }
+      generationConfig: {
+        temperature,
+        maxOutputTokens: Math.max(512, maxTokens),
+        ...(/2\.5/.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+      }
+    });
+
+    const extrairTextoGemini = (data) => {
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      // Ignora blocos internos de pensamento (`thought: true`) para nunca sujar a fala do Kwami!
+      const visiveis = parts.filter(p => !p?.thought && typeof p?.text === 'string').map(p => p.text);
+      return visiveis.join('').trim();
     };
 
-    const endpoints = key.startsWith('AQ.')
-      ? [
-          { nome: 'Vertex AI Express', base: 'https://aiplatform.googleapis.com/v1/publishers/google/models' },
-          { nome: 'Google Gemini API', base: 'https://generativelanguage.googleapis.com/v1beta/models' }
-        ]
-      : [
-          { nome: 'Google Gemini API', base: 'https://generativelanguage.googleapis.com/v1beta/models' },
-          { nome: 'Vertex AI Express', base: 'https://aiplatform.googleapis.com/v1/publishers/google/models' }
-        ];
-
     const erros = [];
-    for (const ep of endpoints) {
-      const chamadas = modelos.slice(0, 3).map(model =>
+
+    // ROTA A (OFICIAL AI STUDIO): generativelanguage.googleapis.com com header `x-goog-api-key`!
+    try {
+      const chamadasA = modelos.slice(0, 3).map(model =>
         axios.post(
-          `${ep.base}/${model}:generateContent?key=${encodeURIComponent(key)}`,
-          payload,
-          { headers: { 'Content-Type': 'application/json' }, timeout: 11000 }
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          montarPayload(model),
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': key
+            },
+            timeout: 11000
+          }
         ).then(({ data }) => {
-          const parts = data?.candidates?.[0]?.content?.parts || [];
-          const txt = parts.map(p => p?.text || '').join('').trim();
-          if (respostaLLMSaudavel(txt)) return { txt, model, nome: ep.nome };
+          const txt = extrairTextoGemini(data);
+          if (respostaLLMSaudavel(txt)) return { txt, model, nome: 'Google Gemini API' };
           throw new Error('resposta vazia');
         }).catch(err => {
-          erros.push(`${ep.nome}/${model}: ${formatarErroAxios(err)}`);
+          erros.push(`Gemini/${model}: ${formatarErroAxios(err)}`);
           throw err;
         })
       );
-      try {
-        const win = await Promise.any(chamadas);
-        if (win?.txt) return registrarWin(win.txt, win.nome, win.model);
-      } catch {}
+      const winA = await Promise.any(chamadasA);
+      if (winA?.txt) return registrarWin(winA.txt, winA.nome, winA.model);
+    } catch {}
+
+    // ROTA B: Endpoint OpenAI-compatible oficial do Google AI Studio (`Authorization: Bearer`)
+    try {
+      const { data } = await axios.post(
+        'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+        {
+          model: 'gemini-2.5-flash',
+          messages: [
+            { role: 'system', content: String(systemPrompt || 'Responda em português do Brasil.') },
+            ...hist.slice(-8).map(m => ({ role: m.role === 'model' ? 'assistant' : m.role, content: String(m.content || '') })),
+            { role: 'user', content: uMsg }
+          ],
+          temperature,
+          max_tokens: Math.max(512, maxTokens)
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${key}`
+          },
+          timeout: 10000
+        }
+      );
+      const txtB = String(data?.choices?.[0]?.message?.content || '').trim();
+      if (respostaLLMSaudavel(txtB)) return registrarWin(txtB, 'Google Gemini OpenAI-Compat', 'gemini-2.5-flash');
+    } catch (err) {
+      erros.push(`GeminiOpenAI: ${formatarErroAxios(err)}`);
     }
 
-    ultimoStatusIA.ultimoErro = erros[0] || 'Falha na chamada Google/Vertex AI';
-    console.log('⚠️ [IA GOOGLE/VERTEX ERRO]:', ultimoStatusIA.ultimoErro);
+    // ROTA C: Vertex AI Express (caso a chave AQ. tenha sido gerada no Vertex AI Studio!)
+    try {
+      const chamadasC = modelos.slice(0, 2).map(model =>
+        axios.post(
+          `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
+          montarPayload(model),
+          {
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            timeout: 10000
+          }
+        ).then(({ data }) => {
+          const txt = extrairTextoGemini(data);
+          if (respostaLLMSaudavel(txt)) return { txt, model, nome: 'Vertex AI Express' };
+          throw new Error('resposta vazia');
+        }).catch(err => {
+          erros.push(`Vertex/${model}: ${formatarErroAxios(err)}`);
+          throw err;
+        })
+      );
+      const winC = await Promise.any(chamadasC);
+      if (winC?.txt) return registrarWin(winC.txt, winC.nome, winC.model);
+    } catch {}
+
+    // Registra o resumo real (priorizando o erro do Gemini API para não ficar escondido atrás do Vertex!)
+    ultimoStatusIA.ultimoErro = erros.slice(0, 3).join('  |  ') || 'Falha na chamada Google/Vertex AI';
+    console.log('⚠️ [IA GOOGLE ERRO]:', ultimoStatusIA.ultimoErro);
     return null;
   }
 
@@ -286,9 +357,8 @@ function extrairJsonKwami(raw) {
       tom_motivo: mMot ? mMot[1].replace(/\\"/g, '"') : undefined
     };
   }
-  // Se a IA respondeu texto natural direto (sem JSON), aproveita 100% da resposta real sem jogar fora!
   const textoLimpo = limpo.replace(/^["'“]|["'”]$/g, '').trim();
-  if (textoLimpo.length >= 3 && textoLimpo.length <= 650 && !/[{}]/.test(textoLimpo)) {
+  if (textoLimpo.length >= 2 && textoLimpo.length <= 650 && !/[{}]/.test(textoLimpo)) {
     return { fala: textoLimpo };
   }
   return null;
@@ -318,11 +388,6 @@ function salvarMemoriaKwami(chave, hist, userTxt, kwamiTxt) {
   } catch {}
 }
 
-/**
- * DIÁLOGO REAL GENERATIVO DOS 27 KWAMIS (v54):
- * - Usa IA generativa real (Vertex AI Express AQ. / Gemini AIza / Groq / OpenRouter) com memória + contexto do grupo!
- * - Fallback automático para ViperAI local apenas se nenhuma chave estiver ativa ou se a API oscilar!
- */
 async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, opts = {}) {
   const kw = KWAMI_BY_ID.get(String(kwamiId || 'sass').toLowerCase()) || kwData.kwamis[0];
   const v = getKwamiVoice(kw.id);
@@ -355,13 +420,13 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
       (rebelde ? `\n⚠️ MODO REBELIÃO (${vinculo}% < 30%): Você está chateado/revoltado com ${pushName} — responda atravessado e cobre respeito/desculpas!` : '') +
       `${ctxGrupo}\n\n` +
       `REGRAS DE OURO:\n` +
-      `1) PENSE de verdade e responda DIRETAMENTE ao que ${pushName} perguntou ou disse — com opinião própria, espontaneidade e gírias leves naturais do português do Brasil.\n` +
-      `2) NUNCA use frases robóticas genéricas tipo "boa pergunta, me dê duas opções" ou "estou aqui para ajudar". Seja 100% vivo e fiel à voz de ${kw.nome} (1 a 3 frases curtas na fala).\n` +
+      `1) PENSE de verdade e responda DIRETAMENTE ao que ${pushName} pediu, perguntou ou disse — com opinião própria, naturalidade e português do Brasil fluido.\n` +
+      `2) NUNCA dê respostas genéricas evasivas. Se ${pushName} pedir pra dizer algo simples (como "oi"), faça de forma carismática e fiel a ${kw.nome}! (1 a 3 frases curtas na fala).\n` +
       `3) Avalie o tom de ${pushName}: carinhoso (+3 a +5), amigável (+1 a +2), neutro (0), frio (-2), grosseiro (-4 a -8).\n` +
-      `4) Retorne APENAS JSON puro válido sem markdown:\n` +
+      `4) Retorne APENAS JSON puro válido sem crases nem markdown:\n` +
       `{"acao":"ação curta de ${kw.nome}","fala":"resposta natural e direta de ${kw.nome}","posFala":"ação curta pós-fala","pensamento":"pensamento íntimo curto","tom_delta":0,"tom_motivo":"motivo curto"}`;
 
-    const raw = await chamarLLMComChave(systemPrompt, hist.slice(-8), `${pushName}: ${msgLimpa}`, { maxTokens: 460, temperature: 0.92 });
+    const raw = await chamarLLMComChave(systemPrompt, hist.slice(-8), `${pushName}: ${msgLimpa}`, { maxTokens: 700, temperature: 0.9 });
     if (raw) {
       const parsed = extrairJsonKwami(raw);
       if (parsed?.fala) {
@@ -388,7 +453,6 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
     }
   }
 
-  // Fallback local se ainda não houver chave ou se a API oscilar
   return await gerarDialogoKwamiProprio({
     kwamiId, userId, pushName, mensagemUsuario: msgLimpa, rebelde, vinculo, fome
   });
@@ -399,7 +463,7 @@ async function gerarRespostaIAGeral(pergunta, comandosCandidatosTexto = '') {
     `Você é a IA oficial do ViperBot no WhatsApp (criado por Coelred). ` +
     `Responda em português do Brasil de forma clara, criativa, amigável e direta (sem enrolação).` +
     (comandosCandidatosTexto ? `\nComandos relevantes do bot:\n${comandosCandidatosTexto}` : '');
-  const real = await chamarLLMComChave(sys, [], pergunta, { maxTokens: 600, temperature: 0.8 });
+  const real = await chamarLLMComChave(sys, [], pergunta, { maxTokens: 700, temperature: 0.8 });
   if (real) return real;
   return await gerarRespostaViperIAPropria(sys, pergunta);
 }
@@ -419,7 +483,7 @@ async function gerarImagemIA(promptUsuario, { largura = 768, altura = 768, estil
   ];
   for (const u of urls) {
     try {
-      const r = await axios.get(u, { responseType: 'arraybuffer', timeout: 18000, headers: { 'User-Agent': 'ViperBot/54.0' } });
+      const r = await axios.get(u, { responseType: 'arraybuffer', timeout: 18000, headers: { 'User-Agent': 'ViperBot/54.1' } });
       const buf = Buffer.from(r.data);
       if (buf.length > 4500) return { buffer: buf, usouIA: true, promptUsado: promptOriginal };
     } catch {}
@@ -440,16 +504,16 @@ async function gerarImagemIA(promptUsuario, { largura = 768, altura = 768, estil
 }
 
 async function diagnosticarMotorIA() {
-  const { key } = obterChaveAtiva();
-  const tipoChave = identificarTipoChave(key);
+  const { key, origem } = obterChaveAtiva();
+  const tipoChave = `${identificarTipoChave(key)} (${origem})`;
   const t0 = Date.now();
 
   if (key) {
     const respReal = await chamarLLMComChave(
       'Você é Sass, o Kwami da Cobra (calmo, sábio, sibilado suave "Ssss..."). Responda em 1 frase curta e natural em PT-BR.',
       [],
-      'Sass, quais palavras você mais fala?',
-      { maxTokens: 120, temperature: 0.85 }
+      'Sass, poderia falar "oi" por favor?',
+      { maxTokens: 300, temperature: 0.85 }
     );
     const ms = Date.now() - t0;
     if (respReal) {

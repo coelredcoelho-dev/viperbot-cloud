@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "54.0.0",
-  "description": "ViperBot v54.0 - IA Generativa Real para os 27 Kwamis (Google Vertex AI Express AQ. + Gemini AIza + Groq + OpenRouter) + Fix proto.Message.fromObject para !balao & !wallpaper nativos e !ssom",
+  "version": "54.1.0",
+  "description": "ViperBot v54.1 - Fix Google AI Studio AQ. (x-goog-api-key em generativelanguage.googleapis.com primeiro + thinkingBudget:0 no Gemini 2.5 + prioridade chave Supabase sobre env antiga)",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
