@@ -1,5 +1,5 @@
 const axios = require('axios');
-const { gerarRespostaIAGeral, salvarChaveIA, lerApiConfigVivo } = require('../utils/kwamiAI');
+const { gerarRespostaIAGeral, salvarChaveIA, lerApiConfigVivo, diagnosticarMotorIA } = require('../utils/kwamiAI');
 const { decorarNatal } = require('../utils/natal');
 const { descreverComando } = require('../utils/descriptions');
 const { getGroupSettings } = require('../utils/groupConfig');
@@ -263,26 +263,21 @@ async function handleAssistenteIA(cmd, ctx, listaTodos) {
   }
 
   if (cmd === 'setia') {
-    if (from.endsWith('@g.us')) {
+    const novaKey = (args[0] || '').trim();
+    const modeloOpc = (args[1] || '').trim();
+    if (!novaKey || novaKey.length < 12) {
       await sock.sendMessage(from, {
-        text: decorarNatal('Segurança', '◈ Por segurança, envie *!setia SUA_CHAVE* no *privado* do bot para ninguém ver sua chave de API!')
+        text: decorarNatal('🧠 Configurar Chave de IA', 'Use *!setia SUA_CHAVE* no privado do bot (ou cole no Painel Web em viperbot-cloud.onrender.com)!\n▸ Aceita chaves *Vertex AI Express (`AQ....`)*, *Google Gemini (`AIza...`)*, *Groq (`gsk_...`)* e *OpenRouter (`sk-or-...`)*.')
       }, { quoted: msg });
       return true;
     }
-    const chave = (args[0] || '').trim();
-    if (!chave || chave.length < 15) {
-      await sock.sendMessage(from, {
-        text: decorarNatal(
-          'Configurar IA Real (Grátis!)',
-          '1. Gere uma chave gratuita em *aistudio.google.com/apikey* (Gemini) ou *console.groq.com* (Groq).\n' +
-          '2. Envie aqui no privado: *!setia SUA_CHAVE_AQUI*\n\n✦ Assim todos os 20 Kwamis e o *!ia* passam a responder com IA real na hora!'
-        )
-      }, { quoted: msg });
-      return true;
-    }
-    const salvo = salvarChaveIA(chave, args[1] || '');
+    const cfg = salvarChaveIA(novaKey, modeloOpc);
+    const teste = await diagnosticarMotorIA();
+    const msgTeste = teste.ok
+      ? `✅ *TESTE AO VIVO APROVADO (${teste.ms}ms)!*\n▸ *Provedor:* ${teste.provedor}\n💬 *Sass respondeu:* _"${teste.amostra}"_`
+      : `⚠️ *Chave salva no Supabase, mas a API retornou:*\n▸ \`${teste.erro || 'verifique permissões/cota da chave'}\``;
     await sock.sendMessage(from, {
-      text: decorarNatal('IA Real Conectada!', `✦ Chave salva em \`api/config.json\`!\n◈ *Modelo ativo:* ${salvo.iaModel}\n› Teste agora falando com o seu Kwami ou usando *!ia*!`)
+      text: decorarNatal('🧠 Chave de IA Salva no Supabase!', `🔑 *Tipo:* ${teste.tipoChave}\n🤖 *Modelo:* ${cfg.iaModel}\n\n${msgTeste}`)
     }, { quoted: msg });
     return true;
   }

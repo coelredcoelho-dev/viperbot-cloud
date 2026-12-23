@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "53.0.0",
-  "description": "ViperBot v53.0 - Patch Baileys Nativo mediatype='chat_theme' + Exact WAProto ChatThemeSetting (type=34, float dimLevel, fixed32 solidColor, IDs oficiais Tyrian-Purple/Emerald/Default-Blue) + Nova IA Propria Criada do Zero (utils/viperAI.js, Zero API Externa, 27 Kwamis)",
+  "version": "54.0.0",
+  "description": "ViperBot v54.0 - IA Generativa Real para os 27 Kwamis (Google Vertex AI Express AQ. + Gemini AIza + Groq + OpenRouter) + Fix proto.Message.fromObject para !balao & !wallpaper nativos e !ssom",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

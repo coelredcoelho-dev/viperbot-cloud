@@ -59,8 +59,20 @@ function encodeStringField(fieldNumber, str) {
 function ensureChatThemeEncoderPatch() {
   if (themeEncoderPatched) return;
   themeEncoderPatched = true;
-  const previousEncode = proto.Message.encode.bind(proto.Message);
 
+  // CRÍTICO v54: Baileys `encodeWAMessage()` chama `proto.Message.fromObject(msg)` ANTES de `proto.Message.encode()`!
+  // Sem preservar o Symbol no `fromObject`, o Baileys descartava todos os bytes do `chatThemeSetting`!
+  const previousFromObject = proto.Message.fromObject.bind(proto.Message);
+  proto.Message.fromObject = function patchedThemeFromObject(obj) {
+    const out = previousFromObject(obj);
+    if (obj && obj[CHAT_THEME_MARKER]) {
+      out[CHAT_THEME_MARKER] = obj[CHAT_THEME_MARKER];
+      out.__viperChatTheme = true;
+    }
+    return out;
+  };
+
+  const previousEncode = proto.Message.encode.bind(proto.Message);
   proto.Message.encode = function patchedThemeEncode(message, writer) {
     const rawThemeBytes = message && message[CHAT_THEME_MARKER];
     if (!rawThemeBytes || !Buffer.isBuffer(rawThemeBytes)) {

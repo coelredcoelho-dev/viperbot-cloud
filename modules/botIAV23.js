@@ -92,7 +92,7 @@ async function handleBotIAV23(cmd, ctx, { CATEGORIAS = [], TODOS_COMANDOS = [] }
     const d = await diagnosticarMotorIA();
     const txt = d.ok
       ? `✅ *IA ONLINE E RESPONDENDO!*\n▸ *Provedor ativo:* *${d.provedor}*\n▸ *Chave configurada:* ${d.tipoChave}\n▸ *Tempo de resposta:* ${d.ms} ms\n💬 *Teste real:* _"${d.amostra}"_`
-      : `⚠️ *Relays gratuitos sem chave oscilaram no IP do Render agora!*\n▸ *Chave atual:* ${d.tipoChave}\n\n💡 *Como deixar 100% instantâneo 24h (GRÁTIS):*\n1) Pegue uma chave grátis em *console.groq.com/keys* (\`gsk_...\`) ou *aistudio.google.com/apikey* (\`AIza...\`)\n2) Salve aqui com *!setia SUA_CHAVE* (ou direto no Painel Web!) — fica gravada no Supabase para sempre!`;
+      : `⚠️ *IA Generativa retornou aviso:*\n▸ *Chave atual:* ${d.tipoChave}\n▸ *Detalhe:* ${d.erro || 'Nenhuma chave ativa'}\n\n💡 *Como ativar em 10 segundos:*\n▸ Use *!setia SUA_CHAVE* (aceita \`AQ....\`, \`AIza...\`, \`gsk_...\`, \`sk-or-...\`) ou cole no Painel Web!`;
     await sock.sendMessage(from, { text: decorarNatal('🧠 Diagnóstico do Motor de IA', txt) }, { quoted: msg });
     return true;
   }

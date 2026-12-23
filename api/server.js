@@ -113,7 +113,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v53 · Patch chat_theme Nativo (!balao/!wallpaper) & IA Própria do Zero</h1>
+  <h1>🐍 ViperBot v54 · IA Generativa Real (AQ./Gemini/Groq) & Tema Nativo Fix</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -175,8 +175,8 @@ function htmlPainel() {
 
   <div class="card" style="border-color:#c084fc;">
     <h3>🧠 Motor de IA Real (Kwamis &amp; !gpt 100% IA)</h3>
-    <p class="muted">Para garantir que <b>TODOS os 20 Kwamis</b> e o <b>!gpt</b> respondam com IA real em 0,5s sem nunca cair em fala pronta, cole aqui uma chave <b>100% grátis</b> do <b>Groq</b> (<code>gsk_...</code>) ou <b>Google Gemini</b> (<code>AIza...</code>) — ela fica salva pra sempre no Supabase!</p>
-    <input id="inpChaveIA" type="password" placeholder="Cole sua chave grátis AIza... ou gsk_... aqui" />
+    <p class="muted">Para garantir que <b>TODOS os 20 Kwamis</b> e o <b>!gpt</b> respondam com IA real em 0,5s sem nunca cair em fala pronta, cole aqui uma chave <b>100% grátis</b> do <b>Vertex AI Express</b> (<code>AQ....</code>), <b>Google Gemini</b> (<code>AIza...</code>) ou <b>Groq</b> (<code>gsk_...</code>) — ela fica salva pra sempre no Supabase!</p>
+    <input id="inpChaveIA" type="password" placeholder="Cole sua chave AQ.... / AIza... / gsk_... aqui" />
     <button onclick="salvarChaveIAPainel()" style="background:linear-gradient(135deg,#a855f7,#38bdf8);color:#fff;">💾 Salvar Chave IA no Supabase</button>
     <button class="sec" onclick="testarIAPainel()" style="border-color:#48f5c7;color:#48f5c7;">⚡ Testar Motor de IA Agora</button>
     <p id="msgIA" class="muted"></p>
@@ -231,7 +231,7 @@ async function salvarChaveIAPainel() {
   const msg = document.getElementById('msgIA');
   const chave = (document.getElementById('inpChaveIA') || {}).value || '';
   const senha = (document.getElementById('inpSenha') || {}).value || '';
-  if (!chave.trim()) { msg.textContent = 'Cole sua chave AIza... ou gsk_... primeiro!'; return; }
+  if (!chave.trim()) { msg.textContent = 'Cole sua chave AQ.... / AIza... / gsk_... primeiro!'; return; }
   msg.textContent = 'Salvando chave IA no Supabase e testando...';
   try {
     const r = await fetch('/cloud/set-ia-key', {
@@ -251,7 +251,7 @@ async function testarIAPainel() {
     const d = await r.json();
     msg.textContent = d.ok
       ? ('✅ IA ONLINE (' + d.provedor + ' · ' + d.ms + 'ms): "' + d.amostra + '"')
-      : ('⚠️ Relays gratuitos oscilaram (' + d.tipoChave + '). Cole uma chave grátis gsk_... ou AIza... acima!');
+      : ('⚠️ ' + (d.erro || 'IA externa inativa') + ' (' + d.tipoChave + ')');
   } catch (e) { msg.textContent = 'Erro: ' + e.message; }
 }
 
@@ -679,7 +679,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v53 Cloud',
+      bot: 'ViperBot v54 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
@@ -797,14 +797,14 @@ async function handleRequest(req, res) {
       return enviarJson(res, 403, { ok: false, erro: 'Digite sua PAINEL_SENHA no campo acima primeiro.' });
     }
     const chave = String(body.chave || '').trim();
-    if (chave.length < 12) return enviarJson(res, 400, { ok: false, erro: 'Chave inválida! Cole uma chave AIza..., gsk_..., csk-... ou sk-or-...' });
+    if (chave.length < 12) return enviarJson(res, 400, { ok: false, erro: 'Chave inválida! Cole uma chave AQ...., AIza..., gsk_..., csk-... ou sk-or-...' });
     try {
       const { salvarChaveIA, diagnosticarMotorIA } = require('../utils/kwamiAI');
       const cfg = salvarChaveIA(chave);
       const teste = await diagnosticarMotorIA();
       return enviarJson(res, 200, {
         ok: true,
-        mensagem: `Chave salva no Supabase (${cfg.iaModel})! Teste: ${teste.ok ? `ONLINE em ${teste.ms}ms (${teste.provedor})!` : 'Salva! Verifique se a chave está ativa.'}`
+        mensagem: `Chave salva no Supabase (${cfg.iaModel})! Teste: ${teste.ok ? `ONLINE em ${teste.ms}ms (${teste.provedor}) — "${teste.amostra}"` : `Erro: ${teste.erro || 'verifique a chave'}`}`
       });
     } catch (e) {
       return enviarJson(res, 500, { ok: false, erro: e.message });

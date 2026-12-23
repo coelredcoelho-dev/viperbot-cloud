@@ -35,6 +35,15 @@ function encodeLengthDelimitedField(fieldNumber, payloadBuf) {
 function ensureSoundStickerEncoderPatch() {
   if (encoderPatched) return;
   encoderPatched = true;
+  const originalFromObject = proto.Message.fromObject.bind(proto.Message);
+  proto.Message.fromObject = function patchedSoundFromObject(obj) {
+    const out = originalFromObject(obj);
+    if (obj && obj[SOUND_STICKER_MARKER]) {
+      out[SOUND_STICKER_MARKER] = obj[SOUND_STICKER_MARKER];
+    }
+    return out;
+  };
+
   const originalEncode = proto.Message.encode.bind(proto.Message);
 
   proto.Message.encode = function patchedEncode(message, writer) {

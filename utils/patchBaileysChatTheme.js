@@ -29,7 +29,7 @@ function aplicarPatchBaileysChatTheme() {
         continue;
       }
       // Encontra `const getMediaType = (message) => {` ou `function getMediaType(message) {`
-      const rx = /((?:const\s+getMediaType\s*=\s*\(\s*message\s*\)\s*=>\s*\{)|(?:function\s+getMediaType\s*\(\s*message\s*\)\s*\{))/;
+      const rx = /((?:const|let|var)\s+getMediaType\s*=\s*(?:function\s*)?\(\s*message\s*\)\s*(?:=>\s*)?\{|function\s+getMediaType\s*\(\s*message\s*\)\s*\{)/;
       if (rx.test(src)) {
         src = src.replace(
           rx,
