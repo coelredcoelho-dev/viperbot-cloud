@@ -297,7 +297,7 @@ function gerarCardUniversalAuto({
   ${textoSvg}
   ${barSvg}
 
-  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v55 · NATAL EXCLUSIVO</text>
+  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v56 · NATAL EXCLUSIVO</text>
 </svg>`;
   return svgToPng(svg);
 }

@@ -461,13 +461,18 @@ async function limparSessaoNuvem() {
   }
 }
 
-async function limparChavesBadMacNuvem() {
+async function limparChavesBadMacNuvem(incluirSessoes1a1 = true) {
   for (const k of [...authHashes.keys()]) {
-    if (k.startsWith('sender-key-') || k.startsWith('sender-key-memory-')) authHashes.delete(k);
+    if (k.startsWith('sender-key-') || k.startsWith('sender-key-memory-') || (incluirSessoes1a1 && k.startsWith('session-'))) {
+      authHashes.delete(k);
+    }
   }
   if (!cloudEnabled) return true;
   let ok = true;
-  for (const padrao of ['like.auth:sender-key-%', 'like.auth:sender-key-memory-%']) {
+  const padroes = incluirSessoes1a1
+    ? ['like.auth:sender-key-%', 'like.auth:sender-key-memory-%', 'like.auth:session-%']
+    : ['like.auth:sender-key-%', 'like.auth:sender-key-memory-%'];
+  for (const padrao of padroes) {
     try {
       await axios.delete(endpoint(), {
         params: { key: padrao },
@@ -485,10 +490,10 @@ async function limparChavesBadMacNuvem() {
 
 function iniciarRotinaCloud24h() {
   if (!cloudEnabled) return;
-  // Sincroniza chaves de sessão a cada 30s
+  // Sincroniza chaves de sessão a cada 12s (mantém ratchets Signal sempre atualizados para deploy limpo!)
   setInterval(() => {
     sincronizarAuthParaNuvem(false).catch(() => {});
-  }, 30 * 1000);
+  }, 12 * 1000);
 
   // Sincroniza novas fotos de perfil/banners/áudios/pets/chars a cada 2 minutos!
   setInterval(() => {

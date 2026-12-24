@@ -388,9 +388,9 @@ async function limparBadMacEReconectar() {
   let nLocal = 0;
   try {
     await fecharSocketAtual();
-    nLocal = limparBadMacLocal(false);
-    await limparChavesBadMacNuvem().catch(() => {});
-    console.log(`🧹 [LIMPAR SENDER-KEYS] ${nLocal} chave(s) de grupo removida(s) (creds.json 100% preservado!). Reconectando...`);
+    nLocal = limparBadMacLocal(true);
+    await limparChavesBadMacNuvem(true).catch(() => {});
+    console.log(`🧹 [LIMPAR BADMAC v56] ${nLocal} chave(s) Signal (grupos + privado 1:1) limpa(s) — creds.json 100% preservado! Reconectando...`);
     botState.status = 'reconectando';
     await new Promise(r => setTimeout(r, 1400));
     await iniciarBot({ pularAutoPareamento: true });
@@ -620,7 +620,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       _credsSyncTimer = setTimeout(() => {
         _credsSyncTimer = null;
         sincronizarAuthParaNuvem(false).catch(() => {});
-      }, 3000);
+      }, 1500);
     }
   });
 
@@ -705,7 +705,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v55.0 IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v56.0 IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -1348,7 +1348,11 @@ async function bootstrap() {
   ensureChatThemeEncoderPatch();
   // Inicia servidor HTTP imediatamente para passar no health check do Render/Koyeb!
   iniciarApi();
-  // Restaura TODOS os bancos (rankings, miraculous, golds...) e sessão WhatsApp do Supabase antes de iniciar o bot
+  if (process.env.RENDER) {
+    console.log('⏳ [RENDER v56] Aguardando 5.5s para a instância anterior encerrar e salvar as chaves Signal finais no Supabase...');
+    await new Promise(r => setTimeout(r, 5500));
+  }
+  // Restaura TODOS os bancos (rankings, miraculous, golds...) e chaves Signal atualizadas do Supabase!
   await restaurarNuvemSeAtivo();
   try { validarERepararBancosNoBoot(); } catch {}
   iniciarRotinaCloud24h();
@@ -1358,21 +1362,23 @@ async function bootstrap() {
     limparCachesExtrasFn: () => { avatarCardCache.clear(); }
   });
   iniciarRotinaAniversarios(() => sockAtual);
-  if (process.env.RENDER) {
-    console.log('⏳ [RENDER] Aguardando 4.5s para a instância anterior liberar o WhatsApp sem conflito...');
-    await new Promise(r => setTimeout(r, 4500));
-  }
   await iniciarBot();
 }
 
 // Salva backup final na nuvem se a host reiniciar o container (zero perda de registros!)
 async function encerramentoSeguro(sinal) {
-  console.log(`◈ [${sinal}] Encerrando socket WhatsApp imediatamente (zero conflito 440 e sem sobrescrever auth do novo deploy)...`);
+  console.log(`◈ [${sinal}] Fechando WhatsApp e salvando chaves Signal finais no Supabase (zero perda de sessão no deploy!)...`);
   resetEmAndamento = true;
   reconectando = true;
   botState.conectado = false;
   try { await fecharSocketAtual(); } catch {}
   try { flushAllDBSync(); } catch {}
+  try {
+    await Promise.race([
+      sincronizarAuthParaNuvem(false),
+      new Promise(r => setTimeout(r, 2500))
+    ]);
+  } catch {}
   process.exit(0);
 }
 process.on('SIGTERM', () => encerramentoSeguro('SIGTERM'));

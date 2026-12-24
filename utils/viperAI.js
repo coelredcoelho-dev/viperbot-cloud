@@ -538,25 +538,28 @@ function avaliarTomMensagem(msg, kwId = 'sass', { chaveMem = '' } = {}) {
 
 async function buscarWikipediaPT(termo) {
   const q = String(termo || '').trim();
-  if (!q || q.length < 2) return null;
+  if (!q || q.length < 3) return null;
   try {
     const { data } = await axios.get('https://pt.wikipedia.org/w/api.php', {
-      params: { action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 1, prop: 'extracts', exintro: 1, explaintext: 1, exchars: 280, format: 'json' },
-      headers: { 'User-Agent': 'ViperAI/53.0' },
+      params: { action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 2, prop: 'extracts', exintro: 1, explaintext: 1, exchars: 320, format: 'json' },
+      headers: { 'User-Agent': 'ViperAI/56.0' },
       timeout: 3800
     });
-    const p = Object.values(data?.query?.pages || {})[0];
-    if (p?.extract && p.extract.length > 35) {
-      return { titulo: p.title, resumo: p.extract.replace(/\s+/g, ' ').trim() };
+    const pages = Object.values(data?.query?.pages || {});
+    for (const p of pages) {
+      const ext = String(p?.extract || '').replace(/\s+/g, ' ').trim();
+      // NUNCA devolve página de desambiguação ("pode referir-se a:", "Oi (empresa)", "Tudo Bem (filme)")!
+      if (!ext || ext.length < 45) continue;
+      if (/pode referir-se a|desambigua[cç][aã]o|referir-se a:|ou .* pode ser:/i.test(ext.slice(0, 140))) continue;
+      return { titulo: p.title, resumo: ext };
     }
   } catch {}
   return null;
 }
 
-
 // =========================================================================
-// MOTOR DE MACHINE LEARNING LOCAL v55 (NAIVE BAYES + TF-IDF COSSENO + AUTOAPRENDIZADO!)
-// Zero dependências pesadas, treina em ~3ms no boot e aprende novas respostas com !ensinar!
+// MOTOR DE MACHINE LEARNING LOCAL v56 (NAIVE BAYES + TF-IDF + AUTOAPRENDIZADO)
+// 100% SEM API EXTERNA · RESPOSTA EM ~2ms · ZERO WIKIPÉDIA EM CONVERSA NORMAL!
 // =========================================================================
 function tokenizarPT(texto) {
   return norm(texto)
@@ -565,33 +568,26 @@ function tokenizarPT(texto) {
     .filter(w => w.length >= 2);
 }
 
-// 1. Classificador Naive Bayes treinado no boot com frases reais em PT-BR
 const TREINO_BAYES = [
-  // Palavras / jeito de falar do Kwami
   ['quais palavras voce mais fala', 'bordoes'], ['o que voce mais fala', 'bordoes'], ['qual sua frase favorita', 'bordoes'],
-  ['seu bordao', 'bordoes'], ['como voce fala', 'bordoes'], ['o que voce costuma dizer', 'bordoes'],
-  // Brincar / diversão
-  ['voce gosta de brincar', 'brincar'], ['vamos brincar', 'brincar'], ['quer brincar comigo', 'brincar'],
+  ['seu bordao favorito', 'bordoes'], ['como voce costuma falar', 'bordoes'], ['fala seu bordao', 'bordoes'],
+  ['voce gosta de brincar', 'brincar'], ['vamos brincar juntos', 'brincar'], ['quer brincar comigo agora', 'brincar'],
   ['qual brincadeira voce gosta', 'brincar'], ['bora jogar alguma coisa', 'brincar'], ['estou entediado vamos brincar', 'brincar'],
-  // Saudação / tudo bem
-  ['oi tudo bem', 'saudacao_tb'], ['ola como voce esta', 'saudacao_tb'], ['eae mano beleza', 'saudacao_tb'],
-  ['oparh tudo certo', 'saudacao_tb'], ['como vai voce hoje', 'saudacao_tb'], ['ta bem hoje', 'saudacao_tb'],
-  // Elogio / amor
-  ['eu te amo muito', 'carinho'], ['voce e muito fofo', 'carinho'], ['voce me ama', 'carinho'],
+  ['oi tudo bem com voce', 'saudacao_tb'], ['ola tudo certo ai', 'saudacao_tb'], ['eae mano beleza tudo bem', 'saudacao_tb'],
+  ['oparh tudo bem hihi', 'saudacao_tb'], ['como voce esta hoje', 'saudacao_tb'], ['como vai voce', 'saudacao_tb'],
+  ['eu te amo muito', 'carinho'], ['voce e muito fofo lindo', 'carinho'], ['voce me ama de verdade', 'carinho'],
   ['gosta de mim de verdade', 'carinho'], ['voce e o melhor kwami', 'carinho'], ['te adoro demais', 'carinho'],
-  // Tristeza / apoio
-  ['estou muito triste hoje', 'apoio'], ['me sinto sozinho cansado', 'apoio'], ['meu dia foi horrivel', 'apoio'],
-  ['estou chorando ansioso', 'apoio'], ['quero desabafar com voce', 'apoio'], ['estou desanimado', 'apoio'],
-  // Piada / humor
-  ['me conta uma piada engracada', 'piada'], ['me faz rir agora', 'piada'], ['fala algo engraçado', 'piada'],
-  // Conselho / dúvida
-  ['me da um conselho por favor', 'conselho'], ['o que eu faco estou em duvida', 'conselho'], ['me ajuda a decidir', 'conselho'],
-  // Criador / dono
+  ['estou muito triste hoje', 'apoio'], ['me sinto sozinho cansado', 'apoio'], ['meu dia foi horrivel dificil', 'apoio'],
+  ['estou chorando ansioso estressado', 'apoio'], ['quero desabafar com voce', 'apoio'], ['estou desanimado sem energia', 'apoio'],
+  ['me conta uma piada engracada', 'piada'], ['me faz rir agora', 'piada'], ['fala algo engracado', 'piada'],
+  ['me da um conselho por favor', 'conselho'], ['o que eu faco estou em duvida', 'conselho'], ['me ajuda a decidir isso', 'conselho'],
   ['quem criou voce quem e seu dono', 'criador'], ['quem fez esse bot', 'criador'], ['quem e coelred', 'criador'],
-  // Música / arte
-  ['gosta de musica guitarra violao', 'musica'], ['o que voce acha de cantar tocar', 'musica'], ['me indica uma musica', 'musica'],
-  // Jogos / Minecraft / Roblox
-  ['voce joga minecraft roblox', 'jogos'], ['gosta de videogame jogos', 'jogos'], ['qual jogo voce prefere', 'jogos']
+  ['voce dorme a noite', 'rotina'], ['onde voce mora vive', 'rotina'], ['o que voce ta fazendo agora', 'rotina'],
+  ['ta acordado ainda', 'rotina'], ['como foi seu dia hoje', 'rotina'], ['voce estuda trabalha', 'rotina'],
+  ['me da um abraco', 'abraco'], ['posso te abracar', 'abraco'], ['manda um beijo abraco', 'abraco'],
+  ['canta uma musica pra mim', 'cantar'], ['canta comigo agora', 'cantar'], ['faz uma melodia', 'cantar'],
+  ['me elogia fala algo bonito', 'elogio'], ['me diz um elogio', 'elogio'], ['voce me acha legal', 'elogio'],
+  ['quem sou eu pra voce', 'sobre_usuario'], ['o que voce acha de mim', 'sobre_usuario'], ['voce me conhece bem', 'sobre_usuario']
 ];
 
 const bayesModelo = (() => {
@@ -600,7 +596,6 @@ const bayesModelo = (() => {
   const totalWords = {};
   const vocab = new Set();
   let totalDocs = 0;
-
   for (const [frase, classe] of TREINO_BAYES) {
     totalDocs++;
     docCount[classe] = (docCount[classe] || 0) + 1;
@@ -633,10 +628,9 @@ function classificarNaiveBayes(texto) {
   const best = scores[0];
   const second = scores[1];
   const margem = best && second ? (best.logP - second.logP) : 0;
-  return { classe: best && best.hits >= 2 && margem > 0.65 ? best.classe : null, confianca: margem, hits: best?.hits || 0 };
+  return { classe: best && best.hits >= 2 && margem > 0.55 ? best.classe : null, confianca: margem, hits: best?.hits || 0 };
 }
 
-// 2. Similaridade por Cosseno (TF-IDF leve) para Memória de Autoaprendizado (!ensinar)!
 function similaridadeCosseno(txtA, txtB) {
   const a = tokenizarPT(txtA);
   const b = tokenizarPT(txtB);
@@ -688,11 +682,59 @@ function buscarRespostaAprendida(mensagem, kwamiId = 'todos') {
     const sc = similaridadeCosseno(mensagem, it.pergunta) + (it.kwami === kw ? 0.08 : 0);
     if (sc > melhorScore) { melhorScore = sc; melhor = it; }
   }
-  return melhorScore >= 0.52 ? melhor : null;
+  return melhorScore >= 0.50 ? melhor : null;
+}
+
+function calcularExpressaoSegura(texto) {
+  const low = norm(texto);
+  // Porcentagem: "15% de 200"
+  const mPct = low.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:de|do|da)\s*(\d+(?:[.,]\d+)?)/);
+  if (mPct) {
+    const a = parseFloat(mPct[1].replace(',', '.'));
+    const b = parseFloat(mPct[2].replace(',', '.'));
+    if (isFinite(a) && isFinite(b)) {
+      const r = (a / 100) * b;
+      return { expr: `${mPct[1]}% de ${mPct[2]}`, res: Number.isInteger(r) ? r : Number(r.toFixed(4)) };
+    }
+  }
+  // Raiz quadrada: "raiz de 144"
+  const mRaiz = low.match(/raiz(?:\s+quadrada)?\s+(?:de\s+)?(\d+(?:[.,]\d+)?)/);
+  if (mRaiz) {
+    const n = parseFloat(mRaiz[1].replace(',', '.'));
+    if (isFinite(n) && n >= 0) {
+      const r = Math.sqrt(n);
+      return { expr: `√${mRaiz[1]}`, res: Number.isInteger(r) ? r : Number(r.toFixed(4)) };
+    }
+  }
+  // Expressão aritmética: "25 * 4 + 10"
+  const mCalc = low.match(/(?:quanto e|quanto eh|calcule|calcula|resultado de)?\s*(\d+(?:[.,]\d+)?\s*[+\-*/x^]\s*\d+(?:[.,]\d+)?(?:\s*[+\-*/x^]\s*\d+(?:[.,]\d+)?)*)/);
+  if (mCalc) {
+    try {
+      const expr = mCalc[1].replace(/,/g, '.').replace(/x/gi, '*').replace(/\^/g, '**');
+      if (/^[\d.+\-*/()\s]+$/.test(expr)) {
+        const res = Function(`"use strict"; return (${expr});`)();
+        if (typeof res === 'number' && isFinite(res)) {
+          return { expr: mCalc[1].trim(), res: Number.isInteger(res) ? res : Number(res.toFixed(4)) };
+        }
+      }
+    } catch {}
+  }
+  return null;
+}
+
+function extrairAlvoGostoOuOpiniao(msgLimpa) {
+  const m = String(msgLimpa || '').match(
+    /(?:gosta de|curte|ama|odeia|acha de|acha do|acha da|pensa de|pensa do|pensa da|fala sobre|opina sobre|acha sobre)\s+([^?!.,]{2,42})/i
+  );
+  if (!m) return '';
+  return m[1]
+    .replace(/\b(?:por favor|pfv|pf|tambem|tb|muito|pouco|hoje|agora|assim)\b/gi, '')
+    .replace(/[?!.,]+$/g, '')
+    .trim();
 }
 
 // =========================================================================
-// 4. MOTOR DE DIÁLOGO PRÓPRIO v55 (AUTOAPRENDIZADO + NAIVE BAYES + NLU!) (100% LOCAL · ZERO API EXTERNA · 27 KWAMIS!)
+// 4. MOTOR CONVERSACIONAL PRÓPRIO DOS 27 KWAMIS (v56 — ZERO FALLBACK ROBÓTICO!)
 // =========================================================================
 async function gerarDialogoKwamiProprio({
   kwamiId = 'sass',
@@ -714,11 +756,12 @@ async function gerarDialogoKwamiProprio({
   const nome = String(pushName || 'Portador').split(/\s+/)[0] || 'Portador';
   const abr = escolherUnico(`${chave}_abr`, v.aberturas);
   const tom = avaliarTomMensagem(msgLimpa, kw.id, { chaveMem: chave });
+  const nb = classificarNaiveBayes(msgLimpa);
 
   const responder = (fala, { acao, pos, pens, intent = 'livre', topic = '', choiceA = '', choiceB = '', chosen = '' } = {}) => {
     const fFinal = String(fala).replace(/\s+/g, ' ').trim();
     hist.push({ user: msgLimpa.slice(0, 120), bot: fFinal.slice(0, 180), intent, topic, choiceA, choiceB, chosen, ts: Date.now() });
-    while (hist.length > 12) hist.shift();
+    while (hist.length > 14) hist.shift();
     memoriaSessao.set(chave, hist);
     return {
       acao: acao || `${kw.nome} ${v.acao}`,
@@ -728,21 +771,34 @@ async function gerarDialogoKwamiProprio({
       tomDelta: tom.delta,
       tomMotivo: tom.motivo,
       usouIA: true,
-      motor: 'ViperAI v53 (IA Própria)'
+      motor: 'ViperAI v56 (100% Local · Sem API)'
     };
   };
 
-  // --- ETAPA 1: REBELIÃO / GROSSEIRO / DESCULPA ---
+  // --- 0. CHAMADA SÓ PELO NOME ("Sass" / "Tikki" / "Manno'li") ---
+  if (!low || low === norm(kw.nome) || low === kw.id) {
+    const porChamada = {
+      sass: [`Ssss... estou bem aqui, ${nome}. Qual é a melodia do momento?`, `Ssss... me chamou, ${nome}? Pode falar que tô ouvindo com calma.`],
+      plagg: [`Fala, ${nome}! Se for pra me dar Camembert eu já tô 100% atento — se for trabalho, finge que eu tô dormindo!`, `Tô aqui, ${nome}! Qual é a boa?`],
+      mannoli: [`Oparh, cheguei voando, ${nome}!! 🌺 Pode falar hihi!`, `Oii ${nome}!! Minhas asinhas já tavam doidas pra conversar com você!`],
+      tikki: [`Oii ${nome}!! Tô bem aqui do seu lado — o que aconteceu?`, `Oi, ${nome}! Me chamou? Pode contar comigo!`]
+    };
+    return responder(
+      escolherUnico(`${chave}_so_nome`, porChamada[kw.id] || [`${abr}tô bem aqui, ${nome}! Me chamou — o que tá rolando?`, `${v.prefixo}oi, ${nome}! Pode falar comigo!`]),
+      { acao: `${kw.nome} surge flutuando na hora ao ouvir ${nome} chamar seu nome`, intent: 'chamada' }
+    );
+  }
+
+  // --- 1. REBELIÃO / GROSSEIRO / DESCULPA ---
   if (rebelde && !/\b(desculpa|perdao|perdoa|foi mal|carinho|te amo)\b/.test(low)) {
     return responder(
       escolherUnico(`${chave}_reb`, [
-        `${v.prefixo}Espera aí, ${nome}... nosso vínculo tá em ${vinculo}% e você quer conversar como se nada tivesse rolado? Primeiro precisa reconquistar minha confiança!`,
-        `${v.prefixo}Não tô no clima de concordar com você hoje, ${nome}. Quando você me tratar com respeito de verdade (30%+), a gente volta a se entender!`
+        `${v.prefixo}Espera aí, ${nome}... nosso vínculo tá em ${vinculo}% e você quer conversar como se nada tivesse acontecido? Primeiro precisa reconquistar minha confiança!`,
+        `${v.prefixo}Não tô no clima de concordar fácil com você hoje, ${nome}. Quando o respeito voltar (30%+), a gente conversa de igual pra igual!`
       ]),
       { acao: `${kw.nome} vira de costas flutuando emburrado longe de ${nome}`, pos: `${kw.nome} cruza os bracinhos esperando desculpas`, pens: `Respeito vem antes de tudo`, intent: 'rebelde' }
     );
   }
-
   if (tom.tipoTom === 'cruel' || tom.tipoTom === 'grosseiro') {
     const porKw = {
       nooroo: `Por favor, ${nome}... não fala comigo desse jeito. Eu só quero conversar em paz e ser seu amigo, sem mágoa.`,
@@ -755,7 +811,6 @@ async function gerarDialogoKwamiProprio({
       { acao: `${kw.nome} recua no ar franzindo a testa para ${nome}`, pos: `${kw.nome} fica sério esperando o clima melhorar`, pens: `Mereço respeito`, intent: 'grosseiro' }
     );
   }
-
   if (/\b(desculpa|me desculpa|perdao|me perdoa|foi mal|desculpe)\b/.test(low)) {
     return responder(
       escolherUnico(`${chave}_desc`, [
@@ -766,55 +821,100 @@ async function gerarDialogoKwamiProprio({
     );
   }
 
-  // --- ETAPA 1B: MEMÓRIA DE AUTOAPRENDIZADO TF-IDF (!ensinar) ---
+  // --- 2. AUTOAPRENDIZADO TF-IDF (!ensinar) ---
   const aprendida = buscarRespostaAprendida(msgLimpa, kw.id);
   if (aprendida?.resposta) {
     const respEns = aprendida.resposta.replace(/\{nome\}/gi, nome).replace(/\{kwami\}/gi, kw.nome);
     return responder(respEns, { acao: `${kw.nome} lembra na hora do que aprendeu com você`, intent: 'aprendido' });
   }
 
-  // --- ETAPA 1C: PEDIDO DIRETO PARA FALAR ALGO ("poderia falar 'oi' por favor?" / "fala oi" / "diz oi") ---
-  const mDizer = msgLimpa.match(/(?:poderia|pode|consegue|quer)?\s*(?:falar|dizer|diz|fala|repetir|repete)\s+["'“”]?([^"'“”?]{1,50}?)["'“”]?(?:\s*(?:por favor|pfv|pf|pra mim))?[?!.\s]*$/i);
-  if (mDizer && !/\b(sobre|de|da|do|que|como|qual|quais|onde|quando|porque|por que)\b/i.test(mDizer[1].split(/\s+/)[0])) {
+  // --- 3. PEDIDO DIRETO PARA FALAR / DIZER ALGO ("poderia falar 'oi' por favor?" / "manda um oi pro grupo") ---
+  const mDizer = msgLimpa.match(/(?:poderia|pode|consegue|quer|vai)?\s*(?:falar|dizer|diz|fala|repetir|repete|manda|mandar)\s+(?:um\s+)?["'“”]?([^"'“”?]{1,50}?)["'“”]?(?:\s*(?:pro grupo|para o grupo|pra mim|por favor|pfv|pf))?[?!.\s]*$/i);
+  if (mDizer && !/\b(sobre|de|da|do|que|como|qual|quais|onde|quando|porque|por que|mais|menos|muito)\b/i.test(mDizer[1].split(/\s+/)[0])) {
     const oQueFalar = mDizer[1].trim();
     if (oQueFalar.length >= 1) {
       return responder(
-        `${v.prefixo}${cap1(oQueFalar)}, ${nome}! Hihi, pediu com jeitinho assim eu falo na hora!`,
+        `${v.prefixo}${cap1(oQueFalar)}, ${nome}! Pedido atendido com jeitinho — precisou, é só falar!`,
         { acao: `${kw.nome} sorri atendendo o pedido de ${nome}`, pos: `${kw.nome} pisca animado flutuando perto de você`, intent: 'pedido_fala' }
       );
     }
   }
 
-  // --- ETAPA 1D: BORDÕES ("quais palavras você mais fala?") & BRINCAR ("você gosta de brincar?") ---
-  const nbRes = classificarNaiveBayes(msgLimpa);
-  if (nbRes.classe === 'bordoes' || /\b(palavras? (que )?(voce|vc) mais fala|seu bordao|frase que voce mais fala|o que voce mais fala)\b/.test(low)) {
+  // --- 4. BORDÕES, BRINCAR, ROTINA, ABRAÇO, CANTAR, ELOGIO, SOBRE O USUÁRIO ---
+  if (nb.classe === 'bordoes' || /\b(palavras? (que )?(voce|vc) mais fala|seu bordao|frase que voce mais fala|o que voce mais fala)\b/.test(low)) {
     const bMap = {
-      sass: `Ssss... acho que as palavras que eu mais falo são "Ssss...", "melodia", "harmonia" e, claro, "Segunda Chance", ${nome}! Força do hábito de séculos observando o tempo!`,
+      sass: `Ssss... acho que as palavras que eu mais falo são "Ssss...", "melodia", "harmonia" e "Segunda Chance", ${nome}! Força do hábito de séculos observando o tempo!`,
       plagg: `Fácil demais, ${nome}: "Camembert", "queijo", "preguiça" e "Cataclismo"! Nessa exata ordem!`,
       tikki: `Hihi, acho que eu falo muito "coragem", "você consegue", "macarons" e "Talismã", ${nome}!`,
       mannoli: `Oparh!! Com certeza "oparh", "hihi", "leveza" e "asas", ${nome}!! Eu não consigo segurar a empolgação!`
     };
     return responder(
       bMap[kw.id] || `${abr}acho que eu falo bastante sobre *${kw.conceito}*, *${kw.poder}* e, claro, "${kw.frase}", ${nome}!`,
-      { acao: `${kw.nome} ri percebendo os próprios bordões`, pos: `${kw.nome} balança a cabecinha divertido`, intent: 'bordoes' }
+      { acao: `${kw.nome} ri percebendo os próprios bordões`, intent: 'bordoes' }
     );
   }
-  if (nbRes.classe === 'brincar' || /\b(gosta de brincar|quer brincar|vamos brincar|bora brincar)\b/.test(low)) {
+  if (nb.classe === 'brincar' || /\b(gosta de brincar|quer brincar|vamos brincar|bora brincar)\b/.test(low)) {
     const brMap = {
-      sass: `Ssss... eu sou mais tranquilo, ${nome}, mas adoro brincar de desafios musicais, enigmas e até entrar nas brincadeiras do grupo com você!`,
-      plagg: `Só se a brincadeira for "quem encontra o queijo mais rápido" ou "campeonato de cochilo", ${nome}! Brincadeira, manda aí que eu topo!`,
+      sass: `Ssss... eu sou mais sereno, ${nome}, mas adoro brincar de desafios musicais, enigmas e entrar nas brincadeiras do grupo com você!`,
+      plagg: `Só se a brincadeira for "quem acha o queijo primeiro" ou campeonato de cochilo, ${nome}! Brincadeira, manda aí que eu topo!`,
       mannoli: `Oparh, EU AMO BRINCAR!! 🌺 Pega-pega no ar, jogos de adivinhar, enquetes no grupo — qualquer coisa divertida eu já tô dentro hihi!`
     };
     return responder(
-      brMap[kw.id] || `${abr}claro que eu gosto de brincar, ${nome}! Adoro desafios, jogos no grupo e momentos leves pra dar risada juntos — do que você quer brincar agora?`,
-      { acao: `${kw.nome} dá uma pirueta animada no ar pronto pra brincar`, pos: `${kw.nome} fica super animado esperando a brincadeira`, intent: 'brincar' }
+      brMap[kw.id] || `${abr}claro que eu gosto de brincar, ${nome}! Adoro jogos no grupo, desafios e momentos leves pra rir juntos — do que quer brincar agora?`,
+      { acao: `${kw.nome} dá uma pirueta animada no ar pronto pra brincar`, intent: 'brincar' }
     );
   }
-  if (nbRes.classe === 'criador') {
-    return responder(`${abr}quem criou e personalizou o ViperBot foi o *Coelred (Caio)* — e eu sou *${kw.nome}*, o Kwami de ${kw.miraculous}!`, { intent: 'criador' });
+  if (nb.classe === 'abraco' || /\b(me da um abraco|posso te abracar|quero um abraco|manda um abraco)\b/.test(low)) {
+    return responder(`${v.prefixo}Aqui vai o abraço mais quentinho de ${kw.nome} pra você, ${nome}! Sempre que precisar de apoio, tô bem aqui!`, {
+      acao: `${kw.nome} voa rapidinho e dá um abraço apertadinho na bochecha de ${nome}`, pos: `${kw.nome} sorri feliz soltando um brilho suave`, intent: 'abraco'
+    });
+  }
+  if (nb.classe === 'cantar' || /\b(canta pra mim|canta uma musica|sabe cantar|canta comigo)\b/.test(low)) {
+    const fCant = kw.id === 'sass'
+      ? `Ssss... lá-sol-mi~ ♪ "Quando o tempo gira e a maré acalma, cada coração encontra a própria melodia~" Que tal esse acorde, ${nome}?`
+      : kw.id === 'plagg'
+        ? `♪ "Queijo fedidinho, meu amor eterno, no verão ou no inverno~" ♪ — pronto, mereço um Grammy e um Camembert!`
+        : `${abr}♪ "Entre estrelas brilhando no céu, nossa parceria nunca perde a magia~" ♪ Haha, não sou profissional mas cantei de coração, ${nome}!`;
+    return responder(fCant, { acao: `${kw.nome} fecha os olhinhos cantando animado no ritmo`, intent: 'cantar' });
+  }
+  if (nb.classe === 'elogio' || /\b(me elogia|faz um elogio|fala algo bonito pra mim|sou bonito|sou legal)\b/.test(low)) {
+    return responder(
+      `${abr}você tem uma criatividade rara, um coração gigante e deixa qualquer conversa aqui muito mais viva, ${nome}! Nunca duvide do quanto você é incrível!`,
+      { acao: `${kw.nome} sorri genuinamente orgulhoso de ${nome}`, intent: 'elogio' }
+    );
+  }
+  if (nb.classe === 'sobre_usuario' || /\b(quem sou eu|o que voce acha de mim|o que vc acha de mim|voce me conhece)\b/.test(low)) {
+    return responder(
+      `${v.prefixo}Você é *${nome}*, meu portador(a) do Miraculous de ${kw.miraculous} (nosso vínculo tá em *${vinculo}%*!). Eu te acho super autêntico(a), criativo(a) e alguém em quem eu confio de olhos fechados!`,
+      { acao: `${kw.nome} olha para ${nome} com carinho e orgulho`, intent: 'sobre_usuario' }
+    );
+  }
+  if (nb.classe === 'rotina' || /\b(voce dorme|onde voce mora|o que ta fazendo|o que voce ta fazendo|ta acordado|como foi seu dia|voce estuda)\b/.test(low)) {
+    if (/\b(mora|vive|casa)\b/.test(low)) {
+      return responder(`${abr}eu moro dentro da Caixa dos Miraculous — mas quando estamos juntos, meu lugar favorito é pertinho da joia de ${kw.miraculous} com você, ${nome}!`, { intent: 'rotina' });
+    }
+    if (/\b(dorme|acordado|sono)\b/.test(low)) {
+      return responder(`${v.prefixo}Kwamis não precisam dormir como humanos, ${nome}, mas às vezes eu tiro um cochilinho flutuando perto da joia — e acordo na hora que você chama!`, { intent: 'rotina' });
+    }
+    return responder(`${abr}tava aqui flutuando de olho no movimento do chat esperando você me chamar, ${nome}! E você, o que tá aprontando agora?`, { intent: 'rotina' });
+  }
+  if (nb.classe === 'criador') {
+    return responder(`${abr}quem criou e moldou todo o ViperBot foi o *Coelred (Caio)* — e eu sou *${kw.nome}*, o Kwami de ${kw.miraculous}!`, { intent: 'criador' });
+  }
+  if (/\b(posso te fazer uma pergunta|posso perguntar|te perguntar uma coisa)\b/.test(low)) {
+    return responder(`${abr}claro que pode, ${nome}! Manda ver que eu respondo com 100% de sinceridade!`, { intent: 'permissao' });
+  }
+  if (/\b(tem namorad|ta namorando|crush|apaixonado|apaixonada)\b/.test(low)) {
+    const fNam = kw.id === 'plagg'
+      ? `Meu único romance verdadeiro e eterno é com um queijo Camembert bem cremoso, ${nome}!`
+      : `${abr}Kwamis são seres mágicos abstratos, ${nome}, a gente não namora — mas eu adoro shippar e torcer pelas histórias de vocês na house, haha!`;
+    return responder(fNam, { intent: 'romance' });
+  }
+  if (/\b(segredo|me conta um segredo)\b/.test(low)) {
+    return responder(`${v.prefixo}Promete não espalhar? Às vezes dentro da Caixa dos Miraculous, quando ninguém tá vendo, a gente faz competição de quem flutua dando mais piruetas sem derrubar o queijo do Plagg!`, { intent: 'segredo' });
   }
 
-  // --- ETAPA 2: ESCOLHAS & COMPARAÇÕES (`entre X e Y` / `X ou Y` / `X vs Y`) ---
+  // --- 5. ESCOLHAS & COMPARAÇÕES (`entre X e Y` / `X ou Y` / `X vs Y`) ---
   const par = extrairEscolhaNatural(msgLimpa);
   if (par) {
     const [opA, opB] = par;
@@ -822,7 +922,6 @@ async function gerarDialogoKwamiProprio({
     const cB = acharConceitoMundo(opB);
     const nA = norm(opA), nB = norm(opB);
 
-    // Pontua afinidade real do Kwami com cada opção!
     let scoreA = 0, scoreB = 0;
     if (cA && cA.afinidade.includes(kw.id)) scoreA += 3;
     if (cB && cB.afinidade.includes(kw.id)) scoreB += 3;
@@ -840,14 +939,14 @@ async function gerarDialogoKwamiProprio({
 
     let falaEscolha;
     if (cVenc && cPerd) {
-      falaEscolha = `${abr}olha, ${nome}, *${perd}* tem ${cPerd.tracos}, mas eu fico com *${venc}* porque tem ${cVenc.tracos}! Combina muito mais comigo — e você, escolheria qual dos dois?`;
+      falaEscolha = `${abr}olha, ${nome}, *${perd}* tem ${cPerd.tracos}, mas eu fico com *${venc}* porque tem ${cVenc.tracos}! Combina muito mais comigo — e você, escolheria qual?`;
     } else if (cVenc) {
       falaEscolha = `${abr}entre *${opA}* e *${opB}*, eu escolho *${venc}* sem dúvida! Tem ${cVenc.tracos}, bem a minha cara. Você também prefere *${venc}*?`;
     } else if (cPerd) {
-      falaEscolha = `${abr}mesmo sabendo que *${perd}* tem ${cPerd.tracos}, hoje eu vou surpreender e escolher *${venc}*! Às vezes mudar o ritmo faz bem — qual é o seu favorito?`;
+      falaEscolha = `${abr}mesmo sabendo que *${perd}* tem ${cPerd.tracos}, hoje eu vou de *${venc}*! Às vezes variar o ritmo faz bem — qual é o seu favorito?`;
     } else {
       const razaoKw = v.tom === 'sarcastico'
-        ? `soa muito mais divertido e dá menos dor de cabeça do que *${perd}*`
+        ? `soa muito mais divertido e dá menos trabalho do que *${perd}*`
         : v.tom === 'doce_alegre'
           ? `tem uma energia muito mais leve e animada do que *${perd}* hihi`
           : `tem uma sintonia que combina bem mais comigo do que *${perd}*`;
@@ -862,46 +961,32 @@ async function gerarDialogoKwamiProprio({
     });
   }
 
-  // --- ETAPA 3: PERGUNTAS PESSOAIS DO KWAMI (COR, COMIDA, AMIGOS, IDADE, PODER, GOSTOS, SONHO, MEDO) ---
+  // --- 6. PERGUNTAS PESSOAIS DO KWAMI (COR, COMIDA, AMIGOS, PERSONAGENS, IDADE, PODER, GOSTOS, SONHO, MEDO) ---
   if (/\b(cor favorita|cor preferida|qual sua cor|qual e sua cor|qual eh sua cor|que cor voce gosta|que cor vc gosta|gosta da cor)\b/.test(low) ||
       (/\b(cor|cores)\b/.test(low) && /\b(ciano|turquesa|azul|verde|vermelho|rosa|roxo|lilas|preto|branco|amarelo|dourado|laranja|vinho|prata)\b/.test(low))) {
     const mCor = low.match(/\b(ciano|turquesa|verde[- ]?agua|esmeralda|azul|verde|vermelho|rosa|roxo|lilas|violeta|preto|negro|branco|amarelo|dourado|ouro|laranja|vinho|prata|cinza|magenta)\b/);
     if (mCor) {
       if (v.corMatch && v.corMatch.test(mCor[1])) {
-        return responder(
-          `${v.prefixo}Acertou em cheio, ${nome}! *${v.corFav}* é mesmo a minha cor favorita — ${v.corNota}! E qual é a sua cor preferida?`,
-          { acao: `${kw.nome} sorri com os olhinhos brilhando ao ouvir ${nome} acertar sua cor`, pos: `${kw.nome} dá uma voltinha exibindo seu brilho`, pens: `${nome} realmente presta atenção em mim!`, intent: 'cor', topic: v.corFav }
-        );
+        return responder(`${v.prefixo}Acertou em cheio, ${nome}! *${v.corFav}* é mesmo a minha cor favorita — ${v.corNota}! E qual é a sua?`, { intent: 'cor', topic: v.corFav });
       }
-      return responder(
-        `${abr}*${mCor[1]}* até é uma cor bonita, ${nome}, mas a minha favorita de verdade é *${v.corFav}* — ${v.corNota}! Você curte muito ${mCor[1]}?`,
-        { acao: `${kw.nome} balança a cabecinha sorrindo`, pos: `${kw.nome} fica curioso pela cor favorita de ${nome}`, intent: 'cor', topic: v.corFav }
-      );
+      return responder(`${abr}*${mCor[1]}* até é bonita, ${nome}, mas a minha favorita de verdade é *${v.corFav}* — ${v.corNota}! Você curte ${mCor[1]}?`, { intent: 'cor', topic: v.corFav });
     }
-    return responder(
-      `${v.prefixo}Minha cor favorita é *${v.corFav}*, ${nome}! ${cap1(v.corNota)}. E a sua?`,
-      { intent: 'cor', topic: v.corFav }
-    );
+    return responder(`${v.prefixo}Minha cor favorita é *${v.corFav}*, ${nome}! ${cap1(v.corNota)}. E a sua?`, { intent: 'cor', topic: v.corFav });
   }
 
   if (/\b(comida favorita|comida preferida|o que voce come|o que vc come|gosta de comer|ta com fome|esta com fome|quer comer|qual seu lanche)\b/.test(low)) {
-    const extraF = fome <= 15 ? `Hoje já tô bem satisfeito(a), mas só de falar já dá água na boca!` : `Se aparecer por aqui hoje eu faço festa!`;
-    return responder(`${v.prefixo}Minha comida favorita no universo inteiro é *${kw.comida}*, ${nome}! ${extraF}`, {
-      acao: `${kw.nome} sorri lembrando do sabor de ${kw.comida}`, intent: 'comida', topic: kw.comida
-    });
+    const extraF = fome <= 15 ? `Hoje já tô bem satisfeito(a), mas só de falar já dá vontade!` : `Se aparecer por aqui hoje eu faço festa!`;
+    return responder(`${v.prefixo}Minha comida favorita no universo inteiro é *${kw.comida}*, ${nome}! ${extraF}`, { intent: 'comida', topic: kw.comida });
   }
 
   if (/\b(melhor amigo|melhor amiga|seus amigos|amigo favorito)\b/.test(low)) {
-    return responder(`${abr}na Caixa eu me dou super bem com ${v.amigos} — mas aqui fora, minha dupla favorita é com você, ${nome}!`, { intent: 'amigos', topic: 'amigos' });
+    return responder(`${abr}na Caixa eu me dou super bem com ${v.amigos} — mas aqui fora, minha dupla favorita é com você, ${nome}!`, { intent: 'amigos' });
   }
 
   const outroKw = kwData.kwamis.find(k => k.id !== kw.id && new RegExp(`\\b${norm(k.nome).replace(/[^a-z0-9]/g, '')}\\b|\\b${k.id}\\b`).test(low.replace(/['’`]/g, '')));
   if (outroKw && /\b(acha|pensa|gosta|conhece|fala|sobre|amigo|rival|ele|ela)\b/.test(low)) {
     const vOutro = getKwamiVoice(outroKw.id);
-    return responder(
-      `${v.prefixo}*${outroKw.nome}* (${outroKw.miraculous}) é ${vOutro.estilo}! A gente tem jeitos diferentes, mas eu respeito muito o poder de *${outroKw.poder}* que ${outroKw.nome} carrega.`,
-      { intent: 'opiniao_kwami', topic: outroKw.nome }
-    );
+    return responder(`${v.prefixo}*${outroKw.nome}* (${outroKw.miraculous}) é ${vOutro.estilo}! A gente tem jeitos diferentes, mas respeito muito o poder de *${outroKw.poder}* que ${outroKw.nome} carrega.`, { intent: 'opiniao_kwami', topic: outroKw.nome });
   }
 
   if (/\b(luka|viperion)\b/.test(low) && /\b(acha|gosta|pensa|fala|sobre|quem)\b/.test(low)) {
@@ -916,31 +1001,19 @@ async function gerarDialogoKwamiProprio({
       : /\b(marinette|ladybug)\b/.test(low)
         ? `${abr}a Marinette é criativa, corajosa e tem um coração gigante — às vezes se atrapalha nos planos, mas como Ladybug nunca falha!`
         : /\b(adrien|cat noir|chat noir)\b/.test(low)
-          ? `${abr}o Adrien é gentil demais, e como Cat Noir solta umas piadas que até fazem a batalha ficar mais leve!`
+          ? `${abr}o Adrien é gentil demais, e como Cat Noir solta umas piadas que até deixam a batalha mais leve!`
           : `${abr}cada personagem em Paris tem uma história cheia de reviravoltas — quem é o seu favorito de acompanhar?`;
     return responder(fPers, { intent: 'personagem', topic: 'Miraculous' });
   }
 
-  if (/\b(quantos anos|sua idade|quando nasceu|de onde veio)\b/.test(low)) {
-    return responder(`${abr}${v.idade}! E mesmo depois de tanto tempo, conversar com você sempre me surpreende, ${nome}.`, { intent: 'idade' });
-  }
-  if (/\b(quem e voce|quem eh voce|qual seu poder|o que voce faz|o que vc faz|qual seu miraculous|seu conceito)\b/.test(low)) {
-    return responder(`${v.prefixo}Sou *${kw.nome}*, o Kwami de *${kw.miraculous}*! Represento *${kw.conceito}* e desperto o poder de *${kw.poder}* quando você diz *"${kw.frase}"*!`, { intent: 'identidade' });
-  }
-  if (/\b(o que voce gosta|o que vc gosta|o que voce ama|o que vc ama|seus hobbies|hobby)\b/.test(low)) {
-    return responder(`${abr}eu amo ${v.ama}! E também curto muito quando você puxa assunto comigo assim, ${nome}.`, { intent: 'gostos' });
-  }
-  if (/\b(o que voce odeia|o que vc odeia|nao gosta de que|o que te irrita)\b/.test(low)) {
-    return responder(`${v.prefixo}Sendo bem sincero(a), ${nome}, eu detesto ${v.odeia}! Fora isso, levo tudo numa boa.`, { intent: 'odeia' });
-  }
-  if (/\b(seu sonho|qual seu sonho|seu desejo|desejo de natal)\b/.test(low)) {
-    return responder(`${abr}meu maior sonho é ${v.sonho}! E qual é o seu agora, ${nome}?`, { intent: 'sonho' });
-  }
-  if (/\b(tem medo|seu medo|do que voce tem medo|do que vc tem medo)\b/.test(low)) {
-    return responder(`${v.prefixo}Confesso que o que mais me preocupa é ${v.medo}, ${nome}. Mas com você por perto fico bem mais tranquilo(a)!`, { intent: 'medo' });
-  }
+  if (/\b(quantos anos|sua idade|quando nasceu|de onde veio)\b/.test(low)) return responder(`${abr}${v.idade}! E mesmo depois de tanto tempo, conversar com você sempre me surpreende, ${nome}.`, { intent: 'idade' });
+  if (/\b(quem e voce|quem eh voce|qual seu poder|o que voce faz|o que vc faz|qual seu miraculous|seu conceito)\b/.test(low)) return responder(`${v.prefixo}Sou *${kw.nome}*, o Kwami de *${kw.miraculous}*! Represento *${kw.conceito}* e desperto o poder de *${kw.poder}* quando você diz *"${kw.frase}"*!`, { intent: 'identidade' });
+  if (/\b(o que voce gosta|o que vc gosta|o que voce ama|o que vc ama|seus hobbies|hobby)\b/.test(low)) return responder(`${abr}eu amo ${v.ama}! E também curto muito quando você puxa assunto comigo assim, ${nome}.`, { intent: 'gostos' });
+  if (/\b(o que voce odeia|o que vc odeia|nao gosta de que|o que te irrita)\b/.test(low)) return responder(`${v.prefixo}Sendo bem sincero(a), ${nome}, eu detesto ${v.odeia}! Fora isso, levo tudo numa boa.`, { intent: 'odeia' });
+  if (/\b(seu sonho|qual seu sonho|seu desejo|desejo de natal)\b/.test(low)) return responder(`${abr}meu maior sonho é ${v.sonho}! E qual é o seu agora, ${nome}?`, { intent: 'sonho' });
+  if (/\b(tem medo|seu medo|do que voce tem medo|do que vc tem medo)\b/.test(low)) return responder(`${v.prefixo}Confesso que o que mais me preocupa é ${v.medo}, ${nome}. Mas com você por perto fico bem mais tranquilo(a)!`, { intent: 'medo' });
 
-  // --- ETAPA 4: HORA, DATA, CÁLCULO, PIADA, CURIOSIDADE, ENCICLOPÉDIA ---
+  // --- 7. HORA, DATA, CÁLCULO, PIADA, ENCICLOPÉDIA EXPLICITA ---
   if (/\b(que horas sao|que hora e|qual a hora|horario agora)\b/.test(low)) {
     const h = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
     return responder(`${v.prefixo}Agora são *${h}* (horário de Brasília), ${nome}!`, { intent: 'hora' });
@@ -949,43 +1022,30 @@ async function gerarDialogoKwamiProprio({
     const d = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
     return responder(`${abr}hoje é *${d}*, ${nome}!`, { intent: 'data' });
   }
-  const mCalc = low.match(/(?:quanto e|quanto eh|calcule|calcula)?\s*(\d+(?:[.,]\d+)?\s*[+\-*/x]\s*\d+(?:[.,]\d+)?(?:\s*[+\-*/x]\s*\d+(?:[.,]\d+)?)*)/);
-  if (mCalc) {
-    try {
-      const expr = mCalc[1].replace(/,/g, '.').replace(/x/gi, '*');
-      if (/^[\d.+\-*/\s]+$/.test(expr)) {
-        const res = Function(`"use strict"; return (${expr});`)();
-        if (typeof res === 'number' && isFinite(res)) {
-          return responder(`${abr}essa eu sei de cabeça! *${mCalc[1].trim()}* dá exatamente *${Number.isInteger(res) ? res : Number(res.toFixed(2))}*, ${nome}!`, { intent: 'calc' });
-        }
-      }
-    } catch {}
+  const calc = calcularExpressaoSegura(msgLimpa);
+  if (calc) {
+    return responder(`${abr}essa eu sei de cabeça! *${calc.expr}* dá exatamente *${calc.res}*, ${nome}!`, { intent: 'calc' });
   }
-
-  if (/\b(piada|me faz rir|conta uma piada|algo engracado)\b/.test(low)) {
+  if (nb.classe === 'piada' || /\b(piada|me faz rir|conta uma piada|algo engracado)\b/.test(low)) {
     return responder(
       `${v.prefixo}${escolherUnico(`${chave}_piada`, [
         `Por que o Plagg nunca ganha no esconde-esconde? Porque o cheiro do Camembert entrega ele antes de contar até três, haha!`,
         `O que o violão falou pra guitarra? "Calma amiga, você tá muito elétrica hoje!" — confessa que deu pelo menos um sorrisinho, ${nome}!`,
-        `Por que o computador foi no médico? Porque tava cheio de vírus e sem energia pra rodar o dia!`
+        `Por que o computador foi no médico? Porque tava cheio de vírus e sem bateria pra aguentar a semana!`
       ])}`,
       { acao: `${kw.nome} segura o riso antes de contar a piada`, intent: 'piada' }
     );
   }
-
-  const mFato = msgLimpa.match(/^(?:o que [eé]|o que eh|quem [eé]|quem eh|onde fica|me explica o que [eé]|significado de)\s+(.{2,45})/i);
-  if (mFato && !/\b(voce|vc|tu|eu|seu|sua)\b/i.test(mFato[1])) {
-    const termo = mFato[1].replace(/[?!.]+$/g, '').trim();
-    const fato = await buscarWikipediaPT(termo);
+  const mFato = msgLimpa.match(/^(?:o que [eé]|o que eh|quem [eé]|quem eh|quem foi|onde fica|me explica o que [eé]|significado de)\s+(.{3,45})/i);
+  if (mFato && !/\b(voce|vc|tu|eu|seu|sua|mim)\b/i.test(mFato[1])) {
+    const fato = await buscarWikipediaPT(mFato[1].replace(/[?!.]+$/g, '').trim());
     if (fato?.resumo) {
-      return responder(`${abr}pelo que eu sei sobre *${fato.titulo}*: ${fato.resumo.slice(0, 240)}... Bem legal, né, ${nome}?`, {
-        acao: `${kw.nome} brilha suavemente consultando sua memória sobre ${fato.titulo}`, intent: 'factual', topic: fato.titulo
-      });
+      return responder(`${abr}pelo que eu sei sobre *${fato.titulo}*: ${fato.resumo.slice(0, 240)}... Interessante, né, ${nome}?`, { intent: 'factual', topic: fato.titulo });
     }
   }
 
-  // --- ETAPA 5: CARINHO, SAUDAÇÃO, COMO ESTÁ, DESABAFO, ALEGRIA, CONSELHO ---
-  if (/\b(gosta de mim|vc gosta de mim|voce gosta de mim|me ama|somos amigos|confia em mim|te amo|amo voce|amo vc|te adoro|voce e lindo|vc e lindo|voce e fofo|voce e fofa|melhor kwami)\b/.test(low)) {
+  // --- 8. CARINHO, TUDO BEM, TRISTEZA, ALEGRIA, CONSELHO, OBRIGADO ---
+  if (nb.classe === 'carinho' || /\b(gosta de mim|vc gosta de mim|voce gosta de mim|me ama|somos amigos|confia em mim|te amo|amo voce|amo vc|te adoro|voce e lindo|vc e lindo|voce e fofo|voce e fofa|melhor kwami)\b/.test(low)) {
     const fC = kw.id === 'sass'
       ? `Ssss... mais do que palavras explicam, ${nome}. A melodia do seu coração faz nossa parceria valer cada segundo.`
       : kw.id === 'plagg'
@@ -995,8 +1055,7 @@ async function gerarDialogoKwamiProprio({
           : `${abr}claro que eu gosto muito de você, ${nome}! Nosso vínculo (${vinculo}%) é super especial pra mim!`;
     return responder(fC, { acao: `${kw.nome} encosta a cabecinha carinhosamente perto de ${nome}`, pos: `${kw.nome} solta faíscas brilhantes de alegria`, intent: 'carinho' });
   }
-
-  if (/\b(tudo bem|td bem|como vai|como voce ta|como vc ta|como esta|ta bem|tudo certo|tudo bom)\b/.test(low)) {
+  if (nb.classe === 'saudacao_tb' || /\b(tudo bem|td bem|como vai|como voce ta|como vc ta|como esta|ta bem|tudo certo|tudo bom)\b/.test(low)) {
     const fTb = kw.id === 'mannoli'
       ? escolherUnico(`${chave}_tb`, [`Oparh, tudo ótimo sim hihi! 🌺 Minhas asinhas tão cheias de energia hoje — e você, ${nome}, como tá?`, `Tô super feliz e leve, ${nome}!! Me conta como tá sendo seu dia hihi!`])
       : kw.id === 'sass'
@@ -1006,8 +1065,7 @@ async function gerarDialogoKwamiProprio({
           : escolherUnico(`${chave}_tb`, [`${abr}tudo ótimo sim, ${nome}! Bem melhor agora que você me chamou — e você, como tá hoje?`, `${v.prefixo}tô super bem por aqui, ${nome}! Aconteceu alguma coisa legal hoje?`]);
     return responder(fTb, { acao: `${kw.nome} abre um sorrisão animado ao ouvir ${nome}`, intent: 'como_esta' });
   }
-
-  if (/\b(triste|cansad|chorand|mal|chatead|ansios|estressad|sozinh|desanim|desistir|dificil|exausto|exaust)\b/.test(low)) {
+  if (nb.classe === 'apoio' || /\b(triste|cansad|chorand|mal|chatead|ansios|estressad|sozinh|desanim|desistir|dificil|exausto|exaust)\b/.test(low)) {
     return responder(
       escolherUnico(`${chave}_tris`, [
         `${v.prefixo}Ei, ${nome}... respira fundo comigo um pouquinho. Dias pesados sugam mesmo a energia, mas você não tá sozinho(a) — tô aqui do seu lado.`,
@@ -1016,34 +1074,35 @@ async function gerarDialogoKwamiProprio({
       { acao: `${kw.nome} pousa suavemente perto de ${nome} com olhar acolhedor`, intent: 'desabafo' }
     );
   }
-
   if (/\b(feliz|consegui|passei|ganhei|animad|empolgad|amei|adorei|venci|sucesso|deu certo|eba+)\b/.test(low)) {
     return responder(`${abr}ISSO AÍ, ${nome}!! Eu sabia que você ia mandar bem demais — parabéns de verdade, comemora muito!`, { acao: `${kw.nome} dá piruetas animadas comemorando`, intent: 'alegria' });
   }
-
-  if (/\b(conselho|o que eu faco|oque eu faco|me ajuda a decidir|estou em duvida|to em duvida)\b/.test(low)) {
-    return responder(`${abr}meu conselho sincero, ${nome}: olha primeiro pro que te traz paz de verdade, não só pro que parece urgente no calor da hora. Se quiser me contar as opções com "entre X e Y", eu te ajudo a escolher!`, { intent: 'conselho' });
+  if (nb.classe === 'conselho' || /\b(conselho|o que eu faco|oque eu faco|me ajuda a decidir|estou em duvida|to em duvida)\b/.test(low)) {
+    return responder(`${abr}meu conselho sincero, ${nome}: respira fundo e escolhe primeiro o que te traz paz de verdade, sem agir no calor do momento. O que tá pesando mais nessa decisão?`, { intent: 'conselho' });
+  }
+  if (/\b(obrigado|obrigada|obg|valeu|vlw|brigad)\b/.test(low)) {
+    return responder(`${v.prefixo}Imagina, ${nome}! Sempre que precisar de mim é só chamar!`, { intent: 'gratidao' });
   }
 
-  // --- ETAPA 6: FOLLOW-UP CONTEXTUAL ("por quê?", "e o outro?", "sério?", "kkk") ---
-  if (last && (/\b(por que|porque|pq)\b/.test(low) && low.length <= 24)) {
+  // --- 9. FOLLOW-UP CONTEXTUAL ("por quê?", "sério?", "e você?", "me conta mais", "kkk") ---
+  if (last && /\b(por que|porque|pq)\b/.test(low) && low.length <= 28) {
     if (last.intent === 'escolha' && last.chosen) {
-      return responder(`${abr}porque *${last.chosen}* combina muito mais com o meu jeito (${v.estilo.split(',')[0]}) e me dá uma sensação bem mais marcante do que *${last.chosen === last.choiceA ? last.choiceB : last.choiceA}*, ${nome}!`, { intent: 'followup_pq', topic: last.chosen });
+      return responder(`${abr}porque *${last.chosen}* combina muito mais com o meu jeito (${v.estilo.split(',')[0]}) e tem uma energia bem mais marcante do que *${last.chosen === last.choiceA ? last.choiceB : last.choiceA}*, ${nome}!`, { intent: 'followup_pq', topic: last.chosen });
     }
-    return responder(`${v.prefixo}porque eu sempre falo o que eu sinto de verdade, ${nome} — sem fingir opinião só pra agradar!`, { intent: 'followup_pq', topic: last.topic });
+    return responder(`${v.prefixo}porque eu sempre falo o que eu sinto de verdade, ${nome} — sem ficar fingindo opinião só por educação!`, { intent: 'followup_pq', topic: last.topic });
   }
-  if (last && (low.length <= 16 && /^(kkk+|haha+|rs+|sim|nao|não|serio|sério|vdd|verdade|ue|ué|nossa|ata|hm+|e voce|e vc)\b/.test(low))) {
+  if (last && low.length <= 18 && /^(kkk+|haha+|rs+|sim|nao|não|serio|sério|vdd|verdade|ue|ué|nossa|ata|hm+|e voce|e vc|mentira|jura)\b/.test(low)) {
     return responder(
       escolherUnico(`${chave}_fup`, [
         `${abr}haha pois é, ${nome}! Comigo o papo é sempre sincero!`,
         `${v.prefixo}sério mesmo, ${nome}! E o que você acha disso?`,
-        `${abr}gostei dessa reação, ${nome}! Qual o próximo assunto?`
+        `${abr}curti essa reação, ${nome}! E agora, qual vai ser?`
       ]),
       { intent: 'followup', topic: last.topic }
     );
   }
 
-  // --- ETAPA 7: PERGUNTA SOBRE QUALQUER CONCEITO CONHECIDO DO MUNDO (EX: "você gosta de futebol?" / "o que acha do Brasil?") ---
+  // --- 10. GOSTO / OPINIÃO SOBRE QUALQUER COISA ("você gosta de X?" / "o que acha de X?") ---
   const conceito = acharConceitoMundo(msgLimpa);
   if (conceito) {
     const gostaMuito = conceito.afinidade.includes(kw.id);
@@ -1052,48 +1111,80 @@ async function gerarDialogoKwamiProprio({
       : `${v.prefixo}eu acho *${conceito.nome}* bem interessante, ${nome}, principalmente por causa de ${conceito.tracos}. Você curte muito?`;
     return responder(fConc, { intent: 'conceito', topic: conceito.nome });
   }
+  const alvoOp = extrairAlvoGostoOuOpiniao(msgLimpa);
+  if (alvoOp && alvoOp.length >= 2) {
+    const fOp = /\b(gosta|curte|ama)\b/.test(low)
+      ? `${abr}eu curto sim *${alvoOp}*, ${nome}! Ainda mais quando dá pra aproveitar junto com quem a gente gosta — você curte muito também?`
+      : `${v.prefixo}falando sério sobre *${alvoOp}*, ${nome}: eu acho bem interessante! Cada detalhe tem seu charme quando a gente olha com calma — o que você acha?`;
+    return responder(fOp, { intent: 'opiniao_alvo', topic: alvoOp });
+  }
 
-  // --- ETAPA 8: SAUDAÇÃO / DESPEDIDA ---
-  if (/^(oi+|ola+|oie+|eae|salve|hey|oparh|bom dia|boa tarde|boa noite|fala)\b/.test(low) && low.length <= 32) {
+  // --- 11. SAUDAÇÃO / DESPEDIDA ---
+  if (/^(oi+|ola+|oie+|eae|salve|hey|oparh|bom dia|boa tarde|boa noite|fala)\b/.test(low) && low.length <= 34) {
     const fS = /boa noite/.test(low)
       ? `${v.prefixo}Boa noite, ${nome}! Descansa bastante hoje — fico de guarda aqui pertinho!`
       : /bom dia/.test(low)
         ? `${abr}bom diaa, ${nome}! Bora fazer hoje ser um dia bem leve e legal!`
-        : `${abr}oii, ${nome}! Que bom que você me chamou — o que tá passando pela sua cabeça agora?`;
+        : `${abr}oii, ${nome}! Que bom que você me chamou — o que tá rolando por aí agora?`;
     return responder(fS, { acao: `${kw.nome} acena animado na altura do olhar de ${nome}`, intent: 'saudacao' });
   }
   if (/^(tchau|flw|ate mais|ate logo|fui|vou dormir)\b/.test(low)) {
     return responder(`${v.prefixo}Até já, ${nome}! Qualquer coisa é só chamar pelo meu nome que eu apareço na hora!`, { intent: 'despedida' });
   }
 
-  // --- ETAPA 9: RESPOSTA NATURAL PARA PERGUNTAS OU COMENTÁRIOS ABERTOS (ZERO MISMATCH!) ---
+  // --- 12. PERGUNTA ABERTA OU CONVERSA LIVRE NATURAL (ZERO ROBÔ, ZERO "ENTRE X E Y"!) ---
   if (msgLimpa.includes('?')) {
-    return responder(
-      escolherUnico(`${chave}_q`, [
-        `${abr}boa pergunta, ${nome}! Do meu ponto de vista de ${kw.miraculous}, eu olharia primeiro com calma pro que faz mais sentido pra você — o que você já tá inclinado(a) a achar?`,
-        `${v.prefixo}hmm, gostei dessa pergunta, ${nome}! Se você me der duas opções (tipo "entre X e Y") ou me contar um pouco mais do contexto, eu te dou minha opinião na lata!`
-      ]),
-      { acao: `${kw.nome} inclina a cabecinha pensando na pergunta de ${nome}`, intent: 'pergunta_aberta' }
-    );
+    const porTomQ = {
+      sabio: [
+        `Ssss... pensando com calma no que você perguntou, ${nome}: eu acredito que sim, desde que você siga sua intuição sem pressa. O que o seu coração tá dizendo?`,
+        `Ssss... essa é daquelas perguntas que merecem ouvir a própria melodia antes de responder, ${nome}. Eu diria que vale muito a pena — qual é o seu palpite?`
+      ],
+      sarcastico: [
+        `Haha, olha as perguntas que você me faz, ${nome}! Olha, do meu ponto de vista preguiçoso, se der menos trabalho e for mais divertido, a resposta é um grande SIM!`,
+        `Sinceramente, ${nome}? Eu apostaria que sim — e se der errado a gente ri depois, simples assim!`
+      ],
+      doce_alegre: [
+        `Oparh, que pergunta legal, ${nome}!! Hihi, eu acho que sim com certeza — ainda mais com a energia boa que você coloca nas coisas!`,
+        `Aii, pensando nisso com carinho, ${nome}, eu torço muito pra que sim!! Me conta o que te fez pensar nisso!`
+      ]
+    };
+    const poolQ = porTomQ[v.tom] || [
+      `${abr}eu acho que sim, ${nome}! Faz bastante sentido olhando do meu jeito — e você, já tem um palpite sobre isso?`,
+      `${v.prefixo}pelo que eu sinto da conversa, ${nome}, eu diria que vale a pena sim! Me conta o que você acha também!`
+    ];
+    return responder(escolherUnico(`${chave}_q_nat`, poolQ), { acao: `${kw.nome} pensa com calma olhando para ${nome}`, intent: 'pergunta_natural' });
   }
 
-  return responder(
-    escolherUnico(`${chave}_liv`, [
-      `${abr}tô acompanhando o que você disse, ${nome}! Me conta mais sobre isso que eu adoro trocar ideia contigo.`,
-      `${v.prefixo}curti você compartilhar isso comigo, ${nome} — sempre bom ouvir o que tá rolando por aí!`
-    ]),
-    { intent: 'livre' }
-  );
+  const livresPorTom = {
+    sabio: [
+      `Ssss... faz todo sentido o que você disse, ${nome}. Gosto do jeito calmo e verdadeiro como você compartilha as coisas comigo.`,
+      `Ssss... tô te ouvindo com atenção, ${nome}. Cada detalhe que você traz deixa a nossa conversa mais interessante.`
+    ],
+    sarcastico: [
+      `Haha, você sempre chega com cada comentário bom, ${nome} — pelo menos comigo no grupo ninguém morre de tédio!`,
+      `Tô ligado no que você disse, ${nome}! Aprovo 100%, só não me pede pra fazer esforço extra hoje!`
+    ],
+    doce_alegre: [
+      `Oparh, adorei saber disso, ${nome}!! Hihi, você sempre deixa o chat muito mais animado!`,
+      `Que legal você comentar isso, ${nome}!! Continua me contando que eu adoro conversar contigo!`
+    ]
+  };
+  const poolL = livresPorTom[v.tom] || [
+    `${abr}tô acompanhando o que você disse, ${nome}! Sempre bom conversar com você assim sem filtro.`,
+    `${v.prefixo}curti você compartilhar isso comigo, ${nome} — o que mais tá passando pela sua cabeça hoje?`
+  ];
+  return responder(escolherUnico(`${chave}_liv_nat`, poolL), { intent: 'livre' });
 }
 
 // =========================================================================
-// 5. IA GERAL PRÓPRIA DO BOT (PARA !gpt / !bot / !ia* — ZERO API EXTERNA!)
+// 5. IA CONVERSACIONAL GERAL PRÓPRIA (PARA !gpt / !ia / !bot — 100% SEM API!)
+//    ZERO WIKIPÉDIA EM "OI!" OU "TUDO BEM?"!
 // =========================================================================
 async function gerarRespostaViperIAPropria(systemPrompt, userMessage) {
   const q = String(userMessage || '').trim();
   const sysLow = norm(systemPrompt);
   const low = norm(q);
-  if (!q) return 'Manda sua pergunta ou ideia que a ViperAI responde na hora!';
+  if (!q) return 'Oi!! Pode mandar sua pergunta, conta, ideia ou só bater papo comigo aqui! ✨';
 
   // 1. Se o prompt pedir para responder como um Kwami específico, usa o motor de Kwami!
   for (const k of kwData.kwamis) {
@@ -1103,58 +1194,129 @@ async function gerarRespostaViperIAPropria(systemPrompt, userMessage) {
     }
   }
 
-  // 2. Matemática exata
-  const mCalc = low.match(/(?:quanto e|quanto eh|calcule|calcula)?\s*(\d+(?:[.,]\d+)?\s*[+\-*/x^]\s*\d+(?:[.,]\d+)?(?:\s*[+\-*/x^]\s*\d+(?:[.,]\d+)?)*)/);
-  if (mCalc) {
-    try {
-      const expr = mCalc[1].replace(/,/g, '.').replace(/x/gi, '*').replace(/\^/g, '**');
-      if (/^[\d.+\-*/()\s]+$/.test(expr)) {
-        const res = Function(`"use strict"; return (${expr});`)();
-        if (typeof res === 'number' && isFinite(res)) {
-          return `🧮 *Cálculo:* \`${mCalc[1].trim()}\` = *${Number.isInteger(res) ? res : Number(res.toFixed(4))}*`;
-        }
-      }
-    } catch {}
+  // 2. Memória ensinada (!ensinar)
+  const ens = buscarRespostaAprendida(q, 'todos');
+  if (ens?.resposta) return ens.resposta;
+
+  // 3. Conversa natural PRIMEIRO (ANTES de qualquer Wikipédia!)
+  if (/^(oi+|ola+|oie+|eae|salve|hey|opa+|oparh|fala|bom dia|boa tarde|boa noite)[\s!?.]*$/.test(low)) {
+    if (/boa noite/.test(low)) return 'Boa noite!! 🌙 Como foi o seu dia? Se precisar de ajuda com algo ou quiser jogar no grupo, tô por aqui!';
+    if (/bom dia/.test(low)) return 'Bom diaa!! ☀️ Energia recarregada por aqui — o que a gente vai aprontar hoje?';
+    if (/boa tarde/.test(low)) return 'Boa tarde!! ✨ Tudo certo por aí? Manda sua ideia ou pergunta!';
+    return escolherUnico('viper_gpt_oi', [
+      'Oii!! ✨ Tudo certo por aqui! Pode me perguntar qualquer coisa, pedir contas, ideias, conselhos ou só bater papo!',
+      'E aí!! 🐍 Tô 100% online por aqui — em que posso te ajudar agora?',
+      'Olá!! 🩵 Que bom falar com você! Manda sua dúvida ou assunto!'
+    ]);
+  }
+  if (/\b(tudo bem|td bem|como vai|como voce ta|como vc ta|como esta|ta bem|tudo certo|tudo bom|beleza)\b/.test(low) && low.length <= 42) {
+    return escolherUnico('viper_gpt_tb', [
+      'Tudo ótimo por aqui!! ✨ Rodando liso e pronto pra conversar — e com você, como tá sendo o seu dia?',
+      'Tô super bem, obrigado por perguntar! 🩵 E você, tá de boa hoje ou precisando de ajuda com alguma coisa?',
+      '100% firme e animado por aqui! 🐍 Me conta o que tá rolando de bom por aí!'
+    ]);
+  }
+  if (/\b(obrigado|obrigada|obg|valeu|vlw|brigad)\b/.test(low) && low.length <= 36) {
+    return 'Imagina!! 🩵 Sempre que precisar, é só chamar que eu tô por aqui!';
+  }
+  if (/^(tchau|flw|ate mais|ate logo|fui|vou dormir)\b/.test(low) && low.length <= 32) {
+    return 'Até mais!! 👋 Descansa bem e volta quando quiser conversar ou jogar no grupo!';
+  }
+  if (/\b(quem e voce|quem eh voce|qual seu nome|quem te criou|quem e seu dono|o que voce faz|o que voce sabe fazer)\b/.test(low)) {
+    return '🐍 Eu sou a *ViperAI*, a inteligência artificial própria do *ViperBot* (criado pelo Coelred)! Posso conversar contigo, fazer cálculos, comparar opções ("entre X e Y"), criar poemas/bios/ideias, pesquisar fatos reais ("o que é X") e aprender respostas novas com *!ensinar*!';
+  }
+  if (/\b(te amo|amo voce|amo vc|voce e incrivel|voce e demais|gosto de voce)\b/.test(low)) {
+    return 'Awwn, obrigado pelo carinho!! 🩵 Fico muito feliz de ser útil e divertir o grupo com você!';
+  }
+  if (/\b(triste|cansad|chorand|ansios|estressad|sozinh|desanim|mal hoje|tedio|entediad)\b/.test(low)) {
+    if (/\b(tedio|entediad)\b/.test(low)) {
+      return 'Bora espantar esse tédio agora!! 🎮 Que tal puxar um *!eununca*, *!verdade*, *!dino*, *!arcade* ou conversar com seu Kwami?';
+    }
+    return 'Ei, respira fundo um pouquinho 🩵 Dias pesados acontecem mesmo — pega leve com você hoje, toma uma água e, se quiser desabafar ou só distrair a mente, tô aqui!';
+  }
+  if (/\b(que horas sao|que hora e|qual a hora)\b/.test(low)) {
+    const h = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+    return `🕒 Agora são exatamente *${h}* (horário de Brasília)!`;
+  }
+  if (/\b(que dia e hoje|qual a data|data de hoje)\b/.test(low)) {
+    const d = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+    return `📅 Hoje é *${d}*!`;
+  }
+  if (/\b(piada|me faz rir|conta uma piada)\b/.test(low)) {
+    return escolherUnico('viper_gpt_piada', [
+      '😂 Por que o programador levou um casaco pro trabalho? Porque o código dele estava cheio de *bugs* gelados... tá bom, a próxima vai ser melhor!',
+      '😂 O que o zero disse pro oito? "Adorei seu cinto novo!"',
+      '😂 Por que o celular foi ao psicólogo? Porque perdeu todos os seus contatos!'
+    ]);
+  }
+  const mDizerG = q.match(/^(?:poderia|pode|consegue)?\s*(?:falar|dizer|diz|fala|repetir|repete)\s+["'“”]?([^"'“”?]{1,60}?)["'“”]?(?:\s*(?:por favor|pfv|pf))?[?!.\s]*$/i);
+  if (mDizerG && !/\b(sobre|de|da|do|que|como|qual|quais)\b/i.test(mDizerG[1].split(/\s+/)[0])) {
+    return `💬 ${cap1(mDizerG[1].trim())}! ✨`;
   }
 
-  // 3. Comparação / Escolha (`entre X e Y` / `X ou Y`)
+  // 4. Matemática exata (operações, %, raiz!)
+  const calc = calcularExpressaoSegura(q);
+  if (calc) {
+    return `🧮 *Cálculo:* \`${calc.expr}\` = *${calc.res}*`;
+  }
+
+  // 5. Comparação / Escolha (`entre X e Y` / `X ou Y` / `X vs Y`)
   const par = extrairEscolhaNatural(q);
   if (par) {
     const [a, b] = par;
     const cA = acharConceitoMundo(a);
     const cB = acharConceitoMundo(b);
     if (cA && cB) {
-      return `⚖️ *${cap1(a)}* se destaca por ${cA.tracos}, enquanto *${cap1(b)}* brilha por ${cB.tracos}. Se você busca a vibe de *${a}*, vai sem medo; se quer o clima de *${b}*, é a escolha certa!`;
+      return `⚖️ *${cap1(a)}* se destaca por ${cA.tracos}, enquanto *${cap1(b)}* brilha por ${cB.tracos}. Se você busca a vibe de *${a}*, vai sem medo; se prefere o clima de *${b}*, é a melhor pedida!`;
     }
-    return `⚖️ Comparando *${a}* e *${b}*: *${a}* funciona melhor se você busca algo direto agora, enquanto *${b}* costuma surpreender mais se quiser variar!`;
+    return `⚖️ Entre *${a}* e *${b}*: *${a}* funciona melhor se você quer praticidade agora, enquanto *${b}* costuma ser a escolha mais diferente e marcante!`;
   }
 
-  // 4. Enciclopédia Wikipédia PT (gratuita, sem chave, 100% confiável!)
-  const termoLimpo = q
-    .replace(/^(?:o que [eé]|o que eh|quem [eé]|quem eh|me explique|explique|fale sobre|me fale sobre|pesquise|resuma)\s+/i, '')
+  // 6. Geradores criativos (poema, história, bio, conselho)
+  const termoCriativo = q
+    .replace(/^(?:cria|crie|faz|faca|faça|escreva|escreve|gera|gere|me da|me dê)\s+(?:um|uma)?\s*(?:poema|verso|rima|historia|história|bio|legenda|conselho|dica|ideia)\s*(?:sobre|de|para|pra)?\s*/i, '')
     .replace(/[?!.]+$/g, '')
     .trim();
-  if (termoLimpo.length >= 2 && termoLimpo.length <= 70) {
-    const fato = await buscarWikipediaPT(termoLimpo);
+  if (/\b(poema|verso|rima)\b/.test(low)) {
+    const t = termoCriativo || 'as estrelas';
+    return `✨ *Poema sobre ${t}:*\nSob o brilho calmo da noite estrelada,\nGuarda-se o encanto de *${t}* no ar,\nCada passo firme abre nova estrada,\nPara quem tem coragem de sonhar.`;
+  }
+  if (/\b(historia|história|conto|cena)\b/.test(low) && /\b(cria|crie|faz|faca|faça|escreva|inventa|conta)\b/.test(low)) {
+    const t = termoCriativo || 'uma noite misteriosa em Paris';
+    return `📖 *Mini-História (${t}):*\nTudo começou quando as luzes piscaram sobre *${t}*. Em meio ao silêncio inesperado, dois aliados perceberam que a pista que procuravam há semanas estava bem diante dos olhos — e que aquela noite mudaria tudo para sempre.`;
+  }
+  if (/\b(bio|nick|legenda)\b/.test(low) && /\b(cria|crie|faz|faca|faça|ideia|gera)\b/.test(low)) {
+    const t = termoCriativo || 'estilo único';
+    return `✨ *Sugestões criativas (${t}):*\n1) ✧ *${t}* · seguindo a própria melodia 🫧\n2) ⊹ entre estrelas e segundas chances · ${t} 🩵\n3) ⋆｡˚ ${t} · brilho próprio 24h ✨`;
+  }
+  if (/\b(conselho|dica|o que eu faco|oque eu faco|me ajuda)\b/.test(low)) {
+    return `💡 *Conselho ViperAI:*\n1) Foque primeiro no que depende só de você agora.\n2) Divida a situação em um primeiro passo pequeno e possível hoje.\n3) Teste rápido, observe o resultado e ajuste com calma!`;
+  }
+
+  // 7. Enciclopédia Wikipédia PT — SOMENTE quando for pergunta factual/informativa explícita!
+  const mEnc = q.match(/^(?:o que [eé]|o que eh|quem [eé]|quem eh|quem foi|onde fica|quando foi|como funciona|me explica|explique|fale sobre|me fale sobre|historia de|história de|significado de|defina|definicao de|definição de|curiosidade sobre)\s+(.{3,65})/i);
+  if (mEnc) {
+    const termoEnc = mEnc[1].replace(/[?!.]+$/g, '').trim();
+    const fato = await buscarWikipediaPT(termoEnc);
     if (fato?.resumo) {
       return `🧠 *ViperAI · ${fato.titulo}*\n\n${fato.resumo}`;
     }
   }
 
-  // 5. Geradores criativos locais (poema, conselho, ideia, bio, diálogo)
-  if (/poema|verso|rima/.test(sysLow + ' ' + low)) {
-    const tema = termoLimpo || 'as estrelas';
-    return `✨ *Poema sobre ${tema}:*\nSob o brilho calmo da noite estrelada,\nGuarda-se o encanto de *${tema}* no ar,\nCada passo firme abre nova estrada,\nPara quem tem coragem de sonhar.`;
-  }
-  if (/conselho|ajuda|dica/.test(sysLow + ' ' + low)) {
-    return `💡 *Conselho ViperAI:*\n1) Foque primeiro no que depende só de você hoje.\n2) Divida o problema em 2 passos simples em vez de tentar resolver tudo de uma vez.\n3) Teste rápido e ajuste no caminho!`;
-  }
-  if (/bio|nick|legenda/.test(sysLow + ' ' + low)) {
-    const t = termoLimpo || 'ViperBot';
-    return `✨ *Opções criativas (${t}):*\n1) ✧ *${t}* · seguindo a própria melodia 🫧\n2) ⊹ entre estrelas e segundas chances · ${t} 🩵\n3) ⋆｡˚ ${t} · brilho próprio 24h ✨`;
+  // 8. Conceito conhecido do mundo
+  const conc = acharConceitoMundo(q);
+  if (conc) {
+    return `🧠 Sobre *${conc.nome}*: o que mais chama atenção é ${conc.tracos}! Se quiser comparar com outra coisa, me pergunta *"entre ${conc.nome} e ..."*!`;
   }
 
-  return `🧠 *ViperAI (IA Própria):*\nAnalisei *"${q.slice(0, 70)}"*: o caminho mais inteligente é testar uma abordagem prática passo a passo, comparando alternativas (você pode me perguntar *"entre X e Y"*, fazer contas, pedir *"o que é X"* ou conversar com qualquer um dos 27 Kwamis!).`;
+  // 9. Resposta conversacional natural (SEM jogar Wikipédia aleatória!)
+  if (q.includes('?')) {
+    return escolherUnico('viper_gpt_q', [
+      `💭 Boa pergunta! Pensando no que você trouxe, o mais importante é olhar pro contexto e testar a opção que faz mais sentido pra você agora. Quer me contar mais detalhes ou comparar duas opções?`,
+      `✨ Interessante pensar nisso! Se quiser um fato específico, pode perguntar *"o que é..."*, fazer uma conta ou até me ensinar uma resposta personalizada com *!ensinar*!`
+    ]);
+  }
+  return `✨ Entendi o que você disse! Se quiser puxar um papo, comparar escolhas (*"entre X e Y"*), fazer contas, pedir um poema/história ou pesquisar *"o que é..."*, é só mandar aqui!`;
 }
 
 module.exports = {

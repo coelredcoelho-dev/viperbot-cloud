@@ -712,7 +712,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `┏━────╯⌬╰────━┓`,
     `*┣━━「 🕯️ 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 」*`,
     `┃`,
-    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿55.0 ꒱`,
+    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿56.0 ꒱`,
     `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
     `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
     `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,
