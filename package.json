@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "54.2.0",
-  "description": "ViperBot v54.2 - Auto-Descoberta de Modelos Gemini (/v1beta/models) + Suporte Gemini 3.5 Flash-Lite & Gemini 3.8 Flash + Retry Automatico em 404",
+  "version": "55.0.0",
+  "description": "ViperBot v55.0 - IA Dupla (Gemini 3.5/3.8 Auto-Discovery + Naive Bayes/TF-IDF & !ensinar), !balao/!wallpaper (additionalAttributes media + Sniffer !capturartema), Auto-Cura BadMAC Por Grupo, Enquetes (!eununca/!verdade/!desafio/!voceprefere), !enquadrar, Cards Sem ?/FE35 & Fotos Kwamis Corrigidas",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

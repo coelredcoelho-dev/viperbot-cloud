@@ -230,10 +230,19 @@ async function aplicarTemaNativoWhatsApp(sock, jid, {
         const defWp = encodeVarintField(1, isDoodleEnabled ? 1 : 0);
         settingParts.push(encodeBytesField(10, defWp));
       } else if (wallpaperBuf && Buffer.isBuffer(wallpaperBuf) && wallpaperBuf.length > 200) {
-        const uploaded = await prepareWAMessageMedia(
-          { image: wallpaperBuf, mimetype: 'image/jpeg' },
-          { upload: sock.waUploadToServer }
-        );
+        let uploaded = null;
+        try {
+          uploaded = await prepareWAMessageMedia(
+            { image: wallpaperBuf, mimetype: 'image/jpeg' },
+            { upload: sock.waUploadToServer, mediaTypeOverride: 'chat-wallpaper-image' }
+          );
+        } catch {}
+        if (!uploaded?.imageMessage?.directPath) {
+          uploaded = await prepareWAMessageMedia(
+            { image: wallpaperBuf, mimetype: 'image/jpeg' },
+            { upload: sock.waUploadToServer }
+          );
+        }
         const imgMsg = uploaded?.imageMessage;
         if (!imgMsg?.directPath || !imgMsg?.mediaKey) {
           throw new Error('Falha no upload da imagem para o servidor do WhatsApp.');
@@ -279,7 +288,7 @@ async function aplicarTemaNativoWhatsApp(sock, jid, {
     };
 
     await Promise.race([
-      sock.relayMessage(jid, markedMessage, { messageId: stubMsg.key.id }),
+      sock.relayMessage(jid, markedMessage, { messageId: stubMsg.key.id, additionalAttributes: { type: 'media' } }),
       new Promise((_, rej) => setTimeout(() => rej(new Error('timeout_tema_wa')), 12000))
     ]);
 
@@ -297,10 +306,104 @@ function salvarWallpaperChat(chatJid, buffer) {
   return fp;
 }
 
+
+// =========================================================================
+// MOTOR DE CAPTURA REAL (SNIFFING) & REPLAY DE TEMAS DO WHATSAPP (v55)
+// Quando o dono muda o tema/wallpaper para "Todos" no celular, o bot captura
+// os bytes/JSON exatos enviados pelo WhatsApp oficial e salva no Supabase!
+// =========================================================================
+const { loadDB, saveDB } = require('./db');
+const capturaPendente = new Map(); // chatJid -> { nome, expiraEm }
+
+function ativarModoCapturaTema(chatJid, nomeTema) {
+  const k = String(nomeTema || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+  if (!k) return null;
+  capturaPendente.set(chatJid, { nome: k, expiraEm: Date.now() + 3 * 60 * 1000 });
+  return k;
+}
+
+function capturarTemaRecebido(msg) {
+  try {
+    const from = msg?.key?.remoteJid;
+    const rawMsg = msg?.message;
+    if (!from || !rawMsg) return null;
+
+    // Detecta ProtocolMessage type 34 (CHAT_THEME_SETTING) ou qualquer campo *Theme* / *Wallpaper*
+    const pm = rawMsg.protocolMessage || rawMsg.ephemeralMessage?.message?.protocolMessage;
+    const ehTema = Boolean(
+      (pm && (Number(pm.type) === 34 || pm.chatThemeSetting || pm.threadTheme)) ||
+      rawMsg.chatThemeMessage || rawMsg.threadThemeMessage
+    );
+    if (!ehTema) return null;
+
+    const pend = capturaPendente.get(from);
+    const colorId = pm?.chatThemeSetting?.colorSchemeId || '';
+    const autoNome = (pend && Date.now() < pend.expiraEm)
+      ? pend.nome
+      : (colorId ? colorId.split('@')[0].toLowerCase().replace(/[^a-z0-9_-]/g, '') : `tema_${Date.now().toString(36).slice(-4)}`);
+
+    if (pend) capturaPendente.delete(from);
+
+    // Serializa os bytes reais exatos que o WhatsApp oficial gerou!
+    let rawB64 = '';
+    try {
+      rawB64 = Buffer.from(proto.Message.encode(rawMsg).finish()).toString('base64');
+    } catch {}
+
+    const db = loadDB('temas_capturados_v55', {});
+    db[autoNome] = {
+      nome: autoNome,
+      colorSchemeId: colorId,
+      rawB64,
+      capturadoEm: new Date().toISOString(),
+      deChat: from
+    };
+    saveDB('temas_capturados_v55', db);
+    console.log(`🎨 [SNIFFER TEMA v55] Tema nativo capturado com sucesso como "${autoNome}" (${rawB64.length} chars b64)!`);
+    return { nome: autoNome, colorSchemeId: colorId };
+  } catch {
+    return null;
+  }
+}
+
+async function reproduzirTemaCapturado(sock, jid, nomeTema) {
+  ensureChatThemeEncoderPatch();
+  const k = String(nomeTema || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  const db = loadDB('temas_capturados_v55', {});
+  const reg = db[k];
+  if (!reg?.rawB64) return { ok: false, motivo: 'Tema capturado não encontrado.' };
+
+  try {
+    const rawBytes = Buffer.from(reg.rawB64, 'base64');
+    const stubMsg = generateWAMessageFromContent(jid, { protocolMessage: { type: 0 } }, { userJid: sock.user?.id });
+    const marked = {
+      __viperChatTheme: true,
+      protocolMessage: { type: 34 },
+      [CHAT_THEME_MARKER]: rawBytes
+    };
+    await Promise.race([
+      sock.relayMessage(jid, marked, { messageId: stubMsg.key.id, additionalAttributes: { type: 'media' } }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout_replay_tema')), 12000))
+    ]);
+    return { ok: true, metodo: 'replay_capturado_v55', nome: reg.nome };
+  } catch (e) {
+    return { ok: false, motivo: String(e?.message || 'Erro no replay') };
+  }
+}
+
+function listarTemasCapturados() {
+  const db = loadDB('temas_capturados_v55', {});
+  return Object.values(db);
+}
+
 module.exports = {
   CORES_BALAO_CHAT,
   ensureChatThemeEncoderPatch,
   resolverCorBalao,
   aplicarTemaNativoWhatsApp,
-  salvarWallpaperChat
+  salvarWallpaperChat,
+  ativarModoCapturaTema,
+  capturarTemaRecebido,
+  reproduzirTemaCapturado,
+  listarTemasCapturados
 };

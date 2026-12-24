@@ -73,8 +73,23 @@ const FONT_STACK = FONT_CLEAN;
  * (ex: "oioii★☻︴ ꫀׁׅܻ݊tׁׅᝯׁ֒", kaomojis, corações, emojis coloridos)!
  */
 function escRich(str) {
-  return String(str ?? '')
+  let s = String(str ?? '');
+  let clean = '';
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c >= 0xD800 && c <= 0xDBFF) {
+      const n = i + 1 < s.length ? s.charCodeAt(i + 1) : 0;
+      if (n >= 0xDC00 && n <= 0xDFFF) { clean += s[i] + s[i + 1]; i++; }
+    } else if (c >= 0xDC00 && c <= 0xDFFF) {
+      continue;
+    } else {
+      clean += s[i];
+    }
+  }
+  return clean
+    .replace(/\uFFFD/g, '')
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+    .replace(/[\uFE30-\uFE6F\u2800-\u28FF\uA000-\uABFF\u0E80-\u1CFF]/g, '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

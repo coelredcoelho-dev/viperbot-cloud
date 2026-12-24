@@ -113,7 +113,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperBot v54.2 · IA Generativa Real (AQ./Gemini/Groq) & Tema Nativo Fix</h1>
+  <h1>🐍 ViperBot v55.0 · IA Generativa Real (AQ./Gemini/Groq) & Tema Nativo Fix</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -482,13 +482,13 @@ async function handleRequest(req, res) {
   if (rota === '/app/menu' && req.method === 'GET') {
     const tema = urlObj.searchParams.get('tema') || 'natal';
     const pref = urlObj.searchParams.get('pref') || '!';
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-cache, must-revalidate' });
     return res.end(renderMenuWebAppHtml({ tema, prefixo: pref, botNumero: botState.numeroConectado || '' }));
   }
 
   if (rota === '/app/jogos' && req.method === 'GET') {
     const tema = urlObj.searchParams.get('tema') || 'natal';
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-cache, must-revalidate' });
     return res.end(renderArcadeHubHtml({ tema }));
   }
 
@@ -497,7 +497,7 @@ async function handleRequest(req, res) {
     const tema = urlObj.searchParams.get('tema') || 'natal';
     const roomId = urlObj.searchParams.get('room') || '';
     const player = urlObj.searchParams.get('player') || '';
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-cache, must-revalidate' });
     return res.end(renderJogoWebAppHtml({ slug, tema, roomId, player }));
   }
 
@@ -679,7 +679,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperBot v54.2 Cloud',
+      bot: 'ViperBot v55.0 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
@@ -860,7 +860,7 @@ async function handleRequest(req, res) {
   }
 
   if (rota === '/' && req.method === 'GET') {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-cache, must-revalidate' });
     return res.end(htmlPainel());
   }
 

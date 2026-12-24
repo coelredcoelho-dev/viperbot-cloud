@@ -111,8 +111,13 @@ function iniciarWatchdogAutoCura({ limparBadMacFn, reconectarFn, limparCachesExt
     const curErr = Number(botState.errosDecrypt || 0);
     if (ultimoDecryptCheck && (agora - ultimoDecryptCheck <= 150000)) {
       const delta = curErr - ultimoDecryptCount;
-      if (delta >= 30 && botState.conectado) {
-        logHeal(`Aviso passivo: ${delta} erros de decrypt em grupos (sessão preservada sem derrubar o bot).`);
+      const ultMsgMs = botState.ultimaMensagemEm ? new Date(botState.ultimaMensagemEm).getTime() : 0;
+      const semMsgValidaHa = ultMsgMs ? (agora - ultMsgMs) : 0;
+      if (delta >= 25 && botState.conectado && semMsgValidaHa > 5 * 60 * 1000 && (agora - ultimoAutoBadMacTs > 20 * 60 * 1000)) {
+        ultimoAutoBadMacTs = agora;
+        healStats.autoBadMacFixes++;
+        logHeal(`Bot travado em ${delta} CIPHERTEXT sem mensagens válidas há ${Math.round(semMsgValidaHa / 60000)}min — limpando sender-keys e reconectando!`);
+        if (typeof limparBadMacFn === 'function') limparBadMacFn().catch(() => {});
       }
     }
     ultimoDecryptCheck = agora;

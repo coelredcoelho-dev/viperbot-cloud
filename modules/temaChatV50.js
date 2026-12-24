@@ -10,14 +10,17 @@ const {
   CORES_BALAO_CHAT,
   resolverCorBalao,
   aplicarTemaNativoWhatsApp,
-  salvarWallpaperChat
+  salvarWallpaperChat,
+  ativarModoCapturaTema,
+  reproduzirTemaCapturado,
+  listarTemasCapturados
 } = require('../utils/chatThemeV50');
 
 const ALL_TEMA_CHAT_V50_COMMANDS = [
   'balao', 'corbalao', 'baloes', 'temachat', 'temagrupo', 'coresbalao', 'resettema',
   'wallpaper', 'wallpapers', 'salvarwallpaper', 'listawallpapers',
   'papeldeparede', 'setwallpaper', 'wallpapergrupo', 'wallpaperchat', 'removerwallpaper',
-  'temalivre'
+  'temalivre', 'capturartema', 'temascapturados'
 ];
 
 function desembrulhar(raw) {
@@ -115,6 +118,30 @@ async function handleTemaChatV50(cmd, ctx) {
       await sock.sendMessage(from, { text: decorarNatal('🔒 Tema Restrito', `Os ADMs restringiram a troca de tema neste grupo. (Liberar: *${pref}temalivre on*)`) }, { quoted: msg });
       return true;
     }
+  }
+
+  // ==================== 0B. MODO CAPTURA REAL DE TEMA DO WHATSAPP (!capturartema / !temascapturados) ====================
+  if (cmd === 'temascapturados') {
+    const lista = listarTemasCapturados();
+    const linhas = lista.length
+      ? lista.map(t => `┃ 🎨 ✧ *${pref}balao ${t.nome}* ${t.colorSchemeId ? `(\`${t.colorSchemeId}\`)` : ''}`).join('\n')
+      : `┃ 🫧 Nenhum tema capturado ainda!\n┃ 💡 Use *${pref}capturartema roxo* e mude o tema para *Todos* no celular!`;
+    await sock.sendMessage(from, {
+      text: `୨୧ 𓂃 ࣪˖ ִֶָ 🎨 🫧 ✨ ִֶָ ˖ ࣪ 𓂃 ୨୧\n\nꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *𝓣𝓮𝓶𝓪𝓼 𝓝𝓪𝓽𝓲𝓿𝓸𝓼 𝓒𝓪𝓹𝓽𝓾𝓻𝓪𝓭𝓸𝓼* !\n┏━────╯⌬╰────━┓\n${linhas}\n┗━────╮⌬╭────━┛`
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'capturartema') {
+    const nm = ativarModoCapturaTema(from, textoArg || 'padrao');
+    if (!nm) {
+      await sock.sendMessage(from, { text: decorarNatal('🎨 Capturar Tema Real', `Digite o nome que quer salvar!\n› Ex: *${pref}capturartema roxo* (depois mude o tema do grupo no seu celular na opção *Todos* em até 3 minutos — o bot captura o pacote exato do WhatsApp e passa a aplicar sempre que digitarem *${pref}balao roxo*!)`) }, { quoted: msg });
+      return true;
+    }
+    await sock.sendMessage(from, {
+      text: `🎨 *MODO CAPTURA ATIVADO POR 3 MINUTOS!*\n\n1️⃣ Toque nos *3 pontinhos > Tema da conversa* neste chat.\n2️⃣ Escolha a cor ou papel de parede que quiser e toque em *Definir tema → Todos*.\n3️⃣ O ViperBot vai capturar o pacote oficial do WhatsApp automaticamente e salvar como *${nm}* no Supabase!\n\n› Depois qualquer membro pode aplicar com *${pref}balao ${nm}* ou *${pref}wallpaper ${nm}*!`
+    }, { quoted: msg });
+    return true;
   }
 
   // ==================== 1. RESETAR TEMA / REMOVER WALLPAPER ====================
@@ -253,6 +280,20 @@ async function handleTemaChatV50(cmd, ctx) {
       `💡 _Também aceita o nome técnico da cor, ex:_ \`${pref}balao Default-Blue@Minimal\`\n` +
       `🖼️ _Para mudar o papel de parede, responda uma foto com_ *${pref}wallpaper*!`;
     await sock.sendMessage(from, { text: listaFmt }, { quoted: msg });
+    return true;
+  }
+
+  // Se existir um tema nativo capturado com esse nome (via !capturartema), reproduz o pacote oficial exato!
+  const replayRes = await reproduzirTemaCapturado(sock, from, textoArg);
+  if (replayRes.ok) {
+    await sock.sendMessage(from, { react: { text: '🫧', key: msg.key } }).catch(() => {});
+    await sock.sendMessage(from, {
+      text: `🫧 *TEMA NATIVO APLICADO!*
+
+O tema capturado *${replayRes.nome}* foi reaplicado no chat${ehGrupo ? ' do grupo' : ''}.
+
+_Se ainda mostrar o antigo, feche e abra a conversa._`
+    }, { quoted: msg });
     return true;
   }
 

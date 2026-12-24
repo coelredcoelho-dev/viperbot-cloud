@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { esc, escRich, fontSizeRichAuto, FONT_STACK, normalizarTextoSvg, svgToPng, bufferToDataUri, urlToDataUri, fontSizeAuto } = require('./graphics');
-const { prepararEmojisTexto, renderLinhaColoridaSvg, FONT_CLEAN } = require('./emojiEngine');
+const { prepararEmojisTexto, renderLinhaColoridaSvg, FONT_CLEAN, sanitizarTextoParaSvg, cortarSeguro } = require('./emojiEngine');
 const { getGroupSettings, TEMAS_CARDS_GRUPO } = require('./groupConfig');
 const { limparLidsEmTexto } = require('./jidResolver');
 
@@ -150,7 +150,7 @@ function gerarCardUniversalAuto({
 
   const linhasRaw = limparLidsEmTexto(String(corpo || ''))
     .split('\n')
-    .map(l => l.replace(/^(?:[>«│|]+|ꐎꐎ\s*☾\s*︵͡⌒\s*﹗|ꫂ᷼\s*♱ᩙ\s*࡙)\s*/, '').trim())
+    .map(l => sanitizarTextoParaSvg(l.replace(/^(?:[>«│|]+|ꐎꐎ\s*(?:❄️|☾|✦|🎀|🌸|🌌)?\s*︵͡⌒\s*﹗|ꫂ᷼\s*♱ᩙ\s*࡙\s*(?:🎅|🎄|🕯️⃞|✦)?)\s*/gu, '').trim()))
     .filter(l => {
       if (!l) return false;
       if (/^[╭╰╔╚╟─═─━★✦✧◈♪❄❖୨ৎ𓂃🌸🦋⚡♛°༄♡∞⏤͟͟͞͞༺༻ꫂ᷼♱ᩙ࡙\s]+$/.test(l)) return false;
@@ -166,7 +166,7 @@ function gerarCardUniversalAuto({
   if (linhasRaw.length > 1) {
     const l0 = linhasRaw[0].replace(/[*_~`]/g, '').trim();
     if (l0.length >= 3 && l0.length <= 44 && !l0.includes(':')) {
-      titExtraido = l0.replace(/^[✦✧★◈♪❄❖⚡⚠️🛡️🎉👑🔥💬]+\s*/, '').trim() || titulo;
+      titExtraido = sanitizarTextoParaSvg(l0.replace(/^(?:[✦✧★◈♪❖⚡]|\p{Extended_Pictographic}\uFE0F?)+\s*/gu, '').trim()) || titulo;
       linhasRaw.shift();
     }
   }
@@ -205,9 +205,9 @@ function gerarCardUniversalAuto({
 
   const cmdBadgeTxt = cmd ? `!${String(cmd).toUpperCase().slice(0, 18)}` : 'VIPERBOT';
   const titSize = fontSizeRichAuto(titFinal, 34, 24, 22);
-  const titRen = renderLinhaColoridaSvg({ texto: titFinal.slice(0, 34), x: 234, y: 118, fontSize: titSize, fill: '#ffffff', fontWeight: 'bold' });
+  const titRen = renderLinhaColoridaSvg({ texto: cortarSeguro(titFinal, 34), x: 234, y: 118, fontSize: titSize, fill: '#ffffff', fontWeight: 'bold' });
   const userTagRen = nomeUsuario
-    ? renderLinhaColoridaSvg({ texto: nomeUsuario.slice(0, 16), x: avCx, y: avCy + avR + 30, fontSize: 16, fill: '#e2e8f0', fontWeight: 'bold', anchor: 'middle' })
+    ? renderLinhaColoridaSvg({ texto: cortarSeguro(sanitizarTextoParaSvg(nomeUsuario), 16), x: avCx, y: avCy + avR + 30, fontSize: 16, fill: '#e2e8f0', fontWeight: 'bold', anchor: 'middle' })
     : { svg: '' };
 
   // Render linhas estruturadas: linhas `Chave: Valor` recebem destaque com label colorido!
@@ -219,7 +219,7 @@ function gerarCardUniversalAuto({
     if (mKv) {
       const kRen = renderLinhaColoridaSvg({ texto: `▸ ${mKv[1]}:`, x: 254, y, fontSize: 19, fill: acc, fontWeight: 'bold' });
       const vX = Math.min(540, 254 + kRen.widthPx + 8);
-      const vRen = renderLinhaColoridaSvg({ texto: mKv[2].slice(0, 44), x: vX, y, fontSize: 19, fill: '#f8fafc', fontWeight: 'bold' });
+      const vRen = renderLinhaColoridaSvg({ texto: cortarSeguro(mKv[2], 44), x: vX, y, fontSize: 19, fill: '#f8fafc', fontWeight: 'bold' });
       return `<rect x="242" y="${y - 22}" width="724" height="30" rx="8" fill="#ffffff" fill-opacity="0.045" />${kRen.svg}${vRen.svg}`;
     }
     const isDest = i === 0 || /^[⚠️🚨🎉🏆✅❌✨]/.test(cleanLn);
@@ -297,7 +297,7 @@ function gerarCardUniversalAuto({
   ${textoSvg}
   ${barSvg}
 
-  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v47 · NATAL EXCLUSIVO</text>
+  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v55 · NATAL EXCLUSIVO</text>
 </svg>`;
   return svgToPng(svg);
 }

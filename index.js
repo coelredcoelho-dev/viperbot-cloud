@@ -54,7 +54,7 @@ const {
   iniciarRotinaCloud24h
 } = require('./utils/cloudStorage');
 const { ensureSoundStickerEncoderPatch } = require('./utils/soundSticker');
-const { ensureChatThemeEncoderPatch } = require('./utils/chatThemeV50');
+const { ensureChatThemeEncoderPatch, capturarTemaRecebido } = require('./utils/chatThemeV50');
 const { loadDB, flushAllDBSync } = require('./utils/db');
 const { getGroupSettings } = require('./utils/groupConfig');
 const { decorarNatal, setCurrentChat } = require('./utils/natal');
@@ -160,6 +160,7 @@ const { handleInterativosNatalV46, ALL_INTERATIVOS_NATAL_V46_COMMANDS } = requir
 const { handleExpansao500V47, ALL_EXP500_V47_COMMANDS } = require('./modules/expansao500V47');
 const { handleTemaChatV50, ALL_TEMA_CHAT_V50_COMMANDS } = require('./modules/temaChatV50');
 const { handleEntretenimentoRpgV51, ALL_ENTRETENIMENTO_RPG_V51_COMMANDS } = require('./modules/entretenimentoRpgV51');
+const { handleEnquetesJogosV55, ALL_ENQUETES_V55_COMMANDS } = require('./modules/enquetesJogosV55');
 const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
 const { handlePlaquinhasV30, ALL_PLAQUINHAS_V30_COMMANDS } = require('./modules/plaquinhasV30');
 const { handleBrincadeirasV30, ALL_BRINCADEIRAS_V30_COMMANDS } = require('./modules/brincadeirasV30');
@@ -191,7 +192,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_ENTRETENIMENTO_RPG_V51_COMMANDS, ...ALL_TEMA_CHAT_V50_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_ENQUETES_V55_COMMANDS, ...ALL_ENTRETENIMENTO_RPG_V51_COMMANDS, ...ALL_TEMA_CHAT_V50_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -704,7 +705,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v54.2 IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v55.0 IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -723,12 +724,50 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       if (!msg?.message) {
         if (msg?.messageStubType === 2) {
           botState.errosDecrypt += 1;
+          const agoraD = Date.now();
+          if (!botState._decryptPorChat) botState._decryptPorChat = new Map();
+          if (!botState._curaPorChatCd) botState._curaPorChatCd = new Map();
+          let arrC = botState._decryptPorChat.get(from) || [];
+          arrC.push(agoraD);
+          arrC = arrC.filter(t => agoraD - t < 120000);
+          botState._decryptPorChat.set(from, arrC);
+
           if (botState.errosDecrypt <= 5 || botState.errosDecrypt % 15 === 0) {
-            console.log(`⚠️ [DECRYPT CIPHERTEXT #${botState.errosDecrypt}] Mensagem real sem chave decifrável em ${from} (Baileys solicitando retry)`);
+            console.log(`⚠️ [DECRYPT CIPHERTEXT #${botState.errosDecrypt}] Mensagem sem chave em ${from} (${arrC.length} nos últimos 2min)`);
+          }
+
+          // AUTO-CURA CIRÚRGICA POR GRUPO v55: se UM grupo tiver 6+ CIPHERTEXT em 2min, limpa APENAS as sender-keys daquele grupo (sem derrubar o bot!)
+          const ultCura = botState._curaPorChatCd.get(from) || 0;
+          if (from.endsWith('@g.us') && arrC.length >= 6 && agoraD - ultCura > 10 * 60 * 1000) {
+            botState._curaPorChatCd.set(from, agoraD);
+            botState._decryptPorChat.set(from, []);
+            try {
+              let rem = 0;
+              if (fs.existsSync(AUTH_DIR)) {
+                const prefG = from.split('@')[0];
+                for (const arq of fs.readdirSync(AUTH_DIR)) {
+                  if ((arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-')) && arq.includes(prefG)) {
+                    try { fs.unlinkSync(path.join(AUTH_DIR, arq)); rem++; } catch {}
+                  }
+                }
+              }
+              console.log(`🩺 [AUTO-CURA GRUPO v55] ${rem} sender-key(s) corrompida(s) limpa(s) em ${from} (sem desconectar o bot!).`);
+              sock.sendPresenceUpdate('available', from).catch(() => {});
+            } catch {}
           }
         }
         return;
       }
+
+      // 🎨 SNIFFER PASSIVO DE TEMA NATIVO v55: captura automaticamente pacotes de tema/wallpaper aplicados pelo dono no celular!
+      try {
+        const capT = capturarTemaRecebido(msg);
+        if (capT) {
+          sock.sendMessage(from, {
+            text: `🎨 *TEMA NATIVO CAPTURADO COM SUCESSO!*\n▸ Salvo como: *${capT.nome}*${capT.colorSchemeId ? ` (\`${capT.colorSchemeId}\`)` : ''}\n▸ Agora qualquer um pode aplicar com *!balao ${capT.nome}*!`
+          }).catch(() => {});
+        }
+      } catch {}
       botState.ultimaMensagemEm = new Date().toISOString();
       botState.totalMensagensRecebidas += 1;
       if (msgId && botSentIds.has(msgId)) return;
@@ -936,7 +975,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           const handlersCombo = [
             handleDonoV27, handleMenus, handleAjuda, handlePerfilCustom, handleJogosV19,
             handleWarnAdminV33, handleGolds4V33, handleAutoHealV36,
-            handleInterativosNatalV46, handleTemaChatV50, handleEntretenimentoRpgV51, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
+            handleInterativosNatalV46, handleTemaChatV50, handleEnquetesJogosV55, handleEntretenimentoRpgV51, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
             handleVozesV38, handleWebAppV36, handleStalkersV36, handleExtrasV35, handleEfeitosV34,
             handleSocialEfeitosV33, handleJogosV32, handlePrefeituraVidaV32, handlePlaquinhasV30,
             handleBrincadeirasV30, handleCharacterAIV25, handleRpgIAV24, handleJogosV23,
@@ -1155,6 +1194,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handleMenus,
             handleAjuda,
             handlePerfilCustom,
+            handleEnquetesJogosV55,
             handleJogosV19,
             handleWarnAdminV33,
             handleGolds4V33,

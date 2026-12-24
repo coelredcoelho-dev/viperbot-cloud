@@ -81,6 +81,50 @@ async function prepararEmojisTexto(...textos) {
   await Promise.all([...unicos].slice(0, 35).map(e => obterTwemojiDataUri(e).catch(() => null)));
 }
 
+
+/**
+ * Remove surrogates órfãos (causa do diamante preto com "?") e caracteres decorativos
+ * sem glifo no DejaVu Sans (FE35, FE57, ꐎ, ꫂ, Braille, CJK compat) ANTES de desenhar em SVG!
+ */
+function sanitizarTextoParaSvg(str) {
+  let s = String(str ?? '');
+  let limpo = '';
+  for (let i = 0; i < s.length; i++) {
+    const code = s.charCodeAt(i);
+    if (code >= 0xD800 && code <= 0xDBFF) {
+      const next = i + 1 < s.length ? s.charCodeAt(i + 1) : 0;
+      if (next >= 0xDC00 && next <= 0xDFFF) {
+        limpo += s[i] + s[i + 1];
+        i++;
+      }
+    } else if (code >= 0xDC00 && code <= 0xDFFF) {
+      continue;
+    } else {
+      limpo += s[i];
+    }
+  }
+  s = limpo;
+  s = s.replace(/ꐎꐎ\s*(?:❄️|☾|✦|🎀|🌸|🌌|🦇|⚡)?\s*︵͡⌒\s*﹗\s*/gu, '');
+  s = s.replace(/ꫂ᷼\s*♱ᩙ\s*࡙\s*(?:🎅|🎄|🕯️⃞|✦)?\s*/gu, '');
+  s = s.replace(/୨୧\s*𓂃\s*࣪˖[\s\S]{0,16}?ִֶָ\s*/gu, '');
+  s = s.replace(/͝\s*⏝\s*‿\s*︶[\s\S]{0,18}?︶\s*‿\s*⏝\s*͝/gu, '');
+  s = s.replace(/[\u{1D400}-\u{1D7FF}]/gu, ch => {
+    try { return ch.normalize('NFKD'); } catch { return ''; }
+  });
+  s = s
+    .replace(/\uFFFD/g, '')
+    .replace(/[\uFE30-\uFE6F\u2800-\u28FF\uA000-\uA9FF\uAA00-\uABFF\u0E80-\u1CFF\u3164\u034F\u200B-\u200E\u202A-\u202E\u2060-\u206F\uFEFF]/g, '')
+    .replace(/[\u0300-\u036F]/g, (m, off, full) => {
+      const prev = off > 0 ? full[off - 1] : '';
+      return /[A-Za-z]/.test(prev) ? m : '';
+    });
+  return s.replace(/\s{2,}/g, ' ').trim();
+}
+
+function cortarSeguro(str, maxLen = 40) {
+  return [...String(str ?? '')].slice(0, maxLen).join('');
+}
+
 function escXml(str) {
   return String(str ?? '')
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
@@ -185,7 +229,7 @@ function renderLinhaColoridaSvg({
   highlightMentions = false,
   mentionColor = '#1d9bf0'
 }) {
-  const s = String(texto ?? '');
+  const s = sanitizarTextoParaSvg(texto ?? '');
   const isBold = fontWeight === 'bold' || Number(fontWeight) >= 600;
   const totalW = medirLarguraTotalComEmojis(s, fontSize, isBold);
 
@@ -220,7 +264,7 @@ function renderLinhaColoridaSvg({
     if (uri) {
       out += `<image href="${uri}" x="${(curX + 1).toFixed(1)}" y="${emojiY}" width="${emojiSize}" height="${emojiSize}" />`;
     } else {
-      out += `<text x="${curX.toFixed(1)}" y="${y}" fill="${fill}" font-family="${FONT_CLEAN}" font-size="${fontSize}">${escXml(em)}</text>`;
+      curX -= fontSize * 0.72;
     }
     curX += fontSize * 1.04;
     lastIdx = m.index + em.length;
@@ -239,5 +283,7 @@ module.exports = {
   obterTwemojiDataUri,
   medirLarguraTotalComEmojis,
   renderLinhaColoridaSvg,
-  FONT_CLEAN
+  FONT_CLEAN,
+  sanitizarTextoParaSvg,
+  cortarSeguro
 };

@@ -34,7 +34,7 @@ const FIG_CATEGORIAS = {
 };
 
 const ALL_FIGURINHAS_PRO_V41_COMMANDS = [
-  'redonda', 'balao',
+  'redonda', 'figbalao', 'enquadrar', 'enquadrarfig',
   'attp', 'attp2',
   'brat', 'brat2', 'bratanimado', 'bratbranco', 'bratrosa', 'bratvinho',
   'sfundo', 'removerfundo', 'togif',
@@ -328,10 +328,70 @@ async function handleFigurinhasProV41(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'balao') {
+  if (cmd === 'enquadrar' || cmd === 'enquadrarfig') {
+    const midia = await baixarMidiaFig(msg);
+    if (!midia || !['image', 'video', 'sticker'].includes(midia.tipo)) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('🖼️ Enquadrar Automático', 'Envie ou *responda* uma foto, vídeo ou figurinha com *!enquadrar* (remove barras pretas/bordas e enquadra 1:1 perfeito!)\n› Use *!enquadrar fig* ou *!enquadrarfig* para já virar figurinha 512×512!')
+      }, { quoted: msg });
+      return true;
+    }
+    const querFig = cmd === 'enquadrarfig' || /\b(fig|sticker|s)\b/i.test(textoArg) || midia.tipo === 'video' || midia.tipo === 'sticker';
+    if (querFig) {
+      const webp = await criarStickerRapido(midia.buffer, {
+        ext: midia.ext,
+        animado: midia.animado || midia.tipo === 'video',
+        maxDur: 40,
+        packname,
+        author
+      });
+      await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+      return true;
+    }
+    const stamp = `enq_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+    const pIn = path.join(TEMP_FIG, `${stamp}.${midia.ext}`);
+    const pOut = path.join(TEMP_FIG, `${stamp}_out.jpg`);
+    fs.writeFileSync(pIn, midia.buffer);
+    try {
+      if (comandoExiste('python3')) {
+        const pyEnq = `
+import sys
+from PIL import Image, ImageOps
+im = Image.open(sys.argv[1]).convert('RGB')
+w, h = im.size
+gray = im.convert('L')
+mask_dark = gray.point(lambda p: 255 if p > 18 else 0)
+bbox = mask_dark.getbbox()
+if bbox:
+    bw, bh = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    if bw > w * 0.35 and bh > h * 0.35 and (bw < w * 0.98 or bh < h * 0.98):
+        im = im.crop(bbox)
+out = ImageOps.fit(im, (1024, 1024), method=Image.LANCZOS, centering=(0.5, 0.5))
+out.save(sys.argv[2], 'JPEG', quality=93)
+`;
+        await rodarBinarioSeguro('python3', ['-c', pyEnq, pIn, pOut], 10000);
+      } else if (comandoExiste('ffmpeg')) {
+        await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', pIn, '-vf', 'scale=1024:1024:force_original_aspect_ratio=increase,crop=1024:1024', pOut], 10000);
+      }
+      if (fs.existsSync(pOut) && fs.statSync(pOut).size > 500) {
+        await sock.sendMessage(from, {
+          image: fs.readFileSync(pOut),
+          caption: decorarNatal('🖼️ Foto Enquadrada (1:1 HD)', '✨ Barras removidas e imagem enquadrada perfeitamente!\n› Quer em figurinha? Responda com *!enquadrarfig* ou *!s*!')
+        }, { quoted: msg });
+      } else {
+        throw new Error('Falha ao enquadrar imagem');
+      }
+    } finally {
+      try { if (fs.existsSync(pIn)) fs.unlinkSync(pIn); } catch {}
+      try { if (fs.existsSync(pOut)) fs.unlinkSync(pOut); } catch {}
+    }
+    return true;
+  }
+
+  if (cmd === 'figbalao') {
     const midia = await baixarMidiaFig(msg);
     if (!midia || midia.tipo !== 'image') {
-      await sock.sendMessage(from, { text: decorarNatal('💬 Figurinha em Balão', 'Envie ou responda uma *imagem* com *!balao*!') }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('💬 Figurinha em Balão', 'Envie ou responda uma *imagem* com *!figbalao*!') }, { quoted: msg });
       return true;
     }
     const b64 = `data:image/jpeg;base64,${midia.buffer.toString('base64')}`;
@@ -467,10 +527,17 @@ async function handleFigurinhasProV41(cmd, ctx) {
       bratvinho:  { bg: '#5b1332', fg: '#fde2ee' }
     };
     const est = estilosBrat[cmd] || estilosBrat.brat;
-    const linhas = quebrarLinhasBrat(textoArg, 10, 5);
-    const fsSz = linhas.length === 1 && linhas[0].length <= 6 ? 118 : (linhas.length <= 2 ? 96 : (linhas.length <= 3 ? 78 : 60));
-    const svg = `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="${est.bg}" />${linhas.map((l, i) => `<text x="32" y="${108 + i * (fsSz + 10)}" text-anchor="start" fill="${est.fg}" font-family="DejaVu Sans, Arial, sans-serif" font-size="${fsSz}" font-weight="normal" letter-spacing="-1.5">${escRich(l.toLowerCase())}</text>`).join('')}</svg>`;
-    const png = svgToPng(svg);
+    const txtLimpoB = String(textoArg || '').trim();
+    const maxCh = txtLimpoB.length <= 10 ? 8 : (txtLimpoB.length <= 24 ? 10 : 13);
+    const linhas = quebrarLinhasBrat(txtLimpoB, maxCh, 6);
+    const maiorLinha = Math.max(...linhas.map(l => [...l].length), 4);
+    const fsSz = linhas.length <= 2
+      ? Math.min(112, Math.max(66, Math.floor(540 / (maiorLinha * 0.54))))
+      : (linhas.length === 3 ? 82 : (linhas.length === 4 ? 64 : 52));
+    const lineH = Math.round(fsSz * 1.14);
+    const y0 = Math.round(16 + fsSz * 0.90);
+    const svg = `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="${est.bg}" /><g transform="scale(0.84, 1.02)">${linhas.map((l, i) => `<text x="20" y="${y0 + i * lineH}" text-anchor="start" fill="${est.fg}" font-family="Liberation Sans, Arial, Helvetica, DejaVu Sans, sans-serif" font-size="${fsSz}" font-weight="400" letter-spacing="-1">${escRich(l)}</text>`).join('')}</g></svg>`;
+    const png = svgToPng(svg, { natal: false });
     if (png) {
       // Aplica leve suavização autêntica do estilo Brat (sigma=0.9) via FFmpeg se disponível
       let finalBuf = png;
@@ -479,7 +546,7 @@ async function handleFigurinhasProV41(cmd, ctx) {
         const pIn = path.join(TEMP_FIG, `${stB}.png`), pOut = path.join(TEMP_FIG, `${stB}.webp`);
         fs.writeFileSync(pIn, png);
         try {
-          await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-threads', '0', '-i', pIn, '-vf', 'gblur=sigma=0.85', '-vcodec', 'libwebp', '-compression_level', '0', '-q:v', '84', pOut], 8000);
+          await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-threads', '0', '-i', pIn, '-vf', 'gblur=sigma=0.72', '-vcodec', 'libwebp', '-compression_level', '0', '-q:v', '84', pOut], 8000);
           if (fs.existsSync(pOut) && fs.statSync(pOut).size > 400) {
             await sock.sendMessage(from, { sticker: injetarExifWebp(fs.readFileSync(pOut), packname, author) }, { quoted: msg });
             return true;

@@ -130,9 +130,9 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="${t.bg1}" />
 <meta property="og:title" content="${t.title} · Menu Interativo" />
-<meta property="og:description" content="Explore todos os comandos do ViperBot v54.0 Edição Especial de Natal — busca instantânea, música natalina e 50 jogos ao vivo!" />
+<meta property="og:description" content="Explore todos os comandos do ViperBot v55.0 Edição Especial de Natal — busca instantânea, música natalina e 50 jogos ao vivo!" />
 <meta property="og:image" content="${heroImg}" />
-<title>${t.title} · Menu Interativo v54.0</title>
+<title>${t.title} · Menu Interativo v55.0</title>
 <style>
   :root {
     --bg1: ${t.bg1}; --bg2: ${t.bg2}; --card: ${t.card};
@@ -328,7 +328,7 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
     <img class="hero-bg" id="heroImgEl" src="${heroImg}" onerror="this.src='/assets/luka_gallery/luka_2.jpg'" alt="Luka Couffaine Natal" />
     <div class="hero-grad"></div>
     <div class="hero-top-row">
-      <span class="hero-tag">🎅 VIPERBOT NATAL · v54.0</span>
+      <span class="hero-tag">🎅 VIPERBOT NATAL · v55.0</span>
       <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
     </div>
     <div class="hero-body">
@@ -358,15 +358,15 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
       <small>IA + Fotos Novas HD</small>
     </div>
     <div class="kwami-row">
-      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/sass.jpg" alt="Sass" /><b>Sass</b></div>
-      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/longg.jpg" alt="Longg" /><b>Longg</b></div>
-      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/barkk.jpg" alt="Barkk" /><b>Barkk</b></div>
-      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/plagg.jpg" alt="Plagg" /><b>Plagg</b></div>
-      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/nooroo.jpg" alt="Nooroo" /><b>Nooroo</b></div>
-      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/pollen.jpg" alt="Pollen" /><b>Pollen</b></div>
-      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/roarr.jpg" alt="Roarr" /><b>Roarr</b></div>
-      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/tikki.jpg" alt="Tikki" /><b>Tikki</b></div>
-      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/trixx.jpg" alt="Trixx" /><b>Trixx</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/sass.jpg?v=55" alt="Sass" /><b>Sass</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/longg.jpg?v=55" alt="Longg" /><b>Longg</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/barkk.jpg?v=55" alt="Barkk" /><b>Barkk</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/plagg.jpg?v=55" alt="Plagg" /><b>Plagg</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/nooroo.jpg?v=55" alt="Nooroo" /><b>Nooroo</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/pollen.jpg?v=55" alt="Pollen" /><b>Pollen</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/roarr.jpg?v=55" alt="Roarr" /><b>Roarr</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/tikki.jpg?v=55" alt="Tikki" /><b>Tikki</b></div>
+      <div class="kw-chip" onclick="buscarKwamiNoSite('kwami')"><img src="/assets/kwamis_faces/trixx.jpg?v=55" alt="Trixx" /><b>Trixx</b></div>
     </div>
   </div>
   </div>
@@ -393,7 +393,7 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
   </div>
 
   <div class="web-footer">
-    🎄 <b>ViperBot v54.0 · Edição Especial de Natal</b> 🎅<br/>
+    🎄 <b>ViperBot v55.0 · Edição Especial de Natal</b> 🎅<br/>
     🍪 Feito com carinho e fluidez · (ﾉ◕ヮ◕)ﾉ*:･ﾟ❄️
   </div>
 </div>
@@ -531,16 +531,16 @@ function renderizar(){
     const todosMap = new Map();
     CATS.forEach(c => c.cmds.forEach(it => todosMap.set(it.cmd, it)));
     lista = favs.map(k => todosMap.get(k) || { cmd: k, desc: 'Comando salvo nos favoritos' });
-    const ci2 = document.getElementById('catIcoImg'); if (ci2) ci2.src = '/assets/kwamis_faces/sass.jpg';
+    const ci2 = document.getElementById('catIcoImg'); if (ci2) ci2.src = '/assets/kwamis_faces/sass.jpg?v=55';
     document.getElementById('catTit').textContent = 'Meus Comandos Favoritos';
     document.getElementById('catSub').textContent = 'Acesso rápido aos comandos que você salvou';
   } else {
     const c = CATS[activeIdx] || { nome: 'Menu', sub: '', cmds: [] };
     lista = c.cmds;
     const catImgs = [
-      '/assets/luka_christmas_logo.jpg', '/assets/kwamis_faces/sass.jpg', '/assets/luka_gallery/luka_2.jpg',
-      '/assets/kwamis_faces/longg.jpg', '/assets/luka_gallery/luka_4.jpg', '/assets/kwamis_faces/plagg.jpg',
-      '/assets/kwamis_faces/barkk.jpg', '/assets/kwamis_faces/pollen.jpg', '/assets/kwamis_faces/nooroo.jpg', '/assets/kwamis_faces/roarr.jpg'
+      '/assets/luka_christmas_logo.jpg', '/assets/kwamis_faces/sass.jpg?v=55', '/assets/luka_gallery/luka_2.jpg',
+      '/assets/kwamis_faces/longg.jpg?v=55', '/assets/luka_gallery/luka_4.jpg', '/assets/kwamis_faces/plagg.jpg?v=55',
+      '/assets/kwamis_faces/barkk.jpg?v=55', '/assets/kwamis_faces/pollen.jpg?v=55', '/assets/kwamis_faces/nooroo.jpg?v=55', '/assets/kwamis_faces/roarr.jpg?v=55'
     ];
     const ci3 = document.getElementById('catIcoImg');
     if (ci3) ci3.src = catImgs[activeIdx % catImgs.length];

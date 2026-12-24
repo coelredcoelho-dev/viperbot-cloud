@@ -553,8 +553,146 @@ async function buscarWikipediaPT(termo) {
   return null;
 }
 
+
 // =========================================================================
-// 4. MOTOR DE DIÁLOGO PRÓPRIO v53 (100% LOCAL · ZERO API EXTERNA · 27 KWAMIS!)
+// MOTOR DE MACHINE LEARNING LOCAL v55 (NAIVE BAYES + TF-IDF COSSENO + AUTOAPRENDIZADO!)
+// Zero dependências pesadas, treina em ~3ms no boot e aprende novas respostas com !ensinar!
+// =========================================================================
+function tokenizarPT(texto) {
+  return norm(texto)
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter(w => w.length >= 2);
+}
+
+// 1. Classificador Naive Bayes treinado no boot com frases reais em PT-BR
+const TREINO_BAYES = [
+  // Palavras / jeito de falar do Kwami
+  ['quais palavras voce mais fala', 'bordoes'], ['o que voce mais fala', 'bordoes'], ['qual sua frase favorita', 'bordoes'],
+  ['seu bordao', 'bordoes'], ['como voce fala', 'bordoes'], ['o que voce costuma dizer', 'bordoes'],
+  // Brincar / diversão
+  ['voce gosta de brincar', 'brincar'], ['vamos brincar', 'brincar'], ['quer brincar comigo', 'brincar'],
+  ['qual brincadeira voce gosta', 'brincar'], ['bora jogar alguma coisa', 'brincar'], ['estou entediado vamos brincar', 'brincar'],
+  // Saudação / tudo bem
+  ['oi tudo bem', 'saudacao_tb'], ['ola como voce esta', 'saudacao_tb'], ['eae mano beleza', 'saudacao_tb'],
+  ['oparh tudo certo', 'saudacao_tb'], ['como vai voce hoje', 'saudacao_tb'], ['ta bem hoje', 'saudacao_tb'],
+  // Elogio / amor
+  ['eu te amo muito', 'carinho'], ['voce e muito fofo', 'carinho'], ['voce me ama', 'carinho'],
+  ['gosta de mim de verdade', 'carinho'], ['voce e o melhor kwami', 'carinho'], ['te adoro demais', 'carinho'],
+  // Tristeza / apoio
+  ['estou muito triste hoje', 'apoio'], ['me sinto sozinho cansado', 'apoio'], ['meu dia foi horrivel', 'apoio'],
+  ['estou chorando ansioso', 'apoio'], ['quero desabafar com voce', 'apoio'], ['estou desanimado', 'apoio'],
+  // Piada / humor
+  ['me conta uma piada engracada', 'piada'], ['me faz rir agora', 'piada'], ['fala algo engraçado', 'piada'],
+  // Conselho / dúvida
+  ['me da um conselho por favor', 'conselho'], ['o que eu faco estou em duvida', 'conselho'], ['me ajuda a decidir', 'conselho'],
+  // Criador / dono
+  ['quem criou voce quem e seu dono', 'criador'], ['quem fez esse bot', 'criador'], ['quem e coelred', 'criador'],
+  // Música / arte
+  ['gosta de musica guitarra violao', 'musica'], ['o que voce acha de cantar tocar', 'musica'], ['me indica uma musica', 'musica'],
+  // Jogos / Minecraft / Roblox
+  ['voce joga minecraft roblox', 'jogos'], ['gosta de videogame jogos', 'jogos'], ['qual jogo voce prefere', 'jogos']
+];
+
+const bayesModelo = (() => {
+  const docCount = {};
+  const wordCount = {};
+  const totalWords = {};
+  const vocab = new Set();
+  let totalDocs = 0;
+
+  for (const [frase, classe] of TREINO_BAYES) {
+    totalDocs++;
+    docCount[classe] = (docCount[classe] || 0) + 1;
+    if (!wordCount[classe]) wordCount[classe] = {};
+    for (const tk of tokenizarPT(frase)) {
+      vocab.add(tk);
+      wordCount[classe][tk] = (wordCount[classe][tk] || 0) + 1;
+      totalWords[classe] = (totalWords[classe] || 0) + 1;
+    }
+  }
+  return { docCount, wordCount, totalWords, vocabSize: vocab.size, totalDocs, classes: Object.keys(docCount) };
+})();
+
+function classificarNaiveBayes(texto) {
+  const toks = tokenizarPT(texto);
+  if (!toks.length) return { classe: null, confianca: 0 };
+  const scores = [];
+  for (const c of bayesModelo.classes) {
+    let logP = Math.log((bayesModelo.docCount[c] || 1) / bayesModelo.totalDocs);
+    const denom = (bayesModelo.totalWords[c] || 0) + bayesModelo.vocabSize;
+    let hits = 0;
+    for (const tk of toks) {
+      const cnt = bayesModelo.wordCount[c]?.[tk] || 0;
+      if (cnt > 0) hits++;
+      logP += Math.log((cnt + 1) / denom);
+    }
+    scores.push({ classe: c, logP, hits });
+  }
+  scores.sort((a, b) => b.logP - a.logP);
+  const best = scores[0];
+  const second = scores[1];
+  const margem = best && second ? (best.logP - second.logP) : 0;
+  return { classe: best && best.hits >= 2 && margem > 0.65 ? best.classe : null, confianca: margem, hits: best?.hits || 0 };
+}
+
+// 2. Similaridade por Cosseno (TF-IDF leve) para Memória de Autoaprendizado (!ensinar)!
+function similaridadeCosseno(txtA, txtB) {
+  const a = tokenizarPT(txtA);
+  const b = tokenizarPT(txtB);
+  if (!a.length || !b.length) return 0;
+  const fA = new Map(), fB = new Map();
+  for (const w of a) fA.set(w, (fA.get(w) || 0) + 1);
+  for (const w of b) fB.set(w, (fB.get(w) || 0) + 1);
+  let dot = 0, nA = 0, nB = 0;
+  for (const [w, v] of fA) { nA += v * v; if (fB.has(w)) dot += v * fB.get(w); }
+  for (const [, v] of fB) nB += v * v;
+  return (nA && nB) ? dot / (Math.sqrt(nA) * Math.sqrt(nB)) : 0;
+}
+
+function ensinarRespostaIA(pergunta, resposta, kwamiId = 'todos', autor = 'Dono') {
+  const p = String(pergunta || '').trim();
+  const r = String(resposta || '').trim();
+  if (p.length < 2 || r.length < 1) return null;
+  const db = loadDB('viper_ia_aprendizado_v55', { itens: [] });
+  if (!Array.isArray(db.itens)) db.itens = [];
+  const kNorm = norm(p);
+  const kw = String(kwamiId || 'todos').toLowerCase().trim();
+  const idx = db.itens.findIndex(x => x.pNorm === kNorm && x.kwami === kw);
+  const reg = { pergunta: p, pNorm: kNorm, resposta: r, kwami: kw, autor, em: Date.now() };
+  if (idx >= 0) db.itens[idx] = reg;
+  else db.itens.push(reg);
+  if (db.itens.length > 400) db.itens = db.itens.slice(-400);
+  saveDB('viper_ia_aprendizado_v55', db);
+  return reg;
+}
+
+function esquecerRespostaIA(pergunta) {
+  const db = loadDB('viper_ia_aprendizado_v55', { itens: [] });
+  const kNorm = norm(pergunta);
+  const antes = (db.itens || []).length;
+  db.itens = (db.itens || []).filter(x => x.pNorm !== kNorm && !x.pNorm.includes(kNorm));
+  saveDB('viper_ia_aprendizado_v55', db);
+  return antes - db.itens.length;
+}
+
+function buscarRespostaAprendida(mensagem, kwamiId = 'todos') {
+  const db = loadDB('viper_ia_aprendizado_v55', { itens: [] });
+  const itens = Array.isArray(db.itens) ? db.itens : [];
+  if (!itens.length) return null;
+  let melhor = null;
+  let melhorScore = 0;
+  const kw = String(kwamiId || 'todos').toLowerCase();
+  for (const it of itens) {
+    if (it.kwami !== 'todos' && it.kwami !== kw) continue;
+    const sc = similaridadeCosseno(mensagem, it.pergunta) + (it.kwami === kw ? 0.08 : 0);
+    if (sc > melhorScore) { melhorScore = sc; melhor = it; }
+  }
+  return melhorScore >= 0.52 ? melhor : null;
+}
+
+// =========================================================================
+// 4. MOTOR DE DIÁLOGO PRÓPRIO v55 (AUTOAPRENDIZADO + NAIVE BAYES + NLU!) (100% LOCAL · ZERO API EXTERNA · 27 KWAMIS!)
 // =========================================================================
 async function gerarDialogoKwamiProprio({
   kwamiId = 'sass',
@@ -626,6 +764,54 @@ async function gerarDialogoKwamiProprio({
       ]),
       { acao: `${kw.nome} suaviza a expressão e volta para perto de ${nome}`, pos: `${kw.nome} dá um sorrisinho aliviado`, pens: `Sinceridade fortalece o vínculo`, intent: 'desculpa' }
     );
+  }
+
+  // --- ETAPA 1B: MEMÓRIA DE AUTOAPRENDIZADO TF-IDF (!ensinar) ---
+  const aprendida = buscarRespostaAprendida(msgLimpa, kw.id);
+  if (aprendida?.resposta) {
+    const respEns = aprendida.resposta.replace(/\{nome\}/gi, nome).replace(/\{kwami\}/gi, kw.nome);
+    return responder(respEns, { acao: `${kw.nome} lembra na hora do que aprendeu com você`, intent: 'aprendido' });
+  }
+
+  // --- ETAPA 1C: PEDIDO DIRETO PARA FALAR ALGO ("poderia falar 'oi' por favor?" / "fala oi" / "diz oi") ---
+  const mDizer = msgLimpa.match(/(?:poderia|pode|consegue|quer)?\s*(?:falar|dizer|diz|fala|repetir|repete)\s+["'“”]?([^"'“”?]{1,50}?)["'“”]?(?:\s*(?:por favor|pfv|pf|pra mim))?[?!.\s]*$/i);
+  if (mDizer && !/\b(sobre|de|da|do|que|como|qual|quais|onde|quando|porque|por que)\b/i.test(mDizer[1].split(/\s+/)[0])) {
+    const oQueFalar = mDizer[1].trim();
+    if (oQueFalar.length >= 1) {
+      return responder(
+        `${v.prefixo}${cap1(oQueFalar)}, ${nome}! Hihi, pediu com jeitinho assim eu falo na hora!`,
+        { acao: `${kw.nome} sorri atendendo o pedido de ${nome}`, pos: `${kw.nome} pisca animado flutuando perto de você`, intent: 'pedido_fala' }
+      );
+    }
+  }
+
+  // --- ETAPA 1D: BORDÕES ("quais palavras você mais fala?") & BRINCAR ("você gosta de brincar?") ---
+  const nbRes = classificarNaiveBayes(msgLimpa);
+  if (nbRes.classe === 'bordoes' || /\b(palavras? (que )?(voce|vc) mais fala|seu bordao|frase que voce mais fala|o que voce mais fala)\b/.test(low)) {
+    const bMap = {
+      sass: `Ssss... acho que as palavras que eu mais falo são "Ssss...", "melodia", "harmonia" e, claro, "Segunda Chance", ${nome}! Força do hábito de séculos observando o tempo!`,
+      plagg: `Fácil demais, ${nome}: "Camembert", "queijo", "preguiça" e "Cataclismo"! Nessa exata ordem!`,
+      tikki: `Hihi, acho que eu falo muito "coragem", "você consegue", "macarons" e "Talismã", ${nome}!`,
+      mannoli: `Oparh!! Com certeza "oparh", "hihi", "leveza" e "asas", ${nome}!! Eu não consigo segurar a empolgação!`
+    };
+    return responder(
+      bMap[kw.id] || `${abr}acho que eu falo bastante sobre *${kw.conceito}*, *${kw.poder}* e, claro, "${kw.frase}", ${nome}!`,
+      { acao: `${kw.nome} ri percebendo os próprios bordões`, pos: `${kw.nome} balança a cabecinha divertido`, intent: 'bordoes' }
+    );
+  }
+  if (nbRes.classe === 'brincar' || /\b(gosta de brincar|quer brincar|vamos brincar|bora brincar)\b/.test(low)) {
+    const brMap = {
+      sass: `Ssss... eu sou mais tranquilo, ${nome}, mas adoro brincar de desafios musicais, enigmas e até entrar nas brincadeiras do grupo com você!`,
+      plagg: `Só se a brincadeira for "quem encontra o queijo mais rápido" ou "campeonato de cochilo", ${nome}! Brincadeira, manda aí que eu topo!`,
+      mannoli: `Oparh, EU AMO BRINCAR!! 🌺 Pega-pega no ar, jogos de adivinhar, enquetes no grupo — qualquer coisa divertida eu já tô dentro hihi!`
+    };
+    return responder(
+      brMap[kw.id] || `${abr}claro que eu gosto de brincar, ${nome}! Adoro desafios, jogos no grupo e momentos leves pra dar risada juntos — do que você quer brincar agora?`,
+      { acao: `${kw.nome} dá uma pirueta animada no ar pronto pra brincar`, pos: `${kw.nome} fica super animado esperando a brincadeira`, intent: 'brincar' }
+    );
+  }
+  if (nbRes.classe === 'criador') {
+    return responder(`${abr}quem criou e personalizou o ViperBot foi o *Coelred (Caio)* — e eu sou *${kw.nome}*, o Kwami de ${kw.miraculous}!`, { intent: 'criador' });
   }
 
   // --- ETAPA 2: ESCOLHAS & COMPARAÇÕES (`entre X e Y` / `X ou Y` / `X vs Y`) ---
@@ -979,5 +1165,9 @@ module.exports = {
   avaliarTomMensagem,
   gerarDialogoKwamiProprio,
   gerarRespostaViperIAPropria,
-  buscarWikipediaPT
+  buscarWikipediaPT,
+  classificarNaiveBayes,
+  ensinarRespostaIA,
+  esquecerRespostaIA,
+  buscarRespostaAprendida
 };
