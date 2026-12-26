@@ -91,9 +91,18 @@ async function handleBotIAV23(cmd, ctx, { CATEGORIAS = [], TODOS_COMANDOS = [] }
     await sock.sendMessage(from, { react: { text: '🧠', key: msg.key } }).catch(() => {});
     const d = await diagnosticarMotorIA();
     const txt = d.ok
-      ? `✅ *IA ONLINE E RESPONDENDO!*\n▸ *Provedor ativo:* *${d.provedor}*\n▸ *Chave configurada:* ${d.tipoChave}\n▸ *Tempo de resposta:* ${d.ms} ms\n💬 *Teste real:* _"${d.amostra}"_`
-      : `⚠️ *IA Generativa retornou aviso:*\n▸ *Chave atual:* ${d.tipoChave}\n▸ *Detalhe:* ${d.erro || 'Nenhuma chave ativa'}\n\n💡 *Como ativar em 10 segundos:*\n▸ Use *!setia SUA_CHAVE* (aceita \`AQ....\`, \`AIza...\`, \`gsk_...\`, \`sk-or-...\`) ou cole no Painel Web!`;
-    await sock.sendMessage(from, { text: decorarNatal('🧠 Diagnóstico do Motor de IA', txt) }, { quoted: msg });
+      ? `✅ *IA GENERATIVA ONLINE (CAMADA ${d.camada})!*\n` +
+        `▸ *Motor ativo:* *${d.provedor}*\n` +
+        `▸ *Chave:* ${d.tipoChave}\n` +
+        `▸ *Tempo:* ${d.ms} ms\n` +
+        (d.erro ? `⚠️ *Nota:* ${d.erro}\n` : '') +
+        `💬 *Teste real do Sass:* _"${d.amostra}"_`
+      : `⚠️ *IA Generativa externa indisponível — usando Camada 3 (ViperAI Local v57)*\n` +
+        `▸ *Chave atual:* ${d.tipoChave}\n` +
+        `▸ *Motivo exato:* \`${d.erro}\`\n` +
+        `💬 *Resposta reserva do Sass:* _"${d.amostra}"_\n\n` +
+        `💡 *Para IA 100% generativa em 0,4s:* crie uma chave grátis em *console.groq.com/keys* (\`gsk_...\`) ou *aistudio.google.com/apikey* e mande *!setia SUA_CHAVE* no PV do bot!`;
+    await sock.sendMessage(from, { text: decorarNatal('🧠 Diagnóstico do Motor de IA v57', txt) }, { quoted: msg });
     return true;
   }
 

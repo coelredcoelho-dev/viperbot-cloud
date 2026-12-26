@@ -515,7 +515,7 @@ function getKwamiVoice(kwId) {
     estilo: base.estilo,
     prefixo: base.prefixo,
     jeito: base.jeito,
-    corFav: dbItem?.cor || base.corFav,
+    corFav: (dbItem?.cor && !/^#[0-9a-f]{3,8}$/i.test(String(dbItem.cor).trim())) ? dbItem.cor : base.corFav,
     comidaFav: dbItem?.comida || base.comidaFav,
     conceito: dbItem?.conceito || base.conceito,
     miraculous: dbItem?.miraculous || '',
@@ -685,6 +685,7 @@ function salvarChaveIA(novaKey, modeloOpcional = '') {
   geminiModelCache.models = [];
   geminiModelCache.keyHash = '';
   geminiModelCache.expiresAt = 0;
+  geminiModelCooldowns.clear();
 
   try {
     saveDB(DB_KEY_IA_CONFIG, dbRecord);
@@ -752,36 +753,75 @@ function hashChaveCurto(key) {
 const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
 
 const GEMINI_FALLBACK_ORDER = [
-  'gemini-3.8-flash',
   'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
   'gemini-3.5-flash',
   'gemini-3.0-flash',
-  'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
-  'gemini-2.0-flash',
-  'gemini-1.5-flash'
+  'gemini-2.5-flash',
+  'gemma-3-27b-it',
+  'gemma-3-12b-it',
+  'gemma-3-4b-it',
+  'gemini-2.0-flash'
 ];
+
+// Blacklist inteligente por modelo:
+// - HTTP 429 com `limit: 0` ou HTTP 404 -> bloqueia por 12 horas (modelo pago/indisponível no Free Tier!)
+// - HTTP 429 normal (RPM) -> cooldown de 90 segundos
+const geminiModelCooldowns = new Map();
+
+function modeloGeminiEmCooldown(modelo) {
+  const ate = geminiModelCooldowns.get(modelo);
+  if (!ate) return false;
+  if (Date.now() < ate) return true;
+  geminiModelCooldowns.delete(modelo);
+  return false;
+}
+
+function bloquearModeloGemini(modelo, duracaoMs) {
+  geminiModelCooldowns.set(modelo, Date.now() + duracaoMs);
+}
 
 function pontuarModeloGemini(modelName) {
   const n = String(modelName || '').toLowerCase();
-  if (!n.startsWith('gemini-')) return -100;
-  // Excluir modelos que não são para chat texto
-  if (/(embed|aqa|imagen|veo|tts|audio|live|robotics|computer-use|learnlm|vision-only|bisection)/i.test(n)) {
+  const ehGemini = n.startsWith('gemini-');
+  const ehGemma = n.startsWith('gemma-');
+  if (!ehGemini && !ehGemma) return -100;
+
+  // Excluir modelos que não são para chat de texto
+  if (/(embed|aqa|imagen|veo|tts|audio|live|robotics|computer-use|learnlm|vision-only|bisection|nano-banana|image-gen|shieldgemma|paligemma)/i.test(n)) {
     return -100;
   }
+
+  // Modelos Gemma 3 no Google AI Studio têm cota gratuita gigante (ótimo plano B na mesma chave!)
+  if (ehGemma) {
+    let s = 420;
+    if (n.includes('gemma-3-27b') || n.includes('27b')) s += 35;
+    else if (n.includes('gemma-3-12b') || n.includes('12b')) s += 25;
+    else if (n.includes('gemma-3n')) s += 18;
+    else if (n.includes('4b')) s += 10;
+    if (n.includes('-it')) s += 10;
+    return s;
+  }
+
+  // Modelos Gemini: PRIORIDADE ABSOLUTA para flash-lite e flash (que têm cota real no Free Tier)!
+  // Modelos sem "flash" (ex: gemini-4-carbon, pro, ultra) ficam no fim da fila porque costumam ter limit: 0 no Free Tier!
   let score = 0;
+  if (n.includes('flash-lite')) score += 650;
+  else if (n.includes('flash')) score += 550;
+  else if (n.includes('pro')) score += 120;
+  else score += 90;
+
   const verMatch = n.match(/gemini-(\d+)(?:\.(\d+))?/);
   if (verMatch) {
     const major = parseInt(verMatch[1], 10) || 0;
     const minor = parseInt(verMatch[2] || '0', 10) || 0;
-    score += major * 100 + minor * 10;
+    score += major * 20 + minor * 5;
   }
-  if (n.includes('flash-lite')) score += 45;
-  else if (n.includes('flash')) score += 50;
-  else if (n.includes('pro')) score += 20;
+
   if (n.includes('latest')) score += 15;
-  if (n.includes('exp') || n.includes('preview')) score -= 5;
-  if (n.includes('thinking')) score -= 8;
+  if (n.includes('exp') || n.includes('preview')) score -= 12;
+  if (n.includes('thinking')) score -= 18;
   return score;
 }
 
@@ -821,9 +861,13 @@ async function descobrirModelosGemini(apiKey, modeloPreferido = '') {
     discovered = [];
   }
 
-  const finalList = discovered.length > 0 ? discovered : [...GEMINI_FALLBACK_ORDER];
+  // Garante que nossos modelos Flash-Lite / Flash / Gemma 3 sempre entrem na fila ordenada!
+  const combinados = [...new Set([...discovered, ...GEMINI_FALLBACK_ORDER])]
+    .filter((name) => pontuarModeloGemini(name) > 0)
+    .sort((a, b) => pontuarModeloGemini(b) - pontuarModeloGemini(a));
+
   geminiModelCache.keyHash = keyHash;
-  geminiModelCache.models = finalList.slice(0, 20);
+  geminiModelCache.models = combinados.slice(0, 28);
   geminiModelCache.expiresAt = now + 30 * 60 * 1000;
 
   return ordenarComPreferido(geminiModelCache.models, modeloPreferido);
@@ -832,15 +876,17 @@ async function descobrirModelosGemini(apiKey, modeloPreferido = '') {
 function ordenarComPreferido(lista, preferido) {
   const pref = String(preferido || '').replace(/^models\//i, '').trim();
   const base = Array.isArray(lista) ? [...lista] : [];
-  if (pref && pref.toLowerCase().startsWith('gemini-')) {
-    return [pref, ...base.filter((m) => m !== pref)];
+  const filtrada = base.filter((m) => !modeloGeminiEmCooldown(m));
+  const ativa = filtrada.length > 0 ? filtrada : base;
+  if (pref && /^(gemini|gemma)-/i.test(pref) && !modeloGeminiEmCooldown(pref)) {
+    return [pref, ...ativa.filter((m) => m !== pref)];
   }
-  return base;
+  return ativa;
 }
 
 function extrairModelosSugeridosDoErro(textoErro) {
   const msg = String(textoErro || '');
-  const regex = /\bgemini-\d+(?:\.\d+)*-[a-z0-9._-]+/gi;
+  const regex = /\b(?:gemini|gemma)-\d+(?:\.\d+)*-[a-z0-9._-]+/gi;
   const encontrados = [];
   for (const m of msg.matchAll(regex)) {
     const nome = String(m[0] || '').replace(/[.,;:!?)'"]+$/, '').trim();
@@ -852,7 +898,7 @@ function extrairModelosSugeridosDoErro(textoErro) {
 }
 
 /**
- * Garante alternância ESTRITA user -> model -> user para a API Gemini (evita HTTP 400).
+ * Garante alternância ESTRITA user -> model -> user para a API Gemini/Gemma (evita HTTP 400).
  */
 function montarContentsGeminiEstrito(historicoMsgs = [], userMessage = '') {
   const bruto = [];
@@ -881,12 +927,10 @@ function montarContentsGeminiEstrito(historicoMsgs = [], userMessage = '') {
     bruto.push({ role: 'user', text: finalUserText });
   }
 
-  // Remove mensagens 'model' iniciais (Gemini exige começar com 'user')
   while (bruto.length > 0 && bruto[0].role !== 'user') {
     bruto.shift();
   }
 
-  // Mescla turnos consecutivos de mesmo papel para garantir alternância estrita
   const alternado = [];
   for (const turn of bruto) {
     const prev = alternado[alternado.length - 1];
@@ -923,51 +967,75 @@ function extrairTextoGeminiSemThought(data) {
   return '';
 }
 
-async function chamarGeminiV1Beta(apiKey, systemPrompt, historicoMsgs, userMessage, modeloPreferido = '') {
-  const candidatos = await descobrirModelosGemini(apiKey, modeloPreferido);
-  const fila = [...candidatos];
-  const tentados = new Set();
-  const contents = montarContentsGeminiEstrito(historicoMsgs, userMessage);
+function montarPayloadParaModelo(modelo, systemPrompt, baseContents) {
+  const sysClean = String(systemPrompt || '').trim();
+  const ehGemma = String(modelo || '').toLowerCase().startsWith('gemma-');
+
+  // Modelos Gemma 3 na API do Google não aceitam `systemInstruction` (retornam HTTP 400).
+  // Para eles, injetamos as instruções direto no primeiro turno `user`!
+  if (ehGemma) {
+    const cloned = baseContents.map((c) => ({
+      role: c.role,
+      parts: c.parts.map((p) => ({ text: p.text }))
+    }));
+    if (sysClean && cloned.length > 0) {
+      cloned[0].parts[0].text = `[Instruções]\n${sysClean}\n\n[Mensagem]\n${cloned[0].parts[0].text}`;
+    }
+    return {
+      contents: cloned,
+      generationConfig: {
+        temperature: 0.85,
+        topP: 0.92,
+        maxOutputTokens: 1024
+      }
+    };
+  }
 
   const payload = {
-    contents,
+    contents: baseContents,
     generationConfig: {
       temperature: 0.85,
       topP: 0.92,
       maxOutputTokens: 1024
     }
   };
-
-  if (systemPrompt && String(systemPrompt).trim()) {
-    payload.systemInstruction = {
-      parts: [{ text: String(systemPrompt).trim() }]
-    };
+  if (sysClean) {
+    payload.systemInstruction = { parts: [{ text: sysClean }] };
   }
+  return payload;
+}
 
-  let ultimoErro = 'Nenhum modelo Gemini respondeu.';
+async function chamarGeminiV1Beta(apiKey, systemPrompt, historicoMsgs, userMessage, modeloPreferido = '') {
+  const candidatos = await descobrirModelosGemini(apiKey, modeloPreferido);
+  const fila = [...candidatos];
+  const tentados = new Set();
+  const baseContents = montarContentsGeminiEstrito(historicoMsgs, userMessage);
+
+  let ultimoErro = 'Nenhum modelo Gemini/Gemma respondeu.';
   let tentativas = 0;
 
-  while (fila.length > 0 && tentativas < 6) {
+  while (fila.length > 0 && tentativas < 14) {
     const modelo = fila.shift();
-    if (!modelo || tentados.has(modelo)) continue;
+    if (!modelo || tentados.has(modelo) || modeloGeminiEmCooldown(modelo)) continue;
     tentados.add(modelo);
     tentativas += 1;
 
     try {
       const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(modelo)}:generateContent`;
+      const payload = montarPayloadParaModelo(modelo, systemPrompt, baseContents);
       const resp = await axios.post(url, payload, {
         headers: {
           'Content-Type': 'application/json',
           'x-goog-api-key': apiKey
         },
-        timeout: 16000,
+        timeout: 11000,
         maxContentLength: HTTP_MAX_BYTES,
         maxBodyLength: HTTP_MAX_BYTES
       });
 
       const texto = extrairTextoGeminiSemThought(resp.data);
       if (texto && texto.length >= 2) {
-        // Promove o modelo que funcionou para o topo do cache
+        // Promove o modelo Free Tier que funcionou pro topo do cache (próximas respostas em ~0,5s!)
         geminiModelCache.models = [modelo, ...geminiModelCache.models.filter((m) => m !== modelo)];
         return { texto, modelo, provedor: 'google_ai_studio' };
       }
@@ -978,23 +1046,30 @@ async function chamarGeminiV1Beta(apiKey, systemPrompt, historicoMsgs, userMessa
       ultimoErro = `HTTP ${status || 'NET'} (${modelo}): ${errBody}`;
 
       if (status === 404) {
-        // Auto-descoberta de modelos sugeridos no texto do erro 404 com matchAll
-        const sugeridos = extrairModelosSugeridosDoErro(errBody).filter((m) => !tentados.has(m));
+        bloquearModeloGemini(modelo, 12 * 60 * 60 * 1000);
+        const sugeridos = extrairModelosSugeridosDoErro(errBody).filter((m) => !tentados.has(m) && !modeloGeminiEmCooldown(m));
         for (let i = sugeridos.length - 1; i >= 0; i -= 1) {
           fila.unshift(sugeridos[i]);
         }
-        // Invalida cache para próxima rodada
-        geminiModelCache.expiresAt = 0;
         continue;
       }
 
-      if (status === 429 || status === 503 || status === 500) {
-        // Tenta próximo modelo disponível
+      if (status === 429) {
+        // Se `limit: 0`, esse modelo NÃO existe no plano gratuito desta chave -> bloqueia por 12h!
+        if (/limit:\s*0\b/i.test(errBody)) {
+          bloquearModeloGemini(modelo, 12 * 60 * 60 * 1000);
+        } else {
+          bloquearModeloGemini(modelo, 90 * 1000);
+        }
+        continue;
+      }
+
+      if (status === 503 || status === 500 || status === 400) {
+        if (status === 400) bloquearModeloGemini(modelo, 60 * 60 * 1000);
         continue;
       }
 
       if (status === 401 || status === 403) {
-        // Erro de autenticação/permissão: não adianta tentar 6 modelos
         throw new Error(ultimoErro);
       }
     }
@@ -1147,34 +1222,46 @@ function validarRespostaExternaLimpa(texto) {
 }
 
 async function tentarCamadaSecundariaGratuita(systemPrompt, userMessage) {
-  if (isCircuitOpen('free_secondary')) return null;
+  const sys = String(systemPrompt || 'Responda em português do Brasil natural.').slice(0, 950);
+  const usr = String(userMessage || '').slice(0, 600);
+  const msgs = [
+    { role: 'system', content: sys },
+    { role: 'user', content: usr }
+  ];
+
+  const candidatos = [
+    ['llm7_gpt4o', () => axios.post('https://api.llm7.io/v1/chat/completions', {
+      model: 'gpt-4o-mini-2024-07-18', temperature: 0.85, max_tokens: 420, messages: msgs
+    }, { headers: { 'Content-Type': 'application/json' }, timeout: 4800, maxContentLength: 256 * 1024 }).then((r) => {
+      const t = String(r?.data?.choices?.[0]?.message?.content || '').trim();
+      if (validarRespostaExternaLimpa(t)) return { texto: t, modelo: 'llm7-gpt4o-mini', provedor: 'free_llm7' };
+      throw new Error('inv');
+    })],
+    ['llm7_mistral', () => axios.post('https://api.llm7.io/v1/chat/completions', {
+      model: 'mistral-small-2503', temperature: 0.85, max_tokens: 420, messages: msgs
+    }, { headers: { 'Content-Type': 'application/json' }, timeout: 4800, maxContentLength: 256 * 1024 }).then((r) => {
+      const t = String(r?.data?.choices?.[0]?.message?.content || '').trim();
+      if (validarRespostaExternaLimpa(t)) return { texto: t, modelo: 'llm7-mistral', provedor: 'free_llm7' };
+      throw new Error('inv');
+    })],
+    ['apifreellm', () => axios.post('https://apifreellm.com/api/chat', {
+      message: `${sys.slice(0, 480)}\n\nUsuário: ${usr}\nResposta curta em PT-BR:`
+    }, { headers: { 'Content-Type': 'application/json' }, timeout: 4800, maxContentLength: 256 * 1024 }).then((r) => {
+      const t = String(r?.data?.response || r?.data?.reply || r?.data?.message || '').trim();
+      if (validarRespostaExternaLimpa(t)) return { texto: t, modelo: 'apifreellm', provedor: 'free_apifreellm' };
+      throw new Error('inv');
+    })]
+  ];
+
+  const ativos = candidatos.filter(([nm]) => !isCircuitOpen(nm));
+  if (!ativos.length) return null;
 
   try {
-    const resp = await axios.post(
-      'https://text.pollinations.ai/openai',
-      {
-        model: 'openai',
-        messages: [
-          { role: 'system', content: String(systemPrompt || 'Responda em português do Brasil natural.').slice(0, 900) },
-          { role: 'user', content: String(userMessage || '').slice(0, 600) }
-        ]
-      },
-      {
-        headers: { 'Content-Type': 'application/json' },
-        timeout: 4500,
-        maxContentLength: 256 * 1024
-      }
-    );
-
-    const texto = String(resp?.data?.choices?.[0]?.message?.content || (typeof resp.data === 'string' ? resp.data : '')).trim();
-    if (validarRespostaExternaLimpa(texto)) {
-      recordCircuitSuccess('free_secondary');
-      return { texto, modelo: 'free-secondary', provedor: 'free_secondary' };
-    }
-    recordCircuitFailure('free_secondary');
-    return null;
+    return await Promise.any(ativos.map(([nm, fn]) =>
+      fn().then((res) => { recordCircuitSuccess(nm); return res; })
+          .catch((e) => { recordCircuitFailure(nm); throw e; })
+    ));
   } catch (_) {
-    recordCircuitFailure('free_secondary');
     return null;
   }
 }
@@ -1572,7 +1659,7 @@ function tentarResolverMatematicaPT(pergunta) {
 
 const INTENCOES_TREINO = {
   saudacao: [
-    'oi', 'ola', 'eai', 'e ai', 'salve', 'fala', 'bom dia', 'boa tarde', 'boa noite', 'opa', 'oparh', 'hey', 'oie'
+    'oi', 'ola', 'eai', 'e ai', 'salve', 'bom dia', 'boa tarde', 'boa noite', 'opa', 'oparh', 'hey', 'oie'
   ],
   como_esta: [
     'tudo bem', 'td bem', 'como vai', 'como voce esta', 'como vc ta', 'beleza', 'suave', 'ta bem', 'voce esta bem'
@@ -1640,7 +1727,10 @@ function classificarIntencaoLocal(mensagem) {
   if (/\b(entre|ou|vs|versus|prefere)\b/i.test(norm) && /\b(brasil|paris|franca|rio|sao paulo|japao|eua|europa)\b/i.test(norm)) {
     return { intencao: 'comparacao_lugares', score: 10 };
   }
-  if (/\b(cor|cores)\b/i.test(norm) && /\b(favorit|preferid|gosta|qual|sua|seu)\b/i.test(norm)) {
+  if (/\b(roupa|vestir|camisa|blusa|vestido|look|calca)\b/i.test(norm) && /\b(cor|cores|qual)\b/i.test(norm)) {
+    return { intencao: 'sugestao_roupa', score: 10 };
+  }
+  if (/\b(cor|cores)\b/i.test(norm) && /\b(favorit|preferid|sua cor|cor voce gosta|cor vc gosta|gosta da cor)\b/i.test(norm)) {
     return { intencao: 'cor_favorita', score: 10 };
   }
   if (/\b(comida|comer|fome|lanche|alimento|gosta de comer)\b/i.test(norm)) {
@@ -1796,9 +1886,20 @@ function gerarFalaLocalKwami(voice, pushName, mensagemUsuario, opts = {}) {
     return `${voice.prefixo} Deixa comigo, ${nomeUser}! ${mathRes}`;
   }
 
+  // Pedido direto para o Kwami dizer/repetir algo (ex: "Pollen fala six seven" / "Sass diz oi")
+  const semNomeKw = String(mensagemUsuario || '').replace(new RegExp(`^\\s*${voice.nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[,!?:\\s]*`, 'i'), '').trim();
+  const mRep = semNomeKw.match(/^(?:voce\s+|você\s+|vc\s+)?(?:poderia|pode|consegue)?\s*(?:falar|dizer|fala|diz|repete|repetir)\s+["'“”]?([^"'“”?]{1,48}?)["'“”]?(?:\s*(?:por favor|pfv|pf))?[?!.\s]*$/i);
+  const primPal = mRep ? normalizarTexto(mRep[1].split(/\s+/)[0]) : '';
+  if (mRep && !/^(sobre|de|da|do|que|como|qual|quais|onde|quando|porque|pq|comigo|contigo|mais|menos|algo|coisa|verdade|mentira)$/.test(primPal)) {
+    return `${voice.prefixo} ${mRep[1].trim()}! Pronto, falei, ${nomeUser}!`;
+  }
+
   const { intencao } = classificarIntencaoLocal(mensagemUsuario);
 
   switch (intencao) {
+    case 'sugestao_roupa':
+      return `${voice.prefixo} Se quiser se destacar hoje, ${nomeUser}, eu apostaria em ${voice.corFav} ou num contraste clássico de preto com um detalhe vibrante — vai ficar estiloso demais!`;
+
     case 'saudacao':
       if (voice.id === 'mannoli') {
         return `Oparh! Oi, ${nomeUser}, hihi! Que bom te ver por aqui, como tá o seu dia hoje?`;
@@ -2040,9 +2141,9 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
   const posFala = limparAcao(rebelde
     ? `bufa baixinho esperando respeito`
     : `${voice.nome} ${limparAcao(escolherAleatorio(voice.pos, `sorri leve`))}`);
-  const pensamento = rebelde
-    ? `Quero ver se ${nomeUser} aprende a me tratar direito...`
-    : escolherAleatorio(voice.pens, `Boa conversa com ${nomeUser}.`);
+  const pensamento = (rebelde
+    ? `Quero ver se ${nomeUser} aprende a me tratar direito`
+    : escolherAleatorio(voice.pens, `Boa conversa com ${nomeUser}`)).replace(/[.!?]+$/, '');
 
   return {
     acao,

@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "57.2.0",
-  "description": "ViperBot v57.2 - Integracao Completa do Novo utils/kwamiAI.js (Fix colisao apiKey viperbot2026 vs iaApiKey, !ensinar v55, contextoGrupoKwami objetos, !testaria real & plaques sem asterisco duplo)",
+  "version": "57.3.0",
+  "description": "ViperBot v57.3 - Fix HTTP 429 limit:0 (gemini-4-carbon) com Blacklist 12h + Prioridade Flash-Lite/Flash/Gemma 3 Free Tier + Fix #00b4d8 corFav + Fix Pollen fala/roupa + botIAV23 !testaria v57",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
