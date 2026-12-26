@@ -4,7 +4,7 @@ const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, escolher } = require('../utils/natal');
 const { verificarAdmin } = require('./personalizar');
 const { resolverJidUnificado, resolverNomeLimpo } = require('../utils/jidResolver');
-const { chamarLLMReal, gerarImagemIA } = require('../utils/kwamiAI');
+const { chamarLLMReal, gerarRespostaIAGeral, gerarImagemIA } = require('../utils/kwamiAI');
 const { gerarCardScannerNeonV33 } = require('../utils/cardsV33');
 const { buscarPerfilRobloxCompleto, gerarCardRobloxStalkV34 } = require('../utils/robloxStalkV34');
 const { gerarCardShippoV32 } = require('../utils/cardsV32');
@@ -306,7 +306,7 @@ async function handleSocialEfeitosV33(cmd, ctx) {
       : (cmd === 'historia'
         ? 'Escreva uma história curta, envolvente e criativa em português do Brasil (3 parágrafos) sobre o tema do usuário.'
         : (customP || 'Você é a IA assistente rápida e inteligente do ViperBot no WhatsApp. Responda em português do Brasil de forma clara, natural e direta.'));
-    const resp = await chamarLLMReal(sys, [], textoArg) || 'Não consegui consultar o servidor de IA agora — tente novamente em alguns segundos!';
+    const resp = (await chamarLLMReal(sys, [], textoArg)) || (await gerarRespostaIAGeral(textoArg));
     await sock.sendMessage(from, { text: decorarNatal(`🤖 ${cmd.toUpperCase()}`, resp.slice(0, 1400)) }, { quoted: msg });
     return true;
   }

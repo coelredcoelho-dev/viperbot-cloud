@@ -247,7 +247,7 @@ async function handleAssistenteIA(cmd, ctx, listaTodos) {
     const temChave = Boolean(process.env.IA_API_KEY || cfg.iaApiKey);
     const provedor = !temChave
       ? 'Modo Público Gratuito (Pollinations) + Fallback Personalidade'
-      : (cfg.iaApiKey || '').startsWith('AIza')
+      : ((cfg.iaApiKey || '').startsWith('AQ.') || (cfg.iaApiKey || '').startsWith('AIza'))
         ? `Google Gemini (${cfg.iaModel || 'gemini-2.0-flash'})`
         : (cfg.iaApiKey || '').startsWith('gsk_')
           ? `Groq Llama (${cfg.iaModel || 'llama-3.3-70b-versatile'})`

@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "56.0.0",
-  "description": "ViperBot v56.0 - ViperAI 100% Propria Sem API (Conversa Natural em !gpt/!ia/!bot e 27 Kwamis, Zero Bugs Wikipedia, Zero Fallback Robotico, Naive Bayes + TF-IDF + !ensinar) & Fix Definitivo de Sessao Pos-Deploy no Render",
+  "version": "57.2.0",
+  "description": "ViperBot v57.2 - Integracao Completa do Novo utils/kwamiAI.js (Fix colisao apiKey viperbot2026 vs iaApiKey, !ensinar v55, contextoGrupoKwami objetos, !testaria real & plaques sem asterisco duplo)",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
