@@ -19,6 +19,7 @@ const MEDIA_BACKUP_DIRS = [
   'assets/pets',
   'assets/familias_fotos',
   'assets/kwamis_custom',
+  'assets/kwamis_reacoes',
   'assets/grupos_custom',
   'assets/chars_ai'
 ];

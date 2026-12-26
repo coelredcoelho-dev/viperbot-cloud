@@ -27,6 +27,7 @@ const { ALL_INTERATIVOS_NATAL_V46_COMMANDS } = require('./interativosNatalV46');
 const { ALL_EXP500_V47_COMMANDS } = require('./expansao500V47');
 const { ALL_TEMA_CHAT_V50_COMMANDS } = require('./temaChatV50');
 const { ALL_ENTRETENIMENTO_RPG_V51_COMMANDS } = require('./entretenimentoRpgV51');
+const { ALL_KWAMI_INTERATIVO_V58_COMMANDS } = require('./kwamiInterativoV58');
 const { formatarMenuOrganizadoPorEtapas, emojiParaComando } = require('../utils/menuFormatterV47');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
@@ -104,6 +105,13 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVA CATEGORIA v58 · KWAMIS FLOPTOK, APELIDOS, DJ & 5 REAÇÕES ===
+  {
+    cmd: 'menukwami58',
+    nome: 'Kwamis Interativos v58 · Floptok, DJ & 5 Reações',
+    sub: '!apelidokwami, !rankkwamis, !rankfloptok, !floptok, !setreacaokwami, !verreacoeskwami & !ideiaskwami!',
+    lista: ALL_KWAMI_INTERATIVO_V58_COMMANDS
+  },
   // === NOVA CATEGORIA v51 · ENTRETENIMENTO, SCANNERS, HOUSE & RPG ===
   {
     cmd: 'menurpg51',
@@ -712,7 +720,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `┏━────╯⌬╰────━┓`,
     `*┣━━「 🕯️ 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 」*`,
     `┃`,
-    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿56.0 ꒱`,
+    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿58.0 ꒱`,
     `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
     `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
     `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,

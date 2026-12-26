@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { comandoExiste, rodarBinarioSeguro } = require('./mediaEngine');
+const { gerarFotoReacaoKwamiV58 } = require('./kwamiReacoesV58');
 
 const KWAMIS_DIR = path.join(__dirname, '..', 'assets', 'kwamis');
 const KWAMIS_CUSTOM_DIR = path.join(__dirname, '..', 'assets', 'kwamis_custom');
@@ -102,7 +103,7 @@ function buscarFotoEstaticaKwami(kwamiId) {
   return null;
 }
 
-async function buscarMidiaKwami(kwamiId) {
+async function buscarMidiaKwami(kwamiId, mood = null) {
   const id = String(kwamiId || '').toLowerCase().trim();
   if (!id) return null;
 
@@ -123,6 +124,14 @@ async function buscarMidiaKwami(kwamiId) {
       const full = path.join(KWAMIS_CUSTOM_DIR, img);
       const anim = await animarFotoKwamiSuave(full);
       return anim ? { tipo: 'gif', path: anim, custom: true } : { tipo: 'image', path: full, custom: true };
+    }
+  }
+
+  // 1A. MODO 5 REAÇÕES DINÂMICAS POR KWAMI v58 (feliz / deboche / tumblr / bravo / musica)
+  if (mood) {
+    const reac = gerarFotoReacaoKwamiV58(id, mood);
+    if (reac?.path && fs.existsSync(reac.path)) {
+      return { tipo: 'image', path: reac.path, custom: Boolean(reac.custom), mood: reac.mood };
     }
   }
 
@@ -173,7 +182,7 @@ async function buscarMidiaKwami(kwamiId) {
 }
 
 async function enviarComMidiaKwami(sock, from, msg, kwamiId, caption, fallbackCardBuffer = null, extraOpts = {}) {
-  const midia = await buscarMidiaKwami(kwamiId);
+  const midia = await buscarMidiaKwami(kwamiId, extraOpts.mood || null);
   const basePayload = extraOpts.mentions ? { mentions: extraOpts.mentions } : {};
   const sendOpts = msg ? { quoted: msg } : {};
   if (midia?.tipo === 'gif') {

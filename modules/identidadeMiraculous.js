@@ -9,7 +9,14 @@ const { decorarNatal, montarPlacaSimih, estilizarBoldItalic, aplicarFonte } = re
 const { gerarCardKwami } = require('../utils/graphics');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
 const { gerarDialogoKwamiIA } = require('../utils/kwamiAI');
-const { getEmojiKwami } = require('../utils/viperAI');
+const { getEmojiKwami } = require('../utils/kwamiAI');
+const {
+  obterApelidosKwami,
+  salvarApelidoKwami,
+  detectarPedidoApelidoNatural,
+  detectarPedidoMusicaNatural,
+  executarAcoesInterativasKwamiPosFala
+} = require('./kwamiInterativoV58');
 const { KWAMIS_DIR, KWAMIS_CUSTOM_DIR, limparMidiaCustomKwami, buscarMidiaKwami, enviarComMidiaKwami } = require('../utils/kwamiMedia');
 const { comandoExiste, rodarBinarioSeguro } = require('../utils/mediaEngine');
 const { verificarAdmin } = require('./personalizar');
@@ -331,10 +338,23 @@ function sacarDialogoSemRepetir(userId) {
   return dialogos[idx];
 }
 
-function primeiroNomePersonagem(nomeCompleto) {
+function limparNomePortadorSeguro(bruto) {
+  const s = String(bruto || '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}\s'-]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!s || /^visitante$/i.test(s)) return '';
+  return s.split(/\s+/)[0] || '';
+}
+
+function primeiroNomePersonagem(nomeCompleto, fallbackPushName = '') {
   const s = String(nomeCompleto || '').trim();
-  if (!s) return 'Portador';
-  return s.split(/[\s(]+/)[0] || s;
+  if (s && !/^portador$/i.test(s)) {
+    return s.split(/[\s(]+/)[0] || s;
+  }
+  return limparNomePortadorSeguro(fallbackPushName) || 'Portador';
 }
 
 function getIdentidade(userId, pushName = null, chatJid = 'global') {
@@ -505,9 +525,11 @@ function montarFalaKwamiDoUsuario(userId, pushName, mensagemUsuario = '', kwamiF
 /**
  * CONVERSA COM IA REAL + PERSONALIDADE AUTÊNTICA DO KWAMI (retorna { placa, kw, usouIA })
  */
-async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwamiForcadoId = null, chatJid = 'global') {
+async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwamiForcadoId = null, chatJid = 'global', optsExtra = {}) {
   const ident = getIdentidade(userId, pushName, chatJid);
-  const nomeOficial = ident?.personagemCurto || primeiroNomePersonagem(ident?.personagem) || pushName;
+  const nomeOficial = (ident?.personagemCurto && !/^portador$/i.test(ident.personagemCurto))
+    ? ident.personagemCurto
+    : primeiroNomePersonagem(ident?.personagem, pushName);
   const kwId = kwamiForcadoId || ident?.kwamiId || 'sass';
   const kw = KWAMI_BY_ID.get(kwId) || kwData.kwamis[0];
   const est = ESTETICA_KWAMI[kw.id] || { simbolos: '🦋 ✦ ∞ ✧', ornamento: '୨ৎ', icone: '🦋', cit: kw.frase };
@@ -524,7 +546,16 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
     regCheck.saciedade = 45;
     saveDB('kwamis_users', kdbCheck);
   }
-  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, { rebelde: ehRebelde, vinculo: Number(regCheck?.vinculo ?? 55), fome: fomeRealDia, chatJid });
+  const apelidosUsr = obterApelidosKwami(userId, kw.id);
+  const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, {
+    rebelde: ehRebelde,
+    vinculo: Number(regCheck?.vinculo ?? 55),
+    fome: fomeRealDia,
+    chatJid,
+    apelidoKwami: apelidosUsr[0] || '',
+    novoApelidoSalvo: optsExtra.novoApelidoSalvo || '',
+    musicaPedida: optsExtra.musicaPedida || ''
+  });
   const nomeBonito = aplicarFonte(kw.nome, 'boldScript');
 
   // Atualiza vínculo automaticamente conforme o TOM da conversa avaliado pela IA!
@@ -688,6 +719,50 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
   const qId = mUnw?.extendedTextMessage?.contextInfo?.stanzaId;
   const replyInfo = qId ? msgIdParaKwami.get(qId) : null;
 
+  const executarConversaKwamiCompleta = async (alvoKwId) => {
+    const alvoKwObj = KWAMI_BY_ID.get(alvoKwId) || kwData.kwamis[0];
+    // 1. Detecta se o portador está dando um apelido novo pro Kwami (ex: "Orikko eu vou te apelidar de Ori okay?")
+    const pedidoApelido = detectarPedidoApelidoNatural(texto);
+    const novoApelidoSalvo = pedidoApelido ? salvarApelidoKwami(sender, alvoKwId, pedidoApelido) : '';
+    // 2. Detecta se pediu música / caixa de som / quadradinho!
+    const musicaPedida = detectarPedidoMusicaNatural(texto, alvoKwObj?.nome || '');
+
+    await sock.sendMessage(from, {
+      react: { text: musicaPedida ? '🔊' : getEmojiKwami(alvoKwId), key: msg.key }
+    }).catch(() => {});
+
+    const { placa, kw, iaRes } = await montarFalaKwamiComIA(sender, pushName, texto, alvoKwId, from, {
+      novoApelidoSalvo,
+      musicaPedida
+    });
+
+    // Coleta menções caso o usuário tenha marcado alguém (ex: "Orikko dá um fecho na @pessoa")
+    const mencoesMsg = mUnw?.extendedTextMessage?.contextInfo?.mentionedJid || [];
+    const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa, null, {
+      mood: iaRes?.mood || 'feliz',
+      mentions: mencoesMsg.length ? mencoesMsg : undefined
+    });
+    if (sent?.key?.id) {
+      msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender: unifSender });
+      if (msgIdParaKwami.size > 300) msgIdParaKwami.delete(msgIdParaKwami.keys().next().value);
+    }
+
+    // 3. Dispara ações interativas extras reais (MP3 na caixa de som, áudio PTT, enquete, figurinha/brat, dado/sorteio, alimentação!)
+    executarAcoesInterativasKwamiPosFala({
+      sock,
+      from,
+      msg,
+      sender,
+      kw,
+      falaKwami: iaRes?.fala || '',
+      textoUsuario: texto,
+      musicaPedida,
+      mood: iaRes?.mood || 'feliz'
+    }).catch(() => {});
+
+    return true;
+  };
+
   if (replyInfo) {
     const donoReplyUnif = resolverJidUnificado(replyInfo.sender) || replyInfo.sender;
     const sVarsR = new Set([...variantesNumeroBR(unifSender), ...variantesNumeroBR(sender)]);
@@ -695,32 +770,25 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
     if (donoReplyUnif !== unifSender && !dVarsR.some(v => sVarsR.has(v))) {
       return false;
     }
-    await sock.sendMessage(from, { react: { text: getEmojiKwami(replyInfo.kwamiId), key: msg.key } }).catch(() => {});
-    const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, replyInfo.kwamiId, from);
-    const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
-    if (sent?.key?.id) {
-      msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender: unifSender });
-      if (msgIdParaKwami.size > 300) msgIdParaKwami.delete(msgIdParaKwami.keys().next().value);
-    }
-    return true;
+    return await executarConversaKwamiCompleta(replyInfo.kwamiId);
   }
 
   if (ident && ident.kwamiId) {
     const meuKw = KWAMI_BY_ID.get(ident.kwamiId);
     const palavras = textoNorm.split(/[^a-z0-9]+/).filter(Boolean);
-    const nomesExatos = meuKw ? [...new Set([norm(meuKw.nome), norm(meuKw.nome).replace(/[^a-z0-9]/g, ''), norm(meuKw.id)])] : [];
+    const apelidosSalvos = meuKw ? obterApelidosKwami(sender, meuKw.id) : [];
+    const nomesExatos = meuKw ? [...new Set([
+      norm(meuKw.nome),
+      norm(meuKw.nome).replace(/[^a-z0-9]/g, ''),
+      norm(meuKw.id),
+      ...apelidosSalvos.map(a => norm(a)),
+      ...apelidosSalvos.map(a => norm(a).replace(/[^a-z0-9]/g, ''))
+    ].filter(x => x && x.length >= 2))] : [];
     const textoSemApos = textoNorm.replace(/['’`]/g, '');
     const palavrasLimpas = textoSemApos.split(/[^a-z0-9]+/).filter(Boolean);
     if (meuKw && nomesExatos.some(n => palavras.includes(n) || palavrasLimpas.includes(n))) {
-      console.log(`🦋 [KWAMI CHAMADO] ${meuKw.nome} acionado pelo portador ${pushName} (${unifSender})`);
-      await sock.sendMessage(from, { react: { text: getEmojiKwami(meuKw.id), key: msg.key } }).catch(() => {});
-      const { placa, kw } = await montarFalaKwamiComIA(sender, pushName, texto, meuKw.id, from);
-      const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa);
-      if (sent?.key?.id) {
-        msgIdParaKwami.set(sent.key.id, { kwamiId: kw.id, sender: unifSender });
-        if (msgIdParaKwami.size > 300) msgIdParaKwami.delete(msgIdParaKwami.keys().next().value);
-      }
-      return true;
+      console.log(`🦋 [KWAMI CHAMADO] ${meuKw.nome} acionado pelo portador ${ident.personagemCurto || pushName} (${unifSender})`);
+      return await executarConversaKwamiCompleta(meuKw.id);
     }
   }
 

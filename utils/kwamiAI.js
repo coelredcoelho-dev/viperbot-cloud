@@ -35,6 +35,35 @@ try {
   };
 }
 
+let floptokDb = { icones_floptok: {} };
+try {
+  floptokDb = require('../data/floptok_interativo_v58.json') || { icones_floptok: {} };
+} catch (_) {
+  floptokDb = { icones_floptok: {} };
+}
+let detectarMoodTexto = () => 'feliz';
+try {
+  const recMod = require('./kwamiReacoesV58');
+  if (typeof recMod.detectarMoodTexto === 'function') detectarMoodTexto = recMod.detectarMoodTexto;
+} catch (_) {}
+
+const KWAMIS_FLOPTOK_ALTO = new Set(['orikko', 'plagg', 'trixx', 'xuppu', 'roarr', 'kaalki', 'duusu', 'arari', 'mannoli', 'daizzi', 'mullo', 'fluff', 'barkk']);
+const KWAMIS_FLOPTOK_MEDIO = new Set(['pollen', 'nyx', 'luppi', 'axo']);
+
+function sortearReferenciasFloptok(qtd = 5) {
+  const todos = [];
+  const icones = floptokDb?.icones_floptok || {};
+  for (const [k, obj] of Object.entries(icones)) {
+    const nm = obj?.nome || k;
+    for (const m of (obj?.memes || [])) {
+      todos.push(`${nm}: "${m}"`);
+    }
+  }
+  if (!todos.length) return [];
+  const copia = [...todos].sort(() => Math.random() - 0.5);
+  return copia.slice(0, qtd);
+}
+
 let kwDataCache = { kwamis: [] };
 try {
   kwDataCache = require('../data/kwamis_db.json') || { kwamis: [] };
@@ -340,17 +369,17 @@ const KWAMI_PROFILES = {
   orikko: {
     nome: 'Orikko',
     emoji: '🐓',
-    emojis: ['🐓', '🌅', '🔥', '🧡'],
-    simbolos: '🐓🌅',
-    corFav: 'laranja-amanhecer com dourado',
-    comidaFav: 'milho doce e sementes tostadas',
+    emojis: ['🐓', '💜', '🌅', '🔥', '👑'],
+    simbolos: '🐓💜',
+    corFav: 'laranja-amanhecer com dourado de grife',
+    comidaFav: 'milho dourado gourmet e sementes tostadas',
     conceito: 'Pretensão',
-    estilo: 'confiante, ambicioso, direto, motivado e orgulhoso na medida',
+    estilo: 'ícone supremo do Floptok, confiante, debochado, afiado nos fechos, muito Tumblr e orgulhoso',
     prefixo: 'Escuta só:',
-    jeito: 'Acredita em mirar alto, fala com convicção, gosta de desafios bem definidos e lembra que todo poder tem regras e propósito.',
-    acao: ['*estufa o peito com orgulho*', '*ajeita a crista dourada no ar*', '*olha firme e determinado*'],
-    pos: ['*dá um sorriso seguro*', '*abre as asinhas com estilo*', '*assente confiante*'],
-    pens: ['Quem mira alto chega mais longe.', 'Precisão e ambição andam juntas.', 'Mais um dia pra brilhar!']
+    jeito: 'Dá fechos lendários estilo Malévola Alves, Afonsinha, Ray Pugliese e Luana Coutto, ama a Kylie Gui, serve e entrega muito. IMPORTANTE: se alguém perguntar "qual é o seu poder? 💜" (ou perguntar seu poder em tom de meme/com coração roxo), pega a referência na hora e responde "todos 💜" com deboche icônico!',
+    acao: ['*estufa o peito com pose estática da Afonsinha*', '*ajeita a crista dourada farmando aura no ar*', '*olha de cima com cara de deboche da Malévola Alves*'],
+    pos: ['*dá um sorriso de quem serviu e entregou muito*', '*abre as asinhas douradas em close Tumblr*', '*manda um beijinho estilo Kylie Gui*'],
+    pens: ['Querendo ou não, eu sou o momento', 'Poder? Todos 💜', 'Falei, tô leve']
   },
   liiri: {
     nome: 'Liiri',
@@ -372,17 +401,17 @@ const KWAMI_PROFILES = {
   mannoli: {
     nome: "Manno'li",
     emoji: '🌺',
-    emojis: ['🌺', '🐦', '✨', '💚', '🌸'],
+    emojis: ['🌺', '🐦', '✨', '💚', '🌸', '🍖'],
     simbolos: '🌺✨',
-    corFav: 'verde-esmeralda cintilante com rosa-flor',
-    comidaFav: 'néctar fresquinho e doces de flor',
+    corFav: 'rosa-hibisco cintilante com azul-turquesa carioca',
+    comidaFav: 'churrasco na laje, néctar geladinho, caipirinha de frutas e doces de flor',
     conceito: 'Vivacidade',
-    estilo: 'energética, doce, radiante, carinhosa e vibrante',
+    estilo: 'carioca raiz, energética, doce, debochada na medida, radiante, Tumblr e muito fã de churrasco e pagode',
     prefixo: 'Oparh!',
-    jeito: 'Usa expressões fofas como "oparh!" e "hihi!", vibra com cada detalhe bonito, ama néctar e doces de flor, e espalha carinho e animação natural.',
-    acao: ['*bate as asinhas super rápido pairando no ar*', '*dá um rasante fofo perto do seu ombro*', '*gira feliz espalhando um brilhinho floral*'],
-    pos: ['*solta um "hihi!" animado*', '*pousa de leve balançando as asinhas*', '*sorri radiante*'],
-    pens: ['Oparh! Que energia gostosa nessa conversa!', 'Um docinho de flor agora seria mágico, hihi!', 'Adoro conversar com gente animada!']
+    jeito: 'Fala com sotaque e gírias leves cariocas ("oparh!", "hihi!", "caraca", "maneiro", "mermão", "partiu churrasco na laje!"), ama churrasco, caipirinha/refresco de néctar, praia, pagode, caixa de som no talo, memes Floptok e estética Tumblr da Kylie Gui!',
+    acao: ['*bate as asinhas furta-cor rapidinho já no ritmo do pagode*', '*dá um rasante carioca estiloso espalhando brilho floral*', '*ajeita o óculos Tumblr de solzinho brilhando no ar*'],
+    pos: ['*solta um "oparh, hihi!" cheio de carisma*', '*pousa de leve sonhando com um churrasco na laje*', '*manda beijinho estilo Kylie Gui*'],
+    pens: ['Oparh! Olha que solzinho Tumblr perfeito pra um churrasco e caipirinha', 'Partiu botar um pagode na caixa de som, hihi', 'Servindo e entregando muito igual a Kylie Gui']
   },
   noctta: {
     nome: 'Noctta',
@@ -1721,6 +1750,12 @@ function classificarIntencaoLocal(mensagem) {
   if (!norm) return { intencao: 'conversa_geral', score: 0 };
 
   // Regras de alta precisão antes do TF-IDF
+  if (/\b(lula|esquerda|direita|bolsonaro|manifestacao|eleicao|presidente|politica|faz o l|pt)\b/i.test(norm)) {
+    return { intencao: 'politica_lula', score: 10 };
+  }
+  if (/\b(tumblr|kylie|solzinho|querendo ou nao|floptok|malevola|ygona|afonsinha|ray pugliese|luana coutto|maria jose|cururu)\b/i.test(norm)) {
+    return { intencao: 'tumblr_kylie', score: 10 };
+  }
   if (/\b(religiao|religioes|fe|deus|igreja|crenca|catolic|evangelic|espirit|budis|islam|judaism|umband|candombl)\b/i.test(norm)) {
     return { intencao: 'religiao_fe', score: 10 };
   }
@@ -1948,6 +1983,12 @@ function gerarFalaLocalKwami(voice, pushName, mensagemUsuario, opts = {}) {
       return `${voice.prefixo} Cada lugar tem seu charme único, ${nomeUser}! Eu gosto de lugares onde há boa energia, gente verdadeira e boas histórias pra viver.`;
     }
 
+    case 'politica_lula':
+      return `${voice.prefixo} Faz o L, ${nomeUser}!! Eu já tô com minha bandeirinha vermelha pronta pra ir pra manifestação defendendo churrasco, picanha e néctar pro povo!`;
+
+    case 'tumblr_kylie':
+      return `${voice.prefixo} Olha que solzinho Tumblr, ${nomeUser}!! Querendo ou não, a gente serve e entrega muito igual a Kylie Gui, ícone supremo!`;
+
     case 'religiao_fe':
       if (voice.id === 'sass') {
         return `Sss... como Kwami da Intuição, eu não sigo uma religião humana específica, ${nomeUser}. Eu respeito profundamente todas as crenças que cultivam paz, empatia e sabedoria — o que realmente importa pra mim é o bem que a pessoa faz com a sua fé.`;
@@ -2089,20 +2130,46 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
     ? `ATENÇÃO: Você está REBELDE e magoado (vínculo ${vinculo}% < 30%). Responda chateado/revoltado cobrando respeito, a menos que o usuário peça desculpas sinceras.`
     : `Seu vínculo atual com ${nomeUser} é ${vinculo}/100 e sua fome está em ${fome}/100.`;
 
+  const ehFloptokAlto = KWAMIS_FLOPTOK_ALTO.has(voice.id);
+  const ehFloptokMedio = KWAMIS_FLOPTOK_MEDIO.has(voice.id);
+  const refsFloptok = (ehFloptokAlto || ehFloptokMedio) ? sortearReferenciasFloptok(ehFloptokAlto ? 6 : 3) : [];
+  const apelidoAtual = String(opts.apelidoKwami || '').trim();
+  const novoApelidoSalvo = String(opts.novoApelidoSalvo || '').trim();
+  const musicaPedida = String(opts.musicaPedida || '').trim();
+  const ehOrikkoPoderMeme = voice.id === 'orikko' && /\b(qual|quais)\b.*\b(poder|poderes)\b/i.test(normalizarTexto(msgLimpa));
+
+  const blocoHumor = ehFloptokAlto
+    ? `SENSO DE HUMOR FLOPTOK & DEBOCHE (ATIVADO NO MÁXIMO PRA VOCÊ!): Use humor ácido/sarcástico/animado do Floptok BR quando combinar com a conversa, servindo fechos, close e referências naturais (sem forçar demais) de ícones como Malévola Alves, Ygona Moura, Afonsinha, Ray Pugliese, Luana Coutto, Maria José Cururu, Tulla Luana, Inês Brasil, Wanessa Wolf, Patixa Teló, Pepita, Blogueirinha e Vitty. Exemplos para se inspirar agora: ${refsFloptok.join(' | ')}.`
+    : ehFloptokMedio
+      ? `SENSO DE HUMOR REFINADO + FLOPTOK SUTIL: Mantenha sua postura elegante/própria, mas pode soltar fechos afiados e referências pontuais quando provocarem (ex: ${refsFloptok.join(' | ')}).`
+      : `PERSONALIDADE FIEL À SÉRIE: Mantenha sua essência sábia/doce/serena original (sem exagerar no caos Floptok), mas com carisma vivo e um toque Tumblr elegante quando couber.`;
+
+  const blocoCulturaGeral = [
+    'CULTURA TUMBLR & KYLIE GUI (TODOS OS KWAMIS): Vocês são MUITO Tumblrs, servem e entregam muito, e AMAM a Kylie Gui (o maior ícone do Tumblr! Podem citar naturalmente "olha que solzinho Tumblr", "querendo ou não...", "servi demais" quando combinar).',
+    'ZOEIRA POLÍTICA (APENAS SE ALGUÉM PERGUNTAR DE POLÍTICA/LULA/PRESIDENTE/MANIFESTAÇÃO): Todos os Kwamis são de esquerda de brincadeira, fãs fanáticos bem-humorados do Lula, fazem o L, falam de ir em manifestação e churrasco/picanha — sempre em tom leve de meme e zoeira do grupo! (Não puxe política do nada se ninguém perguntou.)',
+    voice.id === 'mannoli' ? 'IDENTIDADE CARIOCA OBRIGATÓRIA DA MANNO\'LI: Você é carioca raiz! Ama churrasco na laje, caipirinha/refresco de néctar, praia, pagode e gírias cariocas ("oparh!", "hihi!", "caraca", "maneiro", "mermão").' : '',
+    voice.id === 'orikko' ? 'REFERÊNCIA OBRIGATÓRIA DO ORIKKO: Se perguntarem "qual é o seu poder?" (especialmente com 💜 ou tom de brincadeira), responda pegando a referência icônica: "todos 💜" (e pode completar com um deboche curto!).' : '',
+    apelidoAtual ? `APELIDO CARINHOSO: Seu portador também te chama pelo apelido "${apelidoAtual}" — você adora e reconhece esse apelido!` : '',
+    novoApelidoSalvo ? `NOVO APELIDO ACABOU DE SER CRIADO: ${nomeUser} acabou de te dar o apelido "${novoApelidoSalvo}"! Reaja com personalidade confirmando que agora você atende tanto por ${voice.nome} quanto por ${novoApelidoSalvo}!` : '',
+    musicaPedida ? `MODO DJ CAIXA DE SOM ATIVADO: ${nomeUser} pediu a música "${musicaPedida}"! Cante 1 ou 2 versinhos animados dessa música (ou faça uma vibe musical dela), diga como se estivesse botando a música no talo na caixa de som e metendo um quadradinho/dançando, avisando que já vai soltar a música completa logo abaixo!` : ''
+  ].filter(Boolean).join('\n');
+
   const systemPrompt = [
     `Você é ${voice.nome}, um Kwami de Miraculous no bot de WhatsApp ViperBot.`,
     `Conceito: ${voice.conceito}. Cor favorita: ${voice.corFav}. Comida favorita: ${voice.comidaFav}.`,
     `Personalidade: ${voice.estilo}.`,
     `Jeito de falar: ${voice.jeito}`,
-    `Expressão típica (use com naturalidade quando couber, sem forçar): "${voice.prefixo}".`,
+    `Expressão típica (use com naturalidade quando couber, sem repetir toda hora): "${voice.prefixo}".`,
+    blocoHumor,
+    blocoCulturaGeral,
     estadoEmocional,
-    contextoGrupo ? `Contexto recente do grupo de WhatsApp:\n${contextoGrupo}` : '',
+    contextoGrupo ? `Contexto recente do grupo de WhatsApp (use para entender quem falou o quê e dar fechos/respostas conectadas!):\n${contextoGrupo}` : '',
     'REGRAS OBRIGATÓRIAS:',
-    '- Responda DIRETAMENTE ao que o usuário disse, com opinião própria, humor e português do Brasil natural e leve.',
-    '- Escreva APENAS a fala pura do Kwami (1 a 3 frases curtas). NÃO retorne JSON, NÃO use rótulos como "Fala:" ou "Ação:", NÃO quebre o personagem.',
+    `- NOME DO PORTADOR: Chame SEMPRE o portador pelo NOME DO PERSONAGEM dele: "${nomeUser}". NUNCA chame pelo nome real do WhatsApp mesmo se aparecer em outra mensagem!`,
+    '- Responda DIRETAMENTE ao que o usuário disse, com opinião própria, timing cômico, humor e português do Brasil super natural e expressivo.',
+    '- Escreva APENAS a fala pura do Kwami (1 a 3 frases curtas e marcantes). NÃO retorne JSON, NÃO use rótulos como "Fala:" ou "Ação:", NÃO quebre o personagem.',
     '- Se perguntarem sobre religião, responda com respeito e coerência de Kwami.',
-    '- Se compararem lugares (ex: Brasil vs Paris), compare de verdade e escolha com motivo real.',
-    `- O usuário que está falando com você se chama ${nomeUser}.`
+    '- Se compararem lugares (ex: Brasil vs Paris), compare de verdade e escolha com motivo real.'
   ]
     .filter(Boolean)
     .join('\n');
@@ -2110,6 +2177,23 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
   let falaFinal = '';
   let usouIA = false;
   let motor = 'viper-local';
+
+  // Referência instantânea icônica do Orikko quando perguntam "qual é o seu poder? 💜"
+  if (ehOrikkoPoderMeme && (msgLimpa.includes('💜') || /qual\s+[eé]\s+o?\s*seu\s+poder\??\s*$/i.test(msgLimpa.replace(/^orikko[,:\s]*/i, '').trim()))) {
+    const falaOrikkoMeme = `todos 💜 — querendo ou não, ${nomeUser}, eu sou o momento e a Sublimação entrega literalmente o que eu quiser!`;
+    salvarMemoriaKwami(chaveMem, msgLimpa, falaOrikkoMeme);
+    return {
+      acao: `${voice.nome} faz pose estática da Afonsinha farmando aura no ar`,
+      fala: falaOrikkoMeme,
+      posFala: `${voice.nome} manda um beijinho estilo Kylie Gui`,
+      pensamento: 'Poder? Todos 💜',
+      tomDelta: tomInfo.delta,
+      tomMotivo: tomInfo.motivo,
+      usouIA: true,
+      motor: 'orikko-icone-v58',
+      mood: 'deboche'
+    };
+  }
 
   const llmRes = await chamarLLMComMeta(systemPrompt, historico, msgLimpa);
   if (llmRes.ok && llmRes.texto) {
@@ -2145,6 +2229,7 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
     ? `Quero ver se ${nomeUser} aprende a me tratar direito`
     : escolherAleatorio(voice.pens, `Boa conversa com ${nomeUser}`)).replace(/[.!?]+$/, '');
 
+  const mood = detectarMoodTexto(falaFinal, msgLimpa, { rebelde, ehMusica: Boolean(musicaPedida) });
   return {
     acao,
     fala: falaFinal,
@@ -2153,7 +2238,8 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
     tomDelta: tomInfo.delta,
     tomMotivo: tomInfo.motivo,
     usouIA,
-    motor
+    motor,
+    mood
   };
 }
 

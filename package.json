@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "57.3.0",
-  "description": "ViperBot v57.3 - Fix HTTP 429 limit:0 (gemini-4-carbon) com Blacklist 12h + Prioridade Flash-Lite/Flash/Gemma 3 Free Tier + Fix #00b4d8 corFav + Fix Pollen fala/roupa + botIAV23 !testaria v57",
+  "version": "58.0.0",
+  "description": "ViperBot v58.0 - Kwamis Floptok BR (180+ Memes), Manno'li Carioca, Orikko 'todos 💜', Tumblr/Kylie Gui, Apelidos Naturais, DJ Caixa de Som MP3, Voz PTT, Enquetes/Figs dos Kwamis, Nome RP Fixo & 5 Reacoes Dinamicas por Kwami",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
