@@ -8,13 +8,21 @@ const { resolverJidUnificado, acharOuMigrarRegistro, limparNumero, variantesNume
 const { decorarNatal, montarPlacaSimih, estilizarBoldItalic, aplicarFonte } = require('../utils/natal');
 const { gerarCardKwami } = require('../utils/graphics');
 const { enviarGifOuImagem } = require('../utils/gifHelper');
-const { gerarDialogoKwamiIA } = require('../utils/kwamiAI');
-const { getEmojiKwami } = require('../utils/kwamiAI');
+const { gerarDialogoKwamiIA, getEmojiKwami, descreverEstagioVinculo } = require('../utils/kwamiAI');
 const {
   obterApelidosKwami,
   salvarApelidoKwami,
   detectarPedidoApelidoNatural,
-  detectarPedidoMusicaNatural,
+  obterAprendizadosPortador,
+  salvarAprendizadoPortador,
+  extrairAprendizadoNatural,
+  obterPersonalidadeCustomKwami,
+  salvarPersonalidadeCustomKwami,
+  resetarPersonalidadeCustomKwami,
+  detectarPedidoMudancaPersonalidade,
+  detectarPedidoResetPersonalidade,
+  detectarAssuntoMusical,
+  limparTagMusicaDaFala,
   executarAcoesInterativasKwamiPosFala
 } = require('./kwamiInterativoV58');
 const { KWAMIS_DIR, KWAMIS_CUSTOM_DIR, limparMidiaCustomKwami, buscarMidiaKwami, enviarComMidiaKwami } = require('../utils/kwamiMedia');
@@ -547,6 +555,8 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
     saveDB('kwamis_users', kdbCheck);
   }
   const apelidosUsr = obterApelidosKwami(userId, kw.id);
+  const aprendizadoPortador = obterAprendizadosPortador(userId, kw.id);
+  const personalidadeCustom = obterPersonalidadeCustomKwami(userId, kw.id);
   const iaRes = await gerarDialogoKwamiIA(kw.id, `${chatJid}_${unifK}`, nomeOficial, mensagemUsuario, {
     rebelde: ehRebelde,
     vinculo: Number(regCheck?.vinculo ?? 55),
@@ -554,8 +564,16 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
     chatJid,
     apelidoKwami: apelidosUsr[0] || '',
     novoApelidoSalvo: optsExtra.novoApelidoSalvo || '',
-    musicaPedida: optsExtra.musicaPedida || ''
+    musicaPedida: optsExtra.musicaPedida || '',
+    ehAssuntoMusica: Boolean(optsExtra.ehAssuntoMusica || optsExtra.musicaPedida),
+    aprendizadoPortador,
+    personalidadeCustom,
+    mudouPersonalidade: optsExtra.mudouPersonalidade || '',
+    resetouPersonalidade: Boolean(optsExtra.resetouPersonalidade)
   });
+  const falaBrutaIA = iaRes.fala;
+  iaRes.fala = limparTagMusicaDaFala(iaRes.fala);
+  iaRes.falaBruta = falaBrutaIA;
   const nomeBonito = aplicarFonte(kw.nome, 'boldScript');
 
   // Atualiza vínculo automaticamente conforme o TOM da conversa avaliado pela IA!
@@ -574,7 +592,8 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
   const sinal = delta >= 0 ? `+${delta}%` : `${delta}%`;
   const iconeVinculo = delta > 0 ? '💚' : (delta < 0 ? '💔' : '◈');
   const avisoKwagatama = (antes < 100 && depois >= 100) ? ' │ ★ 100%! Use !kwagatama!' : '';
-  const rodapeVinculo = `${kw.nome} · ${iconeVinculo} Vínculo ${sinal} (${depois}%) — ${iaRes.tomMotivo || 'reagiu ao seu tom'}${avisoKwagatama}`;
+  const estagioV = descreverEstagioVinculo(depois);
+  const rodapeVinculo = `${kw.nome} · ${iconeVinculo} Vínculo ${sinal} (${depois}% · ${estagioV.icone} ${estagioV.titulo}) — ${iaRes.tomMotivo || 'reagiu ao seu tom'}${avisoKwagatama}`;
 
   let placa;
   if (kw.id === 'mannoli') {
@@ -721,22 +740,42 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
 
   const executarConversaKwamiCompleta = async (alvoKwId) => {
     const alvoKwObj = KWAMI_BY_ID.get(alvoKwId) || kwData.kwamis[0];
-    // 1. Detecta se o portador está dando um apelido novo pro Kwami (ex: "Orikko eu vou te apelidar de Ori okay?")
+    // 1. Apelido natural ("Orikko eu vou te apelidar de Ori okay?")
     const pedidoApelido = detectarPedidoApelidoNatural(texto);
     const novoApelidoSalvo = pedidoApelido ? salvarApelidoKwami(sender, alvoKwId, pedidoApelido) : '';
-    // 2. Detecta se pediu música / caixa de som / quadradinho!
-    const musicaPedida = detectarPedidoMusicaNatural(texto, alvoKwObj?.nome || '');
+
+    // 2. Aprendizado contínuo sobre o portador (NÃO muda a personalidade fixa!)
+    const fatoAprendido = extrairAprendizadoNatural(texto);
+    if (fatoAprendido) salvarAprendizadoPortador(sender, alvoKwId, fatoAprendido);
+
+    // 3. Mudança de personalidade SÓ se pedir explicitamente + Reset instantâneo!
+    let mudouPersonalidade = '';
+    let resetouPersonalidade = false;
+    if (detectarPedidoResetPersonalidade(texto)) {
+      resetarPersonalidadeCustomKwami(sender, alvoKwId);
+      resetouPersonalidade = true;
+    } else {
+      const novaPers = detectarPedidoMudancaPersonalidade(texto);
+      if (novaPers) {
+        mudouPersonalidade = salvarPersonalidadeCustomKwami(sender, alvoKwId, novaPers) || '';
+      }
+    }
+
+    // 4. Auto-DJ Musical: QUALQUER coisa a ver com música já prepara o MP3 completo!
+    const infoMus = detectarAssuntoMusical(texto, alvoKwObj?.nome || '');
 
     await sock.sendMessage(from, {
-      react: { text: musicaPedida ? '🔊' : getEmojiKwami(alvoKwId), key: msg.key }
+      react: { text: infoMus.ehMusica ? '🔊' : getEmojiKwami(alvoKwId), key: msg.key }
     }).catch(() => {});
 
     const { placa, kw, iaRes } = await montarFalaKwamiComIA(sender, pushName, texto, alvoKwId, from, {
       novoApelidoSalvo,
-      musicaPedida
+      musicaPedida: infoMus.query,
+      ehAssuntoMusica: infoMus.ehMusica,
+      mudouPersonalidade,
+      resetouPersonalidade
     });
 
-    // Coleta menções caso o usuário tenha marcado alguém (ex: "Orikko dá um fecho na @pessoa")
     const mencoesMsg = mUnw?.extendedTextMessage?.contextInfo?.mentionedJid || [];
     const sent = await enviarComMidiaKwami(sock, from, msg, kw.id, placa, null, {
       mood: iaRes?.mood || 'feliz',
@@ -747,7 +786,7 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
       if (msgIdParaKwami.size > 300) msgIdParaKwami.delete(msgIdParaKwami.keys().next().value);
     }
 
-    // 3. Dispara ações interativas extras reais (MP3 na caixa de som, áudio PTT, enquete, figurinha/brat, dado/sorteio, alimentação!)
+    // 5. Dispara ações interativas reais (MP3 completo pra qualquer música, voz PTT, enquete, figurinha/brat, dado/sorteio, alimentação!)
     executarAcoesInterativasKwamiPosFala({
       sock,
       from,
@@ -755,8 +794,10 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
       sender,
       kw,
       falaKwami: iaRes?.fala || '',
+      falaBruta: iaRes?.falaBruta || iaRes?.fala || '',
       textoUsuario: texto,
-      musicaPedida,
+      musicaPedida: infoMus.query,
+      ehAssuntoMusica: infoMus.ehMusica,
       mood: iaRes?.mood || 'feliz'
     }).catch(() => {});
 

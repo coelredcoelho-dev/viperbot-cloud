@@ -1360,7 +1360,7 @@ async function chamarLLMReal(systemPrompt, historicoMsgs = [], userMessage = '')
 }
 
 // ============================================================================
-// 9. AVALIADOR DE TOM E VÍNCULO REALISTA (EXPORT #8)
+// 9. AVALIADOR DE TOM E VÍNCULO REALISTA v59 (ANTI-FARM, NUANCE & ESTÁGIOS!)
 // ============================================================================
 
 function normalizarTexto(str) {
@@ -1372,62 +1372,130 @@ function normalizarTexto(str) {
     .trim();
 }
 
-const REGEX_CRUELDADE = /\b(odeio|te odeio|cala a boca|cale a boca|lixo|inutil|idiota|burro|burra|imbecil|otario|otaria|vai se foder|vsf|fdp|desgracado|desgracada|arrombado|merda|nojento|nojenta|morre|some daqui|te odeio muito|vai pro inferno|escroto|ridiculo|verme)\b/i;
-const REGEX_FRIEZA = /\b(tanto faz|nao ligo|to nem ai|foda-se|fodase|chato|chata|irritante|para de falar|sai fora|me deixa|aff|que saco|preguica de voce|ninguem perguntou)\b/i;
-const REGEX_CARINHO = /\b(amo voce|te amo|adoro voce|te adoro|fofo|fofa|lindo|linda|obrigado|obrigada|valeu|tmj|melhor kwami|gosto muito de voce|meu parceiro|minha parceira|carinho|abraco|biscoito|cookie|queijo|camembert|nectar|manga|maca|uva|cenoura|toma comida|toma um|voce e incrivel|voce e demais|parabens)\b/i;
-const REGEX_DESCULPA = /\b(desculpa|desculpe|me perdoa|perdao|foi mal|nao quis ofender|errei com voce|sinto muito)\b/i;
+const REGEX_CRUELDADE = /\b(odeio|te odeio|cala a boca|cale a boca|lixo|inutil|idiota|burro|burra|imbecil|otario|otaria|vai se foder|vsf|fdp|desgracado|desgracada|arrombado|merda|nojento|nojenta|morre|some daqui|te odeio muito|vai pro inferno|escroto|ridiculo|verme|vai tomar no cu|vtnc|cala boca)\b/i;
+const REGEX_MANDAO = /\b(beije meus pes|beija meus pes|obedece|obedeca|voce e meu servo|vc e meu servo|meu escravo|minha escrava|mando em voce|eu mando|faz logo|anda logo|cala a boca|fica quieto|fica quieta|quieto agora|quieta agora|voce tem que me obedecer|te ordeno)\b/i;
+const REGEX_FRIEZA = /\b(tanto faz|nao ligo|to nem ai|foda-se|fodase|chato|chata|irritante|para de falar|sai fora|me deixa|aff|que saco|preguica de voce|ninguem perguntou|nao te perguntei|tanto faz voce)\b/i;
+const REGEX_CARINHO = /\b(amo voce|te amo|adoro voce|te adoro|fofo|fofa|lindo|linda|obrigado|obrigada|valeu|tmj|melhor kwami|gosto muito de voce|meu parceiro|minha parceira|carinho|abraco|voce e incrivel|voce e demais|parabens|voce e perfeito|voce e perfeita|que saudade|confio em voce|meu amor|meu anjo|icone|lenda|arrasa|serviu)\b/i;
+const REGEX_COMIDA_VINC = /\b(toma (um |uma )?(churrasco|milho|cookie|queijo|camembert|nectar|caipirinha|maca|uva|cenoura|comida|lanche|mel|bolo|manga|doce|biscoito|agua|cha)|trouxe (comida|churrasco|queijo|cookie|milho|nectar|doce))\b/i;
+const REGEX_DESCULPA = /\b(desculpa|desculpe|me perdoa|perdao|foi mal|nao quis ofender|errei com voce|sinto muito|me arrependi|vacilei)\b/i;
+const REGEX_ENGAJAMENTO = /\b(como voce ta|como vc ta|tudo bem|como foi seu dia|o que voce acha|oq voce acha|qual sua|qual e sua|vamos ouvir|bota|toca|canta|musica|apelidar|apelido|lembra que|nao esquece|me conta|me ajuda|eu amo|eu gosto|meu sonho|o que voce prefere)\b/i;
 
-function avaliarTomMensagem(msg, _kwId = 'sass', _opts = {}) {
+// Controle anti-farm em RAM (por chaveMem): evita spammar "te amo" 10x em 10s para farmar 100%!
+const bondCooldownMap = new Map(); // chaveMem -> { ultimoCarinhoTs, carinhosNoMin, ultimaConversaGainTs, ultimaComidaTs }
+
+function descreverEstagioVinculo(vinculo) {
+  const v = Math.max(0, Math.min(100, Number(vinculo) || 0));
+  if (v < 30) return { icone: '💢', titulo: 'Rebelde' };
+  if (v < 50) return { icone: '🫧', titulo: 'Desconfiado' };
+  if (v < 70) return { icone: '✨', titulo: 'Parceiros' };
+  if (v < 90) return { icone: '🩵', titulo: 'Melhores Amigos' };
+  if (v < 100) return { icone: '💎', titulo: 'Sintonia Pura' };
+  return { icone: '👑', titulo: 'Alma Gêmea' };
+}
+
+function avaliarTomMensagem(msg, _kwId = 'sass', opts = {}) {
   const norm = normalizarTexto(msg);
   if (!norm) {
-    return { delta: 0, tipoTom: 'neutro', motivo: 'Mensagem neutra' };
+    return { delta: 0, tipoTom: 'neutro', motivo: 'conversa tranquila' };
   }
 
-  // Checa ofensa pesada/crueldade primeiro
+  const agora = Date.now();
+  const chave = String(opts.chaveMem || 'global');
+  const vinculoAtual = typeof opts.vinculo === 'number' ? opts.vinculo : 55;
+  const st = bondCooldownMap.get(chave) || {
+    ultimoCarinhoTs: 0,
+    carinhosNoMin: 0,
+    ultimaConversaGainTs: 0,
+    ultimaComidaTs: 0
+  };
+  if (agora - st.ultimoCarinhoTs > 60000) st.carinhosNoMin = 0;
+
+  // 1. Ofensa pesada / crueldade -> queda forte (-6 a -10)
   const matchesCruel = norm.match(new RegExp(REGEX_CRUELDADE.source, 'gi')) || [];
   if (matchesCruel.length > 0) {
-    const penalidade = Math.max(-10, -4 - (matchesCruel.length - 1) * 3);
+    const penalidade = Math.max(-10, -6 - (matchesCruel.length - 1) * 2);
     return {
       delta: penalidade,
       tipoTom: 'grosseria',
-      motivo: 'Grosseria ou ofensa direta ao Kwami'
+      motivo: 'ficou muito magoado com a ofensa'
     };
   }
 
-  // Desculpas sinceras sobem bem o vínculo
+  // 2. Desculpa sincera -> recupera confiança de verdade (+4 a +6 se estava magoado, +2 se já está de boa)
   if (REGEX_DESCULPA.test(norm)) {
+    const bonus = vinculoAtual < 45 ? 6 : (vinculoAtual < 70 ? 4 : 2);
     return {
-      delta: 4,
+      delta: bonus,
       tipoTom: 'desculpa',
-      motivo: 'Pedido de desculpas sincero'
+      motivo: vinculoAtual < 45 ? 'aceitou seu pedido de desculpas e aliviou a mágoa' : 'valorizou sua sinceridade'
     };
   }
 
-  // Frieza / desprezo leve
+  // 3. Tom mandão / arrogante (ex: "beije meus pés", "obedece", "meu servo") -> queda realista (-2 a -3)
+  if (REGEX_MANDAO.test(norm)) {
+    return {
+      delta: -3,
+      tipoTom: 'mandao',
+      motivo: 'não gostou nada do tom mandão'
+    };
+  }
+
+  // 4. Frieza / desprezo -> queda leve (-2)
   if (REGEX_FRIEZA.test(norm)) {
     return {
       delta: -2,
       tipoTom: 'frieza',
-      motivo: 'Frieza ou desinteresse na conversa'
+      motivo: 'achou seu jeito meio seco e distante'
     };
   }
 
-  // Carinho, elogio ou oferta de comida
-  const matchesCarinho = norm.match(new RegExp(REGEX_CARINHO.source, 'gi')) || [];
-  if (matchesCarinho.length > 0 || /[❤️💖💕🥰😍🤗]/.test(String(msg || ''))) {
-    const bonus = Math.min(5, 2 + Math.max(0, matchesCarinho.length - 1));
+  // 5. Oferecer comida / churrasco / lanche -> +3% (1x a cada 15 min) ou +1%
+  if (REGEX_COMIDA_VINC.test(norm)) {
+    const podeGrande = (agora - st.ultimaComidaTs) > 15 * 60 * 1000;
+    st.ultimaComidaTs = agora;
+    bondCooldownMap.set(chave, st);
     return {
-      delta: bonus,
-      tipoTom: 'carinho',
-      motivo: 'Carinho, gratidão ou cuidado com o Kwami'
+      delta: podeGrande ? 3 : 1,
+      tipoTom: 'comida',
+      motivo: podeGrande ? 'amou o lanche que você trouxe!' : 'adorou a lembrança gostosa'
     };
   }
 
-  // Mensagens neutras SEMPRE dão delta 0
+  // 6. Carinho genuíno / elogio / apoio -> +2 a +4 com anti-farm progressivo!
+  const matchesCarinho = norm.match(new RegExp(REGEX_CARINHO.source, 'gi')) || [];
+  const temEmojiCarinho = /[❤️💖💕🥰😍🤗🩵💜]/.test(String(msg || ''));
+  if (matchesCarinho.length > 0 || (temEmojiCarinho && norm.length >= 12)) {
+    st.carinhosNoMin += 1;
+    st.ultimoCarinhoTs = agora;
+    bondCooldownMap.set(chave, st);
+    if (st.carinhosNoMin >= 4) {
+      return { delta: 0, tipoTom: 'carinho', motivo: 'sorriu com seu carinho (já recebeu vários mimos agora!)' };
+    }
+    const baseBonus = st.carinhosNoMin === 1 ? (matchesCarinho.length >= 2 ? 4 : 3) : (st.carinhosNoMin === 2 ? 2 : 1);
+    return {
+      delta: baseBonus,
+      tipoTom: 'carinho',
+      motivo: baseBonus >= 3 ? 'ficou radiante com o seu carinho!' : 'adorou o elogio sincero'
+    };
+  }
+
+  // 7. Conversa engajada / música / apelido / contar coisas pessoais -> +1% a cada 2 min de papo real!
+  const ehEngajada = REGEX_ENGAJAMENTO.test(norm) || norm.length >= 34;
+  if (ehEngajada && (agora - st.ultimaConversaGainTs > 2 * 60 * 1000)) {
+    st.ultimaConversaGainTs = agora;
+    bondCooldownMap.set(chave, st);
+    return {
+      delta: 1,
+      tipoTom: 'conexao',
+      motivo: 'curtiu muito a resenha e ficou mais próximo de você'
+    };
+  }
+
+  // 8. Conversa rápida / neutra
   return {
     delta: 0,
     tipoTom: 'neutro',
-    motivo: 'Conversa cotidiana neutra'
+    motivo: 'conversa cotidiana (vínculo estável)'
   };
 }
 
@@ -2122,7 +2190,7 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
   const chatJid = opts.chatJid || '';
 
   const chaveMem = `${String(userId || 'anon')}_${voice.id}`;
-  const tomInfo = avaliarTomMensagem(msgLimpa, voice.id, { chaveMem });
+  const tomInfo = avaliarTomMensagem(msgLimpa, voice.id, { chaveMem, vinculo });
   const historico = carregarMemoriaKwami(chaveMem);
   const contextoGrupo = await obterContextoGrupoSeguro(chatJid);
 
@@ -2136,6 +2204,11 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
   const apelidoAtual = String(opts.apelidoKwami || '').trim();
   const novoApelidoSalvo = String(opts.novoApelidoSalvo || '').trim();
   const musicaPedida = String(opts.musicaPedida || '').trim();
+  const ehAssuntoMusica = Boolean(opts.ehAssuntoMusica || musicaPedida);
+  const aprendizadoPortador = Array.isArray(opts.aprendizadoPortador) ? opts.aprendizadoPortador.filter(Boolean).slice(-15) : [];
+  const personalidadeCustom = String(opts.personalidadeCustom || '').trim();
+  const mudouPersonalidade = String(opts.mudouPersonalidade || '').trim();
+  const resetouPersonalidade = Boolean(opts.resetouPersonalidade);
   const ehOrikkoPoderMeme = voice.id === 'orikko' && /\b(qual|quais)\b.*\b(poder|poderes)\b/i.test(normalizarTexto(msgLimpa));
 
   const blocoHumor = ehFloptokAlto
@@ -2151,7 +2224,21 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
     voice.id === 'orikko' ? 'REFERÊNCIA OBRIGATÓRIA DO ORIKKO: Se perguntarem "qual é o seu poder?" (especialmente com 💜 ou tom de brincadeira), responda pegando a referência icônica: "todos 💜" (e pode completar com um deboche curto!).' : '',
     apelidoAtual ? `APELIDO CARINHOSO: Seu portador também te chama pelo apelido "${apelidoAtual}" — você adora e reconhece esse apelido!` : '',
     novoApelidoSalvo ? `NOVO APELIDO ACABOU DE SER CRIADO: ${nomeUser} acabou de te dar o apelido "${novoApelidoSalvo}"! Reaja com personalidade confirmando que agora você atende tanto por ${voice.nome} quanto por ${novoApelidoSalvo}!` : '',
-    musicaPedida ? `MODO DJ CAIXA DE SOM ATIVADO: ${nomeUser} pediu a música "${musicaPedida}"! Cante 1 ou 2 versinhos animados dessa música (ou faça uma vibe musical dela), diga como se estivesse botando a música no talo na caixa de som e metendo um quadradinho/dançando, avisando que já vai soltar a música completa logo abaixo!` : ''
+    ehAssuntoMusica
+      ? `MODO DJ CAIXA DE SOM ATIVADO: ${nomeUser} falou sobre música${musicaPedida ? ` ("${musicaPedida}")` : ''}! Cante 1 ou 2 versinhos animados dessa música (ou escolha um hit famoso que combine com a vibe), narre com animação que colocou na caixa de som no talo e meteu um quadradinho, avisando que já vai soltar o MP3 completo abaixo! OBRIGATÓRIO: termine sua fala com a tag exata [🎵 Nome Real da Música - Artista] para o bot baixar e mandar o MP3 certo!`
+      : '',
+    aprendizadoPortador.length
+      ? `MEMÓRIAS QUE VOCÊ JÁ APRENDEU COM ${nomeUser.toUpperCase()} (use naturalmente quando fizer sentido, SEM mudar sua personalidade fixa!):\n- ${aprendizadoPortador.join('\n- ')}`
+      : '',
+    personalidadeCustom
+      ? `⚠️ PERSONALIDADE PERSONALIZADA PEDIDA EXPLICITAMENTE POR ${nomeUser.toUpperCase()}: Adote temporariamente este estilo pedido pelo seu portador: "${personalidadeCustom}" (até ele pedir para voltar ao normal).`
+      : 'PERSONALIDADE FIXA PROTEGIDA: Mesmo aprendendo fatos e gostos do seu portador, MANTENHA 100% sua personalidade original fixa (só muda se o portador pedir explicitamente).',
+    mudouPersonalidade
+      ? `${nomeUser} ACABOU DE PEDIR para mudar sua personalidade para "${mudouPersonalidade}" — reaja já entrando nesse novo jeitinho e avise que se quiser voltar ao normal basta usar !resetpersonalidade!`
+      : '',
+    resetouPersonalidade
+      ? `${nomeUser} ACABOU DE RESETAR sua personalidade de volta ao original! Comemore voltando 100% ao seu jeitinho clássico de sempre!`
+      : ''
   ].filter(Boolean).join('\n');
 
   const systemPrompt = [
@@ -2229,7 +2316,7 @@ async function gerarDialogoKwamiIA(kwamiId, userId, pushName, mensagemUsuario, o
     ? `Quero ver se ${nomeUser} aprende a me tratar direito`
     : escolherAleatorio(voice.pens, `Boa conversa com ${nomeUser}`)).replace(/[.!?]+$/, '');
 
-  const mood = detectarMoodTexto(falaFinal, msgLimpa, { rebelde, ehMusica: Boolean(musicaPedida) });
+  const mood = detectarMoodTexto(falaFinal, msgLimpa, { rebelde, ehMusica: Boolean(ehAssuntoMusica) });
   return {
     acao,
     fala: falaFinal,
@@ -2496,5 +2583,6 @@ module.exports = {
   salvarChaveIA,
   lerApiConfigVivo,
   sintetizarViaWebInstantanea,
-  diagnosticarMotorIA
+  diagnosticarMotorIA,
+  descreverEstagioVinculo
 };

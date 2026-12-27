@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "58.0.0",
-  "description": "ViperBot v58.0 - Kwamis Floptok BR (180+ Memes), Manno'li Carioca, Orikko 'todos 💜', Tumblr/Kylie Gui, Apelidos Naturais, DJ Caixa de Som MP3, Voz PTT, Enquetes/Figs dos Kwamis, Nome RP Fixo & 5 Reacoes Dinamicas por Kwami",
+  "version": "59.0.0",
+  "description": "ViperBot v59.0 - Auto-Cura Bad MAC 1:1/@lid Sem Derrubar Bot, 135 Imagens Reais (27 Kwamis x 5 Reacoes), Vinculo Realista c/ Estagios e Anti-Farm, Auto-DJ MP3 p/ Qualquer Musica & Aprendizado c/ Portador + Personalidade Fixa/Reset",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

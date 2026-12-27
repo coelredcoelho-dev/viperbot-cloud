@@ -108,7 +108,7 @@ const CATEGORIAS = [
   // === NOVA CATEGORIA v58 · KWAMIS FLOPTOK, APELIDOS, DJ & 5 REAÇÕES ===
   {
     cmd: 'menukwami58',
-    nome: 'Kwamis Interativos v58 · Floptok, DJ & 5 Reações',
+    nome: 'Kwamis Interativos v59 · Floptok, DJ & 5 Reações',
     sub: '!apelidokwami, !rankkwamis, !rankfloptok, !floptok, !setreacaokwami, !verreacoeskwami & !ideiaskwami!',
     lista: ALL_KWAMI_INTERATIVO_V58_COMMANDS
   },
@@ -720,7 +720,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `┏━────╯⌬╰────━┓`,
     `*┣━━「 🕯️ 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 」*`,
     `┃`,
-    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿58.0 ꒱`,
+    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿59.0 ꒱`,
     `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
     `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
     `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,

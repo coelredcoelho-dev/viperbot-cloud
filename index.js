@@ -45,12 +45,82 @@ const readline = require('readline');
 
 const { iniciarApi } = require('./api/server');
 const { botState } = require('./utils/botState');
+
+// ============================================================================
+// AUTO-CURA CIRÚRGICA DE `Bad MAC` EM SESSÕES 1:1 / @LID (v59.0)
+// Corrige o bug do print: `Session error: Error: Bad MAC ... at async 2242694357027.0`
+// Apaga SOMENTE o arquivo `session-<id>.json` corrompido (disco + Supabase) sem derrubar o bot!
+// ============================================================================
+const _origConsoleError = console.error.bind(console);
+const _badMacPorSessao = new Map();   // sessionId -> timestamps[]
+const _badMacCuraCd = new Map();      // sessionId -> lastHealTs
+let _badMacGlobalTs = [];
+let _badMacGlobalHealCd = 0;
+
+function _tratarBadMacLibsignal(textoLog) {
+  if (!textoLog || !/(?:Bad MAC|Invalid PreKey ID|No matching sessions|decryptWithSessions)/i.test(textoLog)) return;
+  const agora = Date.now();
+  _badMacGlobalTs.push(agora);
+  _badMacGlobalTs = _badMacGlobalTs.filter(t => agora - t < 120000);
+
+  // Extrai o ID exato da sessão Signal corrompida (ex: "2242694357027.0" ou "5521999999999.0")
+  const mSess = textoLog.match(/\b(\d{8,20})(?:\.(\d+))?\b/);
+  if (mSess) {
+    const baseNum = mSess[1];
+    const sessKey = mSess[2] !== undefined ? `${baseNum}.${mSess[2]}` : baseNum;
+    let arr = _badMacPorSessao.get(sessKey) || [];
+    arr.push(agora);
+    arr = arr.filter(t => agora - t < 120000);
+    _badMacPorSessao.set(sessKey, arr);
+
+    const ultCura = _badMacCuraCd.get(sessKey) || 0;
+    if (arr.length >= 2 && (agora - ultCura > 4 * 60 * 1000)) {
+      _badMacCuraCd.set(sessKey, agora);
+      _badMacPorSessao.set(sessKey, []);
+      try {
+        const authDir = path.join(__dirname, 'auth_info');
+        let rem = 0;
+        if (fs.existsSync(authDir)) {
+          for (const arq of fs.readdirSync(authDir)) {
+            if (arq.startsWith('session-') && (arq.includes(sessKey) || arq.includes(baseNum))) {
+              try { fs.unlinkSync(path.join(authDir, arq)); rem++; } catch {}
+              try { deletarChave(`auth:${arq}`).catch(() => {}); } catch {}
+            }
+          }
+        }
+        console.log(`🩺 [AUTO-CURA BAD MAC 1:1 v59] Sessão corrompida ${sessKey} limpa (${rem} arquivo(s) disco+Supabase — creds.json preservado!).`);
+      } catch {}
+    }
+  }
+
+  // Failsafe global: se acumulou 8+ Bad MAC em 2 min E o bot não recebeu nenhuma mensagem válida nos últimos 90s -> limpa Signal e reconecta!
+  const ultValida = botState.ultimaMensagemEm ? new Date(botState.ultimaMensagemEm).getTime() : 0;
+  const semMsgValida = ultValida ? (agora - ultValida) : 120000;
+  if (_badMacGlobalTs.length >= 8 && semMsgValida > 90 * 1000 && (agora - _badMacGlobalHealCd > 15 * 60 * 1000)) {
+    _badMacGlobalHealCd = agora;
+    _badMacGlobalTs = [];
+    console.log('🩺 [AUTO-CURA BAD MAC GLOBAL v59] Explosão de Bad MAC sem mensagens válidas — limpando chaves Signal e reconectando sem apagar creds.json!');
+    if (typeof botState.limparBadMacFn === 'function') {
+      botState.limparBadMacFn().catch(() => {});
+    }
+  }
+}
+
+console.error = (...args) => {
+  try {
+    const joined = args.map(a => (a instanceof Error ? `${a.message}\n${a.stack || ''}` : String(a ?? ''))).join(' ');
+    _tratarBadMacLibsignal(joined);
+  } catch {}
+  return _origConsoleError(...args);
+};
+
 const {
   restaurarNuvemSeAtivo,
   sincronizarAuthParaNuvem,
   backupCompletoNuvem,
   limparSessaoNuvem,
   limparChavesBadMacNuvem,
+  deletarChave,
   iniciarRotinaCloud24h
 } = require('./utils/cloudStorage');
 const { ensureSoundStickerEncoderPatch } = require('./utils/soundSticker');
@@ -706,7 +776,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperBot v58.0 IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperBot v59.0 IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }

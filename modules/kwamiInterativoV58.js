@@ -10,12 +10,20 @@ const {
   MOODS_ORDEM,
   SLOT_PARA_MOOD,
   salvarReacaoCustomKwami,
-  gerarFotoReacaoKwamiV58
+  gerarFotoReacaoKwamiV58,
+  listarTodasReacoesKwami
 } = require('../utils/kwamiReacoesV58');
 const floptokData = require('../data/floptok_interativo_v58.json');
 
 const ALL_KWAMI_INTERATIVO_V58_COMMANDS = [
+  // Apelidos
   'apelidokwami', 'apelidoskwami', 'removerapelidokwami',
+  // Aprendizado com o Portador (sem mudar personalidade!)
+  'ensinarkwami', 'memoriakwami', 'oqueaprendeu', 'esquecermemoria', 'resetaprendizado',
+  // Personalidade Fixa -> Mudança Explícita + Reset de Segurança!
+  'mudarpersonalidade', 'personalidadekwami', 'editarperfilkwami',
+  'resetpersonalidade', 'resetarpersonalidade', 'voltarpersonalidade', 'personalidadepadrao',
+  // Rankings, Floptok & 5 Reações
   'rankkwamis', 'rankidadekwamis', 'rankfloptok',
   'kwamimemes', 'floptok', 'setreacaokwami', 'verreacoeskwami',
   'ideiaskwami', 'kwamiinterativo'
@@ -25,19 +33,18 @@ function norm(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 }
 
-// =========================================================================
-// 1. SISTEMA DE APELIDOS PERSONALIZADOS PARA KWAMIS (VIA CHAT OU COMANDO!)
-// =========================================================================
-function chaveApelido(userId, kwamiId) {
+function chaveUserKwami(userId, kwamiId) {
   const unif = resolverJidUnificado(userId) || userId;
   return `${unif}::${String(kwamiId || '').toLowerCase().trim()}`;
 }
 
+// =========================================================================
+// 1. APELIDOS PERSONALIZADOS DOS KWAMIS
+// =========================================================================
 function obterApelidosKwami(userId, kwamiId) {
   const db = loadDB('kwami_apelidos_v58', {});
-  const k = chaveApelido(userId, kwamiId);
-  const lista = Array.isArray(db[k]) ? db[k] : [];
-  return lista.filter(Boolean);
+  const lista = db[chaveUserKwami(userId, kwamiId)];
+  return Array.isArray(lista) ? lista.filter(Boolean) : [];
 }
 
 function salvarApelidoKwami(userId, kwamiId, apelidoRaw) {
@@ -50,12 +57,12 @@ function salvarApelidoKwami(userId, kwamiId, apelidoRaw) {
   if (!n || n.length < 2) return null;
 
   const db = loadDB('kwami_apelidos_v58', {});
-  const k = chaveApelido(userId, kwamiId);
+  const k = chaveUserKwami(userId, kwamiId);
   const atual = Array.isArray(db[k]) ? db[k] : [];
   if (!atual.some(a => norm(a).replace(/[^a-z0-9]/g, '') === n)) {
     atual.push(limpo);
   }
-  db[k] = atual.slice(-5); // Até 5 apelidos ativos por Kwami!
+  db[k] = atual.slice(-5);
   saveDB('kwami_apelidos_v58', db);
   return limpo;
 }
@@ -64,7 +71,7 @@ function removerApelidoKwami(userId, kwamiId, apelidoRaw) {
   const alvo = norm(apelidoRaw).replace(/[^a-z0-9]/g, '');
   if (!alvo) return false;
   const db = loadDB('kwami_apelidos_v58', {});
-  const k = chaveApelido(userId, kwamiId);
+  const k = chaveUserKwami(userId, kwamiId);
   const atual = Array.isArray(db[k]) ? db[k] : [];
   const filtrada = atual.filter(a => norm(a).replace(/[^a-z0-9]/g, '') !== alvo);
   if (filtrada.length === atual.length) return false;
@@ -73,10 +80,6 @@ function removerApelidoKwami(userId, kwamiId, apelidoRaw) {
   return true;
 }
 
-/**
- * Detecta se o portador está dando um apelido ao Kwami em conversa natural:
- * Ex: "Orikko eu vou te apelidar de Ori okay?" / "Sass posso te chamar de Sassinho?" / "Manno'li seu apelido agora é Manno"
- */
 function detectarPedidoApelidoNatural(texto) {
   const s = String(texto || '').trim();
   const padroes = [
@@ -96,39 +99,214 @@ function detectarPedidoApelidoNatural(texto) {
 }
 
 // =========================================================================
-// 2. DETECTORES DE AÇÕES INTERATIVAS NATURAIS NA CONVERSA COM O KWAMI!
+// 2. SISTEMA DE APRENDIZADO CONTÍNUO COM O PORTADOR (SEM MUDAR PERSONALIDADE!)
 // =========================================================================
-function detectarPedidoMusicaNatural(texto, kwNome = '') {
+function obterAprendizadosPortador(userId, kwamiId) {
+  const db = loadDB('kwami_aprendizado_portador_v59', {});
+  const arr = db[chaveUserKwami(userId, kwamiId)];
+  return Array.isArray(arr) ? arr.filter(Boolean) : [];
+}
+
+function salvarAprendizadoPortador(userId, kwamiId, fatoRaw) {
+  const fato = String(fatoRaw || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+  if (fato.length < 4) return null;
+  const db = loadDB('kwami_aprendizado_portador_v59', {});
+  const k = chaveUserKwami(userId, kwamiId);
+  const atual = Array.isArray(db[k]) ? db[k] : [];
+  const fNorm = norm(fato);
+  if (!atual.some(x => norm(x) === fNorm || norm(x).includes(fNorm))) {
+    atual.push(fato);
+  }
+  db[k] = atual.slice(-25); // Até 25 memórias pessoais por portador+Kwami!
+  saveDB('kwami_aprendizado_portador_v59', db);
+  return fato;
+}
+
+function removerAprendizadoPortador(userId, kwamiId, alvoRaw) {
+  const db = loadDB('kwami_aprendizado_portador_v59', {});
+  const k = chaveUserKwami(userId, kwamiId);
+  const atual = Array.isArray(db[k]) ? db[k] : [];
+  if (!atual.length) return false;
+  const num = Number(alvoRaw);
+  if (!isNaN(num) && num >= 1 && num <= atual.length) {
+    atual.splice(num - 1, 1);
+    db[k] = atual;
+    saveDB('kwami_aprendizado_portador_v59', db);
+    return true;
+  }
+  const nAlvo = norm(alvoRaw);
+  const filt = atual.filter(x => !norm(x).includes(nAlvo));
+  if (filt.length === atual.length) return false;
+  db[k] = filt;
+  saveDB('kwami_aprendizado_portador_v59', db);
+  return true;
+}
+
+function resetarAprendizadoPortador(userId, kwamiId) {
+  const db = loadDB('kwami_aprendizado_portador_v59', {});
+  const k = chaveUserKwami(userId, kwamiId);
+  delete db[k];
+  saveDB('kwami_aprendizado_portador_v59', db);
+}
+
+/**
+ * Aprende automaticamente fatos/gostos que o portador revela durante a conversa normal
+ * (NUNCA altera a personalidade do Kwami — só guarda memórias sobre o portador!).
+ */
+function extrairAprendizadoNatural(texto) {
+  const s = String(texto || '').trim();
+  if (s.length < 8 || s.includes('?')) return null;
+
+  // Pedido explícito de memória: "lembra que ...", "não esquece que ...", "guarda que ..."
+  const mExp = s.match(/(?:lembra que|lembre que|n[aã]o esquece que|n[aã]o esque[cç]a que|guarda na mem[oó]ria que|anota que)\s+([^.!?\n]{4,115})/i);
+  if (mExp && mExp[1]) return mExp[1].trim();
+
+  // Preferências / gostos / fatos pessoais naturais do portador
+  const padroesAuto = [
+    /\b(eu amo [a-zà-ÿ0-9\s,'-]{3,55})/i,
+    /\b(eu adoro [a-zà-ÿ0-9\s,'-]{3,55})/i,
+    /\b(eu odeio [a-zà-ÿ0-9\s,'-]{3,55})/i,
+    /\b(eu gosto (?:muito )?de [a-zà-ÿ0-9\s,'-]{3,55})/i,
+    /\b(minha (?:cor|comida|m[uú]sica|banda|cantora|cantor|s[eé]rie|filme|anime|mat[eé]ria) favorita [eé] [a-zà-ÿ0-9\s,'-]{2,55})/i,
+    /\b(meu (?:jogo|time|filme|anime|melhor amigo|cantor|artista|sonho|hobby) favorito [eé] [a-zà-ÿ0-9\s,'-]{2,55})/i,
+    /\b(eu tor[cç]o pro [a-zà-ÿ0-9\s'-]{2,40})/i,
+    /\b(meu anivers[aá]rio [eé] [a-zà-ÿ0-9\s\/-]{3,35})/i
+  ];
+  for (const rx of padroesAuto) {
+    const m = s.match(rx);
+    if (m && m[1]) {
+      const cap = m[1].trim();
+      // Ignora frases direcionadas ao próprio Kwami ("eu amo você", "eu odeio você")
+      if (/\b(voce|voc[eê]|vc|tu)\b/i.test(cap)) continue;
+      return `O portador disse: "${cap}"`;
+    }
+  }
+  return null;
+}
+
+// =========================================================================
+// 3. PERSONALIDADE FIXA -> SÓ MUDA SE PEDIR EXPLICITAMENTE + RESET DE SEGURANÇA!
+// =========================================================================
+function obterPersonalidadeCustomKwami(userId, kwamiId) {
+  const db = loadDB('kwami_personalidade_custom_v59', {});
+  const reg = db[chaveUserKwami(userId, kwamiId)];
+  return reg?.descricao ? String(reg.descricao).trim() : '';
+}
+
+function salvarPersonalidadeCustomKwami(userId, kwamiId, descricao) {
+  const limpo = String(descricao || '').replace(/\s+/g, ' ').trim().slice(0, 260);
+  if (limpo.length < 4) return null;
+  const db = loadDB('kwami_personalidade_custom_v59', {});
+  db[chaveUserKwami(userId, kwamiId)] = { descricao: limpo, em: Date.now() };
+  saveDB('kwami_personalidade_custom_v59', db);
+  return limpo;
+}
+
+function resetarPersonalidadeCustomKwami(userId, kwamiId) {
+  const db = loadDB('kwami_personalidade_custom_v59', {});
+  const k = chaveUserKwami(userId, kwamiId);
+  const tinha = Boolean(db[k]);
+  delete db[k];
+  saveDB('kwami_personalidade_custom_v59', db);
+  return tinha;
+}
+
+function detectarPedidoMudancaPersonalidade(texto) {
+  const s = String(texto || '').trim();
+  const padroes = [
+    /(?:muda|mude|altera|altere|troca|troque|transforma|transforme)\s+(?:a\s+)?sua\s+personalidade\s+(?:para|pra|em)\s+([^.!?\n]{4,180})/i,
+    /(?:quero que|queria que)\s+(?:a\s+)?sua\s+personalidade\s+(?:agora\s+)?seja\s+([^.!?\n]{4,180})/i
+  ];
+  for (const rx of padroes) {
+    const m = s.match(rx);
+    if (m && m[1]) {
+      const desc = m[1].trim();
+      if (!/^(normal|padrao|padr[aã]o|original|antiga)$/i.test(norm(desc))) return desc;
+    }
+  }
+  return null;
+}
+
+function detectarPedidoResetPersonalidade(texto) {
+  const low = norm(texto);
+  return /(?:reseta|resetar|volta|voltar|restaura|restaurar|desfaz|desfazer).{0,25}personalidade|personalidade.{0,20}(?:ao normal|original|padrao|de antes|de fabrica)/i.test(low);
+}
+
+// =========================================================================
+// 4. AUTO-DJ MUSICAL TURBO (QUALQUER COISA A VER COM MÚSICA MANDA MP3!)
+// =========================================================================
+const PLAYLIST_CURADA_KWAMI = {
+  mannoli: ['Exaltasamba Tá Vendo Aquela Lua', 'Sorriso Maroto Sinais', 'Ludmilla Maldivas', 'Anitta Vai Malandra', 'Fundo de Quintal O Show Tem Que Continuar'],
+  orikko:  ['Lady Gaga Bad Romance', 'Beyonce Crazy In Love', 'Anitta Envolver', 'Gloria Groove Bonekinha', 'Pabllo Vittar K.O.'],
+  sass:    ['Lana Del Rey Summertime Sadness', 'Lana Del Rey Cinnamon Girl', 'Lana Del Rey Video Games', 'Arctic Monkeys Do I Wanna Know', 'Coldplay Yellow'],
+  plagg:   ['Queen Dont Stop Me Now', 'AC DC Back in Black', 'Imagine Dragons Believer', 'Mamonas Assassinas Pelados em Santos'],
+  kaalki:  ['Ariana Grande 7 rings', 'Beyonce Break My Soul', 'Dua Lipa Levitating', 'Madonna Vogue'],
+  duusu:   ['Lana Del Rey Young and Beautiful', 'Adele Rolling in the Deep', 'Billie Eilish Birds of a Feather', 'Lady Gaga Shallow'],
+  roarr:   ['Katy Perry Roar', 'Pabllo Vittar Rajadao', 'Iza Pesadao', 'Rihanna Bitch Better Have My Money'],
+  trixx:   ['Bruno Mars Uptown Funk', 'The Weeknd Blinding Lights', 'Doja Cat Say So', 'Dua Lipa Dont Start Now'],
+  arari:   ['Ivete Sangalo Eva', 'Anitta Bang', 'Pabllo Vittar Corpo Sensual', 'Chitaozinho e Xororo Evidencias'],
+  tikki:   ['Taylor Swift Shake It Off', 'Katy Perry Firework', 'Sabrina Carpenter Espresso', 'Pharrell Williams Happy']
+};
+
+function detectarAssuntoMusical(texto, kwNome = '') {
   const s = String(texto || '').trim();
   const low = norm(s);
-  if (!/\b(toca|tocar|canta|cantar|musica|som|caixa de som|bota pra tocar|coloca pra tocar|quadradinho)\b/.test(low)) {
-    return null;
-  }
-  // Remove nome do Kwami do começo
+  const temGatilhoMusica = /\b(musica|musicas|som|caixa de som|quadradinho|toca|tocar|canta|cantar|cantando|ouvir|escutar|playlist|hit|karaoke|dj|batida|pagode|funk|sertanejo|rock|pop|trap|rap|mpb|kpop|k-pop|lofi|show|album|refrao|melodia|lana del rey|anitta|lady gaga|beyonce|taylor swift|billie eilish|pabllo vittar|ludmilla|gloria groove|marilia mendonca|exaltasamba|sorriso maroto|ivete|evidencias)\b/i.test(low);
+
+  if (!temGatilhoMusica) return { ehMusica: false, query: '' };
+
   const esc = String(kwNome || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’`]/g, "['’`]?");
   const semKw = s.replace(new RegExp(`^\\s*(?:ei|oi|fala)?[,!\\s]*${esc}[,!?:\\s]*`, 'i'), '').trim();
 
+  // 1. Pedido explícito com nome da música/artista
   const padroes = [
-    /(?:toca|tocar|canta|cantar|coloca|bota|poe|põe|solta)\s+(?:a\s+m[uú]sica\s+|o\s+som\s+|um\s+pouco\s+de\s+|na\s+caixa\s+de\s+som\s+)?["'“”]?([^"'“”?!\n]{2,60})["'“”]?/i,
-    /(?:m[uú]sica|som)\s+["'“”]([^"'“”]{2,60})["'“”]/i
+    /(?:toca|tocar|canta|cantar|coloca|bota|poe|põe|solta|manda|ouvir|escutar|conhece)\s+(?:a\s+m[uú]sica\s+|o\s+som\s+|um\s+pouco\s+de\s+|na\s+caixa\s+de\s+som\s+)?["'“”]?([^"'“”?!\n]{2,65})["'“”]?/i,
+    /(?:m[uú]sica|som|hit)\s+["'“”]?([^"'“”?!\n]{2,65})["'“”]?/i
   ];
   for (const rx of padroes) {
     const m = semKw.match(rx);
     if (m && m[1]) {
-      let query = m[1]
-        .replace(/\b(na caixa de som|pra tocar|para tocar|pra mim|para mim|pro grupo|por favor|pfv|pf|e mete um quadradinho|e faz quadradinho|com quadradinho|a[ií]|agora)\b/gi, '')
+      const q = m[1]
+        .replace(/\b(na caixa de som|pra tocar|para tocar|pra mim|para mim|pro grupo|por favor|pfv|pf|e mete um quadradinho|e faz quadradinho|com quadradinho|a[ií]|agora|uma boa|boa|legal|animada|que combina comigo|favorita|preferida)\b/gi, '')
+        .replace(/^(uma|um|a|o|de|do|da|sobre)\s+/i, '')
         .replace(/[?!.,]+$/g, '')
         .trim();
-      if (query.length >= 2 && !/^(uma|um|algo|alguma|coisa|pra|aqui|la|ela|ele)$/i.test(norm(query))) {
-        return query;
+      if (q.length >= 2 && !/^(uma|um|algo|alguma|coisa|pra|aqui|la|ela|ele|musica|som|voce|vc|mim|comigo)$/i.test(norm(q))) {
+        return { ehMusica: true, query: q };
       }
     }
   }
-  // Se pediu "bota um pagode / funk / música animada na caixa de som" sem nome específico
-  if (/\b(caixa de som|quadradinho)\b/.test(low)) {
-    return /pagode/.test(low) ? 'pagode animado churrasco' : (/funk/.test(low) ? 'funk melody animado' : 'Evidências Chitãozinho e Xororó');
+
+  // 2. Artista ou gênero mencionado diretamente na frase
+  const mArt = semKw.match(/\b(lana del rey|anitta|lady gaga|beyonc[eé]|taylor swift|billie eilish|pabllo vittar|ludmilla|gloria groove|mar[ií]lia mendon[cç]a|exaltasamba|sorriso maroto|ivete sangalo|ariana grande|dua lipa|sabrina carpenter|the weeknd|bruno mars|arctic monkeys|coldplay|evid[eê]ncias)\b/i);
+  if (mArt && mArt[1]) return { ehMusica: true, query: `${mArt[1]} hit` };
+
+  const mGen = low.match(/\b(pagode|funk|sertanejo|rock|pop|trap|rap|mpb|kpop|k-pop|lofi)\b/);
+  if (mGen && mGen[1]) return { ehMusica: true, query: `${mGen[1]} brasil sucesso` };
+
+  // 3. Assunto musical genérico -> deixa o Kwami escolher a música e extraímos da resposta `[🎵 ...]` (ou da playlist do Kwami)!
+  return { ehMusica: true, query: '' };
+}
+
+function extrairMusicaDaFalaKwami(fala) {
+  const s = String(fala || '');
+  const mTag = s.match(/\[\s*🎵\s*([^\]]{2,80})\]/);
+  if (mTag && mTag[1]) return mTag[1].trim();
+  const mAspas = s.match(/["“]([^"”]{3,55})["”]/);
+  if (mAspas && mAspas[1] && !/^(oparh|hihi|todos|lacre|close|blub)/i.test(mAspas[1])) {
+    return mAspas[1].trim();
   }
-  return null;
+  return '';
+}
+
+function limparTagMusicaDaFala(fala) {
+  return String(fala || '').replace(/\s*\[\s*🎵\s*[^\]]+\]\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+}
+
+// Compatibilidade com nome antigo
+function detectarPedidoMusicaNatural(texto, kwNome = '') {
+  const r = detectarAssuntoMusical(texto, kwNome);
+  return r.ehMusica ? (r.query || '__AUTO__') : null;
 }
 
 function detectarIntencoesExtrasKwami(texto) {
@@ -143,33 +321,43 @@ function detectarIntencoesExtrasKwami(texto) {
   };
 }
 
-/**
- * Executa TODAS as ações interativas reais (música MP3, voz PTT, enquete nativa, figurinha Brat/Reação, dado/sorteio, alimentação!)
- * logo após o Kwami enviar sua placa!
- */
-async function executarAcoesInterativasKwamiPosFala({ sock, from, msg, sender, kw, falaKwami, textoUsuario, musicaPedida, mood }) {
+async function executarAcoesInterativasKwamiPosFala({ sock, from, msg, sender, kw, falaKwami, falaBruta, textoUsuario, musicaPedida, ehAssuntoMusica, mood }) {
   const extras = detectarIntencoesExtrasKwami(textoUsuario);
   const low = norm(textoUsuario);
 
-  // 1. MODO DJ CAIXA DE SOM + MÚSICA COMPLETA EM MP3!
-  if (musicaPedida) {
+  // 1. AUTO-DJ MUSICAL — QUALQUER COISA A VER COM MÚSICA ENVIA O MP3 COMPLETO!
+  if (ehAssuntoMusica || musicaPedida) {
+    let queryMp3 = (musicaPedida && musicaPedida !== '__AUTO__') ? musicaPedida : '';
+    if (!queryMp3) {
+      queryMp3 = extrairMusicaDaFalaKwami(falaBruta || falaKwami);
+    }
+    if (!queryMp3) {
+      const listaKw = PLAYLIST_CURADA_KWAMI[kw.id] || PLAYLIST_CURADA_KWAMI.orikko;
+      queryMp3 = escolher(listaKw);
+    }
     try {
-      await sock.sendMessage(from, { react: { text: '🔊', key: msg.key } }).catch(() => {});
-      const dl = await baixarMidiaRapido(musicaPedida, 'mp3');
+      await sock.sendMessage(from, { react: { text: '🎵', key: msg.key } }).catch(() => {});
+      let dl = null;
+      for (const tentativaQ of [queryMp3, `${queryMp3} audio`]) {
+        try {
+          dl = await baixarMidiaRapido(tentativaQ, 'mp3');
+          if (dl?.buffer && dl.buffer.length > 4000) break;
+        } catch {}
+      }
       if (dl?.buffer && dl.buffer.length > 4000) {
         await sock.sendMessage(from, {
           audio: dl.buffer,
           mimetype: 'audio/mpeg',
           ptt: false,
-          fileName: `${(dl.titulo || musicaPedida).replace(/[^\w\s-]/g, '').slice(0, 40)}.mp3`
+          fileName: `${(dl.titulo || queryMp3).replace(/[^\w\s-]/g, '').slice(0, 42)}.mp3`
         }, { quoted: msg });
       }
     } catch (e) {
-      console.log(`⚠️ [KWAMI DJ ${kw.nome}] Não foi possível baixar "${musicaPedida}":`, e?.message || e);
+      console.log(`⚠️ [KWAMI DJ ${kw.nome}] Falha MP3 "${queryMp3}":`, e?.message || e);
     }
   }
 
-  // 2. MODO VOZ REAL (PTT) DO KWAMI!
+  // 2. VOZ REAL (PTT)
   if (extras.querAudio && falaKwami) {
     try {
       const vozMap = {
@@ -190,12 +378,10 @@ async function executarAcoesInterativasKwamiPosFala({ sock, from, msg, sender, k
           }, { quoted: msg });
         }
       }
-    } catch (e) {
-      console.log(`⚠️ [KWAMI VOZ ${kw.nome}]:`, e?.message || e);
-    }
+    } catch {}
   }
 
-  // 3. ENQUETE NATIVA CRIADA PELO PRÓPRIO KWAMI!
+  // 3. ENQUETE NATIVA
   if (extras.querEnquete) {
     try {
       if (/\beu nunca\b/.test(low)) {
@@ -228,7 +414,7 @@ async function executarAcoesInterativasKwamiPosFala({ sock, from, msg, sender, k
     } catch {}
   }
 
-  // 4. FIGURINHA / BRAT ESPONTÂNEA DO KWAMI!
+  // 4. FIGURINHA / BRAT ESPONTÂNEA
   if (extras.querFigurinha) {
     try {
       const querBrat = /\bbrat\b/.test(low);
@@ -241,14 +427,14 @@ async function executarAcoesInterativasKwamiPosFala({ sock, from, msg, sender, k
       } else {
         const reac = gerarFotoReacaoKwamiV58(kw.id, mood || 'deboche');
         if (reac?.path && fs.existsSync(reac.path)) {
-          webp = await criarStickerRapido(fs.readFileSync(reac.path), { ext: 'png', packname: `${kw.nome} · Reação`, author: 'ViperBot' });
+          webp = await criarStickerRapido(fs.readFileSync(reac.path), { ext: 'jpg', packname: `${kw.nome} · Reação`, author: 'ViperBot' });
         }
       }
       if (webp) await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
     } catch {}
   }
 
-  // 5. DADO / CARA OU COROA / SORTEIO REAL DE MEMBRO DO GRUPO!
+  // 5. DADO / CARA OU COROA / SORTEIO DE MEMBRO
   if (extras.querDado) {
     try {
       const resTxt = /cara ou coroa/.test(low)
@@ -273,7 +459,7 @@ async function executarAcoesInterativasKwamiPosFala({ sock, from, msg, sender, k
     } catch {}
   }
 
-  // 6. ALIMENTAR NATURALMENTE PELO CHAT (ZERA FOME + SOBE VÍNCULO!)
+  // 6. ALIMENTAR PELO CHAT
   if (extras.alimentando) {
     try {
       const kdb = loadDB('kwamis_users', {});
@@ -282,7 +468,6 @@ async function executarAcoesInterativasKwamiPosFala({ sock, from, msg, sender, k
         kdb[unif].fome = 0;
         kdb[unif].saciedade = 100;
         kdb[unif].alimentadoNoDia = new Date().toISOString().slice(0, 10);
-        kdb[unif].vinculo = Math.min(100, Number(kdb[unif].vinculo ?? 55) + 3);
         saveDB('kwamis_users', kdb);
       }
       await sock.sendMessage(from, { react: { text: '😋', key: msg.key } }).catch(() => {});
@@ -291,7 +476,7 @@ async function executarAcoesInterativasKwamiPosFala({ sock, from, msg, sender, k
 }
 
 // =========================================================================
-// 3. COMANDOS DEDICADOS v58 (!apelidokwami, !rankkwamis, !rankfloptok, !kwamimemes, !setreacaokwami, !ideiaskwami)
+// 5. HANDLER DE COMANDOS v58 + v59
 // =========================================================================
 async function extrairImgMsg(msg) {
   const m = msg.message?.ephemeralMessage?.message || msg.message;
@@ -320,21 +505,107 @@ async function handleKwamiInterativoV58(cmd, ctx) {
   const ident = getIdentidade(sender, pushName, from);
   const kwId = ident?.kwamiId || 'sass';
 
-  // 1. APELIDOS (!apelidokwami / !apelidoskwami / !removerapelidokwami)
+  // --- A. APRENDIZADO COM O PORTADOR (!ensinarkwami / !memoriakwami / !esquecermemoria / !resetaprendizado) ---
+  if (cmd === 'ensinarkwami') {
+    if (!textoArg) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('🧠 Ensinar Memória ao Kwami', `Ensine algo sobre você pro seu Kwami (*${kwId}*) lembrar nas conversas — *sem mudar a personalidade fixa dele!*\n▸ Ex: *!ensinarkwami eu amo Lana Del Rey e odeio acordar cedo*\n› Ver tudo que ele aprendeu: *!memoriakwami*`)
+      }, { quoted: msg });
+      return true;
+    }
+    const salvo = salvarAprendizadoPortador(sender, kwId, textoArg);
+    await sock.sendMessage(from, {
+      text: decorarNatal('🧠 Memória Aprendida!', `✨ *${kwId.toUpperCase()}* gravou isso sobre você no Supabase (personalidade fixa 100% preservada!):\n▸ _"${salvo}"_\n\n› Ver memórias: *!memoriakwami* · Esquecer: *!esquecermemoria <nº>*`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'memoriakwami' || cmd === 'oqueaprendeu') {
+    const lista = obterAprendizadosPortador(sender, kwId);
+    const persC = obterPersonalidadeCustomKwami(sender, kwId);
+    const blocoMem = lista.length
+      ? lista.map((f, i) => `${i + 1}. ${f}`).join('\n')
+      : 'Ainda aprendendo sobre você! Converse normalmente ou use *!ensinarkwami <fato>*!';
+    const blocoPers = persC
+      ? `\n\n🎭 *Personalidade Customizada Ativa:* _"${persC}"_\n› Voltar ao padrão original: *!resetpersonalidade*`
+      : `\n\n🛡️ *Personalidade:* *Original Fixa (v59)* — só muda se você pedir com *!mudarpersonalidade*!`;
+    await sock.sendMessage(from, {
+      text: decorarNatal(`🧠 O que ${kwId.toUpperCase()} aprendeu com você (${lista.length}/25)`, `${blocoMem}${blocoPers}`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'esquecermemoria') {
+    const ok = textoArg ? removerAprendizadoPortador(sender, kwId, textoArg) : false;
+    await sock.sendMessage(from, {
+      text: decorarNatal('🗑️ Esquecer Memória do Kwami', ok ? `✅ Memória removida de *${kwId.toUpperCase()}*!` : `Informe o número (veja em *!memoriakwami*) ou uma palavra! Ex: *!esquecermemoria 1*`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'resetaprendizado') {
+    resetarAprendizadoPortador(sender, kwId);
+    await sock.sendMessage(from, {
+      text: decorarNatal('🧹 Memórias Zeradas!', `✅ Todas as memórias aprendidas por *${kwId.toUpperCase()}* sobre você foram limpas!`)
+    }, { quoted: msg });
+    return true;
+  }
+
+  // --- B. PERSONALIDADE CUSTOMIZADA EXPLICITA + RESET DE SEGURANÇA (!mudarpersonalidade / !resetpersonalidade) ---
+  if (['mudarpersonalidade', 'personalidadekwami', 'editarperfilkwami'].includes(cmd)) {
+    if (!textoArg) {
+      const atual = obterPersonalidadeCustomKwami(sender, kwId);
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          `🎭 Personalidade de ${kwId.toUpperCase()}`,
+          (atual
+            ? `✨ *Personalidade customizada ativa:* _"${atual}"_\n\n`
+            : `🛡️ *Personalidade atual:* *Original Fixa (v59)* (não muda sozinha!).\n\n`) +
+          `▸ Para alterar explicitamente: *!mudarpersonalidade <como você quer>*\n` +
+          `  _Ex: !mudarpersonalidade super dramático estilo novela mexicana_\n` +
+          `▸ Fez besteira ou quer voltar ao original? Use *!resetpersonalidade*!`
+        )
+      }, { quoted: msg });
+      return true;
+    }
+    const salva = salvarPersonalidadeCustomKwami(sender, kwId, textoArg);
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        `🎭 Personalidade de ${kwId.toUpperCase()} Atualizada!`,
+        `✅ Novo estilo salvo no Supabase:\n▸ _"${salva}"_\n\n🔄 Se não curtir ou der ruim, volte na hora para a personalidade original com *!resetpersonalidade*!`
+      )
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (['resetpersonalidade', 'resetarpersonalidade', 'voltarpersonalidade', 'personalidadepadrao'].includes(cmd)) {
+    const tinha = resetarPersonalidadeCustomKwami(sender, kwId);
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        `🔄 Personalidade Restaurada · ${kwId.toUpperCase()}`,
+        tinha
+          ? `✅ Personalidade customizada apagada! *${kwId.toUpperCase()}* voltou 100% para a personalidade original fixa de sempre (suas memórias e vínculo continuam intactos)!`
+          : `✨ *${kwId.toUpperCase()}* já estava na personalidade original fixa de fábrica!`
+      )
+    }, { quoted: msg });
+    return true;
+  }
+
+  // --- C. APELIDOS ---
   if (cmd === 'apelidokwami') {
     if (!textoArg) {
       await sock.sendMessage(from, {
-        text: decorarNatal('🏷️ Apelidar seu Kwami', `Dê um apelido fofo ou icônico pro seu Kwami (*${kwId}*)!\n▸ Ex: *!apelidokwami Ori*\n▸ Ou simplesmente fale no chat normal: *"Orikko eu vou te apelidar de Ori okay?"*\n› Ele passa a responder pelos dois nomes!`)
+        text: decorarNatal('🏷️ Apelidar seu Kwami', `Dê um apelido pro seu Kwami (*${kwId}*)!\n▸ Ex: *!apelidokwami Ori*\n▸ Ou fale no chat: *"Orikko eu vou te apelidar de Ori okay?"*`)
       }, { quoted: msg });
       return true;
     }
     const salvo = salvarApelidoKwami(sender, kwId, textoArg);
     if (!salvo) {
-      await sock.sendMessage(from, { text: decorarNatal('🏷️ Apelido Inválido', 'Use um apelido com pelo menos 2 letras! Ex: *!apelidokwami Ori*') }, { quoted: msg });
+      await sock.sendMessage(from, { text: decorarNatal('🏷️ Apelido Inválido', 'Use pelo menos 2 letras! Ex: *!apelidokwami Ori*') }, { quoted: msg });
       return true;
     }
     await sock.sendMessage(from, {
-      text: decorarNatal('🏷️ Apelido Salvo no Supabase!', `✨ Agora seu Kwami (*${kwId}*) também atende pelo apelido *${salvo}*!\n› Pode chamar no chat tanto pelo nome oficial quanto por *${salvo}*!`)
+      text: decorarNatal('🏷️ Apelido Salvo no Supabase!', `✨ Agora seu Kwami (*${kwId}*) também atende pelo apelido *${salvo}*!`)
     }, { quoted: msg });
     return true;
   }
@@ -343,7 +614,7 @@ async function handleKwamiInterativoV58(cmd, ctx) {
     const lista = obterApelidosKwami(sender, kwId);
     const txt = lista.length
       ? `✨ Apelidos ativos para *${kwId}*:\n` + lista.map((a, i) => `${i + 1}. *${a}*`).join('\n') + `\n\n› Remover: *!removerapelidokwami <apelido>*`
-      : `Nenhum apelido salvo para *${kwId}* ainda!\n› Crie um falando no chat *"${kwId}, vou te apelidar de ..."* ou com *!apelidokwami <nome>*!`;
+      : `Nenhum apelido salvo para *${kwId}* ainda!\n› Crie falando *"${kwId}, vou te apelidar de ..."* ou com *!apelidokwami <nome>*!`;
     await sock.sendMessage(from, { text: decorarNatal('🏷️ Meus Apelidos de Kwami', txt) }, { quoted: msg });
     return true;
   }
@@ -356,61 +627,48 @@ async function handleKwamiInterativoV58(cmd, ctx) {
     return true;
   }
 
-  // 2. RANKING DE PERSONALIDADE MAIS VELHA DOS KWAMIS (!rankkwamis / !rankidadekwamis)
+  // --- D. RANKINGS & MEMES FLOPTOK ---
   if (cmd === 'rankkwamis' || cmd === 'rankidadekwamis') {
     const linhas = (floptokData.ranking_personalidade_velha || []).map(r =>
       `*${r.pos}º* ${r.emoji} *${r.nome}* — _${r.idade}_\n   ↳ ${r.vibe}`
     ).join('\n\n');
-    await sock.sendMessage(from, {
-      text: decorarNatal('⏳ Ranking dos Kwamis · Alma Mais Velha', linhas)
-    }, { quoted: msg });
+    await sock.sendMessage(from, { text: decorarNatal('⏳ Ranking dos Kwamis · Alma Mais Velha', linhas) }, { quoted: msg });
     return true;
   }
 
-  // 3. RANKING FLOPTOK DOS KWAMIS (!rankfloptok)
   if (cmd === 'rankfloptok') {
     const linhas = (floptokData.ranking_floptok_kwamis || []).map(r =>
       `*${r.pos}º* ${r.emoji} *${r.nome}* · _${r.nivel}_\n   ↳ 💅 ${r.titulo}`
     ).join('\n\n');
-    await sock.sendMessage(from, {
-      text: decorarNatal('💅 Ranking Floptok & Tumblr dos Kwamis', linhas)
-    }, { quoted: msg });
+    await sock.sendMessage(from, { text: decorarNatal('💅 Ranking Floptok & Tumblr dos Kwamis', linhas) }, { quoted: msg });
     return true;
   }
 
-  // 4. MEMES FLOPTOK BR (!kwamimemes / !floptok)
   if (cmd === 'kwamimemes' || cmd === 'floptok') {
     const icones = floptokData.icones_floptok || {};
     const filtro = norm(textoArg);
-    let escolhido = null;
-    if (filtro) {
-      escolhido = Object.entries(icones).find(([k, v]) => norm(k).includes(filtro) || norm(v.nome).includes(filtro));
-    }
+    let escolhido = filtro ? Object.entries(icones).find(([k, v]) => norm(k).includes(filtro) || norm(v.nome).includes(filtro)) : null;
     if (escolhido) {
       const [, obj] = escolhido;
       const lista = obj.memes.map((m, i) => `${i + 1}. _"${m}"_`).join('\n');
       await sock.sendMessage(from, { text: decorarNatal(`💅 Memes Floptok · ${obj.nome}`, lista) }, { quoted: msg });
       return true;
     }
-    const chaves = Object.keys(icones);
-    const amostra = chaves.slice(0, 10).map(k => {
-      const o = icones[k];
-      return `✨ *${o.nome}:* _"${escolher(o.memes)}"_`;
-    }).join('\n');
+    const amostra = Object.keys(icones).slice(0, 10).map(k => `✨ *${icones[k].nome}:* _"${escolher(icones[k].memes)}"_`).join('\n');
     await sock.sendMessage(from, {
       text: decorarNatal('💅 Acervo Floptok BR dos Kwamis (180+ Memes)', `${amostra}\n\n💡 Veja todos de um ícone: *!floptok malevola*, *!floptok ygona*, *!floptok afonsinha*, *!floptok kylie*, *!floptok ray*, *!floptok luana*, *!floptok maria*!`)
     }, { quoted: msg });
     return true;
   }
 
-  // 5. PERSONALIZAR OU VER AS 5 REAÇÕES ÚNICAS DE UM KWAMI (!setreacaokwami / !verreacoeskwami)
+  // --- E. 5 IMAGENS DE REAÇÃO REAIS POR KWAMI (!setreacaokwami / !verreacoeskwami) ---
   if (cmd === 'setreacaokwami') {
     const alvoKw = (args[0] || kwId).toLowerCase().replace(/[^a-z0-9]/g, '');
     const slotArg = args[1] || '1';
     const imgBuf = await extrairImgMsg(msg).catch(() => null);
     if (!imgBuf) {
       await sock.sendMessage(from, {
-        text: decorarNatal('📸 Definir Reação do Kwami (5 Slots)', `Envie ou *responda uma foto* com:\n*!setreacaokwami <kwami> <1..5>*\n\n1 = Feliz ✨ · 2 = Deboche Floptok 💅 · 3 = Tumblr Kylie Gui ☀️ · 4 = Bravo/Fecho 💢 · 5 = DJ Música 🔊\n› Ex: *!setreacaokwami orikko 2*`)
+        text: decorarNatal('📸 Definir Reação do Kwami (5 Slots)', `Envie ou *responda uma foto* com:\n*!setreacaokwami <kwami> <1..5>*\n\n1 = Feliz ✨ · 2 = Deboche Floptok 💅 · 3 = Solzinho Tumblr ☀️ · 4 = Bravo/Fecho 💢 · 5 = DJ Música 🔊\n› Ex: *!setreacaokwami orikko 2*`)
       }, { quoted: msg });
       return true;
     }
@@ -423,11 +681,22 @@ async function handleKwamiInterativoV58(cmd, ctx) {
 
   if (cmd === 'verreacoeskwami') {
     const alvoKw = (args[0] || kwId).toLowerCase().replace(/[^a-z0-9]/g, '');
-    const moodArg = args[1] || escolher(MOODS_ORDEM);
+    const arg2 = (args[1] || '').toLowerCase();
+    if (arg2 === 'todas' || arg2 === 'all' || arg2 === '5') {
+      const todas = listarTodasReacoesKwami(alvoKw).filter(x => x.path && fs.existsSync(x.path));
+      for (const r of todas) {
+        await sock.sendMessage(from, {
+          image: fs.readFileSync(r.path),
+          caption: `📸 *${alvoKw.toUpperCase()}* · Slot *${r.slot}/5* — *${r.mood.toUpperCase()}* ${r.custom ? '(Personalizada)' : '(Oficial v59)'}`
+        }, { quoted: msg });
+      }
+      return true;
+    }
+    const moodArg = arg2 || escolher(MOODS_ORDEM);
     const reac = gerarFotoReacaoKwamiV58(alvoKw, moodArg);
     const cap = decorarNatal(
-      `📸 5 Reações de ${alvoKw.toUpperCase()}`,
-      `Preview atual: *${(reac?.mood || moodArg).toUpperCase()}*\n\n1️⃣ *feliz* · 2️⃣ *deboche* · 3️⃣ *tumblr* · 4️⃣ *bravo* · 5️⃣ *musica*\n› Ver outra: *!verreacoeskwami ${alvoKw} deboche*\n› Trocar foto de um slot: responda uma imagem com *!setreacaokwami ${alvoKw} 2*!`
+      `📸 5 Reações Únicas de ${alvoKw.toUpperCase()}`,
+      `Mostrando slot *${reac?.slot || 1}/5*: *${(reac?.mood || moodArg).toUpperCase()}*\n\n1️⃣ *feliz* · 2️⃣ *deboche* · 3️⃣ *tumblr* · 4️⃣ *bravo* · 5️⃣ *musica*\n› Ver todas as 5: *!verreacoeskwami ${alvoKw} todas*\n› Trocar um slot: responda uma foto com *!setreacaokwami ${alvoKw} 2*!`
     );
     if (reac?.path && fs.existsSync(reac.path)) {
       await sock.sendMessage(from, { image: fs.readFileSync(reac.path), caption: cap }, { quoted: msg });
@@ -437,11 +706,13 @@ async function handleKwamiInterativoV58(cmd, ctx) {
     return true;
   }
 
-  // 6. GUIA DE TUDO QUE OS KWAMIS FAZEM INTERATIVAMENTE (!ideiaskwami / !kwamiinterativo)
   if (cmd === 'ideiaskwami' || cmd === 'kwamiinterativo') {
     const lista = (floptokData.acoes_interativas_catalogo || []).join('\n\n');
     await sock.sendMessage(from, {
-      text: decorarNatal('✨ Guia Interativo dos Kwamis v58', `${lista}\n\n🏆 *Rankings:* *!rankkwamis* · *!rankfloptok* · *!floptok*`)
+      text: decorarNatal(
+        '✨ Guia Interativo dos Kwamis v59',
+        `${lista}\n\n🧠 *Aprendizado & Personalidade:*\n• *!ensinarkwami <fato>* / *!memoriakwami* (aprende sobre você SEM mudar a personalidade!)\n• *!mudarpersonalidade <estilo>* (muda só se você pedir!)\n• *!resetpersonalidade* (volta ao normal se fizer merda!)\n\n🏆 *Rankings:* *!rankkwamis* · *!rankfloptok* · *!floptok* · *!verreacoeskwami ${kwId} todas*`
+      )
     }, { quoted: msg });
     return true;
   }
@@ -456,6 +727,16 @@ module.exports = {
   salvarApelidoKwami,
   removerApelidoKwami,
   detectarPedidoApelidoNatural,
+  obterAprendizadosPortador,
+  salvarAprendizadoPortador,
+  extrairAprendizadoNatural,
+  obterPersonalidadeCustomKwami,
+  salvarPersonalidadeCustomKwami,
+  resetarPersonalidadeCustomKwami,
+  detectarPedidoMudancaPersonalidade,
+  detectarPedidoResetPersonalidade,
+  detectarAssuntoMusical,
   detectarPedidoMusicaNatural,
+  limparTagMusicaDaFala,
   executarAcoesInterativasKwamiPosFala
 };
