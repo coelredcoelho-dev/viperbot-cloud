@@ -268,19 +268,7 @@ else:
           if (!isNaN(p) && p > 0.3) durReal = Math.min(durLimite, p);
         } catch {}
       }
-      // Auto-detecta barras pretas no vídeo para recortar antes de enquadrar em quadrado cheio!
-      let autoCropFilter = '';
-      try {
-        const det = await rodarBinarioSeguro('ffmpeg', [
-          '-nostdin', '-ss', '0.3', '-i', inPath, '-vframes', '8', '-vf', 'cropdetect=24:2:0', '-f', 'null', '-'
-        ], 5000);
-        const mCrop = String(det.stderr || '').match(/crop=(\d+:\d+:\d+:\d+)/g);
-        if (mCrop && mCrop.length) {
-          const lastC = mCrop[mCrop.length - 1];
-          const [cw, ch] = lastC.replace('crop=', '').split(':').map(Number);
-          if (cw >= 120 && ch >= 120) autoCropFilter = `${lastC},`;
-        }
-      } catch {}
+      const autoCropFilter = '';
 
       const durStr = durReal.toFixed(2);
       const tentativas = durReal <= 8
@@ -293,7 +281,7 @@ else:
 
       for (const cfg of tentativas) {
         limparArquivo(outPath);
-        const vf = `${autoCropFilter}fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${cfg.size}:${cfg.size},setsar=1`;
+        const vf = `${autoCropFilter}fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${cfg.size}:${cfg.size},setsar=1,format=yuva420p`;
         await rodarBinarioSeguro('ffmpeg', [
           '-nostdin', '-y', '-threads', '0', '-i', inPath,
           '-map', '0:v:0', '-an',

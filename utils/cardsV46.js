@@ -1,3 +1,4 @@
+const { getViperSunBgLayerSvg } = require('./vipersunBgs');
 const {
   escRich,
   fontSizeRichAuto,
@@ -272,6 +273,7 @@ async function gerarCardShipNatalV46({ nome1 = 'Pessoa 1', nome2 = 'Pessoa 2', s
     <clipPath id="sh46A2"><circle cx="${w - 214}" cy="234" r="106" /></clipPath>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#sh46Bg)" />
+  ${getViperSunBgLayerSvg(w, h, 0.42, 0.48)}
   <rect x="22" y="22" width="${w - 44}" height="${h - 44}" rx="28" fill="#08040d" fill-opacity="0.62" stroke="url(#sh46Bar)" stroke-width="3.5" />
 
   <text x="${w/2}" y="72" text-anchor="middle" fill="#fde047" font-family="${FONT_CLEAN}" font-size="16" font-weight="bold">★ VIPERBOT NATAL  •  SHIP DO GRUPO ★</text>

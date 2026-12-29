@@ -122,61 +122,76 @@ async function criarWebpAnimadoParaSom(inPath, durReal, { packname = 'ViperBot �
   let perfis;
   if (durReal <= 8) {
     perfis = [
-      { fps: 12, sz: 512, q: 58 },
-      { fps: 10, sz: 384, q: 42 }
+      { fps: 12, sz: 384, q: 52, to: 30000 },
+      { fps: 9,  sz: 320, q: 38, to: 24000 },
+      { fps: 7,  sz: 256, q: 26, to: 20000 }
     ];
   } else if (durReal <= 16) {
     perfis = [
-      { fps: 10, sz: 512, q: 36 },
-      { fps: 8,  sz: 360, q: 28 }
+      { fps: 10, sz: 360, q: 36, to: 32000 },
+      { fps: 8,  sz: 288, q: 26, to: 24000 },
+      { fps: 6,  sz: 224, q: 20, to: 20000 }
     ];
   } else if (durReal <= 28) {
     perfis = [
-      { fps: 8,  sz: 360, q: 26 },
-      { fps: 7,  sz: 256, q: 22 }
+      { fps: 8,  sz: 300, q: 26, to: 32000 },
+      { fps: 6,  sz: 224, q: 20, to: 24000 }
     ];
   } else {
     perfis = [
-      { fps: 7,  sz: 256, q: 22 },
-      { fps: 6,  sz: 216, q: 16 }
+      { fps: 6,  sz: 240, q: 20, to: 34000 },
+      { fps: 5,  sz: 192, q: 16, to: 24000 }
     ];
   }
 
-  let usedSize = 512;
-  let autoCropF = '';
-  try {
-    const det = await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-ss', '0.3', '-i', inPath, '-vframes', '8', '-vf', 'cropdetect=24:2:0', '-f', 'null', '-'], 4500);
-    const mc = String(det.stderr || '').match(/crop=(\d+:\d+:\d+:\d+)/g);
-    if (mc && mc.length) {
-      const lc = mc[mc.length - 1];
-      const [cw, ch] = lc.replace('crop=', '').split(':').map(Number);
-      if (cw >= 120 && ch >= 120) autoCropF = `${lc},`;
-    }
-  } catch {}
+  let usedSize = 384;
   try {
     for (const p of perfis) {
       usedSize = p.sz;
-      try {
-        // Cover crop sem barras pretas: preenche o quadrado perfeitamente!
-        const vf = `${autoCropF}fps=${p.fps},scale=${p.sz}:${p.sz}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${p.sz}:${p.sz},setsar=1`;
-        await rodarBinarioSeguro('ffmpeg', [
-          '-nostdin', '-y', '-threads', '0', '-i', inPath,
-          '-t', durStr, '-map', '0:v:0', '-an',
-          '-vf', vf,
-          '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0',
-          '-q:v', String(p.q), '-preset', 'default', '-loop', '0',
-          outWebp
-        ], 20000);
-        if (fs.existsSync(outWebp)) {
-          const szBytes = fs.statSync(outWebp).size;
-          if (szBytes > 1000 && szBytes <= 940 * 1024) {
-            return { buf: injetarExifWebp(fs.readFileSync(outWebp), packname, author), size: usedSize };
+      try { if (fs.existsSync(outWebp)) fs.unlinkSync(outWebp); } catch {}
+      const vf = `fps=${p.fps},scale=${p.sz}:${p.sz}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${p.sz}:${p.sz},setsar=1,format=yuva420p`;
+      for (const codec of ['libwebp', 'libwebp_anim']) {
+        try {
+          await rodarBinarioSeguro('ffmpeg', [
+            '-nostdin', '-y', '-threads', '0', '-i', inPath,
+            '-t', durStr, '-map', '0:v:0', '-an',
+            '-vf', vf,
+            '-vcodec', codec, '-lossless', '0', '-compression_level', '0',
+            '-q:v', String(p.q), '-preset', 'default', '-loop', '0',
+            outWebp
+          ], p.to);
+          if (fs.existsSync(outWebp)) {
+            const szBytes = fs.statSync(outWebp).size;
+            if (szBytes > 800 && szBytes <= 960 * 1024) {
+              return { buf: injetarExifWebp(fs.readFileSync(outWebp), packname, author), size: usedSize };
+            }
+            if (szBytes > 960 * 1024) break;
           }
+        } catch {}
+      }
+    }
+
+    if (comandoExiste('python3')) {
+      const tmpGif = inPath.replace(/\.[^.]+$/, '_fb.gif');
+      try {
+        await rodarBinarioSeguro('ffmpeg', [
+          '-nostdin', '-y', '-i', inPath, '-t', Math.min(durReal, 12).toFixed(2), '-an',
+          '-vf', 'fps=8,scale=256:256:force_original_aspect_ratio=increase,crop=256:256',
+          tmpGif
+        ], 20000);
+        if (fs.existsSync(tmpGif)) {
+          await rodarBinarioSeguro('python3', [
+            '-c',
+            'import sys; from PIL import Image, ImageSequence; im=Image.open(sys.argv[1]); fs=[f.convert("RGBA") for f in ImageSequence.Iterator(im)]; fs[0].save(sys.argv[2], "WEBP", save_all=True, append_images=fs[1:], duration=125, loop=0, quality=55, method=0)',
+            tmpGif, outWebp
+          ], 16000);
         }
       } catch {}
+      try { if (fs.existsSync(tmpGif)) fs.unlinkSync(tmpGif); } catch {}
     }
-    if (fs.existsSync(outWebp) && fs.statSync(outWebp).size > 1000) {
-      return { buf: injetarExifWebp(fs.readFileSync(outWebp), packname, author), size: usedSize };
+
+    if (fs.existsSync(outWebp) && fs.statSync(outWebp).size > 800) {
+      return { buf: injetarExifWebp(fs.readFileSync(outWebp), packname, author), size: 256 };
     }
     throw new Error('Não consegui gerar o WebP animado para este vídeo.');
   } finally {

@@ -1,5 +1,10 @@
+const fs = require('fs');
+const path = require('path');
 const akumasCanon = require('../data/akuma_eventos.json');
 const { loadDB, saveDB } = require('../utils/db');
+const { resolverJidUnificado } = require('../utils/jidResolver');
+const { enviarGifOuImagem } = require('../utils/gifHelper');
+const CHRYSALIS_GIF_PATH = path.join(__dirname, '..', 'assets', 'gifs', 'chrysalis_akuma.gif');
 const { decorarNatal, montarPlacaSimih, barraProgresso, aplicarFonte, estilizarBoldItalic } = require('../utils/natal');
 const { chamarLLMReal } = require('../utils/kwamiAI');
 const { buscarImagemAkumatizado } = require('../utils/wiki');
@@ -7,7 +12,7 @@ const { gerarCardAkumatizado } = require('../utils/graphics');
 const { verificarAdmin } = require('./personalizar');
 
 const ALL_EVENTOAKUMA_COMMANDS = [
-  'eventoaku', 'enviarakuma', 'soltarakuma', 'invocarakuma', 'statusakuma', 'encerrarakuma', 'ajudaakuma'
+  'eventoaku', 'enviarakuma', 'soltarakuma', 'invocarakuma', 'enviar', 'akumaia', 'statusakuma', 'encerrarakuma', 'ajudaakuma'
 ];
 
 const contadorEventos = new Map();
@@ -19,19 +24,75 @@ function norm(s) {
 }
 
 function getIdentidadeUsuario(userId, chatJid = 'global') {
+  try {
+    const { getIdentidade } = require('./identidadeMiraculous');
+    const found = getIdentidade(userId, null, chatJid);
+    if (found) return found;
+  } catch {}
   const dbAll = loadDB('identidades_por_grupo', {});
-  return dbAll[chatJid]?.[userId] || null;
+  const unif = resolverJidUnificado(userId) || userId;
+  return dbAll[chatJid]?.[unif] || dbAll[chatJid]?.[userId] || null;
 }
 
 function ehPortadoraBorboleta(userId, chatJid = 'global') {
   const ident = getIdentidadeUsuario(userId, chatJid);
-  return Boolean(ident && ident.kwamiId === 'nooroo');
+  if (!ident) return false;
+  return ident.kwamiId === 'nooroo' || /chrysalis|borboleta|cerise|lila|hawkmoth|monarch/i.test(`${ident.personagem || ''} ${ident.heroi || ''} ${ident.miraculous || ''}`);
 }
 
 function acharPortadoraBorboleta(chatJid = 'global') {
   const dbAll = loadDB('identidades_por_grupo', {});
   const grupo = Object.values(dbAll[chatJid] || {});
-  return grupo.find(x => x.kwamiId === 'nooroo') || null;
+  const hit = grupo.find(x => x && (x.kwamiId === 'nooroo' || /chrysalis|borboleta/i.test(`${x.personagem || ''} ${x.miraculous || ''}`)));
+  if (hit) return hit;
+  for (const gObj of Object.values(dbAll)) {
+    const f = Object.values(gObj || {}).find(x => x && x.kwamiId === 'nooroo');
+    if (f) return f;
+  }
+  return null;
+}
+
+async function criarAkumatizadoPorIA(temaBruto, vitimaNome = 'Um morador de Paris') {
+  const tema = String(temaBruto || '').trim();
+  if (!tema) return null;
+  try {
+    const sys =
+      'Você é Chrysalis (portadora do Miraculous da Borboleta) criando um vilão akumatizado épico de Miraculous em PT-BR.\n' +
+      'A partir do tema fornecido, retorne APENAS JSON puro (sem markdown):\n' +
+      '{"nome":"Nome Criativo do Vilao","civil":"Vitima","objeto":"objeto pessoal onde o Ultrakuma pousou","poder":"descricao curta e marcante do poder","traje":"visual do traje em 1 frase","local":"local de Paris","citacao":"frase dramatica curta do vilao","falaChrysalis":"fala sedutora curta da Chrysalis dando o poder","icone":"1 emoji","simbolos":"4 emojis separados por espaco"}';
+    const raw = await chamarLLMReal(sys, [], `Crie um Akumatizado completo baseado neste tema: "${tema}". Vítima: ${vitimaNome}.`);
+    if (raw) {
+      const m = String(raw).match(/\{[\s\S]*\}/);
+      if (m) {
+        const obj = JSON.parse(m[0]);
+        if (obj?.nome && obj?.poder) {
+          return {
+            nome: String(obj.nome).slice(0, 40),
+            civil: vitimaNome || String(obj.civil || 'Cidadão de Paris'),
+            objeto: String(obj.objeto || 'Amuleto sombrio').slice(0, 50),
+            poder: String(obj.poder).slice(0, 110),
+            traje: String(obj.traje || 'Armadura violeta-carmesim brilhando com energia do Ultrakuma').slice(0, 120),
+            local: String(obj.local || 'Torre Eiffel · Paris').slice(0, 45),
+            citacao: String(obj.citacao || 'Ninguém vai escapar do meu novo poder!').slice(0, 110),
+            falaChrysalis: String(obj.falaChrysalis || `Eu sou Chrysalis... dou-te o poder de ${tema}. Em troca, traga-me os Miraculous!`).slice(0, 160),
+            icone: String(obj.icone || '🦋').slice(0, 4),
+            simbolos: String(obj.simbolos || '🦋 ✦ ⚡ 🔮').slice(0, 24),
+            ornamento: '୨୧',
+            hp: 100
+          };
+        }
+      }
+    }
+  } catch {}
+  const titulo = tema.charAt(0).toUpperCase() + tema.slice(1, 28);
+  return {
+    nome: `Sombra de ${titulo}`, civil: vitimaNome || 'Cidadão de Paris',
+    objeto: `Relíquia de ${titulo}`, poder: `Manipulação absoluta de ${tema} amplificada pelo Ultrakuma`,
+    traje: `Traje sombrio roxo-dourado com aura de ${tema}`, local: 'Praça da Torre Eiffel · Paris',
+    citacao: `Agora todos vão sentir o peso de ${tema}!`,
+    falaChrysalis: `Chrysalis fecha a mão sobre a borboleta... "${titulo}, eu te dou o poder de dominar ${tema}. Em troca, traga-me os Miraculous!"`,
+    icone: '🦋', simbolos: '🦋 ✦ 🔮 ⚡', ornamento: '୨୧', hp: 100
+  };
 }
 
 // verificarAdmin importado de personalizar.js (suporte @lid + @s.whatsapp.net)
@@ -161,20 +222,30 @@ async function iniciarEventoAkumatizado(sock, from, quotedMsg = null, { nomeOpci
     `╰ 𓂃 ✦ ◈ »\n\n` +
     `› *Como jogar:* Ajam normalmente no chat (descrevam golpes, planos, poderes ou placas Simih) para enfraquecer *${vilao.nome}* e libertar o Ultrakuma!`;
 
+  const extraIA = (vilao.falaChrysalis || vilao.traje)
+    ? `\n\n🦋 *Voz de Chrysalis:* _"${vilao.falaChrysalis || 'Voe, meu pequeno Ultrakuma, e escureça esse coração!'}"_` +
+      (vilao.traje ? `\n✨ *Traje:* _${vilao.traje}_` : '')
+    : '';
+  const legendaFinal = legendaConvocacao + extraIA;
+
   try {
-    const imgBuf = await buscarImagemAkumatizado(vilao.nome, vilao.nome);
+    if (fs.existsSync(CHRYSALIS_GIF_PATH)) {
+      await enviarGifOuImagem(sock, from, quotedMsg, CHRYSALIS_GIF_PATH, legendaFinal, { mentions });
+      return true;
+    }
+    const imgBuf = await buscarImagemAkumatizado(vilao.nome, vilao.nome).catch(() => null);
     if (imgBuf) {
-      await sock.sendMessage(from, { image: imgBuf, caption: legendaConvocacao, mentions }, quotedMsg ? { quoted: quotedMsg } : {});
+      await sock.sendMessage(from, { image: imgBuf, caption: legendaFinal, mentions }, quotedMsg ? { quoted: quotedMsg } : {});
       return true;
     }
     const card = await gerarCardAkumatizado({
       nome: vilao.nome, civil: vitimaTristeInfo?.nome || vilao.civil, objeto: '??? (Descubra na luta!)',
       episodio: vilao.local, ameaca: 'Ultrakuma de Chrysalis', poderNivel: 92, poder: vilao.poder
     }, null);
-    await sock.sendMessage(from, { image: card, caption: legendaConvocacao, mentions }, quotedMsg ? { quoted: quotedMsg } : {});
+    await sock.sendMessage(from, { image: card, caption: legendaFinal, mentions }, quotedMsg ? { quoted: quotedMsg } : {});
     return true;
   } catch {
-    await sock.sendMessage(from, { text: legendaConvocacao, mentions }, quotedMsg ? { quoted: quotedMsg } : {});
+    await sock.sendMessage(from, { text: legendaFinal, mentions }, quotedMsg ? { quoted: quotedMsg } : {});
     return true;
   }
 }
@@ -280,6 +351,7 @@ async function processarEventoAkumaMensagem(sock, from, msg, sender, pushName, t
         const v = ev.vilao;
         const listaPart = Object.values(ev.participantes).sort((a, b) => b.dano - a.dano);
         const mentions = listaPart.map(p => p.id);
+        try { const { adicionarEstrelasGrupo } = require('./sistemaEstrelasV61'); for (const [hJid, hInfo] of Object.entries(ev.participantes || {})) { adicionarEstrelasGrupo(from, hJid, hInfo?.nome || 'Herói', 4, 'evento'); } } catch {}
         delete db.ativos[from];
         saveDB('akuma_eventos_ativos', db);
 
@@ -417,35 +489,69 @@ async function handleEventoAkuma(cmd, ctx) {
     return true;
   }
 
-  // ENVIAR / INVOCAR AKUMA -> EXCLUSIVO DA PORTADORA DA BORBOLETA (CHRYSALIS)!
-  if (['enviarakuma', 'soltarakuma', 'invocarakuma'].includes(cmd)) {
-    if (!ehPortadoraBorboleta(sender, from)) {
+  if (['enviarakuma', 'soltarakuma', 'invocarakuma', 'akumaia', 'enviar'].includes(cmd)) {
+    let argsLimpos = [...args];
+    if (cmd === 'enviar') {
+      const prim = norm(argsLimpos[0] || '');
+      if (prim === 'akuma' || prim === 'ultrakuma') {
+        argsLimpos.shift();
+      } else {
+        if (!argsLimpos.length) {
+          await sock.sendMessage(from, {
+            text: decorarNatal(
+              '🦋 Comando Enviar',
+              `▸ *Enviar Akuma por IA:* *!enviar akuma @pessoa <tema>* (ou *!enviarakuma <tema>*)\n▸ *Ex:* *!enviarakuma @membro coração partido e música sombria*`
+            )
+          }, { quoted: msg });
+          return true;
+        }
+        if (!ehPortadoraBorboleta(sender, from)) {
+          await sock.sendMessage(from, { text: decorarNatal('📨 Mensagem Enviada', argsLimpos.join(' ').trim()) }, { quoted: msg });
+          return true;
+        }
+      }
+    }
+
+    const ehAdmAk = await verificarAdmin(sock, from, sender, msg);
+    if (!ehPortadoraBorboleta(sender, from) && !ehAdmAk) {
       const borb = acharPortadoraBorboleta(from);
       await sock.sendMessage(from, {
         text: decorarNatal(
           'Acesso Exclusivo · Miraculous da Borboleta',
-          `🦋 *Apenas a portadora da Borboleta (Chrysalis) pode enviar Akumas/Ultrakumas!*\n\n` +
+          `🦋 *Apenas a portadora da Borboleta (Chrysalis) ou ADMs podem enviar Akumas/Ultrakumas!*\n\n` +
           (borb
             ? `◈ Portadora atual registrada: @${borb.id.split('@')[0]}`
-            : `◈ Ainda não há portadora da Borboleta registrada!\n› Um ADM pode registrar com: *!registrarmiraculous @pessoa borboleta* (ou ela mesma com *!escolhermiraculous chrysalis*).`)
+            : `◈ Registre a Chrysalis com *!registrarmiraculous @pessoa borboleta* ou *!escolhermiraculous chrysalis*.`)
         ),
         mentions: borb ? [borb.id] : undefined
       }, { quoted: msg });
       return true;
     }
 
-    const alvoJid = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
-      || msg.message?.extendedTextMessage?.contextInfo?.participant
+    const mUn = msg.message?.ephemeralMessage?.message || msg.message;
+    const alvoJid = mUn?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
+      || mUn?.extendedTextMessage?.contextInfo?.participant
       || null;
-    const nomeLimpo = args.join(' ').replace(/@\d+/g, '').trim();
+    const temaPedido = argsLimpos.join(' ').replace(/@\d+/g, '').replace(/^tema\s*[:=-]?\s*/i, '').trim();
     const vitimaMarcada = alvoJid
-      ? { id: alvoJid, nome: '@' + alvoJid.split('@')[0], motivo: nomeLimpo || 'tristeza sentida por Chrysalis' }
+      ? { id: alvoJid, nome: '@' + alvoJid.split('@')[0], motivo: temaPedido || 'uma onda intensa de emoções sentida por Chrysalis' }
       : null;
 
+    await sock.sendMessage(from, { react: { text: '🦋', key: msg.key } }).catch(() => {});
+
+    let vilaoCustom = null;
+    if (temaPedido && temaPedido.length >= 3) {
+      const canonExato = akumasCanon.find(a => norm(a.nome) === norm(temaPedido));
+      if (!canonExato) {
+        vilaoCustom = await criarAkumatizadoPorIA(temaPedido, vitimaMarcada?.nome || 'Cidadão de Paris');
+      }
+    }
+
     await iniciarEventoAkumatizado(sock, from, msg, {
-      nomeOpcional: alvoJid ? '' : nomeLimpo,
+      nomeOpcional: vilaoCustom ? '' : (alvoJid ? '' : temaPedido),
       vitimaMarcada,
-      enviadaPorNome: pushName
+      enviadaPorNome: pushName,
+      vilaoCustom
     });
     return true;
   }

@@ -1,0 +1,894 @@
+[
+  {
+    "cmd": "duplavip",
+    "tipo": "dupla",
+    "ico": "👑",
+    "tit": "Dupla VIP do Grupo",
+    "payload": "descobriu que forma a dupla mais lendária do chat com"
+  },
+  {
+    "cmd": "triocaos",
+    "tipo": "trio",
+    "ico": "🌪️",
+    "tit": "Trio do Caos",
+    "payload": "montou o trio mais imparável do grupo"
+  },
+  {
+    "cmd": "vizinhomemoravel",
+    "tipo": "dupla",
+    "ico": "🏡",
+    "tit": "Vizinho de Verão",
+    "payload": "seria o melhor vizinho de casa de praia de"
+  },
+  {
+    "cmd": "aliadofiel",
+    "tipo": "dupla",
+    "ico": "🛡️",
+    "tit": "Aliado Inseparável",
+    "payload": "fechou aliança eterna de confiança com"
+  },
+  {
+    "cmd": "guardacostas",
+    "tipo": "dupla",
+    "ico": "🕶️",
+    "tit": "Guarda-Costas VIP",
+    "payload": "agora tem proteção 24h garantida por"
+  },
+  {
+    "cmd": "duplaviagem",
+    "tipo": "dupla",
+    "ico": "✈️",
+    "tit": "Dupla de Viagem",
+    "payload": "já pode arrumar as malas pra viajar o mundo com"
+  },
+  {
+    "cmd": "irmaogemeo",
+    "tipo": "dupla",
+    "ico": "🪞",
+    "tit": "Alma Espelhada",
+    "payload": "tem exatamente os mesmos neurônios de"
+  },
+  {
+    "cmd": "parceirorole",
+    "tipo": "dupla",
+    "ico": "🌴",
+    "tit": "Parceiro de Rolê",
+    "payload": "nunca recusaria um rolê de última hora com"
+  },
+  {
+    "cmd": "duplafesta",
+    "tipo": "dupla",
+    "ico": "🎉",
+    "tit": "Dupla de Festa",
+    "payload": "vai fechar a pista de dança junto com"
+  },
+  {
+    "cmd": "duplafoto",
+    "tipo": "dupla",
+    "ico": "📸",
+    "tit": "Dupla Aesthetic",
+    "payload": "entregaria o ensaio fotográfico mais bonito do verão com"
+  },
+  {
+    "cmd": "enqpraia",
+    "tipo": "poll",
+    "ico": "🏖️",
+    "tit": "Praia ou Piscina no feriado?",
+    "payload": [
+      "🏖️ Praia com sol",
+      "🏊 Piscina gelada",
+      "🍖 Churrasco na sombra",
+      "🛏️ Ar-condicionado"
+    ]
+  },
+  {
+    "cmd": "enqmusica",
+    "tipo": "poll",
+    "ico": "🎵",
+    "tit": "Qual estilo manda na caixa de som hoje?",
+    "payload": [
+      "🔥 Pop Internacional",
+      "🥁 Pagode na Laje",
+      "🎧 Indie / Tumblr",
+      "⚡ Funk Animado"
+    ]
+  },
+  {
+    "cmd": "enqcomida",
+    "tipo": "poll",
+    "ico": "🍕",
+    "tit": "Qual lanche salva a madrugada?",
+    "payload": [
+      "🍕 Pizza quentinha",
+      "🍔 Hambúrguer artesanal",
+      "🍣 Sushi",
+      "🍨 Açaí trincando"
+    ]
+  },
+  {
+    "cmd": "enqfilme",
+    "tipo": "poll",
+    "ico": "🎬",
+    "tit": "Maratona de hoje no grupo:",
+    "payload": [
+      "😂 Comédia",
+      "😱 Suspense",
+      "🚀 Ficção Científica",
+      "💖 Romance"
+    ]
+  },
+  {
+    "cmd": "enqviagem",
+    "tipo": "poll",
+    "ico": "✈️",
+    "tit": "Destino dos sonhos com a galera:",
+    "payload": [
+      "🌴 Rio de Janeiro",
+      "🗼 Paris",
+      "🌸 Tóquio",
+      "🏝️ Maldivas"
+    ]
+  },
+  {
+    "cmd": "enqpoder",
+    "tipo": "poll",
+    "ico": "⚡",
+    "tit": "Qual superpoder você escolhia agora?",
+    "payload": [
+      "⏳ Voltar 5 minutos",
+      "🌀 Teletransporte",
+      "🦅 Voar",
+      "🧠 Ler mentes"
+    ]
+  },
+  {
+    "cmd": "enqhumor",
+    "tipo": "poll",
+    "ico": "😎",
+    "tit": "Como está seu humor hoje?",
+    "payload": [
+      "☀️ Radiante 100%",
+      "💅 Debochado(a)",
+      "😴 Só o pó",
+      "🔥 Pronto pro caos"
+    ]
+  },
+  {
+    "cmd": "enqhorario",
+    "tipo": "poll",
+    "ico": "🌙",
+    "tit": "Você é de qual turno?",
+    "payload": [
+      "☀️ Diurno",
+      "🌇 Pôr do sol",
+      "🌙 Madrugador",
+      "🦉 Sem horário fixo"
+    ]
+  },
+  {
+    "cmd": "enqbebida",
+    "tipo": "poll",
+    "ico": "🍹",
+    "tit": "Bebida oficial do verão:",
+    "payload": [
+      "🥥 Água de coco",
+      "🍊 Suco de laranja",
+      "🍓 Caipifruta",
+      "🧋 Milkshake"
+    ]
+  },
+  {
+    "cmd": "enqcasa",
+    "tipo": "poll",
+    "ico": "🏡",
+    "tit": "O que mais combina com nossa house?",
+    "payload": [
+      "🎭 Muito RP",
+      "😂 Resenha 24h",
+      "🎮 Jogos & Ranking",
+      "🎵 Música sem parar"
+    ]
+  },
+  {
+    "cmd": "medirsorte",
+    "tipo": "scanner",
+    "ico": "🍀",
+    "tit": "MEDIDOR DE SORTE",
+    "payload": "#22c55e"
+  },
+  {
+    "cmd": "medirestilo",
+    "tipo": "scanner",
+    "ico": "🕶️",
+    "tit": "MEDIDOR DE ESTILO",
+    "payload": "#f97316"
+  },
+  {
+    "cmd": "medirdrama",
+    "tipo": "scanner",
+    "ico": "🎭",
+    "tit": "MEDIDOR DE DRAMA",
+    "payload": "#ec4899"
+  },
+  {
+    "cmd": "medircalma",
+    "tipo": "scanner",
+    "ico": "🧘",
+    "tit": "MEDIDOR DE CALMA",
+    "payload": "#38bdf8"
+  },
+  {
+    "cmd": "medirfoco",
+    "tipo": "scanner",
+    "ico": "🎯",
+    "tit": "MEDIDOR DE FOCO",
+    "payload": "#facc15"
+  },
+  {
+    "cmd": "medirbrilho",
+    "tipo": "scanner",
+    "ico": "✨",
+    "tit": "MEDIDOR DE BRILHO SOLAR",
+    "payload": "#fb923c"
+  },
+  {
+    "cmd": "medircaos",
+    "tipo": "scanner",
+    "ico": "🌪️",
+    "tit": "MEDIDOR DE CAOS",
+    "payload": "#a855f7"
+  },
+  {
+    "cmd": "medirenergia",
+    "tipo": "scanner",
+    "ico": "⚡",
+    "tit": "BATERIA DE ENERGIA",
+    "payload": "#48f5c7"
+  },
+  {
+    "cmd": "medircharme",
+    "tipo": "scanner",
+    "ico": "💫",
+    "tit": "ÍNDICE DE CHARME",
+    "payload": "#f472b6"
+  },
+  {
+    "cmd": "medirsarcasmo",
+    "tipo": "scanner",
+    "ico": "💅",
+    "tit": "NÍVEL DE SARCASMO",
+    "payload": "#c084fc"
+  },
+  {
+    "cmd": "piscarolho",
+    "tipo": "acao",
+    "ico": "😉",
+    "tit": "Piscadinha Estilosa",
+    "payload": "deu uma piscadinha cheia de mistério para"
+  },
+  {
+    "cmd": "aplaudirmembro",
+    "tipo": "acao",
+    "ico": "👏",
+    "tit": "Aplausos de Pé",
+    "payload": "levantou e aplaudiu de pé a lenda"
+  },
+  {
+    "cmd": "puxardanca",
+    "tipo": "acao",
+    "ico": "💃",
+    "tit": "Puxou pra Dança",
+    "payload": "aumentou o som e puxou pra dançar no meio da sala"
+  },
+  {
+    "cmd": "mandarflor",
+    "tipo": "acao",
+    "ico": "🌺",
+    "tit": "Flor Tropical",
+    "payload": "entregou uma flor de hibisco super perfumada para"
+  },
+  {
+    "cmd": "dividirfone",
+    "tipo": "acao",
+    "ico": "🎧",
+    "tit": "Dividindo o Fone",
+    "payload": "colocou um lado do fone de ouvido em"
+  },
+  {
+    "cmd": "tocaqui",
+    "tipo": "acao",
+    "ico": "🙌",
+    "tit": "Toca Aqui!",
+    "payload": "mandou um toca-aqui épico sincronizado com"
+  },
+  {
+    "cmd": "pagarlanche",
+    "tipo": "acao",
+    "ico": "🍔",
+    "tit": "Lanche Pago!",
+    "payload": "passou o cartão e pagou um combo caprichado para"
+  },
+  {
+    "cmd": "guardarlugar",
+    "tipo": "acao",
+    "ico": "🪑",
+    "tit": "Lugar VIP Reservado",
+    "payload": "guardou o melhor lugar da roda com vista pro mar para"
+  },
+  {
+    "cmd": "darcarona",
+    "tipo": "acao",
+    "ico": "🚗",
+    "tit": "Carona Musical",
+    "payload": "abriu a porta do carro tocando música boa e deu carona para"
+  },
+  {
+    "cmd": "fazerbrinde",
+    "tipo": "acao",
+    "ico": "🥂",
+    "tit": "Brinde da House",
+    "payload": "ergueu a taça de drink tropical e brindou com"
+  },
+  {
+    "cmd": "duelod20",
+    "tipo": "duelo",
+    "ico": "🎲",
+    "tit": "Duelo de Dados D20",
+    "payload": "rolou um dado D20 decisivo contra"
+  },
+  {
+    "cmd": "quedabraco",
+    "tipo": "duelo",
+    "ico": "💪",
+    "tit": "Queda de Braço",
+    "payload": "desafiou na mesa de queda de braço"
+  },
+  {
+    "cmd": "corridaareia",
+    "tipo": "duelo",
+    "ico": "🏃",
+    "tit": "Corrida na Areia",
+    "payload": "disparou numa corrida na beira da praia contra"
+  },
+  {
+    "cmd": "guerraagua",
+    "tipo": "duelo",
+    "ico": "💦",
+    "tit": "Guerra de Água",
+    "payload": "abriu uma guerra de balões de água contra"
+  },
+  {
+    "cmd": "batalharimav61",
+    "tipo": "duelo",
+    "ico": "🎤",
+    "tit": "Batalha de Rima",
+    "payload": "mandou versos improvisados no microfone contra"
+  },
+  {
+    "cmd": "disputaolhar",
+    "tipo": "duelo",
+    "ico": "👀",
+    "tit": "Disputa de Olhar",
+    "payload": "encarou sem piscar num duelo intenso contra"
+  },
+  {
+    "cmd": "corridasaco",
+    "tipo": "duelo",
+    "ico": "⚡",
+    "tit": "Corrida Maluca",
+    "payload": "saiu pulando na corrida de saco contra"
+  },
+  {
+    "cmd": "caboguerrav61",
+    "tipo": "duelo",
+    "ico": "🪢",
+    "tit": "Cabo de Guerra",
+    "payload": "puxou a corda com toda a força contra"
+  },
+  {
+    "cmd": "batalhadanca",
+    "tipo": "duelo",
+    "ico": "🕺",
+    "tit": "Batalha de Dança",
+    "payload": "abriu a roda e mandou um passinho contra"
+  },
+  {
+    "cmd": "duelocartas",
+    "tipo": "duelo",
+    "ico": "🃏",
+    "tit": "Duelo de Cartas",
+    "payload": "virou a carta trunfo na mesa contra"
+  },
+  {
+    "cmd": "premiocarisma",
+    "tipo": "premio",
+    "ico": "🌟",
+    "tit": "Troféu Carisma Máximo",
+    "payload": "levou o troféu de pessoa mais carismática do chat hoje!"
+  },
+  {
+    "cmd": "premiorisada",
+    "tipo": "premio",
+    "ico": "😂",
+    "tit": "Troféu Melhor Humor",
+    "payload": "garantiu o prêmio de quem mais faz o grupo rir!"
+  },
+  {
+    "cmd": "premioestilo",
+    "tipo": "premio",
+    "ico": "🕶️",
+    "tit": "Ícone de Estilo",
+    "payload": "foi eleito(a) o look mais impecável da New Era!"
+  },
+  {
+    "cmd": "premiodrama",
+    "tipo": "premio",
+    "ico": "🎭",
+    "tit": "Oscar de Melhor Drama",
+    "payload": "ganhou a estatueta dourada por entrega dramática!"
+  },
+  {
+    "cmd": "premiosabio",
+    "tipo": "premio",
+    "ico": "🦉",
+    "tit": "Conselheiro(a) Oficial",
+    "payload": "recebeu o selo de pessoa mais sensata do grupo!"
+  },
+  {
+    "cmd": "premiosumo",
+    "tipo": "premio",
+    "ico": "👻",
+    "tit": "Mestre do Sumiço",
+    "payload": "venceu o prêmio de aparecer só quando tem fofoca!"
+  },
+  {
+    "cmd": "premiomadruga",
+    "tipo": "premio",
+    "ico": "🌙",
+    "tit": "Guardião da Madrugada",
+    "payload": "ganhou o selo oficial de quem nunca dorme cedo!"
+  },
+  {
+    "cmd": "premiopontual",
+    "tipo": "premio",
+    "ico": "⏱️",
+    "tit": "Presença VIP",
+    "payload": "recebeu o selo de quem sempre aparece na hora certa!"
+  },
+  {
+    "cmd": "premiochef",
+    "tipo": "premio",
+    "ico": "👨‍🍳",
+    "tit": "Chef da House",
+    "payload": "foi eleito(a) responsável oficial pela comida da galera!"
+  },
+  {
+    "cmd": "premiodj",
+    "tipo": "premio",
+    "ico": "🎧",
+    "tit": "DJ Oficial do Grupo",
+    "payload": "ganhou a coroa de melhor gosto musical da house!"
+  },
+  {
+    "cmd": "cartatarot",
+    "tipo": "oraculo",
+    "ico": "🔮",
+    "tit": "Carta do Tarô",
+    "payload": [
+      "☀️ O Sol — clareza, alegria e conquistas brilhantes!",
+      "🌟 A Estrela — inspiração criativa e paz no coração!",
+      "🎡 A Roda da Fortuna — virada positiva inesperada!",
+      "🌙 A Lua — confie na sua intuição antes de decidir!",
+      "👑 A Imperatriz — criatividade e abundância em alta!"
+    ]
+  },
+  {
+    "cmd": "biscoitosortev61",
+    "tipo": "oraculo",
+    "ico": "🥠",
+    "tit": "Biscoito da Sorte",
+    "payload": [
+      "Um convite inesperado vai deixar sua semana muito melhor.",
+      "Quem planta boas risadas colhe amizades verdadeiras.",
+      "Hoje é o dia certo para começar aquilo que você adiou.",
+      "Uma música vai tocar e mudar totalmente o seu humor.",
+      "Sua energia boa está atraindo novidades incríveis!"
+    ]
+  },
+  {
+    "cmd": "moedadestino",
+    "tipo": "oraculo",
+    "ico": "🪙",
+    "tit": "Moeda do Destino",
+    "payload": [
+      "👑 CARA — Vai sem medo, o universo disse SIM!",
+      "✨ COROA — Segura um pouco e analisa com calma!"
+    ]
+  },
+  {
+    "cmd": "coraurav61",
+    "tipo": "oraculo",
+    "ico": "🌈",
+    "tit": "Cor da Sua Aura",
+    "payload": [
+      "🟠 Laranja Solar — criatividade, calor humano e entusiasmo!",
+      "💛 Amarelo Ouro — foco, otimismo e mente afiada!",
+      "🩵 Azul Turquesa — serenidade, música e empatia!",
+      "💜 Violeta Cósmico — intuição forte e originalidade!",
+      "🩷 Rosa Hibisco — afeto, charme e carisma!"
+    ]
+  },
+  {
+    "cmd": "numerosorte",
+    "tipo": "oraculo",
+    "ico": "🍀",
+    "tit": "Número da Sorte",
+    "payload": [
+      "🍀 Seu número da sorte hoje é *7* — sincronia total!",
+      "🍀 Seu número da sorte hoje é *13* — ousadia premiada!",
+      "🍀 Seu número da sorte hoje é *21* — ciclo vitorioso!",
+      "🍀 Seu número da sorte hoje é *29* — boas surpresas!",
+      "🍀 Seu número da sorte hoje é *44* — estabilidade e foco!"
+    ]
+  },
+  {
+    "cmd": "climaastral",
+    "tipo": "oraculo",
+    "ico": "☀️",
+    "tit": "Clima Astral de Hoje",
+    "payload": [
+      "☀️ Céu limpo com 100% de chance de boas risadas!",
+      "🌅 Entardecer dourado perfeito pra música e papo bom!",
+      "🌊 Brisa leve trazendo novidades positivas!",
+      "⚡ Energia elétrica alta — ótima hora pra criar algo novo!"
+    ]
+  },
+  {
+    "cmd": "dicahoje",
+    "tipo": "oraculo",
+    "ico": "💡",
+    "tit": "Dica de Ouro do Dia",
+    "payload": [
+      "Beba água gelada, coloque sua música favorita e não deixe ninguém roubar sua paz.",
+      "Tire 10 minutos só pra você hoje sem olhar notificações.",
+      "Mande um elogio sincero pra alguém querido hoje!",
+      "Comece pelo mais difícil e o resto do dia flui leve!"
+    ]
+  },
+  {
+    "cmd": "palpitedia",
+    "tipo": "oraculo",
+    "ico": "🎯",
+    "tit": "Palpite do Dia",
+    "payload": [
+      "Hoje alguém do grupo vai soltar uma pérola inesquecível!",
+      "Você vai lembrar de uma música antiga e ficar cantando o dia todo.",
+      "Uma conversa aleatória de hoje vai virar piada interna!",
+      "Seu plano pro fim de semana vai dar mais certo do que imagina!"
+    ]
+  },
+  {
+    "cmd": "palavrachave",
+    "tipo": "oraculo",
+    "ico": "🔑",
+    "tit": "Palavra-Chave do Dia",
+    "payload": [
+      "✨ *BRILHO*",
+      "🌊 *LEVEZA*",
+      "🔥 *CORAGEM*",
+      "🎵 *HARMONIA*",
+      "👑 *CONFIANÇA*",
+      "🌺 *ALEGRIA*"
+    ]
+  },
+  {
+    "cmd": "frasetumblr",
+    "tipo": "oraculo",
+    "ico": "📷",
+    "tit": "Frase Estética Tumblr",
+    "payload": [
+      "“Entre o pôr do sol e o som das ondas, eu encontrei minha paz.” 🌅",
+      "“Olha que solzinho Tumblr perfeito pra recomeçar sem olhar pra trás.” ☀️",
+      "“Querendo ou não, a nossa vibe entrega tudo.” ✨",
+      "“Colecione momentos que façam o coração bater no ritmo da sua música favorita.” 🎧"
+    ]
+  },
+  {
+    "cmd": "rodapergunta",
+    "tipo": "roda",
+    "ico": "💬",
+    "tit": "Pergunta da Roda",
+    "payload": [
+      "Qual música você nunca pula quando toca no aleatório?",
+      "Se pudesse morar em qualquer cidade do mundo por 1 ano, qual seria?",
+      "Qual foi o melhor dia do seu ano até agora?",
+      "Qual comida você comeria todos os dias sem enjoar?",
+      "Qual série ou filme você gostaria de esquecer só pra assistir de novo?"
+    ]
+  },
+  {
+    "cmd": "confissaoleve",
+    "tipo": "roda",
+    "ico": "🤫",
+    "tit": "Confissão Leve",
+    "payload": [
+      "Já fingiu que não viu uma mensagem só pra responder horas depois?",
+      "Já cantou alto achando que estava sozinho(a) e alguém ouviu?",
+      "Já riu em um momento super sério sem conseguir parar?",
+      "Qual música vergonhosa você ama em segredo?"
+    ]
+  },
+  {
+    "cmd": "dilemagrupo",
+    "tipo": "roda",
+    "ico": "⚖️",
+    "tit": "Dilema do Grupo",
+    "payload": [
+      "Viajar de graça pra sempre OU nunca mais precisar dormir?",
+      "Só poder ouvir 1 artista pro resto da vida OU nunca mais poder repetir a mesma música?",
+      "Saber sempre quando alguém mente OU ser invisível por 10 minutos por dia?",
+      "Verão eterno na praia OU inverno eterno com chocolate quente?"
+    ]
+  },
+  {
+    "cmd": "desafiorelampago",
+    "tipo": "roda",
+    "ico": "⚡",
+    "tit": "Desafio Relâmpago",
+    "payload": [
+      "Mande agora a 3ª figurinha dos seus favoritos sem explicar nada!",
+      "Escreva uma frase sobre seu dia usando APENAS emojis!",
+      "Mande o nome da última música que você ouviu!",
+      "Elogie a pessoa que mandou a mensagem acima de você!"
+    ]
+  },
+  {
+    "cmd": "top3aleatorio",
+    "tipo": "roda",
+    "ico": "🏆",
+    "tit": "Desafio Top 3",
+    "payload": [
+      "Diga agora seu *Top 3 músicas* da vida!",
+      "Mande seu *Top 3 comidas* irresistíveis!",
+      "Qual o seu *Top 3 filmes/séries* favoritos?",
+      "Mande seu *Top 3 lugares* que quer conhecer!"
+    ]
+  },
+  {
+    "cmd": "micohistoria",
+    "tipo": "roda",
+    "ico": "🙈",
+    "tit": "Hora do Mico",
+    "payload": [
+      "Conte o maior mico engraçado que já passou na escola ou na rua!",
+      "Qual foi a mensagem mais errada que você já mandou no chat errado?",
+      "Já acenou de volta pra alguém que estava acenando pra pessoa atrás de você?"
+    ]
+  },
+  {
+    "cmd": "escolhadificil",
+    "tipo": "roda",
+    "ico": "🤯",
+    "tit": "Escolha Difícil",
+    "payload": [
+      "Praia deserta paradisíaca OU parque de diversões fechado só pro grupo?",
+      "Ganhar 1 milhão hoje OU 10 mil por mês pra sempre?",
+      "Celular com bateria infinita OU Wi-Fi 1000Mb em qualquer lugar do planeta?"
+    ]
+  },
+  {
+    "cmd": "quemaqui",
+    "tipo": "roda",
+    "ico": "👉",
+    "tit": "Quem Aqui...?",
+    "payload": [
+      "Quem aqui tem mais chance de viralizar no TikTok sem querer?",
+      "Quem aqui sobreviveria mais tempo numa ilha deserta?",
+      "Quem aqui sempre sabe das fofocas antes de todo mundo?",
+      "Quem aqui vira o DJ oficial de qualquer festa?"
+    ]
+  },
+  {
+    "cmd": "falasempensar",
+    "tipo": "roda",
+    "ico": "🎙️",
+    "tit": "Fala Sem Pensar!",
+    "payload": [
+      "Responda em 3 segundos: *Doce ou Salgado?*",
+      "Responda em 3 segundos: *Praia ou Montanha?*",
+      "Responda em 3 segundos: *Café ou Suco Gelado?*",
+      "Responda em 3 segundos: *Dia ou Noite?*"
+    ]
+  },
+  {
+    "cmd": "notalook",
+    "tipo": "roda",
+    "ico": "✨",
+    "tit": "Avaliação de Look",
+    "payload": [
+      "Nota *10/10* — entregou estética de capa de revista!",
+      "Nota *9.5/10* — faltou só um óculos de sol pra fechar o close!",
+      "Nota *1000/10* — o solzinho Tumblr aprovou totalmente!"
+    ]
+  },
+  {
+    "cmd": "ilhadesertav61",
+    "tipo": "aventura",
+    "ico": "🏝️",
+    "tit": "Aventura na Ilha Deserta",
+    "payload": [
+      "achou uma fonte de água cristalina e montou o melhor abrigo da ilha!",
+      "construiu uma jangada de bambu e pescou o jantar da equipe!",
+      "encontrou um baú antigo escondido sob a palmeira maior!"
+    ]
+  },
+  {
+    "cmd": "tesouromar",
+    "tipo": "aventura",
+    "ico": "🏴‍☠️",
+    "tit": "Caça ao Tesouro Marinho",
+    "payload": [
+      "mergulhou nos corais e recuperou uma bússola de ouro antigo!",
+      "decifrou o mapa náutico e achou a caverna das pérolas!",
+      "seguiu os golfinhos até um navio submerso cheio de relíquias!"
+    ]
+  },
+  {
+    "cmd": "trilhanoite",
+    "tipo": "aventura",
+    "ico": "🌲",
+    "tit": "Trilha Sob as Estrelas",
+    "payload": [
+      "guiou o grupo pela mata iluminada por vaga-lumes até o mirante!",
+      "acendeu a lanterna a tempo e encontrou o atalho secreto da cachoeira!",
+      "montou a barraca no topo do morro com vista pra Via Láctea!"
+    ]
+  },
+  {
+    "cmd": "naveespacial",
+    "tipo": "aventura",
+    "ico": "🚀",
+    "tit": "Missão Espacial",
+    "payload": [
+      "pilotou a nave entre asteroides com manobra perfeita!",
+      "descobriu um planeta oceânico com dois sóis dourados!",
+      "reparou os propulsores em gravidade zero e salvou a tripulação!"
+    ]
+  },
+  {
+    "cmd": "casteloneblina",
+    "tipo": "aventura",
+    "ico": "🏰",
+    "tit": "Castelo da Neblina",
+    "payload": [
+      "abriu a biblioteca secreta e achou o pergaminho da coroa!",
+      "resolveu o enigma das tochas e destrancou o salão real!",
+      "fez amizade com a coruja guardiã da torre mais alta!"
+    ]
+  },
+  {
+    "cmd": "cidadefuturo",
+    "tipo": "aventura",
+    "ico": "🌆",
+    "tit": "Metrópole 2099",
+    "payload": [
+      "hackeou o painel holográfico e venceu a corrida de hoverboard!",
+      "conseguiu o passe VIP da torre de neon sobre as nuvens!",
+      "criou um drone musical que animou toda a avenida futurista!"
+    ]
+  },
+  {
+    "cmd": "mercadomagico",
+    "tipo": "aventura",
+    "ico": "🏺",
+    "tit": "Mercado das Relíquias",
+    "payload": [
+      "trocou uma moeda antiga por uma ampulheta que congela o vento!",
+      "encontrou um anel que brilha sempre que alguém mente!",
+      "garimpou um mapa estelar raro por um preço incrível!"
+    ]
+  },
+  {
+    "cmd": "tremexpresso",
+    "tipo": "aventura",
+    "ico": "🚂",
+    "tit": "Expresso do Horizonte",
+    "payload": [
+      "descobriu quem tinha escondido o bilhete dourado no vagão 4!",
+      "apreciou o pôr do sol atravessando a ponte sobre o mar!",
+      "desbloqueou o vagão panorâmico VIP com música ao vivo!"
+    ]
+  },
+  {
+    "cmd": "farolantigo",
+    "tipo": "aventura",
+    "ico": "🚨",
+    "tit": "Mistério do Farol",
+    "payload": [
+      "acendeu o cristal gigante no topo do farol guiando os barcos!",
+      "achou o diário perdido do antigo capitão de 1924!",
+      "avistou baleias saltando bem na linha do horizonte!"
+    ]
+  },
+  {
+    "cmd": "acampamento",
+    "tipo": "aventura",
+    "ico": "⛺",
+    "tit": "Acampamento da Galera",
+    "payload": [
+      "assou marshmallows perfeitos sem queimar nenhum!",
+      "puxou o violão na fogueira e todo mundo cantou junto!",
+      "contou a história mais envolvente da noite inteira!"
+    ]
+  },
+  {
+    "cmd": "crachahouse",
+    "tipo": "social",
+    "ico": "🪪",
+    "tit": "Crachá Oficial da House",
+    "payload": "recebeu o crachá VIP verificado de destaque da comunidade!"
+  },
+  {
+    "cmd": "vibegrupo",
+    "tipo": "social",
+    "ico": "🌈",
+    "tit": "Termômetro da Vibe do Grupo",
+    "payload": "mediu a energia do chat: *100% boas vibrações, solzinho Tumblr e resenha ativa!*"
+  },
+  {
+    "cmd": "trilhahoje",
+    "tipo": "social",
+    "ico": "🎶",
+    "tit": "Trilha Sonora do Momento",
+    "payload": "definiu a vibe musical de hoje: pôr do sol laranja, brisa quente e pop/pagode no talo!"
+  },
+  {
+    "cmd": "recadomural",
+    "tipo": "social",
+    "ico": "📌",
+    "tit": "Recado no Mural",
+    "payload": "fixou um recado luminoso no mural oficial do grupo!"
+  },
+  {
+    "cmd": "placarhumor",
+    "tipo": "social",
+    "ico": "📊",
+    "tit": "Placar de Humor da House",
+    "payload": "registrou: 85% risadas · 10% fofoca saudável · 5% preguiça de verão!"
+  },
+  {
+    "cmd": "conviterole",
+    "tipo": "social",
+    "ico": "🎟️",
+    "tit": "Convite VIP de Rolê",
+    "payload": "enviou um convite dourado intransferível de rolê pra galera!"
+  },
+  {
+    "cmd": "selovip",
+    "tipo": "social",
+    "ico": "🏅",
+    "tit": "Selo VIP Verificado",
+    "payload": "ganhou o selo dourado de membro indispensável da house!"
+  },
+  {
+    "cmd": "fotomental",
+    "tipo": "social",
+    "ico": "🖼️",
+    "tit": "Polaroid do Momento",
+    "payload": "tirou uma polaroid estética desse momento exato no chat!"
+  },
+  {
+    "cmd": "diariodia",
+    "tipo": "social",
+    "ico": "📓",
+    "tit": "Página do Diário",
+    "payload": "registrou mais um capítulo memorável no diário da comunidade!"
+  },
+  {
+    "cmd": "energiahouse",
+    "tipo": "social",
+    "ico": "☀️",
+    "tit": "Energia Solar da House",
+    "payload": "carregou a energia solar do grupo ao nível máximo — *ViperSun 100%*!"
+  }
+]

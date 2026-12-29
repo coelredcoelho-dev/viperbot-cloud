@@ -6,6 +6,7 @@ const { verificarAdmin } = require('./personalizar');
 const { resolverNomeLimpo, limparNumero } = require('../utils/jidResolver');
 const { decorarNatal, aplicarFonte } = require('../utils/natal');
 const { garantirJpegValido } = require('../utils/mediaEngine');
+const { getPresetWallpaperViperSun } = require('../utils/vipersunBgs');
 const {
   CORES_BALAO_CHAT,
   resolverCorBalao,

@@ -29,6 +29,9 @@ const { ALL_TEMA_CHAT_V50_COMMANDS } = require('./temaChatV50');
 const { ALL_ENTRETENIMENTO_RPG_V51_COMMANDS } = require('./entretenimentoRpgV51');
 const { ALL_KWAMI_INTERATIVO_V58_COMMANDS } = require('./kwamiInterativoV58');
 const { ALL_VERAO_DETECTOR_V60_COMMANDS } = require('./veraoDetectorV60');
+const { ALL_ESTRELAS_V61_COMMANDS } = require('./sistemaEstrelasV61');
+const { ALL_INTERATIVOS_100_V61_COMMANDS } = require('./interativos100V61');
+const { ALL_LIMPAR_CHAT_V61_COMMANDS } = require('./limparChatV61');
 const { formatarMenuOrganizadoPorEtapas, emojiParaComando } = require('../utils/menuFormatterV47');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
@@ -76,8 +79,18 @@ const { ALL_SOCIAL_EFEITOS_V33_COMMANDS } = require('./socialEfeitosV33');
 const { ALL_EFEITOS_V34_COMMANDS } = require('./efeitosV34');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
+const MENU_MEDIA_VIPERSUN_GLOBAL = path.join(__dirname, '..', 'assets', 'grupos_custom', 'menu_vipersun_global.mp4');
+const MENU_MEDIA_VIPERSUN_GIF = path.join(__dirname, '..', 'assets', 'menu_vipersun.gif');
+const MENU_MEDIA_VIPERSUN_MP4 = path.join(__dirname, '..', 'assets', 'menu_vipersun.mp4');
 const MENU_MEDIA_VIPERSUN = path.join(__dirname, '..', 'assets', 'menu_vipersun.jpg');
 const MENU_MEDIA_INTERGALACTIC = path.join(__dirname, '..', 'assets', 'menu_intergalactic.jpg');
+
+function resolverMidiaViperSun() {
+  for (const cand of [MENU_MEDIA_VIPERSUN_GLOBAL, MENU_MEDIA_VIPERSUN_GIF, MENU_MEDIA_VIPERSUN_MP4, MENU_MEDIA_VIPERSUN]) {
+    if (fs.existsSync(cand) && fs.statSync(cand).size > 1500) return cand;
+  }
+  return escolherMenuGifRotativo();
+}
 const MENUS_GIFS_DIR = path.join(__dirname, '..', 'assets', 'menus_gifs');
 let idxMenuGif = 0;
 function escolherMenuGifRotativo() {
@@ -95,7 +108,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menutema', 'menurpg51', 'menuv47', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuverao', 'menuvipersun', 'menuestrelas', 'menuinterativos100', 'menukwami58', 'menutema', 'menurpg51', 'menuv47', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -107,6 +120,20 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVA CATEGORIA v61 · SISTEMA DE ESTRELAS — YANG HOUSE ☯ ===
+  {
+    cmd: 'menuestrelas',
+    nome: 'Sistema de Estrelas · Yang House ☯',
+    sub: '!ativarestrelas, !sistemaestrelas, !presenca, !minhasestrelas, !lojarestrelas, !resgatarestrela & !rankestrelas!',
+    lista: [...ALL_ESTRELAS_V61_COMMANDS, ...ALL_LIMPAR_CHAT_V61_COMMANDS]
+  },
+  // === NOVA CATEGORIA v61 · +100 COMANDOS INTERATIVOS VIPERSUN ===
+  {
+    cmd: 'menuinterativos100',
+    nome: 'Mega Pacote · +100 Interativos v61',
+    sub: 'Duplas reais, 10 enquetes, 10 scanners, ações RP, duelos D20, prêmios, oráculos, aventuras & mural!',
+    lista: ALL_INTERATIVOS_100_V61_COMMANDS
+  },
   // === NOVA CATEGORIA v60 · NEW ERA VIPERSUN (TROPICAL / PRAIA) & DETECTOR DE IA ===
   {
     cmd: 'menuverao',
@@ -685,13 +712,22 @@ const CATEGORIAS = [
 ];
 
 const CAT_MAP = new Map(CATEGORIAS.map(c => [c.cmd, c]));
+if (CAT_MAP.has('menuverao')) CAT_MAP.set('menuvipersun', CAT_MAP.get('menuverao'));
 
 function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
-  const ehInter = pers.temaPrincipal === 'intergalactic';
-  const nomeBase = pers.nomeBot.replace(/[·∞✦]/g, '').trim() || (ehInter ? 'Intergalactic' : 'ViperBot');
+  const tema = String(pers.temaPrincipal || 'vipersun').toLowerCase();
+  const ehInter = tema === 'intergalactic';
+  const ehNatal = tema === 'natal';
+  const ehViperion = tema === 'viperion';
+  const ehSun = !ehInter && !ehNatal && !ehViperion;
+
+  const nomeBase = pers.nomeBot.replace(/[·∞✦]/g, '').trim() || (ehInter ? 'Intergalactic' : (ehSun ? 'ViperSun' : 'ViperBot'));
   const nomeBotEst = aplicarFonte(nomeBase, 'boldScript');
   const donoEst = estilizarBoldItalic(pers.dono || 'Coelred');
-  const subEst = paraSmallCaps(pers.subtitulo || (ehInter ? 'Ilha das Estrelas · Ferias na Intergalactic' : 'Tempo Ressonado · Luka Couffaine'));
+  const subPadrao = ehInter
+    ? 'Ilha das Estrelas · Ferias na Intergalactic'
+    : (ehSun ? 'New Era Tropical · Luka Couffaine · Praia & Sol' : (ehViperion ? 'Tempo Ressonado · Luka Couffaine' : 'Edicao Especial de Natal · Luka Couffaine'));
+  const subEst = paraSmallCaps(pers.subtitulo || subPadrao);
   const pref = pers.prefixo || '!';
   const contaExib = ehLidBruto(numero) ? resolverArrobaOuNome(numero + '@lid', pushName) : numero;
 
@@ -713,10 +749,85 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
       `> ✦ Toque em *CATEGORIAS* abaixo para abrir todas as *${CATEGORIAS.length} categorias*!`,
       `> ✦ Lore & Ficha: *${pref}intergalactic* · *${pref}templateficha* · *${pref}gruposilha*`,
       `> ✦ Menu Web Interativo: *${pref}menuweb*  │  50 Jogos Live: *${pref}arcade*`,
-      `> ✦ Trocar tema: *${pref}mudartema viperion*  │  Ajuda IA: *${pref}bot <dúvida>*`,
+      `> ✦ Trocar tema: *${pref}mudartema vipersun*  │  Ajuda IA: *${pref}bot <dúvida>*`,
       `╰ 𓂃 ☾ 🌌 ( ˘͈ ᵕ ˘͈ ) »`,
       ``,
       `　　͝ ⏝ ‿ ︶ ✦ 𓆩 🌌 𓆪 ✦ ︶ ‿ ⏝ ͝`
+    ].join('\n');
+  }
+
+  if (ehSun) {
+    return [
+      `୨୧ 𓂃 ࣪˖ ִֶָ ☀️ 🌴 🍊 ִֶָ ˖ ࣪ 𓂃 ୨୧`,
+      `ꫂ᷼ ♱ᩙ ࡙ 🌺⃞ 𝖻ᧉꭑ-𝘃ꪱᥒꛆꭷ ᥲ̀ *${nomeBotEst} · 𝓥𝓲𝓹𝓮𝓻𝓢𝓾𝓷* ! ☀️`,
+      `ꐎꐎ ☀️ ︵͡⌒ ﹗ ✧ _${subEst}_ 🍹 ˚`,
+      `> «🌞 “𝓞nde o sol nasce sobre as ondas, a melodia do verão nunca se apaga.” — *Luka Couffaine* 🎸»`,
+      `͝ ⏝ ‿ ︶ 🌊 🌴 🍊 ︶ ‿ ⏝ ͝`,
+      ``,
+      `┏━────╯☀️╰────━┓`,
+      `*┣━━「 🌺 𝒑𝒂𝒊𝒏𝒆𝒍 𝒔𝒐𝒍𝒂𝒓 」*`,
+      `┃`,
+      `┃ ☀️ ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿61.0 ꒱`,
+      `┃ 🍊 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
+      `┃ 🐚 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
+      `┃ 🌴 ⊹ 𝗍ᧉꭑ⍺: *ViperSun*  ·  \`${pref}\`  ·  *${CATEGORIAS.length} cats*`,
+      `┗━────╮🌊╭────━┛`,
+      ``,
+      `┏━────╯🌺╰────━┓`,
+      `*┣━━「 🍹 𝒂𝒕𝒂𝒍𝒉𝒐𝒔 𝒅𝒂 𝒏𝒆𝒘 𝒆𝒓𝒂 」*`,
+      `┃`,
+      `┃ ☀️ ✧ *${pref}menuverao* — _20 Cmds de Praia & Verão_`,
+      `┃ ⭐ ⊹ *${pref}menuestrelas* — _Sistema de Estrelas Yang House ☯_`,
+      `┃ ✨ ✧ *${pref}menuinterativos100* — _+100 Comandos Interativos Novos_`,
+      `┃ 🧹 ⊹ *${pref}limpar* — _Limpar Tela do Chat Visualmente_`,
+      `┃ 🔍 ⊹ *.verificaria* — _Detector Forense de IA_`,
+      `┃ 🌐 ✧ *${pref}menuweb* — _Site Interativo ViperSun_`,
+      `┃ 🦋 ⊹ *${pref}menukwamiv22* — _27 Kwamis · Floptok · DJ · 8 Reações_`,
+      `┃ 🎞️ ✧ *${pref}setmenugif* — _Colocar GIF no Menu_`,
+      `┃ 🎨 ⊹ *${pref}balao* / *${pref}papeldeparede* — _Tema do Chat_`,
+      `┃ 🎮 ✧ *${pref}arcade* — _50 Jogos Live (1v1/2v2)_`,
+      `┃ 💰 ⊹ *${pref}menugold* — _Economia & RPG em Etapas_`,
+      `┃ 🎵 ✧ *${pref}audiovipersun* — _Housewife & Midnight Sun_`,
+      `┃ 📋 ⊹ *${pref}menutodos* — _Todas as ${CATEGORIAS.length} Categorias_`,
+      `┗━────╮🍊╭────━┛`,
+      ``,
+      `͝ ⏝ ‿ ︶ 🌊 🌴 🍹 ︶ ‿ ⏝ ͝`,
+      `ꐎꐎ ☀️ ︵͡⌒ ﹗ ✧ _Toque em *CATEGORIAS* abaixo · Trocar tema: *${pref}mudartema viperion* / *natal*_ ( ˘͈ ᵕ ˘͈ )☀️`
+    ].join('\n');
+  }
+
+  if (ehViperion) {
+    return [
+      `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 🩵 🎸 ִֶָ ˖ ࣪ 𓂃 ୨୧`,
+      `ꫂ᷼ ♱ᩙ ࡙ 🎧⃞ 𝖻ᧉꭑ-𝘃ꪱᥒꛆꭷ ᥲ̀ *${nomeBotEst} · ∞* !`,
+      `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ _${subEst}_ 🫧 ˚`,
+      `> «🐍 “𝓐 música sempre mostra o que as palavras escondem.” — *Luka Couffaine* 🎸»`,
+      `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝`,
+      ``,
+      `┏━────╯⌬╰────━┓`,
+      `*┣━━「 🐍 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 · 𝓥𝓲𝓹𝓮𝓻𝓲𝓸𝓷 」*`,
+      `┃`,
+      `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿61.0 ꒱`,
+      `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
+      `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
+      `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,
+      `┗━────╮⌬╭────━┛`,
+      ``,
+      `┏━────╯⌬╰────━┓`,
+      `*┣━━「 🎸 𝒂𝒕𝒂𝒍𝒉𝒐𝒔 𝒓𝒂́𝒑𝒊𝒅𝒐𝒔 」*`,
+      `┃`,
+      `┃ 🌐 ✧ *${pref}menuweb* — _Site Interativo Viperion_`,
+      `┃ 🔍 ⊹ *.verificaria* — _Detector Forense de IA_`,
+      `┃ 🦋 ✧ *${pref}menukwamiv22* — _27 Kwamis c/ IA, Floptok & DJ_`,
+      `┃ 🎮 ⊹ *${pref}arcade* — _50 Jogos ao Vivo (1v1/2v2)_`,
+      `┃ 🎨 ✧ *${pref}balao* / *${pref}papeldeparede* — _Tema do Chat_`,
+      `┃ 💰 ⊹ *${pref}menugold* — _Economia & RPG em Etapas_`,
+      `┃ 🖼️ ✧ *${pref}menufig* — _Figurinhas, Brat, QC & Som 40s_`,
+      `┃ 📋 ⊹ *${pref}menutodos* — _Todas as Categorias_`,
+      `┗━────╮⌬╭────━┛`,
+      ``,
+      `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝`,
+      `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ _Toque em *CATEGORIAS* abaixo · Verão: *${pref}mudartema vipersun*_ ( ˘͈ ᵕ ˘͈ )🩵`
     ].join('\n');
   }
 
@@ -729,7 +840,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `┏━────╯⌬╰────━┓`,
     `*┣━━「 🕯️ 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 」*`,
     `┃`,
-    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿60.1 ꒱`,
+    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿61.0 ꒱`,
     `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
     `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
     `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,
@@ -742,14 +853,14 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `┃ 🎮 ⊹ *${pref}arcade* — _50 Jogos ao Vivo (1v1/2v2)_`,
     `┃ 🎨 ✧ *${pref}balao* / *${pref}papeldeparede* — _Tema do Chat_`,
     `┃ 💰 ⊹ *${pref}menugold* — _Economia & RPG em Etapas_`,
-    `┃ 🦋 ✧ *${pref}menukwamiv22* — _20 Kwamis c/ IA Própria_`,
+    `┃ 🦋 ✧ *${pref}menukwamiv22* — _27 Kwamis c/ IA Própria_`,
     `┃ 🖼️ ⊹ *${pref}menufig* — _Figurinhas, Brat, QC & Som 40s_`,
     `┃ 🎁 ✧ *${pref}menuv47* — _Mega Coleção +500 Comandos_`,
     `┃ 📋 ⊹ *${pref}menutodos* — _Todas as Categorias_`,
     `┗━────╮⌬╭────━┛`,
     ``,
     `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝`,
-    `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ _Toque em *CATEGORIAS* abaixo ou use *${pref}bot <dúvida>*!_ ( ˘͈ ᵕ ˘͈ )🩵`
+    `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ _Toque em *CATEGORIAS* abaixo · Verão: *${pref}mudartema vipersun*_ ( ˘͈ ᵕ ˘͈ )🩵`
   ].join('\n');
 }
 
@@ -772,7 +883,7 @@ async function handleMenus(cmd, ctx) {
   const ehGrupo = from.endsWith('@g.us');
   const { pers } = getGroupSettings(from);
   const pref = pers.prefixo || '!';
-  const mediaMenu = (pers.fotoMenuPath && fs.existsSync(pers.fotoMenuPath)) ? pers.fotoMenuPath : (pers.temaPrincipal === 'vipersun' && fs.existsSync(MENU_MEDIA_VIPERSUN) ? MENU_MEDIA_VIPERSUN : (pers.temaPrincipal === 'intergalactic' && fs.existsSync(MENU_MEDIA_INTERGALACTIC) ? MENU_MEDIA_INTERGALACTIC : escolherMenuGifRotativo()));
+  const mediaMenu = (pers.fotoMenuPath && fs.existsSync(pers.fotoMenuPath)) ? pers.fotoMenuPath : (pers.temaPrincipal === 'vipersun' ? resolverMidiaViperSun() : (pers.temaPrincipal === 'intergalactic' && fs.existsSync(MENU_MEDIA_INTERGALACTIC) ? MENU_MEDIA_INTERGALACTIC : escolherMenuGifRotativo()));
 
   if (cmd === 'menu' || cmd === 'menuprincipal') {
     const baseWeb = getBaseUrlPublica();
@@ -825,7 +936,7 @@ async function handleMenus(cmd, ctx) {
     await enviarInterativo(sock, from, msg, {
       mediaPath: mediaMenu,
       bodyText,
-      footerText: `© ${pers.nomeBot} · Toque em Categorias do Menu`,
+      footerText: temaW === 'natal' ? `© ${pers.nomeBot} · Edição de Natal 🎄` : (temaW === 'viperion' ? `© ${pers.nomeBot} · Edição Viperion 🐍` : `© ${pers.nomeBot} · ViperSun New Era ☀️🌴`),
       buttons
     });
 
@@ -838,14 +949,15 @@ async function handleMenus(cmd, ctx) {
       } catch (e) {
         console.error('[AUDIO MENU FALHA]', e.message);
       }
-    }, 2200);
+    }, 60000); // 1 minuto após pedir o !menu!
 
     return true;
   }
 
   if (cmd === 'menutodos') {
+    const tAt = pers.temaPrincipal || 'vipersun';
     const gruposMenu = [
-      { tit: '🎄 𝙽𝙰𝚃𝙰𝙻, 𝙸𝙰 & 𝙽𝙾𝚅𝙸𝙳𝙰𝙳𝙴𝚂', slice: CATEGORIAS.slice(0, 7) },
+      { tit: tAt === 'natal' ? '🎄 𝙽𝙰𝚃𝙰𝙻, 𝙸𝙰 & 𝙽𝙾𝚅𝙸𝙳𝙰𝙳𝙴𝚂' : (tAt === 'viperion' ? '🐍 𝚅𝙸𝙿𝙴𝚁𝙸𝙾𝙽, 𝙸𝙰 & 𝙽𝙾𝚅𝙸𝙳𝙰𝙳𝙴𝚂' : '☀️ 𝚅𝙸𝙿𝙴𝚁𝚂𝚄𝙽, 𝙸𝙰 & 𝙽𝙾𝚅𝙸𝙳𝙰𝙳𝙴𝚂'), slice: CATEGORIAS.slice(0, 7) },
       { tit: '💰 𝙴𝙲𝙾𝙽𝙾𝙼𝙸𝙰, 𝙿𝙴𝚃𝚂, 𝙿𝙾𝙺𝙴́𝙼𝙾𝙽 & 𝙹𝙾𝙶𝙾𝚂', slice: CATEGORIAS.slice(7, 22) },
       { tit: '🦋 𝙺𝚆𝙰𝙼𝙸𝚂, 𝙼𝙸𝚁𝙰𝙲𝚄𝙻𝙾𝚄𝚂 & 𝚁𝙿𝙶', slice: CATEGORIAS.slice(22, 42) },
       { tit: '🎨 𝙵𝙸𝙶𝚄𝚁𝙸𝙽𝙷𝙰𝚂, 𝙼𝙸́𝙳𝙸𝙰, 𝙰𝙳𝙼 & 𝙴𝚇𝚃𝚁𝙰𝚂', slice: CATEGORIAS.slice(42) }
@@ -855,20 +967,20 @@ async function handleMenus(cmd, ctx) {
       return `┏━────╯❄️╰────━┓\n*┣━━「 ${g.tit} 」*\n┃\n${linhas}\n┗━────╮❄️╭────━┛`;
     }).join('\n');
     const corpo =
-      `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 🎄 🩵 ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` +
-      `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *𝓣𝓸𝓭𝓪𝓼 𝓪𝓼 𝓒𝓪𝓽𝓮𝓰𝓸𝓻𝓲𝓪𝓼* ! 🫧\n` +
-      `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ ꒰ *${CATEGORIAS.length} ᴍᴇɴᴜs* ꒱ 🩵 ₊\n\n` +
+      (tAt === 'natal' ? `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 🎄 🩵 ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` : (tAt === 'viperion' ? `୨୧ 𓂃 ࣪˖ ִֶָ 🐍 🩵 🎸 ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` : `୨୧ 𓂃 ࣪˖ ִֶָ ☀️ 🌴 🍊 ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n`)) +
+      (tAt === 'natal' ? `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *𝓣𝓸𝓭𝓪𝓼 𝓪𝓼 𝓒𝓪𝓽𝓮𝓰𝓸𝓻𝓲𝓪𝓼* ! 🫧\n` : (tAt === 'viperion' ? `ꫂ᷼ ♱ᩙ ࡙ 🎧⃞ *𝓣𝓸𝓭𝓪𝓼 𝓪𝓼 𝓒𝓪𝓽𝓮𝓰𝓸𝓻𝓲𝓪𝓼* ! 🩵\n` : `ꫂ᷼ ♱ᩙ ࡙ 🌺⃞ *𝓣𝓸𝓭𝓪𝓼 𝓪𝓼 𝓒𝓪𝓽𝓮𝓰𝓸𝓻𝓲𝓪𝓼* ! ☀️\n`)) +
+      `ꐎꐎ ${tAt === 'vipersun' ? '☀️' : '☾'} ︵͡⌒ ﹗ ✧ ꒰ *${CATEGORIAS.length} ᴍᴇɴᴜs* ꒱ ${tAt === 'vipersun' ? '🍊' : '🩵'} ₊\n\n` +
       `${blocos}\n\n` +
-      `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝\n` +
-      `ꐎꐎ ☾ ︵͡⌒ ﹗ ⊹ _Digite qualquer *${pref}menu...* acima ou abra *${pref}menuweb*!_ ( ˘͈ ᵕ ˘͈ )🩵`;
+      (tAt === 'vipersun' ? `͝ ⏝ ‿ ︶ 🌊 🌴 🍹 ︶ ‿ ⏝ ͝\n` : `͝ ⏝ ‿ ︶ ᩥ 🐍 ᩥ ︶ ‿ ⏝ ͝\n`) +
+      `ꐎꐎ ${tAt === 'vipersun' ? '☀️' : '☾'} ︵͡⌒ ﹗ ⊹ _Digite qualquer *${pref}menu...* acima ou abra *${pref}menuweb*!_ ( ˘͈ ᵕ ˘͈ )${tAt === 'vipersun' ? '☀️' : '🩵'}`;
 
     await enviarInterativo(sock, from, msg, {
       bodyText: corpo,
-      footerText: `© ${pers.nomeBot} · Edição de Natal`,
+      footerText: tAt === 'natal' ? `© ${pers.nomeBot} · Edição de Natal` : (tAt === 'viperion' ? `© ${pers.nomeBot} · Edição Viperion` : `© ${pers.nomeBot} · ViperSun New Era ☀️`),
       buttons: [
-        botaoRapido('🎄 Menu Principal', `${pref}menu`),
-        botaoRapido('💰 Menu Golds', `${pref}menugold`),
-        botaoRapido('🎁 +500 Cmds v47', `${pref}menuv47`)
+        botaoRapido(tAt === 'vipersun' ? '☀️ Menu Principal' : (tAt === 'viperion' ? '🐍 Menu Principal' : '🎄 Menu Principal'), `${pref}menu`),
+        botaoRapido('🌴 Menu Verão', `${pref}menuverao`),
+        botaoRapido('💰 Menu Golds', `${pref}menugold`)
       ]
     });
     return true;
@@ -920,7 +1032,7 @@ async function handleMenus(cmd, ctx) {
     if (bannerBuf && msgCompleta.length <= 3900) {
       await sock.sendMessage(from, { image: bannerBuf, caption: msgCompleta }, { quoted: msg });
     } else if (bannerBuf) {
-      await sock.sendMessage(from, { image: bannerBuf, caption: `🎄 *${cat.nome}* — *${unicos.length} comandos* organizados por etapas abaixo!` }, { quoted: msg });
+      await sock.sendMessage(from, { image: bannerBuf, caption: `${pers.temaPrincipal === 'natal' ? '🎄' : (pers.temaPrincipal === 'viperion' ? '🐍' : '☀️')} *${cat.nome}* — *${unicos.length} comandos* organizados por etapas abaixo!` }, { quoted: msg });
       // Divide em partes limpas se passar de 3900 caracteres para nunca cortar no WhatsApp
       for (let i = 0; i < msgCompleta.length; i += 3800) {
         await sock.sendMessage(from, { text: msgCompleta.slice(i, i + 3800) }, { quoted: msg });

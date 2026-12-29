@@ -1,3 +1,4 @@
+const { getViperSunBgLayerSvg } = require('./vipersunBgs');
 const {
   escRich,
   fontSizeRichAuto,
@@ -87,6 +88,7 @@ async function gerarCardJogoV42({
     <clipPath id="jg42A2"><circle cx="902" cy="186" r="46" /></clipPath>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#jgBg42)" />
+  ${getViperSunBgLayerSvg(w, h, 0.4, 0.5)}
   <rect width="${w}" height="${h}" fill="url(#jgGr42)" />
   <circle cx="940" cy="90" r="150" fill="${pal.c1}" fill-opacity="0.11" />
   <rect x="22" y="22" width="${w - 44}" height="${h - 44}" rx="28" fill="#030912" fill-opacity="0.65" stroke="url(#jgBar42)" stroke-width="3" />
@@ -182,6 +184,7 @@ async function gerarCardBrincadeiraV42({
     </linearGradient>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#brBg42)" />
+  ${getViperSunBgLayerSvg(w, h, 0.42, 0.48)}
   <rect x="20" y="20" width="${w - 40}" height="${h - 40}" rx="28" fill="#040812" fill-opacity="0.62" stroke="url(#brBar42)" stroke-width="3" />
   ${hudCorners42(w, h, cor1)}
 

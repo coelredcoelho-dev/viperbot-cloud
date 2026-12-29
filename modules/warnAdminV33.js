@@ -19,7 +19,7 @@ const ALL_WARN_ADMIN_V33_COMMANDS = [
   'checkativo', 'banghost',
   // Anúncios Programados & Chat
   'setads', 'rmads', 'listads', 'startads', 'stopads', 'fechar', 'abrir', 'auto',
-  'link', 'limpar', 'd', 'afk', 'notag', 'notag2', 'msg', 'figbv', 'bannerbv',
+  'link', 'd', 'afk', 'notag', 'notag2', 'msg', 'figbv', 'bannerbv',
   // Controle de Figurinhas
   'proibirfig', 'liberarfig', 'figban', 'delfigban', 'figadv', 'delfigadv', 'figdel', 'delfigdel', 'figlistanegra',
   // Premium & Customização
@@ -696,8 +696,7 @@ async function handleWarnAdminV33(cmd, ctx) {
     listanegrausers: ['segurancaV28', 'blackrevisar'],
     addpalavra:      ['segurancaV28', 'addpalavrao'],
     rempalavra:      ['segurancaV28', 'rempalavrao'],
-    limpar:          ['segurancaV21', 'limparchat'],
-    ativartudo:      ['segurancaV21', 'blindargrupo'],
+      ativartudo:      ['segurancaV21', 'blindargrupo'],
     desativartudo:   ['segurancaV21', 'desblindar'],
     adminlog:        ['segurancaV21', 'historicoadm'],
     golpelog:        ['segurancaV21', 'historico'],

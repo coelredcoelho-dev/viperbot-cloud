@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "60.1.0",
-  "description": "ViperSun v60.1 - Fix Critico !menu (ReferenceError temaW), Resposta Instantanea em !escolhermiraculous (zero FFmpeg lag), Auto-Card 2.8s Timeout, Erro Visivel (fim de reacao sem resposta) & Economia de Banda Supabase",
+  "version": "61.0.0",
+  "description": "ViperSun v61.0 - GIF Novo Luka Menu + Audio 1min Sem Remix + !limpar Visual + +100 Cmds Interativos + Detector IA Forense Pro + Sistema de Estrelas Yang House (!ativarestrelas) + Akuma IA c/ GIF Chrysalis + Fix Tikki/Longg + 10 Variacoes/Emocao + Figurinhas Turbo",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

@@ -3,7 +3,8 @@ const { updateGroupSettings, setTemaGlobalBot, getTemaGlobalBot, defaultsPorEra 
 const { verificarAdmin } = require('./personalizar');
 const { resolverNomeLimpo } = require('../utils/jidResolver');
 const { verificarTextoIA, gerarCardDetectorIAV60 } = require('../utils/detectorIAV60');
-const { preBaixarFaixasViperSun } = require('../utils/audioMenu');
+const { preBaixarFaixasViperSun, salvarAudioViperSunManual } = require('../utils/audioMenu');
+const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { gerarCardScannerNeonV33 } = require('../utils/cardsV33');
 const { gerarCardBrincadeiraV42 } = require('../utils/cardsV42');
 const { baixarMidiaRapido } = require('../utils/mediaEngine');
@@ -11,7 +12,7 @@ const { baixarMidiaRapido } = require('../utils/mediaEngine');
 const ALL_VERAO_DETECTOR_V60_COMMANDS = [
   'verificaria', 'detectaria', 'eia', 'checkia', 'iaouhumano',
   'temavipersun', 'temasun', 'temanatal', 'temaglobal',
-  'audiovipersun', 'audiohousewife', 'audiomidnightsun', 'baixaraudiosmenu',
+  'audiovipersun', 'audiohousewife', 'audiomidnightsun', 'baixaraudiosmenu', 'atualizaraudiosmenu', 'limparaudiosmenu', 'setaudiovipersun',
   'praia', 'drink', 'caipirinha', 'aguadecoco', 'bronze', 'bronzeado',
   'calor', 'onda', 'surfar', 'luau', 'pordosol', 'churrasco',
   'volei', 'picole', 'veraoenquete', 'horoscopoverao', 'lookverao',
@@ -83,9 +84,11 @@ async function handleVeraoDetectorV60(cmd, ctx) {
       `${res.veredito.emoji} Verificação de IA · ${res.probabilidadeIA}%`,
       `📊 *Veredito:* *${res.veredito.titulo}*\n` +
       `🤖 *Chance de IA:* *${res.probabilidadeIA}%*  |  🧑 *Humano:* *${res.probabilidadeHumano}%*\n` +
-      `📐 *Métricas:* ${res.est.totalPalavras} palavras · Burstiness: *${res.est.burstiness ?? 'texto curto'}* · Confiança: *${res.est.confianca}*\n\n` +
+      `📐 *Métricas:* ${res.est.totalPalavras} palavras · Burstiness: *${res.est.burstiness ?? 'curto'}* · Entropia: *${res.est.entropia ?? 0}* · Confiança: *${res.est.confianca}*\n` +
+      `🧪 *Camadas:* Estilometria *${res.est.scoreLocal}%*${res.scoreLLM !== null ? ` · Auditoria Semântica *${res.scoreLLM}%*` : ''}\n\n` +
       `🔎 *Sinais de IA:*\n${sinaisIaTxt}\n\n` +
       `💬 *Sinais Humanos:*\n${sinaisHumTxt}` +
+      (res.trechoSuspeito ? `\n\n🎯 *Trecho mais suspeito:* _"${res.trechoSuspeito}"_` : '') +
       (res.explicacaoLLM ? `\n\n🧠 *Parecer Forense:* _${res.explicacaoLLM}_` : '') +
       `\n\n⚠️ _Aviso: detectores de IA medem probabilidade estilística e não são prova absoluta._`
     );
@@ -159,12 +162,51 @@ async function handleVeraoDetectorV60(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'baixaraudiosmenu') {
+  if (['baixaraudiosmenu', 'atualizaraudiosmenu', 'limparaudiosmenu'].includes(cmd)) {
     await sock.sendMessage(from, { react: { text: '🎵', key: msg.key } }).catch(() => {});
-    const res = await preBaixarFaixasViperSun();
-    const linhas = res.map(x => `${x.ok ? '✅' : '⚠️'} *${x.titulo}*`).join('\n');
+    const forcar = true;
+    const res = await preBaixarFaixasViperSun(forcar);
+    const linhas = res.map(x => `${x.ok ? '✅' : '⚠️'} *${x.titulo}*\n   ↳ _${x.tituloYoutube}_ (${x.canal})`).join('\n');
     await sock.sendMessage(from, {
-      text: decorarNatal('🎵 Cache de Áudios ViperSun', `${linhas}\n\n› Agora o *!menu* envia instantaneamente alternando entre as duas!`)
+      text: decorarNatal(
+        '🎵 Áudios Oficiais ViperSun (Sem Remix!)',
+        `${linhas}\n\n› *Proporção:* 70% Housewife (Tate McRae) · 30% Midnight Sun (Zara Larsson)!\n› Dica: se preferir subir um MP3 exato do celular, responda o áudio com *!setaudiovipersun housewife* ou *!setaudiovipersun midnightsun*.`
+      )
+    }, { quoted: msg });
+    return true;
+  }
+
+  if (cmd === 'setaudiovipersun') {
+    if (ehGrupo && !(await verificarAdmin(sock, from, sender, msg))) {
+      await sock.sendMessage(from, { text: decorarNatal('🔒 Somente ADMs', 'Apenas ADMs podem definir os áudios do menu!') }, { quoted: msg });
+      return true;
+    }
+    const qual = /^mid/i.test(textoArg) ? 'midnightsun' : (/^house/i.test(textoArg) ? 'housewife' : '');
+    if (!qual) {
+      await sock.sendMessage(from, {
+        text: decorarNatal('🎵 Trocar Faixa Manual ViperSun', 'Responda um áudio/MP3 com:\n▸ *!setaudiovipersun housewife*\n▸ *!setaudiovipersun midnightsun*')
+      }, { quoted: msg });
+      return true;
+    }
+    const qMsg = m?.extendedTextMessage?.contextInfo?.quotedMessage;
+    const qu = qMsg?.ephemeralMessage?.message || qMsg;
+    const alvoAud = m?.audioMessage || qu?.audioMessage || m?.videoMessage || qu?.videoMessage;
+    const tipoMid = (m?.audioMessage || qu?.audioMessage) ? 'audio' : ((m?.videoMessage || qu?.videoMessage) ? 'video' : null);
+    if (!alvoAud || !tipoMid) {
+      await sock.sendMessage(from, { text: decorarNatal('🎵 Faltou o Áudio', 'Responda uma mensagem de *áudio/MP3* ou *vídeo* com *!setaudiovipersun ' + qual + '*!') }, { quoted: msg });
+      return true;
+    }
+    const stream = await downloadContentFromMessage(alvoAud, tipoMid);
+    let buf = Buffer.from([]);
+    for await (const ch of stream) buf = Buffer.concat([buf, ch]);
+    const rSave = await salvarAudioViperSunManual(qual, buf, tipoMid === 'video' ? 'mp4' : 'ogg');
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        rSave.ok ? '✅ Faixa Oficial Salva!' : '⚠️ Aviso ao Salvar',
+        rSave.ok
+          ? `🎵 *${rSave.titulo}* foi atualizada com o seu áudio exato e já toca no *!menu*!`
+          : `Erro: ${rSave.erro}`
+      )
     }, { quoted: msg });
     return true;
   }

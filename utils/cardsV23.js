@@ -1,3 +1,4 @@
+const { getViperSunBgLayerSvg } = require('./vipersunBgs');
 const fs = require('fs');
 const { esc, escRich, fontSizeRichAuto, FONT_STACK, normalizarTextoSvg, svgToPng, bufferToDataUri, urlToDataUri, fontSizeAuto } = require('./graphics');
 const { prepararEmojisTexto, renderLinhaColoridaSvg, FONT_CLEAN, sanitizarTextoParaSvg, cortarSeguro } = require('./emojiEngine');
@@ -272,6 +273,7 @@ function gerarCardUniversalAuto({
   </defs>
 
   <rect width="${w}" height="${h}" fill="url(#uBg)" />
+  ${getViperSunBgLayerSvg(w, h, 0.34, 0.56)}
   <rect width="${w}" height="${h}" fill="url(#uGrid)" />
   <circle cx="${w - 80}" cy="70" r="150" fill="${acc}" fill-opacity="0.13" />
   <circle cx="110" cy="${h - 40}" r="140" fill="${acc2}" fill-opacity="0.11" />
@@ -301,7 +303,7 @@ function gerarCardUniversalAuto({
   ${textoSvg}
   ${barSvg}
 
-  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">${(() => { try { const e = require('./natal').getTemaAtivoChat(); return e === 'natal' ? '✦ VIPERBOT v60 · NATAL EXCLUSIVO' : (e === 'viperion' ? '✦ VIPERBOT v60 · VIPERION EDITION' : '✦ VIPERSUN v60 · NEW ERA TROPICAL'); } catch { return '✦ VIPERSUN v60 · NEW ERA TROPICAL'; } })()}</text>
+  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">${(() => { try { const e = require('./natal').getTemaAtivoChat(); return e === 'natal' ? '✦ VIPERBOT v61 · NATAL EXCLUSIVO' : (e === 'viperion' ? '✦ VIPERBOT v61 · VIPERION EDITION' : '✦ VIPERSUN v61 · NEW ERA TROPICAL'); } catch { return '✦ VIPERSUN v61 · NEW ERA TROPICAL'; } })()}</text>
 </svg>`;
   return svgToPng(svg);
 }
@@ -891,6 +893,7 @@ async function gerarCardCasalPerfeito({ nome1, nome2, av1Url = null, av2Url = nu
     <clipPath id="cp2"><circle cx="${w - 200}" cy="200" r="98" /></clipPath>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#cpBg)" />
+  ${getViperSunBgLayerSvg(w, h, 0.4, 0.5)}
   <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="26" fill="none" stroke="#f472b6" stroke-width="5" />
   <text x="${w / 2}" y="66" text-anchor="middle" fill="#fbcfe8" font-family="${FONT_CLEAN}" font-size="30" font-weight="bold">♥ COMPATIBILIDADE DO CASAL ♥</text>
 
@@ -948,6 +951,7 @@ async function gerarCardBannerMenuV35({ cmd = 'menu', titulo = 'Menu ViperBot', 
     <clipPath id="mbAv"><circle cx="${w - 128}" cy="144" r="68" /></clipPath>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#mbBg)" />
+  ${getViperSunBgLayerSvg(w, h, 0.42, 0.48)}
   <rect x="20" y="20" width="${w - 40}" height="${h - 40}" rx="26" fill="#040c14" fill-opacity="0.62" stroke="url(#mbLine)" stroke-width="3" />
 
   <circle cx="96" cy="152" r="52" fill="#061822" stroke="${acc}" stroke-width="3" />

@@ -23,7 +23,7 @@ const MEDIA_BACKUP_DIRS = [
   'assets/grupos_custom',
   'assets/chars_ai'
 ];
-const MAX_MEDIA_BYTES = 480 * 1024; // Até 480KB por arquivo (avatares, banners, áudios curtos)
+const MAX_MEDIA_BYTES = 950 * 1024; // Até 480KB por arquivo (avatares, banners, áudios curtos)
 
 const urlValida = /^https?:\/\/[^\s]+\.[^\s]+/i.test(SUPABASE_URL);
 if (SUPABASE_URL && !urlValida) {

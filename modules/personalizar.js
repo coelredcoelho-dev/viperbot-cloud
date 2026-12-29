@@ -17,7 +17,7 @@ const CORES_GRUPO_MAP = {
 
 const ALL_PERSONALIZAR_COMMANDS = [
   'setnomebot', 'setsubtitulo', 'setdono', 'setprefixo',
-  'setfotomenugrupo', 'setaudiomenugrupo', 'setmoldura', 'vermolduras', 'setemoji',
+  'setfotomenugrupo', 'setmenugif', 'setgifmenu', 'setaudiomenugrupo', 'setmoldura', 'vermolduras', 'setemoji',
   'setbemvindo', 'setdespedida', 'setrodape', 'setassinatura',
   // Novos comandos v25 de personalização avançada por grupo!
   'mudartema', 'temaintergalactic', 'temaviperion', 'audiopablo', 'audioviperion', 'intergalactic', 'templateficha', 'gruposilha', 'starsearch',
@@ -409,7 +409,8 @@ async function handlePersonalizar(cmd, ctx) {
     return true;
   }
 
-  if (cmd === 'setfotomenugrupo') {
+  if (cmd === 'setfotomenugrupo' || cmd === 'setmenugif' || cmd === 'setgifmenu') {
+    const modoGlobal = /^(global|vipersun|todos)$/i.test(String(args?.[0] || '').trim());
     const midia = await baixarMidia(msg);
     if (!midia || (midia.tipo !== 'image' && midia.tipo !== 'video')) {
       await sock.sendMessage(from, { text: decorarNatal('Foto/GIF do Menu', 'Responda uma *foto* ou *vídeo/GIF curto* com *!setfotomenugrupo*!') }, { quoted: msg });
@@ -439,8 +440,8 @@ async function handlePersonalizar(cmd, ctx) {
         await rodarBinarioSeguro('ffmpeg', [
           '-nostdin', '-y', '-i', dest, '-an', '-t', '10',
           '-movflags', '+faststart', '-pix_fmt', 'yuv420p', '-profile:v', 'baseline',
-          '-vf', 'fps=18,scale=min(540\\,iw):-2,scale=trunc(iw/2)*2:trunc(ih/2)*2',
-          '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', cleanMp4
+          '-vf', 'fps=16,scale=min(480\\,iw):-2,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', cleanMp4
         ], 25000);
         if (fs.existsSync(cleanMp4) && fs.statSync(cleanMp4).size > 1500) {
           try { fs.unlinkSync(dest); } catch {}
@@ -449,8 +450,27 @@ async function handlePersonalizar(cmd, ctx) {
       } catch {}
     }
 
+    if (modoGlobal) {
+      const globalDest = path.join(CUSTOM_MEDIA_DIR, midia.tipo === 'video' ? 'menu_vipersun_global.mp4' : 'menu_vipersun_global.jpg');
+      try { fs.copyFileSync(dest, globalDest); } catch {}
+      updateGroupSettings(from, 'pers', { fotoMenuPath: globalDest });
+      try { require('../utils/cloudStorage').agendarSyncMidias(); } catch {}
+      await sock.sendMessage(from, {
+        text: decorarNatal(
+          '☀️ GIF / Capa Global do ViperSun Salva!',
+          `✦ A nova capa animada do *!menu* foi convertida, salva no Supabase e aplicada na *New Era ViperSun*!\n\n› Teste agora digitando *!menu*!`
+        )
+      }, { quoted: msg });
+      return true;
+    }
     updateGroupSettings(from, 'pers', { fotoMenuPath: dest });
-    await sock.sendMessage(from, { text: decorarNatal('Capa do Menu Atualizada!', '✦ A nova capa do *!menu* foi salva, convertida e já está ativa neste grupo!') }, { quoted: msg });
+    try { require('../utils/cloudStorage').agendarSyncMidias(); } catch {}
+    await sock.sendMessage(from, {
+      text: decorarNatal(
+        '☀️ Capa / GIF do Menu Atualizada!',
+        `✦ A nova capa do *!menu* foi salva, convertida em loop automático e já está ativa neste chat!\n› Dica: use *!setmenugif global* respondendo o GIF para aplicar no tema ViperSun inteiro.`
+      )
+    }, { quoted: msg });
     return true;
   }
 

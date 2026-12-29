@@ -1,3 +1,4 @@
+const { getViperSunBgLayerSvg } = require('./vipersunBgs');
 const {
   escRich,
   fontSizeRichAuto,
@@ -141,6 +142,7 @@ async function gerarCardScannerNeonV33({ titulo = 'NÍVEL DE CARISMA', pct = 85,
     <clipPath id="vpScAv"><circle cx="410" cy="254" r="118" /></clipPath>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#vpScBg)" />
+  ${getViperSunBgLayerSvg(w, h, 0.38, 0.52)}
   <circle cx="410" cy="254" r="185" fill="#48f5c7" fill-opacity="0.06" />
   <circle cx="410" cy="254" r="148" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="14 8" />
 
