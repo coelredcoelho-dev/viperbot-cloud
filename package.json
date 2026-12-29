@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "61.0.0",
-  "description": "ViperSun v61.0 - GIF Novo Luka Menu + Audio 1min Sem Remix + !limpar Visual + +100 Cmds Interativos + Detector IA Forense Pro + Sistema de Estrelas Yang House (!ativarestrelas) + Akuma IA c/ GIF Chrysalis + Fix Tikki/Longg + 10 Variacoes/Emocao + Figurinhas Turbo",
+  "version": "62.0.0",
+  "description": "ViperSun v62.0 - Fix Bot no !rankativo + Fix !akumatizar + Reset Geral de Golds + 100% Estrelas c/ Precos Baratos + ADM Self-Estrelas + Vida Virtual Completa + Batalha de Vida + Arena Pet + Rankings",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

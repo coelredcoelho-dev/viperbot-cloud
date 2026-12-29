@@ -3,1008 +3,1008 @@
     {
       "cmd": "empregoprogramador",
       "nome": "Programador Full-Stack",
-      "salario": 420
+      "salario": 6
     },
     {
       "cmd": "empregomusico",
       "nome": "Músico Profissional",
-      "salario": 360
+      "salario": 5
     },
     {
       "cmd": "empregochef",
       "nome": "Chef de Cozinha em Paris",
-      "salario": 390
+      "salario": 5
     },
     {
       "cmd": "empregomedico",
       "nome": "Médico Cirurgião",
-      "salario": 520
+      "salario": 7
     },
     {
       "cmd": "empregoadvogado",
       "nome": "Advogado Criminalista",
-      "salario": 450
+      "salario": 6
     },
     {
       "cmd": "empregoengenheiro",
       "nome": "Engenheiro de Robótica",
-      "salario": 470
+      "salario": 6
     },
     {
       "cmd": "empregopiloto",
       "nome": "Piloto de Avião",
-      "salario": 500
+      "salario": 7
     },
     {
       "cmd": "empregodesigner",
       "nome": "Designer Digital 3D",
-      "salario": 380
+      "salario": 5
     },
     {
       "cmd": "empregostreamer",
       "nome": "Streamer de Sucesso",
-      "salario": 410
+      "salario": 5
     },
     {
       "cmd": "empregoyoutuber",
       "nome": "Criador de Conteúdo",
-      "salario": 400
+      "salario": 5
     },
     {
       "cmd": "empregoprofessor",
       "nome": "Professor Universitário",
-      "salario": 340
+      "salario": 5
     },
     {
       "cmd": "empregopolicial",
       "nome": "Investigador Policial",
-      "salario": 370
+      "salario": 5
     },
     {
       "cmd": "empregobombeiro",
       "nome": "Bombeiro Resgatista",
-      "salario": 360
+      "salario": 5
     },
     {
       "cmd": "empregodetetive",
       "nome": "Detetive Particular",
-      "salario": 410
+      "salario": 5
     },
     {
       "cmd": "empregoarquiteto",
       "nome": "Arquiteto Moderno",
-      "salario": 440
+      "salario": 6
     },
     {
       "cmd": "empregoveterinario",
       "nome": "Médico Veterinário",
-      "salario": 380
+      "salario": 5
     },
     {
       "cmd": "empregocientista",
       "nome": "Cientista Espacial",
-      "salario": 490
+      "salario": 7
     },
     {
       "cmd": "empregoastronauta",
       "nome": "Astronauta",
-      "salario": 580
+      "salario": 8
     },
     {
       "cmd": "empregopadeiro",
       "nome": "Mestre Padeiro",
-      "salario": 310
+      "salario": 4
     },
     {
       "cmd": "empregofotografo",
       "nome": "Fotógrafo Profissional",
-      "salario": 330
+      "salario": 4
     },
     {
       "cmd": "empregodj",
       "nome": "DJ Internacional",
-      "salario": 395
+      "salario": 5
     },
     {
       "cmd": "empregoator",
       "nome": "Ator de Cinema",
-      "salario": 460
+      "salario": 6
     },
     {
       "cmd": "empregomodelo",
       "nome": "Modelo de Passarela",
-      "salario": 430
+      "salario": 6
     },
     {
       "cmd": "empregomecanico",
       "nome": "Mecânico de Superesportivos",
-      "salario": 350
+      "salario": 5
     },
     {
       "cmd": "empregoempresario",
       "nome": "CEO Empresarial",
-      "salario": 600
+      "salario": 8
     },
     {
       "cmd": "empregoinvestidor",
       "nome": "Analista da Bolsa",
-      "salario": 540
+      "salario": 7
     },
     {
       "cmd": "empregobarista",
       "nome": "Barista Gourmet",
-      "salario": 290
+      "salario": 4
     },
     {
       "cmd": "empregoescritor",
       "nome": "Escritor Best-Seller",
-      "salario": 355
+      "salario": 5
     },
     {
       "cmd": "empregopersonal",
       "nome": "Personal Trainer",
-      "salario": 335
+      "salario": 4
     },
     {
       "cmd": "empregoartista",
       "nome": "Ilustrador & Artista",
-      "salario": 345
+      "salario": 5
     },
     {
       "cmd": "empregohackeretico",
       "nome": "Especialista em Segurança",
-      "salario": 485
+      "salario": 6
     },
     {
       "cmd": "empregogamedev",
       "nome": "Desenvolvedor de Jogos",
-      "salario": 465
+      "salario": 6
     },
     {
       "cmd": "empregopsicologo",
       "nome": "Psicólogo Clínico",
-      "salario": 390
+      "salario": 5
     },
     {
       "cmd": "empregofarmaceutico",
       "nome": "Farmacêutico",
-      "salario": 360
+      "salario": 5
     },
     {
       "cmd": "empregoestilista",
       "nome": "Estilista de Moda",
-      "salario": 445
+      "salario": 6
     },
     {
       "cmd": "empregoprefeito",
       "nome": "Prefeito da Civilização",
-      "salario": 1800
+      "salario": 16
     },
     {
       "cmd": "empregojuiz",
       "nome": "Juiz Supremo",
-      "salario": 1600
+      "salario": 16
     },
     {
       "cmd": "empregocinema",
       "nome": "Diretor de Cinema em Paris",
-      "salario": 1250
+      "salario": 16
     },
     {
       "cmd": "empregostylist",
       "nome": "Estilista Famoso de Paris",
-      "salario": 1100
+      "salario": 15
     }
   ],
   "casas": [
     {
       "cmd": "casakitnet",
       "nome": "Kitnet Aconchegante",
-      "preco": 1200,
+      "preco": 12,
       "conforto": 15
     },
     {
       "cmd": "casaapto",
       "nome": "Apartamento Urbano",
-      "preco": 3500,
+      "preco": 12,
       "conforto": 25
     },
     {
       "cmd": "casasobrado",
       "nome": "Sobrado Familiar",
-      "preco": 6500,
+      "preco": 20,
       "conforto": 35
     },
     {
       "cmd": "casachale",
       "nome": "Chalé na Neve",
-      "preco": 12000,
+      "preco": 38,
       "conforto": 50
     },
     {
       "cmd": "casacobertura",
       "nome": "Cobertura Duplex",
-      "preco": 22000,
+      "preco": 69,
       "conforto": 65
     },
     {
       "cmd": "casabarco",
       "nome": "Barco-Casa no Rio Sena",
-      "preco": 18500,
+      "preco": 58,
       "conforto": 60
     },
     {
       "cmd": "casamansao",
       "nome": "Mansão Parisiense",
-      "preco": 45000,
+      "preco": 141,
       "conforto": 85
     },
     {
       "cmd": "casacastelo",
       "nome": "Castelo de Inverno",
-      "preco": 95000,
+      "preco": 180,
       "conforto": 100
     },
     {
       "cmd": "casailha",
       "nome": "Ilha Particular",
-      "preco": 180000,
+      "preco": 180,
       "conforto": 120
     },
     {
       "cmd": "casavilla",
       "nome": "Villa Italiana",
-      "preco": 38000,
+      "preco": 119,
       "conforto": 75
     },
     {
       "cmd": "casacampo",
       "nome": "Fazenda Luxuosa",
-      "preco": 28000,
+      "preco": 88,
       "conforto": 68
     },
     {
       "cmd": "casapraia",
       "nome": "Casa Pé na Areia",
-      "preco": 32000,
+      "preco": 100,
       "conforto": 72
     },
     {
       "cmd": "casaloft",
       "nome": "Loft Industrial Estúdio",
-      "preco": 9500,
+      "preco": 30,
       "conforto": 42
     },
     {
       "cmd": "casapenthouse",
       "nome": "Penthouse Panorâmica",
-      "preco": 65000,
+      "preco": 180,
       "conforto": 92
     },
     {
       "cmd": "casafuturista",
       "nome": "Casa Inteligente Futurista",
-      "preco": 78000,
+      "preco": 180,
       "conforto": 96
     },
     {
       "cmd": "casacondominio",
       "nome": "Casa em Condomínio Fechado",
-      "preco": 16000,
+      "preco": 50,
       "conforto": 55
     },
     {
       "cmd": "casamontanha",
       "nome": "Refúgio nas Montanhas",
-      "preco": 21000,
+      "preco": 66,
       "conforto": 62
     },
     {
       "cmd": "casajaponesa",
       "nome": "Casa Tradicional em Kyoto",
-      "preco": 34000,
+      "preco": 106,
       "conforto": 74
     },
     {
       "cmd": "casanovayork",
       "nome": "Apartamento em Manhattan",
-      "preco": 52000,
+      "preco": 162,
       "conforto": 88
     },
     {
       "cmd": "casalondres",
       "nome": "Townhouse em Londres",
-      "preco": 41000,
+      "preco": 128,
       "conforto": 80
     },
     {
       "cmd": "casasuiça",
       "nome": "Chalé nos Alpes Suíços",
-      "preco": 58000,
+      "preco": 180,
       "conforto": 90
     },
     {
       "cmd": "casanatal",
       "nome": "Mansão Iluminada de Natal",
-      "preco": 48000,
+      "preco": 150,
       "conforto": 86
     },
     {
       "cmd": "casatreehouse",
       "nome": "Casa na Árvore Luxuosa",
-      "preco": 14000,
+      "preco": 44,
       "conforto": 52
     },
     {
       "cmd": "casasubterranea",
       "nome": "Bunker VIP Tecnológico",
-      "preco": 62000,
+      "preco": 180,
       "conforto": 91
     },
     {
       "cmd": "casapalacio",
       "nome": "Palácio Real Dourado",
-      "preco": 250000,
+      "preco": 180,
       "conforto": 150
     },
     {
       "cmd": "casabarcoliberty",
       "nome": "Barco Liberty VIP no Sena",
-      "preco": 35000
+      "preco": 109
     },
     {
       "cmd": "casacasteloparis",
       "nome": "Castelo Real de Paris",
-      "preco": 250000
+      "preco": 180
     },
     {
       "cmd": "casailhaprivada",
       "nome": "Ilha Particular Paradisíaca",
-      "preco": 500000
+      "preco": 180
     },
     {
       "cmd": "casacoberturaeiffel",
       "nome": "Cobertura com Vista p/ Torre Eiffel",
-      "preco": 120000
+      "preco": 180
     },
     {
       "cmd": "casabunker",
       "nome": "Base Secreta Subterrânea VIP",
-      "preco": 85000
+      "preco": 180
     }
   ],
   "moveis": [
     {
       "cmd": "movelsofa",
       "nome": "Sofá Retrátil Premium",
-      "preco": 850
+      "preco": 4
     },
     {
       "cmd": "moveltv",
       "nome": "Smart TV 85 Polegadas",
-      "preco": 1600
+      "preco": 6
     },
     {
       "cmd": "movelpcgamer",
       "nome": "Setup PC Gamer Ultra",
-      "preco": 3200
+      "preco": 12
     },
     {
       "cmd": "movelpiscina",
       "nome": "Piscina Aquecida",
-      "preco": 5500
+      "preco": 21
     },
     {
       "cmd": "movelestudio",
       "nome": "Estúdio Musical Completo",
-      "preco": 4200
+      "preco": 16
     },
     {
       "cmd": "movellareira",
       "nome": "Lareira de Mármore",
-      "preco": 2100
+      "preco": 8
     },
     {
       "cmd": "movelbiblioteca",
       "nome": "Biblioteca Particular",
-      "preco": 2600
+      "preco": 10
     },
     {
       "cmd": "movelgaragem",
       "nome": "Garagem Subterrânea",
-      "preco": 4800
+      "preco": 18
     },
     {
       "cmd": "moveljardim",
       "nome": "Jardim de Cerejeiras",
-      "preco": 2400
+      "preco": 9
     },
     {
       "cmd": "movelcozinha",
       "nome": "Cozinha Gourmet Planejada",
-      "preco": 3100
+      "preco": 12
     },
     {
       "cmd": "movelacademia",
       "nome": "Academia Particular",
-      "preco": 3600
+      "preco": 14
     },
     {
       "cmd": "movelcinema",
       "nome": "Sala de Cinema Privada",
-      "preco": 6200
+      "preco": 24
     },
     {
       "cmd": "movelhidro",
       "nome": "Banheira Hidromassagem",
-      "preco": 2900
+      "preco": 11
     },
     {
       "cmd": "movelarvore",
       "nome": "Árvore de Natal de Cristal",
-      "preco": 1900
+      "preco": 7
     },
     {
       "cmd": "movelmesa",
       "nome": "Mesa de Sinuca & Jogos",
-      "preco": 2300
+      "preco": 9
     },
     {
       "cmd": "movelaquario",
       "nome": "Aquário Gigante Iluminado",
-      "preco": 2750
+      "preco": 11
     },
     {
       "cmd": "movelvaranda",
       "nome": "Varanda com Vista Estrelada",
-      "preco": 2200
+      "preco": 8
     },
     {
       "cmd": "movelcofre",
       "nome": "Cofre Blindado Residencial",
-      "preco": 4500
+      "preco": 17
     },
     {
       "cmd": "movelrobo",
       "nome": "Robô Mordomo Doméstico",
-      "preco": 7500
+      "preco": 29
     },
     {
       "cmd": "movelheliponto",
       "nome": "Heliponto no Telhado",
-      "preco": 15000
+      "preco": 48
     }
   ],
   "veiculos": [
     {
       "cmd": "carroskate",
       "nome": "Skate Elétrico",
-      "preco": 450
+      "preco": 6
     },
     {
       "cmd": "carrobike",
       "nome": "Bicicleta Profissional",
-      "preco": 700
+      "preco": 6
     },
     {
       "cmd": "carropatinete",
       "nome": "Patinete Turbo",
-      "preco": 900
+      "preco": 6
     },
     {
       "cmd": "carromoto",
       "nome": "Moto Esportiva 1000cc",
-      "preco": 4500
+      "preco": 19
     },
     {
       "cmd": "carropopular",
       "nome": "Carro Hatch Completo",
-      "preco": 8000
+      "preco": 33
     },
     {
       "cmd": "carrosedan",
       "nome": "Sedan Executivo",
-      "preco": 14000
+      "preco": 58
     },
     {
       "cmd": "carrosuv",
       "nome": "SUV Blindado",
-      "preco": 24000
+      "preco": 95
     },
     {
       "cmd": "carroconversivel",
       "nome": "Conversível de Verão",
-      "preco": 32000
+      "preco": 95
     },
     {
       "cmd": "carroporsche",
       "nome": "Porsche 911 Turbo",
-      "preco": 55000
+      "preco": 95
     },
     {
       "cmd": "carroferrari",
       "nome": "Ferrari Vermelha",
-      "preco": 85000
+      "preco": 95
     },
     {
       "cmd": "carrolambo",
       "nome": "Lamborghini Aventador",
-      "preco": 110000
+      "preco": 95
     },
     {
       "cmd": "carrobugatti",
       "nome": "Bugatti Chiron",
-      "preco": 220000
+      "preco": 95
     },
     {
       "cmd": "carrotesla",
       "nome": "Carro Elétrico Autônomo",
-      "preco": 42000
+      "preco": 95
     },
     {
       "cmd": "carromustang",
       "nome": "Mustang Clássico",
-      "preco": 36000
+      "preco": 95
     },
     {
       "cmd": "carrojeep",
       "nome": "4x4 Expedição na Neve",
-      "preco": 27000
+      "preco": 95
     },
     {
       "cmd": "carroiate",
       "nome": "Iate de Luxo",
-      "preco": 160000
+      "preco": 95
     },
     {
       "cmd": "carrohelicoptero",
       "nome": "Helicóptero Privado",
-      "preco": 190000
+      "preco": 95
     },
     {
       "cmd": "carrojatinho",
       "nome": "Jatinho Particular",
-      "preco": 320000
+      "preco": 95
     },
     {
       "cmd": "carrolimusine",
       "nome": "Limusine VIP",
-      "preco": 75000
+      "preco": 95
     },
     {
       "cmd": "carrotreno",
       "nome": "Trenó Turbo Edição Inverno",
-      "preco": 48000
+      "preco": 95
     },
     {
       "cmd": "carriate",
       "nome": "Iate de Luxo no Rio Sena",
-      "preco": 190000
+      "preco": 95
     },
     {
       "cmd": "carromotofuturista",
       "nome": "Moto Cyber Neon",
-      "preco": 28000
+      "preco": 95
     }
   ],
   "empresas": [
     {
       "cmd": "empresapadaria",
       "nome": "Padaria Artesanal",
-      "preco": 5000,
-      "lucro": 450
+      "preco": 20,
+      "lucro": 3
     },
     {
       "cmd": "empresacafeteria",
       "nome": "Cafeteria Gourmet",
-      "preco": 7500,
-      "lucro": 680
+      "preco": 20,
+      "lucro": 3
     },
     {
       "cmd": "empresalojaroupas",
       "nome": "Boutique de Moda",
-      "preco": 11000,
-      "lucro": 980
+      "preco": 20,
+      "lucro": 3
     },
     {
       "cmd": "empresarestaurante",
       "nome": "Restaurante 5 Estrelas",
-      "preco": 18000,
-      "lucro": 1650
+      "preco": 28,
+      "lucro": 3
     },
     {
       "cmd": "empresagamedev",
       "nome": "Estúdio de Games",
-      "preco": 25000,
-      "lucro": 2400
+      "preco": 38,
+      "lucro": 5
     },
     {
       "cmd": "empresagravadora",
       "nome": "Gravadora Musical",
-      "preco": 22000,
-      "lucro": 2100
+      "preco": 34,
+      "lucro": 4
     },
     {
       "cmd": "empresaacademia",
       "nome": "Rede de Academias",
-      "preco": 16000,
-      "lucro": 1450
+      "preco": 25,
+      "lucro": 3
     },
     {
       "cmd": "empresapetshop",
       "nome": "Pet Shop & Spa",
-      "preco": 9000,
-      "lucro": 820
+      "preco": 20,
+      "lucro": 3
     },
     {
       "cmd": "empresacine",
       "nome": "Rede de Cinemas",
-      "preco": 32000,
-      "lucro": 3100
+      "preco": 49,
+      "lucro": 6
     },
     {
       "cmd": "empresahotel",
       "nome": "Hotel Boutique em Paris",
-      "preco": 55000,
-      "lucro": 5400
+      "preco": 85,
+      "lucro": 11
     },
     {
       "cmd": "empresatech",
       "nome": "Startup de Inteligência Artificial",
-      "preco": 42000,
-      "lucro": 4200
+      "preco": 65,
+      "lucro": 8
     },
     {
       "cmd": "empresalivraria",
       "nome": "Livraria & Café",
-      "preco": 8500,
-      "lucro": 760
+      "preco": 20,
+      "lucro": 3
     },
     {
       "cmd": "empresasorveteria",
       "nome": "Sorveteria Artesanal",
-      "preco": 6500,
-      "lucro": 590
+      "preco": 20,
+      "lucro": 3
     },
     {
       "cmd": "empresabarbearia",
       "nome": "Barbearia & Salão VIP",
-      "preco": 7000,
-      "lucro": 640
+      "preco": 20,
+      "lucro": 3
     },
     {
       "cmd": "empresaconcessionaria",
       "nome": "Concessionária de Luxo",
-      "preco": 70000,
-      "lucro": 6900
+      "preco": 108,
+      "lucro": 14
     },
     {
       "cmd": "empresajoalheria",
       "nome": "Joalheria Fina",
-      "preco": 48000,
-      "lucro": 4700
+      "preco": 74,
+      "lucro": 9
     },
     {
       "cmd": "empresaescola",
       "nome": "Academia de Música",
-      "preco": 14000,
-      "lucro": 1280
+      "preco": 22,
+      "lucro": 3
     },
     {
       "cmd": "empresaprodutora",
       "nome": "Produtora de Filmes",
-      "preco": 60000,
-      "lucro": 5900
+      "preco": 92,
+      "lucro": 12
     },
     {
       "cmd": "empresabanco",
       "nome": "Banco Digital Próprio",
-      "preco": 120000,
-      "lucro": 12500
+      "preco": 185,
+      "lucro": 25
     },
     {
       "cmd": "empresaaerea",
       "nome": "Companhia Aérea VIP",
-      "preco": 180000,
-      "lucro": 19000
+      "preco": 210,
+      "lucro": 28
     },
     {
       "cmd": "empresamoda",
       "nome": "Grife de Alta Costura Paris",
-      "preco": 75000,
-      "lucro": 9200
+      "preco": 115,
+      "lucro": 18
     },
     {
       "cmd": "empresaestudiogames",
       "nome": "Estúdio de Jogos AAA",
-      "preco": 95000,
-      "lucro": 12500
+      "preco": 146,
+      "lucro": 25
     },
     {
       "cmd": "empresashopping",
       "nome": "Shopping Center da Civilização",
-      "preco": 260000,
-      "lucro": 34000
+      "preco": 210,
+      "lucro": 28
     }
   ],
   "compras": [
     {
       "cmd": "comercafe",
       "nome": "Café com Croissant",
-      "preco": 25,
+      "preco": 1,
       "fome": 20,
       "feliz": 15
     },
     {
       "cmd": "comerlanche",
       "nome": "Hambúrguer Artesanal",
-      "preco": 45,
+      "preco": 2,
       "fome": 35,
       "feliz": 10
     },
     {
       "cmd": "comerpizza",
       "nome": "Pizza Grande Quentinha",
-      "preco": 60,
+      "preco": 3,
       "fome": 45,
       "feliz": 12
     },
     {
       "cmd": "comersushi",
       "nome": "Combinado de Sushi",
-      "preco": 95,
+      "preco": 4,
       "fome": 40,
       "feliz": 18
     },
     {
       "cmd": "comerchurrasco",
       "nome": "Rodízio de Churrasco",
-      "preco": 120,
+      "preco": 5,
       "fome": 60,
       "feliz": 20
     },
     {
       "cmd": "comermacaron",
       "nome": "Caixa de Macarons de Paris",
-      "preco": 55,
+      "preco": 2,
       "fome": 25,
       "feliz": 25
     },
     {
       "cmd": "comeracai",
       "nome": "Tigela de Açaí Completa",
-      "preco": 35,
+      "preco": 2,
       "fome": 25,
       "feliz": 18
     },
     {
       "cmd": "comerjantar",
       "nome": "Jantar em Restaurante Chique",
-      "preco": 180,
+      "preco": 8,
       "fome": 55,
       "feliz": 30
     },
     {
       "cmd": "comerceia",
       "nome": "Ceia Completa de Inverno",
-      "preco": 150,
+      "preco": 7,
       "fome": 70,
       "feliz": 35
     },
     {
       "cmd": "comerchocolate",
       "nome": "Chocolate Quente Cremoso",
-      "preco": 30,
+      "preco": 1,
       "fome": 18,
       "feliz": 22
     },
     {
       "cmd": "comprarrolex",
       "nome": "Relógio de Ouro",
-      "preco": 4500,
+      "preco": 8,
       "fome": 0,
       "feliz": 25
     },
     {
       "cmd": "comprarcelular",
       "nome": "Smartphone Topo de Linha",
-      "preco": 3200,
+      "preco": 8,
       "fome": 0,
       "feliz": 22
     },
     {
       "cmd": "comprarnotebook",
       "nome": "Notebook Pro",
-      "preco": 4800,
+      "preco": 8,
       "fome": 0,
       "feliz": 20
     },
     {
       "cmd": "comprarconsole",
       "nome": "Console Nova Geração",
-      "preco": 2800,
+      "preco": 8,
       "fome": 0,
       "feliz": 28
     },
     {
       "cmd": "comprarguitarra",
       "nome": "Guitarra Profissional",
-      "preco": 2400,
+      "preco": 8,
       "fome": 0,
       "feliz": 30
     },
     {
       "cmd": "comprarroupagrife",
       "nome": "Conjunto de Grife",
-      "preco": 1500,
+      "preco": 8,
       "fome": 0,
       "feliz": 18
     },
     {
       "cmd": "comprartenis",
       "nome": "Tênis Edição Limitada",
-      "preco": 950,
+      "preco": 8,
       "fome": 0,
       "feliz": 15
     },
     {
       "cmd": "comprarperfume",
       "nome": "Perfume Importado",
-      "preco": 650,
+      "preco": 8,
       "fome": 0,
       "feliz": 16
     },
     {
       "cmd": "compraranelouro",
       "nome": "Anel de Diamante",
-      "preco": 6000,
+      "preco": 8,
       "fome": 0,
       "feliz": 32
     },
     {
       "cmd": "compraroculos",
       "nome": "Óculos Estiloso",
-      "preco": 480,
+      "preco": 8,
       "fome": 0,
       "feliz": 12
     },
     {
       "cmd": "comprarcamera",
       "nome": "Câmera Profissional 4K",
-      "preco": 3500,
+      "preco": 8,
       "fome": 0,
       "feliz": 20
     },
     {
       "cmd": "comprardrone",
       "nome": "Drone Filmador",
-      "preco": 2100,
+      "preco": 8,
       "fome": 0,
       "feliz": 22
     },
     {
       "cmd": "comprarviolino",
       "nome": "Violino Clássico",
-      "preco": 2200,
+      "preco": 8,
       "fome": 0,
       "feliz": 24
     },
     {
       "cmd": "comprarmochila",
       "nome": "Mochila Executiva",
-      "preco": 420,
+      "preco": 8,
       "fome": 0,
       "feliz": 10
     },
     {
       "cmd": "comprarbicicletagold",
       "nome": "Bike Urbana",
-      "preco": 1100,
+      "preco": 8,
       "fome": 0,
       "feliz": 15
     },
     {
       "cmd": "compraringresso",
       "nome": "Ingresso VIP de Show",
-      "preco": 550,
+      "preco": 8,
       "fome": 0,
       "feliz": 28
     },
     {
       "cmd": "comprarlivro",
       "nome": "Coleção de Livros Raros",
-      "preco": 380,
+      "preco": 8,
       "fome": 0,
       "feliz": 16
     },
     {
       "cmd": "comprarflores",
       "nome": "Buquê Especial",
-      "preco": 160,
+      "preco": 7,
       "fome": 0,
       "feliz": 18
     },
     {
       "cmd": "comprarremedio",
       "nome": "Kit Médico & Vitaminas",
-      "preco": 140,
+      "preco": 6,
       "fome": 0,
       "feliz": 10
     },
     {
       "cmd": "comprarpassagem",
       "nome": "Passagem Primeira Classe",
-      "preco": 2500,
+      "preco": 8,
       "fome": 0,
       "feliz": 35
     },
     {
       "cmd": "comprarcoroadiamante",
       "nome": "Coroa de Diamante Real",
-      "preco": 42000,
+      "preco": 8,
       "fome": 0,
       "feliz": 45
     },
     {
       "cmd": "comprarguitarravip",
       "nome": "Guitarra Turquesa Autografada",
-      "preco": 8500,
+      "preco": 8,
       "fome": 0,
       "feliz": 35
     },
     {
       "cmd": "comprardrone4k",
       "nome": "Drone Cinematográfico 4K",
-      "preco": 6200,
+      "preco": 8,
       "fome": 0,
       "feliz": 22
     },
     {
       "cmd": "comprarpcquantum",
       "nome": "Super PC Gamer RGB Ultra",
-      "preco": 18000,
+      "preco": 8,
       "fome": 0,
       "feliz": 40
     },
     {
       "cmd": "compraranelrubi",
       "nome": "Anel de Rubi Imperial",
-      "preco": 15000,
+      "preco": 8,
       "fome": 0,
       "feliz": 30
     },
     {
       "cmd": "comprarperfumeparis",
       "nome": "Perfume Raro de Paris",
-      "preco": 2400,
+      "preco": 8,
       "fome": 0,
       "feliz": 18
     },
     {
       "cmd": "comprarcolaresmeralda",
       "nome": "Colar de Esmeralda",
-      "preco": 19500,
+      "preco": 8,
       "fome": 0,
       "feliz": 32
     },
     {
       "cmd": "comerbanquete",
       "nome": "Banquete Real de Paris",
-      "preco": 1800,
+      "preco": 8,
       "fome": 100,
       "feliz": 35
     },
     {
       "cmd": "comermacarons",
       "nome": "Caixa Premium de Macarons",
-      "preco": 350,
+      "preco": 8,
       "fome": 45,
       "feliz": 25
     },
     {
       "cmd": "comercroissant",
       "nome": "Croissant Quentinho da Padaria",
-      "preco": 120,
+      "preco": 5,
       "fome": 35,
       "feliz": 15
     }
@@ -1013,77 +1013,77 @@
     {
       "cmd": "viajarparis",
       "nome": "Paris (França)",
-      "preco": 900
+      "preco": 14
     },
     {
       "cmd": "viajartoquio",
       "nome": "Tóquio (Japão)",
-      "preco": 1400
+      "preco": 22
     },
     {
       "cmd": "viajarny",
       "nome": "Nova York (EUA)",
-      "preco": 1200
+      "preco": 18
     },
     {
       "cmd": "viajarsuica",
       "nome": "Alpes Suíços",
-      "preco": 1500
+      "preco": 23
     },
     {
       "cmd": "viajarrio",
       "nome": "Rio de Janeiro (Brasil)",
-      "preco": 450
+      "preco": 8
     },
     {
       "cmd": "viajarlondres",
       "nome": "Londres (Reino Unido)",
-      "preco": 1100
+      "preco": 17
     },
     {
       "cmd": "viajarroma",
       "nome": "Roma (Itália)",
-      "preco": 1050
+      "preco": 16
     },
     {
       "cmd": "viajarmaldivas",
       "nome": "Ilhas Maldivas",
-      "preco": 2200
+      "preco": 32
     },
     {
       "cmd": "viajardubai",
       "nome": "Dubai (Emirados)",
-      "preco": 1900
+      "preco": 29
     },
     {
       "cmd": "viajarseul",
       "nome": "Seul (Coreia do Sul)",
-      "preco": 1350
+      "preco": 21
     },
     {
       "cmd": "viajargramado",
       "nome": "Gramado (Natal Luz)",
-      "preco": 650
+      "preco": 10
     },
     {
       "cmd": "viajarcanada",
       "nome": "Canadá (Aurora Boreal)",
-      "preco": 1300
+      "preco": 20
     },
     {
       "cmd": "viajargrecia",
       "nome": "Santorini (Grécia)",
-      "preco": 1450
+      "preco": 22
     },
     {
       "cmd": "viajarbarcelona",
       "nome": "Barcelona (Espanha)",
-      "preco": 980
+      "preco": 15
     },
     {
       "cmd": "viajarlisboa",
       "nome": "Lisboa (Portugal)",
-      "preco": 880
+      "preco": 14
     }
   ],
   "acoes": [

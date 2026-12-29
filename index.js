@@ -233,7 +233,8 @@ const { handleEntretenimentoRpgV51, ALL_ENTRETENIMENTO_RPG_V51_COMMANDS } = requ
 const { handleEnquetesJogosV55, ALL_ENQUETES_V55_COMMANDS } = require('./modules/enquetesJogosV55');
 const { handleKwamiInterativoV58, ALL_KWAMI_INTERATIVO_V58_COMMANDS } = require('./modules/kwamiInterativoV58');
 const { handleVeraoDetectorV60, ALL_VERAO_DETECTOR_V60_COMMANDS } = require('./modules/veraoDetectorV60');
-const { handleSistemaEstrelasV61, interceptarEconomiaEstrelas, registrarParticipacaoEstrelaMsg, ALL_ESTRELAS_V61_COMMANDS } = require('./modules/sistemaEstrelasV61');
+const { handleSistemaEstrelasV61, interceptarEconomiaEstrelas, registrarParticipacaoEstrelaMsg, aplicarMascaraEstrelasTexto, garantirResetGoldsV62UmaVez, ALL_ESTRELAS_V61_COMMANDS } = require('./modules/sistemaEstrelasV61');
+const { handleVidaVirtualV62, ALL_VIDA_VIRTUAL_V62_COMMANDS } = require('./modules/vidaVirtualV62');
 const { handleLimparChatV61, ALL_LIMPAR_CHAT_V61_COMMANDS } = require('./modules/limparChatV61');
 const { handleInterativos100V61, ALL_INTERATIVOS_100_V61_COMMANDS } = require('./modules/interativos100V61');
 const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
@@ -267,7 +268,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_LIMPAR_CHAT_V61_COMMANDS, ...ALL_ESTRELAS_V61_COMMANDS, ...ALL_INTERATIVOS_100_V61_COMMANDS, ...ALL_VERAO_DETECTOR_V60_COMMANDS, ...ALL_KWAMI_INTERATIVO_V58_COMMANDS, ...ALL_ENQUETES_V55_COMMANDS, ...ALL_ENTRETENIMENTO_RPG_V51_COMMANDS, ...ALL_TEMA_CHAT_V50_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_LIMPAR_CHAT_V61_COMMANDS, ...ALL_ESTRELAS_V61_COMMANDS, ...ALL_VIDA_VIRTUAL_V62_COMMANDS, ...ALL_INTERATIVOS_100_V61_COMMANDS, ...ALL_VERAO_DETECTOR_V60_COMMANDS, ...ALL_KWAMI_INTERATIVO_V58_COMMANDS, ...ALL_ENQUETES_V55_COMMANDS, ...ALL_ENTRETENIMENTO_RPG_V51_COMMANDS, ...ALL_TEMA_CHAT_V50_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -611,6 +612,14 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       if (typeof payload.caption === 'string' && /@lid|[@+]\d{12,18}\b/i.test(payload.caption)) {
         payload = { ...payload, caption: limparLidsEmTexto(payload.caption) };
       }
+      try {
+        if (typeof payload.text === 'string' && /\bGolds?\b|\d\s*G\b/i.test(payload.text)) {
+          payload = { ...payload, text: aplicarMascaraEstrelasTexto(jid, payload.text) };
+        }
+        if (typeof payload.caption === 'string' && /\bGolds?\b|\d\s*G\b/i.test(payload.caption)) {
+          payload = { ...payload, caption: aplicarMascaraEstrelasTexto(jid, payload.caption) };
+        }
+      } catch {}
     }
     return enfileirarEnvioSeguro(sock, jid, payload, async () => {
       const res = await originalSendMessage(jid, payload, ...restArgs);
@@ -780,7 +789,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperSun v61.0 (New Era Tropical + Viperion + Natal) IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperSun v62.0 (New Era Tropical + Viperion + Natal) IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -852,7 +861,8 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
 
       const botSelfJid = sock.user?.id ? `${sock.user.id.split(':')[0].split('@')[0]}@s.whatsapp.net` : '';
       const sender = msg.key.participant || (msg.key.fromMe && botSelfJid ? botSelfJid : msg.key.remoteJid);
-      const pushName = msg.pushName || 'Visitante';
+      const _persTmp = getGroupSettings(from).pers;
+      const pushName = msg.pushName || (msg.key.fromMe ? (_persTmp?.dono || 'Coelred') : 'Visitante');
       const texto = extrairTexto(msg).trim();
       const ehGrupo = from.endsWith('@g.us');
 
@@ -899,13 +909,11 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         return;
       }
 
-      // Contador de Atividade (SEMPRE registra última mensagem para !inativos não bugar; XP respeita !leveloff)
-      if (!msg.key.fromMe) {
-        try {
-          await registrarAtividadeMensagem(sock, from, msg, sender, pushName, texto, { contarLevel: !(ehGrupo && levelDesativado) });
-        } catch (e) {
-          console.error('Erro no contador de atividade:', e.message);
-        }
+      // Contador de Atividade v62 (inclui o próprio número do bot/dono; respostas automáticas já foram filtradas por botSentIds!)
+      try {
+        await registrarAtividadeMensagem(sock, from, msg, sender, pushName, texto, { contarLevel: !(ehGrupo && levelDesativado) });
+      } catch (e) {
+        console.error('Erro no contador de atividade:', e.message);
       }
 
       // Detecta prefixo configurado no grupo (ou '!' como fallback seguro)
@@ -1051,7 +1059,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           const handlersCombo = [
             handleDonoV27, handleMenus, handleAjuda, handlePerfilCustom, handleJogosV19,
             handleWarnAdminV33, handleGolds4V33, handleAutoHealV36,
-            handleInterativosNatalV46, handleTemaChatV50, handleLimparChatV61, handleSistemaEstrelasV61, interceptarEconomiaEstrelas, handleInterativos100V61, handleVeraoDetectorV60, handleKwamiInterativoV58, handleEnquetesJogosV55, handleEntretenimentoRpgV51, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
+            handleInterativosNatalV46, handleTemaChatV50, handleLimparChatV61, handleSistemaEstrelasV61, interceptarEconomiaEstrelas, handleVidaVirtualV62, handleInterativos100V61, handleVeraoDetectorV60, handleKwamiInterativoV58, handleEnquetesJogosV55, handleEntretenimentoRpgV51, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
             handleVozesV38, handleWebAppV36, handleStalkersV36, handleExtrasV35, handleEfeitosV34,
             handleSocialEfeitosV33, handleJogosV32, handlePrefeituraVidaV32, handlePlaquinhasV30,
             handleBrincadeirasV30, handleCharacterAIV25, handleRpgIAV24, handleJogosV23,
@@ -1280,6 +1288,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handlePerfilCustom,
             handleSistemaEstrelasV61,
             interceptarEconomiaEstrelas,
+            handleVidaVirtualV62,
             handleInterativos100V61,
             handleVeraoDetectorV60,
             handleKwamiInterativoV58,
@@ -1447,6 +1456,7 @@ async function bootstrap() {
   // Restaura TODOS os bancos (rankings, miraculous, golds...) e chaves Signal atualizadas do Supabase!
   await restaurarNuvemSeAtivo();
   try { validarERepararBancosNoBoot(); } catch {}
+  try { garantirResetGoldsV62UmaVez(); } catch (e) { console.log('⚠️ [RESET GOLDS V62]:', e.message); }
   iniciarRotinaCloud24h();
   iniciarWatchdogAutoCura({
     limparBadMacFn: () => limparBadMacEReconectar(),

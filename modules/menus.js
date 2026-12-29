@@ -30,6 +30,7 @@ const { ALL_ENTRETENIMENTO_RPG_V51_COMMANDS } = require('./entretenimentoRpgV51'
 const { ALL_KWAMI_INTERATIVO_V58_COMMANDS } = require('./kwamiInterativoV58');
 const { ALL_VERAO_DETECTOR_V60_COMMANDS } = require('./veraoDetectorV60');
 const { ALL_ESTRELAS_V61_COMMANDS } = require('./sistemaEstrelasV61');
+const { ALL_VIDA_VIRTUAL_V62_COMMANDS } = require('./vidaVirtualV62');
 const { ALL_INTERATIVOS_100_V61_COMMANDS } = require('./interativos100V61');
 const { ALL_LIMPAR_CHAT_V61_COMMANDS } = require('./limparChatV61');
 const { formatarMenuOrganizadoPorEtapas, emojiParaComando } = require('../utils/menuFormatterV47');
@@ -108,7 +109,7 @@ function escolherMenuGifRotativo() {
 }
 
 const MENU_COMMANDS = [
-  'menu', 'menuprincipal', 'menutodos', 'menuverao', 'menuvipersun', 'menuestrelas', 'menuinterativos100', 'menukwami58', 'menutema', 'menurpg51', 'menuv47', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
+  'menu', 'menuprincipal', 'menutodos', 'menuverao', 'menuvipersun', 'menuvida', 'menuvidavirtual', 'menuestrelas', 'menuinterativos100', 'menukwami58', 'menutema', 'menurpg51', 'menuv47', 'menuia100', 'menuexp500', 'menujogos100', 'menubrincadeiras100', 'menuvozes', 'menustalkers', 'menuquiz', 'menuprefeitura', 'menuadm', 'menugold', 'menufig', 'menuia', 'menudownloads', 'menupet', 'menuinteracoes', 'brincadeiras', 'menurelacionamento', 'menutinder', 'menumodificador', 'menupremium', 'utilitarios', 'menuplaquinhas', 'menubrincadeiras', 'menucai', 'menuredes', 'menurpgia', 'menupetsv23', 'menufamilia', 'menupokemon', 'menujogosv23', 'menucomemoracoes', 'menukwamiv22', 'menuseguranca', 'menumirav20', 'menuprints', 'menuia20', 'menuextrasv20', 'menuperfil', 'menujogospro', 'menumirav19', 'menuyanghouse', 'menuextrasv19',
   'menuguardiao', 'menuatividade', 'menuinteracao',
   'menuidentidade', 'menueventoaku', 'menupoderes', 'menurecentes',
   'menustatus', 'menusimuladores', 'menupersonalizar', 'menuautomaticos',
@@ -120,6 +121,13 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
+  // === NOVA CATEGORIA v62 · VIDA VIRTUAL COMPLETA, BATALHA DE VIDA & ARENA PET ===
+  {
+    cmd: 'menuvida',
+    nome: 'Vida Virtual · Batalha de Vida & Pets 👑',
+    sub: '!vidaperfil, !vidaloja, !universidade, !rotina, !postarfama, !batalhavida @, !arenapet @ & !rankvida!',
+    lista: ALL_VIDA_VIRTUAL_V62_COMMANDS
+  },
   // === NOVA CATEGORIA v61 · SISTEMA DE ESTRELAS — YANG HOUSE ☯ ===
   {
     cmd: 'menuestrelas',
@@ -713,6 +721,7 @@ const CATEGORIAS = [
 
 const CAT_MAP = new Map(CATEGORIAS.map(c => [c.cmd, c]));
 if (CAT_MAP.has('menuverao')) CAT_MAP.set('menuvipersun', CAT_MAP.get('menuverao'));
+if (CAT_MAP.has('menuvida')) CAT_MAP.set('menuvidavirtual', CAT_MAP.get('menuvida'));
 
 function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
   const tema = String(pers.temaPrincipal || 'vipersun').toLowerCase();
@@ -767,7 +776,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
       `┏━────╯☀️╰────━┓`,
       `*┣━━「 🌺 𝒑𝒂𝒊𝒏𝒆𝒍 𝒔𝒐𝒍𝒂𝒓 」*`,
       `┃`,
-      `┃ ☀️ ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿61.0 ꒱`,
+      `┃ ☀️ ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿62.0 ꒱`,
       `┃ 🍊 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
       `┃ 🐚 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
       `┃ 🌴 ⊹ 𝗍ᧉꭑ⍺: *ViperSun*  ·  \`${pref}\`  ·  *${CATEGORIAS.length} cats*`,
@@ -778,6 +787,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
       `┃`,
       `┃ ☀️ ✧ *${pref}menuverao* — _20 Cmds de Praia & Verão_`,
       `┃ ⭐ ⊹ *${pref}menuestrelas* — _Sistema de Estrelas Yang House ☯_`,
+      `┃ 👑 ✧ *${pref}menuvida* — _Vida Virtual, Batalha de Vida & Pets_`,
       `┃ ✨ ✧ *${pref}menuinterativos100* — _+100 Comandos Interativos Novos_`,
       `┃ 🧹 ⊹ *${pref}limpar* — _Limpar Tela do Chat Visualmente_`,
       `┃ 🔍 ⊹ *.verificaria* — _Detector Forense de IA_`,
@@ -807,7 +817,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
       `┏━────╯⌬╰────━┓`,
       `*┣━━「 🐍 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 · 𝓥𝓲𝓹𝓮𝓻𝓲𝓸𝓷 」*`,
       `┃`,
-      `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿61.0 ꒱`,
+      `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿62.0 ꒱`,
       `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
       `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
       `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,
@@ -840,7 +850,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `┏━────╯⌬╰────━┓`,
     `*┣━━「 🕯️ 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 」*`,
     `┃`,
-    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿61.0 ꒱`,
+    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿62.0 ꒱`,
     `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
     `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
     `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,

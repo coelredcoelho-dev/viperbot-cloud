@@ -2,6 +2,7 @@ const dbData = require('../data/golds_db.json');
 const { loadDB, saveDB } = require('../utils/db');
 const { decorarNatal, barraProgresso, escolher } = require('../utils/natal');
 const { gerarCardCarteiraGolds, gerarCardRankingUniversal } = require('../utils/cardsV22');
+const { estrelasAtivasNoGrupo, sincronizarVidaComEstrelas, salvarSaldoVidaParaEstrelas } = require('./sistemaEstrelasV61');
 
 const empMap = new Map(dbData.empregos.map(x => [x.cmd, x]));
 const casaMap = new Map(dbData.casas.map(x => [x.cmd, x]));
@@ -25,8 +26,10 @@ const ALL_GOLDS_COMMANDS = [
   'loteria', 'raspadinha', 'cassinogolds', 'apostarcorrida', 'investiracoes', 'abrirfranquia', 'contratarfunc', 'promoverempresa', 'vidacivilizacao'
 ];
 
+let _goldsChatAtual = null;
 function fmt(n) {
-  return Number(n || 0).toLocaleString('pt-BR') + ' G';
+  const num = Number(n || 0).toLocaleString('pt-BR');
+  return (_goldsChatAtual && estrelasAtivasNoGrupo(_goldsChatAtual)) ? `${num} ⭐` : `${num} G`;
 }
 
 function getVida(db, userId, nome) {
@@ -34,12 +37,12 @@ function getVida(db, userId, nome) {
     db[userId] = {
       id: userId,
       nome,
-      carteira: 500,
-      banco: 250,
+      carteira: 5,
+      banco: 0,
       investido: 0,
       divida: 0,
       emprego: 'Estagiário Iniciante',
-      salario: 180,
+      salario: 2,
       nivelCargo: 1,
       estudos: 0,
       casa: 'Quarto Alugado',
@@ -59,7 +62,7 @@ function getVida(db, userId, nome) {
       ultimoDiario: 0,
       ultimoTrabalho: 0,
       ultimoLucro: 0,
-      extrato: ['+500 G (Bônus inicial de vida)']
+      extrato: ['+5 ⭐ (Bônus inicial de vida)']
     };
   }
   db[userId].nome = nome;
@@ -73,12 +76,12 @@ function logExtrato(u, txt) {
 }
 
 function classeSocial(u) {
-  const total = u.carteira + u.banco + u.investido + u.valorCasa;
-  if (total >= 500000) return 'Magnata Lendário ♛';
-  if (total >= 150000) return 'Milionário VIP ★';
-  if (total >= 45000) return 'Classe Alta ✦';
-  if (total >= 12000) return 'Vida Confortável ◈';
-  if (total >= 2500) return 'Estável ♪';
+  const total = (u.carteira || 0) + (u.banco || 0) + (u.investido || 0) + (u.valorCasa || 0);
+  if (total >= 450) return 'Lenda Suprema ♛';
+  if (total >= 240) return 'Milionário VIP ★';
+  if (total >= 120) return 'Classe Alta ✦';
+  if (total >= 55)  return 'Vida Confortável ◈';
+  if (total >= 20)  return 'Estável ♪';
   return 'Iniciante na Cidade';
 }
 
@@ -112,15 +115,17 @@ async function handleGolds(cmd, ctx) {
   const { sock, from, msg, sender, pushName, args } = ctx;
   if (!ALL_GOLDS_COMMANDS.includes(cmd)) return false;
 
+  _goldsChatAtual = from;
   const db = loadDB('golds_vida', {});
   const u = getVida(db, sender, pushName);
+  sincronizarVidaComEstrelas(from, sender, pushName, u);
+  const saveVida = () => {
+    saveDB('golds_vida', db);
+    salvarSaldoVidaParaEstrelas(from, sender, pushName, (u.carteira || 0) + (u.banco || 0), 'participacao');
+  };
 
   // ==================== CONTROLE EXCLUSIVO DO NÚMERO DO BOT (!adddinheiro / !removerdinheiro / !setdinheiro) ====================
-  if (['adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro',
-  'minerar', 'pescar', 'fazenda',
-  'freelance', 'entregarifood', 'uber', 'streamer', 'venderarte', 'showacustico', 'horasextras', 'trabalharextra',
-  'cafecomamigos', 'encontro', 'balada', 'viagemluxo', 'doargolds', 'emprestimo', 'pagardivida', 'pagaraluguel',
-  'loteria', 'raspadinha', 'cassinogolds', 'apostarcorrida', 'investiracoes', 'abrirfranquia', 'contratarfunc', 'promoverempresa', 'vidacivilizacao'].includes(cmd)) {
+  if (['adddinheiro', 'addgolds', 'dardinheiro', 'removerdinheiro', 'remgolds', 'tirardinheiro', 'setdinheiro'].includes(cmd)) {
     if (!ehSomenteNumeroDoBot(sock, msg, sender)) {
       await sock.sendMessage(from, {
         text: decorarNatal('🔒 Acesso Exclusivo · Número do Bot', '◈ Apenas o *próprio número do bot* pode adicionar, remover ou definir dinheiro na civilização!')
@@ -192,7 +197,7 @@ async function handleGolds(cmd, ctx) {
 
   // ==================== +25 NOVOS COMANDOS GOLDS: TRABALHO, NEGÓCIOS & VIDA SOCIAL (v27!) ====================
   const trabalhosExtras = {
-    freelance:     { tit: '💻 Freelance Criativo',    min: 220, max: 540, desc: 'entregou um site e design sob encomenda com nota 5 estrelas' },
+    freelance:     { tit: '💻 Freelance Criativo',    min: 2, max: 4, desc: 'entregou um site e design sob encomenda com nota 5 estrelas' },
     entregarifood: { tit: '🛵 Entregas Expressas',    min: 150, max: 380, desc: 'fez 8 entregas rápidas pela cidade e ainda ganhou gorjeta' },
     uber:          { tit: '🚗 Corridas Executivas',   min: 180, max: 450, desc: 'completou corridas VIP pela avenida principal' },
     streamer:      { tit: '🎮 Live de Streaming',     min: 200, max: 620, desc: 'bateu recorde de audiência na live recebendo superchats' },
@@ -208,7 +213,7 @@ async function handleGolds(cmd, ctx) {
     u.energia = Math.max(5, (u.energia || 90) - 10);
     u.fama = (u.fama || 10) + 4;
     logExtrato(u, `+${ganho} G (${t.tit})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal(t.tit, `✦ *${pushName}* ${t.desc} e faturou *+${fmt(ganho)}*!\n💰 *Saldo atualizado:* ${fmt(u.carteira + u.banco)} │ ⚡ *Energia:* ${u.energia}% │ ★ *Fama:* ${u.fama}`)
     }, { quoted: msg });
@@ -216,9 +221,9 @@ async function handleGolds(cmd, ctx) {
   }
 
   const vidaSocialExtras = {
-    cafecomamigos: { tit: '☕ Café com Amigos',     custo: 60,  feliz: 18, soc: 20, fama: 3,  txt: 'tomou café gelado e botou todas as novidades em dia!' },
-    encontro:      { tit: '💐 Encontro Especial',   custo: 180, feliz: 30, soc: 25, fama: 8,  txt: 'teve um encontro inesquecível num restaurante iluminado!' },
-    balada:        { tit: '🪩 Noite na Balada VIP', custo: 250, feliz: 28, soc: 30, fama: 15, txt: 'curtiu a pista VIP até tarde e fez novas amizades!' },
+    cafecomamigos: { tit: '☕ Café com Amigos',     custo: 1,  feliz: 18, soc: 20, fama: 3,  txt: 'tomou café gelado e botou todas as novidades em dia!' },
+    encontro:      { tit: '💐 Encontro Especial',   custo: 3, feliz: 30, soc: 25, fama: 8,  txt: 'teve um encontro inesquecível num restaurante iluminado!' },
+    balada:        { tit: '🪩 Noite na Balada VIP', custo: 4, feliz: 28, soc: 30, fama: 15, txt: 'curtiu a pista VIP até tarde e fez novas amizades!' },
     viagemluxo:    { tit: '✈️ Viagem de Luxo',      custo: 900, feliz: 45, soc: 20, fama: 35, txt: 'fez uma escapada de primeira classe tirando fotos incríveis!' }
   };
   if (vidaSocialExtras[cmd]) {
@@ -231,7 +236,7 @@ async function handleGolds(cmd, ctx) {
     u.social = Math.min(100, (u.social || 50) + vs.soc);
     u.fama = (u.fama || 10) + vs.fama;
     logExtrato(u, `-${vs.custo} G (${vs.tit})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal(vs.tit, `✦ *${pushName}* ${vs.txt}\n❤️ Felicidade: ${u.felicidade}% │ 👥 Social: ${u.social}% │ ★ Fama: ${u.fama}\n💰 *Saldo restante atualizado:* ${fmt(u.carteira + u.banco)}`)
     }, { quoted: msg });
@@ -251,7 +256,7 @@ async function handleGolds(cmd, ctx) {
     else if (r < 0.55) premio = Math.round(custo * 1.5);
     if (premio > 0) u.carteira += premio;
     logExtrato(u, premio > 0 ? `+${premio - custo} G (${cmd})` : `-${custo} G (${cmd})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal(`🎰 ${cmd.toUpperCase()}`, premio > 0 ? `🎉 *VOCÊ GANHOU ${fmt(premio)}!!*\n💰 Saldo atualizado: *${fmt(u.carteira + u.banco)}*` : `💨 Não foi dessa vez (-${fmt(custo)})!\n💰 Saldo restante: *${fmt(u.carteira + u.banco)}*`)
     }, { quoted: msg });
@@ -274,7 +279,7 @@ async function handleGolds(cmd, ctx) {
       u.banco = (u.banco || 0) + val;
       u.divida = (u.divida || 0) + Math.round(val * 1.15);
       logExtrato(u, `+${val} G (Empréstimo)`);
-      saveDB('golds_vida', db);
+      saveVida();
       await sock.sendMessage(from, { text: decorarNatal('🏦 Empréstimo Aprovado', `✦ *+${fmt(val)}* depositados no banco!\n◈ Dívida total: *${fmt(u.divida)}* (quite com *!pagardivida*)`) }, { quoted: msg });
       return true;
     }
@@ -282,7 +287,7 @@ async function handleGolds(cmd, ctx) {
       const div = u.divida || 0;
       if (div <= 0) { await sock.sendMessage(from, { text: decorarNatal('Sem Dívidas', '✦ Seu nome está 100% limpo no banco!') }, { quoted: msg }); return true; }
       if (!pagar(u, div)) { await sock.sendMessage(from, { text: decorarNatal('Saldo Insuficiente', `◈ Sua dívida é *${fmt(div)}* e você tem *${fmt(u.carteira + u.banco)}*.`) }, { quoted: msg }); return true; }
-      u.divida = 0; u.fama += 10; saveDB('golds_vida', db);
+      u.divida = 0; u.fama += 10; saveVida();
       await sock.sendMessage(from, { text: decorarNatal('✅ Dívida Quitada!', `✦ Você quitou *${fmt(div)}*! Saldo restante: *${fmt(u.carteira + u.banco)}*`) }, { quoted: msg });
       return true;
     }
@@ -292,21 +297,21 @@ async function handleGolds(cmd, ctx) {
       const variacao = (Math.random() * 0.65) - 0.18; // -18% a +47%
       const retorno = Math.max(0, Math.round(val * (1 + variacao)));
       u.investido = (u.investido || 0) + retorno;
-      saveDB('golds_vida', db);
+      saveVida();
       await sock.sendMessage(from, { text: decorarNatal('📈 Bolsa de Valores', `✦ Investiu *${fmt(val)}* → valorizou para *${fmt(retorno)}* (${variacao >= 0 ? '+' : ''}${Math.round(variacao*100)}%)!\n◈ Total investido: *${fmt(u.investido)}*`) }, { quoted: msg });
       return true;
     }
     if (cmd === 'doargolds') {
       const val = Math.max(50, parseInt(args[0], 10) || 200);
       if (!pagar(u, val)) { await sock.sendMessage(from, { text: decorarNatal('Doação', `◈ Saldo insuficiente para doar *${fmt(val)}*.`) }, { quoted: msg }); return true; }
-      u.felicidade = 100; u.fama += 18; saveDB('golds_vida', db);
+      u.felicidade = 100; u.fama += 18; saveVida();
       await sock.sendMessage(from, { text: decorarNatal('💖 Doação Solidária!', `✦ *${pushName}* doou *${fmt(val)}* para a cidade e ganhou *+18 Fama* e *100% Felicidade*!`) }, { quoted: msg });
       return true;
     }
     if (cmd === 'pagaraluguel') {
       const alug = 250;
       if (!pagar(u, alug)) { await sock.sendMessage(from, { text: decorarNatal('Aluguel', `◈ Precisa de *${fmt(alug)}* para pagar o aluguel.`) }, { quoted: msg }); return true; }
-      u.felicidade = Math.min(100, u.felicidade + 10); saveDB('golds_vida', db);
+      u.felicidade = Math.min(100, u.felicidade + 10); saveVida();
       await sock.sendMessage(from, { text: decorarNatal('🏠 Aluguel Pago!', `✦ Aluguel de *${fmt(alug)}* quitado! Saldo restante: *${fmt(u.carteira + u.banco)}*`) }, { quoted: msg });
       return true;
     }
@@ -324,7 +329,7 @@ async function handleGolds(cmd, ctx) {
     if (cmd === 'contratarfunc') { emp.funcionarios = (emp.funcionarios || 2) + 2; emp.lucro += 250; }
     else if (cmd === 'promoverempresa') { emp.nivel = (emp.nivel || 1) + 1; emp.lucro += 600; u.fama += 15; }
     else { emp.nivel = (emp.nivel || 1) + 2; emp.lucro += 1350; u.fama += 30; }
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal(`🏢 ${emp.nome} Expandida!`, `✦ Upgrade aplicado por *${fmt(custoEmp)}*!\n◈ Nível: *${emp.nivel}* │ Funcionários: *${emp.funcionarios}* │ Novo Lucro: *${fmt(emp.lucro)}*/coleta!\n💰 Saldo restante: *${fmt(u.carteira + u.banco)}*`)
     }, { quoted: msg });
@@ -347,7 +352,7 @@ async function handleGolds(cmd, ctx) {
     u.carteira = (u.carteira || 0) + ganho;
     u.energia = Math.max(10, (u.energia || 90) - 8);
     logExtrato(u, `+${ganho} G (${cmd}: ${item})`);
-    saveDB('golds_vida', db);
+    saveVida();
     const saldoAtual = (u.carteira || 0) + (u.banco || 0);
     await sock.sendMessage(from, {
       text: decorarNatal(info.tit, `✦ *${pushName}* conseguiu *${item}* e vendeu por *+${fmt(ganho)}*!\n💰 *Saldo atualizado na hora:* *${fmt(saldoAtual)}* (Carteira: ${fmt(u.carteira)})`)
@@ -378,7 +383,7 @@ async function handleGolds(cmd, ctx) {
     u.emprego = e.nome;
     u.salario = e.salario;
     u.nivelCargo = 1;
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal('Novo Emprego!', `✦ *${pushName}* foi contratado(a) como *${e.nome}*!\n◈ *Salário Base:* ${fmt(e.salario)} por expediente\n› Use *!trabalhar* para começar a faturar Golds e *!estudar* para conseguir promoções!`)
     }, { quoted: msg });
@@ -398,7 +403,7 @@ async function handleGolds(cmd, ctx) {
     u.valorCasa = c.preco;
     u.felicidade = Math.min(100, u.felicidade + 25);
     logExtrato(u, `-${c.preco} G (Comprou ${c.nome})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal('Chaves na Mão!', `✦ Parabéns, *${pushName}*! Você comprou *${c.nome}* por *${fmt(c.preco)}*!\n◈ Decore com móveis (*!movelpcgamer*, *!movelestudio*, *!movelpiscina*) e veja tudo em *!minhacasa*!`)
     }, { quoted: msg });
@@ -416,7 +421,7 @@ async function handleGolds(cmd, ctx) {
     u.valorCasa += Math.floor(m.preco * 0.7);
     u.felicidade = Math.min(100, u.felicidade + 12);
     logExtrato(u, `-${m.preco} G (${m.nome})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, { text: decorarNatal('Casa Decorada!', `✦ *${m.nome}* instalado em *${u.casa}*!\n◈ Total de móveis: *${u.moveis.length}*`) }, { quoted: msg });
     return true;
   }
@@ -431,7 +436,7 @@ async function handleGolds(cmd, ctx) {
     if (!u.veiculos.includes(v.nome)) u.veiculos.push(v.nome);
     u.fama += 15;
     logExtrato(u, `-${v.preco} G (${v.nome})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, { text: decorarNatal('Novo Veículo na Garagem!', `✦ *${pushName}* comprou *${v.nome}* por *${fmt(v.preco)}*!\n› Veja sua frota em *!garagem* ou dê um rolê com *!passearcarro*!`) }, { quoted: msg });
     return true;
   }
@@ -446,7 +451,7 @@ async function handleGolds(cmd, ctx) {
     u.empresas.push({ nome: emp.nome, lucro: emp.lucro, nivel: 1, funcionarios: 2 });
     u.fama += 25;
     logExtrato(u, `-${emp.preco} G (Abriu ${emp.nome})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal('Empresa Inaugurada!', `♛ *${pushName}* abriu *${emp.nome}*!\n◈ Lucro por coleta: *${fmt(emp.lucro)}*\n› Use *!coletarlucro* para recolher seus rendimentos!`)
     }, { quoted: msg });
@@ -469,7 +474,7 @@ async function handleGolds(cmd, ctx) {
     }
     u.felicidade = Math.min(100, u.felicidade + item.feliz);
     logExtrato(u, `-${item.preco} G (${item.nome})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal(item.fome > 0 ? 'Refeição Deliciosa!' : 'Compra Realizada!', `✦ *${pushName}* adquiriu *${item.nome}* por *${fmt(item.preco)}*!\n◈ Saciedade: ${u.fome}% │ Felicidade: ${u.felicidade}% │ Saldo restante atualizado: ${fmt(u.carteira + u.banco)}`)
     }, { quoted: msg });
@@ -488,7 +493,7 @@ async function handleGolds(cmd, ctx) {
     u.social = Math.min(100, u.social + 20);
     u.fama += 20;
     logExtrato(u, `-${vj.preco} G (Viagem: ${vj.nome})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal(`Boa Viagem · ${vj.nome}`, `✦ *${pushName}* embarcou para *${vj.nome}*!\n◈ Felicidade: *100%* │ Passaporte: *${u.viagens.length} destino(s)* carimbado(s)!`)
     }, { quoted: msg });
@@ -523,7 +528,7 @@ async function handleGolds(cmd, ctx) {
       text: decorarNatal(
         `Vida Real · ${pushName}`,
         `♛ *Classe:* ${classeSocial(u)}\n` +
-        `◈ *Golds:* ${fmt(u.carteira + u.banco)} (Carteira: ${fmt(u.carteira)})\n` +
+        `◈ *${estrelasAtivasNoGrupo(from) ? 'Estrelas ⭐' : 'Golds'}:* ${fmt(u.carteira + u.banco)} (Carteira: ${fmt(u.carteira)})\n` +
         `◈ *Emprego:* ${u.emprego} (Nv.${u.nivelCargo} · ${fmt(u.salario)})\n` +
         `◈ *Casa:* ${u.casa} (${u.moveis.length} móveis)\n` +
         `◈ *Garagem:* ${u.veiculos.length} veículo(s) │ *Empresas:* ${u.empresas.length}\n\n` +
@@ -531,7 +536,7 @@ async function handleGolds(cmd, ctx) {
         `✦ *Energia:*   ${barraProgresso(u.energia, 100, 8)}\n` +
         `✦ *Saúde:*     ${barraProgresso(u.saude, 100, 8)}\n` +
         `✦ *Felicidade:*${barraProgresso(u.felicidade, 100, 8)}\n` +
-        `✦ *Social:*    ${barraProgresso(u.social, 100, 8)}`
+        `✦ *Social:*    ${barraProgresso(u.social, 100, 8)}\n\n› *Vida Completa:* *!vidaperfil* · *!vidaloja* · *!batalhavida @* · *!arenapet @* · *!rankvida*`
       )
     }, { quoted: msg });
     return true;
@@ -548,7 +553,7 @@ async function handleGolds(cmd, ctx) {
     u.energia = Math.max(0, u.energia - (cmd === 'horaextra' ? 28 : 16));
     u.fome = Math.max(0, u.fome - 12);
     logExtrato(u, `+${ganho} G (${cmd}: ${u.emprego})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal('Expediente Concluído!', `✦ *${pushName}* trabalhou como *${u.emprego}* e recebeu *+${fmt(ganho)}*!\n◈ Carteira: *${fmt(u.carteira)}* │ Energia: ${u.energia}% │ Fome: ${u.fome}%`)
     }, { quoted: msg });
@@ -568,7 +573,7 @@ async function handleGolds(cmd, ctx) {
     u[campo] = agora;
     u.carteira += premios[cmd];
     logExtrato(u, `+${premios[cmd]} G (${cmd})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, { text: decorarNatal(`Bônus Coletado · !${cmd}`, `★ *+${fmt(premios[cmd])}* adicionados à sua carteira!\n◈ Novo saldo: *${fmt(u.carteira)}*`) }, { quoted: msg });
     return true;
   }
@@ -583,7 +588,7 @@ async function handleGolds(cmd, ctx) {
     }
     if (cmd === 'depositar') { u.carteira -= val; u.banco += val; }
     else { u.banco -= val; u.carteira += val; }
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, { text: decorarNatal('Operação Bancária', `✦ *${fmt(val)}* ${cmd === 'depositar' ? 'depositados no banco' : 'sacados para a carteira'}!\n◈ Carteira: ${fmt(u.carteira)} │ Banco: ${fmt(u.banco)}`) }, { quoted: msg });
     return true;
   }
@@ -604,7 +609,7 @@ async function handleGolds(cmd, ctx) {
     alvo.banco += valor;
     logExtrato(u, `-${valor} G (Pix enviado)`);
     logExtrato(alvo, `+${valor} G (Pix de ${pushName})`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, {
       text: decorarNatal('Pix Enviado!', `✦ *${pushName}* transferiu *${fmt(valor)}* para @${mentioned.split('@')[0]}!`),
       mentions: [mentioned]
@@ -624,11 +629,11 @@ async function handleGolds(cmd, ctx) {
       const premio = Math.round(valor * mult);
       u.carteira += premio;
       logExtrato(u, `+${premio} G (${cmd})`);
-      saveDB('golds_vida', db);
+      saveVida();
       await sock.sendMessage(from, { text: decorarNatal('Vitória nos Golds!', `★ Sorte grande! *${pushName}* ganhou *+${fmt(premio)}* em *!${cmd}*!\n◈ Carteira: *${fmt(u.carteira)}*`) }, { quoted: msg });
     } else {
       logExtrato(u, `-${valor} G (${cmd})`);
-      saveDB('golds_vida', db);
+      saveVida();
       await sock.sendMessage(from, { text: decorarNatal('Não Foi Desta Vez', `◈ Você perdeu *${fmt(valor)}* em *!${cmd}*. Carteira: *${fmt(u.carteira)}*`) }, { quoted: msg });
     }
     return true;
@@ -641,7 +646,7 @@ async function handleGolds(cmd, ctx) {
       return true;
     }
     u.investido += val;
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, { text: decorarNatal('Investimento Aplicado', `✦ *${fmt(val)}* aplicados na Bolsa/ViperCoin!\n◈ Total investido: *${fmt(u.investido)}* — resgate com rendimento usando *!resgatar*!`) }, { quoted: msg });
     return true;
   }
@@ -657,13 +662,13 @@ async function handleGolds(cmd, ctx) {
       const dif = total - u.investido;
       u.investido = 0;
       u.banco += total;
-      saveDB('golds_vida', db);
+      saveVida();
       await sock.sendMessage(from, { text: decorarNatal('Resgate da Bolsa', `✦ Você resgatou *${fmt(total)}* (${dif >= 0 ? 'lucro +' : ''}${fmt(dif)}) direto para o banco!`) }, { quoted: msg });
       return true;
     }
     const rend = Math.max(15, Math.round(u.banco * 0.04));
     u.banco += rend;
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, { text: decorarNatal('Rendimento Bancário', `✦ Sua poupança rendeu *+${fmt(rend)}*! Banco: *${fmt(u.banco)}*`) }, { quoted: msg });
     return true;
   }
@@ -681,7 +686,7 @@ async function handleGolds(cmd, ctx) {
     const total = u.empresas.reduce((acc, e) => acc + e.lucro * e.nivel, 0);
     u.banco += total;
     logExtrato(u, `+${total} G (Lucro das empresas)`);
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, { text: decorarNatal('Lucro Recolhido!', `♛ Suas *${u.empresas.length} empresa(s)* renderam *+${fmt(total)}* direto no banco!`) }, { quoted: msg });
     return true;
   }
@@ -722,7 +727,7 @@ async function handleGolds(cmd, ctx) {
       alvo.carteira -= roubado;
       u.carteira += roubado;
       logExtrato(u, `+${roubado} G (Roubou carteira)`);
-      saveDB('golds_vida', db);
+      saveVida();
       await sock.sendMessage(from, {
         text: decorarNatal('Golpe Bem-Sucedido!', `✦ *${pushName}* levou *${fmt(roubado)}* da carteira de @${alvoJid.split('@')[0]}!
 › Dica: guarde seus Golds no banco com *!depositar tudo*!`),
@@ -732,7 +737,7 @@ async function handleGolds(cmd, ctx) {
       const multa = Math.min(u.carteira, 180);
       u.carteira -= multa;
       logExtrato(u, `-${multa} G (Multa policial)`);
-      saveDB('golds_vida', db);
+      saveVida();
       await sock.sendMessage(from, {
         text: decorarNatal('Pego em Flagrante!', `✕ *${pushName}* tentou roubar @${alvoJid.split('@')[0]}, mas a polícia apareceu!
 ◈ Multa paga: *-${fmt(multa)}*`),
@@ -781,7 +786,7 @@ async function handleGolds(cmd, ctx) {
       u.carteira += 200;
       msgPremio = '◈ Caixa simples: recuperou *+200 G*!';
     }
-    saveDB('golds_vida', db);
+    saveVida();
     await sock.sendMessage(from, { text: decorarNatal('Caixa Misteriosa Aberta!', msgPremio) }, { quoted: msg });
     return true;
   }
@@ -797,7 +802,7 @@ async function handleGolds(cmd, ctx) {
       u.ultimaMissao = hoje;
       u.banco += 950;
       logExtrato(u, '+950 G (Missões Diárias)');
-      saveDB('golds_vida', db);
+      saveVida();
       await sock.sendMessage(from, { text: decorarNatal('Missões Concluídas!', '★ Recompensa de *+950 G* depositada no seu banco!') }, { quoted: msg });
       return true;
     }
@@ -815,17 +820,17 @@ async function handleGolds(cmd, ctx) {
   }
 
   // Ações de rotina de vida (dormir, banho, academia, estudar, promoção, casa, garagem, mochila, etc.)
-  if (cmd === 'dormirvida' || cmd === 'descansar') { u.energia = 100; u.saude = Math.min(100, u.saude + 10); saveDB('golds_vida', db); }
-  if (cmd === 'banho') { u.higiene = 100; u.felicidade = Math.min(100, u.felicidade + 8); saveDB('golds_vida', db); }
-  if (cmd === 'hospital') { u.saude = 100; saveDB('golds_vida', db); }
-  if (cmd === 'academia' || cmd === 'correrparque') { u.saude = Math.min(100, u.saude + 15); u.energia = Math.max(0, u.energia - 12); saveDB('golds_vida', db); }
-  if (cmd === 'estudar' || cmd === 'faculdade' || cmd === 'curso') { u.estudos += 1; u.energia = Math.max(0, u.energia - 10); saveDB('golds_vida', db); }
-  if (cmd === 'promocao') { u.nivelCargo += 1; u.salario += 95; saveDB('golds_vida', db); }
-  if (cmd === 'cozinhar') { u.fome = Math.min(100, u.fome + 35); saveDB('golds_vida', db); }
+  if (cmd === 'dormirvida' || cmd === 'descansar') { u.energia = 100; u.saude = Math.min(100, u.saude + 10); saveVida(); }
+  if (cmd === 'banho') { u.higiene = 100; u.felicidade = Math.min(100, u.felicidade + 8); saveVida(); }
+  if (cmd === 'hospital') { u.saude = 100; saveVida(); }
+  if (cmd === 'academia' || cmd === 'correrparque') { u.saude = Math.min(100, u.saude + 15); u.energia = Math.max(0, u.energia - 12); saveVida(); }
+  if (cmd === 'estudar' || cmd === 'faculdade' || cmd === 'curso') { u.estudos += 1; u.energia = Math.max(0, u.energia - 10); saveVida(); }
+  if (cmd === 'promocao') { u.nivelCargo += 1; u.salario += 95; saveVida(); }
+  if (cmd === 'cozinhar') { u.fome = Math.min(100, u.fome + 35); saveVida(); }
   if (['spa', 'cinema', 'shopping', 'praia', 'parquediversao', 'sairamigos', 'festanoturna', 'festaemcasa'].includes(cmd)) {
     u.felicidade = Math.min(100, u.felicidade + 20);
     u.social = Math.min(100, u.social + 15);
-    saveDB('golds_vida', db);
+    saveVida();
   }
 
   const respostasRapidas = {

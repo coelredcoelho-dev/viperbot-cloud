@@ -128,7 +128,7 @@ async function handleMiraculous(cmd, ctx) {
 
   // 6. Poderes & Objetos (akumatizar redireciona para a regra exclusiva de Chrysalis!)
   if (cmd === 'akumatizar') {
-    return await handleEventoAkuma(ctx);
+    return await handleEventoAkuma('enviarakuma', ctx);
   }
   if (poderMap.has(cmd)) {
     const p = poderMap.get(cmd);
