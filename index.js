@@ -777,7 +777,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperSun v60.0 (New Era Tropical + Viperion + Natal) IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperSun v60.1 (New Era Tropical + Viperion + Natal) IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -1152,7 +1152,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           try {
             urlAchada = await Promise.race([
               targetSock.profilePictureUrl(c, 'image'),
-              new Promise(r => setTimeout(() => r(null), 1100))
+              new Promise(r => setTimeout(() => r(null), 600))
             ]);
             if (urlAchada) break;
           } catch {}
@@ -1190,15 +1190,18 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
                 try {
                   const nomeSolic = resolverNomeCardV34(sender, pushName);
                   const avSolicUrl = await buscarAvatarSolicitanteV47(target, sender);
-                  const cardBuf = await gerarCardUniversalAutoAsync({
-                    cmd,
-                    titulo: `!${cmd.toUpperCase()}`,
-                    corpo: content.text,
-                    categoria: `VIPERBOT NATAL · !${cmd}`,
-                    chatJid: from,
-                    avatarUrl: avSolicUrl,
-                    nomeUsuario: nomeSolic
-                  });
+                  const cardBuf = await Promise.race([
+                    gerarCardUniversalAutoAsync({
+                      cmd,
+                      titulo: `!${cmd.toUpperCase()}`,
+                      corpo: content.text,
+                      categoria: `VIPERSUN · !${cmd}`,
+                      chatJid: from,
+                      avatarUrl: avSolicUrl,
+                      nomeUsuario: nomeSolic
+                    }),
+                    new Promise(r => setTimeout(() => r(null), 2800))
+                  ]);
                   if (cardBuf) {
                     const { text, ...rest } = content;
                     return await target.sendMessage(jid, { ...rest, image: cardBuf, caption: text }, opts);
@@ -1412,6 +1415,9 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
         }
       } catch (err) {
         console.error(`✕ Erro no comando ${prefUsado}${cmd}:`, err);
+        await sock.sendMessage(from, {
+          text: `⚠️ Ops! Deu um erro ao executar *${prefUsado}${cmd}*: \`${String(err?.message || err).slice(0, 110)}\``
+        }, { quoted: msg }).catch(() => {});
       }
     })().catch(e => console.error('⚠️ [MSG WORKER]:', e?.message || e)); }
   });

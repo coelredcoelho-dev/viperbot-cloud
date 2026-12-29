@@ -127,12 +127,11 @@ async function buscarMidiaKwami(kwamiId, mood = null) {
     }
   }
 
-  // 1A. MODO 5 REAÇÕES DINÂMICAS POR KWAMI v58 (feliz / deboche / tumblr / bravo / musica)
-  if (mood) {
-    const reac = gerarFotoReacaoKwamiV58(id, mood);
-    if (reac?.path && fs.existsSync(reac.path)) {
-      return { tipo: 'image', path: reac.path, custom: Boolean(reac.custom), mood: reac.mood };
-    }
+  // 1A. MODO 8 REAÇÕES PRÉ-RENDERIZADAS POR KWAMI v60.1 (<1ms, ZERO FFMPEG, ZERO TRAVAMENTO!)
+  // Funciona tanto com mood explícito quanto em !escolhermiraculous / falas sem mood!
+  const reac = gerarFotoReacaoKwamiV58(id, mood || 'feliz');
+  if (reac?.path && fs.existsSync(reac.path)) {
+    return { tipo: 'image', path: reac.path, custom: Boolean(reac.custom), mood: reac.mood };
   }
 
   // 1B. PRIORIDADE DE ÍCONES NOVOS (assets/kwamis_faces/<id>.jpg — fotos fofas novas enviadas pelo dono!)

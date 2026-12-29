@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "60.0.0",
-  "description": "ViperBot v60.0 - New Era ViperSun (Tropical // Praia // Laranja & Amarelo), 3 Temas Alternaveis (ViperSun / Viperion / Natal), Audio Menu (Housewife Tate McRae & Midnight Sun Zara Larsson), Detector Forense de IA (.verificaria), Cooldown 10s Kwamis, 216 Reacoes Reais (27 Kwamis x 8) & +20 Cmds Verao",
+  "version": "60.1.0",
+  "description": "ViperSun v60.1 - Fix Critico !menu (ReferenceError temaW), Resposta Instantanea em !escolhermiraculous (zero FFmpeg lag), Auto-Card 2.8s Timeout, Erro Visivel (fim de reacao sem resposta) & Economia de Banda Supabase",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

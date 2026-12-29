@@ -729,7 +729,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `┏━────╯⌬╰────━┓`,
     `*┣━━「 🕯️ 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 」*`,
     `┃`,
-    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿60.0 ꒱`,
+    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿60.1 ꒱`,
     `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
     `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
     `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,
@@ -775,6 +775,8 @@ async function handleMenus(cmd, ctx) {
   const mediaMenu = (pers.fotoMenuPath && fs.existsSync(pers.fotoMenuPath)) ? pers.fotoMenuPath : (pers.temaPrincipal === 'vipersun' && fs.existsSync(MENU_MEDIA_VIPERSUN) ? MENU_MEDIA_VIPERSUN : (pers.temaPrincipal === 'intergalactic' && fs.existsSync(MENU_MEDIA_INTERGALACTIC) ? MENU_MEDIA_INTERGALACTIC : escolherMenuGifRotativo()));
 
   if (cmd === 'menu' || cmd === 'menuprincipal') {
+    const baseWeb = getBaseUrlPublica();
+    const temaW = pers.webTema || pers.temaPrincipal || 'vipersun';
     const bodyText = construirCorpoPrincipal({ pushName, numero, ehGrupo, pers });
 
     const rowDe = (c) => ({
@@ -810,8 +812,7 @@ async function handleMenus(cmd, ctx) {
       }
     ];
 
-    const baseWeb = getBaseUrlPublica();
-    const temaW = pers.webTema || pers.temaPrincipal || 'vipersun';
+
     const urlMenuWeb = `${baseWeb}/app/menu?tema=${encodeURIComponent(temaW)}&pref=${encodeURIComponent(pref)}`;
     const urlArcadeWeb = `${baseWeb}/app/jogos?tema=${encodeURIComponent(temaW)}`;
     const buttons = [

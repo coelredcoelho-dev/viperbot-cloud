@@ -9,6 +9,7 @@ const { comandoExiste, rodarBinarioSeguro } = require('./mediaEngine');
  */
 async function garantirJpegCompat(imgPath) {
   if (!imgPath || !fs.existsSync(imgPath)) return null;
+  if (/\.jpe?g$/i.test(imgPath) && fs.statSync(imgPath).size < 1500000) return imgPath;
   const outJpg = imgPath.replace(/\.(png|webp|jpeg|jpg)$/i, '_compat.jpg');
   if (fs.existsSync(outJpg) && fs.statSync(outJpg).size > 500) return outJpg;
   if (comandoExiste('ffmpeg')) {
@@ -120,8 +121,12 @@ async function enviarInterativo(sock, from, msg, { mediaPath = null, tituloHeade
       userJid: sock.user?.id
     });
 
+    const comTimeoutInt = (p, ms = 12000) => Promise.race([
+      p,
+      new Promise((_, rej) => setTimeout(() => rej(new Error('interactive_timeout')), ms))
+    ]);
     try {
-      await sock.relayMessage(from, waMsg.message, {
+      await comTimeoutInt(sock.relayMessage(from, waMsg.message, {
         messageId: waMsg.key.id,
         additionalNodes: [
           {
@@ -141,10 +146,10 @@ async function enviarInterativo(sock, from, msg, { mediaPath = null, tituloHeade
             ]
           }
         ]
-      });
+      }), 11000);
       return true;
     } catch {
-      await sock.relayMessage(from, waMsg.message, { messageId: waMsg.key.id });
+      await comTimeoutInt(sock.relayMessage(from, waMsg.message, { messageId: waMsg.key.id }), 9000);
       return true;
     }
   } catch (err) {

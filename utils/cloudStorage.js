@@ -25,7 +25,11 @@ const MEDIA_BACKUP_DIRS = [
 ];
 const MAX_MEDIA_BYTES = 480 * 1024; // Até 480KB por arquivo (avatares, banners, áudios curtos)
 
-const cloudEnabled = Boolean(SUPABASE_URL && SUPABASE_KEY);
+const urlValida = /^https?:\/\/[^\s]+\.[^\s]+/i.test(SUPABASE_URL);
+if (SUPABASE_URL && !urlValida) {
+  console.error('⚠️ [CLOUD CONFIG ERRO] SUPABASE_URL inválida (deve começar com https://...supabase.co — você provavelmente colou a SUPABASE_KEY no campo SUPABASE_URL!). Modo local ativado até corrigir no Render.');
+}
+const cloudEnabled = Boolean(urlValida && SUPABASE_KEY);
 botState.cloudAtiva = cloudEnabled;
 botState.cloudStatus = cloudEnabled ? 'Supabase Conectado (Permanente)' : 'Local (Disco do Dispositivo)';
 
@@ -251,6 +255,7 @@ async function sincronizarMidiasParaNuvem(forcarTodas = false) {
       const absDir = path.join(ROOT_DIR, relDir);
       if (!fs.existsSync(absDir)) continue;
       for (const fn of fs.readdirSync(absDir)) {
+        if (relDir === 'assets/kwamis_reacoes' && !fn.includes('_custom_')) continue;
         if (!/\.(jpg|jpeg|png|webp|mp3|ogg|mp4|gif)$/i.test(fn)) continue;
         if (fn.startsWith('tmp_') || fn.includes('_v23.mp4') || fn.includes('_float_v23.mp4')) continue;
         const absFile = path.join(absDir, fn);
@@ -491,10 +496,10 @@ async function limparChavesBadMacNuvem(incluirSessoes1a1 = true) {
 
 function iniciarRotinaCloud24h() {
   if (!cloudEnabled) return;
-  // Sincroniza chaves de sessão a cada 12s (mantém ratchets Signal sempre atualizados para deploy limpo!)
+  // Sincroniza chaves de sessão a cada 45s (economia de banda Render 5GB — SIGTERM salva tudo no deploy!)
   setInterval(() => {
     sincronizarAuthParaNuvem(false).catch(() => {});
-  }, 12 * 1000);
+  }, 45 * 1000);
 
   // Sincroniza novas fotos de perfil/banners/áudios/pets/chars a cada 2 minutos!
   setInterval(() => {
