@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "59.0.0",
-  "description": "ViperBot v59.0 - Auto-Cura Bad MAC 1:1/@lid Sem Derrubar Bot, 135 Imagens Reais (27 Kwamis x 5 Reacoes), Vinculo Realista c/ Estagios e Anti-Farm, Auto-DJ MP3 p/ Qualquer Musica & Aprendizado c/ Portador + Personalidade Fixa/Reset",
+  "version": "60.0.0",
+  "description": "ViperBot v60.0 - New Era ViperSun (Tropical // Praia // Laranja & Amarelo), 3 Temas Alternaveis (ViperSun / Viperion / Natal), Audio Menu (Housewife Tate McRae & Midnight Sun Zara Larsson), Detector Forense de IA (.verificaria), Cooldown 10s Kwamis, 216 Reacoes Reais (27 Kwamis x 8) & +20 Cmds Verao",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

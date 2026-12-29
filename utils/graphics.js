@@ -231,6 +231,55 @@ function gerarOverlayNatalSvg(w, h) {
   </g>`;
 }
 
+function gerarOverlayViperSunSvg(w, h) {
+  return `
+  <g id="vipersun-era-overlay" pointer-events="none">
+    <defs>
+      <radialGradient id="vsSunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#f97316" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="vsBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="50%" stop-color="#f97316"/>
+        <stop offset="100%" stop-color="#38bdf8"/>
+      </linearGradient>
+    </defs>
+    <circle cx="${w - 72}" cy="54" r="64" fill="url(#vsSunGlow)"/>
+    <circle cx="${w - 72}" cy="54" r="18" fill="#fef08a" fill-opacity="0.65"/>
+    <g fill="#fb923c" fill-opacity="0.32" stroke="#facc15" stroke-opacity="0.48" stroke-width="1.4">
+      <path d="M 8 10 Q 52 6 88 26 Q 48 22 8 10 Z"/>
+      <path d="M 8 10 Q 40 32 62 66 Q 34 44 8 10 Z"/>
+      <path d="M ${w - 8} 10 Q ${w - 52} 6 ${w - 88} 26 Q ${w - 48} 22 ${w - 8} 10 Z"/>
+    </g>
+    <path d="M 22 ${h - 14} Q 54 ${h - 24} 86 ${h - 14} T 150 ${h - 14} T 214 ${h - 14}" fill="none" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="8" y="8" width="${w - 16}" height="${h - 16}" rx="20" fill="none" stroke="url(#vsBorderGrad)" stroke-opacity="0.58" stroke-width="2.4" stroke-dasharray="14 8"/>
+  </g>`;
+}
+
+function gerarOverlayViperionSvg(w, h) {
+  return `
+  <g id="viperion-era-overlay" pointer-events="none">
+    <defs>
+      <linearGradient id="vpBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#48f5c7"/>
+        <stop offset="50%" stop-color="#22d3ee"/>
+        <stop offset="100%" stop-color="#818cf8"/>
+      </linearGradient>
+    </defs>
+    <path d="M 18 46 L 18 18 L 46 18" fill="none" stroke="#48f5c7" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M ${w - 46} 18 L ${w - 18} 18 L ${w - 18} 46" fill="none" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M 18 ${h - 46} L 18 ${h - 18} L 46 ${h - 18}" fill="none" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M ${w - 46} ${h - 18} L ${w - 18} ${h - 18} L ${w - 18} ${h - 46}" fill="none" stroke="#48f5c7" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+    <g transform="translate(${w - 64}, 22)" fill="#48f5c7" opacity="0.55">
+      <circle cx="8" cy="24" r="5"/><circle cx="24" cy="20" r="5"/>
+      <path d="M 12 24 L 12 6 L 28 2 L 28 20 L 24 20 L 24 7 L 15 9 L 15 24 Z"/>
+    </g>
+    <rect x="8" y="8" width="${w - 16}" height="${h - 16}" rx="20" fill="none" stroke="url(#vpBorderGrad)" stroke-opacity="0.48" stroke-width="2" stroke-dasharray="16 10"/>
+  </g>`;
+}
+
 function aplicarDecoracaoNatalinaSvg(svgString) {
   if (!svgString || typeof svgString !== 'string') return svgString;
   const idxEnd = svgString.lastIndexOf('</svg>');
@@ -240,7 +289,14 @@ function aplicarDecoracaoNatalinaSvg(svgString) {
   const w = mW ? Math.round(Number(mW[1])) : 0;
   const h = mH ? Math.round(Number(mH[1])) : 0;
   if (w < 760 || h < 340) return svgString;
-  return svgString.slice(0, idxEnd) + gerarOverlayNatalSvg(w, h) + svgString.slice(idxEnd);
+  let era = 'vipersun';
+  try { era = require('./natal').getTemaAtivoChat() || 'vipersun'; } catch {}
+  const overlay = era === 'natal'
+    ? gerarOverlayNatalSvg(w, h)
+    : era === 'viperion'
+      ? gerarOverlayViperionSvg(w, h)
+      : gerarOverlayViperSunSvg(w, h);
+  return svgString.slice(0, idxEnd) + overlay + svgString.slice(idxEnd);
 }
 
 function svgToPng(svgString, { natal = true } = {}) {
@@ -263,6 +319,7 @@ function svgToPng(svgString, { natal = true } = {}) {
  * 1. CARD DE LEVEL / PERFIL NATALINO COM FOTO DE PERFIL
  */
 const TEMAS_PERFIL = {
+  vipersun:  ['#431407', '#c2410c', '#ea580c', '#facc15'],
   viper:     ['#061822', '#0f4c5c', '#1b8a78', '#48f5c7'],
   yanghouse: ['#0a192f', '#134e4a', '#065f46', '#6ee7b7'],
   ladybug:   ['#24060b', '#8c101b', '#d62828', '#ffccd5'],

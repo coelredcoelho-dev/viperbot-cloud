@@ -668,7 +668,7 @@ async function handleKwamiInterativoV58(cmd, ctx) {
     const imgBuf = await extrairImgMsg(msg).catch(() => null);
     if (!imgBuf) {
       await sock.sendMessage(from, {
-        text: decorarNatal('📸 Definir Reação do Kwami (5 Slots)', `Envie ou *responda uma foto* com:\n*!setreacaokwami <kwami> <1..5>*\n\n1 = Feliz ✨ · 2 = Deboche Floptok 💅 · 3 = Solzinho Tumblr ☀️ · 4 = Bravo/Fecho 💢 · 5 = DJ Música 🔊\n› Ex: *!setreacaokwami orikko 2*`)
+        text: decorarNatal('📸 Definir Reação do Kwami (8 Slots)', `Envie ou *responda uma foto* com:\n*!setreacaokwami <kwami> <1..8>*\n\n1=Feliz ✨ · 2=Deboche 💅 · 3=Tumblr ☀️ · 4=Bravo 💢 · 5=DJ Música 🔊 · 6=Verão Praia 🏖️ · 7=Apaixonado 💖 · 8=Choque 😱\n› Ex: *!setreacaokwami orikko 2*`)
       }, { quoted: msg });
       return true;
     }
@@ -682,12 +682,12 @@ async function handleKwamiInterativoV58(cmd, ctx) {
   if (cmd === 'verreacoeskwami') {
     const alvoKw = (args[0] || kwId).toLowerCase().replace(/[^a-z0-9]/g, '');
     const arg2 = (args[1] || '').toLowerCase();
-    if (arg2 === 'todas' || arg2 === 'all' || arg2 === '5') {
+    if (arg2 === 'todas' || arg2 === 'all' || arg2 === '8' || arg2 === '5') {
       const todas = listarTodasReacoesKwami(alvoKw).filter(x => x.path && fs.existsSync(x.path));
       for (const r of todas) {
         await sock.sendMessage(from, {
           image: fs.readFileSync(r.path),
-          caption: `📸 *${alvoKw.toUpperCase()}* · Slot *${r.slot}/5* — *${r.mood.toUpperCase()}* ${r.custom ? '(Personalizada)' : '(Oficial v59)'}`
+          caption: `📸 *${alvoKw.toUpperCase()}* · Slot *${r.slot}/8* — *${r.mood.toUpperCase()}* ${r.custom ? '(Personalizada)' : '(Oficial v59)'}`
         }, { quoted: msg });
       }
       return true;
@@ -695,8 +695,8 @@ async function handleKwamiInterativoV58(cmd, ctx) {
     const moodArg = arg2 || escolher(MOODS_ORDEM);
     const reac = gerarFotoReacaoKwamiV58(alvoKw, moodArg);
     const cap = decorarNatal(
-      `📸 5 Reações Únicas de ${alvoKw.toUpperCase()}`,
-      `Mostrando slot *${reac?.slot || 1}/5*: *${(reac?.mood || moodArg).toUpperCase()}*\n\n1️⃣ *feliz* · 2️⃣ *deboche* · 3️⃣ *tumblr* · 4️⃣ *bravo* · 5️⃣ *musica*\n› Ver todas as 5: *!verreacoeskwami ${alvoKw} todas*\n› Trocar um slot: responda uma foto com *!setreacaokwami ${alvoKw} 2*!`
+      `📸 8 Reações Únicas de ${alvoKw.toUpperCase()}`,
+      `Mostrando slot *${reac?.slot || 1}/8*: *${(reac?.mood || moodArg).toUpperCase()}*\n\n1️⃣ *feliz* · 2️⃣ *deboche* · 3️⃣ *tumblr* · 4️⃣ *bravo* · 5️⃣ *musica* · 6️⃣ *verao* · 7️⃣ *apaixonado* · 8️⃣ *choque*\n› Ver todas as 8: *!verreacoeskwami ${alvoKw} todas*\n› Trocar um slot: responda uma foto com *!setreacaokwami ${alvoKw} 2*!`
     );
     if (reac?.path && fs.existsSync(reac.path)) {
       await sock.sendMessage(from, { image: fs.readFileSync(reac.path), caption: cap }, { quoted: msg });

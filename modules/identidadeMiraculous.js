@@ -29,6 +29,7 @@ const { KWAMIS_DIR, KWAMIS_CUSTOM_DIR, limparMidiaCustomKwami, buscarMidiaKwami,
 const { comandoExiste, rodarBinarioSeguro } = require('../utils/mediaEngine');
 const { verificarAdmin } = require('./personalizar');
 const msgIdParaKwami = new Map();
+const kwamiCooldown10s = new Map();
 
 const TRANS_DIR = path.join(__dirname, '..', 'assets', 'transformacoes');
 if (!fs.existsSync(TRANS_DIR)) fs.mkdirSync(TRANS_DIR, { recursive: true });
@@ -633,7 +634,8 @@ async function montarFalaKwamiComIA(userId, pushName, mensagemUsuario = '', kwam
       fala: iaRes.fala,
       posFala: iaRes.posFala,
       pensamento: iaRes.pensamento,
-      rodape: rodapeVinculo
+      rodape: rodapeVinculo,
+      chatJid
     });
   }
 
@@ -739,6 +741,16 @@ async function detectarGatilhoKwamiOuTransformacao(sock, from, msg, sender, push
   const replyInfo = qId ? msgIdParaKwami.get(qId) : null;
 
   const executarConversaKwamiCompleta = async (alvoKwId) => {
+    // COOLDOWN DE 10 SEGUNDOS PARA FALAR COM KWAMI (evita flood e protege cota da IA!)
+    const cdKey = `${from}:${unifSender}`;
+    const agoraCd = Date.now();
+    const ultFala = kwamiCooldown10s.get(cdKey) || 0;
+    if (agoraCd - ultFala < 10000) {
+      await sock.sendMessage(from, { react: { text: '⏳', key: msg.key } }).catch(() => {});
+      return true;
+    }
+    kwamiCooldown10s.set(cdKey, agoraCd);
+    if (kwamiCooldown10s.size > 400) kwamiCooldown10s.delete(kwamiCooldown10s.keys().next().value);
     const alvoKwObj = KWAMI_BY_ID.get(alvoKwId) || kwData.kwamis[0];
     // 1. Apelido natural ("Orikko eu vou te apelidar de Ori okay?")
     const pedidoApelido = detectarPedidoApelidoNatural(texto);

@@ -1,5 +1,5 @@
-const { aplicarFonte, estilizarBoldItalic, paraSmallCaps } = require('./natal');
-const { getKwamiVoice } = require('./viperAI');
+const { aplicarFonte, estilizarBoldItalic, paraSmallCaps, getTemaAtivoChat, kaomojiDaEra } = require('./natal');
+const { getKwamiVoice } = require('./kwamiAI');
 
 /**
  * ORGANIZADOR ARTÍSTICO DE MENUS v49 — ESTILO FICHA + EMOJIS BASEADOS NO KWAMI (ZERO REPETIÇÃO!)
@@ -87,7 +87,8 @@ const EMOJI_EXATO = {
   forca: '🪢', adivinhar: '🔮', bandeira: '🏳️', '21': '🂡', termochat: '🟩',
   falta: '⚽', baterfalta: '⚽', roletarussa2: '🎯', tiro: '💥',
   // IA & Admin
-  gpt: '🧠', bot: '🤖', testaria: '⚡', menuweb: '🌐', arcade: '🎮',
+  gpt: '🧠', bot: '🤖', testaria: '⚡', verificaria: '🔍', detectaria: '🔍', eia: '🔍', menuweb: '🌐', arcade: '🎮',
+  praia: '🏖️', drink: '🍹', caipirinha: '🍋', aguadecoco: '🥥', bronze: '☀️', calor: '🔥', onda: '🌊', surfar: '🏄', luau: '🔥', pordosol: '🌅', churrasco: '🍖', volei: '🏐', picole: '🍦', veraoenquete: '🗳️', lookverao: '🕶️', playlistverao: '🎵', vibesol: '☀️', duplapraia: '🏖️', quemsol: '☀️', temavipersun: '☀️', temaviperion: '🐍', temanatal: '🎄', temaglobal: '🎨',
   ban: '🔨', warn: '⚠️', advertir: '⚠️', blacklist: '🚫', whitelist: '✅',
   antilink: '🔗', manutencao: '🔧', listargrupos: '🌐', estatisticasbot: '📊'
 };
@@ -253,11 +254,17 @@ function formatarMenuOrganizadoPorEtapas({ catCmd, nomeCat, subCat, listaCmds, p
   const nomeBonito = aplicarFonte(nomeCat || 'Menu', 'boldScript');
   const subBonito = subCat ? paraSmallCaps(subCat) : '';
 
+  const eraMenu = getTemaAtivoChat();
+  const icEra = eraMenu === 'natal' ? '🎄' : (eraMenu === 'viperion' ? '🐍' : '☀️');
+  const cabIco = eraMenu === 'natal' ? '🎅' : (eraMenu === 'viperion' ? '🎶⃞' : '🌺⃞');
+  const bulIco = eraMenu === 'natal' ? '❄️' : (eraMenu === 'viperion' ? '☾' : '☀️');
+  const divFim = eraMenu === 'natal' ? `🍬 ${e0} 🍪` : (eraMenu === 'viperion' ? `🎸 ${e0} 🫧` : `🌴 ${e0} 🍊`);
+
   const topo =
-    `୨୧ 𓂃 ࣪˖ ִֶָ ${e0} 🎄 ${e1} ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` +
-    `ꫂ᷼ ♱ᩙ ࡙ 🕯️⃞ *${nomeBonito}* ! ${e2}\n` +
-    `ꐎꐎ ☾ ︵͡⌒ ﹗ ✧ ꒰ *${unicos.length} ᴄᴍᴅs* ꒱ ${e3} ˚` +
-    (subBonito ? `\nꐎꐎ ☾ ︵͡⌒ ﹗ ⊹ _${subBonito}_` : '') +
+    `୨୧ 𓂃 ࣪˖ ִֶָ ${e0} ${icEra} ${e1} ִֶָ ˖ ࣪ 𓂃 ୨୧\n\n` +
+    `ꫂ᷼ ♱ᩙ ࡙ ${cabIco} *${nomeBonito}* ! ${e2}\n` +
+    `ꐎꐎ ${bulIco} ︵͡⌒ ﹗ ✧ ꒰ *${unicos.length} ᴄᴍᴅs* ꒱ ${e3} ˚` +
+    (subBonito ? `\nꐎꐎ ${bulIco} ︵͡⌒ ﹗ ⊹ _${subBonito}_` : '') +
     `\n\n͝ ⏝ ‿ ︶ ᩥ ${e0} ᩥ ︶ ‿ ⏝ ͝\n\n`;
 
   const blocosTxt = etapas.map((et, eIdx) => {
@@ -278,8 +285,8 @@ function formatarMenuOrganizadoPorEtapas({ catCmd, nomeCat, subCat, listaCmds, p
   }).join('\n\n');
 
   const rodape =
-    `\n\n͝ ⏝ ‿ ︶ 🍬 ${e0} 🍪 ︶ ‿ ⏝ ͝\n` +
-    `ꐎꐎ ☾ ︵͡⌒ ﹗ ⊹ _Dúvida? Use *${pref}bot ${pref}comando* ou abra *${pref}menuweb*!_ ( ˘͈ ᵕ ˘͈ )${e1}`;
+    `\n\n͝ ⏝ ‿ ︶ ${divFim} ︶ ‿ ⏝ ͝\n` +
+    `ꐎꐎ ${bulIco} ︵͡⌒ ﹗ ⊹ _Dúvida? Use *${pref}bot ${pref}comando* ou abra *${pref}menuweb*!_ ${kaomojiDaEra(eraMenu)}`;
 
   return topo + blocosTxt + rodape;
 }

@@ -28,6 +28,7 @@ const { ALL_EXP500_V47_COMMANDS } = require('./expansao500V47');
 const { ALL_TEMA_CHAT_V50_COMMANDS } = require('./temaChatV50');
 const { ALL_ENTRETENIMENTO_RPG_V51_COMMANDS } = require('./entretenimentoRpgV51');
 const { ALL_KWAMI_INTERATIVO_V58_COMMANDS } = require('./kwamiInterativoV58');
+const { ALL_VERAO_DETECTOR_V60_COMMANDS } = require('./veraoDetectorV60');
 const { formatarMenuOrganizadoPorEtapas, emojiParaComando } = require('../utils/menuFormatterV47');
 
 const { ALL_PERSONALIZAR_COMMANDS } = require('./personalizar');
@@ -75,6 +76,7 @@ const { ALL_SOCIAL_EFEITOS_V33_COMMANDS } = require('./socialEfeitosV33');
 const { ALL_EFEITOS_V34_COMMANDS } = require('./efeitosV34');
 
 const MENU_MEDIA_PADRAO = path.join(__dirname, '..', 'assets', 'menu.gif');
+const MENU_MEDIA_VIPERSUN = path.join(__dirname, '..', 'assets', 'menu_vipersun.jpg');
 const MENU_MEDIA_INTERGALACTIC = path.join(__dirname, '..', 'assets', 'menu_intergalactic.jpg');
 const MENUS_GIFS_DIR = path.join(__dirname, '..', 'assets', 'menus_gifs');
 let idxMenuGif = 0;
@@ -105,10 +107,17 @@ const MENU_COMMANDS = [
 ];
 
 const CATEGORIAS = [
-  // === NOVA CATEGORIA v58 · KWAMIS FLOPTOK, APELIDOS, DJ & 5 REAÇÕES ===
+  // === NOVA CATEGORIA v60 · NEW ERA VIPERSUN (TROPICAL / PRAIA) & DETECTOR DE IA ===
+  {
+    cmd: 'menuverao',
+    nome: 'New Era ViperSun · Verão & Detector IA',
+    sub: '.verificaria, !temavipersun, !temaviperion, !temanatal, !praia, !drink, !luau, !bronze, !surfar & +20 cmds!',
+    lista: ALL_VERAO_DETECTOR_V60_COMMANDS
+  },
+  // === NOVA CATEGORIA v58 · KWAMIS FLOPTOK, APELIDOS, DJ & 8 REAÇÕES ===
   {
     cmd: 'menukwami58',
-    nome: 'Kwamis Interativos v59 · Floptok, DJ & 5 Reações',
+    nome: 'Kwamis Interativos v60 (8 Reações) · Floptok, DJ & 8 Reações',
     sub: '!apelidokwami, !rankkwamis, !rankfloptok, !floptok, !setreacaokwami, !verreacoeskwami & !ideiaskwami!',
     lista: ALL_KWAMI_INTERATIVO_V58_COMMANDS
   },
@@ -720,7 +729,7 @@ function construirCorpoPrincipal({ pushName, numero, ehGrupo, pers }) {
     `┏━────╯⌬╰────━┓`,
     `*┣━━「 🕯️ 𝒐 𝒔𝒆𝒖 𝒑𝒂𝒊𝒏𝒆𝒍 」*`,
     `┃`,
-    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿59.0 ꒱`,
+    `┃ 🐍 ✧ 𝖻᪈𝗍: *${nomeBase}*  ·  ꒰ 𝓿60.0 ꒱`,
     `┃ 🩵 ⊹ ꛆ᪈ᥒ᪈: *${donoEst}*`,
     `┃ 🫧 ✧ υ𝘀υ⍺́ɾꪱ᪈: *${pushName}*`,
     `┃ 🎧 ⊹ ρɾᧉ𝖿ꪱx᪈: \`${pref}\`  ·  *${CATEGORIAS.length} categorias*`,
@@ -763,7 +772,7 @@ async function handleMenus(cmd, ctx) {
   const ehGrupo = from.endsWith('@g.us');
   const { pers } = getGroupSettings(from);
   const pref = pers.prefixo || '!';
-  const mediaMenu = (pers.fotoMenuPath && fs.existsSync(pers.fotoMenuPath)) ? pers.fotoMenuPath : (pers.temaPrincipal === 'intergalactic' && fs.existsSync(MENU_MEDIA_INTERGALACTIC) ? MENU_MEDIA_INTERGALACTIC : escolherMenuGifRotativo());
+  const mediaMenu = (pers.fotoMenuPath && fs.existsSync(pers.fotoMenuPath)) ? pers.fotoMenuPath : (pers.temaPrincipal === 'vipersun' && fs.existsSync(MENU_MEDIA_VIPERSUN) ? MENU_MEDIA_VIPERSUN : (pers.temaPrincipal === 'intergalactic' && fs.existsSync(MENU_MEDIA_INTERGALACTIC) ? MENU_MEDIA_INTERGALACTIC : escolherMenuGifRotativo()));
 
   if (cmd === 'menu' || cmd === 'menuprincipal') {
     const bodyText = construirCorpoPrincipal({ pushName, numero, ehGrupo, pers });
@@ -776,7 +785,7 @@ async function handleMenus(cmd, ctx) {
     });
     const secoesLista = [
       {
-        title: '🎄 ɴᴀᴛᴀʟ · ɪᴀ, ᴊᴏɢᴏs & ʙʀɪɴᴄᴀᴅᴇɪʀᴀs',
+        title: temaW === 'natal' ? '🎄 ɴᴀᴛᴀʟ · ɪᴀ, ᴊᴏɢᴏs & ʙʀɪɴᴄᴀᴅᴇɪʀᴀs' : (temaW === 'viperion' ? '🐍 ᴠɪᴘᴇʀɪᴏɴ · ɪᴀ, ᴊᴏɢᴏs & ʙʀɪɴᴄᴀᴅᴇɪʀᴀs' : '☀️ ᴠɪᴘᴇʀsᴜɴ · ᴠᴇʀᴀ̃ᴏ, ɪᴀ & ᴊᴏɢᴏs'),
         rows: CATEGORIAS.slice(0, 6).map(rowDe)
       },
       {
@@ -802,12 +811,12 @@ async function handleMenus(cmd, ctx) {
     ];
 
     const baseWeb = getBaseUrlPublica();
-    const temaW = pers.webTema || (pers.temaPrincipal === 'intergalactic' ? 'intergalactic' : 'natal');
+    const temaW = pers.webTema || pers.temaPrincipal || 'vipersun';
     const urlMenuWeb = `${baseWeb}/app/menu?tema=${encodeURIComponent(temaW)}&pref=${encodeURIComponent(pref)}`;
     const urlArcadeWeb = `${baseWeb}/app/jogos?tema=${encodeURIComponent(temaW)}`;
     const buttons = [
       botaoLista('📂 CATEGORIAS DO MENU ✦', secoesLista),
-      botaoUrl('🎄 MENU INTERATIVO DE NATAL', urlMenuWeb),
+      botaoUrl(temaW === 'natal' ? '🎄 MENU INTERATIVO DE NATAL' : (temaW === 'viperion' ? '🐍 MENU INTERATIVO VIPERION' : '☀️ MENU INTERATIVO VIPERSUN'), urlMenuWeb),
       botaoUrl('🎮 50 JOGOS LIVE (1v1 / 2v2)', urlArcadeWeb),
       botaoRapido('🎨 Meu Perfil VIP', `${pref}menuperfil`)
     ];

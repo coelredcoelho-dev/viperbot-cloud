@@ -1,4 +1,4 @@
-const { getGroupSettings } = require('./groupConfig');
+const { getGroupSettings, getTemaGlobalBot } = require('./groupConfig');
 const { limparLidsEmTexto } = require('./jidResolver');
 
 const FONTES = {
@@ -39,33 +39,71 @@ const ACENTOS_BASE = {
   'ú':'u','Ú':'U','ç':'c','Ç':'C'
 };
 
-const KAOMOJIS = [
-  '( ˘͈ ᵕ ˘͈ )❄️',
-  '(｡•̀ᴗ-)✧🎄',
-  '(ﾉ◕ヮ◕)ﾉ*:･ﾟ❄️',
-  '٩(ˊᗜˋ*)و🍬',
-  '(✧ω✧)🍪',
-  '♪(´ε｀ )🎅'
-];
+const KAOMOJIS_ERA = {
+  vipersun: [
+    '( ˘͈ ᵕ ˘͈ )☀️',
+    '(｡•̀ᴗ-)✧🌴',
+    '(ﾉ◕ヮ◕)ﾉ*:･ﾟ🌺',
+    '٩(ˊᗜˋ*)و🍊',
+    '(✧ω✧)🌊',
+    '♪(´ε｀ )🍹'
+  ],
+  viperion: [
+    '( ˘͈ ᵕ ˘͈ )🐍',
+    '(｡•̀ᴗ-)✧🎸',
+    '(ﾉ◕ヮ◕)ﾉ*:･ﾟ🩵',
+    '٩(ˊᗜˋ*)و🎶',
+    '(✧ω✧)🫧',
+    '♪(´ε｀ )💎'
+  ],
+  natal: [
+    '( ˘͈ ᵕ ˘͈ )❄️',
+    '(｡•̀ᴗ-)✧🎄',
+    '(ﾉ◕ヮ◕)ﾉ*:･ﾟ❄️',
+    '٩(ˊᗜˋ*)و🍬',
+    '(✧ω✧)🍪',
+    '♪(´ε｀ )🎅'
+  ],
+  intergalactic: [
+    '( ˘͈ ᵕ ˘͈ )🌌',
+    '(｡•̀ᴗ-)✧⭐',
+    '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✨',
+    '٩(ˊᗜˋ*)و🌙'
+  ]
+};
 
-// Molduras LIMPAS, LEGÍVEIS E ESTÉTICAS (baseadas exatamente na ficha favorita do usuário!)
+const KAOMOJIS = KAOMOJIS_ERA.vipersun;
+
 const MOLDURAS = {
-  viper:         { topo: '୨୧ 𓂃 ࣪˖ ❄️ 🎄 ❄️ ˖ ࣪ 𓂃 ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🎅', bullet: 'ꐎꐎ ❄️ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ 🍬 🍪 ︶ ‿ ⏝ ͝', marca: '🎄' },
-  natal:         { topo: '୨୧ 𓂃 ࣪˖ ❄️ 🎅 ❄️ ˖ ࣪ 𓂃 ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🎄', bullet: 'ꐎꐎ ❄️ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ 🍬 🍪 ︶ ‿ ⏝ ͝', marca: '🎅' },
-  intergalactic: { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🌌 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ✧', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🌌' },
-  coquette:      { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🎀 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ♡', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🎀' },
-  dark:          { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🥀 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🕯️', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🥀' },
-  paris:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ✨ 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🗼', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '✨' },
-  chrysalis:     { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🦋 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🦋', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🦋' },
-  sakura:        { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🌸 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🌸', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🌸' },
-  cyber:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ⚡ 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ⚡', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '⚡' },
-  realeza:       { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 👑 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 👑', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '👑' },
-  estrela:       { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ⭐ 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ⭐', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '⭐' },
-  natal:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ❄️ 𓂃 ࣪˖ ִֶָ ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ ❄️', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '❄️' }
+  vipersun:      { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ☀️ 🌴 🍊 ִֶָ ˖ ࣪ 𓂃 ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🌺⃞', bullet: 'ꐎꐎ ☀️ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ 🌊 🌴 🍹 ︶ ‿ ⏝ ͝', marca: '☀️' },
+  viper:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🐍 🩵 🎸 ִֶָ ˖ ࣪ 𓂃 ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🎶⃞', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ 🐍 🎸 🫧 ︶ ‿ ⏝ ͝', marca: '🐍' },
+  viperion:      { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🐍 🩵 🎸 ִֶָ ˖ ࣪ 𓂃 ୨୧', cab: 'ꫂ᷼ ♱ᩙ ࡙ 🎶⃞', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ 🐍 🎸 🫧 ︶ ‿ ⏝ ͝', marca: '🐍' },
+  natal:         { topo: '୨୧ 𓂃 ࣪˖ ❄️ 🎄 ❄️ ˖ ࣪ 𓂃 ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ 🎅',  bullet: 'ꐎꐎ ❄️ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ 🍬 🍪 ︶ ‿ ⏝ ͝', marca: '🎄' },
+  intergalactic: { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🌌 𓂃 ࣪˖ ִֶָ ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ ✧',   bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🌌' },
+  coquette:      { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🎀 𓂃 ࣪˖ ִֶָ ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ ♡',   bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🎀' },
+  dark:          { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🥀 𓂃 ࣪˖ ִֶָ ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ 🕯️',  bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🥀' },
+  paris:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ✨ 𓂃 ࣪˖ ִֶָ ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ 🗼',  bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '✨' },
+  chrysalis:     { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🦋 𓂃 ࣪˖ ִֶָ ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ 🦋',  bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🦋' },
+  sakura:        { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 🌸 𓂃 ࣪˖ ִֶָ ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ 🌸',  bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '🌸' },
+  cyber:         { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ⚡ 𓂃 ࣪˖ ִֶָ ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ ⚡',  bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '⚡' },
+  realeza:       { topo: '୨୧ 𓂃 ࣪˖ ִֶָ 👑 𓂃 ࣪˖ ִֶָ ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ 👑',  bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '👑' },
+  estrela:       { topo: '୨୧ 𓂃 ࣪˖ ִֶָ ⭐ 𓂃 ࣪˖ ִֶָ ୨୧',      cab: 'ꫂ᷼ ♱ᩙ ࡙ ⭐',  bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗', div: '͝ ⏝ ‿ ︶ ᩥ ᩥ ︶ ‿ ⏝ ͝', marca: '⭐' }
 };
 
 let _chatAtual = null;
 function setCurrentChat(jid) { _chatAtual = jid || null; }
+
+function getTemaAtivoChat(chatJid = null) {
+  const jid = chatJid || _chatAtual;
+  if (jid) {
+    try {
+      const pers = getGroupSettings(jid).pers;
+      const t = String(pers?.temaPrincipal || '').toLowerCase();
+      if (['vipersun', 'viperion', 'natal', 'intergalactic'].includes(t)) return t;
+    } catch {}
+  }
+  return getTemaGlobalBot();
+}
 
 function escolher(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
@@ -96,39 +134,42 @@ function limparEmojisExcesso(str) {
   return String(str || '').replace(/\s+/g, ' ').trim();
 }
 
-/**
- * FORMATADOR LIMPO, BONITO E 100% LEGÍVEL v33 (Estilo Ficha Estética do Usuário!)
- * Texto sempre limpo em fonte normal/negrito legível + enfeites delicados que nunca quebram no Android!
- */
+function kaomojiDaEra(era) {
+  const arr = KAOMOJIS_ERA[era] || KAOMOJIS_ERA.vipersun;
+  return escolher(arr);
+}
+
 function decorarNatal(titulo, corpo, rodapeExtra = '', chatJid = null) {
   const jid = chatJid || _chatAtual;
-  const pers = jid ? getGroupSettings(jid).pers : { nomeBot: 'ViperBot', moldura: 'viper', temaPrincipal: 'viperion' };
-  const moldKey = pers.moldura || (pers.temaPrincipal === 'intergalactic' ? 'intergalactic' : 'viper');
-  const sty = MOLDURAS[moldKey] || MOLDURAS.viper;
+  const pers = jid ? getGroupSettings(jid).pers : { nomeBot: 'ViperSun', moldura: getTemaGlobalBot(), temaPrincipal: getTemaGlobalBot(), fonteTitulo: 'boldScript' };
+  const era = getTemaAtivoChat(jid);
+  const moldKey = pers.moldura || (era === 'viperion' ? 'viper' : era);
+  const sty = MOLDURAS[moldKey] || MOLDURAS[era] || MOLDURAS.vipersun;
 
   const tituloLimpo = limparEmojisExcesso(titulo) || pers.nomeBot;
+  const tituloEstilizado = aplicarFonte(tituloLimpo, pers.fonteTitulo || 'boldScript');
   const corpoLimpo = limparLidsEmTexto(String(corpo || '').trim());
   const rodapeFinal = rodapeExtra || pers.rodapeExtra || '';
-  const nomeBotLimpo = pers.nomeBot.replace(/[·∞✦]/g, '').trim() || 'ViperBot';
+  const nomeBotLimpo = (pers.nomeBot || 'ViperSun').replace(/[·∞✦☀️🎄🐍]/g, '').trim() || 'ViperBot';
+  const kao = pers.kaomojiFixo || kaomojiDaEra(era);
 
-  // Formata corpo de forma limpa e legível (sem excesso de símbolos em cada linha!)
   const linhasCorpo = corpoLimpo.split('\n');
   const formatadas = linhasCorpo.map((ln, idx) => {
     const t = ln.trim();
     if (!t) return '';
-    if (idx === 0 && !/^[╭╰┃┏┗╔╚▸✦◈•>]/.test(t)) return `${sty.bullet} ${t}`;
+    if (idx === 0 && !/^[╭╰┃┏┗╔╚▸✦◈•>ꐎꫂ]/.test(t)) return `${sty.bullet} ${t}`;
     return t;
   }).join('\n');
 
   const partes = [
     sty.topo,
     '',
-    `${sty.cab} *${tituloLimpo}*`,
+    `${sty.cab} *${tituloEstilizado}*`,
     formatadas,
     rodapeFinal ? `\n_${rodapeFinal}_` : '',
     '',
     sty.div,
-    `_${nomeBotLimpo}_ ${sty.marca}`
+    `_${nomeBotLimpo}_ ${sty.marca}  ${kao}`
   ].filter(x => x !== null && x !== undefined);
 
   return partes.join('\n').replace(/\n{3,}/g, '\n\n').trim();
@@ -138,9 +179,9 @@ function montarPlacaSimih({
   cabecalho,
   subtitulo = '',
   citacao = '',
-  simbolosLinha = '❄️ 🎄 ✨ 🍬',
+  simbolosLinha = '☀️ 🌴 🌺 🍊',
   ornamento = '୨୧',
-  iconeAcao = '❄️',
+  iconeAcao = '☀️',
   iconeFala = '💬',
   iconePos = '✨',
   iconePens = '💭',
@@ -148,15 +189,23 @@ function montarPlacaSimih({
   fala,
   posFala,
   pensamento,
-  rodape = ''
+  rodape = '',
+  chatJid = null
 }) {
-  const kao = escolher(KAOMOJIS);
+  const era = getTemaAtivoChat(chatJid);
+  const kao = kaomojiDaEra(era);
+  const cfgEra = era === 'natal'
+    ? { side: '❄️', bullet: 'ꐎꐎ ❄️ ︵͡⌒ ﹗', div1: '͝ ⏝ ‿ ︶ 🍬 ❄️ 🍪 ︶ ‿ ⏝ ͝', div2: '͝ ⏝ ‿ ︶ 🎄 ✧ 🎅 ︶ ‿ ⏝ ͝', rodIco: '❄️' }
+    : era === 'viperion'
+      ? { side: '🩵', bullet: 'ꐎꐎ ☾ ︵͡⌒ ﹗',  div1: '͝ ⏝ ‿ ︶ 🐍 🎸 🫧 ︶ ‿ ⏝ ͝', div2: '͝ ⏝ ‿ ︶ 🎶 ✧ 💎 ︶ ‿ ⏝ ͝', rodIco: '🐍' }
+      : { side: '☀️', bullet: 'ꐎꐎ ☀️ ︵͡⌒ ﹗', div1: '͝ ⏝ ‿ ︶ 🌴 ☀️ 🍊 ︶ ‿ ⏝ ͝', div2: '͝ ⏝ ‿ ︶ 🌊 ✧ 🌺 ︶ ‿ ⏝ ͝', rodIco: '☀️' };
+
   const linhas = [
-    `${ornamento} 𓂃 ࣪˖ ❄️ ִֶָ ✦ *${cabecalho}* ✦ ִֶָ ❄️ ˖ ࣪ 𓂃 ${ornamento}`,
+    `${ornamento} 𓂃 ࣪˖ ${cfgEra.side} ִֶָ ✦ *${cabecalho}* ✦ ִֶָ ${cfgEra.side} ˖ ࣪ 𓂃 ${ornamento}`,
     `     ⋆˙⟡ ${simbolosLinha} ⟡˙⋆`,
-    subtitulo ? `ꐎꐎ ❄️ ︵͡⌒ ﹗ _${subtitulo}_` : '',
+    subtitulo ? `${cfgEra.bullet} _${subtitulo}_` : '',
     citacao ? `> ✧ _“${citacao}”_ ✧` : '',
-    `͝ ⏝ ‿ ︶ 🍬 ❄️ 🍪 ︶ ‿ ⏝ ͝`,
+    cfgEra.div1,
     '',
     `ꫂ᷼ ♱ᩙ ࡙ ${iconeAcao} 𝑨𝒄̧𝒂̃𝒐`,
     `> ⊹ *${acao}.*`,
@@ -170,8 +219,8 @@ function montarPlacaSimih({
     `ꫂ᷼ ♱ᩙ ࡙ ${iconePens} 𝑷𝒆𝒏𝒔𝒂𝒎𝒆𝒏𝒕𝒐`,
     `> 🫧 _${pensamento}._`,
     '',
-    `͝ ⏝ ‿ ︶ 🎄 ✧ 🎅 ︶ ‿ ⏝ ͝`,
-    rodape ? `ꐎꐎ ❄️ _${rodape}_  ${kao}` : `_${kao}_`
+    cfgEra.div2,
+    rodape ? `ꐎꐎ ${cfgEra.rodIco} _${rodape}_  ${kao}` : `_${kao}_`
   ].filter(l => l !== null && l !== undefined);
 
   return linhas.join('\n').replace(/\n{3,}/g, '\n\n').trim();
@@ -193,7 +242,10 @@ module.exports = {
   estilizarBoldItalic,
   estilizarMultiFonte: estilizarBoldItalic,
   setCurrentChat,
+  getTemaAtivoChat,
+  kaomojiDaEra,
   MOLDURAS,
   FONTES,
-  KAOMOJIS
+  KAOMOJIS,
+  KAOMOJIS_ERA
 };

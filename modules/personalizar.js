@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
-const { getGroupSettings, updateGroupSettings, resetGroupPers, TEMAS_CARDS_GRUPO } = require('../utils/groupConfig');
+const { getGroupSettings, updateGroupSettings, resetGroupPers, TEMAS_CARDS_GRUPO, defaultsPorEra } = require('../utils/groupConfig');
 const { decorarNatal, MOLDURAS, FONTES } = require('../utils/natal');
 const { comandoExiste, rodarBinarioSeguro } = require('../utils/mediaEngine');
 const { registrarParticipantesGrupo } = require('../utils/jidResolver');
@@ -197,57 +197,42 @@ async function handlePersonalizar(cmd, ctx) {
 
   if (['mudartema', 'temaintergalactic', 'temaviperion'].includes(cmd)) {
     const arg = (args[0] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const querSun   = cmd === 'temavipersun' || /^(vipersun|sun|verao|tropical|praia|sol|newera)/.test(arg);
+    const querNatal = cmd === 'temanatal' || /^(natal|christmas|neve|noel)/.test(arg);
     const querInter = cmd === 'temaintergalactic' || /^inter/.test(arg) || arg === 'ilha' || arg === 'minecraft';
-    const querViper = cmd === 'temaviperion' || /^viper/.test(arg) || arg === 'luka' || arg === 'miraculous';
+    const querViper = cmd === 'temaviperion' || /^(viperion|viper|normal|padrao|luka|miraculous)/.test(arg);
 
-    if (!querInter && !querViper) {
+    if (!querSun && !querNatal && !querInter && !querViper) {
       await sock.sendMessage(from, {
         text: decorarNatal(
-          'Trocar Tema do Bot Neste Grupo',
-          `Escolha um dos 2 temas completos:\n` +
-          `▸ *!mudartema intergalactic* — Tema Ilha Intergalactic (céu estrelado, ficha estética, áudio Pablo & cards galáxia)\n` +
-          `▸ *!mudartema viperion* — Tema Luka Couffaine / Viperion (GIF guitarra, tempo ressonado & cards turquesa)`
+          '🎨 Trocar Tema do Bot Neste Grupo',
+          `Escolha um dos temas completos do ViperBot:\n\n` +
+          `☀️ *!mudartema vipersun* — *New Era Verão Tropical* (Praia, laranja & amarelo, áudio Housewife & Midnight Sun)\n` +
+          `🐍 *!mudartema viperion* — *ViperBot Normal Decorado* (Vibe Viperion / Luka turquesa musical)\n` +
+          `🎄 *!mudartema natal* — *Edição Especial de Natal* (Neve, luzinhas & cards natalinos)\n` +
+          `🌌 *!mudartema intergalactic* — *Ilha Intergalactic* (Constelações & cards galáxia)\n\n` +
+          `💡 Para mudar o tema padrão do bot inteiro: *!temaglobal vipersun | viperion | natal*`
         )
       }, { quoted: msg });
       return true;
     }
 
-    if (querInter) {
-      updateGroupSettings(from, 'pers', {
-        temaPrincipal: 'intergalactic',
-        nomeBot: 'Intergalactic · ✦',
-        subtitulo: 'Ilha das Estrelas · Férias na Intergalactic',
-        moldura: 'intergalactic',
-        temaCards: 'intergalactic',
-        corGrupo: '#c084fc',
-        fonteTitulo: 'boldScript',
-        audioPreset: 'pablo',
-        fotoMenuPath: null
-      });
-      await sock.sendMessage(from, {
-        text: decorarNatal(
-          'Tema Intergalactic Ativado!',
-          `✦ Este grupo agora está com o tema oficial *Intergalactic*!\n▸ *Capa do Menu:* Ilha Estrelada\n▸ *Áudio do Menu:* Música da Pablo\n▸ *Estética:* Ficha limpa com moldura das constelações\n› Volte quando quiser com *!mudartema viperion* ou teste *!menu*!`
-        )
-      }, { quoted: msg });
-    } else {
-      updateGroupSettings(from, 'pers', {
-        temaPrincipal: 'viperion',
-        nomeBot: 'ViperBot · ∞',
-        subtitulo: 'Tempo Ressonado · Luka Couffaine',
-        moldura: 'viper',
-        temaCards: 'viper',
-        corGrupo: '#48f5c7',
-        fonteTitulo: 'boldScript',
-        fotoMenuPath: null
-      });
-      await sock.sendMessage(from, {
-        text: decorarNatal(
-          'Tema Viperion Ativado!',
-          `✦ Este grupo voltou ao tema oficial *Viperion · Luka Couffaine*!\n▸ *Capa do Menu:* GIF animado do Luka\n▸ *Estética:* Moldura limpa Tempo Ressonado\n› Troque quando quiser com *!mudartema intergalactic* ou teste *!menu*!`
-        )
-      }, { quoted: msg });
-    }
+    const eraKey = querSun ? 'vipersun' : (querNatal ? 'natal' : (querInter ? 'intergalactic' : 'viperion'));
+    updateGroupSettings(from, 'pers', {
+      ...defaultsPorEra(eraKey),
+      eraDefinidaV60: true,
+      fonteTitulo: 'boldScript',
+      fotoMenuPath: null
+    });
+
+    const resumoEra = {
+      vipersun: ['☀️ Tema ViperSun (New Era Tropical) Ativado!', '🌴 *Estilo:* Tropical // Praia // Laranja & Amarelo\n🎵 *Áudio do Menu:* Housewife (Tate McRae) & Midnight Sun (Zara Larsson)\n✨ *Moldura:* Ficha decorada solar com fontes variadas & 8 reações dos Kwamis!\n› Troque quando quiser com *!mudartema viperion* ou *!mudartema natal*!'],
+      viperion: ['🐍 Tema Viperion (Normal Decorado) Ativado!', '🎸 *Estilo:* Vibe Viperion / Luka Couffaine (Turquesa, Ciano & Musical)\n🎵 *Áudio do Menu:* Viperion Transformação 🐍\n✨ *Moldura:* Ficha decorada Tempo Ressonado!\n› Troque quando quiser com *!mudartema vipersun* ou *!mudartema natal*!'],
+      natal: ['🎄 Tema Edição Especial de Natal Ativado!', '❄️ *Estilo:* Natal Tecnológico (Luzinhas, Neve & Cards Natalinos)\n🎵 *Áudio do Menu:* Trilha Natalina\n› Troque quando quiser com *!mudartema vipersun* ou *!mudartema viperion*!'],
+      intergalactic: ['🌌 Tema Intergalactic Ativado!', '✦ *Estilo:* Ilha Estrelada & Constelações\n› Troque quando quiser com *!mudartema vipersun*!']
+    };
+    const [titE, descE] = resumoEra[eraKey];
+    await sock.sendMessage(from, { text: decorarNatal(titE, descE) }, { quoted: msg });
     return true;
   }
 

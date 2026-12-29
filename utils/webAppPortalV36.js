@@ -101,6 +101,7 @@ function aplicarAcaoSala(id, body = {}) {
 }
 
 const TEMAS_WEB = {
+  vipersun:      { bg1: '#2b0f06', bg2: '#7c2d12', card: '#431407', border: '#ea580c', acc: '#facc15', acc2: '#fb923c', badge: '☀️ VIPERSUN · NEW ERA TROPICAL' },
   natal:         { bg1: '#041219', bg2: '#092a22', card: '#081d22', border: '#1b4f45', acc: '#48f5c7', acc2: '#facc15', accRed: '#ef4444', badgeBg: '#0b382d', title: 'ViperBot · Edição de Natal 🎄' },
   viperion:      { bg1: '#031018', bg2: '#072233', card: '#081b27', border: '#144459', acc: '#48f5c7', acc2: '#38bdf8', badgeBg: '#063d34', title: 'ViperBot · Second Chance' },
   intergalactic: { bg1: '#070614', bg2: '#1a1038', card: '#120c29', border: '#3c2578', acc: '#c084fc', acc2: '#38bdf8', badgeBg: '#2e1065', title: 'Intergalactic · Estrelas' },
@@ -110,18 +111,21 @@ const TEMAS_WEB = {
 };
 
 function getTemaWeb(temaKey) {
-  return TEMAS_WEB[String(temaKey || 'viperion').toLowerCase()] || TEMAS_WEB.viperion;
+  return TEMAS_WEB[String(temaKey || 'vipersun').toLowerCase()] || TEMAS_WEB.vipersun;
 }
 
 /**
  * 1. RENDERIZA O MENU INTERATIVO WEBAPP ESTILO VIPERION (Com a foto/GIF menu_2.gif + busca ao vivo + Enviar no WhatsApp!)
  */
-function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } = {}) {
-  const t = getTemaWeb(tema === 'viperion' ? 'natal' : tema);
+function renderMenuWebAppHtml({ tema = 'vipersun', prefixo = '!', botNumero = '' } = {}) {
+  const eraWeb = ['vipersun', 'viperion', 'natal', 'intergalactic'].includes(String(tema || '').toLowerCase()) ? String(tema).toLowerCase() : 'vipersun';
+  const t = getTemaWeb(eraWeb);
   const numLimpo = String(botNumero || botState.numeroConectado || process.env.NUMERO || '').replace(/\D/g, '');
-  const isInter = tema === 'intergalactic';
-  const heroImg = isInter ? '/assets/menu_intergalactic.jpg' : '/assets/luka_christmas.jpg';
-  const logoImg = isInter ? '/assets/menu_intergalactic.jpg' : '/assets/luka_christmas_logo.jpg';
+  const isInter = eraWeb === 'intergalactic';
+  const isSun = eraWeb === 'vipersun';
+  const isViper = eraWeb === 'viperion';
+  const heroImg = isSun ? '/assets/menu_vipersun.jpg' : (isInter ? '/assets/menu_intergalactic.jpg' : (isViper ? '/assets/menu_luka_poster.jpg' : '/assets/luka_christmas.jpg'));
+  const logoImg = isSun ? '/assets/kwamis_faces/mannoli.jpg' : (isInter ? '/assets/menu_intergalactic.jpg' : (isViper ? '/assets/menu_luka_logo.jpg' : '/assets/luka_christmas_logo.jpg'));
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -130,9 +134,9 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="${t.bg1}" />
 <meta property="og:title" content="${t.title} · Menu Interativo" />
-<meta property="og:description" content="Explore todos os comandos do ViperBot v59.0 Edição Especial de Natal — busca instantânea, música natalina e 50 jogos ao vivo!" />
+<meta property="og:description" content="Explore todos os comandos do ViperBot v60.0 Edição Especial de Natal — busca instantânea, música natalina e 50 jogos ao vivo!" />
 <meta property="og:image" content="${heroImg}" />
-<title>${t.title} · Menu Interativo v59.0</title>
+<title>${t.title} · Menu Interativo v60.0</title>
 <style>
   :root {
     --bg1: ${t.bg1}; --bg2: ${t.bg2}; --card: ${t.card};
@@ -328,11 +332,11 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
     <img class="hero-bg" id="heroImgEl" src="${heroImg}" onerror="this.src='/assets/luka_gallery/luka_2.jpg'" alt="Luka Couffaine Natal" />
     <div class="hero-grad"></div>
     <div class="hero-top-row">
-      <span class="hero-tag">🎅 VIPERBOT NATAL · v59.0</span>
+      <span class="hero-tag">${isSun ? "☀️ VIPERSUN · NEW ERA v60.0" : (isViper ? "🐍 VIPERBOT VIPERION · v60.0" : "🎅 VIPERBOT NATAL · v60.0")}</span>
       <span class="hero-tag" id="lblFavs" onclick="verFavoritos()" style="cursor:pointer;">★ 0 SALVOS</span>
     </div>
     <div class="hero-body">
-      <h2>Feliz Natal · ViperBot 🎄</h2>
+      <h2>${isSun ? "New Era · ViperSun ☀️🌴" : (isViper ? "Tempo Ressonado · Viperion 🐍🎸" : "Feliz Natal · ViperBot 🎄")}</h2><div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px;"><a href="/app/menu?tema=vipersun&pref=${encodeURIComponent(prefixo)}" style="padding:5px 10px;border-radius:999px;background:#f97316;color:#fff;font-size:12px;font-weight:700;text-decoration:none;">☀️ ViperSun</a><a href="/app/menu?tema=viperion&pref=${encodeURIComponent(prefixo)}" style="padding:5px 10px;border-radius:999px;background:#0f766e;color:#fff;font-size:12px;font-weight:700;text-decoration:none;">🐍 Viperion</a><a href="/app/menu?tema=natal&pref=${encodeURIComponent(prefixo)}" style="padding:5px 10px;border-radius:999px;background:#be123c;color:#fff;font-size:12px;font-weight:700;text-decoration:none;">🎄 Natal</a></div>
       <p>Interface limpa, fluida e organizada: pesquise qualquer comando, salve seus favoritos ou toque para enviar direto no WhatsApp 🍪🍬</p>
       <div class="hero-chips">
         <span class="chip" id="chipCats">📂 Categorias</span>
@@ -393,7 +397,7 @@ function renderMenuWebAppHtml({ tema = 'natal', prefixo = '!', botNumero = '' } 
   </div>
 
   <div class="web-footer">
-    🎄 <b>ViperBot v59.0 · Edição Especial de Natal</b> 🎅<br/>
+    🎄 <b>ViperBot v60.0 · Edição Especial de Natal</b> 🎅<br/>
     🍪 Feito com carinho e fluidez · (ﾉ◕ヮ◕)ﾉ*:･ﾟ❄️
   </div>
 </div>

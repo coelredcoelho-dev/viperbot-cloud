@@ -106,7 +106,11 @@ function detectarTemaDoComando(cmdRaw = '', titulo = '') {
   if (/^(rpg|ilha|apocalipse|bunker|selva|antartida|vulcao|espaco|submarino|piramide|mansao|alcatraz|mina|safari|naufragio|deserto|laboratorio|gladiador|espada|paintball|laser|sumo|katana|mago|cyber|mecha|tanque|navio|cauboi|ninja|viking|dragon)/.test(c)) {
     return { c1: '#150824', c2: '#260d36', acc: '#c084fc', acc2: '#facc15', selo: 'AVENTURA & RPG', icone: '⚔️', ring: '#c084fc' };
   }
-  return { c1: '#051a1e', c2: '#142624', acc: '#48f5c7', acc2: '#fde047', selo: 'VIPERBOT NATAL', icone: '🎄', ring: '#48f5c7' };
+  let _eDef = 'vipersun';
+  try { _eDef = require('./natal').getTemaAtivoChat() || 'vipersun'; } catch {}
+  if (_eDef === 'natal') return { c1: '#051a1e', c2: '#142624', acc: '#48f5c7', acc2: '#fde047', selo: 'VIPERBOT NATAL', icone: '🎄', ring: '#48f5c7' };
+  if (_eDef === 'viperion') return { c1: '#051622', c2: '#0f4c5c', acc: '#48f5c7', acc2: '#22d3ee', selo: 'VIPERBOT VIPERION', icone: '🐍', ring: '#48f5c7' };
+  return { c1: '#431407', c2: '#c2410c', acc: '#facc15', acc2: '#fb923c', selo: 'VIPERSUN TROPICAL', icone: '☀️', ring: '#facc15' };
 }
 
 function resolverCoresCardGrupo(chatJid, cor1, cor2, accent, categoria, cmdName = '') {
@@ -297,7 +301,7 @@ function gerarCardUniversalAuto({
   ${textoSvg}
   ${barSvg}
 
-  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">✦ VIPERBOT v59 · NATAL EXCLUSIVO</text>
+  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">${(() => { try { const e = require('./natal').getTemaAtivoChat(); return e === 'natal' ? '✦ VIPERBOT v60 · NATAL EXCLUSIVO' : (e === 'viperion' ? '✦ VIPERBOT v60 · VIPERION EDITION' : '✦ VIPERSUN v60 · NEW ERA TROPICAL'); } catch { return '✦ VIPERSUN v60 · NEW ERA TROPICAL'; } })()}</text>
 </svg>`;
   return svgToPng(svg);
 }
