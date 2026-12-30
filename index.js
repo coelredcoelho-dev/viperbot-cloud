@@ -47,34 +47,35 @@ const { iniciarApi } = require('./api/server');
 const { botState } = require('./utils/botState');
 
 // ============================================================================
-// AUTO-CURA CIRÚRGICA DE `Bad MAC` EM SESSÕES 1:1 / @LID (v59.0)
-// Corrige o bug do print: `Session error: Error: Bad MAC ... at async 2242694357027.0`
-// Apaga SOMENTE o arquivo `session-<id>.json` corrompido (disco + Supabase) sem derrubar o bot!
+// AUTO-CURA CIRÚRGICA v62.1: `Bad MAC` + `MessageCounterError` EM SESSÕES 1:1 / @LID
+// Corrige o bug: `Session error: MessageCounterError: Key used already or never filled ... at 2242694357027.0`
+// Limpa a sessão corrompida no DISCO, no SUPABASE e na RAM do Baileys (evita loop infinito sem derrubar o bot!)
 // ============================================================================
 const _origConsoleError = console.error.bind(console);
-const _badMacPorSessao = new Map();   // sessionId -> timestamps[]
-const _badMacCuraCd = new Map();      // sessionId -> lastHealTs
+const _badMacPorSessao = new Map();
+const _badMacCuraCd = new Map();
 let _badMacGlobalTs = [];
 let _badMacGlobalHealCd = 0;
 
 function _tratarBadMacLibsignal(textoLog) {
-  if (!textoLog || !/(?:Bad MAC|Invalid PreKey ID|No matching sessions|decryptWithSessions)/i.test(textoLog)) return;
+  if (!textoLog || !/(?:Bad MAC|MessageCounterError|Key used already|Invalid PreKey ID|No matching sessions|decryptWithSessions)/i.test(textoLog)) return;
   const agora = Date.now();
   _badMacGlobalTs.push(agora);
-  _badMacGlobalTs = _badMacGlobalTs.filter(t => agora - t < 120000);
+  _badMacGlobalTs = _badMacGlobalTs.filter(t => agora - t < 180000);
 
-  // Extrai o ID exato da sessão Signal corrompida (ex: "2242694357027.0" ou "5521999999999.0")
+  const ehCounterErr = /MessageCounterError|Key used already/i.test(textoLog);
   const mSess = textoLog.match(/\b(\d{8,20})(?:\.(\d+))?\b/);
   if (mSess) {
     const baseNum = mSess[1];
     const sessKey = mSess[2] !== undefined ? `${baseNum}.${mSess[2]}` : baseNum;
     let arr = _badMacPorSessao.get(sessKey) || [];
     arr.push(agora);
-    arr = arr.filter(t => agora - t < 120000);
+    arr = arr.filter(t => agora - t < 180000);
     _badMacPorSessao.set(sessKey, arr);
 
     const ultCura = _badMacCuraCd.get(sessKey) || 0;
-    if (arr.length >= 2 && (agora - ultCura > 4 * 60 * 1000)) {
+    const limiar = ehCounterErr ? 1 : 2;
+    if (arr.length >= limiar && (agora - ultCura > 3 * 60 * 1000)) {
       _badMacCuraCd.set(sessKey, agora);
       _badMacPorSessao.set(sessKey, []);
       try {
@@ -88,18 +89,27 @@ function _tratarBadMacLibsignal(textoLog) {
             }
           }
         }
-        console.log(`🩺 [AUTO-CURA BAD MAC 1:1 v59] Sessão corrompida ${sessKey} limpa (${rem} arquivo(s) disco+Supabase — creds.json preservado!).`);
+        // Evict da RAM do makeCacheableSignalKeyStore se ativo!
+        try {
+          if (sockAtual?.authState?.keys?.set) {
+            const nullMap = {};
+            nullMap[sessKey] = null;
+            nullMap[`${baseNum}.0`] = null;
+            sockAtual.authState.keys.set({ session: nullMap }).catch(() => {});
+          }
+        } catch {}
+        console.log(`🩺 [AUTO-CURA SIGNAL v62.1] Sessão ${sessKey} (${ehCounterErr ? 'MessageCounterError' : 'Bad MAC'}) limpa (${rem} arquivo(s) disco+RAM+Supabase — creds.json preservado!).`);
       } catch {}
     }
   }
 
-  // Failsafe global: se acumulou 8+ Bad MAC em 2 min E o bot não recebeu nenhuma mensagem válida nos últimos 90s -> limpa Signal e reconecta!
+  // Failsafe global: se acumulou 6+ erros Signal em 3 min sem mensagem válida nos últimos 90s -> limpa Signal e reconecta!
   const ultValida = botState.ultimaMensagemEm ? new Date(botState.ultimaMensagemEm).getTime() : 0;
   const semMsgValida = ultValida ? (agora - ultValida) : 120000;
-  if (_badMacGlobalTs.length >= 8 && semMsgValida > 90 * 1000 && (agora - _badMacGlobalHealCd > 15 * 60 * 1000)) {
+  if (_badMacGlobalTs.length >= 6 && semMsgValida > 90 * 1000 && (agora - _badMacGlobalHealCd > 10 * 60 * 1000)) {
     _badMacGlobalHealCd = agora;
     _badMacGlobalTs = [];
-    console.log('🩺 [AUTO-CURA BAD MAC GLOBAL v59] Explosão de Bad MAC sem mensagens válidas — limpando chaves Signal e reconectando sem apagar creds.json!');
+    console.log('🩺 [AUTO-CURA SIGNAL GLOBAL v62.1] Explosão de erros Signal sem mensagens válidas — limpando chaves e reconectando sem apagar creds.json!');
     if (typeof botState.limparBadMacFn === 'function') {
       botState.limparBadMacFn().catch(() => {});
     }
@@ -235,6 +245,7 @@ const { handleKwamiInterativoV58, ALL_KWAMI_INTERATIVO_V58_COMMANDS } = require(
 const { handleVeraoDetectorV60, ALL_VERAO_DETECTOR_V60_COMMANDS } = require('./modules/veraoDetectorV60');
 const { handleSistemaEstrelasV61, interceptarEconomiaEstrelas, registrarParticipacaoEstrelaMsg, aplicarMascaraEstrelasTexto, garantirResetGoldsV62UmaVez, ALL_ESTRELAS_V61_COMMANDS } = require('./modules/sistemaEstrelasV61');
 const { handleVidaVirtualV62, ALL_VIDA_VIRTUAL_V62_COMMANDS } = require('./modules/vidaVirtualV62');
+const { handleMesaDadoD20V63, ALL_MESA_D20_V63_COMMANDS } = require('./modules/mesaDadoD20V63');
 const { handleLimparChatV61, ALL_LIMPAR_CHAT_V61_COMMANDS } = require('./modules/limparChatV61');
 const { handleInterativos100V61, ALL_INTERATIVOS_100_V61_COMMANDS } = require('./modules/interativos100V61');
 const { handleSegurancaV28, processarSegurancaMensagemV28, processarEntradaSaidaV28, ALL_SEGURANCA_V28_COMMANDS } = require('./modules/segurancaV28');
@@ -268,7 +279,7 @@ const COMANDOS_PARA_SUGESTAO = [...new Set([
   ...ALL_ARTES_COMMANDS, ...ALL_GRUPOS_COMMANDS, ...ALL_ALEATORIOS_COMMANDS,
   ...ALL_EXP_COMMANDS, ...V8_ALL_CMDS, ...V16_ALL_CMDS,
   ...ALL_PERFIL_CUSTOM_COMMANDS, ...ALL_JOGOS_V19_COMMANDS, ...ALL_MIRA_V19_COMMANDS, ...V19_ALL_CMDS,
-  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_LIMPAR_CHAT_V61_COMMANDS, ...ALL_ESTRELAS_V61_COMMANDS, ...ALL_VIDA_VIRTUAL_V62_COMMANDS, ...ALL_INTERATIVOS_100_V61_COMMANDS, ...ALL_VERAO_DETECTOR_V60_COMMANDS, ...ALL_KWAMI_INTERATIVO_V58_COMMANDS, ...ALL_ENQUETES_V55_COMMANDS, ...ALL_ENTRETENIMENTO_RPG_V51_COMMANDS, ...ALL_TEMA_CHAT_V50_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
+  ...ALL_WARN_ADMIN_V33_COMMANDS, ...ALL_GOLDS4_V33_COMMANDS, ...ALL_LIMPAR_CHAT_V61_COMMANDS, ...ALL_ESTRELAS_V61_COMMANDS, ...ALL_MESA_D20_V63_COMMANDS, ...ALL_VIDA_VIRTUAL_V62_COMMANDS, ...ALL_INTERATIVOS_100_V61_COMMANDS, ...ALL_VERAO_DETECTOR_V60_COMMANDS, ...ALL_KWAMI_INTERATIVO_V58_COMMANDS, ...ALL_ENQUETES_V55_COMMANDS, ...ALL_ENTRETENIMENTO_RPG_V51_COMMANDS, ...ALL_TEMA_CHAT_V50_COMMANDS, ...ALL_EXP500_V47_COMMANDS, ...ALL_INTERATIVOS_NATAL_V46_COMMANDS, ...ALL_IA_BUSCA_100_V43_COMMANDS, ...ALL_EXP500_V43_COMMANDS, ...ALL_JOGOS_100_V42_COMMANDS, ...ALL_BRINCADEIRAS_100_V42_COMMANDS, ...ALL_FIGURINHAS_PRO_V41_COMMANDS, ...ALL_PETS_V41_COMMANDS, ...ALL_JOGOS_EXTRAS_V41_COMMANDS, ...ALL_BRINCADEIRAS_PRO_V40_COMMANDS, ...ALL_PETS_V40_COMMANDS, ...ALL_JOGOS_V39_COMMANDS, ...ALL_EXTRAS_V39_COMMANDS, ...ALL_VOZES_V38_COMMANDS, ...ALL_WEBAPP_V36_COMMANDS, ...ALL_STALKERS_V36_COMMANDS, ...ALL_AUTOHEAL_V36_COMMANDS, ...ALL_EXTRAS_V35_COMMANDS, ...ALL_EFEITOS_V34_COMMANDS, ...ALL_SOCIAL_EFEITOS_V33_COMMANDS, ...ALL_JOGOS_V32_COMMANDS, ...ALL_PREFEITURA_VIDA_V32_COMMANDS, ...ALL_PLAQUINHAS_V30_COMMANDS, ...ALL_BRINCADEIRAS_V30_COMMANDS, ...ALL_ANTIBAN_V29_COMMANDS, ...ALL_SEGURANCA_V28_COMMANDS, ...ALL_DONO_V27_COMMANDS, ...ALL_CAI_V25_COMMANDS, ...ALL_RPG_IA_V24_COMMANDS, ...ALL_JOGOS_V23_COMMANDS, ...ALL_REDES_V23_COMMANDS, ...ALL_PETS_V23_COMMANDS, ...ALL_FAMILIA_V23_COMMANDS, ...ALL_POKEMON_V23_COMMANDS, ...ALL_BOT_IA_V23_COMMANDS,
   ...ALL_COMEMORACOES_V22_COMMANDS, ...ALL_KWAMI_V22_COMMANDS,
   ...ALL_SEGURANCA_V21_COMMANDS, ...ALL_LISTAS_COMMANDS,
   ...ALL_MIRA_V20_COMMANDS, ...ALL_MIDIA_PARIS_COMMANDS, ...ALL_IA_V20_COMMANDS, ...ALL_EXTRAS_V20_COMMANDS
@@ -368,9 +379,9 @@ function limparBadMacLocal(incluirSessoes1a1 = false) {
   try {
     if (!fs.existsSync(AUTH_DIR)) return 0;
     for (const arq of fs.readdirSync(AUTH_DIR)) {
-      // Remove chaves de grupo (sender-key-*) corrompidas — PRESERVA creds.json e sessões 1:1 estáveis!
-      const ehChaveGrupo = arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-');
-      const ehSessao1a1 = incluirSessoes1a1 && arq.startsWith('session-');
+      if (arq === 'creds.json' || arq.startsWith('pre-key-')) continue;
+      const ehChaveGrupo = arq.startsWith('sender-key-') || arq.startsWith('sender-key-memory-') || arq.startsWith('device-list-') || arq.startsWith('tctoken-');
+      const ehSessao1a1 = incluirSessoes1a1 && (arq.startsWith('session-') || arq.startsWith('app-state-sync-version-'));
       if (ehChaveGrupo || ehSessao1a1) {
         try { fs.unlinkSync(path.join(AUTH_DIR, arq)); removidos++; } catch {}
       }
@@ -462,60 +473,73 @@ async function limparBadMacEReconectar() {
   botState.conectado = false;
   botState.status = 'resetando';
   let nLocal = 0;
+  let nNuvem = 0;
   try {
     await fecharSocketAtual();
     nLocal = limparBadMacLocal(true);
-    await limparChavesBadMacNuvem(true).catch(() => {});
-    console.log(`🧹 [LIMPAR BADMAC v56] ${nLocal} chave(s) Signal (grupos + privado 1:1) limpa(s) — creds.json 100% preservado! Reconectando...`);
+    nNuvem = await limparChavesBadMacNuvem(true).catch(() => 0);
+    if (typeof nNuvem !== 'number') nNuvem = 0;
+    try { resetarFilaAoReconectar(); } catch {}
+    console.log(`🧹 [LIMPAR BADMAC v62.1] ${nLocal} chave(s) local + ${nNuvem} na nuvem limpas (grupos + 1:1 — creds.json 100% preservado!). Reconectando...`);
     botState.status = 'reconectando';
-    await new Promise(r => setTimeout(r, 1400));
+    await new Promise(r => setTimeout(r, 1500));
     await iniciarBot({ pularAutoPareamento: true });
   } finally {
     reconectando = false;
   }
-  return nLocal;
+  return Math.max(nLocal, nNuvem);
 }
 
-// WATCHDOG ATIVO v50 (ESTABILIDADE DEFINITIVA 24h):
-// Usa o JID oficial S_WHATSAPP_NET ('s.whatsapp.net') + só reconecta em queda REAL de rede (NUNCA em bad-request!)
+// WATCHDOG ATIVO v62.1 (SEM `bad-request` + DETECTOR DE SOCKET ZUMBI SILENCIOSO!)
+// - Remove o antigo IQ `w:p` (que gerava `bad-request` a cada ~50min nos logs!)
+// - Testa vida real do socket com `sendPresenceUpdate('available')` + monitora silêncio zumbi (>25min sem nenhum evento)!
 let falhasHeartbeatSeguidas = 0;
+let ultimoAutoHealSilencioTs = 0;
+
 setInterval(async () => {
   if (resetEmAndamento || reconectando) return;
   if (!sockAtual) return;
 
+  const agora = Date.now();
   const wsState = sockAtual.ws?.readyState;
   if (botState.conectado && wsState !== undefined && wsState !== 1) {
-    console.log(`⚠️ [WATCHDOG v50] WebSocket fechado (readyState=${wsState}). Reconectando limpo...`);
+    console.log(`⚠️ [WATCHDOG v62.1] WebSocket fechado (readyState=${wsState}). Reconectando limpo...`);
     falhasHeartbeatSeguidas = 0;
     reconectarSocketLimpo('Watchdog WebSocket fechado').catch(() => {});
     return;
   }
 
-  if (botState.conectado && typeof sockAtual.query === 'function') {
+  if (botState.conectado) {
+    // 1. Sonda leve de presença (nunca dá bad-request!)
     try {
-      await Promise.race([
-        sockAtual.query({
-          tag: 'iq',
-          attrs: { to: S_WHATSAPP_NET || 's.whatsapp.net', type: 'get', xmlns: 'w:p' },
-          content: [{ tag: 'ping', attrs: {} }]
-        }),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('iq_ping_timeout')), 14000))
-      ]);
+      if (typeof sockAtual.sendPresenceUpdate === 'function') {
+        await Promise.race([
+          sockAtual.sendPresenceUpdate('available'),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('presence_ping_timeout')), 12000))
+        ]);
+      }
       falhasHeartbeatSeguidas = 0;
     } catch (e) {
-      const mErr = String(e?.message || e || '');
-      // Se o servidor respondeu qualquer erro de protocolo (ex: bad-request), a conexão ESTÁ VIVA! Não reconectar!
-      if (/bad-request|not-acceptable|item-not-found|feature-not-implemented/i.test(mErr)) {
-        falhasHeartbeatSeguidas = 0;
-        return;
-      }
       falhasHeartbeatSeguidas += 1;
-      console.log(`⚠️ [HEARTBEAT v50] Rede sem resposta (${falhasHeartbeatSeguidas}/3): ${mErr.slice(0, 80)}`);
+      console.log(`⚠️ [HEARTBEAT v62.1] Presença sem resposta (${falhasHeartbeatSeguidas}/3): ${String(e?.message || e).slice(0, 80)}`);
       if (falhasHeartbeatSeguidas >= 3) {
         falhasHeartbeatSeguidas = 0;
-        console.log('🩺 [AUTO-RECONEXÃO v50] Socket zumbi confirmado (3 timeouts seguidos) — reconectando limpo!');
-        reconectarSocketLimpo('Heartbeat timeout 3x (socket zumbi)').catch(() => {});
+        console.log('🩺 [AUTO-RECONEXÃO v62.1] Socket travado confirmado (3 timeouts) — reconectando limpo!');
+        reconectarSocketLimpo('Heartbeat timeout 3x').catch(() => {});
+        return;
       }
+    }
+
+    // 2. Detector de Socket Zumbi Silencioso (quando fica horas conectado sem receber 1 mensagem de grupo!)
+    const ultMsg = botState.ultimaMensagemEm ? new Date(botState.ultimaMensagemEm).getTime() : 0;
+    const ultCon = botState.ultimaConexaoEm ? new Date(botState.ultimaConexaoEm).getTime() : 0;
+    const refAtividade = Math.max(ultMsg, ultCon);
+    const horaBR = (new Date().getUTCHours() + 21) % 24; // GMT-3
+    const horarioAtivo = horaBR >= 8 && horaBR <= 23;
+    if (horarioAtivo && refAtividade && (agora - refAtividade > 30 * 60 * 1000) && (agora - ultimoAutoHealSilencioTs > 35 * 60 * 1000)) {
+      ultimoAutoHealSilencioTs = agora;
+      console.log('🩺 [WATCHDOG ZUMBI v62.1] 30+ min conectado em horário ativo sem receber nenhuma mensagem — renovando socket limpo (creds.json preservado)!');
+      reconectarSocketLimpo('Renovação preventiva de socket silencioso (30min)').catch(() => {});
     }
   }
 }, 2 * 60 * 1000);
@@ -559,12 +583,28 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       : state.keys
   };
 
-  // Cache de metadados de grupos para Baileys (evita flood de queries e erro bad-request em grupos movimentados!)
+  // Cache REAL de metadados de grupos para Baileys v62.1 (popula no miss + dedupe de queries -> acaba com bad-request e travamento em grupos!)
   const groupMetaCache = new Map();
+  const groupMetaInFlight = new Map();
+  let _sockRefForMeta = null;
   const cachedGroupMetadata = async (jid) => {
+    if (!jid || !jid.endsWith('@g.us')) return undefined;
     const hit = groupMetaCache.get(jid);
     if (hit && Date.now() - hit.ts < 5 * 60 * 1000) return hit.data;
-    return undefined;
+    if (!_sockRefForMeta || typeof _sockRefForMeta.groupMetadata !== 'function') return undefined;
+    if (groupMetaInFlight.has(jid)) return groupMetaInFlight.get(jid);
+    const p = _sockRefForMeta.groupMetadata(jid)
+      .then((meta) => {
+        if (meta) {
+          groupMetaCache.set(jid, { data: meta, ts: Date.now() });
+          if (groupMetaCache.size > 120) groupMetaCache.delete(groupMetaCache.keys().next().value);
+        }
+        return meta;
+      })
+      .catch(() => hit?.data || undefined)
+      .finally(() => groupMetaInFlight.delete(jid));
+    groupMetaInFlight.set(jid, p);
+    return p;
   };
 
   const sock = makeWASocket({
@@ -586,6 +626,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
     getMessage: async (key) => msgCache.get(key?.id) || undefined
   });
 
+  _sockRefForMeta = sock;
   // Mantém o cache de metadados sincronizado com atualizações reais de grupos
   sock.ev.on('groups.update', (ups) => {
     for (const u of (ups || [])) {
@@ -789,7 +830,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperSun v62.0 (New Era Tropical + Viperion + Natal) IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperSun v63.0 (New Era Tropical + Viperion + Natal) IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -835,7 +876,10 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
                   }
                 }
               }
-              console.log(`🩺 [AUTO-CURA GRUPO v55] ${rem} sender-key(s) corrompida(s) limpa(s) em ${from} (sem desconectar o bot!).`);
+              // Também limpa no Supabase e renova socket se 0 chaves locais foram encontradas
+              limparChavesBadMacNuvem(false).catch(() => {});
+              console.log(`🩺 [AUTO-CURA GRUPO v62.1] ${rem} sender-key(s) corrompida(s) limpa(s) em ${from}.`);
+              if (rem === 0) reconectarSocketLimpo('Auto-cura grupo CIPHERTEXT').catch(() => {});
               sock.sendPresenceUpdate('available', from).catch(() => {});
             } catch {}
           }
@@ -1059,7 +1103,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
           const handlersCombo = [
             handleDonoV27, handleMenus, handleAjuda, handlePerfilCustom, handleJogosV19,
             handleWarnAdminV33, handleGolds4V33, handleAutoHealV36,
-            handleInterativosNatalV46, handleTemaChatV50, handleLimparChatV61, handleSistemaEstrelasV61, interceptarEconomiaEstrelas, handleVidaVirtualV62, handleInterativos100V61, handleVeraoDetectorV60, handleKwamiInterativoV58, handleEnquetesJogosV55, handleEntretenimentoRpgV51, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
+            handleInterativosNatalV46, handleTemaChatV50, handleLimparChatV61, handleSistemaEstrelasV61, interceptarEconomiaEstrelas, handleMesaDadoD20V63, handleVidaVirtualV62, handleInterativos100V61, handleVeraoDetectorV60, handleKwamiInterativoV58, handleEnquetesJogosV55, handleEntretenimentoRpgV51, handleFigurinhasProV41, handlePetsV41, handleJogosExtrasV41, handleKwamiV22, handleJogos100V42, handleBrincadeiras100V42, handleIABusca100V43, handleExpansao500V43, handleExpansao500V47, handleBrincadeirasProV40, handlePetsV40, handleJogosV39, handleExtrasV39,
             handleVozesV38, handleWebAppV36, handleStalkersV36, handleExtrasV35, handleEfeitosV34,
             handleSocialEfeitosV33, handleJogosV32, handlePrefeituraVidaV32, handlePlaquinhasV30,
             handleBrincadeirasV30, handleCharacterAIV25, handleRpgIAV24, handleJogosV23,
@@ -1153,7 +1197,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
       // 🎨 UNIVERSAL AUTO-CARD ENGINE v23: transforma respostas de texto puro de comandos em Cards Gráficos HD automaticamente!
       const CMDS_BANNER_PANEL = ['quiz', 'prefeitura', 'carteirapokemon', 'pokemon', 'menupokemon', 'meuspokemons', 'carreira', 'topmagnatas', 'magnatas', 'comousarredes', 'ajudaredes', 'guiaredes', 'menudono', 'comandosia', 'iatwitter', 'listaiatwitter'];
       const ehPainelBanner = autoCardEstaAtivo(from) && CMDS_BANNER_PANEL.includes(cmd);
-      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'brincadeiras', 'utilitarios', 'msg', 'menu', 'menutodos', 'resumir', 'resumirrpg', 'balao', 'corbalao', 'baloes', 'temachat', 'temagrupo', 'coresbalao', 'resettema', 'wallpaper', 'wallpapers', 'papeldeparede', 'setwallpaper', 'wallpapergrupo', 'wallpaperchat', 'removerwallpaper', 'salvarwallpaper', 'listawallpapers', 'verificaria', 'detectaria', 'eia', 'checkia', 'iaouhumano', 'limpar', 'clear', 'clearchat', 'limpartela', 'ativarestrelas', 'sistemaestrelas', 'estrelasinfo', 'enviarakuma', 'enviar', 'akumaia'].includes(cmd) && !/^lista\d+$/i.test(cmd) && !/^menu/i.test(cmd);
+      const usarAutoCard = autoCardEstaAtivo(from) && !['todos', 'comandos', 'todoscomandos', 'listacompleta', 'indiceslistas', 'listas', 'lista', 'brincadeiras', 'utilitarios', 'msg', 'menu', 'menutodos', 'resumir', 'resumirrpg', 'balao', 'corbalao', 'baloes', 'temachat', 'temagrupo', 'coresbalao', 'resettema', 'wallpaper', 'wallpapers', 'papeldeparede', 'setwallpaper', 'wallpapergrupo', 'wallpaperchat', 'removerwallpaper', 'salvarwallpaper', 'listawallpapers', 'verificaria', 'detectaria', 'eia', 'checkia', 'iaouhumano', 'limpar', 'clear', 'clearchat', 'limpartela', 'ativarestrelas', 'sistemaestrelas', 'estrelasinfo', 'enviarakuma', 'enviar', 'akumaia', 'd20', 'dado20', 'rolard20', 'destinod20', 'acaod20', 'd20extremo', 'd20vantagem', 'd20desvantagem', 'testeatributo', 'batercoxa', 'batendocoxa', 'coxa'].includes(cmd) && !/^lista\d+$/i.test(cmd) && !/^menu/i.test(cmd);
       const buscarAvatarSolicitanteV47 = async (targetSock, jidAlvo) => {
         const hitAv = avatarCardCache.get(jidAlvo);
         if (hitAv && Date.now() - hitAv.ts < 8 * 60 * 1000) return hitAv.url;
@@ -1288,6 +1332,7 @@ async function iniciarBot({ pularAutoPareamento = false } = {}) {
             handlePerfilCustom,
             handleSistemaEstrelasV61,
             interceptarEconomiaEstrelas,
+            handleMesaDadoD20V63,
             handleVidaVirtualV62,
             handleInterativos100V61,
             handleVeraoDetectorV60,

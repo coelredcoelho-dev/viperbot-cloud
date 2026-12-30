@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "62.0.0",
-  "description": "ViperSun v62.0 - Fix Bot no !rankativo + Fix !akumatizar + Reset Geral de Golds + 100% Estrelas c/ Precos Baratos + ADM Self-Estrelas + Vida Virtual Completa + Batalha de Vida + Arena Pet + Rankings",
+  "version": "63.0.0",
+  "description": "ViperSun v63.0 - Mesa de Dados D20 (GIF Girando + 5 Cards Faixas Caminho B + Narracao IA + Regra Anti-Apelacao 18-20 + 20 Comandos RPG !menudado) + Meme !batercoxa + TODOS os Fixes de Estabilidade v62.1 (MessageCounterError, Grupos Mudos, Limpar BadMAC)",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

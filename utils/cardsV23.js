@@ -303,7 +303,7 @@ function gerarCardUniversalAuto({
   ${textoSvg}
   ${barSvg}
 
-  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">${(() => { try { const e = require('./natal').getTemaAtivoChat(); return e === 'natal' ? '✦ VIPERBOT v62 · NATAL EXCLUSIVO' : (e === 'viperion' ? '✦ VIPERBOT v62 · VIPERION EDITION' : '✦ VIPERSUN v62 · NEW ERA TROPICAL'); } catch { return '✦ VIPERSUN v62 · NEW ERA TROPICAL'; } })()}</text>
+  <text x="976" y="${h - 32}" text-anchor="end" fill="${acc}" fill-opacity="0.85" font-family="${FONT_CLEAN}" font-size="13" font-weight="bold">${(() => { try { const e = require('./natal').getTemaAtivoChat(); return e === 'natal' ? '✦ VIPERBOT v63 · NATAL EXCLUSIVO' : (e === 'viperion' ? '✦ VIPERBOT v63 · VIPERION EDITION' : '✦ VIPERSUN v63 · NEW ERA TROPICAL'); } catch { return '✦ VIPERSUN v63 · NEW ERA TROPICAL'; } })()}</text>
 </svg>`;
   return svgToPng(svg);
 }

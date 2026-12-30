@@ -468,30 +468,43 @@ async function limparSessaoNuvem() {
 }
 
 async function limparChavesBadMacNuvem(incluirSessoes1a1 = true) {
+  let removidasMem = 0;
   for (const k of [...authHashes.keys()]) {
-    if (k.startsWith('sender-key-') || k.startsWith('sender-key-memory-') || (incluirSessoes1a1 && k.startsWith('session-'))) {
+    const ehGrupo = k.startsWith('sender-key-') || k.startsWith('sender-key-memory-') || k.startsWith('device-list-') || k.startsWith('tctoken-');
+    const eh1a1 = incluirSessoes1a1 && (k.startsWith('session-') || k.startsWith('app-state-sync-version-'));
+    if (ehGrupo || eh1a1) {
       authHashes.delete(k);
+      removidasMem++;
     }
   }
-  if (!cloudEnabled) return true;
-  let ok = true;
+  if (!cloudEnabled) return removidasMem;
+
+  let removidasNuvem = 0;
   const padroes = incluirSessoes1a1
-    ? ['like.auth:sender-key-%', 'like.auth:sender-key-memory-%', 'like.auth:session-%']
-    : ['like.auth:sender-key-%', 'like.auth:sender-key-memory-%'];
+    ? [
+        'like.auth:sender-key-*',
+        'like.auth:sender-key-memory-*',
+        'like.auth:session-*',
+        'like.auth:device-list-*',
+        'like.auth:tctoken-*',
+        'like.auth:app-state-sync-version-*'
+      ]
+    : ['like.auth:sender-key-*', 'like.auth:sender-key-memory-*', 'like.auth:device-list-*'];
+
   for (const padrao of padroes) {
     try {
-      await axios.delete(endpoint(), {
+      const resp = await axios.delete(endpoint(), {
         params: { key: padrao },
-        headers: getHeaders(),
+        headers: getHeaders({ Prefer: 'return=representation' }),
         timeout: 20000
       });
+      if (Array.isArray(resp.data)) removidasNuvem += resp.data.length;
     } catch (err) {
-      ok = false;
       console.error(`⚠️ [CLOUD] Erro ao limpar ${padrao}:`, err.response?.data?.message || err.message);
     }
   }
-  if (ok) console.log('🧹 [CLOUD] Chaves de grupo (sender-key-* e sender-key-memory-*) limpas no Supabase!');
-  return ok;
+  console.log(`🧹 [CLOUD v62.1] ${removidasNuvem} chave(s) Signal limpas no Supabase (creds.json preservado!).`);
+  return Math.max(removidasNuvem, removidasMem);
 }
 
 function iniciarRotinaCloud24h() {
