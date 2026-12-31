@@ -8,7 +8,7 @@ const {
   generateWAMessageFromContent,
   getMediaKeys
 } = require('@whiskeysockets/baileys');
-const { comandoExiste, rodarBinarioSeguro, injetarExifWebp } = require('./mediaEngine');
+const { comandoExiste, rodarBinarioSeguro, injetarExifWebp, detectarBordasPretasVideoRapido } = require('./mediaEngine');
 
 const TEMP_DIR = path.join(os.tmpdir(), 'viper_sound_sticker');
 if (!fs.existsSync(TEMP_DIR)) fs.mkdirSync(TEMP_DIR, { recursive: true });
@@ -145,11 +145,13 @@ async function criarWebpAnimadoParaSom(inPath, durReal, { packname = 'ViperBot Â
   }
 
   let usedSize = 384;
+  // SÃ³ remove bordas se detectar bordas pretas reais; depois estica o vÃ­deo inteiro para caber tudo!
+  const autoCropF = await detectarBordasPretasVideoRapido(inPath);
   try {
     for (const p of perfis) {
       usedSize = p.sz;
       try { if (fs.existsSync(outWebp)) fs.unlinkSync(outWebp); } catch {}
-      const vf = `fps=${p.fps},scale=${p.sz}:${p.sz}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${p.sz}:${p.sz},setsar=1,format=yuva420p`;
+      const vf = `${autoCropF}fps=${p.fps},scale=${p.sz}:${p.sz}:flags=fast_bilinear,setsar=1,format=yuva420p`;
       for (const codec of ['libwebp', 'libwebp_anim']) {
         try {
           await rodarBinarioSeguro('ffmpeg', [
@@ -176,7 +178,7 @@ async function criarWebpAnimadoParaSom(inPath, durReal, { packname = 'ViperBot Â
       try {
         await rodarBinarioSeguro('ffmpeg', [
           '-nostdin', '-y', '-i', inPath, '-t', Math.min(durReal, 12).toFixed(2), '-an',
-          '-vf', 'fps=8,scale=256:256:force_original_aspect_ratio=increase,crop=256:256',
+          '-vf', `${autoCropF}fps=8,scale=256:256:flags=fast_bilinear,setsar=1`,
           tmpGif
         ], 20000);
         if (fs.existsSync(tmpGif)) {

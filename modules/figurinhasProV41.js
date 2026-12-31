@@ -356,22 +356,46 @@ async function handleFigurinhasProV41(cmd, ctx) {
       if (comandoExiste('python3')) {
         const pyEnq = `
 import sys
-from PIL import Image, ImageOps
+from PIL import Image
 im = Image.open(sys.argv[1]).convert('RGB')
 w, h = im.size
 gray = im.convert('L')
-mask_dark = gray.point(lambda p: 255 if p > 18 else 0)
-bbox = mask_dark.getbbox()
-if bbox:
-    bw, bh = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    if bw > w * 0.35 and bh > h * 0.35 and (bw < w * 0.98 or bh < h * 0.98):
-        im = im.crop(bbox)
-out = ImageOps.fit(im, (1024, 1024), method=Image.LANCZOS, centering=(0.5, 0.5))
+px = gray.load()
+def is_black_row(y):
+    step = max(1, w // 64)
+    tot = dark = 0
+    for x in range(0, w, step):
+        tot += 1
+        if px[x, y] <= 16: dark += 1
+    return tot > 0 and (dark / tot) >= 0.95
+def is_black_col(x):
+    step = max(1, h // 64)
+    tot = dark = 0
+    for y in range(0, h, step):
+        tot += 1
+        if px[x, y] <= 16: dark += 1
+    return tot > 0 and (dark / tot) >= 0.95
+top = 0
+while top < h * 0.35 and is_black_row(top): top += 1
+bottom = h - 1
+while bottom > h * 0.65 and is_black_row(bottom): bottom -= 1
+left = 0
+while left < w * 0.35 and is_black_col(left): left += 1
+right = w - 1
+while right > w * 0.65 and is_black_col(right): right -= 1
+if top < h * 0.03: top = 0
+if (h - 1 - bottom) < h * 0.03: bottom = h - 1
+if left < w * 0.03: left = 0
+if (w - 1 - right) < w * 0.03: right = w - 1
+nw, nh = right - left + 1, bottom - top + 1
+if nw >= w * 0.45 and nh >= h * 0.45 and (left > 0 or top > 0 or right < w - 1 or bottom < h - 1):
+    im = im.crop((left, top, right + 1, bottom + 1))
+out = im.resize((1024, 1024), Image.LANCZOS)
 out.save(sys.argv[2], 'JPEG', quality=93)
 `;
         await rodarBinarioSeguro('python3', ['-c', pyEnq, pIn, pOut], 10000);
       } else if (comandoExiste('ffmpeg')) {
-        await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', pIn, '-vf', 'scale=1024:1024:force_original_aspect_ratio=increase,crop=1024:1024', pOut], 10000);
+        await rodarBinarioSeguro('ffmpeg', ['-nostdin', '-y', '-i', pIn, '-vf', 'scale=1024:1024:flags=lanczos,setsar=1', pOut], 10000);
       }
       if (fs.existsSync(pOut) && fs.statSync(pOut).size > 500) {
         await sock.sendMessage(from, {

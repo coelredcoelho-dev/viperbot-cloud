@@ -197,6 +197,66 @@ function injetarExifWebp(webpBuf, packname = 'ViperBot · ∞', author = 'ViperB
   }
 }
 
+/**
+ * Detecta RAPIDAMENTE (<150ms, 3 frames, timeout 2.5s) se um vídeo possui BORDAS PRETAS reais (letterbox/pillarbox).
+ * - Só retorna filtro `crop=w:h:x:y,` se houver bordas pretas significativas (>= 6% da altura ou largura)
+ * - Se NÃO tiver bordas pretas, retorna '' (nunca corta o conteúdo do vídeo!)
+ */
+async function detectarBordasPretasVideoRapido(inPath) {
+  if (!comandoExiste('ffmpeg') || !inPath || !fs.existsSync(inPath)) return '';
+  try {
+    let origW = 0;
+    let origH = 0;
+    if (comandoExiste('ffprobe')) {
+      try {
+        const pr = await rodarBinarioSeguro('ffprobe', [
+          '-v', 'error', '-select_streams', 'v:0',
+          '-show_entries', 'stream=width,height',
+          '-of', 'csv=p=0:s=x', inPath
+        ], 2000);
+        const mDim = String(pr.stdout || '').trim().match(/^(\d+)x(\d+)$/);
+        if (mDim) {
+          origW = parseInt(mDim[1], 10) || 0;
+          origH = parseInt(mDim[2], 10) || 0;
+        }
+      } catch {}
+    }
+
+    const det = await rodarBinarioSeguro('ffmpeg', [
+      '-nostdin', '-ss', '0.25', '-i', inPath,
+      '-vframes', '3', '-vf', 'cropdetect=limit=16:round=2:reset=0',
+      '-f', 'null', '-'
+    ], 2600);
+
+    const txt = String(det.stderr || '');
+    if (!origW || !origH) {
+      const mOrig = txt.match(/,\s*(\d{2,4})x(\d{2,4})(?:\s|,|\[)/);
+      if (mOrig) {
+        origW = parseInt(mOrig[1], 10) || 0;
+        origH = parseInt(mOrig[2], 10) || 0;
+      }
+    }
+
+    const mc = txt.match(/crop=(\d+):(\d+):(\d+):(\d+)/g);
+    if (!mc || !mc.length || !origW || !origH) return '';
+
+    const last = mc[mc.length - 1];
+    const parts = last.replace('crop=', '').split(':').map(Number);
+    const [cw, ch, cx, cy] = parts;
+
+    const margemX = origW - cw;
+    const margemY = origH - ch;
+    const temBarraRealX = margemX >= Math.max(24, origW * 0.06) && cx >= 8;
+    const temBarraRealY = margemY >= Math.max(24, origH * 0.06) && cy >= 8;
+
+    // Só recorta se detectou barra preta real em algum eixo E sobra pelo menos 45% de imagem válida
+    if ((temBarraRealX || temBarraRealY) && cw >= Math.max(120, origW * 0.45) && ch >= Math.max(120, origH * 0.45)) {
+      return `crop=${cw}:${ch}:${cx}:${cy},`;
+    }
+  } catch {}
+  return '';
+}
+
 async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur = 40, packname = '𝒱𝒾𝓅𝑒𝓇𝐵𝑜𝓉 · ∞', author = 'Coelred' } = {}) {
   if (ext === 'webp' && Buffer.isBuffer(buffer) && buffer.length > 24 && buffer.slice(0, 4).toString('ascii') === 'RIFF' && buffer.slice(8, 12).toString('ascii') === 'WEBP') {
     return injetarExifWebp(buffer, packname, author);
@@ -210,15 +270,17 @@ async function criarStickerRapido(buffer, { ext = 'jpg', animado = false, maxDur
 
   try {
     if (!animado) {
-      // 1. ULTRA-RÁPIDO VIA PILLOW (~40ms) COM AUTO-RECORTE DE BARRAS PRETAS + ENQUADRAMENTO AUTOMÁTICO 512x512!
+      // 1. ULTRA-RÁPIDO VIA PILLOW (~40ms):
+      //    - PNG transparente: preserva alpha inteiro dentro de 512x512 (sem cortar!)
+      //    - Foto/Card opaco: remove SOMENTE se houver bordas pretas sólidas reais (>=3% da borda >=95% preto),
+      //      e ESTICA inteiro para 512x512 para caber 100% do conteúdo sem cortar topo/base!
       if (comandoExiste('python3')) {
-        const pyAutoFrame = `
+        const pyStretchSafe = `
 import sys
 from PIL import Image, ImageOps
 
 im = Image.open(sys.argv[1]).convert('RGBA')
 w, h = im.size
-# Detecta se imagem tem transparência real (PNG recortado -> preserva alpha!)
 alpha_min = im.getchannel('A').getextrema()[0]
 if alpha_min < 250:
     bbox = im.getbbox()
@@ -229,20 +291,47 @@ if alpha_min < 250:
     canvas.paste(im, ((512 - im.width)//2, (512 - im.height)//2), im)
     canvas.save(sys.argv[2], 'WEBP', quality=88, method=0)
 else:
-    # Imagem opaca (foto/print): remove barras pretas/muito escuras nas bordas automaticamente!
     gray = im.convert('L')
-    mask = gray.point(lambda p: 255 if p > 18 else 0)
-    bbox = mask.getbbox()
-    if bbox:
-        bw, bh = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        if bw > w * 0.35 and bh > h * 0.35 and (bw < w * 0.98 or bh < h * 0.98):
-            im = im.crop(bbox)
-    # Enquadramento automático central 512x512 (preenche 100% do quadrado sem achatar nem deixar barra preta!)
-    out = ImageOps.fit(im, (512, 512), method=Image.LANCZOS, centering=(0.5, 0.5))
+    px = gray.load()
+    def is_black_row(y):
+        step = max(1, w // 64)
+        tot = dark = 0
+        for x in range(0, w, step):
+            tot += 1
+            if px[x, y] <= 16: dark += 1
+        return tot > 0 and (dark / tot) >= 0.95
+    def is_black_col(x):
+        step = max(1, h // 64)
+        tot = dark = 0
+        for y in range(0, h, step):
+            tot += 1
+            if px[x, y] <= 16: dark += 1
+        return tot > 0 and (dark / tot) >= 0.95
+
+    top = 0
+    while top < h * 0.35 and is_black_row(top): top += 1
+    bottom = h - 1
+    while bottom > h * 0.65 and is_black_row(bottom): bottom -= 1
+    left = 0
+    while left < w * 0.35 and is_black_col(left): left += 1
+    right = w - 1
+    while right > w * 0.65 and is_black_col(right): right -= 1
+
+    if top < h * 0.03: top = 0
+    if (h - 1 - bottom) < h * 0.03: bottom = h - 1
+    if left < w * 0.03: left = 0
+    if (w - 1 - right) < w * 0.03: right = w - 1
+
+    nw, nh = right - left + 1, bottom - top + 1
+    if nw >= w * 0.45 and nh >= h * 0.45 and (left > 0 or top > 0 or right < w - 1 or bottom < h - 1):
+        im = im.crop((left, top, right + 1, bottom + 1))
+
+    # Estica até 512x512 inteiro para CABER TUDO na figurinha (zero corte de texto ou cabeça!)
+    out = im.resize((512, 512), Image.LANCZOS)
     out.save(sys.argv[2], 'WEBP', quality=88, method=0)
 `;
         try {
-          await rodarBinarioSeguro('python3', ['-c', pyAutoFrame, inPath, outPath], 8000);
+          await rodarBinarioSeguro('python3', ['-c', pyStretchSafe, inPath, outPath], 8000);
           if (fs.existsSync(outPath) && fs.statSync(outPath).size > 400) {
             return injetarExifWebp(fs.readFileSync(outPath), packname, author);
           }
@@ -252,7 +341,7 @@ else:
       await rodarBinarioSeguro('ffmpeg', [
         '-nostdin', '-y', '-threads', '0', '-i', inPath,
         '-vframes', '1',
-        '-vf', 'scale=512:512:force_original_aspect_ratio=increase:flags=lanczos,crop=512:512,setsar=1',
+        '-vf', 'scale=512:512:flags=lanczos,setsar=1',
         '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0', '-q:v', '86',
         outPath
       ], 12000);
@@ -268,7 +357,8 @@ else:
           if (!isNaN(p) && p > 0.3) durReal = Math.min(durLimite, p);
         } catch {}
       }
-      const autoCropFilter = '';
+      // Só enquadra/recorta o vídeo SE tiver bordas pretas reais! Depois estica inteiro para caber tudo!
+      const autoCropFilter = await detectarBordasPretasVideoRapido(inPath);
 
       const durStr = durReal.toFixed(2);
       const tentativas = durReal <= 8
@@ -281,7 +371,7 @@ else:
 
       for (const cfg of tentativas) {
         limparArquivo(outPath);
-        const vf = `${autoCropFilter}fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop=${cfg.size}:${cfg.size},setsar=1,format=yuva420p`;
+        const vf = `${autoCropFilter}fps=${cfg.fps},scale=${cfg.size}:${cfg.size}:flags=fast_bilinear,setsar=1,format=yuva420p`;
         await rodarBinarioSeguro('ffmpeg', [
           '-nostdin', '-y', '-threads', '0', '-i', inPath,
           '-map', '0:v:0', '-an',
@@ -290,11 +380,10 @@ else:
           '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '0',
           '-q:v', String(cfg.q), '-loop', '0', '-preset', 'default',
           outPath
-        ], 30000);
-        if (fs.existsSync(outPath) && fs.statSync(outPath).size <= 960 * 1024) {
-          break;
-        }
+        ], 26000);
+        if (fs.existsSync(outPath) && fs.statSync(outPath).size <= 960 * 1024) break;
       }
+
       if (!fs.existsSync(outPath)) {
         throw new Error('Não foi possível converter este vídeo em figurinha.');
       }
@@ -307,7 +396,6 @@ else:
     limparArquivo(outPath);
   }
 }
-
 /**
  * FIGURINHA COM SOM (ATÉ 20s):
  * Gera a figurinha animada (WebP 512x512 esticada) + extrai o áudio sincronizado em MP3/OGG
@@ -1991,6 +2079,7 @@ async function buscarPackFigurinhas(termo, qtd = 5, { packname = 'ViperBot Pack'
 module.exports = {
   comandoExiste,
   rodarBinarioSeguro,
+  detectarBordasPretasVideoRapido,
   criarStickerRapido,
   injetarExifWebp,
   buscarPinterestSearch,
