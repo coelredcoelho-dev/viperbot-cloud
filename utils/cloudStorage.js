@@ -543,5 +543,6 @@ module.exports = {
   limparSessaoNuvem,
   limparChavesBadMacNuvem,
   iniciarRotinaCloud24h,
-  deletarChave
+  deletarChave,
+  upsertLote
 };

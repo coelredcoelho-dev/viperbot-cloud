@@ -113,7 +113,7 @@ function htmlPainel() {
 </style>
 </head>
 <body>
-  <h1>🐍 ViperSun v63.0 · IA Generativa Real (AQ./Gemini/Groq) & Tema Nativo Fix</h1>
+  <h1>🐍 ViperSun v65.1 · IA Generativa Real (AQ./Gemini/Groq) & Tema Nativo Fix</h1>
   <p class="sub">Painel de status, memória permanente no Supabase e pareamento do WhatsApp</p>
 
   <div class="tags">
@@ -679,7 +679,7 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperSun v63.0 Cloud',
+      bot: 'ViperSun v65.1 Cloud',
       conectado: botState.conectado,
       cloudAtiva: botState.cloudAtiva,
       uptimeSegundos: Math.floor(process.uptime())
@@ -1048,6 +1048,14 @@ function iniciarApi(porta = process.env.PORT || config.port || 3030) {
     if (err.code === 'EADDRINUSE') console.log(`◈ ViperAPI já está ativa na porta ${porta}.`);
     else console.error('✕ Erro na ViperAPI:', err.message);
   });
+    // SELF-KEEPALIVE v64: ping leve em /health a cada 10min no Render para nunca hibernar!
+  const hfHost = (process.env.SPACE_HOST || '').trim();
+  const selfUrl = (process.env.RENDER_EXTERNAL_URL || process.env.PUBLIC_URL || (hfHost ? `https://${hfHost}` : '')).trim().replace(/\/$/, '');
+  if (selfUrl && /^https?:\/\//i.test(selfUrl)) {
+    setInterval(() => {
+      axios.get(`${selfUrl}/health`, { timeout: 8000 }).catch(() => {});
+    }, 10 * 60 * 1000);
+  }
   servidorAtivo.listen(porta, '0.0.0.0', () => {
     console.log(`✦ ViperAPI Turbo online em: http://127.0.0.1:${porta}`);
   });

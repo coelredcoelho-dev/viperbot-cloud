@@ -24,8 +24,9 @@ const ALL_WEBAPP_V36_COMMANDS = [
 ];
 
 function getBaseUrlPublica() {
-  const envUrl = (process.env.RENDER_EXTERNAL_URL || process.env.PUBLIC_URL || '').trim().replace(/\/$/, '');
-  return envUrl || 'https://viperbot-cloud.onrender.com';
+  const hfHost = (process.env.SPACE_HOST || '').trim();
+  const envUrl = (process.env.RENDER_EXTERNAL_URL || process.env.PUBLIC_URL || (hfHost ? `https://${hfHost}` : '')).trim().replace(/\/$/, '');
+  return envUrl || 'https://vipersun-cloud.onrender.com';
 }
 
 async function enviarCardWebView(sock, from, msg, { cardBuf, bodyText, footerText, buttons }) {

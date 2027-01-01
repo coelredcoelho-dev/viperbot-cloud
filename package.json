@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "63.1.0",
-  "description": "ViperSun v63.1 - Fix Figurinhas (!s / !ssom / !enquadrar): Remove SOMENTE bordas pretas reais e estica o conteudo inteiro para 512x512 sem cortar texto/video",
+  "version": "65.1.0",
+  "description": "ViperSun v65.1 - AuthState Supabase Tempo Real (fim de Bad MAC/MessageCounterError) + Pronto para Hugging Face Spaces 16GB RAM Gratis Sem Cartao",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
