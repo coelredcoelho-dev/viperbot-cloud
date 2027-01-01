@@ -509,15 +509,15 @@ async function limparChavesBadMacNuvem(incluirSessoes1a1 = true) {
 
 function iniciarRotinaCloud24h() {
   if (!cloudEnabled) return;
-  // Sincroniza chaves de sessão a cada 45s (economia de banda Render 5GB — SIGTERM salva tudo no deploy!)
+  // v65.2: useSupabaseAuthState já salva chaves em tempo real (350ms)! Varredura de segurança a cada 15min economiza ~80% de banda no Render!
   setInterval(() => {
     sincronizarAuthParaNuvem(false).catch(() => {});
-  }, 45 * 1000);
+  }, 15 * 60 * 1000);
 
-  // Sincroniza novas fotos de perfil/banners/áudios/pets/chars a cada 2 minutos!
+  // Sincroniza novas fotos de perfil/banners/áudios/pets/chars a cada 10 minutos (economia de banda Render 5GB!)
   setInterval(() => {
     sincronizarMidiasParaNuvem(false).catch(() => {});
-  }, 2 * 60 * 1000);
+  }, 10 * 60 * 1000);
 
   // Snapshot diário + heartbeat a cada 6 horas
   setInterval(() => {

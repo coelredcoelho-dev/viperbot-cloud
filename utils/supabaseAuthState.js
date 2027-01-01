@@ -11,6 +11,10 @@ const pendingUpserts = new Map(); // fname -> rawJsonString
 const pendingDeletes = new Set(); // fname
 let flushTimer = null;
 let flushing = false;
+let _ultimoRamCacheRef = null;
+function limparRamCacheAuth() {
+  try { if (_ultimoRamCacheRef) _ultimoRamCacheRef.clear(); } catch {}
+}
 
 async function flushSupabaseAuthNow() {
   if (!cloudEnabled || flushing) return;
@@ -65,6 +69,12 @@ async function useSupabaseAuthState(folder = './auth_info') {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
   const ramCache = new Map();
+  const setRamCache = (k, v) => {
+    if (ramCache.has(k)) ramCache.delete(k);
+    ramCache.set(k, v);
+    if (ramCache.size > 400) ramCache.delete(ramCache.keys().next().value);
+  };
+  _ultimoRamCacheRef = ramCache;
 
   const readData = (fileName) => {
     const fname = fixFileName(fileName);
@@ -75,12 +85,12 @@ async function useSupabaseAuthState(folder = './auth_info') {
     const fp = path.join(dir, fname);
     try {
       if (!fs.existsSync(fp)) {
-        ramCache.set(fname, null);
+        setRamCache(fname, null);
         return null;
       }
       const raw = fs.readFileSync(fp, 'utf8');
       const parsed = JSON.parse(raw, BufferJSON.reviver);
-      ramCache.set(fname, parsed);
+      setRamCache(fname, parsed);
       return parsed;
     } catch {
       return null;
@@ -89,7 +99,7 @@ async function useSupabaseAuthState(folder = './auth_info') {
 
   const writeData = (data, fileName) => {
     const fname = fixFileName(fileName);
-    ramCache.set(fname, data);
+    setRamCache(fname, data);
     const raw = JSON.stringify(data, BufferJSON.replacer);
     try {
       fs.writeFile(path.join(dir, fname), raw, 'utf8', () => {});
@@ -103,7 +113,7 @@ async function useSupabaseAuthState(folder = './auth_info') {
 
   const removeData = (fileName) => {
     const fname = fixFileName(fileName);
-    ramCache.set(fname, null);
+    setRamCache(fname, null);
     try {
       const fp = path.join(dir, fname);
       if (fs.existsSync(fp)) fs.unlinkSync(fp);
@@ -154,5 +164,6 @@ async function useSupabaseAuthState(folder = './auth_info') {
 
 module.exports = {
   useSupabaseAuthState,
-  flushSupabaseAuthNow
+  flushSupabaseAuthNow,
+  limparRamCacheAuth
 };

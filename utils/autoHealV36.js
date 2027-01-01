@@ -86,14 +86,16 @@ let ultimoDecryptCheck = 0;
 let ultimoDecryptCount = 0;
 let ultimoAutoBadMacTs = 0;
 
-function iniciarWatchdogAutoCura({ limparBadMacFn, reconectarFn, limparCachesExtrasFn } = {}) {
+let _picosRamSeguidos = 0;
+
+function iniciarWatchdogAutoCura({ limparBadMacFn, reconectarFn, limparCachesExtrasFn, reciclarLimpoFn } = {}) {
   setInterval(() => {
     const agora = Date.now();
 
-    // A. Watchdog de RAM (Render Free = 512 MB)
+    // A. Watchdog de RAM Blindado v65.2 (Render Free = 512 MB -> GC real em 335 MB + reciclagem limpa em 430 MB!)
     const rssMb = process.memoryUsage().rss / (1024 * 1024);
-    if (rssMb > 365) {
-      logHeal(`RAM alta detectada (${rssMb.toFixed(0)} MB) — executando limpeza preventiva!`);
+    if (rssMb > 335) {
+      logHeal(`RAM alta detectada (${rssMb.toFixed(0)} MB) — rodando GC real e limpando caches!`);
       limparArquivosTemporariosAntigos();
       if (typeof limparCachesExtrasFn === 'function') {
         try { limparCachesExtrasFn(); } catch {}
@@ -102,8 +104,24 @@ function iniciarWatchdogAutoCura({ limparBadMacFn, reconectarFn, limparCachesExt
         try { global.gc(); } catch {}
       }
       healStats.limpezasRam++;
-    } else if (agora % (10 * 60 * 1000) < 46000) {
-      limparArquivosTemporariosAntigos();
+
+      const rssAposGc = process.memoryUsage().rss / (1024 * 1024);
+      if (process.env.RENDER && rssAposGc > 430) {
+        _picosRamSeguidos += 1;
+        if (_picosRamSeguidos >= 2 && typeof reciclarLimpoFn === 'function') {
+          _picosRamSeguidos = 0;
+          logHeal(`RAM crítica (${rssAposGc.toFixed(0)} MB / 512 MB) — acionando reciclagem limpa de 2s via Supervisor!`);
+          reciclarLimpoFn('RAM preventiva > 430 MB').catch(() => {});
+          return;
+        }
+      } else {
+        _picosRamSeguidos = 0;
+      }
+    } else {
+      _picosRamSeguidos = 0;
+      if (agora % (10 * 60 * 1000) < 46000) {
+        limparArquivosTemporariosAntigos();
+      }
     }
 
     // B. Monitoramento passivo de Decrypt (v50): NUNCA apaga chaves Signal automaticamente em segundo plano!

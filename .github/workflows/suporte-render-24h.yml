@@ -1,0 +1,54 @@
+name: Suporte Render 24h (Guardiao ViperSun)
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  vigiar-render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vigiar e Auto-Recuperar ViperSun no Render
+        env:
+          RENDER_URL: ${{ secrets.RENDER_URL || 'https://vipersun-cloud.onrender.com' }}
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          echo "🔎 Checando $RENDER_URL/health ..."
+          RESP=$(curl -sS -m 25 -w "\n%{http_code}" "$RENDER_URL/health" || echo -e "\n000")
+          CODE=$(echo "$RESP" | tail -n1)
+          BODY=$(echo "$RESP" | sed '$d')
+          echo "HTTP $CODE | $BODY"
+
+          if [ "$CODE" != "200" ]; then
+            echo "⚠️ Render fora do ar ou acordando (HTTP $CODE). Tentando novamente em 15s..."
+            sleep 15
+            RESP2=$(curl -sS -m 25 -w "\n%{http_code}" "$RENDER_URL/health" || echo -e "\n000")
+            CODE2=$(echo "$RESP2" | tail -n1)
+            echo "Retry HTTP $CODE2"
+            if [ "$CODE2" != "200" ] && [ -n "$RENDER_DEPLOY_HOOK" ]; then
+              echo "🚨 Acionando Render Deploy Hook de emergencia..."
+              curl -sS -m 20 -X POST "$RENDER_DEPLOY_HOOK" || true
+            fi
+            exit 0
+          fi
+
+          # Verifica se o WhatsApp esta desconectado ha mais de 4 minutos (e nao aguardando pareamento)
+          PRECISA_CURA=$(python3 -c '
+          import json, sys
+          try:
+              d = json.loads(sys.argv[1])
+              con = d.get("conectado", False)
+              up = int(d.get("uptimeSegundos", 0))
+              st = str(d.get("status", ""))
+              print("SIM" if (not con and up > 240 and st != "aguardando_numero") else "NAO")
+          except Exception:
+              print("NAO")
+          ' "$BODY")
+
+          if [ "$PRECISA_CURA" = "SIM" ]; then
+            echo "🩺 WhatsApp desconectado ha >4min no Render! Acionando /cloud/auto-curar..."
+            curl -sS -m 20 -X POST "$RENDER_URL/cloud/auto-curar" || true
+          else
+            echo "✅ ViperSun saudavel e acordado!"
+          fi

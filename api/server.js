@@ -679,11 +679,34 @@ async function handleRequest(req, res) {
     if (req.method === 'HEAD') return res.end();
     return res.end(JSON.stringify({
       ok: true,
-      bot: 'ViperSun v65.1 Cloud',
+      bot: 'ViperSun v65.2 Cloud',
       conectado: botState.conectado,
+      status: botState.status,
       cloudAtiva: botState.cloudAtiva,
+      rssMb: Math.round(process.memoryUsage().rss / (1024 * 1024)),
       uptimeSegundos: Math.floor(process.uptime())
     }));
+  }
+
+  // Rota segura para o Guardião Externo (GitHub Actions): só reconecta se REALMENTE estiver desconectado há >3min (cooldown 8min)!
+  if (rota === '/cloud/auto-curar' && (req.method === 'POST' || req.method === 'GET')) {
+    const agora = Date.now();
+    const ultCuraExt = Number(botState._ultimaAutoCuraExtTs || 0);
+    if (botState.conectado) {
+      return enviarJson(res, 200, { ok: true, acao: 'nenhuma', motivo: 'WhatsApp já está conectado.' });
+    }
+    if (botState.status === 'aguardando_numero') {
+      return enviarJson(res, 200, { ok: true, acao: 'nenhuma', motivo: 'Aguardando pareamento manual no painel.' });
+    }
+    if (process.uptime() < 180 || (agora - ultCuraExt < 8 * 60 * 1000)) {
+      return enviarJson(res, 200, { ok: true, acao: 'cooldown', motivo: 'Aguardando janela segura de reconexão.' });
+    }
+    botState._ultimaAutoCuraExtTs = agora;
+    if (typeof botState.reconectarFn === 'function') {
+      botState.reconectarFn().catch(() => {});
+      return enviarJson(res, 200, { ok: true, acao: 'reconectando', motivo: 'Reconexão limpa acionada pelo Guardião 24h!' });
+    }
+    return enviarJson(res, 503, { ok: false, erro: 'reconectarFn indisponível.' });
   }
 
   if (rota === '/cloud/status' && req.method === 'GET') {

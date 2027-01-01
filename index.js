@@ -45,7 +45,7 @@ const readline = require('readline');
 
 const { iniciarApi } = require('./api/server');
 const { botState } = require('./utils/botState');
-const { useSupabaseAuthState, flushSupabaseAuthNow } = require('./utils/supabaseAuthState');
+const { useSupabaseAuthState, flushSupabaseAuthNow, limparRamCacheAuth } = require('./utils/supabaseAuthState');
 
 // ============================================================================
 // AUTO-CURA CIRÚRGICA v62.1: `Bad MAC` + `MessageCounterError` EM SESSÕES 1:1 / @LID
@@ -480,6 +480,7 @@ async function limparBadMacEReconectar() {
   try {
     await fecharSocketAtual();
     nLocal = limparBadMacLocal(true);
+    try { limparRamCacheAuth(); } catch {}
     nNuvem = await limparChavesBadMacNuvem(true).catch(() => 0);
     if (typeof nNuvem !== 'number') nNuvem = 0;
     try { resetarFilaAoReconectar(); } catch {}
@@ -826,7 +827,7 @@ async function _iniciarBotInterno({ pularAutoPareamento = false } = {}) {
       botState.numeroConectado = (sock.user?.id || '').split(':')[0].split('@')[0];
       sincronizarAuthParaNuvem(true).catch(() => {});
       console.log('\n╭─ ୨ৎ 𓂃 ࣪˖ ◈ ━━ ∞ ━━ ◈ ˖ ࣪ 𓂃 ୨ৎ ─╮');
-      console.log('  ✦ ViperSun v65.1 (New Era Tropical + Viperion + Natal) IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
+      console.log('  ✦ ViperSun v65.2 (New Era Tropical + Viperion + Natal) IA Generativa Real (AQ./Gemini/Groq) 27 Kwamis & Fix fromObject (!balao/!wallpaper) Conectado! (｡•̀ᴗ-)✧');
       console.log('  › 51 Categorias · Backup Mídias+Snapshots, Character.AI, Twemoji Colorido & Zero @lid · Termux & Nuvem 24h');
       console.log('╰─ 𓂃 ࣪˖ ✦ ━━ ∞ ━━ ✦ ˖ ࣪ 𓂃 ─╯\n');
     }
@@ -1513,8 +1514,22 @@ async function bootstrap() {
   iniciarRotinaCloud24h();
   iniciarWatchdogAutoCura({
     limparBadMacFn: () => limparBadMacEReconectar(),
-    reconectarFn: () => iniciarBot({ pularAutoPareamento: true }),
-    limparCachesExtrasFn: () => { avatarCardCache.clear(); }
+    reconectarFn: () => reconectarSocketLimpo('Auto-Heal reconexão'),
+    limparCachesExtrasFn: () => {
+      avatarCardCache.clear();
+      msgCache.clear();
+      try { limparRamCacheAuth(); } catch {}
+    },
+    reciclarLimpoFn: async (motivo) => {
+      console.log(`♻️ [RECICLAGEM LIMPA v65.2] ${motivo} — salvando tudo no Supabase antes de reiniciar em 2s...`);
+      resetEmAndamento = true;
+      reconectando = true;
+      botState.conectado = false;
+      try { await fecharSocketAtual(); } catch {}
+      try { flushAllDBSync(); } catch {}
+      try { await Promise.race([flushSupabaseAuthNow(), new Promise(r => setTimeout(r, 2500))]); } catch {}
+      process.exit(42); // Supervisor religa em 2s com RAM limpa!
+    }
   });
   iniciarRotinaAniversarios(() => sockAtual);
   await iniciarBot();

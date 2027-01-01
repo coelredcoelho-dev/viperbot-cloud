@@ -16,7 +16,41 @@ function limparArquivo(p) {
   try { if (p && fs.existsSync(p)) fs.unlinkSync(p); } catch {}
 }
 
-function rodarBinarioSeguro(bin, args, timeoutMs = 45000) {
+// Semáforo Anti-OOM v65.2: no Render (512MB RAM), roda 1 FFmpeg/Python pesado por vez + `-threads 1`!
+const _filaBinarioPesado = [];
+let _binariosPesadosAtivos = 0;
+const _MAX_BINARIOS_PESADOS = process.env.RENDER ? 1 : 2;
+
+function _adquirirSlotPesado() {
+  if (_binariosPesadosAtivos < _MAX_BINARIOS_PESADOS) {
+    _binariosPesadosAtivos++;
+    return Promise.resolve();
+  }
+  return new Promise(resolve => _filaBinarioPesado.push(resolve));
+}
+function _liberarSlotPesado() {
+  if (_filaBinarioPesado.length > 0) {
+    const prox = _filaBinarioPesado.shift();
+    prox();
+  } else {
+    _binariosPesadosAtivos = Math.max(0, _binariosPesadosAtivos - 1);
+  }
+}
+
+async function rodarBinarioSeguro(bin, args, timeoutMs = 45000) {
+  const ehPesado = bin === 'ffmpeg' || bin === 'python3' || bin === 'rsvg-convert';
+  const argsFinais = (process.env.RENDER && bin === 'ffmpeg' && Array.isArray(args))
+    ? args.map((a, i) => (i > 0 && args[i - 1] === '-threads' && a === '0' ? '1' : a))
+    : args;
+  if (ehPesado) await _adquirirSlotPesado();
+  try {
+    return await _rodarBinarioInterno(bin, argsFinais, timeoutMs);
+  } finally {
+    if (ehPesado) _liberarSlotPesado();
+  }
+}
+
+function _rodarBinarioInterno(bin, args, timeoutMs = 45000) {
   return new Promise((resolve, reject) => {
     let stdout = '';
     let stderr = '';

@@ -21,4 +21,4 @@ RUN mkdir -p /app/database /app/auth_info /app/assets/grupos_custom /app/assets/
 ENV PORT=7860
 EXPOSE 7860 10000
 
-CMD ["sh", "-c", "if [ -n \"$RENDER\" ]; then exec node --max-old-space-size=384 index.js; else exec node --max-old-space-size=2048 index.js; fi"]
+CMD ["node", "scripts/supervisor-render.js"]

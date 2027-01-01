@@ -1,7 +1,7 @@
 {
   "name": "viperbot-tempo-ressonado",
-  "version": "65.1.0",
-  "description": "ViperSun v65.1 - AuthState Supabase Tempo Real (fim de Bad MAC/MessageCounterError) + Pronto para Hugging Face Spaces 16GB RAM Gratis Sem Cartao",
+  "version": "65.2.0",
+  "description": "ViperSun v65.2 - Suporte Blindado 24h pro Render Gratis (Guardiao GitHub Actions 10min + Supervisor Interno c/ GC Real + Semaforo FFmpeg Anti-OOM 512MB + 80pct Economia Banda Supabase)",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -9,7 +9,8 @@
     "api": "node api/server.js",
     "converter-gifs": "node scripts/converter-gif.js",
     "limpar-badmac": "node scripts/limpar-badmac.js",
-    "limpar-sessao": "node scripts/limpar-sessao.js"
+    "limpar-sessao": "node scripts/limpar-sessao.js",
+    "supervisor": "node scripts/supervisor-render.js"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "^6.7.16",
